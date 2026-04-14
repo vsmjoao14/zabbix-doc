@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/alerts/actions.md">
+    <body>
+      <trans-unit id="1b8c35fe" xml:space="preserve">
+        <source># 1 Actions</source>
+        <target># 1 Ações</target>
+      </trans-unit>
+      <trans-unit id="a3e9781e" xml:space="preserve">
+        <source>#### Overview
+
+In the *Alerts → Actions* section users can configure and
+maintain actions.
+
+The actions displayed are actions assigned to the selected event source
+(trigger, services, discovery, autoregistration, internal actions).
+
+To switch to a different event source, click on *Actions* in the *Alerts*
+menu section. It is also possible to switch between sources by using
+the title dropdown in the top left corner.
+
+![](../../../../../assets/en/manual/web_interface/actions.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the action. Clicking on the action name opens the action [configuration form](/manual/config/notifications/action#configuring_an_action).|
+|*Conditions*|Action conditions are displayed.|
+|*[Operations](/manual/config/notifications/action/operation#configuring_an_operation)*|Action operations are displayed.&lt;br&gt;The operation list also displays the media type (email, SMS or script) used for notification as well as the name and surname (in parentheses after the username) of a notification recipient.&lt;br&gt;Action operation can both be a [notification](/manual/config/notifications/action/operation/message) or a [remote command](/manual/config/notifications/action/operation/remote_command) depending on the selected type of operation.|
+|*Status*|Action status is displayed - *Enabled* or *Disabled*.&lt;br&gt;By clicking on the status you can change it.&lt;br&gt;See the [Escalations](/manual/config/notifications/action/escalations) section for more details as to what happens if an action is disabled during an escalation in progress.|
+|*Info*|If everything is working correctly, no icon is displayed in this column. In case of errors, such as missing action operations or conditions after upgrade/low-level discovery, a warning icon is displayed. Hover over the icon to see a tooltip with the error description.&lt;br&gt;This column is displayed since Zabbix 7.0.10.|
+
+To configure a new action, click on the *Create action* button in the
+top right-hand corner.
+
+For users without Super admin rights actions are displayed according to
+the permission settings. That means in some cases a user without Super admin
+rights isn't able to view the complete action list because of certain
+permission restrictions. An action is displayed to the user without
+Super admin rights if the following conditions are fulfilled:
+
+-   The user has read-write access to host groups, hosts, templates, and
+    triggers in action conditions
+-   The user has read-write access to host groups, hosts, and templates
+    in action operations, recovery operations, and update operations
+-   The user has read access to user groups and users in action
+    operations, recovery operations, and update operations</source>
+        <target>#### Visão geral
+
+Na seção *Alertas → Ações*, os usuários podem configurar e
+manter ações.
+
+As ações exibidas são ações atribuídas à fonte de evento selecionada
+(trigger, serviços, descoberta, autoregistro, ações internas).
+
+Para alternar para uma fonte de evento diferente, clique em *Ações* na seção de menu *Alertas*.
+Também é possível alternar entre as fontes usando o menu suspenso do título no canto superior esquerdo.
+
+![](../../../../../assets/en/manual/web_interface/actions.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome da ação. Clicar no nome da ação abre o [formulário de configuração](/manual/config/notifications/action#configuring_an_action) da ação.|
+|*Condições*|As condições da ação são exibidas.|
+|*[Operações](/manual/config/notifications/action/operation#configuring_an_operation)*|As operações da ação são exibidas.&lt;br&gt;A lista de operações também exibe o tipo de mídia (e-mail, SMS ou script) usado para notificação, bem como o nome e sobrenome (entre parênteses após o nome de usuário) de um destinatário da notificação.&lt;br&gt;A operação da ação pode ser tanto uma [notificação](/manual/config/notifications/action/operation/message) quanto um [comando remoto](/manual/config/notifications/action/operation/remote_command), dependendo do tipo de operação selecionado.|
+|*Status*|O status da ação é exibido - *Habilitado* ou *Desabilitado*.&lt;br&gt;Clicando no status você pode alterá-lo.&lt;br&gt;Veja a seção [Escalonamentos](/manual/config/notifications/action/escalations) para mais detalhes sobre o que acontece se uma ação for desabilitada durante um escalonamento em andamento.|
+|*Info*|Se tudo estiver funcionando corretamente, nenhum ícone é exibido nesta coluna. Em caso de erros, como operações ou condições de ação ausentes após upgrade/descoberta de baixo nível, um ícone de aviso é exibido. Passe o mouse sobre o ícone para ver uma dica de ferramenta com a descrição do erro.&lt;br&gt;Esta coluna é exibida desde o Zabbix 7.0.10.|
+
+Para configurar uma nova ação, clique no botão *Criar ação* no
+canto superior direito.
+
+Para usuários sem direitos de Super admin, as ações são exibidas de acordo com
+as configurações de permissão. Isso significa que, em alguns casos, um usuário sem direitos de Super admin
+não consegue visualizar a lista completa de ações devido a certas
+restrições de permissão. Uma ação é exibida para o usuário sem
+direitos de Super admin se as seguintes condições forem atendidas:
+
+-   O usuário tem acesso de leitura e gravação a grupos de hosts, hosts, templates e
+    triggers nas condições da ação
+-   O usuário tem acesso de leitura e gravação a grupos de hosts, hosts e templates
+    nas operações da ação, operações de recuperação e operações de atualização
+-   O usuário tem acesso de leitura a grupos de usuários e usuários nas operações da ação,
+    operações de recuperação e operações de atualização</target>
+      </trans-unit>
+      <trans-unit id="c252a236" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Enable* - change the action status to *Enabled*
+-   *Disable* - change the action status to *Disabled*
+-   *Delete* - delete the actions
+
+To use these options, mark the checkboxes before the respective actions,
+then click on the required button.</source>
+        <target>##### Opções de edição em massa
+
+Os botões abaixo da lista oferecem algumas opções de edição em massa:
+
+- *Ativar* - altere o status da ação para *Ativado*
+- *Desativar* - altere o status da ação para *Desativado*
+- *Excluir* - exclui as ações
+
+Para usar essas opções, marque as caixas de seleção antes das respectivas ações,
+em seguida, clique no botão desejado.</target>
+      </trans-unit>
+      <trans-unit id="1e414677" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the actions you are interested
+in. For better search performance, data is searched with macros
+unresolved.
+
+The *Filter* link is available above the list of actions. If you click
+on it, a filter becomes available where you can filter actions by name
+and status.
+
+![](../../../../../assets/en/manual/web_interface/action_filter.png){width="600"}</source>
+        <target>##### Usando filtro
+
+Você pode usar o filtro para exibir apenas as ações de seu interesse
+para um melhor desempenho de pesquisa, os dados são pesquisados com macros
+não resolvido.
+
+O link *Filtro* está disponível acima da lista de ações. Se você clicar
+nele, fica disponível um filtro onde você pode filtrar as ações por nome
+e status.
+
+![](../../../../../assets/en/manual/web_interface/action_filter.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,446 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/template_changes.md">
+    <body>
+      <trans-unit id="0a5cc230" xml:space="preserve">
+        <source># 10 Template changes
+
+This page lists all changes to the stock templates that are shipped with Zabbix.
+
+Upgrading to the latest Zabbix version will not automatically upgrade the templates used.
+It is suggested to modify the templates in existing installations by downloading the latest templates from the [Zabbix Git repository](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates) and [importing](/manual/xml_export_import/templates#importing) them manually into Zabbix.
+
+If templates with the same names already exist, the *Delete missing* options should be checked when importing to achieve a clean import.
+This way, the old items that are no longer in the updated template will be removed (note that it will mean losing history of these old items).
+
+::: noteclassic
+Please be informed that since Zabbix 6.0, all templates follow an updated format, which may impact the import of pre-6.0 templates. For more information, see [Template changes in 6.0](https://www.zabbix.com/documentation/6.0/en/manual/installation/template_changes#updated-template-format).
+:::</source>
+        <target># 10 Alterações em templates
+
+Esta página lista todas as alterações nos templates padrão que são fornecidos com o Zabbix.
+
+Atualizar para a versão mais recente do Zabbix não atualizará automaticamente os templates utilizados.
+Sugere-se modificar os templates em instalações existentes baixando os templates mais recentes do [repositório Git do Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates) e [importando](/manual/xml_export_import/templates#importing) manualmente para o Zabbix.
+
+Se já existirem templates com os mesmos nomes, as opções *Excluir ausentes* devem ser marcadas ao importar para obter uma importação limpa.
+Dessa forma, os itens antigos que não estão mais no template atualizado serão removidos (observe que isso significará perder o histórico desses itens antigos).
+
+::: noteclassic
+Informamos que, desde o Zabbix 6.0, todos os templates seguem um formato atualizado, o que pode impactar a importação de templates anteriores à 6.0. Para mais informações, consulte [Alterações em templates no 6.0](https://www.zabbix.com/documentation/6.0/en/manual/installation/template_changes#updated-template-format).
+:::</target>
+      </trans-unit>
+      <trans-unit id="94950308" xml:space="preserve">
+        <source>## Changes in 7.0.0</source>
+        <target>## Alterações na 7.0.0</target>
+      </trans-unit>
+      <trans-unit id="6823b98b" xml:space="preserve">
+        <source>#### New templates
+
+-   [Website by Browser](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/website_browser?at=refs%2Fheads%2Frelease%2F7.0) template has been added for monitoring complex websites and web applications.</source>
+        <target>#### Novos templates
+
+-   O template [Website by Browser](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/website_browser?at=refs%2Fheads%2Frelease%2F7.0) foi adicionado para monitoramento de sites e aplicações web complexas.</target>
+      </trans-unit>
+      <trans-unit id="651539db" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0),
+    [Remote Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server_remote?at=refs%2Fheads%2Frelease%2F7.0),
+    [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0), and
+    [Remote Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy_remote?at=refs%2Fheads%2Frelease%2F7.0) templates have been updated according to the [changes](/manual/introduction/whatsnew700#concurrency-in-network-discovery) in network discovery.
+    The item/trigger for monitoring the discoverer process (now removed) have been replaced by items/triggers to measure the process utilization of discovery manager and discovery worker respectively.
+    A new internal item has been added for monitoring the discovery queue.
+-   [MongoDB node by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mongodb?at=refs%2Fheads%2Frelease%2F7.0)
+    template item type of `mongodb.version` has been changed from Dependent item to Zabbix agent.
+-   [Oracle by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_agent2?at=refs%2Fheads%2Frelease%2F7.0)
+    template item type of `oracle.version` has been changed from Dependent item to Zabbix agent.
+-   All templates containing dashboard widgets have been updated according to the [Communication framework for widgets](/manual/introduction/whatsnew700#communication-framework-for-widgets) feature.
+    [Template dashboard widget](/manual/xml_export_import/templates#template-dashboard-widgets) elements have been updated to reflect widget field changes in template dashboards.
+-   [Azure by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0)
+    template has been updated according to the [changes](/manual/introduction/whatsnew700#item-history-and-plain-text) to the *Plain text* widget.
+    The [template dashboard widget](/manual/xml_export_import/templates#template-dashboard-widgets) `name` and `fields` elements have been updated to reflect the replacement of the *Plain text* widget with the *Item history* widget.</source>
+        <target>#### Templates atualizados
+
+-   Os templates [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0),
+    [Remote Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server_remote?at=refs%2Fheads%2Frelease%2F7.0),
+    [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) e
+    [Remote Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy_remote?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados de acordo com as [alterações](/manual/introduction/whatsnew700#concurrency-in-network-discovery) na descoberta de rede.
+    O item/trigger para monitorar o processo discoverer (agora removido) foi substituído por itens/triggers para medir a utilização do processo discovery manager e discovery worker, respectivamente.
+    Um novo item interno foi adicionado para monitorar a fila de descoberta.
+-   O tipo do item `mongodb.version` do template [MongoDB node by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mongodb?at=refs%2Fheads%2Frelease%2F7.0) foi alterado de Item dependente para Zabbix agent.
+-   O tipo do item `oracle.version` do template [Oracle by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_agent2?at=refs%2Fheads%2Frelease%2F7.0) foi alterado de Item dependente para Zabbix agent.
+-   Todos os templates que contêm widgets de dashboard foram atualizados de acordo com o recurso [Communication framework for widgets](/manual/introduction/whatsnew700#communication-framework-for-widgets).
+    Os elementos [template dashboard widget](/manual/xml_export_import/templates#template-dashboard-widgets) foram atualizados para refletir as alterações nos campos dos widgets nos dashboards dos templates.
+-   O template [Azure by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado de acordo com as [alterações](/manual/introduction/whatsnew700#item-history-and-plain-text) no widget *Plain text*.
+    Os elementos `name` e `fields` do [template dashboard widget](/manual/xml_export_import/templates#template-dashboard-widgets) foram atualizados para refletir a substituição do widget *Plain text* pelo widget *Item history*.</target>
+      </trans-unit>
+      <trans-unit id="f98e58c2" xml:space="preserve">
+        <source>## Changes in 7.0.1</source>
+        <target>## Alterações na 7.0.1</target>
+      </trans-unit>
+      <trans-unit id="fe3d6906" xml:space="preserve">
+        <source>#### New templates
+
+-   [Azure VM Scale Set by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0), a supplement to the Azure by HTTP template set.
+-   [Jira Data Center by JMX](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/jira_datacenter_jmx?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Jira Data Center health.</source>
+        <target>#### Novos templates
+
+-   [Azure VM Scale Set por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0), um suplemento para o conjunto de templates Azure por HTTP.
+-   [Jira Data Center por JMX](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/jira_datacenter_jmx?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar a integridade do Jira Data Center.</target>
+      </trans-unit>
+      <trans-unit id="642a4671" xml:space="preserve">
+        <source>#### Updated templates
+
+The templates [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0), [Remote Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server_remote?at=refs%2Fheads%2Frelease%2F7.0), [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0), and [Remote Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy_remote?at=refs%2Fheads%2Frelease%2F7.0) have been updated for improved visual representation by transferring item data visualizations from graphs to dashboard widgets and regrouping the displayed metrics.</source>
+        <target>#### Templates atualizados
+
+Os templates [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0), [Remote Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server_remote?at=refs%2Fheads%2Frelease%2F7.0), [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) e [Remote Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy_remote?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados para melhorar a representação visual, transferindo as visualizações dos dados dos items dos gráficos para os widgets do dashboard e reagrupando as métricas exibidas.</target>
+      </trans-unit>
+      <trans-unit id="247c5de7" xml:space="preserve">
+        <source>## Changes in 7.0.2</source>
+        <target>## Alterações na 7.0.2</target>
+      </trans-unit>
+      <trans-unit id="4f880b82" xml:space="preserve">
+        <source>#### New templates
+
+-   [AWS Lambda by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/AWS/aws_function_lambda_http?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring AWS Lambda metrics.</source>
+        <target>#### Novos templates
+
+-   [AWS Lambda por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/AWS/aws_function_lambda_http?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar métricas do AWS Lambda.</target>
+      </trans-unit>
+      <trans-unit id="84965674" xml:space="preserve">
+        <source>## Changes in 7.0.4</source>
+        <target>## Alterações na 7.0.4</target>
+      </trans-unit>
+      <trans-unit id="c263e18c" xml:space="preserve">
+        <source>#### New templates
+
+-   [GitHub repository by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/github_http?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring GitHub repositories.
+-   [Microsoft 365 reports by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/ms365_http?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Microsoft 365 services.</source>
+        <target>#### Novos templates
+
+-   [Repositório GitHub por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/github_http?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar repositórios GitHub.
+-   [Relatórios Microsoft 365 por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/ms365_http?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar serviços Microsoft 365.</target>
+      </trans-unit>
+      <trans-unit id="0d23e798" xml:space="preserve">
+        <source>#### Updated templates
+
+The templates within the [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware?at=refs%2Fheads%2Frelease%2F7.0) and [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn?at=refs%2Fheads%2Frelease%2F7.0) template sets have been updated and supplemented with several improvements including the following:
+
+-   new LLD rules "VMware overall health discovery" and "VMware alarm discovery", as well as new dashboards for all VMware templates;
+-   new items about network statistics - as part of the VMware Hypervisor template;
+-   new items for getting information about snapshots and triggers for free disk space, as well as an update for the trigger “VM has been restarted” - as part of the VMware Guest template.</source>
+        <target>#### Templates atualizados
+
+Os templates dentro dos conjuntos de templates [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware?at=refs%2Fheads%2Frelease%2F7.0) e [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados e complementados com várias melhorias, incluindo as seguintes:
+
+-   novas regras de LLD "VMware overall health discovery" e "VMware alarm discovery", bem como novos dashboards para todos os templates VMware;
+-   novos items sobre estatísticas de rede - como parte do template VMware Hypervisor;
+-   novos items para obter informações sobre snapshots e triggers para espaço livre em disco, bem como uma atualização para o trigger “VM has been restarted” - como parte do template VMware Guest.</target>
+      </trans-unit>
+      <trans-unit id="fc787d58" xml:space="preserve">
+        <source>## Changes in 7.0.5</source>
+        <target>## Alterações na 7.0.5</target>
+      </trans-unit>
+      <trans-unit id="36c1f0ac" xml:space="preserve">
+        <source>#### New templates
+
+-   [Huawei OceanStor V6 by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/huawei_oceanstor_v6_snmp/README.md?at=release%2F7.0), a template for monitoring SAN Huawei OceanStor V6.</source>
+        <target>#### Novos templates
+
+-   [Huawei OceanStor V6 por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/huawei_oceanstor_v6_snmp/README.md?at=release%2F7.0), um template para monitorar SAN Huawei OceanStor V6.</target>
+      </trans-unit>
+      <trans-unit id="fc1af4c6" xml:space="preserve">
+        <source>#### Updated templates
+
+-   In all [APC templates](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/power/apc?at=refs%2Fheads%2Frelease%2F7.0), the discovery rule for external defective battery packs has been supplemented with a filter to avoid creating unsupported items.
+-   In the templates [MSSQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) and [MSSQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0), a timeout has been added and certain item keys have been adjusted to increase monitoring stability.</source>
+        <target>#### Templates atualizados
+
+-   Em todos os [templates APC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/power/apc?at=refs%2Fheads%2Frelease%2F7.0), a regra de descoberta para pacotes de baterias externas defeituosas foi complementada com um filtro para evitar a criação de items não suportados.
+-   Nos templates [MSSQL por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) e [MSSQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0), um timeout foi adicionado e certas chaves de item foram ajustadas para aumentar a estabilidade do monitoramento.</target>
+      </trans-unit>
+      <trans-unit id="74a04b2b" xml:space="preserve">
+        <source>## Changes in 7.0.6</source>
+        <target>## Alterações na 7.0.6</target>
+      </trans-unit>
+      <trans-unit id="2f61b4ac" xml:space="preserve">
+        <source>#### New templates
+
+-   [Nutanix Prism Element by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/nutanix_http/README.md?at=release%2F7.0), a template set that also includes the templates *Nutanix Cluster Prism Element by HTTP* and *Nutanix Host Prism Element by HTTP*.
+
+In addition, a number of active agent templates have been added for LAMP stack monitoring:
+
+-   [Apache by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/apache_agent_active/README.md?at=release%2F7.0)
+-   [MySQL by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=release%2F7.0)
+-   [MySQL by Zabbix agent 2 active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=release%2F7.0)
+-   [Nginx by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/nginx_agent_active/README.md?at=release%2F7.0)
+-   [PHP-FPM by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/php-fpm_agent_active/README.md?at=release%2F7.0)
+-   [PostgreSQL by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent_active/README.md?at=release%2F7.0)
+-   [PostgreSQL by Zabbix agent 2 active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent2_active/README.md?at=release%2F7.0)</source>
+        <target>#### Novos templates
+
+-   [Nutanix Prism Element por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/nutanix_http/README.md?at=release%2F7.0), um conjunto de templates que também inclui os templates *Nutanix Cluster Prism Element por HTTP* e *Nutanix Host Prism Element por HTTP*.
+
+Além disso, vários templates de agent ativo foram adicionados para o monitoramento da pilha LAMP:
+
+-   [Apache por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/apache_agent_active/README.md?at=release%2F7.0)
+-   [MySQL por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=release%2F7.0)
+-   [MySQL por Zabbix agent 2 ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=release%2F7.0)
+-   [Nginx por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/nginx_agent_active/README.md?at=release%2F7.0)
+-   [PHP-FPM por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/php-fpm_agent_active/README.md?at=release%2F7.0)
+-   [PostgreSQL por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent_active/README.md?at=release%2F7.0)
+-   [PostgreSQL por Zabbix agent 2 ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent2_active/README.md?at=release%2F7.0)</target>
+      </trans-unit>
+      <trans-unit id="40c0b78a" xml:space="preserve">
+        <source>#### Updated templates
+
+-   The template *VMware Hypervisor* within the [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=release%2F7.0) and [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=release%2F7.0) template sets has been updated with the option to be used as a standalone template.
+-   [Proxmox VE by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/proxmox/README.md?at=refs%2Fheads%2Frelease%2F7.0) has been updated with new items and trigger prototypes for disk space usage in LXC containers.
+- In the template [MSSQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0), the performance counter query has been updated to improve data retrieval. Both *MSSQL by ODBC* and [MSSQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) template documentation has been reviewed and updated.</source>
+        <target>#### Templates atualizados
+
+-   O template *VMware Hypervisor* dentro dos conjuntos de templates [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=release%2F7.0) e [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=release%2F7.0) foi atualizado com a opção de ser usado como um template independente.
+-   [Proxmox VE por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/proxmox/README.md?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado com novos items e protótipos de trigger para uso de espaço em disco em containers LXC.
+- No template [MSSQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0), a consulta do contador de desempenho foi atualizada para melhorar a recuperação de dados. Tanto a documentação do template *MSSQL por ODBC* quanto do [MSSQL por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) foi revisada e atualizada.</target>
+      </trans-unit>
+      <trans-unit id="3bdbef78" xml:space="preserve">
+        <source>## Changes in 7.0.7</source>
+        <target>## Alterações na 7.0.7</target>
+      </trans-unit>
+      <trans-unit id="5c085323" xml:space="preserve">
+        <source>#### Updated templates
+
+-   All templates have been updated to reintroduce trigger name prefixes that were removed in Zabbix 7.0.0.</source>
+        <target>#### Templates atualizados
+
+-   Todos os templates foram atualizados para reintroduzir os prefixos de nome de trigger que foram removidos no Zabbix 7.0.0.</target>
+      </trans-unit>
+      <trans-unit id="ff1602a9" xml:space="preserve">
+        <source>## Changes in 7.0.8</source>
+        <target>## Alterações na 7.0.8</target>
+      </trans-unit>
+      <trans-unit id="3f698ec0" xml:space="preserve">
+        <source>#### New templates
+
+-   [Juniper MX by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/juniper_mx_snmp?at=refs%2Fheads%2Frelease%2F7.0), a template for the Juniper MX Series.</source>
+        <target>#### Novos templates
+
+-   [Juniper MX por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/juniper_mx_snmp?at=refs%2Fheads%2Frelease%2F7.0), um template para a série Juniper MX.</target>
+      </trans-unit>
+      <trans-unit id="37da737e" xml:space="preserve">
+        <source>## Changes in 7.0.10</source>
+        <target>## Alterações na 7.0.10</target>
+      </trans-unit>
+      <trans-unit id="55965a5c" xml:space="preserve">
+        <source>#### New templates
+
+-   The [Azure by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) template set has been supplemented with the template *Azure SQL Managed Instance by HTTP*.
+-   [Palo Alto PA-440 by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/paloalto/paloalto_pa440?at=refs%2Fheads%2Frelease%2F7.0), a template that uses script items to collect metrics using the PAN-OS XML API.</source>
+        <target>#### Novos templates
+
+-   O conjunto de templates [Azure por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) foi complementado com o template *Azure SQL Managed Instance por HTTP*.
+-   [Palo Alto PA-440 por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/paloalto/paloalto_pa440?at=refs%2Fheads%2Frelease%2F7.0), um template que utiliza items de script para coletar métricas usando a API PAN-OS XML.</target>
+      </trans-unit>
+      <trans-unit id="657bae77" xml:space="preserve">
+        <source>#### Updated templates
+
+-   All [Dell HTTP and SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/server/dell?at=refs%2Fheads%2Frelease%2F7.0) templates have been updated with improvements, including fixes for items, macros, and scripts.
+-   The templates [MSSQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0) and [MSSQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) have been updated with filters to include or exclude discovered quorum members by name as well as a service filter that allows filtering by cluster name to exclude empty clusters. Please see [Breaking changes](/manual/installation/upgrade_notes_7010#mssql-zabbix-agent-2-plugin-update) for additional information on *MSSQL by Zabbix agent 2*.</source>
+        <target>#### Templates atualizados
+
+-   Todos os templates [Dell HTTP e SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/server/dell?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados com melhorias, incluindo correções para items, macros e scripts.
+-   Os templates [MSSQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc?at=refs%2Fheads%2Frelease%2F7.0) e [MSSQL por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados com filtros para incluir ou excluir membros de quorum descobertos por nome, bem como um filtro de serviço que permite filtrar por nome de cluster para excluir clusters vazios. Consulte [Alterações incompatíveis](/manual/installation/upgrade_notes_7010#mssql-zabbix-agent-2-plugin-update) para informações adicionais sobre *MSSQL por Zabbix agent 2*.</target>
+      </trans-unit>
+      <trans-unit id="2e63dfa6" xml:space="preserve">
+        <source>## Changes in 7.0.11</source>
+        <target>## Alterações na 7.0.11</target>
+      </trans-unit>
+      <trans-unit id="aea3c067" xml:space="preserve">
+        <source>#### New templates
+
+-   The [Azure by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) template set has been supplemented with the template *Azure Microsoft SQL DTU Database by HTTP*.
+-   The template set [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0) has been supplemented with the templates *Zabbix server health by Zabbix agent*, *Zabbix server health by Zabbix agent active*, and [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) - with *Zabbix proxy health by Zabbix agent* and *Zabbix proxy health by Zabbix agent active*, enabling the monitoring of internal Zabbix metrics via Zabbix agent.</source>
+        <target>#### Novos templates
+
+-   O conjunto de templates [Azure por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) foi complementado com o template *Azure Microsoft SQL DTU Database por HTTP*.
+-   O conjunto de templates [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0) foi complementado com os templates *Zabbix server health por Zabbix agent*, *Zabbix server health por Zabbix agent active*, e [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) - com *Zabbix proxy health por Zabbix agent* e *Zabbix proxy health por Zabbix agent active*, permitindo o monitoramento de métricas internas do Zabbix via Zabbix agent.</target>
+      </trans-unit>
+      <trans-unit id="e1ccd73a" xml:space="preserve">
+        <source>#### Updated templates
+
+-   The templates within the [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=release%2F7.0) and [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=release%2F7.0) template sets have been updated with fixes for datastore item prototypes. In the template *VMware Guest*, an incorrect preprocessing multiplier has been fixed in the item for virtual machine network utilization, and a problem has been fixed in the discovery rule for mounted filesystems.</source>
+        <target>#### Modelos atualizados
+
+-   Os modelos nos conjuntos de modelos [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=release%2F7.0) e [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=release%2F7.0) foram atualizados com correções para protótipos de item de datastore. No modelo *VMware Guest*, um multiplicador de pré-processamento incorreto foi corrigido no item para utilização de rede de máquina virtual, e um problema foi corrigido na regra de descoberta para sistemas de arquivos montados.</target>
+      </trans-unit>
+      <trans-unit id="31c5c9c3" xml:space="preserve">
+        <source>## Changes in 7.0.12</source>
+        <target>## Alterações na 7.0.12</target>
+      </trans-unit>
+      <trans-unit id="d6bc78a2" xml:space="preserve">
+        <source>#### New templates
+
+-   [Pure Storage FlashArray v1 and v2 by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/pure_storage_flasharray/README.md?at=release%2F7.0), a template set for monitoring Pure Storage FlashArray systems.</source>
+        <target>#### Novos templates
+
+-   [Pure Storage FlashArray v1 e v2 por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/pure_storage_flasharray/README.md?at=release%2F7.0), um conjunto de templates para monitorar sistemas Pure Storage FlashArray.</target>
+      </trans-unit>
+      <trans-unit id="62241cc2" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent 2 active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), and [MySQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0) have been updated with a fix for the buffer pool efficiency formula.
+-   In the template [MSSQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0), the item "Get last backup" has been updated to exclude non-existing databases from the query.</source>
+        <target>#### Templates atualizados
+
+-   [MySQL por agent Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por agent 2 Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por agent ativo Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por agent 2 ativo Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=refs%2Fheads%2Frelease%2F7.0) e [MySQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados com uma correção para a fórmula de eficiência do buffer pool.
+-   No template [MSSQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0), o item "Obter último backup" foi atualizado para excluir bancos de dados inexistentes da consulta.</target>
+      </trans-unit>
+      <trans-unit id="891e0e4d" xml:space="preserve">
+        <source>## Changes in 7.0.13</source>
+        <target>## Alterações na 7.0.13</target>
+      </trans-unit>
+      <trans-unit id="3bfe440f" xml:space="preserve">
+        <source>#### New templates
+
+-   The [Azure by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) template set has been supplemented with the template *Azure Backup Jobs by HTTP*.</source>
+        <target>#### Novos templates
+
+-   O conjunto de templates [Azure por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/azure_http?at=refs%2Fheads%2Frelease%2F7.0) foi complementado com o template *Azure Backup Jobs por HTTP*.</target>
+      </trans-unit>
+      <trans-unit id="43c3da9b" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [PostgreSQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0) has been updated for compatibility with PostgreSQL 17 and now uses the new `pg_stat_checkpointer` system view for checkpoint statistics (previously `pg_stat_bgwriter`).</source>
+        <target>#### Templates atualizados
+
+-   [PostgreSQL por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/postgresql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado para compatibilidade com o PostgreSQL 17 e agora utiliza a nova visualização do sistema `pg_stat_checkpointer` para estatísticas de checkpoint (anteriormente `pg_stat_bgwriter`).</target>
+      </trans-unit>
+      <trans-unit id="685a2b34" xml:space="preserve">
+        <source>## Changes in 7.0.14</source>
+        <target>## Alterações na 7.0.14</target>
+      </trans-unit>
+      <trans-unit id="8d5c85a4" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [Oracle by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_odbc?at=refs%2Fheads%2Frelease%2F7.0) and [Oracle by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_agent2?at=refs%2Fheads%2Frelease%2F7.0) have been updated to query PDB and tablespace statistics using the container ID instead of the container name.</source>
+        <target>#### Templates atualizados
+
+-   [Oracle por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_odbc?at=refs%2Fheads%2Frelease%2F7.0) e [Oracle por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/oracle_agent2?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados para consultar estatísticas de PDB e tablespace usando o ID do container em vez do nome do container.</target>
+      </trans-unit>
+      <trans-unit id="6b3e6e44" xml:space="preserve">
+        <source>## Changes in 7.0.17</source>
+        <target>## Alterações na 7.0.17</target>
+      </trans-unit>
+      <trans-unit id="a8278b7a" xml:space="preserve">
+        <source>#### New templates
+
+-   [Cisco Secure Firewall Threat Defense by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/cisco/cisco_secure_ftd_http?at=refs%2Fheads%2Frelease%2F7.0), a template providing monitoring capabilities for Cisco Secure Firewall Threat Defense devices using REST API.</source>
+        <target>#### Novos templates
+
+-   [Cisco Secure Firewall Threat Defense por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/cisco/cisco_secure_ftd_http?at=refs%2Fheads%2Frelease%2F7.0), um template que fornece recursos de monitoramento para dispositivos Cisco Secure Firewall Threat Defense usando a REST API.</target>
+      </trans-unit>
+      <trans-unit id="2d4873f6" xml:space="preserve">
+        <source>#### Updated templates
+
+-   The template *VMware Guest* within the [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware?at=refs%2Fheads%2Frelease%2F7.0) and [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn?at=refs%2Fheads%2Frelease%2F7.0) template sets has been updated with a new item *Boot time*.
+    This item now replaces *Uptime of guest OS* in the trigger *VM has been restarted* to avoid false positives after virtual machine migrations, such as vMotion.</source>
+        <target>#### Templates atualizados
+
+-   O template *VMware Guest* dentro dos conjuntos de templates [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware?at=refs%2Fheads%2Frelease%2F7.0) e [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado com um novo item *Boot time*.
+    Este item agora substitui *Uptime of guest OS* no trigger *VM has been restarted* para evitar falsos positivos após migrações de máquinas virtuais, como vMotion.</target>
+      </trans-unit>
+      <trans-unit id="051e400b" xml:space="preserve">
+        <source>## Changes in 7.0.18</source>
+        <target>## Alterações na 7.0.18</target>
+      </trans-unit>
+      <trans-unit id="5bc8d386" xml:space="preserve">
+        <source>#### New templates
+
+-   The [AWS by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/AWS/aws_http?at=refs%2Fheads%2Frelease%2F7.0) template set has been supplemented with the template *AWS Backup Vault by HTTP*.</source>
+        <target>#### Novos templates
+
+-   O conjunto de templates [AWS por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/cloud/AWS/aws_http?at=refs%2Fheads%2Frelease%2F7.0) foi complementado com o template *AWS Backup Vault por HTTP*.</target>
+      </trans-unit>
+      <trans-unit id="dafe8664" xml:space="preserve">
+        <source>## Changes in 7.0.19</source>
+        <target>## Alterações na 7.0.19</target>
+      </trans-unit>
+      <trans-unit id="8acab2a9" xml:space="preserve">
+        <source>#### New templates
+
+-   [Aruba CX 8300s by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/aruba/aruba_cx8300s_snmp/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template providing SNMP-based monitoring for the Aruba CX 8300 switch series.
+-   [Ciena 3906 by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ciena/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Ciena 3906 devices.
+-   [Vyatta Virtual Router by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/vyatta_virtual_router?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring the Vyatta 1908e virtual router.</source>
+        <target>#### Novos templates
+
+-   [Aruba CX 8300s por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/aruba/aruba_cx8300s_snmp/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template que fornece monitoramento baseado em SNMP para a série de switches Aruba CX 8300.
+-   [Ciena 3906 por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ciena/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar dispositivos Ciena 3906.
+-   [Vyatta Virtual Router por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/vyatta_virtual_router?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar o roteador virtual Vyatta 1908e.</target>
+      </trans-unit>
+      <trans-unit id="5987f74b" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [Huawei OceanStor Dorado by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/huawei_dorado_snmp?at=refs%2Fheads%2Frelease%2F7.0) has been updated with details on device coverage.
+-   The template sets [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0) and [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) have been updated with extended preprocessor throughput monitoring capabilities.</source>
+        <target>#### Templates atualizados
+
+-   [Huawei OceanStor Dorado por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/san/huawei_dorado_snmp?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado com detalhes sobre a cobertura do dispositivo.
+-   Os conjuntos de templates [Zabbix server health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_server?at=refs%2Fheads%2Frelease%2F7.0) e [Zabbix proxy health](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/zabbix_proxy?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados com capacidades estendidas de monitoramento de throughput do pré-processador.</target>
+      </trans-unit>
+      <trans-unit id="ad8a5fe3" xml:space="preserve">
+        <source>## Changes in 7.0.20</source>
+        <target>## Alterações na 7.0.20</target>
+      </trans-unit>
+      <trans-unit id="60bc8ba7" xml:space="preserve">
+        <source>#### New templates
+
+-   [Stormshield SNS by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/stormshield_sns/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Stormshield Network Security (SNS) devices via SNMP.</source>
+        <target>#### Novos templates
+
+-   [Stormshield SNS por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/stormshield_sns/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar dispositivos Stormshield Network Security (SNS) via SNMP.</target>
+      </trans-unit>
+      <trans-unit id="a0d539e0" xml:space="preserve">
+        <source>## Changes in 7.0.22</source>
+        <target>## Alterações na 7.0.22</target>
+      </trans-unit>
+      <trans-unit id="461f9dd2" xml:space="preserve">
+        <source>#### New templates
+
+-   [Ribbon SBC Edge by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_edge/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Ribbon SBC Edge (formerly SWe Lite) devices via HTTP.
+-   [Ribbon SBC SWe Core by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_swe_core/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring SBC SWe Core devices via HTTP, and [Ribbon SBC SWe CE by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_swe_core/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring Ribbon SBC SWe Call Engine (CE) instances via HTTP.
+-   [VeloCloud SD-WAN Edge by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/velocloud_http/README.md?at=refs%2Fheads%2Frelease%2F7.0), a template for monitoring VeloCloud SD-WAN Edge devices via HTTP.</source>
+        <target>#### Novos templates
+
+-   [Ribbon SBC Edge por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_edge/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar dispositivos Ribbon SBC Edge (anteriormente SWe Lite) via HTTP.
+-   [Ribbon SBC SWe Core por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_swe_core/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar dispositivos SBC SWe Core via HTTP, e [Ribbon SBC SWe CE por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ribbon/ribbon_sbc_swe_core/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar instâncias Ribbon SBC SWe Call Engine (CE) via HTTP.
+-   [VeloCloud SD-WAN Edge por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/velocloud_http/README.md?at=refs%2Fheads%2Frelease%2F7.0), um template para monitorar dispositivos VeloCloud SD-WAN Edge via HTTP.</target>
+      </trans-unit>
+      <trans-unit id="8d712570" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL by Zabbix agent 2 active](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), and [MySQL by ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0) have been updated to support both `SHOW SLAVE STATUS` (old syntax) and `SHOW REPLICA STATUS` (new syntax).
+-   [VeloCloud SD-WAN by HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/velocloud_http/README.md?at=refs%2Fheads%2Frelease%2F7.0), previously *VMWare SD-WAN VeloCloud by HTTP*, has been renamed and updated to align with the latest VeloCloud SD-WAN platform.</source>
+        <target>#### Templates atualizados
+
+-   [MySQL por Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por Zabbix agent ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent_active/README.md?at=refs%2Fheads%2Frelease%2F7.0), [MySQL por Zabbix agent 2 ativo](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2_active/README.md?at=refs%2Fheads%2Frelease%2F7.0) e [MySQL por ODBC](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc/README.md?at=refs%2Fheads%2Frelease%2F7.0) foram atualizados para suportar tanto `SHOW SLAVE STATUS` (sintaxe antiga) quanto `SHOW REPLICA STATUS` (nova sintaxe).
+-   [VeloCloud SD-WAN por HTTP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/velocloud_http/README.md?at=refs%2Fheads%2Frelease%2F7.0), anteriormente *VMWare SD-WAN VeloCloud por HTTP*, foi renomeado e atualizado para alinhar-se à última plataforma VeloCloud SD-WAN.</target>
+      </trans-unit>
+      <trans-unit id="c83a591e" xml:space="preserve">
+        <source>## Changes in 7.0.23</source>
+        <target>## Alterações na 7.0.23</target>
+      </trans-unit>
+      <trans-unit id="8787080b" xml:space="preserve">
+        <source>#### Updated templates
+
+-   [Ciena 3906 by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ciena?at=refs%2Fheads%2Frelease%2F7.0) has been updated to include filesystem and CPU load items.
+-   [Vyatta Virtual Router by SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/vyatta_virtual_router?at=refs%2Fheads%2Frelease%2F7.0) has been updated with new OID items and dashboard enhancements.</source>
+        <target>#### Modelos atualizados
+
+-   [Ciena 3906 por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/ciena?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado para incluir itens de sistema de arquivos e carga da CPU.
+-   [Vyatta Virtual Router por SNMP](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/net/vyatta_virtual_router?at=refs%2Fheads%2Frelease%2F7.0) foi atualizado com novos itens de OID e melhorias no dashboard.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

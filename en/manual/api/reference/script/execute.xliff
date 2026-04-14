@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/script/execute.md">
+    <body>
+      <trans-unit id="3a2a8d58" xml:space="preserve">
+        <source># script.execute</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="60a9dbe3" xml:space="preserve">
+        <source>### Description
+
+`object script.execute(object parameters)`
+
+This method allows to run a script on a host or event. Except for URL type scripts. Those are not executable.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e4fa8ac7" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the ID of the script to run, either
+the ID of the host or the ID of the event and manualinput value.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|scriptid|ID|ID of the [script](/manual/api/reference/script/object#script) to run.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|hostid|ID|ID of the [host](/manual/api/reference/host/object#host) to run the script on.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `eventid` is not set|
+|eventid|ID|ID of the [event](/manual/api/reference/event/object#event) to run the script on.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `hostid` is not set|
+|manualinput|string|User-provided value to run the script with, substituting &lt;br&gt;the {MANUALINPUT} macro.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dde54e60" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns the result of script execution.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|response|string|Whether the script was run successfully.&lt;br&gt;&lt;br&gt;Possible value - `success`.|
+|value|string|Script output.|
+|debug|object|Contains a [debug](/manual/api/reference/script/object#debug) object if a webhook script is executed. For other script types, it contains empty object.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="03cb1cf3" xml:space="preserve">
+        <source>#### Run a webhook script
+
+Run a webhook script that sends HTTP request to external service.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.execute",
+    "params": {
+        "scriptid": "4",
+        "hostid": "30079"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "value": "{\"status\":\"sent\",\"timestamp\":\"1611235391\"}",
+        "debug": {
+            "logs": [
+                 {
+                     "level": 3,
+                     "ms": 480,
+                     "message": "[Webhook Script] HTTP status: 200."
+                 }
+             ],
+             "ms": 495
+        }
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="baebff97" xml:space="preserve">
+        <source>#### Run a custom script
+
+Run a "ping" script on a host.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.execute",
+    "params": {
+        "scriptid": "1",
+        "hostid": "30079"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "value": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_req=1 ttl=64 time=0.074 ms\n64 bytes from 127.0.0.1: icmp_req=2 ttl=64 time=0.030 ms\n64 bytes from 127.0.0.1: icmp_req=3 ttl=64 time=0.030 ms\n\n--- 127.0.0.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 1998ms\nrtt min/avg/max/mdev = 0.030/0.044/0.074/0.022 ms\n",
+        "debug": []
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dae60a2d" xml:space="preserve">
+        <source>#### Run a custom script with manual input
+
+Run a "ping" script with command "ping -c {MANUALINPUT} {HOST.CONN}; case $? in [01]) true;; *)
+false;; esac" on a host.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.execute",
+    "params": {
+        "scriptid": "7",
+        "hostid": "30079",
+        "manualinput": "2"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "value": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.051 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.025 ms\n\n--- 127.0.0.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1021ms\nrtt min/avg/max/mdev = 0.025/0.038/0.051/0.013 ms\n",
+        "debug": []
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e7dc45a5" xml:space="preserve">
+        <source>### Source
+
+CScript::execute() in *ui/include/classes/api/services/CScript.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/script/execute.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

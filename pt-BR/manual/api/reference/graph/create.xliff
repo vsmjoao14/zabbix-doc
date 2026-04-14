@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graph/create.md">
+    <body>
+      <trans-unit id="000fdd04" xml:space="preserve">
+        <source># graph.create</source>
+        <target>## graph.create</target>
+      </trans-unit>
+      <trans-unit id="e0ee1e5d" xml:space="preserve">
+        <source>### Description
+
+`object graph.create(object/array graphs)`
+
+This method allows to create new graphs.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object graph.create(object/array graphs)`
+
+Este método permite criar novos gráficos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="fc8b02f4" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Graphs to create.
+
+Additionally to the [standard graph properties](object#graph), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|gitems|array|[Graph items](/manual/api/reference/graphitem/object) to be created for the graph.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object/array)` Gráficos a serem criados.
+
+Além das [propriedades padrão do gráfico](object#graph), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|gitems|array|[Itens do gráfico](/manual/api/reference/graphitem/object) a serem criados para o gráfico.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="d64b873d" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created graphs
+under the `graphids` property. The order of the returned IDs matches the
+order of the passed graphs.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos gráficos criados
+sob a propriedade `graphids`. A ordem dos IDs retornados corresponde à
+ordem dos gráficos passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="cd12048c" xml:space="preserve">
+        <source>#### Creating a graph
+
+Create a graph with two items.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.create",
+    "params": {
+        "name": "MySQL bandwidth",
+        "width": 900,
+        "height": 200,
+        "gitems": [
+            {
+                "itemid": "22828",
+                "color": "00AA00"
+            },
+            {
+                "itemid": "22829",
+                "color": "3333FF"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando um gráfico
+
+Crie um gráfico com dois items.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.create",
+    "params": {
+        "name": "MySQL bandwidth",
+        "width": 900,
+        "height": 200,
+        "gitems": [
+            {
+                "itemid": "22828",
+                "color": "00AA00"
+            },
+            {
+                "itemid": "22829",
+                "color": "3333FF"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="88266563" xml:space="preserve">
+        <source>### See also
+
+-   [Graph item](/manual/api/reference/graphitem/object#graph-item)</source>
+        <target>### Veja também
+
+-   [Item de gráfico](/manual/api/reference/graphitem/object#graph-item)</target>
+      </trans-unit>
+      <trans-unit id="4e535c8e" xml:space="preserve">
+        <source>### Source
+
+CGraph::create() in *ui/include/classes/api/services/CGraph.php*.</source>
+        <target>### Fonte
+
+CGraph::create() em *ui/include/classes/api/services/CGraph.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

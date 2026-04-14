@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/regular_expressions.md">
+    <body>
+      <trans-unit id="4151d28b" xml:space="preserve">
+        <source># 12 Regular expressions</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="17ed5ab5" xml:space="preserve">
+        <source>#### Overview
+
+[Perl Compatible Regular
+Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions)
+(PCRE, PCRE2) are supported in Zabbix.
+
+There are two ways of using regular expressions in Zabbix:
+
+-   manually entering a regular expression
+-   using a global regular expression created in Zabbix</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="439895e1" xml:space="preserve">
+        <source>#### Regular expressions
+
+You may manually enter a regular expression in supported places. Note
+that the expression may not start with @ because that symbol is used in
+Zabbix for referencing global regular expressions.
+
+::: notewarning
+It's possible to run out of stack when using regular
+expressions. See the [pcrestack man
+page](http://pcre.org/original/doc/html/pcrestack.html) for more
+information.
+:::
+
+Note that in multiline matching, the `^` and `$` anchors match at the
+beginning/end of each line respectively, instead of the beginning/end of
+the entire string.
+
+See also examples for [correct escaping](/manual/appendix/escaping) in various contexts.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e24754dc" xml:space="preserve">
+        <source>#### Global regular expressions
+
+There is an advanced editor for creating and testing complex regular
+expressions in Zabbix frontend.
+
+Once a regular expression has been created this way, it can be used in
+several places in the frontend by referring to its name, prefixed with
+@, for example, *\@mycustomregexp*.
+
+To create a global regular expression:
+
+-   Go to: *Administration → General*
+-   Select *Regular expressions* from the dropdown
+-   Click on *New regular expression*
+
+The **Expressions** tab allows to set the regular expression name and
+add subexpressions.
+
+![](../../assets/en/manual/regular_expressions/global_regexp.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|&lt;|Description|
+|-|----------|----------------------------------------|
+|*Name*|&lt;|Set the regular expression name. Any Unicode characters are allowed.|
+|*Expressions*|&lt;|Click on *Add* in the Expressions block to add a new subexpression.|
+| |*Expression type*|Select expression type:&lt;br&gt;**Character string included** - match the substring&lt;br&gt;**Any character string included** - match any substring from a delimited list. The delimited list includes a comma (,), a dot (.) or a forward slash (/).&lt;br&gt;**Character string not included** - match any string except the substring&lt;br&gt;**Result is TRUE** - match the regular expression&lt;br&gt;**Result is FALSE** - do not match the regular expression|
+|^|*Expression*|Enter substring/regular expression.|
+|*Delimiter*|&lt;|A comma (,), a dot (.) or a forward slash (/) to separate text strings in a regular expression. This parameter is active only when "*Any character string included*" expression type is selected.|
+|*Case sensitive*|&lt;|A checkbox to specify whether a regular expression is sensitive to capitalization of letters.|
+
+A forward slash (/) in the expression is treated literally, rather than
+a delimiter. This way it is possible to save expressions containing a
+slash, without errors.
+
+::: noteimportant
+A custom regular expression name in Zabbix may
+contain commas, spaces, etc. In those cases where that may lead to
+misinterpretation when referencing (for example, a comma in the
+parameter of an item key) the whole reference may be put in quotes like
+this: *"\@My custom regexp for purpose1, purpose2"*.&lt;br&gt;
+Regular expression names must not be quoted in other locations (for
+example, in LLD rule properties).
+:::
+
+In the **Test** tab the regular expression and its subexpressions can be
+tested by providing a test string.
+
+![](../../assets/en/manual/regular_expressions/global_regexp_b.png)
+
+Results show the status of each subexpression and total custom
+expression status.
+
+Total custom expression status is defined as *Combined result*. If
+several sub expressions are defined Zabbix uses AND logical operator to
+calculate *Combined result*. It means that if at least one Result is
+False *Combined result* has also False status.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2ea2d961" xml:space="preserve">
+        <source>#### Default global regular expressions
+
+Zabbix comes with several global regular expression in its default
+dataset.
+
+|Name|Expression|Matches|
+|--|------|------|
+|*File systems for discovery*|`^(btrfs|ext2|ext3|ext4|jfs|reiser|xfs|ffs|ufs|jfs|jfs2|vxfs|hfs|refs|apfs|ntfs|fat32|zfs)$`|"btrfs" or "ext2" or "ext3" or "ext4" or "jfs" or "reiser" or "xfs" or "ffs" or "ufs" or "jfs" or "jfs2" or "vxfs" or "hfs" or "refs" or "apfs" or "ntfs" or "fat32" or "zfs"|
+|*Network interfaces for discovery*|`^Software Loopback Interface`|Strings starting with "Software Loopback Interface".|
+| |`^lo$`|"lo"|
+| |`^(In)?[Ll]oop[Bb]ack[0-9._]*$`|Strings that optionally start with "In", then have "L" or "l", then "oop", then "B" or "b", then "ack", which can be optionally followed by any number of digits, dots or underscores.|
+| |`^NULL[0-9.]*$`|Strings starting with "NULL" optionally followed by any number of digits or dots.|
+| |`^[Ll]o[0-9.]*$`|Strings starting with "Lo" or "lo" and optionally followed by any number of digits or dots.|
+| |`^[Ss]ystem$`|"System" or "system"|
+| |`^Nu[0-9.]*$`|Strings starting with "Nu" optionally followed by any number of digits or dots.|
+|*Storage devices for SNMP discovery*|`^(Physical memory|Virtual memory|Memory buffers|Cached memory|Swap space)$`|"Physical memory" or "Virtual memory" or "Memory buffers" or "Cached memory" or "Swap space"|
+|*Windows service names for discovery*|`^(MMCSS|gupdate|SysmonLog|clr_optimization_v2.0.50727_32|clr_optimization_v4.0.30319_32)$`|"MMCSS" or "gupdate" or "SysmonLog" or strings like "clr\_optimization\_v2.0.50727\_32" and "clr\_optimization\_v4.0.30319\_32" where instead of dots you can put any character except newline.|
+|*Windows service startup states for discovery*|`^(automatic|automatic delayed)$`|"automatic" or "automatic delayed"|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4c860844" xml:space="preserve">
+        <source>#### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eb858ac0" xml:space="preserve">
+        <source>##### Example 1
+
+Use of the following expression in low-level discovery to discover
+databases except a database with a specific name:
+
+    ^TESTDATABASE$
+
+![regexp\_expr\_2.png](../../assets/en/manual/regular_expressions/regexp_expr_2.png)
+
+Chosen *Expression type*: "Result is FALSE". Doesn't match name,
+containing string "*TESTDATABASE*".</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="be96a07d" xml:space="preserve">
+        <source>##### Example with an inline regex modifier
+
+Use of the following regular expression including an inline modifier
+(?i) to match the characters "error":
+
+    (?i)error
+
+![regexp\_expr\_3a.png](../../assets/en/manual/regular_expressions/regexp_expr_3a.png)
+
+Chosen *Expression type*: "Result is TRUE". Characters "error" are
+matched.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="489130e5" xml:space="preserve">
+        <source>##### Another example with an inline regex modifier
+
+Use of the following regular expression including multiple inline
+modifiers to match the characters after a specific line:
+
+    (?&lt;=match (?i)everything(?-i) after this line\n)(?sx).*# we add s modifier to allow . match newline characters
+
+![regexp\_expr\_4\_new.png](../../assets/en/manual/regular_expressions/regexp_expr_4_new.png)
+
+Chosen Expression type: "Result is TRUE". Characters after a specific
+line are matched.
+
+::: noteimportant
+ **g** modifier can't be specified in line. The
+list of available modifiers can be found in [pcresyntax man
+page](https://www.pcre.org/original/doc/html/pcresyntax.html#SEC16). For
+more information about PCRE syntax please refer to [PCRE HTML
+documentation](https://www.pcre.org/original/doc/html/pcrepattern.html).
+
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="56f9b2c2" xml:space="preserve">
+        <source>#### Regular expression support by location
+
+|Location|&lt;|Regular expression|Global regular expression|Multiline matching|Comments|
+|-|----------|---------|---------|---------|--------------------|
+|**[Agent items](/manual/config/items/itemtypes/zabbix_agent)**|&lt;|&lt;|&lt;|&lt;|&lt;|
+|&lt;|eventlog\[\]|Yes|Yes|Yes|`regexp`, `severity`, `source`, `eventid` parameters|
+|&lt;|eventlog.count\[\]|^|^|^|`regexp`, `severity`, `source`, `eventid` parameters|
+|^|log\[\]|^|^|^|`regexp` parameter|
+|^|log.count\[\]|^|^|^|^|
+|^|logrt\[\]|^|Yes/No|^|`regexp` parameter supports both, `file_regexp` parameter supports non-global expressions only|
+|^|logrt.count\[\]|^|^|^|^
+|^|proc.cpu.util\[\]|^|No|No|`cmdline` parameter|
+|^|proc.get\[\]|^|^|^|^|
+|^|proc.mem\[\]|^|^|^|^|
+|^|proc.num\[\]|^|^|^|^|
+|^|sensor\[\]|^|^|^|`device` and `sensor` parameters on Linux 2.4|
+|^|system.hw.macaddr\[\]|^|^|^|`interface` parameter|
+|^|system.sw.packages\[\]|^|^|^|`regexp` parameter|
+|^|system.sw.packages.get\[\]|^|^|^|`regexp` parameter|
+|^|vfs.dir.count\[\]|^|^|^|`regex_incl`, `regex_excl`, `regex_excl_dir` parameters|
+|^|vfs.dir.get\[\]|^|^|^|`regex_incl`, `regex_excl`, `regex_excl_dir` parameters|
+|^|vfs.dir.size\[\]|^|^|^|`regex_incl`, `regex_excl`, `regex_excl_dir` parameters|
+|^|vfs.file.regexp\[\]|^|^|Yes|`regexp` parameter|
+|^|vfs.file.regmatch\[\]|^|^|^|^|
+|^|web.page.regexp\[\]|^|^|^|^|
+|**[SNMP traps](/manual/config/items/itemtypes/snmptrap)**|&lt;|&lt;|&lt;|&lt;|&lt;|
+|&lt;|snmptrap\[\]|Yes|Yes|No|`regexp` parameter|
+|**[Item value preprocessing](/manual/config/items/item#item_value_preprocessing)**|&lt;|Yes|No|No|`pattern` parameter|
+|**[Functions for triggers/calculated items](/manual/appendix/functions)**|&lt;|&lt;|&lt;|&lt;|&lt;|
+|&lt;|count()|Yes|Yes|Yes|`pattern` parameter if `operator` parameter is *regexp* or *iregexp*|
+|&lt;|countunique()|Yes|Yes|^|^|
+|&lt;|find()|Yes|Yes|^|^|
+|^|logeventid()|Yes|Yes|No|`pattern` parameter|
+|^|logsource()|^|^|^|^|
+|**[Low-level discovery](/manual/discovery/low_level_discovery#discovery_rule_filter)**|&lt;|&lt;|&lt;|&lt;|&lt;|
+|&lt;|Filters|Yes|Yes|No|*Regular expression* field|
+|^|Overrides|Yes|No|^|In *matches*, *does not match* options for *Operation* conditions|
+|**[Action conditions](/manual/config/notifications/action/conditions)**|&lt;|Yes|No|No|In *matches*, *does not match* options for *Host name* and *Host metadata* autoregistration conditions|
+|**[Scripts](/manual/web_interface/frontend_sections/alerts/scripts)**|&lt;|Yes|Yes|No|*Input validation rule* field|
+|**[Web monitoring](/manual/web_monitoring#configuring_a_web_scenario)**|&lt;|Yes|No|Yes|*Variables* with a **regex:** prefix&lt;br&gt;*Required string* field|
+|**[User macro context](/manual/config/macros/user_macros#user_macro_context)**|&lt;|Yes|No|No|In macro context with a **regex:** prefix|
+|**[Macro functions](/manual/config/macros/macro_functions)**|&lt;|&lt;|&lt;|&lt;|&lt;|
+|&lt;|regsub()|Yes|No|No|`pattern` parameter|
+|^|iregsub()|^|^|^|^|
+|**[Icon mapping](/manual/web_interface/frontend_sections/administration/general#icon_mapping)**|&lt;|Yes|Yes|No|*Expression* field|
+|**[Value mapping](/manual/config/items/mapping#configuration)**|&lt;|Yes|No|No|*Value* field if mapping type is `regexp`|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/regular_expressions.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

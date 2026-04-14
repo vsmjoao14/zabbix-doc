@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/top_triggers.md">
+    <body>
+      <trans-unit id="heading" xml:space="preserve">
+        <source># 27 Top triggers</source>
+        <target># 27 Principais triggers</target>
+      </trans-unit>
+      <trans-unit id="overview" xml:space="preserve">
+        <source>#### Overview
+
+In the *Top triggers* widget, you can see the triggers with the highest number of problems.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/top_triggers.png){width="600"}
+
+The maximum number of triggers that can be shown is 1000 (100 before Zabbix 7.0.6). When viewing the widget on a dashboard, it is possible to select
+the time period for displaying the data.
+
+The information on top triggers is also available in the *Reports* → [*Top 100 triggers*](/manual/web_interface/frontend_sections/reports/triggers_top) menu section.</source>
+        <target>#### Visão geral
+
+No widget *Top triggers*, você pode ver os triggers com o maior número de problemas.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/top_triggers.png){width="600"}
+
+O número máximo de triggers que podem ser exibidos é 1000 (100 antes do Zabbix 7.0.6). Ao visualizar o widget em um dashboard, é possível selecionar
+o período de tempo para exibir os dados.
+
+As informações sobre os top triggers também estão disponíveis na seção de menu *Relatórios* → [*Top 100 triggers*](/manual/web_interface/frontend_sections/reports/triggers_top).</target>
+      </trans-unit>
+      <trans-unit id="config" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Top triggers* as widget type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/top_triggers_configuration.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups to display problems of in the widget.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;Specifying a parent host group implicitly selects all nested host groups.&lt;br&gt;Problems from these host groups will be displayed in the widget; if no host groups are entered, problems from all host groups will be displayed.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Select hosts to display problems of in the widget.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;If no hosts are entered, problems of all hosts will be displayed.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Problem*|You can view the triggers for particular problems only. For this, enter the string to be matched in the problem name.&lt;br&gt;Macros are not expanded.|
+|*Severity*|Mark trigger severities to filter triggers to be displayed in the widget.&lt;br&gt;If no severities are marked, all triggers will be displayed.|
+|*Problem tags*|Specify the tags of the problems to be displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the *Or* condition;&lt;br&gt;**Or** - enough if one condition is met.|
+|*Time period*|Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget (*Graph*, *Graph (classic)*, *Graph prototype*) as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*Trigger limit*|Set the number of triggers to be displayed. Possible value range: 1-1000 (1-100 before Zabbix 7.0.6).|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Top triggers* como tipo de widget:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/top_triggers_configuration.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Grupos de hosts*|Selecione os grupos de hosts para exibir problemas no widget.&lt;br&gt;Este campo é auto-completável, então ao começar a digitar o nome de um grupo será exibida uma lista suspensa de grupos correspondentes.&lt;br&gt;Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados.&lt;br&gt;Problemas desses grupos de hosts serão exibidos no widget; se nenhum grupo de hosts for inserido, problemas de todos os grupos de hosts serão exibidos.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Selecione os hosts para exibir problemas no widget.&lt;br&gt;Este campo é auto-completável, então ao começar a digitar o nome de um host será exibida uma lista suspensa de hosts correspondentes.&lt;br&gt;Se nenhum host for inserido, problemas de todos os hosts serão exibidos.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Problema*|Você pode visualizar os triggers para problemas específicos apenas. Para isso, insira a string a ser correspondida no nome do problema.&lt;br&gt;Macros não são expandidas.|
+|*Severidade*|Marque as severidades dos triggers para filtrar os triggers a serem exibidos no widget.&lt;br&gt;Se nenhuma severidade for marcada, todos os triggers serão exibidos.|
+|*Tags do problema*|Especifique as tags dos problemas a serem exibidos no widget.&lt;br&gt;É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;&lt;br&gt;Existem vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tags especificados;&lt;br&gt;**Diferente** - exclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição *Ou*;&lt;br&gt;**Ou** - basta que uma condição seja atendida.|
+|*Período de tempo*|Selecione a [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para o período de tempo:&lt;br&gt;**Dashboard** - define o seletor *Período de tempo* como fonte de dados;&lt;br&gt;**Widget** - define um widget compatível especificado no parâmetro *Widget* como fonte de dados;&lt;br&gt;**Personalizado** - define o período de tempo especificado nos parâmetros *De* e *Até* como fonte de dados; se definido, um ícone de relógio será exibido no canto superior direito do widget, indicando o tempo definido ao passar o mouse.|
+|*Widget*|Digite ou selecione um widget compatível (*Gráfico*, *Gráfico (clássico)*, *Protótipo de gráfico*) como fonte de dados para o período de tempo.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Widget".|
+|*De*|Digite ou selecione o início do período de tempo.&lt;br&gt;A [sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Até*|Digite ou selecione o final do período de tempo.&lt;br&gt;A [sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Limite de triggers*|Defina o número de triggers a serem exibidos. Faixa de valores possível: 1-1000 (1-100 antes do Zabbix 7.0.6).|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

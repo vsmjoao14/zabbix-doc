@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/value_cache.md">
+    <body>
+      <trans-unit id="23de852a" xml:space="preserve">
+        <source># 10 Value cache</source>
+        <target># 10 Cache de valores</target>
+      </trans-unit>
+      <trans-unit id="f73e0537" xml:space="preserve">
+        <source>#### Overview
+
+To make the calculation of trigger expressions, calculated items and
+some macros much faster, a value cache option is supported by the Zabbix
+server.
+
+This in-memory cache can be used for accessing historical data, instead
+of making direct SQL calls to the database. If historical values are not
+present in the cache, the missing values are requested from the database
+and the cache updated accordingly.</source>
+        <target>#### Visão geral
+
+Para tornar o cálculo de expressões de trigger, items calculados e algumas macros muito mais rápido, uma opção de cache de valores é suportada pelo Zabbix server.
+
+Este cache em memória pode ser usado para acessar dados históricos, em vez de fazer chamadas SQL diretas ao banco de dados. Se os valores históricos não estiverem presentes no cache, os valores ausentes são solicitados ao banco de dados e o cache é atualizado de acordo.</target>
+      </trans-unit>
+      <trans-unit id="3add2a5c" xml:space="preserve">
+        <source>Item values remain in value cache either until:
+
+-   the item is deleted (cached values are deleted after the next configuration sync);
+-   the item value is outside the time or count range specified in the trigger/calculated item expression
+    (cached value is removed when a new value is received);
+-   the time or count range specified in the trigger/calculated item expression is changed
+    so that less data is required for calculation (unnecessary cached values are removed after 24 hours).
+
+::: notetip
+Value cache status can be observed by using the server [runtime control](/manual/concepts/server#runtime-control) option
+`diaginfo` (or `diaginfo=valuecache`) and inspecting the section for value cache diagnostic information.
+This can be useful for determining misconfigured triggers or calculated items.
+:::</source>
+        <target>Os valores dos items permanecem no cache de valores até que:
+
+-   o item seja excluído (os valores em cache são excluídos após a próxima sincronização de configuração);
+-   o valor do item esteja fora do intervalo de tempo ou contagem especificado na expressão do trigger/item calculado
+    (o valor em cache é removido quando um novo valor é recebido);
+-   o intervalo de tempo ou contagem especificado na expressão do trigger/item calculado seja alterado
+    para que menos dados sejam necessários para o cálculo (valores em cache desnecessários são removidos após 24 horas).
+
+::: notetip
+O status do cache de valores pode ser observado usando a opção de [controle de tempo de execução](/manual/concepts/server#runtime-control) do server
+`diaginfo` (ou `diaginfo=valuecache`) e inspecionando a seção de informações de diagnóstico do cache de valores.
+Isso pode ser útil para determinar triggers ou items calculados mal configurados.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1fb59f91" xml:space="preserve">
+        <source>To enable the value cache functionality, an optional **ValueCacheSize**
+parameter is supported by the Zabbix server
+[configuration](/manual/appendix/config/zabbix_server) file.
+
+Two internal items are supported for monitoring the value cache:
+**zabbix\[vcache,buffer,&lt;mode&gt;\]** and
+**zabbix\[vcache,cache,&lt;parameter&gt;\]**. See more details with
+[internal items](/manual/config/items/itemtypes/internal).</source>
+        <target>Para habilitar a funcionalidade de cache de valores, um parâmetro opcional **ValueCacheSize**
+é suportado pelo arquivo de [configuração](/manual/appendix/config/zabbix_server) do Zabbix server.
+
+Dois itens internos são suportados para monitorar o cache de valores:
+**zabbix\[vcache,buffer,&lt;mode&gt;\]** e
+**zabbix\[vcache,cache,&lt;parameter&gt;\]**. Veja mais detalhes em
+[itens internos](/manual/config/items/itemtypes/internal).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

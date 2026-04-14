@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/history/object.md">
+    <body>
+      <trans-unit id="57ba3541" xml:space="preserve">
+        <source># History object
+
+The following objects are directly related to the `history` API.
+
+::: noteclassic
+History objects differ depending on the item's type of information.
+They are created by Zabbix server and cannot be modified via the API.
+:::</source>
+        <target># Objeto de histórico
+
+Os seguintes objetos estão diretamente relacionados à API `history`.
+
+::: noteclassic
+Os objetos de histórico diferem dependendo do tipo de informação do item.
+Eles são criados pelo Zabbix server e não podem ser modificados via API.
+:::</target>
+      </trans-unit>
+      <trans-unit id="399f1014" xml:space="preserve">
+        <source>### Float history
+
+The float history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|ns|integer|Nanoseconds when the value was received.|
+|value|float|Received value.|</source>
+        <target>### Histórico de ponto flutuante
+
+O objeto de histórico de ponto flutuante possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|value|float|Valor recebido.|</target>
+      </trans-unit>
+      <trans-unit id="3e505499" xml:space="preserve">
+        <source>### Integer history
+
+The integer history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|ns|integer|Nanoseconds when the value was received.|
+|value|integer|Received value.|</source>
+        <target>### Histórico de inteiros
+
+O objeto de histórico de inteiros possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|value|integer|Valor recebido.|</target>
+      </trans-unit>
+      <trans-unit id="11561120" xml:space="preserve">
+        <source>### String history
+
+The string history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|ns|integer|Nanoseconds when the value was received.|
+|value|string|Received value.|</source>
+        <target>### Histórico de string
+
+O objeto de histórico de string possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|value|string|Valor recebido.|</target>
+      </trans-unit>
+      <trans-unit id="8e4826ab" xml:space="preserve">
+        <source>### Text history
+
+The text history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|id|ID|ID of the history entry.|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|ns|integer|Nanoseconds when the value was received.|
+|value|text|Received value.|</source>
+        <target>### Histórico de texto
+
+O objeto de histórico de texto possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|id|ID|ID da entrada de histórico.|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|value|text|Valor recebido.|</target>
+      </trans-unit>
+      <trans-unit id="0df964c4" xml:space="preserve">
+        <source>### Log history
+
+The log history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|id|ID|ID of the history entry.|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|logeventid|integer|Windows event log entry ID.|
+|ns|integer|Nanoseconds when the value was received.|
+|severity|integer|Windows event log entry level.|
+|source|string|Windows event log entry source.|
+|timestamp|timestamp|Windows event log entry time.|
+|value|text|Received value.|</source>
+        <target>### Histórico de log
+
+O objeto de histórico de log possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|id|ID|ID da entrada do histórico.|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|logeventid|integer|ID da entrada do log de eventos do Windows.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|severity|integer|Nível da entrada do log de eventos do Windows.|
+|source|string|Fonte da entrada do log de eventos do Windows.|
+|timestamp|timestamp|Hora da entrada do log de eventos do Windows.|
+|value|text|Valor recebido.|</target>
+      </trans-unit>
+      <trans-unit id="d2a097c1" xml:space="preserve">
+        <source>### Binary history
+
+The binary history object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|clock|timestamp|Time when that value was received.|
+|itemid|ID|ID of the related item.|
+|ns|integer|Nanoseconds when the value was received.|
+|value|text|Received value.|</source>
+        <target>### Histórico binário
+
+O objeto de histórico binário possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|itemid|ID|ID do item relacionado.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|
+|value|text|Valor recebido.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

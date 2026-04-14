@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/httptest/create.md">
+    <body>
+      <trans-unit id="3c277f74" xml:space="preserve">
+        <source># httptest.create</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c4bddb28" xml:space="preserve">
+        <source>### Description
+
+`object httptest.create(object/array webScenarios)`
+
+This method allows to create new web scenarios.
+
+::: noteclassic
+Creating a web scenario will automatically create a set of
+[web monitoring items](/manual/web_monitoring/items).
+:::
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5bd5a38b" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Web scenarios to create.
+
+Additionally to the [standard web scenario
+properties](object#web-scenario), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|steps|array|[Scenario steps](/manual/api/reference/httptest/object#scenario-step).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|tags|array|[Web scenario tags](/manual/api/reference/httptest/object#web-scenario-tag).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0f4da548" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created web
+scenarios under the `httptestids` property. The order of the returned
+IDs matches the order of the passed web scenarios.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0b10bb11" xml:space="preserve">
+        <source>#### Creating a web scenario
+
+Create a web scenario to monitor the company home page. The scenario
+will have two steps, to check the home page and the "About" page and
+make sure they return the HTTP status code 200.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "httptest.create",
+    "params": {
+        "name": "Homepage check",
+        "hostid": "10085",
+        "steps": [
+            {
+                "name": "Homepage",
+                "url": "http://example.com",
+                "status_codes": "200",
+                "no": 1
+            },
+            {
+                "name": "Homepage / About",
+                "url": "http://example.com/about",
+                "status_codes": "200",
+                "no": 2
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "httptestids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e8ca015f" xml:space="preserve">
+        <source>### See also
+
+-   [Scenario step](object#scenario-step)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6b938292" xml:space="preserve">
+        <source>### Source
+
+CHttpTest::create() in *ui/include/classes/api/services/CHttpTest.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graph/object.md">
+    <body>
+      <trans-unit id="c0099aca" xml:space="preserve">
+        <source># Graph object
+
+The following objects are directly related to the `graph` API.</source>
+        <target># Objeto gráfico
+
+Os seguintes objetos estão diretamente relacionados à API `graph`.</target>
+      </trans-unit>
+      <trans-unit id="9849a58f" xml:space="preserve">
+        <source>### Graph
+
+The graph object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|graphid|ID|ID of the graph.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|height|integer|Height of the graph in pixels.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|name|string|Name of the graph.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|width|integer|Width of the graph in pixels.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|flags|integer|Origin of the graph.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* a plain graph;&lt;br&gt;4 - a discovered graph.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|graphtype|integer|Graph's layout type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* normal;&lt;br&gt;1 - stacked;&lt;br&gt;2 - pie;&lt;br&gt;3 - exploded.|
+|percent\_left|float|Left percentile.&lt;br&gt;&lt;br&gt;Default: 0.|
+|percent\_right|float|Right percentile.&lt;br&gt;&lt;br&gt;Default: 0.|
+|show\_3d|integer|Whether to show pie and exploded graphs in 3D.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* show in 2D;&lt;br&gt;1 - show in 3D.|
+|show\_legend|integer|Whether to show the legend on the graph.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - hide;&lt;br&gt;1 - *(default)* show.|
+|show\_work\_period|integer|Whether to show the working time on the graph.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - hide;&lt;br&gt;1 - *(default)* show.|
+|show\_triggers|integer|Whether to show the trigger line on the graph.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - hide;&lt;br&gt;1 - *(default)* show.|
+|templateid|ID|ID of the parent template graph.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|yaxismax|float|The fixed maximum value for the Y axis.&lt;br&gt;&lt;br&gt;Default: 100.|
+|yaxismin|float|The fixed minimum value for the Y axis.&lt;br&gt;&lt;br&gt;Default: 0.|
+|ymax\_itemid|ID|ID of the item that is used as the maximum value for the Y axis.&lt;br&gt;&lt;br&gt;If a user has no access to the specified item, the graph is rendered as if `ymax_type` is set to "calculated".|
+|ymax\_type|integer|Maximum value calculation method for the Y axis.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* calculated;&lt;br&gt;1 - fixed;&lt;br&gt;2 - item.|
+|ymin\_itemid|ID|ID of the item that is used as the minimum value for the Y axis.&lt;br&gt;&lt;br&gt;If a user has no access to the specified item, the graph is rendered as if `ymin_type` is set to "calculated".|
+|ymin\_type|integer|Minimum value calculation method for the Y axis.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* calculated;&lt;br&gt;1 - fixed;&lt;br&gt;2 - item.|
+|uuid|string|Universal unique identifier, used for linking imported graphs to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the graph belongs to a template|</source>
+        <target>### Gráfico
+
+O objeto gráfico possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|graphid|ID|ID do gráfico.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|height|integer|Altura do gráfico em pixels.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome do gráfico.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|width|integer|Largura do gráfico em pixels.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|flags|integer|Origem do gráfico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* um gráfico simples;&lt;br&gt;4 - um gráfico descoberto.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|graphtype|integer|Tipo de layout do gráfico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* normal;&lt;br&gt;1 - empilhado;&lt;br&gt;2 - pizza;&lt;br&gt;3 - pizza explodida.|
+|percent\_left|float|Percentil esquerdo.&lt;br&gt;&lt;br&gt;Padrão: 0.|
+|percent\_right|float|Percentil direito.&lt;br&gt;&lt;br&gt;Padrão: 0.|
+|show\_3d|integer|Se deve mostrar gráficos de pizza e pizza explodida em 3D.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* mostrar em 2D;&lt;br&gt;1 - mostrar em 3D.|
+|show\_legend|integer|Se deve mostrar a legenda no gráfico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - ocultar;&lt;br&gt;1 - *(padrão)* mostrar.|
+|show\_work\_period|integer|Se deve mostrar o período de trabalho no gráfico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - ocultar;&lt;br&gt;1 - *(padrão)* mostrar.|
+|show\_triggers|integer|Se deve mostrar a linha do trigger no gráfico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - ocultar;&lt;br&gt;1 - *(padrão)* mostrar.|
+|templateid|ID|ID do gráfico do template pai.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|yaxismax|float|O valor máximo fixo para o eixo Y.&lt;br&gt;&lt;br&gt;Padrão: 100.|
+|yaxismin|float|O valor mínimo fixo para o eixo Y.&lt;br&gt;&lt;br&gt;Padrão: 0.|
+|ymax\_itemid|ID|ID do item que é usado como valor máximo para o eixo Y.&lt;br&gt;&lt;br&gt;Se um usuário não tiver acesso ao item especificado, o gráfico será renderizado como se `ymax_type` estivesse definido como "calculado".|
+|ymax\_type|integer|Método de cálculo do valor máximo para o eixo Y.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* calculado;&lt;br&gt;1 - fixo;&lt;br&gt;2 - item.|
+|ymin\_itemid|ID|ID do item que é usado como valor mínimo para o eixo Y.&lt;br&gt;&lt;br&gt;Se um usuário não tiver acesso ao item especificado, o gráfico será renderizado como se `ymin_type` estivesse definido como "calculado".|
+|ymin\_type|integer|Método de cálculo do valor mínimo para o eixo Y.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* calculado;&lt;br&gt;1 - fixo;&lt;br&gt;2 - item.|
+|uuid|string|Identificador único universal, usado para vincular gráficos importados a já existentes. Gerado automaticamente, se não for fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se o gráfico pertencer a um template|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

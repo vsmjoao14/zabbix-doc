@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/host/massremove.md">
+    <body>
+      <trans-unit id="2a0a5084" xml:space="preserve">
+        <source># host.massremove</source>
+        <target>## host.massremove</target>
+      </trans-unit>
+      <trans-unit id="9c943195" xml:space="preserve">
+        <source>### Description
+
+`object host.massremove(object parameters)`
+
+This method allows to remove related objects from multiple hosts.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object host.massremove(object parameters)`
+
+Este método permite remover objetos relacionados de vários hosts.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="689d39a3" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the hosts to update and the
+objects that should be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hostids|ID/array|IDs of the hosts to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|groupids|ID/array|IDs of the [host groups](/manual/api/reference/hostgroup/object) to remove the given hosts from.|
+|interfaces|object/array|[Host interfaces](/manual/api/reference/hostinterface/object) to remove from the given hosts.&lt;br&gt;&lt;br&gt;The host interface object must have only the `ip`, `dns` and `port` properties defined.|
+|macros|string/array|[User macros](/manual/api/reference/usermacro/object) to delete from the given hosts.|
+|templateids|ID/array|IDs of the [templates](/manual/api/reference/template/object) to unlink from the given hosts.|
+|templateids\_clear|ID/array|IDs of the [templates](/manual/api/reference/template/object) to unlink and clear from the given hosts.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos hosts a serem atualizados e os
+objetos que devem ser removidos.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hostids|ID/array|IDs dos hosts a serem atualizados.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|groupids|ID/array|IDs dos [grupos de hosts](/manual/api/reference/hostgroup/object) dos quais os hosts fornecidos serão removidos.|
+|interfaces|object/array|[Interfaces de host](/manual/api/reference/hostinterface/object) a serem removidas dos hosts fornecidos.&lt;br&gt;&lt;br&gt;O objeto de interface de host deve ter apenas as propriedades `ip`, `dns` e `port` definidas.|
+|macros|string/array|[Macros de usuário](/manual/api/reference/usermacro/object) a serem excluídas dos hosts fornecidos.|
+|templateids|ID/array|IDs dos [templates](/manual/api/reference/template/object) a serem desvinculados dos hosts fornecidos.|
+|templateids\_clear|ID/array|IDs dos [templates](/manual/api/reference/template/object) a serem desvinculados e limpos dos hosts fornecidos.|</target>
+      </trans-unit>
+      <trans-unit id="d166b99b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated hosts
+under the `hostids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos hosts atualizados
+sob a propriedade `hostids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="8c635a7b" xml:space="preserve">
+        <source>#### Unlinking templates
+
+Unlink a template from two hosts and delete all of the templated
+entities.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.massremove",
+    "params": {
+        "hostids": ["69665", "69666"],
+        "templateids_clear": "325"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "69665",
+            "69666"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Desvinculando templates
+
+Desvincule um template de dois hosts e exclua todas as entidades do template.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.massremove",
+    "params": {
+        "hostids": ["69665", "69666"],
+        "templateids_clear": "325"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "69665",
+            "69666"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="abd9a8d3" xml:space="preserve">
+        <source>### See also
+
+-   [host.update](update)
+-   [User
+    macro](/manual/api/reference/usermacro/object#hosttemplate-level-macro)
+-   [Host
+    interface](/manual/api/reference/hostinterface/object#host-interface)</source>
+        <target>### Veja também
+
+-   [host.update](update)
+-   [Macro de usuário](/manual/api/reference/usermacro/object#hosttemplate-level-macro)
+-   [Interface de host](/manual/api/reference/hostinterface/object#host-interface)</target>
+      </trans-unit>
+      <trans-unit id="bda21fe6" xml:space="preserve">
+        <source>### Source
+
+CHost::massRemove() in *ui/include/classes/api/services/CHost.php*.</source>
+        <target>### Fonte
+
+CHost::massRemove() em *ui/include/classes/api/services/CHost.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

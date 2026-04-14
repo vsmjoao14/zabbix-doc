@@ -1,0 +1,509 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/auto_registration.md">
+    <body>
+      <trans-unit id="1c2455b7" xml:space="preserve">
+        <source># 2 Active agent autoregistration</source>
+        <target># 2 Registro automático de agente ativo</target>
+      </trans-unit>
+      <trans-unit id="81edbbe2" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to allow active Zabbix agent autoregistration, after which the server can start monitoring them.
+This way new hosts can be added for monitoring without configuring them manually on the server.
+
+Autoregistration can happen when a previously unknown active agent asks for checks.
+
+The feature might be very handy for automatic monitoring of new Cloud nodes.
+As soon as you have a new node in the Cloud Zabbix will automatically start the collection of performance and availability data of the host.
+
+Active agent autoregistration also supports the monitoring of added hosts with passive checks.
+When the active agent asks for checks, providing it has the [`ListenIP`](/manual/appendix/config/zabbix_agentd?hl=ListenIP#listenip) or [`ListenPort`](/manual/appendix/config/zabbix_agentd?hl=ListenIP#listenport) configuration parameters defined in the configuration file, these are sent along to the server.
+If multiple IP addresses are specified, the first one is sent to the server.
+
+Server, when adding the new autoregistered host, uses the received IP address and port to configure the agent.
+If no IP address value is received, the one used for the incoming connection is used.
+If no port value is received, 10050 is used.
+
+It is possible to specify that the host should be autoregistered with a [DNS name](#using_dns_as_default_interface) as the default agent interface.
+
+Autoregistration is rerun:
+
+-   if host [metadata](#using_host_metadata) information changes:
+    -   due to HostMetadata changed and agent restarted
+    -   due to value returned by HostMetadataItem changed
+-   for manually created hosts with metadata missing
+-   if a host is manually changed to be monitored by another Zabbix proxy
+-   if autoregistration for the same host comes from a new Zabbix proxy
+
+The active agent autoregistration heartbeat for Zabbix server and Zabbix proxy is 120 seconds.
+So in case a discovered host is deleted, the autoregistration will be rerun in 120 seconds.</source>
+        <target>#### Visão geral
+
+É possível permitir a autorregistro de agent ativos do Zabbix, após o qual o server pode começar a monitorá-los.
+Dessa forma, novos hosts podem ser adicionados para monitoramento sem configurá-los manualmente no server.
+
+O autorregistro pode ocorrer quando um agent ativo, até então desconhecido, solicita verificações.
+
+Esse recurso pode ser muito útil para o monitoramento automático de novos nós em Cloud.
+Assim que você tiver um novo nó na Cloud, o Zabbix começará automaticamente a coleta de dados de desempenho e disponibilidade do host.
+
+O autorregistro de agent ativo também suporta o monitoramento de hosts adicionados com verificações passivas.
+Quando o agent ativo solicita verificações, desde que os parâmetros de configuração [`ListenIP`](/manual/appendix/config/zabbix_agentd?hl=ListenIP#listenip) ou [`ListenPort`](/manual/appendix/config/zabbix_agentd?hl=ListenIP#listenport) estejam definidos no arquivo de configuração, eles são enviados ao server.
+Se vários endereços IP forem especificados, o primeiro é enviado ao server.
+
+O server, ao adicionar o novo host autorregistrado, usa o endereço IP e a porta recebidos para configurar o agent.
+Se nenhum valor de endereço IP for recebido, será usado o endereço da conexão recebida.
+Se nenhum valor de porta for recebido, será usada a porta 10050.
+
+É possível especificar que o host deve ser autorregistrado com um [nome DNS](#using_dns_as_default_interface) como interface padrão do agent.
+
+O autorregistro é reexecutado:
+
+-   se as informações de [metadados](#using_host_metadata) do host forem alteradas:
+    -   devido à alteração do HostMetadata e reinicialização do agent
+    -   devido à alteração do valor retornado por HostMetadataItem
+-   para hosts criados manualmente sem metadados
+-   se um host for alterado manualmente para ser monitorado por outro proxy do Zabbix
+-   se o autorregistro para o mesmo host vier de um novo proxy do Zabbix
+
+O intervalo de heartbeat do autorregistro de agent ativo para o Zabbix server e o Zabbix proxy é de 120 segundos.
+Portanto, caso um host descoberto seja excluído, o autorregistro será reexecutado em 120 segundos.</target>
+      </trans-unit>
+      <trans-unit id="5d32b87c" xml:space="preserve">
+        <source>#### Configuration</source>
+        <target>#### Configuração</target>
+      </trans-unit>
+      <trans-unit id="bf3762f0" xml:space="preserve">
+        <source>##### Specify server
+
+Make sure you have the Zabbix server identified in the agent [configuration file](/manual/appendix/config/zabbix_agentd) - `zabbix_agentd.conf`:
+
+```ini
+ServerActive=10.0.0.1
+```
+
+Unless you specifically define a *Hostname* in `zabbix_agentd.conf`, the system hostname of agent location will be used by server for naming the host.
+The system hostname in Linux can be obtained by running the `hostname` command.
+
+If *Hostname* is defined in Zabbix agent configuration as a comma-delimited list of hosts, hosts will be created for all listed hostnames.
+
+Restart the agent after making any changes to the configuration file.</source>
+        <target>##### Especificar o servidor
+
+Certifique-se de que o Zabbix server está identificado no [arquivo de configuração](/manual/appendix/config/zabbix_agentd) do agent - `zabbix_agentd.conf`:
+
+```ini
+ServerActive=10.0.0.1
+```
+
+A menos que você defina especificamente um *Hostname* em `zabbix_agentd.conf`, o nome do host do sistema onde o agent está localizado será usado pelo server para nomear o host.
+O nome do host do sistema no Linux pode ser obtido executando o comando `hostname`.
+
+Se *Hostname* for definido na configuração do Zabbix agent como uma lista de hosts separada por vírgulas, hosts serão criados para todos os nomes de host listados.
+
+Reinicie o agent após fazer qualquer alteração no arquivo de configuração.</target>
+      </trans-unit>
+      <trans-unit id="7b103292" xml:space="preserve">
+        <source>##### Action for active agent autoregistration
+
+When server receives an autoregistration request from an agent it calls an [action](/manual/config/notifications/action).
+An action of event source "Autoregistration" must be configured for agent autoregistration.
+
+::: noteclassic
+Setting up [network discovery](network_discovery) is not required to have active agents autoregister.
+:::
+
+In the Zabbix frontend, go to *Alerts → Actions*, select *Autoregistration actions* and click on *Create action*:
+
+-   In the Action tab, give your action a name
+-   Optionally specify [conditions](/manual/config/notifications/action/conditions#autoregistration_actions).
+You can do a substring match or regular expression match in the conditions for host name/host metadata.
+If you are going to use the "Host metadata" condition, see the next section.
+-   In the Operations tab, add relevant operations, such as - 'Add host', 'Add to host group' (for example, *Discovered hosts*), 'Link templates', etc.
+
+::: notetip
+If the hosts that will be autoregistering are likely to be supported for active monitoring only (such as hosts that are firewalled from your Zabbix server) then you might want to create a specific template like *Template\_Linux-active* to link to.
+:::
+
+Created hosts are added to the *Discovered hosts* group (by default, configurable in *Administration* &gt; *General* &gt; *[Other](/manual/web_interface/frontend_sections/administration/general#other_parameters)*).
+If you wish hosts to be added to another group, add a *Remove from host group* operation (specifying "Discovered hosts") and also add an *Add to host group* operation (specifying another host group), because a host must belong to a host group.</source>
+        <target>##### Ação para autoregistro de agent ativo
+
+Quando o server recebe uma solicitação de autoregistro de um agent, ele chama uma [ação](/manual/config/notifications/action).
+Uma ação com fonte de evento "Autoregistration" deve ser configurada para o autoregistro de agent.
+
+::: noteclassic
+Configurar a [descoberta de rede](network_discovery) não é necessário para que agents ativos se autoregistrem.
+:::
+
+No frontend do Zabbix, vá para *Alertas → Ações*, selecione *Ações de autoregistro* e clique em *Criar ação*:
+
+-   Na aba Ação, dê um nome para sua ação
+-   Opcionalmente, especifique as [condições](/manual/config/notifications/action/conditions#autoregistration_actions).
+Você pode fazer uma correspondência de substring ou expressão regular nas condições para nome do host/metadados do host.
+Se você for usar a condição "Host metadata", veja a próxima seção.
+-   Na aba Operações, adicione as operações relevantes, como - 'Adicionar host', 'Adicionar ao grupo de hosts' (por exemplo, *Discovered hosts*), 'Vincular templates', etc.
+
+::: notetip
+Se os hosts que irão se autoregistrar provavelmente serão suportados apenas para monitoramento ativo (como hosts que estão protegidos por firewall do seu Zabbix server), talvez você queira criar um template específico como *Template\_Linux-active* para vincular.
+:::
+
+Os hosts criados são adicionados ao grupo *Discovered hosts* (por padrão, configurável em *Administração* &gt; *Geral* &gt; *[Outros](/manual/web_interface/frontend_sections/administration/general#other_parameters)*).
+Se você deseja que os hosts sejam adicionados a outro grupo, adicione uma operação *Remover do grupo de hosts* (especificando "Discovered hosts") e também adicione uma operação *Adicionar ao grupo de hosts* (especificando outro grupo de hosts), porque um host deve pertencer a um grupo de hosts.</target>
+      </trans-unit>
+      <trans-unit id="66cac4ef" xml:space="preserve">
+        <source>#### Secure autoregistration
+
+A secure way of autoregistration is possible by configuring PSK-based authentication with encrypted connections.
+
+The level of encryption is configured globally in *Administration* &gt;
+*General* &gt; *[Autoregistration](/manual/web_interface/frontend_sections/administration/general#autoregistration)*.
+It is possible to select no encryption, TLS encryption with PSK authentication or both (so that some hosts may register without encryption while others through encryption).
+
+Authentication by PSK is verified by Zabbix server before adding a host.
+If successful, the host is added and *[Connections from/to host](/manual/config/hosts/host#encryption)* are set to 'PSK' only with identity/pre-shared key the same as in the global autoregistration setting.
+
+::: noteimportant
+To ensure security of autoregistration on installations using proxies, encryption between Zabbix server and proxy should be enabled.
+:::</source>
+        <target>#### Autoregistro seguro
+
+Uma forma segura de autoregistro é possível configurando a autenticação baseada em PSK com conexões criptografadas.
+
+O nível de criptografia é configurado globalmente em *Administração* &gt;
+*Geral* &gt; *[Autoregistro](/manual/web_interface/frontend_sections/administration/general#autoregistration)*.
+É possível selecionar sem criptografia, criptografia TLS com autenticação PSK ou ambos (de modo que alguns hosts possam se registrar sem criptografia enquanto outros através de criptografia).
+
+A autenticação por PSK é verificada pelo Zabbix server antes de adicionar um host.
+Se for bem-sucedido, o host é adicionado e as *[Conexões de/para o host](/manual/config/hosts/host#encryption)* são definidas apenas como 'PSK' com identidade/chave pré-compartilhada igual à configuração global de autoregistro.
+
+::: noteimportant
+Para garantir a segurança do autoregistro em instalações que usam proxies, a criptografia entre o Zabbix server e o proxy deve ser ativada.
+:::</target>
+      </trans-unit>
+      <trans-unit id="9c275675" xml:space="preserve">
+        <source>#### Using DNS as default interface
+
+HostInterface and HostInterfaceItem [configuration parameters](/manual/appendix/config/zabbix_agentd) allow to specify a custom value for the host interface during autoregistration.
+
+More specifically, they are useful if the host should be autoregistered with a DNS name as the default agent interface rather than its IP address.
+In that case the DNS name should be specified or returned as the value of either HostInterface or HostInterfaceItem parameters.
+If the value of one of these parameters changes—for example, from an IP address to a DNS name or vice versa—the default interface of the autoregistered host will be updated accordingly.
+This update is applied to the existing host, not by creating a new one.
+To send the new value, the agent must be restarted so that it re-initiates the autoregistration process.
+
+::: noteclassic
+If HostInterface or HostInterfaceItem parameters are not configured, the listen\_dns parameter is used instead.
+This value is determined by performing a reverse DNS lookup of the agent's IP address.
+If reverse DNS is not properly configured or returns an invalid name, it may result in incorrect or failed autoregistration due to an invalid interface value.
+:::</source>
+        <target>#### Usando DNS como interface padrão
+
+Os parâmetros de configuração HostInterface e HostInterfaceItem [parâmetros de configuração](/manual/appendix/config/zabbix_agentd) permitem especificar um valor personalizado para a interface do host durante a autorregistro.
+
+Mais especificamente, eles são úteis se o host deve ser autorregistrado com um nome DNS como a interface agent padrão em vez de seu endereço IP.
+Nesse caso, o nome DNS deve ser especificado ou retornado como o valor dos parâmetros HostInterface ou HostInterfaceItem.
+Se o valor de um desses parâmetros mudar — por exemplo, de um endereço IP para um nome DNS ou vice-versa — a interface padrão do host autorregistrado será atualizada de acordo.
+Essa atualização é aplicada ao host existente, não criando um novo.
+Para enviar o novo valor, o agent deve ser reiniciado para que ele reinicie o processo de autorregistro.
+
+::: noteclassic
+Se os parâmetros HostInterface ou HostInterfaceItem não estiverem configurados, o parâmetro listen\_dns será usado.
+Esse valor é determinado realizando uma pesquisa reversa de DNS do endereço IP do agent.
+Se o DNS reverso não estiver devidamente configurado ou retornar um nome inválido, isso pode resultar em autorregistro incorreto ou com falha devido a um valor de interface inválido.
+:::</target>
+      </trans-unit>
+      <trans-unit id="af247ed6" xml:space="preserve">
+        <source>#### Using host metadata
+
+When agent is sending an autoregistration request to the server it sends its hostname.
+In some cases (for example, Amazon cloud nodes) a hostname is not enough for Zabbix server to differentiate discovered hosts.
+Host metadata can be optionally used to send other information from an agent to the server.
+
+Host metadata is configured in the agent [configuration file](/manual/appendix/config/zabbix_agentd) - `zabbix_agentd.conf`.
+There are 2 ways of specifying host metadata in the configuration file:
+
+```ini
+HostMetadata
+HostMetadataItem
+```
+
+See the description of the options in the link above.
+
+The HostMetadataItem parameter may return up to 65535 UTF-8 code points.
+A longer value will be truncated.
+
+Note that on MySQL, the effective maximum length in characters will be less if the returned value contains multibyte characters.
+For example, a value containing 3-byte characters only will be limited to 21844 characters in total, while a value containing 4-byte characters only will be limited to 16383 symbols.
+
+::: noteimportant
+An autoregistration attempt happens every time an active agent sends a request to refresh active checks to the server.
+The delay between requests is specified in the [RefreshActiveChecks](/manual/appendix/config/zabbix_agentd) parameter of the agent.
+The first request is sent immediately after the agent is restarted.
+:::</source>
+        <target>#### Usando metadados do host
+
+Quando o agent envia uma solicitação de autorregistro para o server, ele envia seu hostname.
+Em alguns casos (por exemplo, nós da nuvem Amazon) um hostname não é suficiente para o Zabbix server diferenciar os hosts descobertos.
+Os metadados do host podem ser usados opcionalmente para enviar outras informações de um agent para o server.
+
+Os metadados do host são configurados no [arquivo de configuração](/manual/appendix/config/zabbix_agentd) do agent - `zabbix_agentd.conf`.
+Existem 2 maneiras de especificar os metadados do host no arquivo de configuração:
+
+```ini
+HostMetadata
+HostMetadataItem
+```
+
+Veja a descrição das opções no link acima.
+
+O parâmetro HostMetadataItem pode retornar até 65535 pontos de código UTF-8.
+Um valor mais longo será truncado.
+
+Observe que, no MySQL, o comprimento máximo efetivo em caracteres será menor se o valor retornado contiver caracteres multibyte.
+Por exemplo, um valor contendo apenas caracteres de 3 bytes será limitado a 21844 caracteres no total, enquanto um valor contendo apenas caracteres de 4 bytes será limitado a 16383 símbolos.
+
+::: noteimportant
+Uma tentativa de autorregistro ocorre toda vez que um agent ativo envia uma solicitação para atualizar as verificações ativas para o server.
+O atraso entre as solicitações é especificado no parâmetro [RefreshActiveChecks](/manual/appendix/config/zabbix_agentd) do agent.
+A primeira solicitação é enviada imediatamente após o agent ser reiniciado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e2de662b" xml:space="preserve">
+        <source>#### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="070aaeb4" xml:space="preserve">
+        <source>##### Autoregistration by OS using HostMetadata
+
+Say you would like the hosts to be autoregistered by the Zabbix server.
+You have active Zabbix agents (see "Configuration" section above) on your network.
+There are Windows hosts and Linux hosts on your network and you have "Linux by Zabbix agent" and "Windows by Zabbix agent" templates available in your Zabbix frontend.
+So at host registration, you would like the appropriate Linux/Windows template to be applied to the host being registered.
+By default, only the hostname is sent to the server at autoregistration, which might not be enough.
+In order to make sure the proper template is applied to the host you should use host metadata.</source>
+        <target>##### Autoregistro por SO usando HostMetadata
+
+Suponha que você queira que os hosts sejam registrados automaticamente pelo servidor Zabbix.
+Você possui agents Zabbix ativos (consulte a seção "Configuração" acima) em sua rede.
+Existem hosts Windows e hosts Linux em sua rede e você tem os templates "Linux by Zabbix agent" e "Windows by Zabbix agent" disponíveis em seu frontend Zabbix.
+Portanto, no registro do host, você gostaria que o template Linux/Windows apropriado fosse aplicado ao host que está sendo registrado.
+Por padrão, apenas o nome do host é enviado ao servidor no autoregistro, o que pode não ser suficiente.
+Para garantir que o template correto seja aplicado ao host, você deve usar a metadados do host.</target>
+      </trans-unit>
+      <trans-unit id="9543f562" xml:space="preserve">
+        <source>**Frontend configuration**
+
+The first thing to do is to configure the frontend.
+Create 2 actions.
+The first action:
+
+-   Name: Linux host autoregistration
+-   Conditions: Host metadata contains *Linux*
+-   Operations: Link templates: Linux by Zabbix agent
+
+::: noteclassic
+You can skip an "Add host" operation in this case.
+Linking a template to a host requires adding the host first so the server will do that automatically.
+:::
+
+The second action:
+
+-   Name: Windows host autoregistration
+-   Conditions: Host metadata contains *Windows*
+-   Operations: Link templates: Windows by Zabbix agent</source>
+        <target>**Configuração do frontend**
+
+A primeira coisa a fazer é configurar o frontend.
+Crie 2 ações.
+A primeira ação:
+
+-   Nome: Autoregistro de host Linux
+-   Condições: Metadados do host contém *Linux*
+-   Operações: Vincular templates: Linux por Zabbix agent
+
+::: noteclassic
+Você pode pular a operação "Adicionar host" neste caso.
+Vincular um template a um host requer adicionar o host primeiro, então o server fará isso automaticamente.
+:::
+
+A segunda ação:
+
+-   Nome: Autoregistro de host Windows
+-   Condições: Metadados do host contém *Windows*
+-   Operações: Vincular templates: Windows por Zabbix agent</target>
+      </trans-unit>
+      <trans-unit id="110dbc2b" xml:space="preserve">
+        <source>**Agent configuration**
+
+Now you need to configure the agents.
+Add the next line to the agent configuration files:
+
+```ini
+HostMetadataItem=system.uname
+```
+
+This way you make sure host metadata will contain "Linux" or "Windows" depending on the host an agent is running on.
+An example of host metadata in this case:
+
+```default
+Linux: Linux server3 3.2.0-4-686-pae #1 SMP Debian 3.2.41-2 i686 GNU/Linux
+Windows: Windows WIN-0PXGGSTYNHO 6.0.6001 Windows Server 2008 Service Pack 1 Intel IA-32
+```
+
+Do not forget to restart the agent after making any changes to the configuration file.</source>
+        <target>**Configuração do agent**
+
+Agora você precisa configurar os agents.
+Adicione a seguinte linha aos arquivos de configuração do agent:
+
+```ini
+HostMetadataItem=system.uname
+```
+
+Dessa forma, você garante que os metadados do host conterão "Linux" ou "Windows", dependendo do host em que o agent está sendo executado.
+Um exemplo de metadados do host neste caso:
+
+```default
+Linux: Linux server3 3.2.0-4-686-pae #1 SMP Debian 3.2.41-2 i686 GNU/Linux
+Windows: Windows WIN-0PXGGSTYNHO 6.0.6001 Windows Server 2008 Service Pack 1 Intel IA-32
+```
+
+Não se esqueça de reiniciar o agent após fazer qualquer alteração no arquivo de configuração.</target>
+      </trans-unit>
+      <trans-unit id="85f695d6" xml:space="preserve">
+        <source>##### Using HostMetadata to control autoregistration and templates</source>
+        <target>##### Usando HostMetadata para controlar o registro automático e os templates</target>
+      </trans-unit>
+      <trans-unit id="c5ffa817" xml:space="preserve">
+        <source>***Step 1 - Protect registration with HostMetadata***
+
+Using host metadata to allow some basic protection against unwanted hosts registering.</source>
+        <target>***Etapa 1 - Proteger o registro com HostMetadata***
+
+Usando metadados do host para permitir alguma proteção básica contra o registro de hosts indesejados.</target>
+      </trans-unit>
+      <trans-unit id="c9e24581" xml:space="preserve">
+        <source>**Frontend configuration**
+
+Create an action in the frontend, using some hard-to-guess secret code to disallow unwanted hosts:
+
+-   Name: Autoregistration action Linux
+-   Conditions:
+    - Type of calculation: AND
+    - Condition (A): Host metadata contains //Linux//
+    - Condition (B): Host metadata contains //21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae//
+-   Operations: 
+    - Send message to users: Admin via all media
+    - Add to host groups: Linux servers
+    - Link templates: Linux by Zabbix agent
+
+Please note that this method alone does not provide strong protection because data is transmitted in plain text.
+Configuration cache reload is required for changes to have an immediate effect.</source>
+        <target>**Configuração do frontend**
+
+Crie uma ação no frontend, usando algum código secreto difícil de adivinhar para impedir hosts indesejados:
+
+-   Nome: Ação de autorregistro Linux
+-   Condições:
+    - Tipo de cálculo: AND
+    - Condição (A): Metadados do host contém //Linux//
+    - Condição (B): Metadados do host contém //21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae//
+-   Operações: 
+    - Enviar mensagem para usuários: Admin via todos os meios
+    - Adicionar aos grupos de hosts: Servidores Linux
+    - Associar templates: Linux pelo agent Zabbix
+
+Observe que este método sozinho não fornece proteção forte porque os dados são transmitidos em texto simples.
+É necessário recarregar o cache de configuração para que as alterações tenham efeito imediato.</target>
+      </trans-unit>
+      <trans-unit id="9fca761d" xml:space="preserve">
+        <source>**Agent configuration**
+
+Add the next line to the agent configuration file:
+
+```ini
+HostMetadata=Linux    21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+```
+
+where "Linux" is a platform, and the rest of the string is the hard-to-guess secret text.
+
+Do not forget to restart the agent after making any changes to the configuration file.</source>
+        <target>**Configuração do agent**
+
+Adicione a seguinte linha ao arquivo de configuração do agent:
+
+```ini
+HostMetadata=Linux    21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+```
+
+onde "Linux" é uma plataforma e o restante da string é o texto secreto difícil de adivinhar.
+
+Não se esqueça de reiniciar o agent após fazer qualquer alteração no arquivo de configuração.</target>
+      </trans-unit>
+      <trans-unit id="c93c8a99" xml:space="preserve">
+        <source>***Step 2 - Add template to registered host***
+
+It is possible to add additional templates for an already registered host.
+In this case the MySQL by Zabbix agent template will be linked only to hosts whose HostMetadata contains the token `MySQL`.</source>
+        <target>***Etapa 2 - Adicionar template ao host registrado***
+
+É possível adicionar templates adicionais para um host já registrado.
+Neste caso, o template MySQL by Zabbix agent será vinculado apenas aos hosts cujo HostMetadata contenha o token `MySQL`.</target>
+      </trans-unit>
+      <trans-unit id="6eb51339" xml:space="preserve">
+        <source>**Frontend configuration**
+
+Update the action in the frontend:
+
+-   Name: Autoregistration action Linux
+-   Conditions:
+    - Type of calculation: AND
+    - Condition (A): Host metadata contains Linux
+    - Condition (B): Host metadata contains 21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+    - Condition (C): Host metadata contains MySQL
+-   Operations:
+    - Send message to users: Admin via all media
+    - Add to host groups: Linux servers
+    - Link templates: Linux by Zabbix agent
+    - Link templates: MySQL by Zabbix Agent</source>
+        <target>**Configuração do frontend**
+
+Atualize a ação no frontend:
+
+-   Nome: Autoregistration action Linux
+-   Condições:
+    - Tipo de cálculo: AND
+    - Condição (A): Host metadata contém Linux
+    - Condição (B): Host metadata contém 21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+    - Condição (C): Host metadata contém MySQL
+-   Operações:
+    - Enviar mensagem para usuários: Admin via todos os meios
+    - Adicionar aos grupos de hosts: Linux servers
+    - Associar templates: Linux by Zabbix agent
+    - Associar templates: MySQL by Zabbix Agent</target>
+      </trans-unit>
+      <trans-unit id="15c86816" xml:space="preserve">
+        <source>**Agent configuration**
+
+Update the next line in the agent configuration file:
+
+```ini
+HostMetadata=MySQL on Linux 21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+```
+
+Do not forget to restart the agent after making any changes to the configuration file.</source>
+        <target>**Configuração do agent**
+
+Atualize a seguinte linha no arquivo de configuração do agent:
+
+```ini
+HostMetadata=MySQL on Linux 21df83bf21bf0be663090bb8d4128558ab9b95fba66a6dbf834f8b91ae5e08ae
+```
+
+Não se esqueça de reiniciar o agent após fazer qualquer alteração no arquivo de configuração.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

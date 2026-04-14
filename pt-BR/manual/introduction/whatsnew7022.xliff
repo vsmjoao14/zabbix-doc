@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/whatsnew7022.md">
+    <body>
+      <trans-unit id="08919cab" xml:space="preserve">
+        <source># 27 What's new in Zabbix 7.0.22
+
+See [breaking changes](/manual/installation/upgrade_notes_7022#breaking-changes) for this version.</source>
+        <target># 27 Novidades do Zabbix 7.0.22
+
+Veja as [alterações incompatíveis](/manual/installation/upgrade_notes_7022#breaking-changes) para esta versão.</target>
+      </trans-unit>
+      <trans-unit id="5043ac55" xml:space="preserve">
+        <source>#### TimescaleDB 2.23 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.23.X.</source>
+        <target>#### Suporte ao TimescaleDB 2.23
+
+A [versão suportada](/manual/installation/requirements#third-party-external-surrounding-software) máxima para o TimescaleDB agora é 2.23.X.</target>
+      </trans-unit>
+      <trans-unit id="7c6a6734" xml:space="preserve">
+        <source>#### MySQL 9.5 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MySQL is now 9.5.X.</source>
+        <target>#### Suporte ao MySQL 9.5
+
+A [versão máxima suportada](/manual/installation/requirements#third-party-external-surrounding-software) para o MySQL agora é 9.5.X.</target>
+      </trans-unit>
+      <trans-unit id="6c32eb93" xml:space="preserve">
+        <source>#### Expanded command-line parameters for agent MSI installer packages
+
+Zabbix agent MSI installer packages (for both Zabbix agent and Zabbix agent 2) now support the following parameters when performing an [installation from the command line](/manual/installation/install_from_packages/win_msi#installation-from-command-line):
+
+-   `HOSTNAMEITEM` - specifies the Zabbix agent item used to obtain the host name
+-   `UNSAFEUSERPARAMETERS` - allows all characters (e.g., \ ' " ` * ?) to be passed in arguments to user-defined parameters
+-   `STARTAGENTS` - specifies the number of pre-forked `zabbix_agentd` instances that process passive checks
+-   `DONOTSTART` - prevents the MSI installer from starting the Zabbix agent service
+-   `SOURCEIP` - specifies the source IP address for outgoing connections to the Zabbix server/proxy, or for connections made when executing certain items (e.g., `web.page.get`, `net.tcp.port`)</source>
+        <target>#### Parâmetros de linha de comando expandidos para pacotes de instalação MSI do agent
+
+Os pacotes de instalação MSI do agent Zabbix (tanto para o agent Zabbix quanto para o agent Zabbix 2) agora suportam os seguintes parâmetros ao realizar uma [instalação a partir da linha de comando](/manual/installation/install_from_packages/win_msi#installation-from-command-line):
+
+-   `HOSTNAMEITEM` - especifica o item do agent Zabbix usado para obter o nome do host
+-   `UNSAFEUSERPARAMETERS` - permite que todos os caracteres (por exemplo, \ ' " ` * ?) sejam passados como argumentos para parâmetros definidos pelo usuário
+-   `STARTAGENTS` - especifica o número de instâncias `zabbix_agentd` pré-forked que processam verificações passivas
+-   `DONOTSTART` - impede que o instalador MSI inicie o serviço do agent Zabbix
+-   `SOURCEIP` - especifica o endereço IP de origem para conexões de saída para o server/proxy Zabbix, ou para conexões feitas ao executar determinados items (por exemplo, `web.page.get`, `net.tcp.port`)</target>
+      </trans-unit>
+      <trans-unit id="38f27304" xml:space="preserve">
+        <source>#### Maximum timeout for ICMP ping items
+
+A hardcoded maximum possible timeout of 600 seconds is now applied to [icmpping*](/manual/config/items/itemtypes/simple_checks#icmp-pings) items.</source>
+        <target>#### Tempo limite máximo para itens de ping ICMP
+
+Um tempo limite máximo possível de 600 segundos agora é aplicado aos itens [icmpping*](/manual/config/items/itemtypes/simple_checks#icmp-pings).</target>
+      </trans-unit>
+      <trans-unit id="8b3f0169" xml:space="preserve">
+        <source>#### Templates
+
+For changes to existing templates and information on new templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.22).</source>
+        <target>#### Templates
+
+Para alterações em templates existentes e informações sobre novos templates, consulte [Alterações em templates](/manual/installation/template_changes#changes-in-7.0.22).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

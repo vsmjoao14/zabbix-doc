@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/redis_plugin.md">
+    <body>
+      <trans-unit id="fd969ff7" xml:space="preserve">
+        <source># 12 Redis plugin</source>
+        <target># 12 Plugin Redis</target>
+      </trans-unit>
+      <trans-unit id="2519af2c" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the Redis Zabbix agent 2 plugin configuration file (redis.conf).
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the shipped configuration files.
+-   Zabbix supports configuration files only in UTF-8 encoding without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comments starting with "\#" are only supported at the beginning of the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração do plugin Redis Zabbix agent 2 (redis.conf).
+
+Observe que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores nos arquivos de configuração fornecidos.
+-   O Zabbix suporta arquivos de configuração apenas na codificação UTF-8 sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comentários iniciados com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="2a4e55b0" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Redis.Default.Password|no| | |Default password for connecting to Redis; used if no value is specified in an item key or named session.|
+|Plugins.Redis.Default.TLSConnect|no| | |Client (Zabbix agent 2) TLS verification requirement.&lt;br&gt;&lt;br&gt;Supported values:&lt;br&gt;`required` - encrypted, unverified (only for testing)&lt;br&gt;`verify_ca` - encrypted, server certificate&lt;br&gt;`verify_full` - encrypted, server certificate and server name verified with SAN&lt;br&gt;An empty or unset value is treated as no tls.|
+|Plugins.Redis.Default.TLSCAFile|no| | |Default full pathname of a file containing the top-level CA(s) certificates.|
+|Plugins.Redis.Default.TLSCertFile|no| | |Default full pathname of a file containing the agent's certificate.|
+|Plugins.Redis.Default.TLSKeyFile|no| | |Default full pathname of a file containing the agent's private key.|
+|Plugins.Redis.Default.Uri|no| |tcp://localhost:6379|Default URI for connecting to Redis; used if no value is specified in an item key or named session.&lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Supported schemes: `tcp`, `unix`; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=6379).&lt;br&gt;Examples: `tcp://localhost:6379`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/redis.sock`|
+|Plugins.Redis.Default.User|no| |default|Default user to send to the protected Redis server; used if no value is specified in an item key or named session.|
+|Plugins.Redis.KeepAlive|no|60-900|300|The maximum time of waiting (in seconds) before unused plugin connections are closed.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.Password|no| | |Named session password.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSConnect|no| | |Client (Zabbix agent 2) TLS verification requirement.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.&lt;br&gt;&lt;br&gt;Supported values:&lt;br&gt;`required` - encrypted, unverified (only for testing)&lt;br&gt;`verify_ca` - encrypted, server certificate&lt;br&gt;`verify_full` - encrypted, server certificate and server name verified with SAN&lt;br&gt;An empty or unset value is treated as no tls.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSCAFile|no&lt;br&gt;(yes, if TLSConnect is `verify_ca` or `verify_full`)| | |Full pathname of a file containing the top-level CA(s) certificates for Redis server certificate verification.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSCertFile|no| | |Full pathname of a file containing the agent's certificate for client authentication.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSKeyFile|no| | |Full pathname of a file containing the agent's private key for client authentication.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.Uri|no| |localhost:6379|Connection string of a named session.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.&lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Supported schemes: `tcp`, `unix`; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=6379).&lt;br&gt;Examples: `tcp://localhost:6379`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/redis.sock`|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.User|no| |default|User to send to the protected Redis server.&lt;br&gt;**&lt;SessionName&gt;** - define the session name to be used in item keys.&lt;br&gt;Supported since version 7.0.10.|
+|Plugins.Redis.Timeout|no|1-30|global timeout|Request execution timeout (the duration, in seconds, to wait for a request to complete before shutting it down).|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.Redis.Default.Password|não| | |Senha padrão para conexão com o Redis; usada se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.Redis.Default.TLSConnect|não| | |Requisito de verificação TLS do cliente (Zabbix agent 2).&lt;br&gt;&lt;br&gt;Valores suportados:&lt;br&gt;`required` - criptografado, não verificado (apenas para testes)&lt;br&gt;`verify_ca` - criptografado, certificado do servidor&lt;br&gt;`verify_full` - criptografado, certificado do servidor e nome do servidor verificado com SAN&lt;br&gt;Um valor vazio ou não definido é tratado como sem tls.|
+|Plugins.Redis.Default.TLSCAFile|não| | |Caminho completo padrão de um arquivo contendo os certificados da(s) CA(s) de nível superior.|
+|Plugins.Redis.Default.TLSCertFile|não| | |Caminho completo padrão de um arquivo contendo o certificado do agent.|
+|Plugins.Redis.Default.TLSKeyFile|não| | |Caminho completo padrão de um arquivo contendo a chave privada do agent.|
+|Plugins.Redis.Default.Uri|não| |tcp://localhost:6379|URI padrão para conexão com o Redis; usada se nenhum valor for especificado na chave do item ou na sessão nomeada.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais incorporadas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Esquemas suportados: `tcp`, `unix`; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=6379).&lt;br&gt;Exemplos: `tcp://localhost:6379`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/redis.sock`|
+|Plugins.Redis.Default.User|não| |default|Usuário padrão para enviar ao servidor Redis protegido; usado se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.Redis.KeepAlive|não|60-900|300|Tempo máximo de espera (em segundos) antes que conexões de plugin não utilizadas sejam fechadas.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.Password|não| | |Senha da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSConnect|não| | |Requisito de verificação TLS do cliente (Zabbix agent 2).&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.&lt;br&gt;&lt;br&gt;Valores suportados:&lt;br&gt;`required` - criptografado, não verificado (apenas para testes)&lt;br&gt;`verify_ca` - criptografado, certificado do servidor&lt;br&gt;`verify_full` - criptografado, certificado do servidor e nome do servidor verificado com SAN&lt;br&gt;Um valor vazio ou não definido é tratado como sem tls.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSCAFile|não&lt;br&gt;(sim, se TLSConnect for `verify_ca` ou `verify_full`)| | |Caminho completo de um arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do servidor Redis.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSCertFile|não| | |Caminho completo de um arquivo contendo o certificado do agent para autenticação do cliente.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.TLSKeyFile|não| | |Caminho completo de um arquivo contendo a chave privada do agent para autenticação do cliente.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.Uri|não| |localhost:6379|String de conexão de uma sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais incorporadas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Esquemas suportados: `tcp`, `unix`; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=6379).&lt;br&gt;Exemplos: `tcp://localhost:6379`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/redis.sock`|
+|Plugins.Redis.Sessions.&lt;SessionName&gt;.User|não| |default|Usuário para enviar ao servidor Redis protegido.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão a ser usado nas chaves dos itens.&lt;br&gt;Suportado desde a versão 7.0.10.|
+|Plugins.Redis.Timeout|não|1-30|timeout global|Tempo limite de execução da solicitação (a duração, em segundos, para aguardar a conclusão de uma solicitação antes de encerrá-la).|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

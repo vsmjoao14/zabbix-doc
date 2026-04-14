@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/mfa/object.md">
+    <body>
+      <trans-unit id="c8ce81a4" xml:space="preserve">
+        <source># MFA object
+
+The following objects are directly related to the `mfa` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mfa/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fcc631a5" xml:space="preserve">
+        <source>### MFA
+
+The MFA (Multi-Factor Authentication) object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mfaid|ID|ID of the MFA method.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|type|integer|Type of the MFA method.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - TOTP (Time-based One-Time Passwords);&lt;br&gt;2 - Duo Universal Prompt.|
+|name|string|Unique name of the MFA method.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|hash\_function|integer|Type of the hash function for generating TOTP codes.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - SHA-1;&lt;br&gt;2 - SHA-256;&lt;br&gt;3 - SHA-512.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "TOTP"|
+|code\_length|integer|Verification code length.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;6 - 6-digit long;&lt;br&gt;8 - 8-digit long.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "TOTP"|
+|api\_hostname|string|API hostname provided by the Duo authentication service.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Duo Universal Prompt"|
+|clientid|string|Client ID provided by the Duo authentication service.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Duo Universal Prompt"|
+|client\_secret|string|Client secret provided by the Duo authentication service.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*&lt;br&gt;- *required* if `type` is set to "Duo Universal Prompt"|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mfa/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

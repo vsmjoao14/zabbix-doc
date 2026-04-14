@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_java.md">
+    <body>
+      <trans-unit id="8bf9c5fc" xml:space="preserve">
+        <source># 8 Zabbix Java gateway
+
+If you use `startup.sh` and `shutdown.sh` scripts for starting [Zabbix
+Java gateway](/manual/concepts/java), then you can specify the necessary
+configuration parameters in the `settings.sh` file. The startup and
+shutdown scripts source the settings file and take care of converting
+shell variables (listed in the first column) to Java properties (listed
+in the second column).
+
+If you start Zabbix Java gateway manually by running `java` directly,
+then you specify the corresponding Java properties on the command line.
+
+|Variable|Property|Mandatory|Range|Default|Description|
+|--------|--------|---------|-----|-------|-----------|
+|LISTEN\_IP|zabbix.listenIP|no| |0.0.0.0|IP address to listen on.|
+|LISTEN\_PORT|zabbix.listenPort|no|1024-32767|10052|Port to listen on.|
+|PID\_FILE|zabbix.pidFile|no| |/tmp/zabbix\_java.pid|Name of PID file. If omitted, Zabbix Java Gateway is started as a console application.|
+|PROPERTIES\_FILE|zabbix.propertiesFile|no| | |Name of properties file. Can be used to set additional properties using a key-value format in such a way that they are not visible on a command line or to overwrite existing ones.&lt;br&gt;For example: "javax.net.ssl.trustStorePassword=&lt;password&gt;"|
+|START\_POLLERS|zabbix.startPollers|no|1-1000|5|Number of worker threads to start.|
+|TIMEOUT|zabbix.timeout|no|1-30|3|How long to wait for network operations (in seconds).|
+
+::: notewarning
+Port 10052 is not [IANA
+registered](http://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.txt).
+:::</source>
+        <target># 8 Zabbix Java gateway
+
+Se você usar os scripts `startup.sh` e `shutdown.sh` para iniciar o [Zabbix Java gateway](/manual/concepts/java), então você pode especificar os parâmetros de configuração necessários no arquivo `settings.sh`. Os scripts de inicialização e desligamento utilizam o arquivo de configurações e convertem as variáveis de shell (listadas na primeira coluna) em propriedades Java (listadas na segunda coluna).
+
+Se você iniciar o Zabbix Java gateway manualmente executando `java` diretamente, então você deve especificar as propriedades Java correspondentes na linha de comando.
+
+|Variável|Propriedade|Obrigatório|Intervalo|Padrão|Descrição|
+|--------|--------|---------|-----|-------|-----------|
+|LISTEN\_IP|zabbix.listenIP|não| |0.0.0.0|Endereço IP para escutar.|
+|LISTEN\_PORT|zabbix.listenPort|não|1024-32767|10052|Porta para escutar.|
+|PID\_FILE|zabbix.pidFile|não| |/tmp/zabbix\_java.pid|Nome do arquivo PID. Se omitido, o Zabbix Java Gateway é iniciado como uma aplicação de console.|
+|PROPERTIES\_FILE|zabbix.propertiesFile|não| | |Nome do arquivo de propriedades. Pode ser usado para definir propriedades adicionais usando um formato de chave-valor, de forma que não fiquem visíveis na linha de comando ou para sobrescrever as existentes.&lt;br&gt;Por exemplo: "javax.net.ssl.trustStorePassword=&lt;senha&gt;"|
+|START\_POLLERS|zabbix.startPollers|não|1-1000|5|Número de threads de trabalho a serem iniciadas.|
+|TIMEOUT|zabbix.timeout|não|1-30|3|Tempo de espera para operações de rede (em segundos).|
+
+::: notewarning
+A porta 10052 não é [registrada na IANA](http://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.txt).
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

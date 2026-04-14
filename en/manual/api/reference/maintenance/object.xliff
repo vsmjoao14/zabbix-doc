@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/maintenance/object.md">
+    <body>
+      <trans-unit id="c9539601" xml:space="preserve">
+        <source># Maintenance object
+
+The following objects are directly related to the `maintenance` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/maintenance/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6c1a70bc" xml:space="preserve">
+        <source>### Maintenance
+
+The maintenance object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|maintenanceid|ID|ID of the maintenance.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the maintenance.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|active\_since|timestamp|Time when the maintenance becomes active (inclusive).&lt;br&gt;&lt;br&gt;The given value will be rounded down to minutes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|active\_till|timestamp|Time when the maintenance stops being active (exclusive).&lt;br&gt;&lt;br&gt;The given value will be rounded down to minutes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|string|Description of the maintenance.|
+|maintenance\_type|integer|Type of maintenance.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* with data collection;&lt;br&gt;1 - without data collection.|
+|tags\_evaltype|integer|Problem tag [evaluation method](/manual/maintenance#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;2 - Or.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/maintenance/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="506f52aa" xml:space="preserve">
+        <source>### Time period
+
+The time period object is used to define periods when the maintenance must come into effect.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|period|integer|Duration of the maintenance period in seconds.&lt;br&gt;&lt;br&gt;The given value will be rounded down to minutes.&lt;br&gt;&lt;br&gt;Possible values range: 300 - 86399940.&lt;br&gt;&lt;br&gt;Default: 3600.|
+|timeperiod\_type|integer|Type of time period.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* one time only;&lt;br&gt;2 - daily;&lt;br&gt;3 - weekly;&lt;br&gt;4 - monthly.|
+|start\_date|timestamp|Date when the maintenance period must come into effect.&lt;br&gt;The given value will be rounded down to minutes.&lt;br&gt;&lt;br&gt;Default: current date.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `timeperiod_type` is set to "one time only"|
+|start\_time|integer|Time of day when the maintenance starts in seconds.&lt;br&gt;The given value will be rounded down to minutes.&lt;br&gt;&lt;br&gt;Default: 0.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `timeperiod_type` is set to "daily", "weekly", or "monthly"|
+|every|integer|For daily and weekly periods `every` defines the day or week intervals at which the maintenance must come into effect.&lt;br&gt;Default value if `timeperiod_type` is set to "daily" or "weekly": 1.&lt;br&gt;&lt;br&gt;For monthly periods when `day` is set, the `every` property defines the day of the month when the maintenance must come into effect.&lt;br&gt;Default value if `timeperiod_type` is set to "monthly" and `day` is set: 1.&lt;br&gt;&lt;br&gt;For monthly periods when `dayofweek` is set, the `every` property defines the week of the month when the maintenance must come into effect.&lt;br&gt;Possible values if `timeperiod_type` is set to "monthly" and `dayofweek` is set:&lt;br&gt;1 - *(default)* first week;&lt;br&gt;2 - second week;&lt;br&gt;3 - third week;&lt;br&gt;4 - fourth week;&lt;br&gt;5 - last week.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `timeperiod_type` is set to "daily", "weekly", or "monthly"|
+|dayofweek|integer|Days of the week when the maintenance must come into effect.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - Monday;&lt;br&gt;2 - Tuesday;&lt;br&gt;4 - Wednesday;&lt;br&gt;8 - Thursday;&lt;br&gt;16 - Friday;&lt;br&gt;32 - Saturday;&lt;br&gt;64 - Sunday.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 21 for Monday, Wednesday, and Friday).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `timeperiod_type` is set to "weekly" or if `timeperiod_type` is set to "monthly" and `day` is not set|
+|day|integer|Day of the month when the maintenance must come into effect.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `timeperiod_type` is set to "monthly" and `dayofweek` is not set|
+|month|integer|Months when the maintenance must come into effect.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - January;&lt;br&gt;2 - February;&lt;br&gt;4 - March;&lt;br&gt;8 - April;&lt;br&gt;16 - May;&lt;br&gt;32 - June;&lt;br&gt;64 - July;&lt;br&gt;128 - August;&lt;br&gt;256 - September;&lt;br&gt;512 - October;&lt;br&gt;1024 - November;&lt;br&gt;2048 - December.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 585 for January, April, July, and October).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `timeperiod_type` is set to "monthly"|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/maintenance/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2913a3ae" xml:space="preserve">
+        <source>### Problem tag
+
+The problem tag object is used to define which problems must be suppressed when the maintenance comes into effect.
+Tags can only be specified if `maintenance_type` of [Maintenance object](#maintenance) is set to "with data collection".
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Problem tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|operator|integer|Condition [operator](/manual/maintenance#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Equals;&lt;br&gt;2 - *(default)* Contains.|
+|value|string|Problem tag value.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/maintenance/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/items/system_cpu_util.md">
+    <body>
+      <trans-unit id="c6c2606b" xml:space="preserve">
+        <source>
+# 18 Notes on system.cpu.util items on Windows</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/items/system_cpu_util.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6f3a8010" xml:space="preserve">
+        <source>
+[system.cpu.util](/manual/config/items/itemtypes/zabbix_agent#system.cpu.util) item provides the CPU utilization percentage.
+
+When a collector process is started on Zabbix agent for Windows, a buffer for N items for N logical processors (threads)
+is initialized. Values are periodically updated in the buffer using Windows performance counters. These values are
+reported when `system.cpu.util[n]` is requested, where 0 &lt;= n &lt; N.
+
+One more item in the buffer is used for `system.cpu.util[total]`.
+
+Zabbix automatically selects different performance counters to support both NUMA systems and older Windows versions with
+no processor group support.
+
+If logical processor (thread) count is less or equal than 64 and number of processor groups is equal to 1, then:
+
+```bash
+N is logical processor (thread) count.
+
+\Processor(_Total)\% Processor Time
+\Processor(0)\% Processor Time
+\Processor(1)\% Processor Time
+\Processor(2)\% Processor Time
+...
+\Processor(N-1)\% Processor Time
+```
+
+Else:
+
+```bash
+G is processor group count and N is logical processor (thread) count in group.
+
+\Processor Information(_Total)\% Processor Time
+\Processor Information(0,0)\% Processor Time
+\Processor Information(0,1)\% Processor Time
+\Processor Information(0,2)\% Processor Time
+...
+\Processor Information(0,N-1)\% Processor Time
+...
+\Processor Information(G-1,0)\% Processor Time
+\Processor Information(G-1,1)\% Processor Time
+\Processor Information(G-1,2)\% Processor Time
+...
+\Processor Information(G-1,N-1)\% Processor Time
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/items/system_cpu_util.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

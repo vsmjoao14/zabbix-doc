@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/proxygroup/update.md">
+    <body>
+      <trans-unit id="83f0ea96" xml:space="preserve">
+        <source># proxygroup.update</source>
+        <target># proxygroup.update</target>
+      </trans-unit>
+      <trans-unit id="ce64ed19" xml:space="preserve">
+        <source>### Description
+
+`object proxygroup.update(object/array proxyGroups)`
+
+This method allows to update existing proxy groups.
+
+::: noteclassic
+This method is only available to *Super admin* user type. Permissions to call the method can be revoked in user role
+settings. See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object proxygroup.update(object/array proxyGroups)`
+
+Este método permite atualizar grupos de proxy existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="762c7ff6" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Proxy group properties to be updated.
+
+The `proxy_groupid` property must be defined for each proxy group, all other properties are optional. Only the passed properties
+will be updated, all others will remain unchanged.
+
+The method accepts proxy groups with the [standard proxy group properties](object#proxy-group).</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do grupo de proxy a serem atualizadas.
+
+A propriedade `proxy_groupid` deve ser definida para cada grupo de proxy, todas as outras propriedades são opcionais. Apenas as propriedades passadas
+serão atualizadas, todas as outras permanecerão inalteradas.
+
+O método aceita grupos de proxy com as [propriedades padrão do grupo de proxy](object#proxy-group).</target>
+      </trans-unit>
+      <trans-unit id="1ce1a817" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated proxy groups under the `proxy_groupids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos grupos de proxy atualizados na propriedade `proxy_groupids`.</target>
+      </trans-unit>
+      <trans-unit id="b7697345" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="fe2867f2" xml:space="preserve">
+        <source>#### Change minimum number of online proxies
+
+Change minimum number of online proxies required for the group to be online.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "proxygroup.update",
+    "params": {
+        "proxy_groupid": "5",
+        "min_online": "3"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "proxy_groupids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterar o número mínimo de proxies online
+
+Altere o número mínimo de proxies online necessários para que o grupo esteja online.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "proxygroup.update",
+    "params": {
+        "proxy_groupid": "5",
+        "min_online": "3"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "proxy_groupids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="244e0b58" xml:space="preserve">
+        <source>### Source
+
+CProxyGroup::update() in *ui/include/classes/api/services/CProxyGroup.php*.</source>
+        <target>### Fonte
+
+CProxyGroup::update() em *ui/include/classes/api/services/CProxyGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

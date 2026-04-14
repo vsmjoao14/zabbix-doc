@@ -1,0 +1,122 @@
+[comment]: # ({29480506-29480506})
+# 1 Configuring a trigger
+
+[comment]: # ({/29480506-29480506})
+
+[comment]: # ({84bca7a2-ea19cfe1})
+#### Overview
+
+To configure a trigger, do the following:
+
+-   Go to: *Data collection* > *Hosts*
+-   Click on *Triggers* in the row of the host
+-   Click on *Create trigger* to the right (or on the trigger name to
+    edit an existing trigger)
+-   Enter parameters of the trigger in the form
+
+See also [general information](/manual/config/triggers) on triggers and
+their calculation times.
+
+[comment]: # ({/84bca7a2-ea19cfe1})
+
+[comment]: # ({b53af611-f29d794b})
+#### Configuration
+
+The **Trigger** tab contains all the essential trigger attributes.
+
+![](../../../../assets/en/manual/config/triggers/trigger.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Trigger name.<br>Supported [macros](/manual/appendix/macros/supported_by_location) are: {HOST.HOST}, {HOST.NAME}, {HOST.PORT}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {ITEM.VALUE}, {ITEM.LASTVALUE}, {ITEM.LOG.\*}, and {$MACRO} user macros.<br>**$1, $2...$9** macros can be used to refer to the first, second...ninth constant of the expression.<br>*Note*: $1-$9 macros will resolve correctly if referring to constants in relatively simple, straightforward expressions. For example, the name "Processor load above $1 on {HOST.NAME}" will automatically change to "Processor load above 5 on New host" if the expression is last(/New host/system.cpu.load\[percpu,avg1\])>5.|
+|*Event name*|When defined, this name will be used to create the problem event name. By default, the event name is the same as the trigger name.<br>The event name may be used to build meaningful alerts containing problem data (see [example](/manual/config/triggers/expression#example-18)).<br>The same set of macros is supported as in the trigger name, plus {TIME} and {?EXPRESSION} expression macros.|
+|*Operational data*|Operational data allow to define arbitrary strings along with macros. The macros will resolve dynamically to real time data in *Monitoring* > *[Problems](/manual/web_interface/frontend_sections/monitoring/problems)*. While macros in the trigger name (see above) will resolve to their values at the moment of a problem happening and will become the basis of a static problem name, the macros in the operational data maintain the ability to display the very latest information dynamically. If no operational data is configured on a trigger level, the latest values of all items from the expression will be displayed.<br>The same set of macros is supported as in the trigger name.|
+|*Severity*|Set the required trigger [severity](severity) by clicking the buttons.|
+|*Expression*|Logical [expression](expression) used to define the conditions of a problem.<br>[Time suffixes](/manual/appendix/suffixes#time-suffixes) and [memory size suffixes](/manual/appendix/suffixes#memory-size-suffixes) are supported.<br>A problem is created after all the conditions included in the expression are met, i.e. the expression evaluates to TRUE. The problem will be resolved as soon as the expression evaluates to FALSE, unless additional recovery conditions are specified in *Recovery expression*.|
+|*OK event generation*|OK event generation options:<br>**Expression** - OK events are generated based on the same expression as problem events;<br>**Recovery expression** - OK events are generated if the problem expression evaluates to FALSE and the recovery expression evaluates to TRUE;<br>**None** - in this case the trigger will never return to an OK state on its own.|
+|*Recovery expression*|Logical [expression](expression) (optional) defining additional conditions that have to be met before the problem is resolved, after the original problem expression has already been evaluated as FALSE.<br>Recovery expression is useful for trigger [hysteresis](/manual/config/triggers/expression#hysteresis). It is **not** possible to resolve a problem by recovery expression alone if the problem expression is still TRUE.<br>This field is only available if 'Recovery expression' is selected for *OK event generation*.|
+|*PROBLEM event generation mode*|Mode for generating problem events:<br>**Single** - a single event is generated when a trigger goes into the 'Problem' state for the first time;<br>**Multiple** - an event is generated upon *every* 'Problem' evaluation of the trigger.|
+|*OK event closes*|Select if OK event closes:<br>**All problems** - all problems of this trigger;<br>**All problems if tag values match** - only those trigger problems with matching event tag values.|
+|*Tag for matching*|Enter event tag name to use for event correlation.<br>This field is displayed if 'All problems if tag values match' is selected for the *OK event closes* property and is mandatory in this case.|
+|*Allow manual close*|Check to allow [manual closing](/manual/config/events/manual_close) of problem events generated by this trigger. Manual closing is possible when acknowledging problem events.|
+|*Menu entry name*|If not empty, the name entered here (up to 64 characters) is used in several frontend locations as a label for the trigger URL specified in the *Menu entry URL* parameter. If empty, the default name *Trigger URL* is used.<br>The same set of macros is supported as in the trigger name, plus {EVENT.ID}, {HOST.ID}, and {TRIGGER.ID}.|
+|*Menu entry URL*|If not empty, the URL entered here (up to 2048 characters) is available as a link in the [event menu](/manual/web_interface/menu/event_menu) in several frontend locations, for example, when clicking on the problem name in *Monitoring > [Problems](/manual/web_interface/frontend_sections/monitoring/problems)* or *[Problems](/manual/web_interface/frontend_sections/dashboards/widgets/problems#using-the-widget)* dashboard widget.<br>The same set of macros is supported as in the trigger name, plus {EVENT.ID}, {HOST.ID}, and {TRIGGER.ID}. Note: user macros with secret values will not be resolved in the URL.|
+|*Description*|Text field used to provide more information about this trigger. May contain instructions for fixing specific problem, contact detail of responsible staff, etc.<br>The same set of macros is supported as in the trigger name.|
+|*Enabled*|Unchecking this box will disable the trigger if required.<br>Problems of a disabled trigger are no longer displayed in the frontend, but are not deleted.|
+
+The **Tags** tab allows you to define trigger-level
+[tags](/manual/config/tagging). All problems of this trigger will be
+tagged with the values entered here.
+
+![](../../../../assets/en/manual/config/triggers/trigger_b.png){width="600"}
+
+In addition, the *Inherited and trigger tags* option allows you to view tags defined on the template level if the trigger comes from that template.
+If there are multiple templates with the same tag, these tags are displayed once and template names are separated by commas.
+A trigger does not "inherit" and display host-level tags.
+
+|Parameter|Description|
+|--|--------|
+|*Name/Value*|Set custom tags to mark trigger events.<br>Tags are a pair of tag name and value. You can use only the name or pair it with a value. A trigger may have several tags with the same name, but different values.<br>User macros, user macros with context, low-level discovery macros, and macro [functions](/manual/config/macros/macro_functions) with `{{ITEM.VALUE}}`, `{{ITEM.LASTVALUE}}` are supported in event tags. Low-level discovery macros can be used inside macro context.<br>{TRIGGER.ID} macro is supported in trigger tag values. It may be useful for identifying triggers created from trigger prototypes and, for example, suppressing problems from these triggers during maintenance.<br>If the total length of expanded value exceeds 255, it will be cut to 255 characters.<br>See all [macros](/manual/config/tagging#macro-support) supported for event tags.<br>[Event tags](/manual/config/tagging) can be used for event correlation, in action conditions and will also be seen in *Monitoring* > *Problems* or the *Problems* widget.|
+
+The **Dependencies** tab contains all the [dependencies](dependencies)
+of the trigger.
+
+Click on *Add* to add a new dependency.
+
+::: noteclassic
+You can also configure a trigger by opening an existing one,
+pressing the *Clone* button and then saving under a different
+name.
+:::
+
+[comment]: # ({/b53af611-f29d794b})
+
+[comment]: # ({dbfe2e70-dbfe2e70})
+#### Testing expressions
+
+It is possible to test the configured trigger expression as to what the
+expression result would be depending on the received value.
+
+The following expression from an official template is taken as an
+example:
+
+    avg(/Cisco IOS SNMPv2/sensor.temp.value[ciscoEnvMonTemperatureValue.{#SNMPINDEX}],5m)>{$TEMP_WARN}
+    or
+    last(/Cisco IOS SNMPv2/sensor.temp.status[ciscoEnvMonTemperatureState.{#SNMPINDEX}])={$TEMP_WARN_STATUS}
+
+To test the expression, click on *Expression constructor* under the
+expression field.
+
+![](../../../../assets/en/manual/config/triggers/trigger_test.png)
+
+In the Expression constructor, all individual expressions are listed. To
+open the testing window, click on *Test* below the expression list.
+
+![](../../../../assets/en/manual/config/triggers/expr_test_button.png){width="600"}
+
+In the testing window you can enter sample values ('80', '70', '0', '1'
+in this example) and then see the expression result, by clicking on the
+*Test* button.
+
+![](../../../../assets/en/manual/config/triggers/expr_test.png){width="600"}
+
+The result of the individual expressions as well as the whole expression
+can be seen.
+
+"TRUE" means that the specified expression is correct. In this
+particular case A, "80" is greater than the {$TEMP\_WARN} specified
+value, "70" in this example. As expected, a "TRUE" result appears.
+
+"FALSE" means that the specified expression is incorrect. In this
+particular case B, {$TEMP\_WARN\_STATUS} "1" needs to be equal with
+specified value, "0" in this example. As expected, a "FALSE" result
+appears.
+
+The chosen expression type is "OR". If at least one of the specified
+conditions (A or B in this case) is TRUE, the overall result will be
+TRUE as well. Meaning that the current value exceeds the warning value
+and a problem has occurred.
+
+[comment]: # ({/dbfe2e70-dbfe2e70})

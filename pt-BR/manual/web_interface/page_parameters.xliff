@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/page_parameters.md">
+    <body>
+      <trans-unit id="3043f46c" xml:space="preserve">
+        <source># 6 Page parameters</source>
+        <target># 6 Parâmetros da página</target>
+      </trans-unit>
+      <trans-unit id="79688fd8" xml:space="preserve">
+        <source>#### Overview
+
+Most Zabbix web interface pages support various HTTP GET parameters that control what will be displayed.
+They may be passed by specifying parameter=value pairs after the URL, separated from the URL by a question mark (?) and from each other by ampersands (&amp;).</source>
+        <target>#### Visão geral
+
+A maioria das páginas da interface web do Zabbix suporta vários parâmetros HTTP GET que controlam o que será exibido.
+Eles podem ser passados especificando pares de parâmetro=valor após a URL, separados da URL por um ponto de interrogação (?) e entre si por e comercial (&amp;).</target>
+      </trans-unit>
+      <trans-unit id="46634552" xml:space="preserve">
+        <source>#### Monitoring &gt; Problems
+
+The following parameters are supported:
+
+-   `show` - filter option *Show*: 1 - recent problems, 2 - all, 3 - in problem state
+-   `name` - filter option *Problem*: freeform string
+-   `severities` - filter option *Severity*: array of selected severities in a format 'severities\[\*\]=\*' (replace \* with severity level): 0 - not classified, 1 - information, 2 - warning, 3 - average, 4 - high, 5 - disaster
+-   `inventory` - filter option *Host inventory*: array of inventory fields: \[field\], \[value\]
+-   `evaltype` - filter option *Tags*, tag filtering strategy: 0 - And/Or, 2 - Or
+-   `tags` - filter option *Tags*: array of defined tags: \[tag\], \[operator\], \[value\]
+-   `show_tags` - filter option *Show tags*: 0 - none, 1 - one, 2 - two, 3 - three
+-   `tag_name_format` - filter option *Tag name*: 0 - full name, 1 - shortened, 2 - none
+-   `tag_priority` - filter option *Tag display priority*: comma-separated string of tag display priority
+-   `show_suppressed` - filter option *Show suppressed problems*: should be 'show\_suppressed=1' to show
+-   `acknowledgement_status` - filter option *Acknowledgement status*: 0 - all, 1 - Unacknowledged, 2  - Acknowledged
+-   `acknowledged_by_me` - filter properties option - *By me*: 0 - Disabled, 1 - Enabled; this is supported when 'acknowledgement_status=2' only
+-   `compact_view` - filter option *Compact view*: should be 'compact\_view=1' to show
+-   `highlight_row` - filter option *Highlight whole row* (use problem color as background color for every problem row): should be '1' to highlight; for Zabbix versions earlier than 7.0.19, this option is supported only when `compact_view=1`.
+-   `filter_name` - filter properties option *Name*: freeform string
+-   `filter_show_counter` - filter properties option *Show number of records*: 1 - show, 0 - do not show
+-   `filter_custom_time` - filter properties option *Set custom time period*: 1 - set, 0 - do not set
+-   `sort` - sort column: clock, host, severity, name
+-   `sortorder` - sort order or results: DESC - descending, ASC - ascending
+-   `age_state` - filter option *Age less than*: should be 'age\_state=1' to enable 'age'.
+Is used only when 'show' equals 3.
+-   `age` - filter option *Age less than*: days
+-   `groupids` - filter option *Host groups*: array of host groups IDs
+-   `hostids` - filter option *Hosts*: array of host IDs
+-   `triggerids` - filter option *Triggers*: array of trigger IDs
+-   `show_timeline` - filter option *Show timeline*: should be 'show\_timeline=1' to show
+-   `details` - filter option *Show details*: should be 'details=1' to show
+-   `from` - date range start, can be 'relative' (e.g.: now-1m).
+Is used only when 'filter\_custom\_time' equals 1.
+-   `to` - date range end, can be 'relative' (e.g.: now-1m).
+Is used only when 'filter\_custom\_time' equals 1.</source>
+        <target>#### Monitoramento &gt; Problemas
+
+Os seguintes parâmetros são suportados:
+
+-   `show` - opção de filtro *Mostrar*: 1 - problemas recentes, 2 - todos, 3 - em estado de problema
+-   `name` - opção de filtro *Problema*: string livre
+-   `severities` - opção de filtro *Gravidade*: array de gravidades selecionadas no formato 'severities\[\*\]=\*' (substitua \* pelo nível de gravidade): 0 - não classificado, 1 - informação, 2 - aviso, 3 - média, 4 - alta, 5 - desastre
+-   `inventory` - opção de filtro *Inventário do host*: array de campos de inventário: \[campo\], \[valor\]
+-   `evaltype` - opção de filtro *Tags*, estratégia de filtragem de tags: 0 - E/Ou, 2 - Ou
+-   `tags` - opção de filtro *Tags*: array de tags definidas: \[tag\], \[operador\], \[valor\]
+-   `show_tags` - opção de filtro *Mostrar tags*: 0 - nenhuma, 1 - uma, 2 - duas, 3 - três
+-   `tag_name_format` - opção de filtro *Nome da tag*: 0 - nome completo, 1 - abreviado, 2 - nenhum
+-   `tag_priority` - opção de filtro *Prioridade de exibição da tag*: string separada por vírgulas da prioridade de exibição da tag
+-   `show_suppressed` - opção de filtro *Mostrar problemas suprimidos*: deve ser 'show\_suppressed=1' para mostrar
+-   `acknowledgement_status` - opção de filtro *Status de reconhecimento*: 0 - todos, 1 - Não reconhecidos, 2  - Reconhecidos
+-   `acknowledged_by_me` - opção de propriedades de filtro - *Por mim*: 0 - Desativado, 1 - Ativado; isso é suportado apenas quando 'acknowledgement_status=2'
+-   `compact_view` - opção de filtro *Visualização compacta*: deve ser 'compact\_view=1' para mostrar
+-   `highlight_row` - opção de filtro *Destacar linha inteira* (usar a cor do problema como cor de fundo para cada linha de problema): deve ser '1' para destacar; para versões do Zabbix anteriores à 7.0.19, esta opção é suportada apenas quando `compact_view=1`.
+-   `filter_name` - opção de propriedades de filtro *Nome*: string livre
+-   `filter_show_counter` - opção de propriedades de filtro *Mostrar número de registros*: 1 - mostrar, 0 - não mostrar
+-   `filter_custom_time` - opção de propriedades de filtro *Definir período de tempo personalizado*: 1 - definir, 0 - não definir
+-   `sort` - coluna de ordenação: clock, host, severity, name
+-   `sortorder` - ordem de classificação dos resultados: DESC - decrescente, ASC - crescente
+-   `age_state` - opção de filtro *Idade menor que*: deve ser 'age\_state=1' para habilitar 'age'.
+Usado apenas quando 'show' é igual a 3.
+-   `age` - opção de filtro *Idade menor que*: dias
+-   `groupids` - opção de filtro *Grupos de hosts*: array de IDs de grupos de hosts
+-   `hostids` - opção de filtro *Hosts*: array de IDs de hosts
+-   `triggerids` - opção de filtro *Triggers*: array de IDs de triggers
+-   `show_timeline` - opção de filtro *Mostrar linha do tempo*: deve ser 'show\_timeline=1' para mostrar
+-   `details` - opção de filtro *Mostrar detalhes*: deve ser 'details=1' para mostrar
+-   `from` - início do intervalo de datas, pode ser 'relativo' (ex.: now-1m).
+Usado apenas quando 'filter\_custom\_time' é igual a 1.
+-   `to` - fim do intervalo de datas, pode ser 'relativo' (ex.: now-1m).
+Usado apenas quando 'filter\_custom\_time' é igual a 1.</target>
+      </trans-unit>
+      <trans-unit id="3af4f65f" xml:space="preserve">
+        <source>#### Kiosk mode
+
+The kiosk mode in supported frontend pages can be activated using URL parameters.
+For example, in dashboards:
+
+-   `/zabbix.php?action=dashboard.view&amp;kiosk=1` - activate kiosk mode
+-   `/zabbix.php?action=dashboard.view&amp;kiosk=0` - activate normal mode</source>
+        <target>#### Modo quiosque
+
+O modo quiosque nas páginas do frontend suportadas pode ser ativado usando parâmetros de URL.
+Por exemplo, em painéis:
+
+-   `/zabbix.php?action=dashboard.view&amp;kiosk=1` - ativa o modo quiosque
+-   `/zabbix.php?action=dashboard.view&amp;kiosk=0` - ativa o modo normal</target>
+      </trans-unit>
+      <trans-unit id="0cb5a83c" xml:space="preserve">
+        <source>#### Slideshow
+
+It is possible to activate a slideshow in the dashboard:
+
+-   `/zabbix.php?action=dashboard.view&amp;slideshow=1` - activate slideshow</source>
+        <target>#### Apresentação de slides
+
+É possível ativar uma apresentação de slides no painel:
+
+- `/zabbix.php?action=dashboard.view&amp;slideshow=1` - ativar apresentação de slides</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

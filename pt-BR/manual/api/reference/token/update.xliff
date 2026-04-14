@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/token/update.md">
+    <body>
+      <trans-unit id="7063b41c" xml:space="preserve">
+        <source># token.update</source>
+        <target># token.update</target>
+      </trans-unit>
+      <trans-unit id="f2679bab" xml:space="preserve">
+        <source>### Description
+
+`object token.update(object/array tokens)`
+
+This method allows to update existing tokens.
+
+::: noteclassic
+The *Manage API tokens* [permission](/manual/web_interface/frontend_sections/users/user_roles#configuration) is required for the user role to manage tokens for other users.
+:::</source>
+        <target>### Descrição
+
+`object token.update(object/array tokens)`
+
+Este método permite atualizar tokens existentes.
+
+::: noteclassic
+A permissão *Gerenciar tokens de API* [permission](/manual/web_interface/frontend_sections/users/user_roles#configuration) é necessária para a função de usuário gerenciar tokens de outros usuários.
+:::</target>
+      </trans-unit>
+      <trans-unit id="416a8426" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Token properties to be updated.
+
+The `tokenid` property must be defined for each token, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+The method accepts tokens with the [standard token properties](object).</source>
+        <target>### Parâmetros  
+  
+`(object/array)` Propriedades do token a serem atualizadas.  
+  
+A propriedade `tokenid` deve ser definida para cada token, todas as outras propriedades são opcionais. Apenas as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas.
+
+O método aceita tokens com as [propriedades de token padrão](object).</target>
+      </trans-unit>
+      <trans-unit id="d0adc398" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated tokens
+under the `tokenids` property.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs dos tokens atualizados na propriedade `tokenids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4f041664" xml:space="preserve">
+        <source>#### Remove token expiry
+
+Remove expiry date from token.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.update",
+    "params": {
+        "tokenid": "2",
+        "expires_at": "0"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Remover expiração do token
+
+Remove a data de expiração do token.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.update",
+    "params": {
+        "tokenid": "2",
+        "expires_at": "0"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="63651b34" xml:space="preserve">
+        <source>### Source
+
+CToken::update() in *ui/include/classes/api/services/CToken.php*.</source>
+        <target>### Fonte
+
+CToken::update() in *ui/include/classes/api/services/CToken.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

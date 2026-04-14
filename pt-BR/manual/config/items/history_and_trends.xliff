@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/history_and_trends.md">
+    <body>
+      <trans-unit id="b5fd3df7" xml:space="preserve">
+        <source># 4 History and trends</source>
+        <target># 4 História e tendências</target>
+      </trans-unit>
+      <trans-unit id="e9319443" xml:space="preserve">
+        <source>#### Overview
+
+History and trends are the two ways of storing collected data in Zabbix.
+
+Whereas history keeps each collected value, trends keep averaged information on hourly basis and therefore are less resource-hungry.</source>
+        <target>#### Visão geral
+
+Histórico e tendências são as duas formas de armazenar dados coletados no Zabbix.
+
+Enquanto o histórico mantém cada valor coletado, as tendências mantêm informações médias por hora e, portanto, consomem menos recursos.</target>
+      </trans-unit>
+      <trans-unit id="e5d848c2" xml:space="preserve">
+        <source>#### Keeping history
+
+You can set for how many days history will be kept:
+
+-   in the item properties [form](/manual/config/items/item)
+-   when mass-updating items
+-   when [setting up](/manual/web_interface/frontend_sections/administration/housekeeping) housekeeper tasks
+
+Any older data will be removed by the housekeeper.
+
+The general strong advice is to keep history for the smallest possible number of days and that way not to overload the database with lots of historical values.
+
+Instead of keeping a long history, you can keep longer data of trends.
+For example, you could keep history for 14 days and trends for 5 years.
+
+You can get a good idea of how much space is required by history versus trends data by referring to the [database sizing page](/manual/installation/requirements#database_size).
+
+While keeping shorter history, you will still be able to review older data in graphs, as graphs will use trend values for displaying older data.
+
+::: noteimportant
+If history is set to '0', the item will update only dependent items and inventory.
+No trigger functions will be evaluated because trigger evaluation is based on history data only.
+::: 
+
+::: notetip
+As an alternative way to preserve history consider to use [history export](/manual/extensions/loadablemodules#providing_history_export_callbacks) functionality of loadable modules.
+:::</source>
+        <target>#### Mantendo o histórico
+
+Você pode definir por quantos dias o histórico será mantido:
+
+-   nas propriedades do item [formulário](/manual/config/items/item)
+-   ao atualizar itens em massa
+-   ao [configurar](/manual/web_interface/frontend_sections/administration/housekeeping) tarefas do housekeeper
+
+Qualquer dado mais antigo será removido pelo housekeeper.
+
+O conselho geral é manter o histórico pelo menor número possível de dias e, assim, não sobrecarregar o banco de dados com muitos valores históricos.
+
+Em vez de manter um histórico longo, você pode manter dados de tendências por mais tempo.
+Por exemplo, você pode manter o histórico por 14 dias e as tendências por 5 anos.
+
+Você pode ter uma boa ideia de quanto espaço é necessário para o histórico em comparação com os dados de tendências consultando a [página de dimensionamento do banco de dados](/manual/installation/requirements#database_size).
+
+Ao manter um histórico mais curto, você ainda poderá revisar dados antigos em gráficos, pois os gráficos usarão valores de tendências para exibir dados mais antigos.
+
+::: noteimportant
+Se o histórico for definido como '0', o item atualizará apenas os itens dependentes e o inventário.
+Nenhuma função de trigger será avaliada porque a avaliação de trigger é baseada apenas em dados históricos.
+:::
+
+::: notetip
+Como uma forma alternativa de preservar o histórico, considere usar a funcionalidade de [exportação de histórico](/manual/extensions/loadablemodules#providing_history_export_callbacks) de módulos carregáveis.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3d94ff60" xml:space="preserve">
+        <source>#### Keeping trends
+
+Trends is a built-in historical data reduction mechanism which stores minimum, maximum, average and the total number of values per every hour for numeric data types.
+
+You can set for how many days trends will be kept:
+
+-   in the item properties [form](/manual/config/items/item)
+-   when mass-updating items
+-   when setting up Housekeeper tasks
+
+Trends usually can be kept for much longer than history.
+Any older data will be removed by the housekeeper.
+
+Zabbix server accumulates trend data in runtime in the trend cache, as the data flows in.
+Server flushes **previous hour** trends of every item into the database (where frontend can find them) in these situations:
+
+-   server receives the first current hour value of the item
+-   5 or less minutes of the current hour left and still no current hour values of the item
+-   server stops
+
+To see trends on a graph you need to wait at least to the beginning of the next hour (if item is updated frequently) and at most to the end of the next hour (if item is updated rarely), which is 2 hours maximum.
+
+When server flushes trend cache and there are already trends in the database for this hour (for example, server has been restarted mid-hour), server needs to use update statements instead of simple inserts.
+Therefore on a bigger installation if restart is needed it is desirable to stop server in the end of one hour and start in the beginning of the next hour to avoid trend data overlap.
+
+History tables do not participate in trend generation in any way.
+
+::: noteimportant
+If trends are set to '0', Zabbix server does not calculate or store trends at all.
+:::
+
+::: noteclassic
+The trends are calculated and stored with the same data type as the original values.
+As a result the average value calculations of unsigned data type values are rounded and the less the value interval is the less precise the result will be.
+For example if item has values 0 and 1, the average value will be 0, not 0.5.
+
+Also restarting server might result in the precision loss of unsigned data type average value calculations for the current hour.
+:::</source>
+        <target>#### Mantendo tendências
+
+Tendências são um mecanismo interno de redução de dados históricos que armazena o valor mínimo, máximo, médio e o número total de valores por hora para tipos de dados numéricos.
+
+Você pode definir por quantos dias as tendências serão mantidas:
+
+-   nas [propriedades do item](/manual/config/items/item)
+-   ao atualizar itens em massa
+-   ao configurar tarefas do Housekeeper
+
+As tendências geralmente podem ser mantidas por muito mais tempo do que o histórico.
+Quaisquer dados mais antigos serão removidos pelo housekeeper.
+
+O servidor Zabbix acumula dados de tendências em tempo de execução no cache de tendências, à medida que os dados chegam.
+O servidor grava as tendências da **hora anterior** de cada item no banco de dados (onde o frontend pode encontrá-las) nas seguintes situações:
+
+-   o servidor recebe o primeiro valor da hora atual do item
+-   faltam 5 minutos ou menos para o final da hora atual e ainda não há valores da hora atual do item
+-   o servidor é parado
+
+Para ver tendências em um gráfico, você precisa esperar pelo menos até o início da próxima hora (se o item for atualizado com frequência) e no máximo até o final da próxima hora (se o item for atualizado raramente), o que é no máximo 2 horas.
+
+Quando o servidor grava o cache de tendências e já existem tendências no banco de dados para essa hora (por exemplo, o servidor foi reiniciado no meio da hora), o servidor precisa usar comandos de atualização em vez de simples inserções.
+Portanto, em uma instalação maior, se for necessário reiniciar, é desejável parar o servidor no final de uma hora e iniciar no início da próxima hora para evitar sobreposição de dados de tendências.
+
+As tabelas de histórico não participam da geração de tendências de nenhuma forma.
+
+::: noteimportant
+Se as tendências forem definidas como '0', o servidor Zabbix não calcula nem armazena tendências.
+:::
+
+::: noteclassic
+As tendências são calculadas e armazenadas com o mesmo tipo de dado dos valores originais.
+Como resultado, os cálculos de valor médio de valores do tipo de dado sem sinal são arredondados e quanto menor o intervalo de valores, menos preciso será o resultado.
+Por exemplo, se o item tiver valores 0 e 1, o valor médio será 0, não 0,5.
+
+Além disso, reiniciar o servidor pode resultar em perda de precisão nos cálculos de valor médio do tipo de dado sem sinal para a hora atual.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

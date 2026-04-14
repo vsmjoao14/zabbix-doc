@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/service/get.md">
+    <body>
+      <trans-unit id="2587902b" xml:space="preserve">
+        <source># service.get</source>
+        <target># service.get</target>
+      </trans-unit>
+      <trans-unit id="bfd5de7f" xml:space="preserve">
+        <source>### Description
+
+`integer/array service.get(object parameters)`
+
+The method allows to retrieve services according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array service.get(object parameters)`
+
+O método permite recuperar serviços de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e7637a1d" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|serviceids|ID/array|Return only services with the given IDs.|
+|parentids|ID/array|Return only services that are linked to the given parent services.|
+|deep\_parentids|flag|Return all direct and indirect child services. Used together with `parentids`.|
+|childids|ID/array|Return only services that are linked to the given child services.|
+|evaltype|integer|Tag [evaluation method](/manual/web_interface/frontend_sections/services/service#using-filter).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|tags|object/array|Return only services with the given tags.&lt;br&gt;Format: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;An empty array returns all services.&lt;br&gt;&lt;br&gt;Possible [operator](/manual/web_interface/frontend_sections/services/service#using-filter) values:&lt;br&gt;0 - *(default)* Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.|
+|problem\_tags|object/array|Return only services with the given problem tags.&lt;br&gt;Format: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;An empty array returns all services.&lt;br&gt;&lt;br&gt;Possible [operator](/manual/web_interface/frontend_sections/services/service#using-filter) values:&lt;br&gt;0 - *(default)* Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.|
+|without\_problem\_tags|flag|Return only services without problem tags.|
+|slaids|ID/array|Return only services that are linked to the specific SLA(s).|
+|selectChildren|query|Return a `children` property with the [child services](/manual/it_services/service_tree).&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectParents|query|Return a `parents` property with the [parent services](/manual/it_services/service_tree).&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectTags|query|Return a [`tags`](/manual/api/reference/service/object#service-tag) property with service tags.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectProblemEvents|query|Return a `problem_events` property with an array of problem event objects.&lt;br&gt;&lt;br&gt;The problem event object has the following properties:&lt;br&gt;`eventid` - `(ID)` Event ID;&lt;br&gt;`severity` - `(string)` Current event severity;&lt;br&gt;`name` - `(string)` Resolved event name.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectProblemTags|query|Return a [`problem_tags`](/manual/api/reference/service/object#problem-tag) property with problem tags.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectStatusRules|query|Return a [`status_rules`](/manual/api/reference/service/object#status-rule) property with status rules.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectStatusTimeline|object/array|Return a `status_timeline` property containing service state changes for given periods.&lt;br&gt;&lt;br&gt;Format `[{"period_from": "&lt;period_from&gt;", "period_to": "&lt;period_to&gt;"}, ...]` - `period_from` being a starting date (inclusive; integer timestamp) and `period_to` being an ending date (exclusive; integer timestamp) for the period you're interested in.&lt;br&gt;&lt;br&gt;Returns an array of entries containing a `start_value` property and an [`alarms`](/manual/api/reference/service/object#service-alarm) array for the state changes within specified periods.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `serviceid`, `name`, `status`, `sortorder`, `created_at`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|serviceids|ID/array|Retorna apenas os serviços com os IDs fornecidos.|
+|parentids|ID/array|Retorna apenas os serviços que estão vinculados aos serviços pai fornecidos.|
+|deep\_parentids|flag|Retorna todos os serviços filhos diretos e indiretos. Usado junto com `parentids`.|
+|childids|ID/array|Retorna apenas os serviços que estão vinculados aos serviços filhos fornecidos.|
+|evaltype|integer|[Método de avaliação](/manual/web_interface/frontend_sections/services/service#using-filter) da tag.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* E/OU;&lt;br&gt;2 - OU.|
+|tags|object/array|Retorna apenas os serviços com as tags fornecidas.&lt;br&gt;Formato: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;Um array vazio retorna todos os serviços.&lt;br&gt;&lt;br&gt;Valores possíveis para o [operador](/manual/web_interface/frontend_sections/services/service#using-filter):&lt;br&gt;0 - *(padrão)* Contém;&lt;br&gt;1 - Igual;&lt;br&gt;2 - Não contém;&lt;br&gt;3 - Não é igual;&lt;br&gt;4 - Existe;&lt;br&gt;5 - Não existe.|
+|problem\_tags|object/array|Retorna apenas os serviços com as tags de problema fornecidas.&lt;br&gt;Formato: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;Um array vazio retorna todos os serviços.&lt;br&gt;&lt;br&gt;Valores possíveis para o [operador](/manual/web_interface/frontend_sections/services/service#using-filter):&lt;br&gt;0 - *(padrão)* Contém;&lt;br&gt;1 - Igual;&lt;br&gt;2 - Não contém;&lt;br&gt;3 - Não é igual;&lt;br&gt;4 - Existe;&lt;br&gt;5 - Não existe.|
+|without\_problem\_tags|flag|Retorna apenas os serviços sem tags de problema.|
+|slaids|ID/array|Retorna apenas os serviços que estão vinculados ao(s) SLA(s) específico(s).|
+|selectChildren|query|Retorna uma propriedade `children` com os [serviços filhos](/manual/it_services/service_tree).&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectParents|query|Retorna uma propriedade `parents` com os [serviços pai](/manual/it_services/service_tree).&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectTags|query|Retorna uma propriedade [`tags`](/manual/api/reference/service/object#service-tag) com as tags do serviço.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectProblemEvents|query|Retorna uma propriedade `problem_events` com um array de objetos de eventos de problema.&lt;br&gt;&lt;br&gt;O objeto de evento de problema possui as seguintes propriedades:&lt;br&gt;`eventid` - `(ID)` ID do evento;&lt;br&gt;`severity` - `(string)` Gravidade atual do evento;&lt;br&gt;`name` - `(string)` Nome resolvido do evento.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectProblemTags|query|Retorna uma propriedade [`problem_tags`](/manual/api/reference/service/object#problem-tag) com as tags de problema.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectStatusRules|query|Retorna uma propriedade [`status_rules`](/manual/api/reference/service/object#status-rule) com as regras de status.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectStatusTimeline|object/array|Retorna uma propriedade `status_timeline` contendo as mudanças de estado do serviço para os períodos fornecidos.&lt;br&gt;&lt;br&gt;Formato `[{"period_from": "&lt;period_from&gt;", "period_to": "&lt;period_to&gt;"}, ...]` - `period_from` sendo a data de início (inclusiva; timestamp inteiro) e `period_to` sendo a data de término (exclusiva; timestamp inteiro) para o período de interesse.&lt;br&gt;&lt;br&gt;Retorna um array de entradas contendo uma propriedade `start_value` e um array [`alarms`](/manual/api/reference/service/object#service-alarm) para as mudanças de estado dentro dos períodos especificados.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `serviceid`, `name`, `status`, `sortorder`, `created_at`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno  
+  
+`(integer/array)` Retorna:  
+  
+- uma matriz de objetos;  
+- a contagem de objetos recuperados, se o parâmetro `countOutput` foi usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="cd4e4011" xml:space="preserve">
+        <source>#### Retrieving all services
+
+Retrieve all data about all services and their dependencies.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.get",
+    "params": {
+        "output": "extend",
+        "selectChildren": "extend",
+        "selectParents": ["serviceid", "name"]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "serviceid": "1",
+            "name": "Zabbix cluster",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "8d77bd91b62347e4b79382912eb5df95",
+            "created_at": "1761742392",
+            "readonly": false,
+            "parents": [],
+            "children": [
+                {
+                    "serviceid": "2",
+                    "name": "Zabbix server node 1",
+                    "status": "-1",
+                    "algorithm": "2",
+                    "sortorder": "0",
+                    "weight": "0",
+                    "propagation_rule": "0",
+                    "propagation_value": "0",
+                    "description": "",
+                    "uuid": "195911d26d7f4e218d6217079bcd5929",
+                    "created_at": "1761742623",
+                    "readonly": false
+                },
+                {
+                    "serviceid": "3",
+                    "name": "Zabbix server node 2",
+                    "status": "-1",
+                    "algorithm": "2",
+                    "sortorder": "0",
+                    "weight": "0",
+                    "propagation_rule": "0",
+                    "propagation_value": "0",
+                    "description": "",
+                    "uuid": "9fc659a30fe244f690dff25fc2a9db5c",
+                    "created_at": "1761742654",
+                    "readonly": false
+                }
+            ]
+        },
+        {
+            "serviceid": "2",
+            "name": "Zabbix server node 1",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "195911d26d7f4e218d6217079bcd5929",
+            "created_at": "1761742623",
+            "readonly": false,
+            "parents": [
+                {
+                    "serviceid": "1",
+                    "name": "Zabbix cluster"
+                }
+            ],
+            "children": []
+        },
+        {
+            "serviceid": "3",
+            "name": "Zabbix server node 2",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "9fc659a30fe244f690dff25fc2a9db5c",
+            "created_at": "1761742654",
+            "readonly": false,
+            "parents": [
+                {
+                    "serviceid": "1",
+                    "name": "Zabbix cluster"
+                }
+            ],
+            "children": []
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando todos os serviços
+
+Recupere todos os dados sobre todos os serviços e suas dependências.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.get",
+    "params": {
+        "output": "extend",
+        "selectChildren": "extend",
+        "selectParents": ["serviceid", "name"]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "serviceid": "1",
+            "name": "Zabbix cluster",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "8d77bd91b62347e4b79382912eb5df95",
+            "created_at": "1761742392",
+            "readonly": false,
+            "parents": [],
+            "children": [
+                {
+                    "serviceid": "2",
+                    "name": "Zabbix server node 1",
+                    "status": "-1",
+                    "algorithm": "2",
+                    "sortorder": "0",
+                    "weight": "0",
+                    "propagation_rule": "0",
+                    "propagation_value": "0",
+                    "description": "",
+                    "uuid": "195911d26d7f4e218d6217079bcd5929",
+                    "created_at": "1761742623",
+                    "readonly": false
+                },
+                {
+                    "serviceid": "3",
+                    "name": "Zabbix server node 2",
+                    "status": "-1",
+                    "algorithm": "2",
+                    "sortorder": "0",
+                    "weight": "0",
+                    "propagation_rule": "0",
+                    "propagation_value": "0",
+                    "description": "",
+                    "uuid": "9fc659a30fe244f690dff25fc2a9db5c",
+                    "created_at": "1761742654",
+                    "readonly": false
+                }
+            ]
+        },
+        {
+            "serviceid": "2",
+            "name": "Zabbix server node 1",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "195911d26d7f4e218d6217079bcd5929",
+            "created_at": "1761742623",
+            "readonly": false,
+            "parents": [
+                {
+                    "serviceid": "1",
+                    "name": "Zabbix cluster"
+                }
+            ],
+            "children": []
+        },
+        {
+            "serviceid": "3",
+            "name": "Zabbix server node 2",
+            "status": "-1",
+            "algorithm": "2",
+            "sortorder": "0",
+            "weight": "0",
+            "propagation_rule": "0",
+            "propagation_value": "0",
+            "description": "",
+            "uuid": "9fc659a30fe244f690dff25fc2a9db5c",
+            "created_at": "1761742654",
+            "readonly": false,
+            "parents": [
+                {
+                    "serviceid": "1",
+                    "name": "Zabbix cluster"
+                }
+            ],
+            "children": []
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="05e3cf18" xml:space="preserve">
+        <source>### Source
+
+CService::get() in *ui/include/classes/api/services/CService.php*.</source>
+        <target>### Fonte
+
+CService::get() in *ui/include/classes/api/services/CService.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

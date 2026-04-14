@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/users/user_roles.md">
+    <body>
+      <trans-unit id="6705152d" xml:space="preserve">
+        <source># 2 User roles</source>
+        <target># 5 Funções do usuário</target>
+      </trans-unit>
+      <trans-unit id="58a614ec" xml:space="preserve">
+        <source>#### Overview
+
+In the *Users &gt; User roles* section you may create user roles. 
+
+User roles allow to create fine-grained permissions based on 
+the initially selected user type (*User*, *Admin*, *Super admin*).
+
+Upon selecting a user type, all available permissions for this user 
+type are granted (checked by default).
+
+Permissions can only be revoked from the subset that is available for 
+the user type; they cannot be extended beyond what is available for the 
+user type. 
+
+Checkboxes for unavailable permissions are grayed out; users will not 
+be able to access the element even by entering a direct URL to 
+this element into the browser.
+
+::: noteclassic
+Restricting access to some UI elements only prevents opening that page—it does not remove the ability to access underlying data on other parts of the interface.
+:::
+
+User roles can be assigned to system users. Each user may have only one role assigned.</source>
+        <target>#### Visão geral
+
+Na seção *Usuários &gt; Funções de usuário* você pode criar funções de usuário.
+
+As funções de usuário permitem criar permissões detalhadas com base no tipo de usuário selecionado inicialmente (*Usuário*, *Admin*, *Super admin*).
+
+Ao selecionar um tipo de usuário, todas as permissões disponíveis para esse tipo de usuário são concedidas (marcadas por padrão).
+
+As permissões só podem ser revogadas do subconjunto que está disponível para o tipo de usuário; elas não podem ser estendidas além do que está disponível para o tipo de usuário.
+
+As caixas de seleção para permissões indisponíveis ficam acinzentadas; os usuários não poderão acessar o elemento mesmo inserindo uma URL direta para esse elemento no navegador.
+
+::: noteclassic
+Restringir o acesso a alguns elementos da interface do usuário apenas impede a abertura dessa página — não remove a capacidade de acessar os dados subjacentes em outras partes da interface.
+:::
+
+As funções de usuário podem ser atribuídas a usuários do sistema. Cada usuário pode ter apenas uma função atribuída.</target>
+      </trans-unit>
+      <trans-unit id="61e00095" xml:space="preserve">
+        <source>#### Default user roles
+
+By default, Zabbix is configured with four user roles, which have a
+pre-defined set of permissions:
+
+-   Guest role
+-   User role
+-   Admin role
+-   Super admin role
+
+![](../../../../../assets/en/manual/web_interface/user_roles.png){width="600"}
+
+These are based on the main user types in Zabbix.
+The list of all users assigned the respective role is displayed. The users included in disabled groups are stated in red. The *Guest role* is a 
+user-type role with the only permissions to view some frontend sections.
+
+::: noteclassic
+The default *Super admin role* cannot be modified or deleted,
+because at least one Super admin user with unlimited privileges must
+exist in Zabbix. Users of type *Super admin* can modify settings 
+of their own role, but not the user type. 
+:::</source>
+        <target>#### Funções de usuário padrão
+
+Por padrão, o Zabbix é configurado com quatro funções de usuário, que possuem um conjunto predefinido de permissões:
+
+-   Função de convidado
+-   Função de usuário
+-   Função de administrador
+-   Função de superadministrador
+
+![](../../../../../assets/en/manual/web_interface/user_roles.png){width="600"}
+
+Estas são baseadas nos principais tipos de usuário do Zabbix.
+A lista de todos os usuários atribuídos à respectiva função é exibida. Os usuários incluídos em grupos desabilitados são indicados em vermelho. A *Função de convidado* é uma função do tipo usuário com a única permissão de visualizar algumas seções do frontend.
+
+::: noteclassic
+A *Função de superadministrador* padrão não pode ser modificada ou excluída,
+porque deve existir pelo menos um usuário superadministrador com privilégios ilimitados no Zabbix. Usuários do tipo *superadministrador* podem modificar as configurações de sua própria função, mas não o tipo de usuário.
+:::</target>
+      </trans-unit>
+      <trans-unit id="61ab39c3" xml:space="preserve">
+        <source>
+#### Configuration
+
+To create a new role, click on the *Create user role* button at the top
+right corner. To update an existing role, click on the role name to open
+the configuration form.
+
+![](../../../../../assets/en/manual/web_interface/user_role.png){width="600"}
+
+Available permissions are displayed. To revoke a certain permission, 
+unmark its checkbox. 
+
+Available permissions along with the defaults for each pre-configured 
+user role in Zabbix are described below.</source>
+        <target>#### Configuração
+
+Para criar uma nova função, clique no botão *Criar função de usuário* no canto superior direito. Para atualizar uma função existente, clique no nome da função para abrir o formulário de configuração.
+
+![](../../../../../assets/en/manual/web_interface/user_role.png){width="600"}
+
+As permissões disponíveis são exibidas. Para revogar uma determinada permissão, desmarque sua caixa de seleção.
+
+As permissões disponíveis, juntamente com os padrões para cada função de usuário pré-configurada no Zabbix, são descritas abaixo.</target>
+      </trans-unit>
+      <trans-unit id="a18513bb" xml:space="preserve">
+        <source>
+#### Default permissions
+
+**Access to UI elements**
+
+The default access to menu sections depends on the user type. See 
+the Permissions page for [details](/manual/config/users_and_usergroups/permissions#user_types).
+
+**Access to other options**
+
+| | | | | | | |
+|-|----------|-----------------------------|----|----|----|----|
+|**Parameter**|&lt;|**Description**|**Default user roles**|&lt;|&lt;|&lt;|
+| |&lt;|&lt;|*Super admin role*|*Admin role*|*User role*|*Guest role*|
+|*Default access to new UI elements*|&lt;|This option specifies how new menu sections will be accessible after a Zabbix upgrade. Existing menu sections of modules remain unaffected.|Yes|Yes|Yes|Yes|
+|**Access to services**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |Read-write access to services|Select read-write access to services:&lt;br&gt;**None** - no access at all&lt;br&gt;**All** - access to all services is read-write&lt;br&gt;**Service list** - select services for read-write access&lt;br&gt;&lt;br&gt;The read-write access, if granted, takes precedence over the read-only access settings and is dynamically inherited by the child services.|All|All|None|None|
+|^|Read-write access to services with tag|Specify tag name and, optionally, value to additionally grant read-write access to services matching the tag.&lt;br&gt;This option is available if 'Service list' is selected in the *Read-write access to services* parameter.&lt;br&gt;The read-write access, if granted, takes precedence over the read-only access settings and is dynamically inherited by the child services.|^|^|^|^|
+|^|Read-only access to services|Select read-only access to services:&lt;br&gt;**None** - no access at all&lt;br&gt;**All** - access to all services is read-only&lt;br&gt;**Service list** - select services for read-only access&lt;br&gt;&lt;br&gt;The read-only access does not take precedence over the read-write access and is dynamically inherited by the child services.|^|^|All|All|
+|^|Read-only access to services with tag|Specify tag name and, optionally, value to additionally grant read-only access to services matching the tag.&lt;br&gt;This option is available if 'Service list' is selected in the *Read-only access to services* parameter.&lt;br&gt;The read-only access does not take precedence over the read-write access and is dynamically inherited by the child services.|^|^|^|^|
+|**Access to modules**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |&lt;Module name&gt;|Allow/deny access to a specific module. Only enabled modules are shown in this section. It is not possible to grant or restrict access to a module that is currently disabled.|Yes|Yes|Yes|Yes|
+|^|*Default access to new modules*|This option specifies how new modules and widgets will be accessible after a Zabbix upgrade. It also applies to modules and widgets added in the *Administration &gt; General &gt; Modules section*.|^|^|^|^|
+|**Access to API**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |*Enabled*|Enable/disable access to API.|Yes|Yes|Yes|No|
+|^|*API methods*|Select either *Allow list* to allow, or *Deny list* to deny the API methods specified in the search field. Note that it is not possible to allow some API methods and deny others.&lt;br&gt;&lt;br&gt;In the search field, start typing the method name, then select the method from the auto-complete list.&lt;br&gt;You can also press the Select button and select methods from the full list available for this user type. Note that if certain action from the Access to actions block is unchecked, users will not be able to use API methods related to this action.&lt;br&gt;&lt;br&gt;Wildcards are supported. Examples: `dashboard.*` (all methods of 'dashboard.' API service) `*` (any method), `*.export` (methods with '.export' name from all API services).&lt;br&gt;&lt;br&gt;If no methods have been specified the *Allow/Deny list* rule will be ignored.|^|^|^|^|
+|**Access to actions**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |Create and edit dashboards|Clearing this checkbox will also revoke the rights to use `.create`, `.update` and `.delete` API methods for the corresponding elements.|Yes|Yes|Yes|No|
+|^|Create and edit maps| |^|^|^|^|
+|^|Create and edit maintenance|^|^|^|No|^|
+|^|Add problem comments|Clearing this checkbox will also revoke the rights to perform corresponding action via `event.acknowledge` API method.|^|^|Yes|^|
+|^|Change severity| |^|^|^|^|
+|^|Acknowledge problems|^|^|^|^|^|
+|^|Suppress problems|^|^|^|^|^|
+|^|Close problems|^|^|^|^|^|
+|^|Execute scripts|Clearing this checkbox will also revoke the rights to use the `script.execute` API method.|^|^|^|^|
+|^|Manage API tokens|Clearing this checkbox will also revoke the rights to use all `token.` API methods.|^|^|^|^|
+|^|Manage scheduled reports|Clearing this checkbox will also revoke the rights to use all `report.` API methods.|^|^|No|^|
+|^|Manage SLA|Enable/disable the rights to manage [SLA](/manual/web_interface/frontend_sections/services/sla).|^|^|^|^|
+|^|Invoke "Execute now" on read-only hosts|Allow to use the "Execute now" option in latest data for items of read-only hosts.|^|^|Yes|^|
+|^|Change problem ranking|Allow to change the problem ranking from cause to symptom, and vice versa.|^|^|^|^|
+|^|Default access to new actions|This option specifies how new actions will be accessible after a Zabbix upgrade.|^|^|^|^|
+
+See also:
+
+-   [Configuring a user](/manual/config/users_and_usergroups/user)</source>
+        <target>#### Permissões padrão
+
+**Acesso aos elementos da interface**
+
+O acesso padrão às seções do menu depende do tipo de usuário. Veja a página de Permissões para [detalhes](/manual/config/users_and_usergroups/permissions#user_types).
+
+**Acesso a outras opções**
+
+| | | | | | | |
+|-|----------|-----------------------------|----|----|----|----|
+|**Parâmetro**|&lt;|**Descrição**|**Funções de usuário padrão**|&lt;|&lt;|&lt;|
+| |&lt;|&lt;|*Função de superadministrador*|*Função de administrador*|*Função de usuário*|*Função de convidado*|
+|*Acesso padrão a novos elementos da interface*|&lt;|Esta opção especifica como as novas seções do menu estarão acessíveis após uma atualização do Zabbix. As seções de menu existentes dos módulos permanecem inalteradas.|Sim|Sim|Sim|Sim|
+|**Acesso a serviços**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |Acesso de leitura e gravação a serviços|Selecione o acesso de leitura e gravação a serviços:&lt;br&gt;**Nenhum** - sem acesso&lt;br&gt;**Todos** - acesso de leitura e gravação a todos os serviços&lt;br&gt;**Lista de serviços** - selecione os serviços para acesso de leitura e gravação&lt;br&gt;&lt;br&gt;O acesso de leitura e gravação, se concedido, tem precedência sobre as configurações de acesso somente leitura e é herdado dinamicamente pelos serviços filhos.|Todos|Todos|Nenhum|Nenhum|
+|^|Acesso de leitura e gravação a serviços com tag|Especifique o nome da tag e, opcionalmente, o valor para conceder acesso adicional de leitura e gravação a serviços que correspondam à tag.&lt;br&gt;Esta opção está disponível se 'Lista de serviços' for selecionada no parâmetro *Acesso de leitura e gravação a serviços*.&lt;br&gt;O acesso de leitura e gravação, se concedido, tem precedência sobre as configurações de acesso somente leitura e é herdado dinamicamente pelos serviços filhos.|^|^|^|^|
+|^|Acesso somente leitura a serviços|Selecione o acesso somente leitura a serviços:&lt;br&gt;**Nenhum** - sem acesso&lt;br&gt;**Todos** - acesso somente leitura a todos os serviços&lt;br&gt;**Lista de serviços** - selecione os serviços para acesso somente leitura&lt;br&gt;&lt;br&gt;O acesso somente leitura não tem precedência sobre o acesso de leitura e gravação e é herdado dinamicamente pelos serviços filhos.|^|^|Todos|Todos|
+|^|Acesso somente leitura a serviços com tag|Especifique o nome da tag e, opcionalmente, o valor para conceder acesso adicional somente leitura a serviços que correspondam à tag.&lt;br&gt;Esta opção está disponível se 'Lista de serviços' for selecionada no parâmetro *Acesso somente leitura a serviços*.&lt;br&gt;O acesso somente leitura não tem precedência sobre o acesso de leitura e gravação e é herdado dinamicamente pelos serviços filhos.|^|^|^|^|
+|**Acesso a módulos**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |&lt;Nome do módulo&gt;|Permitir/recusar acesso a um módulo específico. Apenas módulos habilitados são exibidos nesta seção. Não é possível conceder ou restringir acesso a um módulo que está atualmente desabilitado.|Sim|Sim|Sim|Sim|
+|^|*Acesso padrão a novos módulos*|Esta opção especifica como novos módulos e widgets estarão acessíveis após uma atualização do Zabbix. Também se aplica a módulos e widgets adicionados em *Administração &gt; Geral &gt; Módulos*.|^|^|^|^|
+|**Acesso à API**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |*Habilitado*|Habilitar/desabilitar o acesso à API.|Sim|Sim|Sim|Não|
+|^|*Métodos da API*|Selecione *Lista de permissão* para permitir, ou *Lista de negação* para negar os métodos da API especificados no campo de pesquisa. Observe que não é possível permitir alguns métodos da API e negar outros.&lt;br&gt;&lt;br&gt;No campo de pesquisa, comece a digitar o nome do método e selecione o método na lista de preenchimento automático.&lt;br&gt;Você também pode pressionar o botão Selecionar e selecionar métodos da lista completa disponível para este tipo de usuário. Observe que, se determinada ação do bloco Acesso a ações estiver desmarcada, os usuários não poderão usar métodos da API relacionados a essa ação.&lt;br&gt;&lt;br&gt;Curingas são suportados. Exemplos: `dashboard.*` (todos os métodos do serviço de API 'dashboard.') `*` (qualquer método), `*.export` (métodos com o nome '.export' de todos os serviços de API).&lt;br&gt;&lt;br&gt;Se nenhum método tiver sido especificado, a regra *Lista de permissão/negação* será ignorada.|^|^|^|^|
+|**Acesso a ações**|&lt;|&lt;|&lt;|&lt;|&lt;|&lt;|
+| |Criar e editar painéis|Desmarcar esta caixa também revogará os direitos de usar os métodos da API `.create`, `.update` e `.delete` para os elementos correspondentes.|Sim|Sim|Sim|Não|
+|^|Criar e editar mapas| |^|^|^|^|
+|^|Criar e editar manutenção|^|^|^|Não|^|
+|^|Adicionar comentários ao problema|Desmarcar esta caixa também revogará os direitos de executar a ação correspondente via método da API `event.acknowledge`.|^|^|Sim|^|
+|^|Alterar severidade| |^|^|^|^|
+|^|Reconhecer problemas|^|^|^|^|^|
+|^|Suprimir problemas|^|^|^|^|^|
+|^|Fechar problemas|^|^|^|^|^|
+|^|Executar scripts|Desmarcar esta caixa também revogará os direitos de usar o método da API `script.execute`.|^|^|^|^|
+|^|Gerenciar tokens de API|Desmarcar esta caixa também revogará os direitos de usar todos os métodos da API `token.`.|^|^|^|^|
+|^|Gerenciar relatórios agendados|Desmarcar esta caixa também revogará os direitos de usar todos os métodos da API `report.`.|^|^|Não|^|
+|^|Gerenciar SLA|Habilitar/desabilitar os direitos de gerenciar [SLA](/manual/web_interface/frontend_sections/services/sla).|^|^|^|^|
+|^|Invocar "Executar agora" em hosts somente leitura|Permitir o uso da opção "Executar agora" nos últimos dados para items de hosts somente leitura.|^|^|Sim|^|
+|^|Alterar classificação do problema|Permitir alterar a classificação do problema de causa para sintoma e vice-versa.|^|^|^|^|
+|^|Acesso padrão a novas ações|Esta opção especifica como novas ações estarão acessíveis após uma atualização do Zabbix.|^|^|^|^|
+
+Veja também:
+
+-   [Configurando um usuário](/manual/config/users_and_usergroups/user)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

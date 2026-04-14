@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/mfa/delete.md">
+    <body>
+      <trans-unit id="1bd3a3e7" xml:space="preserve">
+        <source># mfa.delete</source>
+        <target># mfa.delete</target>
+      </trans-unit>
+      <trans-unit id="1181376c" xml:space="preserve">
+        <source>### Description
+
+`object mfa.delete(array mfaids)`
+
+This method allows to delete MFA methods.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object mfa.delete(array mfaids)`
+
+Este método permite excluir métodos MFA.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="af24f7d3" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the MFA methods to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos métodos MFA a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="77911e4e" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted MFA methods under the `mfaids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos métodos MFA excluídos na propriedade `mfaids`.</target>
+      </trans-unit>
+      <trans-unit id="1f534df2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="f8dd21c2" xml:space="preserve">
+        <source>#### Deleting MFA methods
+
+Delete an MFA method.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.delete",
+    "params": [
+        "2"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "mfaids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo métodos MFA
+
+Exclua um método MFA.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.delete",
+    "params": [
+        "2"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "mfaids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="7d786af5" xml:space="preserve">
+        <source>### Source
+
+CMfa::delete() in *ui/include/classes/api/services/CMfa.php*.</source>
+        <target>### Fonte
+
+CMfa::delete() em *ui/include/classes/api/services/CMfa.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

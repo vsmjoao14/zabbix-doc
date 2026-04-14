@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/trend/get.md">
+    <body>
+      <trans-unit id="669b84c5" xml:space="preserve">
+        <source># trend.get</source>
+        <target># trend.get</target>
+      </trans-unit>
+      <trans-unit id="b49a69bd" xml:space="preserve">
+        <source>### Description
+
+`integer/array trend.get(object parameters)`
+
+The method allows to retrieve trend data according to the given parameters.
+
+::: noteclassic
+This method is available to users of any type. 
+Permissions to call the method can be revoked in user role settings. 
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array trend.get(object parameters)`
+
+O método permite recuperar dados de tendência de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e33350ec" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemids|ID/array|Return only trends with the given item IDs.|
+|time\_from|timestamp|Return only values that have been collected after or at the given time.|
+|time\_till|timestamp|Return only values that have been collected before or at the given time.|
+|countOutput|boolean|Count the number of retrieved objects.|
+|limit|integer|Limit the amount of retrieved objects.|
+|output|query|Set [Trend object](/manual/api/reference/trend/object) properties to be returned.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|itemids|ID/array|Retorna apenas tendências com os IDs de item fornecidos.|
+|time\_from|timestamp|Retorna apenas valores que foram coletados após ou no horário fornecido.|
+|time\_till|timestamp|Retorna apenas valores que foram coletados antes ou no horário fornecido.|
+|countOutput|boolean|Conta o número de objetos recuperados.|
+|limit|integer|Limita a quantidade de objetos recuperados.|
+|output|query|Define as propriedades do [objeto Trend](/manual/api/reference/trend/object) a serem retornadas.|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno  
+  
+`(integer/array)` Retorna:  
+  
+- uma matriz de objetos;  
+- a contagem de objetos recuperados, se o parâmetro `countOutput` foi usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="98fd9c3f" xml:space="preserve">
+        <source>#### Retrieving item trend data
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trend.get",
+    "params": {
+        "output": [
+            "itemid",
+            "clock",
+            "num",
+            "value_min",
+            "value_avg",
+            "value_max"
+        ],
+        "itemids": [
+            "23715"
+        ],
+        "limit": "1"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "23715",
+            "clock": "1446199200",
+            "num": "60",
+            "value_min": "0.165",
+            "value_avg": "0.2168",
+            "value_max": "0.35"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando dados de tendência do item
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trend.get",
+    "params": {
+        "output": [
+            "itemid",
+            "clock",
+            "num",
+            "value_min",
+            "value_avg",
+            "value_max"
+        ],
+        "itemids": [
+            "23715"
+        ],
+        "limit": "1"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "23715",
+            "clock": "1446199200",
+            "num": "60",
+            "value_min": "0.165",
+            "value_avg": "0.2168",
+            "value_max": "0.35"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="852a9753" xml:space="preserve">
+        <source>### Source
+
+CTrend::get() in *ui/include/classes/api/services/CTrend.php*.</source>
+        <target>### Fonte
+
+CTrend::get() in *ui/include/classes/api/services/CTrend.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

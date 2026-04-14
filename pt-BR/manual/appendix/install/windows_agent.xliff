@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/windows_agent.md">
+    <body>
+      <trans-unit id="9884b1d2" xml:space="preserve">
+        <source># 10 Zabbix agent on Microsoft Windows</source>
+        <target># 10 Agent Zabbix no Microsoft Windows</target>
+      </trans-unit>
+      <trans-unit id="bc82b50c" xml:space="preserve">
+        <source>#### Configuring agent
+
+Both generations of Zabbix agents run as a Windows service. For Zabbix
+agent 2, replace *agentd* with *agent2* in the instructions below.
+
+You can run a single instance of Zabbix agent or multiple instances of
+the agent on a Microsoft Windows host. A single instance may use either:
+
+-   the default configuration file, located in the same 
+directory as the agent binary;
+-   a configuration file specified in the command line. 
+
+In case of multiple instances each agent instance must have its own 
+configuration file (one of the instances can use the default configuration file).
+
+An example configuration file is available in the Zabbix source archive as:
+
+-   `conf/zabbix_agentd.conf` for Zabbix agent;
+-   `conf/zabbix_agent2.conf` for Zabbix agent2.
+
+If you want to install Zabbix agent/agent 2 for Windows as a service from an 
+[archive](https://www.zabbix.com/download_agents) without specifying the 
+configuration file explicitly, then, before installing the agent:
+
+-   `conf/zabbix_agentd.conf` should be copied manually to the directory where 
+zabbix_agentd.exe will be installed;
+-   `conf/zabbix_agent2.conf` and the `conf/zabbix_agent2.d` directory should be 
+copied manually to the directory where zabbix_agent2.exe will be installed.
+
+See the [configuration file](/manual/appendix/config/zabbix_agentd_win)
+options for details on configuring Zabbix Windows agent.</source>
+        <target>#### Configurando o agent
+
+Ambas as gerações dos agents Zabbix são executadas como um serviço do Windows. Para o Zabbix agent 2, substitua *agentd* por *agent2* nas instruções abaixo.
+
+Você pode executar uma única instância do agent Zabbix ou várias instâncias do agent em um host Microsoft Windows. Uma única instância pode usar:
+
+-   o arquivo de configuração padrão, localizado no mesmo diretório que o binário do agent;
+-   um arquivo de configuração especificado na linha de comando.
+
+No caso de múltiplas instâncias, cada instância do agent deve ter seu próprio arquivo de configuração (uma das instâncias pode usar o arquivo de configuração padrão).
+
+Um arquivo de configuração de exemplo está disponível no arquivo-fonte do Zabbix como:
+
+-   `conf/zabbix_agentd.conf` para o Zabbix agent;
+-   `conf/zabbix_agent2.conf` para o Zabbix agent2.
+
+Se você deseja instalar o agent/agent 2 do Zabbix para Windows como um serviço a partir de um [arquivo compactado](https://www.zabbix.com/download_agents) sem especificar explicitamente o arquivo de configuração, então, antes de instalar o agent:
+
+-   `conf/zabbix_agentd.conf` deve ser copiado manualmente para o diretório onde o zabbix_agentd.exe será instalado;
+-   `conf/zabbix_agent2.conf` e o diretório `conf/zabbix_agent2.d` devem ser copiados manualmente para o diretório onde o zabbix_agent2.exe será instalado.
+
+Consulte as opções do [arquivo de configuração](/manual/appendix/config/zabbix_agentd_win) para obter detalhes sobre como configurar o agent Zabbix para Windows.</target>
+      </trans-unit>
+      <trans-unit id="011f29f0" xml:space="preserve">
+        <source>##### Hostname parameter
+
+To perform [active
+checks](/manual/appendix/items/activepassive#active_checks) on a host
+Zabbix agent needs to have the hostname defined. Moreover, the hostname
+value set on the agent side should exactly match the "[Host
+name](/manual/config/hosts/host)" configured for the host in the
+frontend.
+
+The hostname value on the agent side can be defined by either the
+**Hostname** or **HostnameItem** parameter in the agent [configuration
+file](/manual/appendix/config/zabbix_agentd_win) - or the default values
+are used if any of these parameters are not specified.
+
+The default value for **HostnameItem** parameter is the value returned
+by the "system.hostname" agent key. For Windows, it returns result of the gethostname() function, which queries namespace providers to determine the local host name. If no namespace provider responds, the NetBIOS name is returned.
+
+The default value for **Hostname** is the value returned by the
+HostnameItem parameter. So, in effect, if both these parameters are
+unspecified, the actual hostname will be the host NetBIOS name; Zabbix
+agent will use NetBIOS host name to retrieve the list of active checks
+from Zabbix server and send results to it.
+
+The "system.hostname" key supports two optional parameters - *type* and
+*transform*.
+
+*Type* determines the type of the name the item should return:
+
+-   *netbios* (default) - returns the NetBIOS host name which is limited to 15 symbols and is in the UPPERCASE only;
+-   *host* - case-sensitive, returns the full, real Windows host name (without a domain);
+-   *shorthost* - returns part of the hostname before the first dot.
+    It will return a full string if the name does not contain a dot.
+-   *fqdn* - returns Fully Qualified Domain Name (without the trailing dot).
+
+*Transform* allows to specify additional transformation rule for the hostname:
+
+-   *none* (default) - use the original letter case;
+-   *lower* - convert the text into lowercase.
+
+So, to simplify the configuration of zabbix\_agentd.conf file and make
+it unified, three different approaches can be used:
+
+1.  Leave **Hostname** or **HostnameItem** parameters undefined and
+    Zabbix agent will use NetBIOS host name as the hostname.
+2.  Leave **Hostname** parameter undefined and define **HostnameItem**
+    like this:&lt;br&gt;
+    **HostnameItem=system.hostname\[host\]** - for Zabbix agent to use
+    the full, real (case-sensitive) Windows host name as the hostname.&lt;br&gt;
+    **HostnameItem=system.hostname\[shorthost,lower\]** - for Zabbix
+    agent to use only part of the hostname before the first dot,
+    converted into lowercase.&lt;br&gt;
+    **HostnameItem=system.hostname\[fqdn\]** - for Zabbix agent to use the Fully Qualified Domain Name as the hostname.
+
+Host name is also used as part of Windows service name which is used for
+installing, starting, stopping and uninstalling the Windows service. For
+example, if Zabbix agent configuration file specifies
+`Hostname=Windows_db_server`, then the agent will be installed as a
+Windows service "`Zabbix Agent [Windows_db_server]`". Therefore, to have
+a different Windows service name for each Zabbix agent instance, each
+instance must use a different host name.</source>
+        <target>##### Parâmetro Hostname
+
+Para executar [cheques ativos](/manual/appendix/items/activepassive#active_checks) em um host, o agent Zabbix precisa ter o hostname definido. Além disso, o valor do hostname definido no lado do agent deve corresponder exatamente ao "[Nome do host](/manual/config/hosts/host)" configurado para o host no frontend.
+
+O valor do hostname no lado do agent pode ser definido pelo parâmetro **Hostname** ou **HostnameItem** no [arquivo de configuração](/manual/appendix/config/zabbix_agentd_win) do agent - ou os valores padrão são usados se nenhum desses parâmetros for especificado.
+
+O valor padrão para o parâmetro **HostnameItem** é o valor retornado pela chave do agent "system.hostname". Para Windows, retorna o resultado da função gethostname(), que consulta os provedores de namespace para determinar o nome do host local. Se nenhum provedor de namespace responder, o nome NetBIOS é retornado.
+
+O valor padrão para **Hostname** é o valor retornado pelo parâmetro HostnameItem. Portanto, na prática, se ambos os parâmetros não forem especificados, o hostname real será o nome NetBIOS do host; o agent Zabbix usará o nome NetBIOS do host para recuperar a lista de cheques ativos do server Zabbix e enviar os resultados para ele.
+
+A chave "system.hostname" suporta dois parâmetros opcionais - *type* e *transform*.
+
+*Type* determina o tipo de nome que o item deve retornar:
+
+-   *netbios* (padrão) - retorna o nome NetBIOS do host, que é limitado a 15 símbolos e está apenas em MAIÚSCULAS;
+-   *host* - sensível a maiúsculas e minúsculas, retorna o nome completo e real do host Windows (sem domínio);
+-   *shorthost* - retorna a parte do hostname antes do primeiro ponto.
+    Retornará a string completa se o nome não contiver um ponto.
+-   *fqdn* - retorna o Fully Qualified Domain Name (sem o ponto final).
+
+*Transform* permite especificar uma regra de transformação adicional para o hostname:
+
+-   *none* (padrão) - usa o caso original das letras;
+-   *lower* - converte o texto para minúsculas.
+
+Portanto, para simplificar a configuração do arquivo zabbix_agentd.conf e torná-lo unificado, três abordagens diferentes podem ser usadas:
+
+1.  Deixe os parâmetros **Hostname** ou **HostnameItem** indefinidos e o agent Zabbix usará o nome NetBIOS do host como hostname.
+2.  Deixe o parâmetro **Hostname** indefinido e defina **HostnameItem** assim:&lt;br&gt;
+    **HostnameItem=system.hostname\[host\]** - para que o agent Zabbix use o nome completo e real (sensível a maiúsculas e minúsculas) do host Windows como hostname.&lt;br&gt;
+    **HostnameItem=system.hostname\[shorthost,lower\]** - para que o agent Zabbix use apenas a parte do hostname antes do primeiro ponto, convertida em minúsculas.&lt;br&gt;
+    **HostnameItem=system.hostname\[fqdn\]** - para que o agent Zabbix use o Fully Qualified Domain Name como hostname.
+
+O nome do host também é usado como parte do nome do serviço do Windows, que é usado para instalar, iniciar, parar e desinstalar o serviço do Windows. Por exemplo, se o arquivo de configuração do agent Zabbix especificar `Hostname=Windows_db_server`, então o agent será instalado como um serviço do Windows "`Zabbix Agent [Windows_db_server]`". Portanto, para ter um nome de serviço do Windows diferente para cada instância do agent Zabbix, cada instância deve usar um nome de host diferente.</target>
+      </trans-unit>
+      <trans-unit id="1c178c2a" xml:space="preserve">
+        <source>#### Installing agent as Windows service
+
+Before installing the agent, copy `conf/zabbix_agentd.conf` manually to the 
+directory where zabbix_agentd.exe will be installed.
+
+To install a single instance of Zabbix agent with the default
+configuration file:
+
+    zabbix_agentd.exe --install
+
+::: noteimportant
+On a 64-bit system, a 64-bit Zabbix agent version
+is required for all checks related to running 64-bit processes to work
+correctly.
+:::
+
+If you wish to use a configuration file other than the default one, 
+you should use the following command for service installation:
+
+    zabbix_agentd.exe --config &lt;your_configuration_file&gt; --install
+
+A full path to the configuration file should be specified.
+
+Multiple instances of Zabbix agent can be installed as services like
+this:
+
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_1&gt; --install --multiple-agents
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_2&gt; --install --multiple-agents
+      ...
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_N&gt; --install --multiple-agents
+
+The installed service should now be visible in Control Panel.</source>
+        <target>#### Instalando o agent como serviço do Windows
+
+Antes de instalar o agent, copie manualmente o arquivo `conf/zabbix_agentd.conf` para o
+diretório onde o zabbix_agentd.exe será instalado.
+
+Para instalar uma única instância do agent Zabbix com o arquivo de configuração padrão:
+
+    zabbix_agentd.exe --install
+
+::: noteimportant
+Em um sistema de 64 bits, é necessária uma versão de agent Zabbix de 64 bits
+para que todas as verificações relacionadas à execução de processos de 64 bits funcionem
+corretamente.
+:::
+
+Se você deseja usar um arquivo de configuração diferente do padrão,
+deve usar o seguinte comando para instalar o serviço:
+
+    zabbix_agentd.exe --config &lt;seu_arquivo_de_configuração&gt; --install
+
+Um caminho completo para o arquivo de configuração deve ser especificado.
+
+Múltiplas instâncias do agent Zabbix podem ser instaladas como serviços assim:
+
+      zabbix_agentd.exe --config &lt;arquivo_de_configuração_para_instância_1&gt; --install --multiple-agents
+      zabbix_agentd.exe --config &lt;arquivo_de_configuração_para_instância_2&gt; --install --multiple-agents
+      ...
+      zabbix_agentd.exe --config &lt;arquivo_de_configuração_para_instância_N&gt; --install --multiple-agents
+
+O serviço instalado agora deve estar visível no Painel de Controle.</target>
+      </trans-unit>
+      <trans-unit id="635edc59" xml:space="preserve">
+        <source>#### Starting agent
+
+To start the agent service, you can use Control Panel or do it from
+command line.
+
+To start a single instance of Zabbix agent with the default
+configuration file:
+
+     zabbix_agentd.exe --start
+
+To start a single instance of Zabbix agent with another configuration
+file:
+
+     zabbix_agentd.exe --config &lt;your_configuration_file&gt; --start
+
+To start one of multiple instances of Zabbix agent:
+
+     zabbix_agentd.exe --config &lt;configuration_file_for_this_instance&gt; --start --multiple-agents</source>
+        <target>#### Iniciando o agente
+
+Para iniciar o serviço do agente você pode usar o painel de controle ou
+faze-lo a partir da linha de comando.
+
+Iniciar uma instância simples do Zabbix Agent com arquivo padrão de
+configuração:
+
+ zabbix_agentd.exe --start
+
+Iniciar uma instância simples do Zabbix Agent com arquivo de
+configuração específico:
+
+ zabbix_agentd.exe --config &lt;your_configuration_file&gt; --start
+
+Iniciar múltiplas instâncias do Zabbix Agent com arquivo de configuração
+específicos:
+
+ zabbix_agentd.exe --config &lt;configuration_file_for_this_instance&gt; --start --multiple-agents</target>
+      </trans-unit>
+      <trans-unit id="f3f0d3db" xml:space="preserve">
+        <source>#### Stopping agent
+
+To stop the agent service, you can use Control Panel or do it from
+command line.
+
+To stop a single instance of Zabbix agent started with the default
+configuration file:
+
+     zabbix_agentd.exe --stop
+
+To stop a single instance of Zabbix agent started with another
+configuration file:
+
+     zabbix_agentd.exe --config &lt;your_configuration_file&gt; --stop
+
+To stop one of multiple instances of Zabbix agent:
+
+     zabbix_agentd.exe --config &lt;configuration_file_for_this_instance&gt; --stop --multiple-agents</source>
+        <target>#### Parando o agente
+
+Para parar o serviço do agente você pode usar o painel de controle ou
+faze-lo a partir da linha de comando.
+
+Parar uma instância simples do Zabbix Agent com arquivo padrão de
+configuração:
+
+  zabbix_agentd.exe --stop
+
+Parar uma instância simples do Zabbix Agent com arquivo de configuração
+específico:
+
+  zabbix_agentd.exe --config &lt;your_configuration_file&gt; --stop
+
+Parar múltiplas instâncias do Zabbix Agent com arquivo de configuração
+específicos:
+
+ zabbix_agentd.exe --config &lt;configuration_file_for_this_instance&gt; --stop --multiple-agents</target>
+      </trans-unit>
+      <trans-unit id="db2e6708" xml:space="preserve">
+        <source>#### Uninstalling agent Windows service
+
+To uninstall a single instance of Zabbix agent using the default
+configuration file:
+
+       zabbix_agentd.exe --uninstall
+
+To uninstall a single instance of Zabbix agent using a non-default
+configuration file:
+
+       zabbix_agentd.exe --config &lt;your_configuration_file&gt; --uninstall
+
+To uninstall multiple instances of Zabbix agent from Windows services:
+
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_1&gt; --uninstall --multiple-agents
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_2&gt; --uninstall --multiple-agents
+      ...
+      zabbix_agentd.exe --config &lt;configuration_file_for_instance_N&gt; --uninstall --multiple-agents</source>
+        <target>#### Desinstalar o serviço do agente
+
+Para desinstalar uma instância simples do Zabbix Agent com arquivo
+padrão de configuração:
+
+ zabbix_agentd.exe --uninstall
+
+Para desinstalar uma instância simples do Zabbix Agent com arquivo de
+configuração específico:
+
+ zabbix_agentd.exe --config &lt;your_configuration_file&gt; --uninstall
+
+Para desinstalar múltiplas instâncias do Zabbix Agent com arquivo de
+configuração específicos:
+
+ zabbix_agentd.exe --config &lt;configuration_file_for_instance_1&gt; --uninstall --multiple-agents
+ zabbix_agentd.exe --config &lt;configuration_file_for_instance_2&gt; --uninstall --multiple-agents
+ ...
+ zabbix_agentd.exe --config &lt;configuration_file_for_instance_N&gt; --uninstall --multiple-agents</target>
+      </trans-unit>
+      <trans-unit id="b7b226d1" xml:space="preserve">
+        <source>
+#### Limitations
+
+Zabbix agent for Windows does not support
+non-standard Windows configurations where CPUs are distributed
+non-uniformly across NUMA nodes. If logical CPUs are distributed
+non-uniformly, then CPU performance metrics may not be available for
+some CPUs. For example, if there are 72 logical CPUs with 2 NUMA nodes,
+both nodes must have 36 CPUs each.</source>
+        <target>#### Limitações
+
+O agent Zabbix para Windows não suporta
+configurações não padrão do Windows onde as CPUs são distribuídas
+de forma não uniforme entre os nós NUMA. Se as CPUs lógicas forem distribuídas
+de forma não uniforme, as métricas de desempenho da CPU podem não estar disponíveis para
+algumas CPUs. Por exemplo, se houver 72 CPUs lógicas com 2 nós NUMA,
+ambos os nós devem ter 36 CPUs cada.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/user/logout.md">
+    <body>
+      <trans-unit id="860084e0" xml:space="preserve">
+        <source># user.logout</source>
+        <target># user.logout</target>
+      </trans-unit>
+      <trans-unit id="d6ff52eb" xml:space="preserve">
+        <source>### Description
+
+`string/object user.logout(array)`
+
+This method allows to log out of the API and invalidates the current
+authentication token.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`string/object user.logout(array)`
+
+Este método permite sair da API e invalida o token de autenticação atual.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="4fa8a419" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` The method accepts an empty array.</source>
+        <target>### Parâmetros
+
+`(array)` O método aceita um array vazio.</target>
+      </trans-unit>
+      <trans-unit id="66018290" xml:space="preserve">
+        <source>### Return values
+
+`(boolean)` Returns `true` if the user has been logged out successfully.</source>
+        <target>### Valores de retorno
+  
+`(boolean)` Retorna `true` se o usuário foi desconectado com sucesso.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b5326b2b" xml:space="preserve">
+        <source>#### Logging out
+
+Log out from the API.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "user.logout",
+    "params": [],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": true,
+    "id": 1
+}
+```</source>
+        <target>#### Logout
+
+Faz logout da API.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "user.logout",
+    "params": [],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": true,
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="02f79c40" xml:space="preserve">
+        <source>### See also
+
+-   [user.login](login)</source>
+        <target>### Veja também
+
+-   [user.login](login)</target>
+      </trans-unit>
+      <trans-unit id="7fd9f53c" xml:space="preserve">
+        <source>### Source
+
+CUser::login() in *ui/include/classes/api/services/CUser.php*.</source>
+        <target>### Fonte
+
+CUser::login() in *ui/include/classes/api/services/CUser.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

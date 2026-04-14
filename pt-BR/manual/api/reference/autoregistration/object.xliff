@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/autoregistration/object.md">
+    <body>
+      <trans-unit id="de6776f4" xml:space="preserve">
+        <source># Autoregistration object
+
+The following objects are directly related to the `autoregistration`
+API.</source>
+        <target># Objeto de registro automático
+
+Os seguintes objetos estão diretamente relacionados à API de `autoregistration`.</target>
+      </trans-unit>
+      <trans-unit id="1e4b66e4" xml:space="preserve">
+        <source>### Autoregistration
+
+The autoregistration object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tls\_accept|integer|Type of allowed incoming connections for autoregistration.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - allow unencrypted connections;&lt;br&gt;2 - allow TLS with PSK;&lt;br&gt;3 - allow both unencrypted and TLS with PSK connections.|
+|tls\_psk\_identity|string|PSK identity; must be paired with only one PSK (across [autoregistration](/manual/api/reference/autoregistration/object), [hosts](/manual/api/reference/host/object), and [proxies](/manual/api/reference/proxy/object)).&lt;br&gt;&lt;br&gt;Do not include sensitive information in the PSK identity, as it is sent unencrypted over the network to inform the receiver which PSK to use.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*|
+|tls\_psk|string|Pre-shared key (PSK); must be at least 32 hex digits.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*|</source>
+        <target>### Autoregistration
+
+O objeto de autoregistro possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tls\_accept|integer|Tipo de conexões de entrada permitidas para autoregistro.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - permitir conexões não criptografadas;&lt;br&gt;2 - permitir TLS com PSK;&lt;br&gt;3 - permitir conexões não criptografadas e TLS com PSK.|
+|tls\_psk\_identity|string|Identidade PSK; deve ser pareada com apenas um PSK (entre [autoregistration](/manual/api/reference/autoregistration/object), [hosts](/manual/api/reference/host/object) e [proxies](/manual/api/reference/proxy/object)).&lt;br&gt;&lt;br&gt;Não inclua informações sensíveis na identidade PSK, pois ela é enviada sem criptografia pela rede para informar ao receptor qual PSK usar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *apenas gravação*|
+|tls\_psk|string|Chave pré-compartilhada (PSK); deve ter pelo menos 32 dígitos hexadecimais.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *apenas gravação*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

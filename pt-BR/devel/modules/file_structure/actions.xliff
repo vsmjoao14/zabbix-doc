@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/file_structure/actions.md">
+    <body>
+      <trans-unit id="e31d2e06" xml:space="preserve">
+        <source># Actions
+
+Actions are responsible for 'business logic' of the module. An action usually consists of a [controller](#controller) and an [action view](views#action-view). 
+
+A module can: 
+
+- Call actions that are already defined in Zabbix frontend.
+- Override default actions with custom actions.
+- Define completely new actions.
+
+To override a default action behavior with some custom behavior, define an action with the same name in the module configuration. 
+When the action is called, the module action will be executed instead of the default Zabbix action. 
+
+Action files should be stored in the *actions* folder. The actions need to be specified in the [manifest.json](manifest).</source>
+        <target># Ações
+
+As ações são responsáveis pela 'lógica de negócios' do módulo. Uma ação geralmente consiste em um [controlador](#controlador) e uma [visualização de ação](visualizações#visualização de ação).
+
+Um módulo pode:
+
+- Ações de chamada que já estão definidas no frontend do Zabbix.
+- Substituir ações padrão por ações personalizadas.
+- Definir ações completamente novas.
+
+Para substituir um comportamento de ação padrão por algum comportamento personalizado, defina uma ação com o mesmo nome na configuração do módulo.
+Quando a ação é chamada, a ação do módulo será executada em vez da ação padrão do Zabbix.
+
+Os arquivos de ação devem ser armazenados na pasta *actions*. Ações precisam ser especificadas no [manifest.json](manifest).</target>
+      </trans-unit>
+      <trans-unit id="348a3343" xml:space="preserve">
+        <source>### Controller
+
+Action controller workflow:
+
+1. Check that all parameters passed in an HTTP request are valid:
+    - Call the controller's *checkInput()* method;
+    - Use validation rules defined in CNewValidator.php;
+    - Call *validateInput()* method.
+
+2. Check user permissions.
+
+3. Prepare the data according to passed parameters: if *checkInput()* returns true, Zabbix calls the controller's *doAction()* method.
+
+4. Prepare the **$data** array for the view. Use *CControllerResponseData* and *setResponse()* method to store response in the **$data** array.
+
+Example:
+
+````php
+/**
+ * Validate input parameters.
+ *
+ * @return bool
+ */
+protected function checkInput(): bool {
+    $ret = $this-&gt;validateInput([
+        'status' =&gt; 'in '.implode(',', [HOST_STATUS_MONITORED, HOST_STATUS_NOT_MONITORED])
+    ]);
+
+    if (!$ret) {
+        $this-&gt;setResponse(new CControllerResponseFatal());
+    }
+
+    return $ret;
+}
+
+/**
+ * Check user permissions.
+ *
+ * @return bool
+ */
+protected function checkPermissions() {
+    return $this-&gt;getUserType() &gt;= USER_TYPE_ZABBIX_ADMIN;
+}
+
+/**
+ * Execute action and generate response object.
+ */
+protected function do Action(): void {
+    $data = [ 
+        'hosts_count' =&gt; API::Host()-&gt;get([
+            'countOutput' =&gt; true,
+            'filter' =&gt; [
+                'status' =&gt; $this-&gt;getInput('status')
+            ]
+        ]) 
+    ];
+    
+    $this-&gt;setResponse(new CControllerResponseData($data));
+}
+````
+
+::: notetip
+You can view the full list of available controller classes in Zabbix [source code](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/ui/app/controllers).
+:::</source>
+        <target>### Controller
+
+Fluxo de trabalho do controller de ação:
+
+1. Verifique se todos os parâmetros passados em uma requisição HTTP são válidos:
+    - Chame o método *checkInput()* do controller;
+    - Use as regras de validação definidas em CNewValidator.php;
+    - Chame o método *validateInput()*.
+
+2. Verifique as permissões do usuário.
+
+3. Prepare os dados de acordo com os parâmetros passados: se *checkInput()* retornar true, o Zabbix chamará o método *doAction()* do controller.
+
+4. Prepare o array **$data** para a view. Use *CControllerResponseData* e o método *setResponse()* para armazenar a resposta no array **$data**.
+
+Exemplo:
+
+````php
+/**
+ * Valida os parâmetros de entrada.
+ *
+ * @return bool
+ */
+protected function checkInput(): bool {
+    $ret = $this-&gt;validateInput([
+        'status' =&gt; 'in '.implode(',', [HOST_STATUS_MONITORED, HOST_STATUS_NOT_MONITORED])
+    ]);
+
+    if (!$ret) {
+        $this-&gt;setResponse(new CControllerResponseFatal());
+    }
+
+    return $ret;
+}
+
+/**
+ * Verifica as permissões do usuário.
+ *
+ * @return bool
+ */
+protected function checkPermissions() {
+    return $this-&gt;getUserType() &gt;= USER_TYPE_ZABBIX_ADMIN;
+}
+
+/**
+ * Executa a ação e gera o objeto de resposta.
+ */
+protected function do Action(): void {
+    $data = [ 
+        'hosts_count' =&gt; API::Host()-&gt;get([
+            'countOutput' =&gt; true,
+            'filter' =&gt; [
+                'status' =&gt; $this-&gt;getInput('status')
+            ]
+        ]) 
+    ];
+    
+    $this-&gt;setResponse(new CControllerResponseData($data));
+}
+````
+
+::: notetip
+Você pode ver a lista completa de classes de controller disponíveis no [código-fonte](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/ui/app/controllers) do Zabbix.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

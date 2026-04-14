@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/usermacro/create.md">
+    <body>
+      <trans-unit id="83b3ff24" xml:space="preserve">
+        <source># usermacro.create</source>
+        <target># usermacro.create</target>
+      </trans-unit>
+      <trans-unit id="db3d5c68" xml:space="preserve">
+        <source>### Description
+
+`object usermacro.create(object/array hostMacros)`
+
+This method allows to create new host macros.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object usermacro.create(object/array hostMacros)`
+
+Este método permite criar novas macros de host.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="7c7df9b5" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Host macros to create.
+
+The method accepts host macros with the [standard host macro
+properties](object#host-macro).</source>
+        <target>### Parâmetros
+
+`(object/array)` Macros de host a serem criadas.
+
+O método aceita macros de host com as [propriedades padrão de macro de host](object#host-macro).</target>
+      </trans-unit>
+      <trans-unit id="bd0c3c49" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created host
+macros under the `hostmacroids` property. The order of the returned IDs
+matches the order of the passed host macros.</source>
+        <target>### Valores de retorno
+  
+`(object)` Retorna um objeto contendo os IDs das macros de host criadas sob a propriedade `hostmacroids`. A ordem dos IDs retornados corresponde à ordem das macros de host passadas.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="7c0da88a" xml:space="preserve">
+        <source>#### Creating a host macro
+
+Create a host macro "{$SNMP\_COMMUNITY}" with the value "public" on host
+"10198".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "usermacro.create",
+    "params": {
+        "hostid": "10198",
+        "macro": "{$SNMP_COMMUNITY}",
+        "value": "public"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostmacroids": [
+            "11"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando uma macro de host
+
+Crie uma macro de host "{$SNMP\_COMMUNITY}" com o valor "public" no host
+"10198".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "usermacro.create",
+    "params": {
+        "hostid": "10198",
+        "macro": "{$SNMP_COMMUNITY}",
+        "value": "public"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostmacroids": [
+            "11"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="084b8f3c" xml:space="preserve">
+        <source>### Source
+
+CUserMacro::create() in
+*ui/include/classes/api/services/CUserMacro.php*.</source>
+        <target>### Fonte
+
+CUserMacro::create() in
+*ui/include/classes/api/services/CUserMacro.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

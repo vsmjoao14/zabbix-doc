@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/sla/getsli.md">
+    <body>
+      <trans-unit id="f9178426" xml:space="preserve">
+        <source># sla.getsli</source>
+        <target># sla.getsli</target>
+      </trans-unit>
+      <trans-unit id="531f7cc6" xml:space="preserve">
+        <source>### Description
+
+`object sla.getsli(object parameters)`
+
+This method allows to calculate the Service Level Indicator (SLI) data for a Service Level Agreement (SLA).
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object sla.getsli(object parameters)`
+
+Este método permite calcular os dados do Indicador de Nível de Serviço (SLI) para um Acordo de Nível de Serviço (SLA).
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="bcbf1cf2" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the SLA ID, reporting periods and, optionally,
+the IDs of the services - to calculate the SLI for.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|slaid|ID|ID of the SLA to return availability information for.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|period\_from|timestamp|Starting timestamp (inclusive) to report the SLI for.&lt;br&gt;&lt;br&gt;Possible values: Unix timestamp.|
+|period\_to|timestamp|Ending timestamp (inclusive) to report the SLI for.&lt;br&gt;&lt;br&gt;Possible values: Unix timestamp.|
+|periods|integer|Number of periods to report.&lt;br&gt;&lt;br&gt;Possible values: 1-100|
+|serviceids|ID/array|IDs of services to return the SLI for.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo o ID do SLA, períodos de relatório e, opcionalmente,
+os IDs dos serviços - para calcular o SLI.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|slaid|ID|ID do SLA para retornar informações de disponibilidade.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|period\_from|timestamp|Timestamp inicial (inclusivo) para relatar o SLI.&lt;br&gt;&lt;br&gt;Valores possíveis: timestamp Unix.|
+|period\_to|timestamp|Timestamp final (inclusivo) para relatar o SLI.&lt;br&gt;&lt;br&gt;Valores possíveis: timestamp Unix.|
+|periods|integer|Número de períodos a serem relatados.&lt;br&gt;&lt;br&gt;Valores possíveis: 1-100|
+|serviceids|ID/array|IDs dos serviços para retornar o SLI.|</target>
+      </trans-unit>
+      <trans-unit id="31bc72e4" xml:space="preserve">
+        <source>#### Partitioning of periods
+
+The following table demonstrates the arrangement of returned period slices based on combinations of parameters.
+
+::: noteclassic
+Returned periods do not precede the first available period (based on the effective date of the SLA) and do not exceed the current period.
+:::
+
+|Parameters|&lt;|&lt;|Returned periods|
+|-|-|-|-------|
+|**period\_from**|**period\_to**|**periods**|   |
+|-|-|-|Last 20 periods, including the current one.|
+|-|-|N|Last N periods.|
+|-|specified|-|Last 20 periods before `period_to`.|
+|-|specified|N|Last N periods before `period_to`.|
+|specified|-|-|First 20 periods starting with `period_from`.|
+|specified|-|N|First N periods starting with `period_from`.|
+|specified|specified|-|Up to 100 periods in the specified range.|
+|specified|specified|N|N periods in the specified range.|</source>
+        <target>#### Particionamento de períodos
+
+A tabela a seguir demonstra o arranjo dos períodos retornados com base nas combinações dos parâmetros.
+
+::: noteclassic
+Os períodos retornados não precedem o primeiro período disponível (com base na data efetiva do SLA) e não excedem o período atual.
+:::
+
+|Parâmetros|&lt;|&lt;|Períodos retornados|
+|-|-|-|-------|
+|**period\_from**|**period\_to**|**periods**|   |
+|-|-|-|Últimos 20 períodos, incluindo o atual.|
+|-|-|N|Últimos N períodos.|
+|-|especificado|-|Últimos 20 períodos antes de `period_to`.|
+|-|especificado|N|Últimos N períodos antes de `period_to`.|
+|especificado|-|-|Primeiros 20 períodos a partir de `period_from`.|
+|especificado|-|N|Primeiros N períodos a partir de `period_from`.|
+|especificado|especificado|-|Até 100 períodos no intervalo especificado.|
+|especificado|especificado|N|N períodos no intervalo especificado.|</target>
+      </trans-unit>
+      <trans-unit id="b46f1257" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns the results of the calculation.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|periods|array|List of the reported periods.&lt;br&gt;&lt;br&gt;Each reported period is represented as an object consisting of:&lt;br&gt;- `period_from` - `(timestamp)` Starting timestamp (inclusive) of the reported period.&lt;br&gt;- `period_to` - `(timestamp)` Ending timestamp (exclusive) of the reported period.&lt;br&gt;&lt;br&gt;Periods are sorted by `period_from`, with earliest periods appearing first.|
+|serviceids|array|List of service IDs in the reported periods.&lt;br&gt;&lt;br&gt;The sorting order of the list is not defined. Even if `serviceids` parameter was passed to the `sla.getsli` method.|
+|sli|array|SLI data (as a **two-dimensional array**) for each reported period and service.&lt;br&gt;&lt;br&gt;The index of the `periods` property is used as the **first** dimension of the `sli` property.&lt;br&gt;&lt;br&gt;The index of the `serviceids` property is used as the **second** dimension of the `sli` property.|</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna os resultados do cálculo.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|periods|array|Lista dos períodos reportados.&lt;br&gt;&lt;br&gt;Cada período reportado é representado como um objeto consistindo de:&lt;br&gt;- `period_from` - `(timestamp)` Timestamp inicial (inclusivo) do período reportado.&lt;br&gt;- `period_to` - `(timestamp)` Timestamp final (exclusivo) do período reportado.&lt;br&gt;&lt;br&gt;Os períodos são ordenados por `period_from`, com os períodos mais antigos aparecendo primeiro.|
+|serviceids|array|Lista de IDs de serviços nos períodos reportados.&lt;br&gt;&lt;br&gt;A ordem de classificação da lista não está definida. Mesmo que o parâmetro `serviceids` tenha sido passado para o método `sla.getsli`.|
+|sli|array|Dados SLI (como um **array bidimensional**) para cada período e serviço reportado.&lt;br&gt;&lt;br&gt;O índice da propriedade `periods` é usado como a **primeira** dimensão da propriedade `sli`.&lt;br&gt;&lt;br&gt;O índice da propriedade `serviceids` é usado como a **segunda** dimensão da propriedade `sli`.|</target>
+      </trans-unit>
+      <trans-unit id="ba0b5441" xml:space="preserve">
+        <source>#### SLI data
+
+The SLI data returned for each reported period and service consists of:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|uptime|integer|Amount of time service spent in an _OK_ state during scheduled uptime, less the excluded downtimes.|
+|downtime|integer|Amount of time service spent in a _not OK_ state during scheduled uptime, less the excluded downtimes.|
+|sli|float|SLI (per cent of total uptime), based on uptime and downtime.|
+|error\_budget|integer|Error budget (in seconds), based on the SLI and the SLO.|
+|excluded\_downtimes|array|Array of excluded downtimes in this reporting period.&lt;br&gt;&lt;br&gt;Each object will contain the following parameters:&lt;br&gt;- `name` - `(string)` Name of the excluded downtime.&lt;br&gt;- `period_from` - `(timestamp)` Starting timestamp (inclusive) of the excluded downtime.&lt;br&gt;- `period_to` - `(timestamp)` Ending timestamp (exclusive) of the excluded downtime.&lt;br&gt;&lt;br&gt;Excluded downtimes are sorted by `period_from`, with earliest periods appearing first.|</source>
+        <target>#### Dados SLI
+
+Os dados SLI retornados para cada período relatado e serviço consistem em:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|uptime|integer|Quantidade de tempo que o serviço permaneceu em estado _OK_ durante o tempo de atividade agendado, menos os períodos de inatividade excluídos.|
+|downtime|integer|Quantidade de tempo que o serviço permaneceu em estado _não OK_ durante o tempo de atividade agendado, menos os períodos de inatividade excluídos.|
+|sli|float|SLI (porcentagem do tempo total de atividade), com base no uptime e downtime.|
+|error\_budget|integer|Orçamento de erro (em segundos), com base no SLI e no SLO.|
+|excluded\_downtimes|array|Array de períodos de inatividade excluídos neste período de relatório.&lt;br&gt;&lt;br&gt;Cada objeto conterá os seguintes parâmetros:&lt;br&gt;- `name` - `(string)` Nome do período de inatividade excluído.&lt;br&gt;- `period_from` - `(timestamp)` Timestamp inicial (inclusivo) do período de inatividade excluído.&lt;br&gt;- `period_to` - `(timestamp)` Timestamp final (exclusivo) do período de inatividade excluído.&lt;br&gt;&lt;br&gt;Os períodos de inatividade excluídos são classificados por `period_from`, com os períodos mais antigos aparecendo primeiro.|</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="610cd288" xml:space="preserve">
+        <source>#### Calculating SLI for a daily SLA
+
+Retrieve SLI data for services with IDs "1" and "4" that are linked to the SLA with ID "1".
+Retrieve data for a single period until "1761861599" (Oct 30 2025 23:59:59 GMT+0200).
+Since the [reporting period](/manual/it_services/sla) of the SLA is daily, SLI data is retrieved from "1761775200" (Oct 30 2025 00:00:00 GMT+0200) to "1761861600" (Oct 31 2025 00:00:00 GMT+0200).
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.getsli",
+    "params": {
+        "slaid": "1",
+        "serviceids": [
+            1,
+            4
+        ],
+        "periods": 1,
+        "period_to": 1761861599
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "periods": [
+            {
+                "period_from": 1761775200,
+                "period_to": 1761861600
+            }
+        ],
+        "serviceids": [
+            1,
+            4
+        ],
+        "sli": [
+            [
+                {
+                    "uptime": 43843,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance OCT",
+                            "period_from": 1761825600,
+                            "period_to": 1761829200
+                        }
+                    ]
+                },
+                {
+                    "uptime": 32225,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                }
+            ]
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Calculando o SLI para um SLA diário
+
+Recupere os dados de SLI para os serviços com IDs "1" e "4" que estão vinculados ao SLA com ID "1".
+Recupere os dados para um único período até "1761861599" (30 de outubro de 2025 23:59:59 GMT+0200).
+Como o [período de relatório](/manual/it_services/sla) do SLA é diário, os dados de SLI são recuperados de "1761775200" (30 de outubro de 2025 00:00:00 GMT+0200) até "1761861600" (31 de outubro de 2025 00:00:00 GMT+0200).
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.getsli",
+    "params": {
+        "slaid": "1",
+        "serviceids": [
+            1,
+            4
+        ],
+        "periods": 1,
+        "period_to": 1761861599,
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "periods": [
+            {
+                "period_from": 1761775200,
+                "period_to": 1761861600
+            }
+        ],
+        "serviceids": [
+            1,
+            4
+        ],
+        "sli": [
+            [
+                {
+                    "uptime": 43843,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance OCT",
+                            "period_from": 1761825600,
+                            "period_to": 1761829200
+                        }
+                    ]
+                },
+                {
+                    "uptime": 32225,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                }
+            ]
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c6c818e1" xml:space="preserve">
+        <source>#### Calculating SLI for a monthly SLA
+
+Retrieve SLI data on services with IDs "50", "60" and "70" that are linked to the SLA with ID "5".
+Retrieve data for three periods starting from "1635724800" (Nov 01 2021 00:00:00 UTC).
+Since the [reporting period](/manual/it_services/sla) of the SLA is monthly, SLI data is retrieved for the following three months:
+
+-   From "1635724800" (Nov 01 2021 00:00:00 UTC) to "1638316800" (Dec 01 2021 00:00:00 UTC)
+-   From "1638316800" (Dec 01 2021 00:00:00 UTC) to "1640995200" (Jan 01 2022 00:00:00 UTC)
+-   From "1640995200" (Jan 01 2022 00:00:00 UTC) to "1643673600" (Feb 01 2022 00:00:00 UTC)
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.getsli",
+    "params": {
+        "slaid": "5",
+        "serviceids": [
+            50,
+            60,
+            70
+        ],
+        "periods": 3,
+        "period_from": 1635724800
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "periods": [
+            {
+                "period_from": 1635724800,
+                "period_to": 1638316800
+            },
+            {
+                "period_from": 1638316800,
+                "period_to": 1640995200
+            },
+            {
+                "period_from": 1640995200,
+                "period_to": 1643673600
+            }
+        ],
+        "serviceids": [
+            50,
+            60,
+            70
+        ],
+        "sli": [
+            [
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                }
+            ],
+            [
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                }
+            ],
+            [
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                },
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                },
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                }
+            ]
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Calculando SLI para um SLA mensal
+
+Recupere os dados de SLI dos serviços com IDs "50", "60" e "70" que estão vinculados ao SLA com ID "5".
+Recupere os dados para três períodos a partir de "1635724800" (01 de nov de 2021 00:00:00 UTC).
+Como o [período de relatório](/manual/it_services/sla) do SLA é mensal, os dados de SLI são recuperados para os três meses seguintes:
+
+-   De "1635724800" (01 de nov de 2021 00:00:00 UTC) a "1638316800" (01 de dez de 2021 00:00:00 UTC)
+-   De "1638316800" (01 de dez de 2021 00:00:00 UTC) a "1640995200" (01 de jan de 2022 00:00:00 UTC)
+-   De "1640995200" (01 de jan de 2022 00:00:00 UTC) a "1643673600" (01 de fev de 2022 00:00:00 UTC)
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.getsli",
+    "params": {
+        "slaid": "5",
+        "serviceids": [
+            50,
+            60,
+            70
+        ],
+        "periods": 3,
+        "period_from": 1635724800
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "periods": [
+            {
+                "period_from": 1635724800,
+                "period_to": 1638316800
+            },
+            {
+                "period_from": 1638316800,
+                "period_to": 1640995200
+            },
+            {
+                "period_from": 1640995200,
+                "period_to": 1643673600
+            }
+        ],
+        "serviceids": [
+            50,
+            60,
+            70
+        ],
+        "sli": [
+            [
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1186212,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Nov 25 - Dec 01",
+                            "period_from": 1637836212,
+                            "period_to": 1638316800
+                        }
+                    ]
+                }
+            ],
+            [
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                },
+                {
+                    "uptime": 1147548,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": [
+                        {
+                            "name": "Maintenance Dec 02 - Dec 10",
+                            "period_from": 1638439200,
+                            "period_to": 1639109652
+                        }
+                    ]
+                }
+            ],
+            [
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                },
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                },
+                {
+                    "uptime": 1674000,
+                    "downtime": 0,
+                    "sli": 100,
+                    "error_budget": 0,
+                    "excluded_downtimes": []
+                }
+            ]
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="a5414084" xml:space="preserve">
+        <source>### Source
+
+CSla::getSli() in *ui/include/classes/api/services/CSla.php*</source>
+        <target>### Fonte
+
+CSla::getSli() em *ui/include/classes/api/services/CSla.php*</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

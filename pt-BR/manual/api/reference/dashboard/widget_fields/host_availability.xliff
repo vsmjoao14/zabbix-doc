@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/host_availability.md">
+    <body>
+      <trans-unit id="63c2979a" xml:space="preserve">
+        <source># 13 Host availability</source>
+        <target># 13 Disponibilidade do host</target>
+      </trans-unit>
+      <trans-unit id="0a764751" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*Host availability*](/manual/web_interface/frontend_sections/dashboards/widgets/host_availability) widget in `dashboard.create` and `dashboard.update` methods.</source>
+        <target>### Descrição
+
+Esses parâmetros e os possíveis valores de propriedade para os respectivos objetos de campo de widget de dashboard permitem configurar o widget [*Disponibilidade do host*](/manual/web_interface/frontend_sections/dashboards/widgets/host_availability) nos métodos `dashboard.create` e `dashboard.update`.</target>
+      </trans-unit>
+      <trans-unit id="4337d56d" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Host availability* widget.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Refresh interval*|&lt;|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - *(default)* 15 minutes.|
+|*Host groups*|&lt;|2|groupids.0|[Host group](/manual/api/reference/hostgroup/get) ID.&lt;br&gt;&lt;br&gt;Note: To configure multiple host groups, create a dashboard widget field object for each host group with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Host groups (Widget)*|1|groupids.\_reference|Instead of [Host group](/manual/api/reference/hostgroup/get) ID:&lt;br&gt;`ABCDE._hostgroupids` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for host groups.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Interface type*|&lt;|0|interface_type.0|0 - None;&lt;br&gt;1 - Zabbix agent (passive checks);&lt;br&gt;2 - SNMP;&lt;br&gt;3 - IPMI;&lt;br&gt;4 - JMX;&lt;br&gt;5 - Zabbix agent (active checks).&lt;br&gt;&lt;br&gt;Default: 1, 2, 3, 4, 5 (all enabled).&lt;br&gt;&lt;br&gt;Note: To configure multiple values, create a dashboard widget field object for each value with an incremented number in the property name.|
+|*Layout*|&lt;|0|layout|0 - *(default)* Horizontal;&lt;br&gt;1 - Vertical.|
+|*Show hosts in maintenance*|&lt;|0|maintenance|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Show only totals*|&lt;|0|only_totals|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|</source>
+        <target>### Parâmetros
+
+Os seguintes parâmetros são suportados para o widget *Disponibilidade do host*.
+
+|Parâmetro|&lt;|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-|--------|--|--------|-------------------------------|
+|*Intervalo de atualização*|&lt;|0|rf_rate|0 - Sem atualização;&lt;br&gt;10 - 10 segundos;&lt;br&gt;30 - 30 segundos;&lt;br&gt;60 - 1 minuto;&lt;br&gt;120 - 2 minutos;&lt;br&gt;600 - 10 minutos;&lt;br&gt;900 - *(padrão)* 15 minutos.|
+|*Grupos de hosts*|&lt;|2|groupids.0|ID do [Grupo de hosts](/manual/api/reference/hostgroup/get).&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos grupos de hosts, crie um objeto de campo de widget de dashboard para cada grupo de hosts com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Grupos de hosts (Widget)*|1|groupids.\_reference|Em vez do ID do [Grupo de hosts](/manual/api/reference/hostgroup/get):&lt;br&gt;`ABCDE._hostgroupids` - defina um [widget compatível](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (com seu parâmetro *Referência* definido como "`ABCDE`") como a fonte de dados para grupos de hosts.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Tipo de interface*|&lt;|0|interface_type.0|0 - Nenhum;&lt;br&gt;1 - Zabbix agent (checagens passivas);&lt;br&gt;2 - SNMP;&lt;br&gt;3 - IPMI;&lt;br&gt;4 - JMX;&lt;br&gt;5 - Zabbix agent (checagens ativas).&lt;br&gt;&lt;br&gt;Padrão: 1, 2, 3, 4, 5 (todos habilitados).&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos valores, crie um objeto de campo de widget de dashboard para cada valor com um número incrementado no nome da propriedade.|
+|*Layout*|&lt;|0|layout|0 - *(padrão)* Horizontal;&lt;br&gt;1 - Vertical.|
+|*Mostrar hosts em manutenção*|&lt;|0|maintenance|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Mostrar apenas totais*|&lt;|0|only_totals|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|</target>
+      </trans-unit>
+      <trans-unit id="5da77460" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Host availability* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <target>### Exemplos
+
+Os exemplos a seguir têm como objetivo apenas descrever a configuração dos objetos de campo do widget do painel para o widget *Disponibilidade do host*.
+Para obter mais informações sobre como configurar um painel, consulte [`dashboard.create`](/manual/api/reference/dashboard/create).</target>
+      </trans-unit>
+      <trans-unit id="055ba5b7" xml:space="preserve">
+        <source>#### Configuring a *Host availability* widget
+
+Configure a *Host availability* widget that displays availability information (in a vertical layout) for hosts in host group "4" with "Zabbix agent" and "SNMP" interfaces configured.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "hostavail",
+                        "name": "Host availability",
+                        "x": 0,
+                        "y": 0,
+                        "width": 18,
+                        "height": 3,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 2,
+                                "name": "groupids.0",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "interface_type",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "interface_type",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "layout",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Configurando um widget *Host availability*
+
+Configure um widget *Host availability* que exibe informações de disponibilidade (em layout vertical) para hosts no grupo de hosts "4" com interfaces "Zabbix agent" e "SNMP" configuradas.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "hostavail",
+                        "name": "Host availability",
+                        "x": 0,
+                        "y": 0,
+                        "width": 18,
+                        "height": 3,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 2,
+                                "name": "groupids.0",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "interface_type",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "interface_type",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "layout",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3cce45df" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <target>### Veja também
+
+-   [Campo de widget de dashboard](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

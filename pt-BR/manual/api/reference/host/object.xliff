@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/host/object.md">
+    <body>
+      <trans-unit id="b7ea8d04" xml:space="preserve">
+        <source># Host object
+
+The following objects are directly related to the host API.</source>
+        <target># Objeto host
+
+Os seguintes objetos estão diretamente relacionados à API de host.</target>
+      </trans-unit>
+      <trans-unit id="2f6c5c76" xml:space="preserve">
+        <source>### Host
+
+The host object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hostid|ID|ID of the host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|host|string|Technical name of the host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the host.|
+|flags|integer|Origin of the host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - a plain host;&lt;br&gt;4 - a discovered host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|inventory\_mode|integer|Host inventory population mode.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;-1 - *(default)* disabled;&lt;br&gt;0 - manual;&lt;br&gt;1 - automatic.|
+|ipmi\_authtype|integer|IPMI authentication algorithm.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;-1 - *(default)* default;&lt;br&gt;0 - none;&lt;br&gt;1 - MD2;&lt;br&gt;2 - MD5&lt;br&gt;4 - straight;&lt;br&gt;5 - OEM;&lt;br&gt;6 - RMCP+.|
+|ipmi\_password|string|IPMI password.|
+|ipmi\_privilege|integer|IPMI privilege level.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - callback;&lt;br&gt;2 - *(default)* user;&lt;br&gt;3 - operator;&lt;br&gt;4 - admin;&lt;br&gt;5 - OEM.|
+|ipmi\_username|string|IPMI username.|
+|maintenance\_from|timestamp|Starting time of the effective maintenance.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|maintenance\_status|integer|Effective maintenance status.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* no maintenance;&lt;br&gt;1 - maintenance in effect.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|maintenance\_type|integer|Effective maintenance type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* maintenance with data collection;&lt;br&gt;1 - maintenance without data collection.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|maintenanceid|ID|ID of the maintenance that is currently in effect on the host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|name|string|Visible name of the host.&lt;br&gt;&lt;br&gt;Default: `host` property value.|
+|monitored_by|integer|Source that is used to monitor the host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Zabbix server;&lt;br&gt;1 - Proxy;&lt;br&gt;2 - Proxy group.|
+|proxyid|ID|ID of the proxy that is used to monitor the host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `monitored_by` is set to "Proxy"|
+|proxy_groupid|ID|ID of the proxy group that is used to monitor the host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `monitored_by` is set to "Proxy group"|
+|status|integer|Status and function of the host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|tls\_connect|integer|Connections to host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - *(default)* No encryption;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificate.|
+|tls\_accept|integer|Connections from host.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - *(default)* No encryption;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificate.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 6 for PSK and certificate).|
+|tls\_issuer|string|Certificate issuer.|
+|tls\_subject|string|Certificate subject.|
+|tls\_psk\_identity|string|PSK identity; must be paired with only one PSK (across [autoregistration](/manual/api/reference/autoregistration/object), [hosts](/manual/api/reference/host/object), and [proxies](/manual/api/reference/proxy/object)).&lt;br&gt;&lt;br&gt;Do not include sensitive information in the PSK identity, as it is sent unencrypted over the network to inform the receiver which PSK to use.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*&lt;br&gt;- *required* if `tls_connect` is set to "PSK", or `tls_accept` contains the "PSK" bit|
+|tls\_psk|string|Pre-shared key (PSK); must be at least 32 hex digits.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*&lt;br&gt;- *required* if `tls_connect` is set to "PSK", or `tls_accept` contains the "PSK" bit|
+|active_available|integer|Host active interface availability status.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - interface status is unknown;&lt;br&gt;1 - interface is available;&lt;br&gt;2 - interface is not available.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|assigned_proxyid|ID|ID of the proxy assigned by Zabbix server, if the host is monitored by a proxy group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Host
+
+O objeto host possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hostid|ID|ID do host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|host|string|Nome técnico do host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|description|text|Descrição do host.|
+|flags|integer|Origem do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - um host comum;&lt;br&gt;4 - um host descoberto.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|inventory\_mode|integer|Modo de preenchimento do inventário do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;-1 - *(padrão)* desabilitado;&lt;br&gt;0 - manual;&lt;br&gt;1 - automático.|
+|ipmi\_authtype|integer|Algoritmo de autenticação IPMI.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;-1 - *(padrão)* padrão;&lt;br&gt;0 - nenhum;&lt;br&gt;1 - MD2;&lt;br&gt;2 - MD5&lt;br&gt;4 - straight;&lt;br&gt;5 - OEM;&lt;br&gt;6 - RMCP+.|
+|ipmi\_password|string|Senha IPMI.|
+|ipmi\_privilege|integer|Nível de privilégio IPMI.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - callback;&lt;br&gt;2 - *(padrão)* usuário;&lt;br&gt;3 - operador;&lt;br&gt;4 - admin;&lt;br&gt;5 - OEM.|
+|ipmi\_username|string|Nome de usuário IPMI.|
+|maintenance\_from|timestamp|Hora de início da manutenção efetiva.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|maintenance\_status|integer|Status de manutenção efetiva.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* sem manutenção;&lt;br&gt;1 - manutenção em vigor.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|maintenance\_type|integer|Tipo de manutenção efetiva.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* manutenção com coleta de dados;&lt;br&gt;1 - manutenção sem coleta de dados.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|maintenanceid|ID|ID da manutenção que está atualmente em vigor no host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|name|string|Nome visível do host.&lt;br&gt;&lt;br&gt;Padrão: valor da propriedade `host`.|
+|monitored_by|integer|Origem utilizada para monitorar o host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Zabbix server;&lt;br&gt;1 - Proxy;&lt;br&gt;2 - Grupo de proxy.|
+|proxyid|ID|ID do proxy utilizado para monitorar o host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `monitored_by` estiver definido como "Proxy"|
+|proxy_groupid|ID|ID do grupo de proxy utilizado para monitorar o host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `monitored_by` estiver definido como "Grupo de proxy"|
+|status|integer|Status e função do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitado;&lt;br&gt;1 - desabilitado.|
+|tls\_connect|integer|Conexões para o host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - *(padrão)* Sem criptografia;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificado.|
+|tls\_accept|integer|Conexões do host.&lt;br&gt;&lt;br&gt;Valores possíveis de bitmap:&lt;br&gt;1 - *(padrão)* Sem criptografia;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificado.&lt;br&gt;&lt;br&gt;Este é um campo de máscara de bits; qualquer soma dos valores possíveis de bitmap é aceitável (por exemplo, 6 para PSK e certificado).|
+|tls\_issuer|string|Emissor do certificado.|
+|tls\_subject|string|Assunto do certificado.|
+|tls\_psk\_identity|string|Identidade PSK; deve ser pareada com apenas um PSK (entre [autoregistro](/manual/api/reference/autoregistration/object), [hosts](/manual/api/reference/host/object) e [proxies](/manual/api/reference/proxy/object)).&lt;br&gt;&lt;br&gt;Não inclua informações sensíveis na identidade PSK, pois ela é enviada sem criptografia pela rede para informar ao receptor qual PSK usar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente escrita*&lt;br&gt;- *obrigatório* se `tls_connect` estiver definido como "PSK" ou `tls_accept` contiver o bit "PSK"|
+|tls\_psk|string|Chave pré-compartilhada (PSK); deve ter pelo menos 32 dígitos hexadecimais.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente escrita*&lt;br&gt;- *obrigatório* se `tls_connect` estiver definido como "PSK" ou `tls_accept` contiver o bit "PSK"|
+|active_available|integer|Status de disponibilidade da interface ativa do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - status da interface é desconhecido;&lt;br&gt;1 - interface está disponível;&lt;br&gt;2 - interface não está disponível.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|assigned_proxyid|ID|ID do proxy atribuído pelo Zabbix server, se o host for monitorado por um grupo de proxy.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+      <trans-unit id="859da78d" xml:space="preserve">
+        <source>### Host inventory
+
+The host inventory object has the following properties.
+
+::: notetip
+Each property has it's own unique ID number, which is
+used to associate host inventory fields with items.
+:::
+
+|ID|Property|[Type](/manual/api/reference_commentary#data-types)|Description|Maximum length|
+|-|--|-|-----|-----|
+|4|alias|string|Alias.|128 characters|
+|11|asset\_tag|string|Asset tag.|64 characters|
+|28|chassis|string|Chassis.|64 characters|
+|23|contact|string|Contact person.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|32|contract\_number|string|Contract number.|64 characters|
+|47|date\_hw\_decomm|string|HW decommissioning date.|64 characters|
+|46|date\_hw\_expiry|string|HW maintenance expiry date.|64 characters|
+|45|date\_hw\_install|string|HW installation date.|64 characters|
+|44|date\_hw\_purchase|string|HW purchase date.|64 characters|
+|34|deployment\_status|string|Deployment status.|64 characters|
+|14|hardware|string|Hardware.|255 characters|
+|15|hardware\_full|string|Detailed hardware.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|39|host\_netmask|string|Host subnet mask.|39 characters|
+|38|host\_networks|string|Host networks.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|40|host\_router|string|Host router.|39 characters|
+|30|hw\_arch|string|HW architecture.|32 characters|
+|33|installer\_name|string|Installer name.|64 characters|
+|24|location|string|Location.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|25|location\_lat|string|Location latitude.|16 characters|
+|26|location\_lon|string|Location longitude.|16 characters|
+|12|macaddress\_a|string|MAC address A.|64 characters|
+|13|macaddress\_b|string|MAC address B.|64 characters|
+|29|model|string|Model.|64 characters|
+|3|name|string|Name.|128 characters|
+|27|notes|string|Notes.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|41|oob\_ip|string|OOB IP address.|39 characters|
+|42|oob\_netmask|string|OOB host subnet mask.|39 characters|
+|43|oob\_router|string|OOB router.|39 characters|
+|5|os|string|OS name.|128 characters|
+|6|os\_full|string|Detailed OS name.|255 characters|
+|7|os\_short|string|Short OS name.|128 characters|
+|61|poc\_1\_cell|string|Primary POC mobile number.|64 characters|
+|58|poc\_1\_email|string|Primary email.|128 characters|
+|57|poc\_1\_name|string|Primary POC name.|128 characters|
+|63|poc\_1\_notes|string|Primary POC notes.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|59|poc\_1\_phone\_a|string|Primary POC phone A.|64 characters|
+|60|poc\_1\_phone\_b|string|Primary POC phone B.|64 characters|
+|62|poc\_1\_screen|string|Primary POC screen name.|64 characters|
+|68|poc\_2\_cell|string|Secondary POC mobile number.|64 characters|
+|65|poc\_2\_email|string|Secondary POC email.|128 characters|
+|64|poc\_2\_name|string|Secondary POC name.|128 characters|
+|70|poc\_2\_notes|string|Secondary POC notes.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|66|poc\_2\_phone\_a|string|Secondary POC phone A.|64 characters|
+|67|poc\_2\_phone\_b|string|Secondary POC phone B.|64 characters|
+|69|poc\_2\_screen|string|Secondary POC screen name.|64 characters|
+|8|serialno\_a|string|Serial number A.|64 characters|
+|9|serialno\_b|string|Serial number B.|64 characters|
+|48|site\_address\_a|string|Site address A.|128 characters|
+|49|site\_address\_b|string|Site address B.|128 characters|
+|50|site\_address\_c|string|Site address C.|128 characters|
+|51|site\_city|string|Site city.|128 characters|
+|53|site\_country|string|Site country.|64 characters|
+|56|site\_notes|string|Site notes.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|55|site\_rack|string|Site rack location.|128 characters|
+|52|site\_state|string|Site state.|64 characters|
+|54|site\_zip|string|Site ZIP/postal code.|64 characters|
+|16|software|string|Software.|255 characters|
+|18|software\_app\_a|string|Software application A.|64 characters|
+|19|software\_app\_b|string|Software application B.|64 characters|
+|20|software\_app\_c|string|Software application C.|64 characters|
+|21|software\_app\_d|string|Software application D.|64 characters|
+|22|software\_app\_e|string|Software application E.|64 characters|
+|17|software\_full|string|Software details.|Depends on the database used:&lt;br&gt;- 65535 characters for SQL databases&lt;br&gt;- 2048 characters for Oracle databases|
+|10|tag|string|Tag.|64 characters|
+|1|type|string|Type.|64 characters|
+|2|type\_full|string|Type details.|64 characters|
+|35|url\_a|string|URL A.|2048 characters|
+|36|url\_b|string|URL B.|2048 characters|
+|37|url\_c|string|URL C.|2048 characters|
+|31|vendor|string|Vendor.|64 characters|</source>
+        <target>### Inventário de host
+
+O objeto de inventário de host possui as seguintes propriedades.
+
+::: notetip
+Cada propriedade possui seu próprio número de ID exclusivo, que é
+usado para associar campos de inventário de host com items.
+:::
+
+|ID|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|Comprimento máximo|
+|-|--|-|-----|-----|
+|4|alias|string|Apelido.|128 caracteres|
+|11|asset\_tag|string|Tag de ativo.|64 caracteres|
+|28|chassis|string|Chassi.|64 caracteres|
+|23|contact|string|Pessoa de contato.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|32|contract\_number|string|Número do contrato.|64 caracteres|
+|47|date\_hw\_decomm|string|Data de descomissionamento do hardware.|64 caracteres|
+|46|date\_hw\_expiry|string|Data de expiração da manutenção do hardware.|64 caracteres|
+|45|date\_hw\_install|string|Data de instalação do hardware.|64 caracteres|
+|44|date\_hw\_purchase|string|Data de compra do hardware.|64 caracteres|
+|34|deployment\_status|string|Status de implantação.|64 caracteres|
+|14|hardware|string|Hardware.|255 caracteres|
+|15|hardware\_full|string|Hardware detalhado.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|39|host\_netmask|string|Máscara de sub-rede do host.|39 caracteres|
+|38|host\_networks|string|Redes do host.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|40|host\_router|string|Roteador do host.|39 caracteres|
+|30|hw\_arch|string|Arquitetura do hardware.|32 caracteres|
+|33|installer\_name|string|Nome do instalador.|64 caracteres|
+|24|location|string|Localização.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|25|location\_lat|string|Latitude da localização.|16 caracteres|
+|26|location\_lon|string|Longitude da localização.|16 caracteres|
+|12|macaddress\_a|string|Endereço MAC A.|64 caracteres|
+|13|macaddress\_b|string|Endereço MAC B.|64 caracteres|
+|29|model|string|Modelo.|64 caracteres|
+|3|name|string|Nome.|128 caracteres|
+|27|notes|string|Notas.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|41|oob\_ip|string|Endereço IP OOB.|39 caracteres|
+|42|oob\_netmask|string|Máscara de sub-rede do host OOB.|39 caracteres|
+|43|oob\_router|string|Roteador OOB.|39 caracteres|
+|5|os|string|Nome do sistema operacional.|128 caracteres|
+|6|os\_full|string|Nome detalhado do sistema operacional.|255 caracteres|
+|7|os\_short|string|Nome curto do sistema operacional.|128 caracteres|
+|61|poc\_1\_cell|string|Número de celular do POC primário.|64 caracteres|
+|58|poc\_1\_email|string|E-mail primário.|128 caracteres|
+|57|poc\_1\_name|string|Nome do POC primário.|128 caracteres|
+|63|poc\_1\_notes|string|Notas do POC primário.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|59|poc\_1\_phone\_a|string|Telefone A do POC primário.|64 caracteres|
+|60|poc\_1\_phone\_b|string|Telefone B do POC primário.|64 caracteres|
+|62|poc\_1\_screen|string|Nome de tela do POC primário.|64 caracteres|
+|68|poc\_2\_cell|string|Número de celular do POC secundário.|64 caracteres|
+|65|poc\_2\_email|string|E-mail do POC secundário.|128 caracteres|
+|64|poc\_2\_name|string|Nome do POC secundário.|128 caracteres|
+|70|poc\_2\_notes|string|Notas do POC secundário.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|66|poc\_2\_phone\_a|string|Telefone A do POC secundário.|64 caracteres|
+|67|poc\_2\_phone\_b|string|Telefone B do POC secundário.|64 caracteres|
+|69|poc\_2\_screen|string|Nome de tela do POC secundário.|64 caracteres|
+|8|serialno\_a|string|Número de série A.|64 caracteres|
+|9|serialno\_b|string|Número de série B.|64 caracteres|
+|48|site\_address\_a|string|Endereço do site A.|128 caracteres|
+|49|site\_address\_b|string|Endereço do site B.|128 caracteres|
+|50|site\_address\_c|string|Endereço do site C.|128 caracteres|
+|51|site\_city|string|Cidade do site.|128 caracteres|
+|53|site\_country|string|País do site.|64 caracteres|
+|56|site\_notes|string|Notas do site.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|55|site\_rack|string|Localização do rack do site.|128 caracteres|
+|52|site\_state|string|Estado do site.|64 caracteres|
+|54|site\_zip|string|CEP/código postal do site.|64 caracteres|
+|16|software|string|Software.|255 caracteres|
+|18|software\_app\_a|string|Aplicativo de software A.|64 caracteres|
+|19|software\_app\_b|string|Aplicativo de software B.|64 caracteres|
+|20|software\_app\_c|string|Aplicativo de software C.|64 caracteres|
+|21|software\_app\_d|string|Aplicativo de software D.|64 caracteres|
+|22|software\_app\_e|string|Aplicativo de software E.|64 caracteres|
+|17|software\_full|string|Detalhes do software.|Depende do banco de dados utilizado:&lt;br&gt;- 65535 caracteres para bancos de dados SQL&lt;br&gt;- 2048 caracteres para bancos de dados Oracle|
+|10|tag|string|Tag.|64 caracteres|
+|1|type|string|Tipo.|64 caracteres|
+|2|type\_full|string|Detalhes do tipo.|64 caracteres|
+|35|url\_a|string|URL A.|2048 caracteres|
+|36|url\_b|string|URL B.|2048 caracteres|
+|37|url\_c|string|URL C.|2048 caracteres|
+|31|vendor|string|Fornecedor.|64 caracteres|</target>
+      </trans-unit>
+      <trans-unit id="0ae1807e" xml:space="preserve">
+        <source>### Host tag
+
+The host tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Host tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Host tag value.|
+|automatic|integer|Type of host tag.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* manual (tag created by user);&lt;br&gt;1 - automatic (tag created by low-level discovery)&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Tag de host
+
+O objeto de tag de host possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag do host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag do host.|
+|automatic|integer|Tipo de tag de host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* manual (tag criada pelo usuário);&lt;br&gt;1 - automática (tag criada por descoberta de baixo nível)&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

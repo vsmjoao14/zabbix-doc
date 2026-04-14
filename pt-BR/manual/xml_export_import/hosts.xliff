@@ -1,0 +1,1167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/xml_export_import/hosts.md">
+    <body>
+      <trans-unit id="ae6d2ebd" xml:space="preserve">
+        <source># 4 Hosts</source>
+        <target># 4 Hosts</target>
+      </trans-unit>
+      <trans-unit id="907c3faa" xml:space="preserve">
+        <source>#### Overview
+
+Hosts are [exported](/manual/xml_export_import) with many related objects and object relations.
+
+Host export contains:
+
+-   Linked [host groups](/manual/xml_export_import/hostgroups)
+-   Host data
+-   Template linkage
+-   Host group linkage
+-   Host interfaces
+-   Directly linked items
+-   Directly linked triggers
+-   Directly linked discovery rules with all prototypes
+-   Directly linked web scenarios
+-   Host macros
+-   Host inventory data
+-   Value maps
+-   Linked [graphs](/manual/xml_export_import/hosts#host-graphs)</source>
+        <target>#### Visão geral
+
+Hosts são [exportados](/manual/xml_export_import) com muitos objetos relacionados e relações de objetos.
+
+A exportação de host contém:
+
+-   [Grupos de hosts](/manual/xml_export_import/hostgroups) vinculados
+-   Dados do host
+-   Vinculação de template
+-   Vinculação de grupo de host
+-   Interfaces do host
+-   Itens vinculados diretamente
+-   Triggers vinculados diretamente
+-   Regras de descoberta vinculadas diretamente com todos os protótipos
+-   Cenários web vinculados diretamente
+-   Macros do host
+-   Dados de inventário do host
+-   Mapas de valores
+-   [Gráficos](/manual/xml_export_import/hosts#host-graphs) vinculados</target>
+      </trans-unit>
+      <trans-unit id="55d6da26" xml:space="preserve">
+        <source>#### Exporting
+
+To export hosts, do the following:
+
+1. Go to *Data collection* → *Hosts*.
+2. Mark the checkboxes of the hosts to export.
+3. Click *Export* below the list.
+
+![](../../../assets/en/manual/xml_export_import/export_hosts.png)
+
+Depending on the selected format, hosts are exported to a local file with a default name:
+
+-   `zabbix_export_hosts.yaml` - in YAML export (default option for export);
+-   `zabbix_export_hosts.xml` - in XML export;
+-   `zabbix_export_hosts.json` - in JSON export.</source>
+        <target>#### Exportando
+
+Para exportar hosts, faça o seguinte:
+
+1. Vá para *Coleta de dados* → *Hosts*.
+2. Marque as caixas de seleção dos hosts a serem exportados.
+3. Clique em *Exportar* abaixo da lista.
+
+![](../../../assets/en/manual/xml_export_import/export_hosts.png)
+
+Dependendo do formato selecionado, os hosts são exportados para um arquivo local com um nome padrão:
+
+-   `zabbix_export_hosts.yaml` - na exportação YAML (opção padrão para exportação);
+-   `zabbix_export_hosts.xml` - na exportação XML;
+-   `zabbix_export_hosts.json` - na exportação JSON.</target>
+      </trans-unit>
+      <trans-unit id="158cdcbf" xml:space="preserve">
+        <source>#### Importing
+
+To import hosts, do the following:
+
+1. Go to *Data collection* → *Hosts*.
+2. Click *Import* in the top right corner.
+3. Select the import file.
+4. Click *Import* in the bottom right corner of the configuration form.
+
+![](../../../assets/en/manual/xml_export_import/import_hosts.png){width="600"}
+
+If you mark the *Advanced options* checkbox, a detailed list of all importable elements will be displayed - mark or unmark each import rule as required.
+
+If you click the checkbox in the *All* row, all elements below it will be marked/unmarked.
+
+Import rules:
+
+|Rule|Description|
+|----|-----------|
+|*Update existing*|Existing elements will be updated using data from the import file. Otherwise, they will not be updated.|
+|*Create new*|New elements will be created using data from the import file. Otherwise, they will not be created.|
+|*Delete missing*|Existing elements not present in the import file will be removed. Otherwise, they will not be removed.&lt;br&gt;If *Delete missing* is marked for *Template linkage*, current template linkage not present in the import file will be unlinked. Entities (items, triggers, graphs, etc.) inherited from the unlinked templates will not be removed (unless the *Delete missing* option is selected for each entity as well).|
+
+A success or failure message of the import will be displayed in the frontend.</source>
+        <target>#### Importando
+
+Para importar hosts, faça o seguinte:
+
+1. Vá para *Coleta de dados* → *Hosts*.
+2. Clique em *Importar* no canto superior direito.
+3. Selecione o arquivo de importação.
+4. Clique em *Importar* no canto inferior direito do formulário de configuração.
+
+![](../../../assets/en/manual/xml_export_import/import_hosts.png){width="600"}
+
+Se você marcar a caixa de seleção *Opções avançadas*, uma lista detalhada de todos os elementos importáveis será exibida - marque ou desmarque cada regra de importação conforme necessário.
+
+Se você clicar na caixa de seleção na linha *Todos*, todos os elementos abaixo dela serão marcados/desmarcados.
+
+Regras de importação:
+
+|Regra|Descrição|
+|----|-----------|
+|*Atualizar existentes*|Os elementos existentes serão atualizados usando os dados do arquivo de importação. Caso contrário, eles não serão atualizados.|
+|*Criar novos*|Novos elementos serão criados usando os dados do arquivo de importação. Caso contrário, eles não serão criados.|
+|*Excluir ausentes*|Os elementos existentes que não estiverem presentes no arquivo de importação serão removidos. Caso contrário, eles não serão removidos.&lt;br&gt;Se *Excluir ausentes* estiver marcado para *Vinculação de template*, a vinculação de template atual que não estiver presente no arquivo de importação será desvinculada. Entidades (items, triggers, gráficos, etc.) herdadas dos templates desvinculados não serão removidas (a menos que a opção *Excluir ausentes* também seja selecionada para cada entidade).|
+
+Uma mensagem de sucesso ou falha da importação será exibida no frontend.</target>
+      </trans-unit>
+      <trans-unit id="93059e09" xml:space="preserve">
+        <source>#### Export format
+
+Export format in YAML:
+
+```yaml
+zabbix_export:
+  version: '7.0'
+  host_groups:
+    - uuid: f2481361f99448eea617b7b1d4765566
+      name: 'Discovered hosts'
+    - uuid: 6f6799aa69e844b4b3918f779f2abf08
+      name: 'Zabbix servers'
+  hosts:
+    - host: 'Zabbix server 1'
+      name: 'Main Zabbix server'
+      monitored_by: 'SERVER'
+      templates:
+        - name: 'Linux by Zabbix agent'
+        - name: 'Zabbix server health'
+      groups:
+        - name: 'Discovered hosts'
+        - name: 'Zabbix servers'
+      interfaces:
+        - ip: 192.168.1.1
+          interface_ref: if1
+      items:
+        - name: 'Zabbix trap'
+          type: TRAP
+          key: trap
+          delay: '0'
+          history: 1w
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '8'
+          tags:
+            - tag: component
+              value: 'raw'
+          triggers:
+            - expression: 'last(/Zabbix server 1/trap)=0'
+              name: 'Last value is zero'
+              priority: WARNING
+              tags:
+                - tag: scope
+                  value: 'availability'
+      tags:
+        - tag: service
+          value: zabbix-server
+      macros:
+        - macro: '{$HOST.MACRO}'
+          value: '123'
+        - macro: '{$PASSWORD1}'
+          type: SECRET_TEXT
+      inventory:
+        type: 'Zabbix server'
+        name: yyyyyy-HP-Pro-3010-Small-Form-Factor-PC
+        os: 'Linux yyyyyy-HP-Pro-3010-Small-Form-Factor-PC 4.4.0-165-generic #193-Ubuntu SMP Tue Sep 17 17:42:52 UTC 2019 x86_64'
+      inventory_mode: AUTOMATIC
+  graphs:
+    - name: 'CPU utilization server'
+      show_work_period: 'NO'
+      show_triggers: 'NO'
+      graph_items:
+        - drawtype: FILLED_REGION
+          color: FF5555
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,steal]'
+        - sortorder: '1'
+          drawtype: FILLED_REGION
+          color: 55FF55
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,softirq]'
+        - sortorder: '2'
+          drawtype: FILLED_REGION
+          color: '009999'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,interrupt]'
+        - sortorder: '3'
+          drawtype: FILLED_REGION
+          color: '990099'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,nice]'
+        - sortorder: '4'
+          drawtype: FILLED_REGION
+          color: '999900'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,iowait]'
+        - sortorder: '5'
+          drawtype: FILLED_REGION
+          color: '990000'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,system]'
+        - sortorder: '6'
+          drawtype: FILLED_REGION
+          color: '000099'
+          calc_fnc: MIN
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,user]'
+        - sortorder: '7'
+          drawtype: FILLED_REGION
+          color: '009900'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,idle]'
+
+```</source>
+        <target>#### Formato de exportação
+
+Formato de exportação em YAML:
+
+```yaml
+zabbix_export:
+  version: '7.0'
+  host_groups:
+    - uuid: f2481361f99448eea617b7b1d4765566
+      name: 'Discovered hosts'
+    - uuid: 6f6799aa69e844b4b3918f779f2abf08
+      name: 'Zabbix servers'
+  hosts:
+    - host: 'Zabbix server 1'
+      name: 'Main Zabbix server'
+      monitored_by: 'SERVER'
+      templates:
+        - name: 'Linux by Zabbix agent'
+        - name: 'Zabbix server health'
+      groups:
+        - name: 'Discovered hosts'
+        - name: 'Zabbix servers'
+      interfaces:
+        - ip: 192.168.1.1
+          interface_ref: if1
+      items:
+        - name: 'Zabbix trap'
+          type: TRAP
+          key: trap
+          delay: '0'
+          history: 1w
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '8'
+          tags:
+            - tag: component
+              value: 'raw'
+          triggers:
+            - expression: 'last(/Zabbix server 1/trap)=0'
+              name: 'Last value is zero'
+              priority: WARNING
+              tags:
+                - tag: scope
+                  value: 'availability'
+      tags:
+        - tag: service
+          value: zabbix-server
+      macros:
+        - macro: '{$HOST.MACRO}'
+          value: '123'
+        - macro: '{$PASSWORD1}'
+          type: SECRET_TEXT
+      inventory:
+        type: 'Zabbix server'
+        name: yyyyyy-HP-Pro-3010-Small-Form-Factor-PC
+        os: 'Linux yyyyyy-HP-Pro-3010-Small-Form-Factor-PC 4.4.0-165-generic #193-Ubuntu SMP Tue Sep 17 17:42:52 UTC 2019 x86_64'
+      inventory_mode: AUTOMATIC
+  graphs:
+    - name: 'CPU utilization server'
+      show_work_period: 'NO'
+      show_triggers: 'NO'
+      graph_items:
+        - drawtype: FILLED_REGION
+          color: FF5555
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,steal]'
+        - sortorder: '1'
+          drawtype: FILLED_REGION
+          color: 55FF55
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,softirq]'
+        - sortorder: '2'
+          drawtype: FILLED_REGION
+          color: '009999'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,interrupt]'
+        - sortorder: '3'
+          drawtype: FILLED_REGION
+          color: '990099'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,nice]'
+        - sortorder: '4'
+          drawtype: FILLED_REGION
+          color: '999900'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,iowait]'
+        - sortorder: '5'
+          drawtype: FILLED_REGION
+          color: '990000'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,system]'
+        - sortorder: '6'
+          drawtype: FILLED_REGION
+          color: '000099'
+          calc_fnc: MIN
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,user]'
+        - sortorder: '7'
+          drawtype: FILLED_REGION
+          color: '009900'
+          item:
+            host: 'Zabbix server 1'
+            key: 'system.cpu.util[,idle]'
+
+```</target>
+      </trans-unit>
+      <trans-unit id="2c61d3f8" xml:space="preserve">
+        <source>## Exported elements
+
+Exported elements are explained in the tables below.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|version|&lt;|string|(required) Zabbix version.|
+|host_groups|&lt;| |(required) Root element for host groups.|
+|&lt;|uuid|string|(required) Unique identifier for this host group.|
+|^|name|string|(required) Host group name.|
+|hosts|&lt;| |Root element for [hosts](#hosts).|</source>
+        <target>## Elementos exportados
+
+Os elementos exportados são explicados nas tabelas abaixo.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|version|&lt;|string|(obrigatório) Versão do Zabbix.|
+|host_groups|&lt;| |(obrigatório) Elemento raiz para grupos de hosts.|
+|&lt;|uuid|string|(obrigatório) Identificador único para este grupo de hosts.|
+|^|name|string|(obrigatório) Nome do grupo de hosts.|
+|hosts|&lt;| |Elemento raiz para [hosts](#hosts).|</target>
+      </trans-unit>
+      <trans-unit id="eedfe2b9" xml:space="preserve">
+        <source>### Hosts
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|host|&lt;|string|(required) Unique host name.|
+|name|&lt;|string|Visible host name.|
+|description|&lt;|text|Host description.|
+|monitored_by|&lt;|string|Host is monitored by: SERVER, PROXY, or PROXY_GROUP.|
+|proxy|&lt;| |Root element for proxy.|
+| |name|string|(required) Name of the proxy (if any) that monitors the host.|
+|proxy_group|&lt;| |Root element for proxy group.|
+| |name|string|(required) Name of the proxy group (if any) that is used to monitor the host.|
+|status|&lt;|string|Host status.&lt;br&gt;Possible values:^[1](#footnotes)^ ENABLED (0, default), DISABLED (1).|
+|ipmi\_authtype|&lt;|string|IPMI session authentication type.&lt;br&gt;Possible values:^[1](#footnotes)^ DEFAULT (-1, default), NONE (0), MD2 (1), MD5 (2), STRAIGHT (4), OEM (5), RMCP\_PLUS (6).|
+|ipmi\_privilege|&lt;|string|IPMI session privilege level.&lt;br&gt;Possible values:^[1](#footnotes)^ CALLBACK (1), USER (2, default), OPERATOR (3), ADMIN (4), OEM (5).|
+|ipmi\_username|&lt;|string|Username for IPMI checks.|
+|ipmi\_password|&lt;|string|Password for IPMI checks.|
+|templates|&lt;| |Root element for linked templates.|
+| |name|string|(required) Template name.|
+|groups|&lt;| |Root element for host groups to which the host belongs.|
+| |name|string|(required) Host group name.|
+|interfaces|&lt;| |Root element for [host interfaces](#host-interfaces).|
+|items|&lt;| |Root element for [host items](#host-items).|
+|discovery_rules|&lt;| |Root element for [host low-level discovery rules](#host-low-level-discovery-rules).|
+|http_tests|&lt;| |Root element for [host web scenarios](#host-web-scenarios).|
+|tags|&lt;| |Root element for host tags.|
+|&lt;|tag|string|(required) Tag name.|
+|^|value|string|Tag value.|
+|macros|&lt;| |Root element for host macros.|
+|&lt;|macro|string|(required) User macro name.|
+|^|type|string|User macro type.&lt;br&gt;Possible values:^[1](#footnotes)^ TEXT (0, default), SECRET\_TEXT (1), VAULT (2).|
+|^|value|string|User macro value.|
+|^|description|string|User macro description.|
+|inventory|&lt;| |Root element for host inventory.|
+| |&lt;inventory\_property&gt;|string|Inventory property. All properties have their respective element (`type`, `name`, `os`, etc.; for example, see [Export format](#export-format)).|
+|inventory\_mode|&lt;|string|Inventory mode.&lt;br&gt;Possible values:^[1](#footnotes)^ DISABLED (-1), MANUAL (0, default), AUTOMATIC (1).|
+|valuemaps|&lt;| |Root element for [host value maps](#host-value-maps).|
+
+::: noteclassic
+See also: [Host object](/manual/api/reference/host/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>### Hosts
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|host|&lt;|string|(obrigatório) Nome exclusivo do host.|
+|name|&lt;|string|Nome visível do host.|
+|description|&lt;|text|Descrição do host.|
+|monitored_by|&lt;|string|O host é monitorado por: SERVER, PROXY ou PROXY_GROUP.|
+|proxy|&lt;| |Elemento raiz para proxy.|
+| |name|string|(obrigatório) Nome do proxy (se houver) que monitora o host.|
+|proxy_group|&lt;| |Elemento raiz para grupo de proxy.|
+| |name|string|(obrigatório) Nome do grupo de proxy (se houver) que é usado para monitorar o host.|
+|status|&lt;|string|Status do host.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ENABLED (0, padrão), DISABLED (1).|
+|ipmi\_authtype|&lt;|string|Tipo de autenticação da sessão IPMI.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ DEFAULT (-1, padrão), NONE (0), MD2 (1), MD5 (2), STRAIGHT (4), OEM (5), RMCP\_PLUS (6).|
+|ipmi\_privilege|&lt;|string|Nível de privilégio da sessão IPMI.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ CALLBACK (1), USER (2, padrão), OPERATOR (3), ADMIN (4), OEM (5).|
+|ipmi\_username|&lt;|string|Nome de usuário para verificações IPMI.|
+|ipmi\_password|&lt;|string|Senha para verificações IPMI.|
+|templates|&lt;| |Elemento raiz para templates vinculados.|
+| |name|string|(obrigatório) Nome do template.|
+|groups|&lt;| |Elemento raiz para grupos de host aos quais o host pertence.|
+| |name|string|(obrigatório) Nome do grupo de host.|
+|interfaces|&lt;| |Elemento raiz para [interfaces de host](#host-interfaces).|
+|items|&lt;| |Elemento raiz para [itens do host](#host-items).|
+|discovery_rules|&lt;| |Elemento raiz para [regras de descoberta de baixo nível do host](#host-low-level-discovery-rules).|
+|http_tests|&lt;| |Elemento raiz para [cenários web do host](#host-web-scenarios).|
+|tags|&lt;| |Elemento raiz para tags do host.|
+|&lt;|tag|string|(obrigatório) Nome da tag.|
+|^|value|string|Valor da tag.|
+|macros|&lt;| |Elemento raiz para macros do host.|
+|&lt;|macro|string|(obrigatório) Nome da macro de usuário.|
+|^|type|string|Tipo de macro de usuário.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ TEXT (0, padrão), SECRET\_TEXT (1), VAULT (2).|
+|^|value|string|Valor da macro de usuário.|
+|^|description|string|Descrição da macro de usuário.|
+|inventory|&lt;| |Elemento raiz para inventário do host.|
+| |&lt;inventory\_property&gt;|string|Propriedade de inventário. Todas as propriedades têm seu respectivo elemento (`type`, `name`, `os`, etc.; por exemplo, consulte [Formato de exportação](#export-format)).|
+|inventory\_mode|&lt;|string|Modo de inventário.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ DISABLED (-1), MANUAL (0, padrão), AUTOMATIC (1).|
+|valuemaps|&lt;| |Elemento raiz para [mapas de valor do host](#host-value-maps).|
+
+::: noteclassic
+Veja também: [Objeto host](/manual/api/reference/host/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="c8da7bba" xml:space="preserve">
+        <source>#### Host interfaces
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|default|&lt;|string|Whether this is the primary host interface. Note that there can be only one primary interface of one type on a host.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|type|&lt;|string|Interface type.&lt;br&gt;Possible values:^[1](#footnotes)^ ZABBIX (1, default), SNMP (2), IPMI (3), JMX (4).|
+|useip|&lt;|string|Whether to use IP as the interface for connecting to the host (otherwise, DNS will be used).&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|ip|&lt;|string|(required for IP connections) IP address (IPv4 or IPv6).|
+|dns|&lt;|string|(required for DNS connections) DNS name.|
+|port|&lt;|string|Port number.|
+|details|&lt;| |Root element for interface details.|
+|&lt;|version|string|Use this SNMP version.&lt;br&gt;Possible values:^[1](#footnotes)^ SNMPV1 (1), SNMP\_V2C (2, default), SNMP\_V3 (3).|
+|^|community|string|(required for SNMPv1 and SNMPv2 items) SNMP community.|
+|^|max_repetitions|string|Max repetition value for native SNMP bulk requests (GetBulkRequest-PDUs).&lt;br&gt;Supported for SNMPv2 and SNMPv3 items (`discovery[]` and `walk[]` items).&lt;br&gt;Default: 10.|
+|^|contextname|string|SNMPv3 context name.&lt;br&gt;Supported for SNMPv3 items.|
+|^|securityname|string|SNMPv3 security name.&lt;br&gt;Supported for SNMPv3 items.|
+|^|securitylevel|string|SNMPv3 security level.&lt;br&gt;Supported for SNMPv3 items.&lt;br&gt;Possible values:^[1](#footnotes)^ NOAUTHNOPRIV (0, default), AUTHNOPRIV (1), AUTHPRIV (2).|
+|^|authprotocol|string|SNMPv3 authentication protocol.&lt;br&gt;Supported for SNMPv3 items.&lt;br&gt;Possible values:^[1](#footnotes)^ MD5 (0, default), SHA1 (1), SHA224 (2), SHA256 (3), SHA384 (4), SHA512 (5).|
+|^|authpassphrase|string|SNMPv3 authentication passphrase.&lt;br&gt;Supported for SNMPv3 items.|
+|^|privprotocol|string|SNMPv3 privacy protocol.&lt;br&gt;Supported for SNMPv3 items.&lt;br&gt;Possible values:^[1](#footnotes)^ DES (0, default), AES128 (1), AES192 (2), AES256 (3), AES192C (4), AES256C (5).|
+|^|privpassphrase|string|SNMPv3 privacy passphrase.&lt;br&gt;Supported for SNMPv3 items.|
+|^|bulk|string|Use bulk requests for SNMP.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|interface\_ref|&lt;|string|Interface reference name to be used in items (format: `if&lt;N&gt;`).|
+
+::: noteclassic
+See also: [Host interface object](/manual/api/reference/hostinterface/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Interfaces de host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|default|&lt;|string|Se esta é a interface principal do host. Observe que só pode haver uma interface principal de um tipo em um host.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|type|&lt;|string|Tipo de interface.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ZABBIX (1, padrão), SNMP (2), IPMI (3), JMX (4).|
+|useip|&lt;|string|Se deve usar o IP como interface para conectar ao host (caso contrário, o DNS será usado).&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|ip|&lt;|string|(obrigatório para conexões IP) Endereço IP (IPv4 ou IPv6).|
+|dns|&lt;|string|(obrigatório para conexões DNS) Nome DNS.|
+|port|&lt;|string|Número da porta.|
+|details|&lt;| |Elemento raiz para detalhes da interface.|
+|&lt;|version|string|Usar esta versão SNMP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ SNMPV1 (1), SNMP\_V2C (2, padrão), SNMP\_V3 (3).|
+|^|community|string|(obrigatório para itens SNMPv1 e SNMPv2) Comunidade SNMP.|
+|^|max_repetitions|string|Valor máximo de repetição para solicitações nativas SNMP bulk (GetBulkRequest-PDUs).&lt;br&gt;Suportado para itens SNMPv2 e SNMPv3 (`discovery[]` e `walk[]`).&lt;br&gt;Padrão: 10.|
+|^|contextname|string|Nome do contexto SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.|
+|^|securityname|string|Nome de segurança SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.|
+|^|securitylevel|string|Nível de segurança SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NOAUTHNOPRIV (0, padrão), AUTHNOPRIV (1), AUTHPRIV (2).|
+|^|authprotocol|string|Protocolo de autenticação SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ MD5 (0, padrão), SHA1 (1), SHA224 (2), SHA256 (3), SHA384 (4), SHA512 (5).|
+|^|authpassphrase|string|Senha de autenticação SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.|
+|^|privprotocol|string|Protocolo de privacidade SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ DES (0, padrão), AES128 (1), AES192 (2), AES256 (3), AES192C (4), AES256C (5).|
+|^|privpassphrase|string|Senha de privacidade SNMPv3.&lt;br&gt;Suportado para itens SNMPv3.|
+|^|bulk|string|Usar solicitações bulk para SNMP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|interface\_ref|&lt;|string|Nome de referência da interface a ser usado nos items (formato: `if&lt;N&gt;`).|
+
+::: noteclassic
+Veja também: [Objeto de interface de host](/manual/api/reference/hostinterface/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="8a2e4e2f" xml:space="preserve">
+        <source>#### Host items
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|name|&lt;|string|(required) Item name.|
+|type|&lt;|string|Item type.&lt;br&gt;Possible values:^[1](#footnotes)^ ZABBIX\_PASSIVE (0, default), TRAP (2), SIMPLE (3), INTERNAL (5), ZABBIX\_ACTIVE (7), EXTERNAL (10), ODBC (11), IPMI (12), SSH (13), TELNET (14), CALCULATED (15), JMX (16), SNMP\_TRAP (17), DEPENDENT (18), HTTP\_AGENT (19), SNMP\_AGENT (20), ITEM\_TYPE\_SCRIPT (21), ITEM\_TYPE\_BROWSER (22).|
+|snmp\_oid|&lt;|string|(required for SNMP\_AGENT items) SNMP object ID.|
+|key|&lt;|string|(required) Item key.|
+|delay|&lt;|string|Update interval of the item.&lt;br&gt;Default: 1m. The value will always be 0 for TRAP items.|
+|history|&lt;|string|Time period (using [time suffix](/manual/appendix/suffixes#time-suffixes), [user macro](/manual/config/macros/user_macros) or [LLD macro](/manual/config/macros/lld_macros)) of how long the history data should be stored.&lt;br&gt;Default: 31d.|
+|trends|&lt;|string|Time period (using [time suffix](/manual/appendix/suffixes#time-suffixes), [user macro](/manual/config/macros/user_macros) or [LLD macro](/manual/config/macros/lld_macros)) of how long the trends data should be stored.&lt;br&gt;Default: 365d.|
+|status|&lt;|string|Item status.&lt;br&gt;Possible values:^[1](#footnotes)^ ENABLED (0, default), DISABLED (1).|
+|value\_type|&lt;|string|Received value type.&lt;br&gt;Possible values:^[1](#footnotes)^ FLOAT (0), CHAR (1), LOG (2), UNSIGNED (3, default), TEXT (4), BINARY (5).|
+|allowed\_hosts|&lt;|string|List of comma-delimited IP addresses of hosts allowed to send data for the item.&lt;br&gt;Supported for TRAP and HTTP\_AGENT items.|
+|units|&lt;|string|Received value units (bps, B, etc.).|
+|params|&lt;|text|Additional parameters depending on the type of the item (executed script for SSH and TELNET items; SQL query for ODBC items; formula for CALCULATED items; the script for ITEM\_TYPE\_SCRIPT and ITEM\_TYPE\_BROWSER items).|
+|ipmi\_sensor|&lt;|string|IPMI sensor.&lt;br&gt;Supported for IPMI items.|
+|authtype|&lt;|string|Authentication type.&lt;br&gt;Supported for SSH and HTTP\_AGENT items.&lt;br&gt;Possible values for SSH items:^[1](#footnotes)^ PASSWORD (0, default), PUBLIC\_KEY (1).&lt;br&gt;Possible values for HTTP\_AGENT items:^[1](#footnotes)^ NONE (0, default), BASIC (1), NTLM (2), Kerberos (3), or Digest (4).|
+|username|&lt;|string|(required for SSH and TELNET items) Username for authentication.&lt;br&gt;Supported for SIMPLE, ODBC, JMX and HTTP\_AGENT items.&lt;br&gt;When used for JMX items, `password` (see below) should also be specified or both elements should be left blank.|
+|password|&lt;|string|(required for SSH and TELNET items) Password for authentication.&lt;br&gt;Supported for SIMPLE, ODBC, JMX and HTTP\_AGENT items.&lt;br&gt;When used for JMX items, `username` (see above) should also be specified or both elements should be left blank.|
+|publickey|&lt;|string|(required for SSH items) Name of the public key file.|
+|privatekey|&lt;|string|(required for SSH items) Name of the private key file.|
+|description|&lt;|text|Item description.|
+|inventory\_link|&lt;|string|Host inventory field that is populated by the item.&lt;br&gt;Possible values:^[1](#footnotes)^ NONE (0), ALIAS (4), etc. (see [Host inventory](/manual/api/reference/host/object#host-inventory) for supported fields).|
+|valuemap|&lt;| |Root element for item value maps.|
+| |name|string|(required) Name of the value map to use for the item.|
+|logtimefmt|&lt;|string|Format of the time in log entries.&lt;br&gt;Supported for items of LOG value type.|
+|preprocessing|&lt;| |Root element for item value preprocessing.|
+| |step| |Root element for [host item value preprocessing steps](#host-item-value-preprocessing-steps).|
+|interface\_ref|&lt;|string|Reference to the host interface (format: `if&lt;N&gt;`).|
+|jmx\_endpoint|&lt;|string|JMX endpoint.&lt;br&gt;Supported for JMX items.|
+|master_item|&lt;| |(required for DEPENDENT items) Root element for dependent item's master item.|
+| |key|string|(required) Dependent item's master item key.|
+|timeout|&lt;|string|Item data polling request timeout.&lt;br&gt;Supported for the [Timeouts](/manual/web_interface/frontend_sections/administration/general#timeouts) list of item types.|
+|url|&lt;|string|(required for HTTP\_AGENT items) URL string.|
+|query_fields|&lt;| |Root element for query parameters.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|&lt;|name|string|(required for HTTP\_AGENT items) Query parameter name.|
+|^|value|string|Query parameter value.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|parameters|&lt;| |Root element for user-defined parameters.&lt;br&gt;Supported for ITEM\_TYPE\_SCRIPT and ITEM\_TYPE\_BROWSER items.|
+|&lt;|name|string|(required for ITEM\_TYPE\_SCRIPT and ITEM\_TYPE\_BROWSER items) User-defined parameter name.|
+|^|value|string|User-defined parameter value.&lt;br&gt;Supported for ITEM\_TYPE\_SCRIPT and ITEM\_TYPE\_BROWSER items.|
+|posts|&lt;|string|HTTP(S) request body data.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|status\_codes|&lt;|string|Ranges of required HTTP status codes, separated by commas.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|follow\_redirects|&lt;|string|Follow response redirects while polling data.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|post\_type|&lt;|string|Type of post data body.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ RAW (0, default), JSON (2), XML (3).|
+|http\_proxy|&lt;|string|HTTP(S) proxy connection string.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|headers|&lt;| |Root element for HTTP(S) request headers.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|&lt;|name|string|(required for HTTP\_AGENT items) Header name.|
+|^|value|string|(required for HTTP\_AGENT items) Header value.|
+|retrieve\_mode|&lt;|string|What part of response should be stored.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ BODY (0, default), HEADERS (1), BOTH (2).|
+|request\_method|&lt;|string|Request method type.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ GET (0, default), POST (1), PUT (2), HEAD (3).|
+|output\_format|&lt;|string|How to process response.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ RAW (0, default), JSON (1).|
+|allow\_traps|&lt;|string|Allow to populate value similarly to the trapper item.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|ssl\_cert\_file|&lt;|string|Public SSL Key file path.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|ssl\_key\_file|&lt;|string|Private SSL Key file path.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|ssl\_key\_password|&lt;|string|Password for SSL Key file.&lt;br&gt;Supported for HTTP\_AGENT items.|
+|verify\_peer|&lt;|string|Whether to validate that the host's certificate is authentic.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|verify\_host|&lt;|string|Whether to validate that the host name for the connection matches the one in the host's certificate.&lt;br&gt;Supported for HTTP\_AGENT items.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|tags|&lt;| |Root element for item tags.|
+|&lt;|tag|string|(required) Tag name.|
+|^|value|string|Tag value.|
+|triggers|&lt;| |Root element for [host item triggers](#host-item-triggers).|
+
+::: noteclassic
+See also: [Item object](/manual/api/reference/item/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Itens do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|name|&lt;|string|(obrigatório) Nome do item.|
+|type|&lt;|string|Tipo do item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ZABBIX\_PASSIVE (0, padrão), TRAP (2), SIMPLE (3), INTERNAL (5), ZABBIX\_ACTIVE (7), EXTERNAL (10), ODBC (11), IPMI (12), SSH (13), TELNET (14), CALCULATED (15), JMX (16), SNMP\_TRAP (17), DEPENDENT (18), HTTP\_AGENT (19), SNMP\_AGENT (20), ITEM\_TYPE\_SCRIPT (21), ITEM\_TYPE\_BROWSER (22).|
+|snmp\_oid|&lt;|string|(obrigatório para itens SNMP\_AGENT) ID do objeto SNMP.|
+|key|&lt;|string|(obrigatório) Chave do item.|
+|delay|&lt;|string|Intervalo de atualização do item.&lt;br&gt;Padrão: 1m. O valor será sempre 0 para itens TRAP.|
+|history|&lt;|string|Período de tempo (usando [sufixo de tempo](/manual/appendix/suffixes#time-suffixes), [macro de usuário](/manual/config/macros/user_macros) ou [macro LLD](/manual/config/macros/lld_macros)) de quanto tempo os dados do histórico devem ser armazenados.&lt;br&gt;Padrão: 31d.|
+|trends|&lt;|string|Período de tempo (usando [sufixo de tempo](/manual/appendix/suffixes#time-suffixes), [macro de usuário](/manual/config/macros/user_macros) ou [macro LLD](/manual/config/macros/lld_macros)) de quanto tempo os dados de tendências devem ser armazenados.&lt;br&gt;Padrão: 365d.|
+|status|&lt;|string|Status do item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ENABLED (0, padrão), DISABLED (1).|
+|value\_type|&lt;|string|Tipo de valor recebido.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ FLOAT (0), CHAR (1), LOG (2), UNSIGNED (3, padrão), TEXT (4), BINARY (5).|
+|allowed\_hosts|&lt;|string|Lista de endereços IP separados por vírgula dos hosts permitidos a enviar dados para o item.&lt;br&gt;Suportado para itens TRAP e HTTP\_AGENT.|
+|units|&lt;|string|Unidades do valor recebido (bps, B, etc.).|
+|params|&lt;|text|Parâmetros adicionais dependendo do tipo do item (script executado para itens SSH e TELNET; consulta SQL para itens ODBC; fórmula para itens CALCULATED; script para itens ITEM\_TYPE\_SCRIPT e ITEM\_TYPE\_BROWSER).|
+|ipmi\_sensor|&lt;|string|Sensor IPMI.&lt;br&gt;Suportado para itens IPMI.|
+|authtype|&lt;|string|Tipo de autenticação.&lt;br&gt;Suportado para itens SSH e HTTP\_AGENT.&lt;br&gt;Valores possíveis para itens SSH:^[1](#footnotes)^ PASSWORD (0, padrão), PUBLIC\_KEY (1).&lt;br&gt;Valores possíveis para itens HTTP\_AGENT:^[1](#footnotes)^ NONE (0, padrão), BASIC (1), NTLM (2), Kerberos (3), ou Digest (4).|
+|username|&lt;|string|(obrigatório para itens SSH e TELNET) Nome de usuário para autenticação.&lt;br&gt;Suportado para itens SIMPLE, ODBC, JMX e HTTP\_AGENT.&lt;br&gt;Quando usado para itens JMX, `password` (veja abaixo) também deve ser especificado ou ambos os elementos devem ser deixados em branco.|
+|password|&lt;|string|(obrigatório para itens SSH e TELNET) Senha para autenticação.&lt;br&gt;Suportado para itens SIMPLE, ODBC, JMX e HTTP\_AGENT.&lt;br&gt;Quando usado para itens JMX, `username` (veja acima) também deve ser especificado ou ambos os elementos devem ser deixados em branco.|
+|publickey|&lt;|string|(obrigatório para itens SSH) Nome do arquivo da chave pública.|
+|privatekey|&lt;|string|(obrigatório para itens SSH) Nome do arquivo da chave privada.|
+|description|&lt;|text|Descrição do item.|
+|inventory\_link|&lt;|string|Campo de inventário do host que é preenchido pelo item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NONE (0), ALIAS (4), etc. (veja [Inventário do host](/manual/api/reference/host/object#host-inventory) para campos suportados).|
+|valuemap|&lt;| |Elemento raiz para mapas de valor do item.|
+| |name|string|(obrigatório) Nome do mapa de valor a ser usado para o item.|
+|logtimefmt|&lt;|string|Formato da hora nas entradas de log.&lt;br&gt;Suportado para itens do tipo de valor LOG.|
+|preprocessing|&lt;| |Elemento raiz para pré-processamento de valor do item.|
+| |step| |Elemento raiz para [etapas de pré-processamento de valor do item do host](#host-item-value-preprocessing-steps).|
+|interface\_ref|&lt;|string|Referência à interface do host (formato: `if&lt;N&gt;`).|
+|jmx\_endpoint|&lt;|string|Endpoint JMX.&lt;br&gt;Suportado para itens JMX.|
+|master_item|&lt;| |(obrigatório para itens DEPENDENT) Elemento raiz para o item mestre do item dependente.|
+| |key|string|(obrigatório) Chave do item mestre do item dependente.|
+|timeout|&lt;|string|Timeout da solicitação de polling dos dados do item.&lt;br&gt;Suportado para a lista de tipos de item em [Timeouts](/manual/web_interface/frontend_sections/administration/general#timeouts).|
+|url|&lt;|string|(obrigatório para itens HTTP\_AGENT) String de URL.|
+|query_fields|&lt;| |Elemento raiz para parâmetros de consulta.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|&lt;|name|string|(obrigatório para itens HTTP\_AGENT) Nome do parâmetro de consulta.|
+|^|value|string|Valor do parâmetro de consulta.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|parameters|&lt;| |Elemento raiz para parâmetros definidos pelo usuário.&lt;br&gt;Suportado para itens ITEM\_TYPE\_SCRIPT e ITEM\_TYPE\_BROWSER.|
+|&lt;|name|string|(obrigatório para itens ITEM\_TYPE\_SCRIPT e ITEM\_TYPE\_BROWSER) Nome do parâmetro definido pelo usuário.|
+|^|value|string|Valor do parâmetro definido pelo usuário.&lt;br&gt;Suportado para itens ITEM\_TYPE\_SCRIPT e ITEM\_TYPE\_BROWSER.|
+|posts|&lt;|string|Dados do corpo da requisição HTTP(S).&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|status\_codes|&lt;|string|Intervalos de códigos de status HTTP necessários, separados por vírgulas.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|follow\_redirects|&lt;|string|Seguir redirecionamentos de resposta ao coletar dados.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0), YES (1, padrão).|
+|post\_type|&lt;|string|Tipo de corpo de dados postados.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ RAW (0, padrão), JSON (2), XML (3).|
+|http\_proxy|&lt;|string|String de conexão do proxy HTTP(S).&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|headers|&lt;| |Elemento raiz para cabeçalhos de requisição HTTP(S).&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|&lt;|name|string|(obrigatório para itens HTTP\_AGENT) Nome do cabeçalho.|
+|^|value|string|(obrigatório para itens HTTP\_AGENT) Valor do cabeçalho.|
+|retrieve\_mode|&lt;|string|Qual parte da resposta deve ser armazenada.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ BODY (0, padrão), HEADERS (1), BOTH (2).|
+|request\_method|&lt;|string|Tipo de método de requisição.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ GET (0, padrão), POST (1), PUT (2), HEAD (3).|
+|output\_format|&lt;|string|Como processar a resposta.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ RAW (0, padrão), JSON (1).|
+|allow\_traps|&lt;|string|Permitir popular o valor de forma semelhante ao item trapper.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|ssl\_cert\_file|&lt;|string|Caminho do arquivo da chave pública SSL.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|ssl\_key\_file|&lt;|string|Caminho do arquivo da chave privada SSL.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|ssl\_key\_password|&lt;|string|Senha para o arquivo da chave SSL.&lt;br&gt;Suportado para itens HTTP\_AGENT.|
+|verify\_peer|&lt;|string|Se deve validar que o certificado do host é autêntico.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|verify\_host|&lt;|string|Se deve validar que o nome do host para a conexão corresponde ao do certificado do host.&lt;br&gt;Suportado para itens HTTP\_AGENT.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|tags|&lt;| |Elemento raiz para tags do item.|
+|&lt;|tag|string|(obrigatório) Nome da tag.|
+|^|value|string|Valor da tag.|
+|triggers|&lt;| |Elemento raiz para [triggers de itens do host](#host-item-triggers).|
+
+::: noteclassic
+Veja também: [Objeto item](/manual/api/reference/item/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="f0f3fd08" xml:space="preserve">
+        <source>##### Host item value preprocessing steps
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|type|&lt;|string|(required) The item value preprocessing step type.&lt;br&gt;Possible values:^[1](#footnotes)^ MULTIPLIER (1), RTRIM (2), LTRIM (3), TRIM (4), REGEX (5), BOOL\_TO\_DECIMAL (6), OCTAL\_TO\_DECIMAL (7), HEX\_TO\_DECIMAL (8), SIMPLE\_CHANGE (9, calculated: received value - previous value), CHANGE\_PER\_SECOND (10, calculated: (received value - previous value)/(time now - time of last check)), XMLPATH (11), JSONPATH (12), IN\_RANGE (13), MATCHES\_REGEX (14), NOT\_MATCHES\_REGEX (15), CHECK\_JSON\_ERROR (16), CHECK\_XML\_ERROR (17), CHECK\_REGEX\_ERROR (18), DISCARD\_UNCHANGED (19), DISCARD\_UNCHANGED\_HEARTBEAT (20), JAVASCRIPT (21), PROMETHEUS\_PATTERN (22), PROMETHEUS\_TO\_JSON (23), CSV\_TO\_JSON (24), STR\_REPLACE (25), CHECK\_NOT\_SUPPORTED (26), XML\_TO\_JSON (27), SNMP\_WALK\_VALUE (28), SNMP\_WALK\_TO\_JSON (29), SNMP\_GET\_VALUE (30).|
+|parameters|&lt;| |(required) Root element for parameters of the item value preprocessing step.|
+| |parameter|string|Individual parameter of the item value preprocessing step.|
+|error\_handler|&lt;|string|Action type used in case of preprocessing step failure.&lt;br&gt;Possible values:^[1](#footnotes)^ ORIGINAL\_ERROR (0, default), DISCARD\_VALUE (1), CUSTOM\_VALUE (2), CUSTOM\_ERROR (3).|
+|error\_handler\_params|&lt;|string|Error handler parameters.|
+
+::: noteclassic
+See also: [Item preprocessing object](/manual/api/reference/item/object#item-preprocessing) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Etapas de pré-processamento do valor do item do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|type|&lt;|string|(obrigatório) O tipo de etapa de pré-processamento do valor do item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ MULTIPLIER (1), RTRIM (2), LTRIM (3), TRIM (4), REGEX (5), BOOL\_TO\_DECIMAL (6), OCTAL\_TO\_DECIMAL (7), HEX\_TO\_DECIMAL (8), SIMPLE\_CHANGE (9, calculado: valor recebido - valor anterior), CHANGE\_PER\_SECOND (10, calculado: (valor recebido - valor anterior)/(hora atual - hora da última verificação)), XMLPATH (11), JSONPATH (12), IN\_RANGE (13), MATCHES\_REGEX (14), NOT\_MATCHES\_REGEX (15), CHECK\_JSON\_ERROR (16), CHECK\_XML\_ERROR (17), CHECK\_REGEX\_ERROR (18), DISCARD\_UNCHANGED (19), DISCARD\_UNCHANGED\_HEARTBEAT (20), JAVASCRIPT (21), PROMETHEUS\_PATTERN (22), PROMETHEUS\_TO\_JSON (23), CSV\_TO\_JSON (24), STR\_REPLACE (25), CHECK\_NOT\_SUPPORTED (26), XML\_TO\_JSON (27), SNMP\_WALK\_VALUE (28), SNMP\_WALK\_TO\_JSON (29), SNMP\_GET\_VALUE (30).|
+|parameters|&lt;| |(obrigatório) Elemento raiz para os parâmetros da etapa de pré-processamento do valor do item.|
+| |parameter|string|Parâmetro individual da etapa de pré-processamento do valor do item.|
+|error\_handler|&lt;|string|Tipo de ação usada em caso de falha na etapa de pré-processamento.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ORIGINAL\_ERROR (0, padrão), DISCARD\_VALUE (1), CUSTOM\_VALUE (2), CUSTOM\_ERROR (3).|
+|error\_handler\_params|&lt;|string|Parâmetros do manipulador de erros.|
+
+::: noteclassic
+Veja também: [Objeto de pré-processamento do item](/manual/api/reference/item/object#item-preprocessing) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="5ff5f79a" xml:space="preserve">
+        <source>##### Host item triggers
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(required) Unique identifier for this trigger.|
+|expression|&lt;|string|(required) Trigger expression.|
+|recovery\_mode|&lt;|string|Basis for generating OK events.&lt;br&gt;Possible values:^[1](#footnotes)^ EXPRESSION (0, default), RECOVERY\_EXPRESSION (1), NONE (2).|
+|recovery\_expression|&lt;|string|Trigger recovery expression.|
+|correlation\_mode|&lt;|string|Correlation mode (no event correlation or event correlation by tag).&lt;br&gt;Possible values:^[1](#footnotes)^ DISABLED (0, default), TAG\_VALUE (1).|
+|correlation\_tag|&lt;|string|The tag name to be used for event correlation.|
+|name|&lt;|string|(required) Trigger name.|
+|event\_name|&lt;|string|Event name.|
+|opdata|&lt;|string|Operational data.|
+|url\_name|&lt;|string|Label for the URL associated with the trigger.|
+|url|&lt;|string|URL associated with the trigger.|
+|status|&lt;|string|Trigger status.&lt;br&gt;Possible values:^[1](#footnotes)^ ENABLED (0, default), DISABLED (1).|
+|priority|&lt;|string|Trigger severity.&lt;br&gt;Possible values:^[1](#footnotes)^ NOT\_CLASSIFIED (0, default), INFO (1), WARNING (2), AVERAGE (3), HIGH (4), DISASTER (5).|
+|description|&lt;|text|Trigger description.|
+|type|&lt;|string|Event generation type (single problem event or multiple problem events).&lt;br&gt;Possible values:^[1](#footnotes)^ SINGLE (0, default), MULTIPLE (1).|
+|manual\_close|&lt;|string|Manual closing of problem events.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|dependencies|&lt;| |Root element for dependencies.|
+|&lt;|name|string|(required) Dependency trigger name.|
+|^|expression|string|(required) Dependency trigger expression.|
+|^|recovery\_expression|string|Dependency trigger recovery expression.|
+|tags|&lt;| |Root element for trigger tags.|
+|&lt;|tag|string|(required) Tag name.|
+|^|value|string|Tag value.|
+
+::: noteclassic
+See also: [Trigger object](/manual/api/reference/trigger/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Triggers de item de host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(obrigatório) Identificador exclusivo para este trigger.|
+|expression|&lt;|string|(obrigatório) Expressão do trigger.|
+|recovery\_mode|&lt;|string|Base para geração de eventos OK.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ EXPRESSION (0, padrão), RECOVERY\_EXPRESSION (1), NONE (2).|
+|recovery\_expression|&lt;|string|Expressão de recuperação do trigger.|
+|correlation\_mode|&lt;|string|Modo de correlação (sem correlação de eventos ou correlação de eventos por tag).&lt;br&gt;Valores possíveis:^[1](#footnotes)^ DISABLED (0, padrão), TAG\_VALUE (1).|
+|correlation\_tag|&lt;|string|O nome da tag a ser usada para correlação de eventos.|
+|name|&lt;|string|(obrigatório) Nome do trigger.|
+|event\_name|&lt;|string|Nome do evento.|
+|opdata|&lt;|string|Dados operacionais.|
+|url\_name|&lt;|string|Rótulo para a URL associada ao trigger.|
+|url|&lt;|string|URL associada ao trigger.|
+|status|&lt;|string|Status do trigger.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ENABLED (0, padrão), DISABLED (1).|
+|priority|&lt;|string|Severidade do trigger.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NOT\_CLASSIFIED (0, padrão), INFO (1), WARNING (2), AVERAGE (3), HIGH (4), DISASTER (5).|
+|description|&lt;|text|Descrição do trigger.|
+|type|&lt;|string|Tipo de geração de evento (evento de problema único ou múltiplos eventos de problema).&lt;br&gt;Valores possíveis:^[1](#footnotes)^ SINGLE (0, padrão), MULTIPLE (1).|
+|manual\_close|&lt;|string|Fechamento manual de eventos de problema.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|dependencies|&lt;| |Elemento raiz para dependências.|
+|&lt;|name|string|(obrigatório) Nome do trigger de dependência.|
+|^|expression|string|(obrigatório) Expressão do trigger de dependência.|
+|^|recovery\_expression|string|Expressão de recuperação do trigger de dependência.|
+|tags|&lt;| |Elemento raiz para tags do trigger.|
+|&lt;|tag|string|(obrigatório) Nome da tag.|
+|^|value|string|Valor da tag.|
+
+::: noteclassic
+Veja também: [Objeto trigger](/manual/api/reference/trigger/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="19e8eae6" xml:space="preserve">
+        <source>#### Host low-level discovery rules
+
+::: noteimportant
+Most host low-level discovery rule elements are the same as for [host items](#host-items).
+The table below describes those elements that differ from host items.
+:::
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|type|&lt;|string|Item type.&lt;br&gt;Possible values:^[1](#footnotes)^ ZABBIX\_PASSIVE (0, default), TRAP (2), SIMPLE (3), INTERNAL (5), ZABBIX\_ACTIVE (7), EXTERNAL (10), ODBC (11), IPMI (12), SSH (13), TELNET (14), JMX (16), DEPENDENT (18), HTTP\_AGENT (19), SNMP\_AGENT (20), ITEM\_TYPE\_SCRIPT (21), ITEM\_TYPE\_BROWSER (22).|
+|key|&lt;|string|(required) The low-level discovery rule key.|
+|filter|&lt;| |Root element for [host low-level discovery rule filters](#host-low-level-discovery-rule-filters).|
+|lifetime|&lt;|string|Time period (using seconds, [time suffix](/manual/appendix/suffixes#time-suffixes), or [user macro](/manual/config/macros/user_macros)), after which no longer discovered resources will be deleted.&lt;br&gt;Default: 7d.|
+|lifetime_type|&lt;|string|Scenario for deleting lost LLD resources.&lt;br&gt;Possible values: DELETE\_NEVER, DELETE\_IMMEDIATELY, DELETE\_AFTER.|
+|enabled_lifetime|&lt;|string|Time period (using seconds, [time suffix](/manual/appendix/suffixes#time-suffixes), or [user macro](/manual/config/macros/user_macros)), after which no longer discovered resources will be disabled.|
+|enabled_lifetime_type|&lt;|string|Scenario for disabling lost LLD resources.&lt;br&gt;Possible values: DISABLE\_NEVER, DISABLE\_IMMEDIATELY, DISABLE\_AFTER.|
+|item\_prototypes|&lt;| |Root element for host item prototype elements, which are the same as for [host items](#host-items).|
+|trigger\_prototypes|&lt;| |Root element for host trigger prototype elements, which are the same as for [host item triggers](#host-item-triggers).|
+|graph\_prototypes|&lt;| |Root element for host graph prototypes, which are the same as for [host graphs](#host-graphs).|
+|host\_prototypes|&lt;| |Root element for host prototypes, which are the same as for [hosts](#hosts).|
+|master_item|&lt;|string|(required for DEPENDENT rules) Root element for the dependent rule's master item.|
+|lld\_macro\_paths|&lt;| |Root element for low-level discovery rule macro paths.|
+|&lt;|lld\_macro|string|(required) Low-level discovery rule macro name.|
+|^|path|string|(required) Selector for value, which will be assigned to the corresponding macro.|
+|preprocessing|&lt;| |Root element for low-level discovery rule value preprocessing.|
+| |step| |Root element for low-level discovery rule value preprocessing step elements, which are the same as for [host item value preprocessing steps](#host-item-preprocessing-steps), except with fewer possible values. See also: [LLD rule preprocessing object](/manual/api/reference/discoveryrule/object#lld-rule-preprocessing).|
+|overrides|&lt;| |Root element for low-level discovery rule override rules.|
+|&lt;|name|string|(required) Unique override name.|
+|^|step|string|(required) Unique order number of the override.|
+|^|stop|string|Stop processing next overrides if matches.|
+|^|filter| |Root element for low-level discovery rule override rule filter elements, which are the same as for [host low-level discovery rule filters](#host-low-level-discovery-rule-filters).|
+|^|operations| |Root element for [host low-level discovery rule override operations](#host-low-level-discovery-rule-override-operations).|
+
+::: noteclassic
+See also: [LLD rule object](/manual/api/reference/discoveryrule/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Regras de descoberta de baixo nível de host
+
+::: noteimportant
+A maioria dos elementos das regras de descoberta de baixo nível de host são os mesmos que para [itens de host](#host-items).
+A tabela abaixo descreve os elementos que diferem dos itens de host.
+:::
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|type|&lt;|string|Tipo de item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ZABBIX\_PASSIVE (0, padrão), TRAP (2), SIMPLE (3), INTERNAL (5), ZABBIX\_ACTIVE (7), EXTERNAL (10), ODBC (11), IPMI (12), SSH (13), TELNET (14), JMX (16), DEPENDENT (18), HTTP\_AGENT (19), SNMP\_AGENT (20), ITEM\_TYPE\_SCRIPT (21), ITEM\_TYPE\_BROWSER (22).|
+|key|&lt;|string|(obrigatório) A chave da regra de descoberta de baixo nível.|
+|filter|&lt;| |Elemento raiz para [filtros de regras de descoberta de baixo nível de host](#host-low-level-discovery-rule-filters).|
+|lifetime|&lt;|string|Período de tempo (usando segundos, [sufixo de tempo](/manual/appendix/suffixes#time-suffixes) ou [macro de usuário](/manual/config/macros/user_macros)), após o qual os recursos não descobertos serão excluídos.&lt;br&gt;Padrão: 7d.|
+|lifetime_type|&lt;|string|Cenário para excluir recursos LLD perdidos.&lt;br&gt;Valores possíveis: DELETE\_NEVER, DELETE\_IMMEDIATELY, DELETE\_AFTER.|
+|enabled_lifetime|&lt;|string|Período de tempo (usando segundos, [sufixo de tempo](/manual/appendix/suffixes#time-suffixes) ou [macro de usuário](/manual/config/macros/user_macros)), após o qual os recursos não descobertos serão desabilitados.|
+|enabled_lifetime_type|&lt;|string|Cenário para desabilitar recursos LLD perdidos.&lt;br&gt;Valores possíveis: DISABLE\_NEVER, DISABLE\_IMMEDIATELY, DISABLE\_AFTER.|
+|item\_prototypes|&lt;| |Elemento raiz para elementos de protótipo de item de host, que são os mesmos que para [itens de host](#host-items).|
+|trigger\_prototypes|&lt;| |Elemento raiz para elementos de protótipo de trigger de host, que são os mesmos que para [triggers de item de host](#host-item-triggers).|
+|graph\_prototypes|&lt;| |Elemento raiz para protótipos de gráficos de host, que são os mesmos que para [gráficos de host](#host-graphs).|
+|host\_prototypes|&lt;| |Elemento raiz para protótipos de host, que são os mesmos que para [hosts](#hosts).|
+|master_item|&lt;|string|(obrigatório para regras DEPENDENT) Elemento raiz para o item mestre da regra dependente.|
+|lld\_macro\_paths|&lt;| |Elemento raiz para caminhos de macro de regra de descoberta de baixo nível.|
+|&lt;|lld\_macro|string|(obrigatório) Nome da macro da regra de descoberta de baixo nível.|
+|^|path|string|(obrigatório) Seletor para o valor, que será atribuído à macro correspondente.|
+|preprocessing|&lt;| |Elemento raiz para pré-processamento de valor de regra de descoberta de baixo nível.|
+| |step| |Elemento raiz para elementos de etapa de pré-processamento de valor de regra de descoberta de baixo nível, que são os mesmos que para [etapas de pré-processamento de valor de item de host](#host-item-preprocessing-steps), exceto com menos valores possíveis. Veja também: [Objeto de pré-processamento de regra LLD](/manual/api/reference/discoveryrule/object#lld-rule-preprocessing).|
+|overrides|&lt;| |Elemento raiz para regras de sobrescrita de regra de descoberta de baixo nível.|
+|&lt;|name|string|(obrigatório) Nome único da sobrescrita.|
+|^|step|string|(obrigatório) Número de ordem único da sobrescrita.|
+|^|stop|string|Parar o processamento das próximas sobrescritas se corresponder.|
+|^|filter| |Elemento raiz para elementos de filtro de regra de sobrescrita de regra de descoberta de baixo nível, que são os mesmos que para [filtros de regras de descoberta de baixo nível de host](#host-low-level-discovery-rule-filters).|
+|^|operations| |Elemento raiz para [operações de sobrescrita de regra de descoberta de baixo nível de host](#host-low-level-discovery-rule-override-operations).|
+
+::: noteclassic
+Veja também: [Objeto de regra LLD](/manual/api/reference/discoveryrule/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="a75b2d66" xml:space="preserve">
+        <source>##### Host low-level discovery rule filters
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|evaltype|&lt;|string|Override filter condition evaluation method.&lt;br&gt;Possible values:^[1](#footnotes)^ AND\_OR (0, default), AND (1), OR (2), FORMULA (3).|
+|formula|&lt;|string|Custom calculation formula for filter conditions.|
+|conditions|&lt;| |Root element for filter conditions.|
+|&lt;|macro|string|(required) The name of the low-level discovery macro to perform the check on.|
+|^|value|string|Value to compare with.|
+|^|operator|string|Condition operator.&lt;br&gt;Possible values:^[1](#footnotes)^ MATCHES\_REGEX (8, default), NOT\_MATCHES\_REGEX (9).|
+|^|formulaid|string|(required) Arbitrary unique ID that is used to reference a condition from the custom expression. Can only contain capital-case letters. The ID must be defined by the user when modifying filter conditions, but will be generated anew when requesting them afterward.|
+
+::: noteclassic
+See also: [LLD rule filter object](/manual/api/reference/discoveryrule/object#lld-rule-filter) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Filtros de regras de descoberta de baixo nível de host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|evaltype|&lt;|string|Substitui o método de avaliação da condição do filtro.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ AND\_OR (0, padrão), AND (1), OR (2), FORMULA (3).|
+|formula|&lt;|string|Fórmula de cálculo personalizada para as condições do filtro.|
+|conditions|&lt;| |Elemento raiz para as condições do filtro.|
+|&lt;|macro|string|(obrigatório) O nome da macro de descoberta de baixo nível para realizar a verificação.|
+|^|value|string|Valor para comparar.|
+|^|operator|string|Operador de condição.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ MATCHES\_REGEX (8, padrão), NOT\_MATCHES\_REGEX (9).|
+|^|formulaid|string|(obrigatório) ID exclusivo arbitrário que é usado para referenciar uma condição da expressão personalizada. Só pode conter letras maiúsculas. O ID deve ser definido pelo usuário ao modificar as condições do filtro, mas será gerado novamente ao solicitá-las posteriormente.|
+
+::: noteclassic
+Veja também: [Objeto de filtro de regra de LLD](/manual/api/reference/discoveryrule/object#lld-rule-filter) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="77148deb" xml:space="preserve">
+        <source>##### Host low-level discovery rule override operations
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|operationobject|&lt;|string|Object to which the operation is applied.&lt;br&gt;Possible values:^[1](#footnotes)^ ITEM_PROTOTYPE (0), TRIGGER_PROTOTYPE (1), GRAPH_PROTOTYPE (2), HOST_PROTOTYPE (3).|
+|operator|&lt;|string|Override condition operator.&lt;br&gt;Possible values:^[1](#footnotes)^ EQUAL (1), NOT_EQUAL (2), LIKE (3), NOT_LIKE (4), REGEXP (5), NOT_REGEXP (6).|
+|value|&lt;|string|A regular expression or a string for the override condition operator.|
+|status|&lt;|string|Status of the object upon the override operation.|
+|discover|&lt;|string|Whether the object is added as a result of the discovery.|
+|delay|&lt;|string|Update interval set for the item prototype upon the override operation.|
+|history|&lt;|string|History storage period set for the item prototype upon the override operation.|
+|trends|&lt;|string|Trend storage period set for the item prototype upon the override operation.|
+|severity|&lt;|string|Trigger prototype severity set upon the override operation.|
+|tags|&lt;| |Root element for the tags set for the object upon the override operation.|
+|&lt;|tag|string|(required) Tag name.|
+|^|value|string|Tag value.|
+|templates|&lt;| |Root element for the templates linked to the host prototype upon the override operation.|
+| |name|string|(required) Template name.|
+|inventory_mode|&lt;|string|Host prototype inventory mode set upon the override operation.|
+
+::: noteclassic
+See also: [LLD rule override operation object](/manual/api/reference/discoveryrule/object#lld-rule-override-operation) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Operações de substituição de regras de descoberta de baixo nível de host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|operationobject|&lt;|string|Objeto ao qual a operação é aplicada.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ITEM_PROTOTYPE (0), TRIGGER_PROTOTYPE (1), GRAPH_PROTOTYPE (2), HOST_PROTOTYPE (3).|
+|operator|&lt;|string|Operador da condição de substituição.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ EQUAL (1), NOT_EQUAL (2), LIKE (3), NOT_LIKE (4), REGEXP (5), NOT_REGEXP (6).|
+|value|&lt;|string|Uma expressão regular ou uma string para o operador de condição de substituição.|
+|status|&lt;|string|Status do objeto após a operação de substituição.|
+|discover|&lt;|string|Se o objeto é adicionado como resultado da descoberta.|
+|delay|&lt;|string|Intervalo de atualização definido para o protótipo de item após a operação de substituição.|
+|history|&lt;|string|Período de armazenamento do histórico definido para o protótipo de item após a operação de substituição.|
+|trends|&lt;|string|Período de armazenamento de tendências definido para o protótipo de item após a operação de substituição.|
+|severity|&lt;|string|Gravidade do protótipo de trigger definida após a operação de substituição.|
+|tags|&lt;| |Elemento raiz para as tags definidas para o objeto após a operação de substituição.|
+|&lt;|tag|string|(obrigatório) Nome da tag.|
+|^|value|string|Valor da tag.|
+|templates|&lt;| |Elemento raiz para os templates vinculados ao protótipo de host após a operação de substituição.|
+| |name|string|(obrigatório) Nome do template.|
+|inventory_mode|&lt;|string|Modo de inventário do protótipo de host definido após a operação de substituição.|
+
+::: noteclassic
+Veja também: [Objeto de operação de substituição de regra LLD](/manual/api/reference/discoveryrule/object#lld-rule-override-operation) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="cae5eb15" xml:space="preserve">
+        <source>#### Host web scenarios
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(required) Unique identifier for this web scenario.|
+|name|&lt;|string|(required) Web scenario name.|
+|delay|&lt;|string|Frequency (using seconds, [time suffix](/manual/appendix/suffixes#time-suffixes), or [user macro](/manual/config/macros/user_macros)) of executing web scenario.&lt;br&gt;Default: 1m.|
+|attempts|&lt;|integer|The number of attempts for executing web scenario steps.&lt;br&gt;Possible values: 1-10 (default: 1).|
+|agent|&lt;|string|Client agent. Zabbix will pretend to be the selected browser.&lt;br&gt;This is useful when a website returns different content for different browsers.&lt;br&gt;Default: Zabbix.|
+|http\_proxy|&lt;|string|Proxy that will be used by the web scenario given as: `http://[username[:password]@]proxy.example.com[:port]`|
+|variables|&lt;| |Root element for web scenario variables that may be used in scenario steps.|
+|&lt;|name|string|(required) Variable name.|
+|^|value|text|(required) Variable value.|
+|headers|&lt;| |Root element for HTTP headers to be sent when performing a request.&lt;br&gt;Headers should be listed using the same syntax as they would appear in the HTTP protocol.|
+|&lt;|name|string|(required) Header name.|
+|^|value|text|(required) Header value.|
+|status|&lt;|string|Web scenario status.&lt;br&gt;Possible values:^[1](#footnotes)^ ENABLED (0, default), DISABLED (1).|
+|authentication|&lt;|string|Authentication method.&lt;br&gt;Possible values:^[1](#footnotes)^ NONE (0, default), BASIC (1), NTLM (2), Kerberos (3), or Digest (4).|
+|http\_user|&lt;|string|User name used for BASIC (HTTP), NTLM, Kerberos, or Digest authentication.|
+|http\_password|&lt;|string|Password used for BASIC (HTTP), NTLM, Kerberos, or Digest authentication.|
+|verify\_peer|&lt;|string|Verify the SSL certificate of the web server.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|verify\_host|&lt;|string|Verify that the *Common Name* field or the *Subject Alternate Name* field of the web server certificate matches.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|ssl\_cert\_file|&lt;|string|Name of the SSL certificate file used for client authentication (must be in PEM format).|
+|ssl\_key\_file|&lt;|string|Name of the SSL private key file used for client authentication (must be in PEM format).|
+|ssl\_key\_password|&lt;|string|SSL private key file password.|
+|steps|&lt;| |(required) Root element for [host web scenario steps](#host-web-scenario-steps).|
+|tags|&lt;| |Root element for web scenario tags.|
+|&lt;|tag|string|(required) Tag name.|
+|^|value|string|Tag value.|
+
+::: noteclassic
+See also: [Web scenario object](/manual/api/reference/httptest/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Cenários web do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(obrigatório) Identificador exclusivo para este cenário web.|
+|name|&lt;|string|(obrigatório) Nome do cenário web.|
+|delay|&lt;|string|Frequência (usando segundos, [sufixo de tempo](/manual/appendix/suffixes#time-suffixes) ou [macro de usuário](/manual/config/macros/user_macros)) de execução do cenário web.&lt;br&gt;Padrão: 1m.|
+|attempts|&lt;|integer|O número de tentativas para executar as etapas do cenário web.&lt;br&gt;Valores possíveis: 1-10 (padrão: 1).|
+|agent|&lt;|string|Agent do cliente. O Zabbix irá simular ser o navegador selecionado.&lt;br&gt;Isso é útil quando um site retorna conteúdo diferente para navegadores diferentes.&lt;br&gt;Padrão: Zabbix.|
+|http\_proxy|&lt;|string|Proxy que será usado pelo cenário web fornecido como: `http://[username[:password]@]proxy.example.com[:port]`|
+|variables|&lt;| |Elemento raiz para variáveis de cenário web que podem ser usadas nas etapas do cenário.|
+|&lt;|name|string|(obrigatório) Nome da variável.|
+|^|value|text|(obrigatório) Valor da variável.|
+|headers|&lt;| |Elemento raiz para cabeçalhos HTTP a serem enviados ao realizar uma requisição.&lt;br&gt;Os cabeçalhos devem ser listados usando a mesma sintaxe que apareceriam no protocolo HTTP.|
+|&lt;|name|string|(obrigatório) Nome do cabeçalho.|
+|^|value|text|(obrigatório) Valor do cabeçalho.|
+|status|&lt;|string|Status do cenário web.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ENABLED (0, padrão), DISABLED (1).|
+|authentication|&lt;|string|Método de autenticação.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NONE (0, padrão), BASIC (1), NTLM (2), Kerberos (3) ou Digest (4).|
+|http\_user|&lt;|string|Nome de usuário usado para autenticação BASIC (HTTP), NTLM, Kerberos ou Digest.|
+|http\_password|&lt;|string|Senha usada para autenticação BASIC (HTTP), NTLM, Kerberos ou Digest.|
+|verify\_peer|&lt;|string|Verifica o certificado SSL do servidor web.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|verify\_host|&lt;|string|Verifica se o campo *Common Name* ou o campo *Subject Alternate Name* do certificado do servidor web corresponde.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|ssl\_cert\_file|&lt;|string|Nome do arquivo de certificado SSL usado para autenticação do cliente (deve estar no formato PEM).|
+|ssl\_key\_file|&lt;|string|Nome do arquivo de chave privada SSL usado para autenticação do cliente (deve estar no formato PEM).|
+|ssl\_key\_password|&lt;|string|Senha do arquivo de chave privada SSL.|
+|steps|&lt;| |(obrigatório) Elemento raiz para [etapas do cenário web do host](#host-web-scenario-steps).|
+|tags|&lt;| |Elemento raiz para tags do cenário web.|
+|&lt;|tag|string|(obrigatório) Nome da tag.|
+|^|value|string|Valor da tag.|
+
+::: noteclassic
+Veja também: [Objeto de cenário web](/manual/api/reference/httptest/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="3645afb3" xml:space="preserve">
+        <source>##### Host web scenario steps
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|name|&lt;|string|(required) Web scenario step name.|
+|url|&lt;|string|(required) URL for monitoring.|
+|query\_fields|&lt;| |Root element for query parameters (an array of HTTP fields to be added to the URL when performing a request).|
+|&lt;|name|string|(required) Query parameter name.|
+|^|value|string|Query parameter value.|
+|posts|&lt;| |Root element for HTTP POST variables (a string (raw post data) or an array of HTTP fields (form field data)).|
+|&lt;|name|string|(required) Post field name.|
+|^|value|string|(required) Post field value.|
+|variables|&lt;| |Root element of step-level variables (macros) that should be applied after this step.&lt;br&gt;If the variable value has a 'regex:' prefix, then its value is extracted from the data returned by this step according to the regular expression pattern following the 'regex:' prefix|
+|&lt;|name|string|(required) Variable name.|
+|^|value|text|(required) Variable value.|
+|headers|&lt;| |Root element for HTTP headers to be sent when performing a request.|
+|&lt;|name|string|(required) Header name.|
+|^|value|text|(required) Header value.|
+|follow\_redirects|&lt;|string|Follow HTTP redirects.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|retrieve\_mode|&lt;|string|HTTP response retrieve mode.&lt;br&gt;Possible values:^[1](#footnotes)^ BODY (0, default), HEADERS (1), BOTH (2).|
+|timeout|&lt;|string|Timeout (using seconds, [time suffix](/manual/appendix/suffixes#time-suffixes), or [user macro](/manual/config/macros/user_macros)) of step execution.&lt;br&gt;Default: 15s.|
+|required|&lt;|string|Text that must be present in the response (ignored if empty).|
+|status\_codes|&lt;|string|A comma-delimited list of accepted HTTP status codes (e.g., `200-201,210-299`; ignored if empty).|
+
+::: noteclassic
+See also: [Web scenario step object](/manual/api/reference/httptest/object#scenario-step) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Etapas do cenário web do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|name|&lt;|string|(obrigatório) Nome da etapa do cenário web.|
+|url|&lt;|string|(obrigatório) URL para monitoramento.|
+|query\_fields|&lt;| |Elemento raiz para parâmetros de consulta (um array de campos HTTP a serem adicionados à URL ao executar uma solicitação).|
+|&lt;|name|string|(obrigatório) Nome do parâmetro de consulta.|
+|^|value|string|Valor do parâmetro de consulta.|
+|posts|&lt;| |Elemento raiz para variáveis HTTP POST (uma string (dados brutos de post) ou um array de campos HTTP (dados de campo de formulário)).|
+|&lt;|name|string|(obrigatório) Nome do campo de post.|
+|^|value|string|(obrigatório) Valor do campo de post.|
+|variables|&lt;| |Elemento raiz das variáveis de nível de etapa (macros) que devem ser aplicadas após esta etapa.&lt;br&gt;Se o valor da variável tiver o prefixo 'regex:', então seu valor será extraído dos dados retornados por esta etapa de acordo com o padrão de expressão regular após o prefixo 'regex:'|
+|&lt;|name|string|(obrigatório) Nome da variável.|
+|^|value|text|(obrigatório) Valor da variável.|
+|headers|&lt;| |Elemento raiz para cabeçalhos HTTP a serem enviados ao executar uma solicitação.|
+|&lt;|name|string|(obrigatório) Nome do cabeçalho.|
+|^|value|text|(obrigatório) Valor do cabeçalho.|
+|follow\_redirects|&lt;|string|Seguir redirecionamentos HTTP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|retrieve\_mode|&lt;|string|Modo de obtenção da resposta HTTP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ BODY (0, padrão), HEADERS (1), BOTH (2).|
+|timeout|&lt;|string|Timeout (usando segundos, [sufixo de tempo](/manual/appendix/suffixes#time-suffixes) ou [macro de usuário](/manual/config/macros/user_macros)) da execução da etapa.&lt;br&gt;Padrão: 15s.|
+|required|&lt;|string|Texto que deve estar presente na resposta (ignorado se vazio).|
+|status\_codes|&lt;|string|Uma lista separada por vírgulas de códigos de status HTTP aceitos (por exemplo, `200-201,210-299`; ignorado se vazio).|
+
+::: noteclassic
+Veja também: [Objeto de etapa de cenário web](/manual/api/reference/httptest/object#scenario-step) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="0a8a430a" xml:space="preserve">
+        <source>#### Host graphs
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|Unique identifier of the graph.|
+|name|&lt;|string|(required) Graph name.|
+|width|&lt;|integer|Graph width, in pixels.&lt;br&gt;Used for preview and for pie/exploded graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ 20-65535 (default: 900).|
+|height|&lt;|integer|Graph height, in pixels.&lt;br&gt;Used for preview and for pie/exploded graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ 20-65535 (default: 900).|
+|yaxismin|&lt;|double|Value of Y axis minimum.&lt;br&gt;Supported for FIXED minimum value of Y axis.&lt;br&gt;Default: 0.|
+|yaxismax|&lt;|double|Value of Y axis maximum.&lt;br&gt;Supported for FIXED minimum value of X axis.&lt;br&gt;Default: 0.|
+|show\_work\_period|&lt;|string|Highlight non-working hours.&lt;br&gt;Supported for NORMAL and STACKED graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|show\_triggers|&lt;|string|Display simple trigger values as a line.&lt;br&gt;Supported for NORMAL and STACKED graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|type|&lt;|string|Graph type.&lt;br&gt;Possible values:^[1](#footnotes)^ NORMAL (0, default), STACKED (1), PIE (2), EXPLODED (3).|
+|show\_legend|&lt;|string|Display graph legend.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0), YES (1, default).|
+|show\_3d|&lt;|string|Enable 3D style.&lt;br&gt;Supported for NORMAL and STACKED graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|percent\_left|&lt;|double|Show the percentile line for left axis.&lt;br&gt;Supported for NORMAL graphs.&lt;br&gt;Default: 0.|
+|percent\_right|&lt;|double|Show the percentile line for right axis.&lt;br&gt;Supported for NORMAL graphs.&lt;br&gt;Default: 0.|
+|ymin\_type\_1|&lt;|string|Minimum value of Y axis.&lt;br&gt;Supported for NORMAL and STACKED graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ CALCULATED (0, default), FIXED (1), ITEM (2).|
+|ymin\_item\_1|&lt;| |(required if `ymin_type_1` is set to `ITEM`) Root element for individual item details.|
+|&lt;|host|string|(required) Item host.|
+|^|key|string|(required) Item key.|
+|ymax\_type\_1|&lt;|string|Maximum value of Y axis.&lt;br&gt;Supported for NORMAL and STACKED graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ CALCULATED (0, default), FIXED (1), ITEM (2).|
+|ymax\_item\_1|&lt;| |(required if `ymax_type_1` is set to `ITEM`) Root element for individual item details.|
+|&lt;|host|string|(required) Item host.|
+|^|key|string|(required) Item key.|
+|graph\_items|&lt;| |(required) Root element for [host graph items](#host-graph-items).|
+
+::: noteclassic
+See also: [Graph object](/manual/api/reference/graph/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Gráficos de host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|Identificador exclusivo do gráfico.|
+|name|&lt;|string|(obrigatório) Nome do gráfico.|
+|width|&lt;|integer|Largura do gráfico, em pixels.&lt;br&gt;Usado para visualização e para gráficos de pizza/explodidos.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ 20-65535 (padrão: 900).|
+|height|&lt;|integer|Altura do gráfico, em pixels.&lt;br&gt;Usado para visualização e para gráficos de pizza/explodidos.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ 20-65535 (padrão: 900).|
+|yaxismin|&lt;|double|Valor mínimo do eixo Y.&lt;br&gt;Suportado para valor mínimo FIXO do eixo Y.&lt;br&gt;Padrão: 0.|
+|yaxismax|&lt;|double|Valor máximo do eixo Y.&lt;br&gt;Suportado para valor máximo FIXO do eixo X.&lt;br&gt;Padrão: 0.|
+|show\_work\_period|&lt;|string|Destacar horas não úteis.&lt;br&gt;Suportado para gráficos NORMAL e EMPILHADO.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|show\_triggers|&lt;|string|Exibir valores simples de trigger como uma linha.&lt;br&gt;Suportado para gráficos NORMAL e EMPILHADO.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|type|&lt;|string|Tipo de gráfico.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NORMAL (0, padrão), EMPILHADO (1), PIZZA (2), EXPLODIDO (3).|
+|show\_legend|&lt;|string|Exibir legenda do gráfico.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0), SIM (1, padrão).|
+|show\_3d|&lt;|string|Habilitar estilo 3D.&lt;br&gt;Suportado para gráficos NORMAL e EMPILHADO.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NÃO (0, padrão), SIM (1).|
+|percent\_left|&lt;|double|Exibir a linha de percentil para o eixo esquerdo.&lt;br&gt;Suportado para gráficos NORMAL.&lt;br&gt;Padrão: 0.|
+|percent\_right|&lt;|double|Exibir a linha de percentil para o eixo direito.&lt;br&gt;Suportado para gráficos NORMAL.&lt;br&gt;Padrão: 0.|
+|ymin\_type\_1|&lt;|string|Valor mínimo do eixo Y.&lt;br&gt;Suportado para gráficos NORMAL e EMPILHADO.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ CALCULADO (0, padrão), FIXO (1), ITEM (2).|
+|ymin\_item\_1|&lt;| |(obrigatório se `ymin_type_1` for definido como `ITEM`) Elemento raiz para detalhes individuais do item.|
+|&lt;|host|string|(obrigatório) Host do item.|
+|^|key|string|(obrigatório) Chave do item.|
+|ymax\_type\_1|&lt;|string|Valor máximo do eixo Y.&lt;br&gt;Suportado para gráficos NORMAL e EMPILHADO.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ CALCULADO (0, padrão), FIXO (1), ITEM (2).|
+|ymax\_item\_1|&lt;| |(obrigatório se `ymax_type_1` for definido como `ITEM`) Elemento raiz para detalhes individuais do item.|
+|&lt;|host|string|(obrigatório) Host do item.|
+|^|key|string|(obrigatório) Chave do item.|
+|graph\_items|&lt;| |(obrigatório) Elemento raiz para [itens de gráfico de host](#host-graph-items).|
+
+::: noteclassic
+Veja também: [Objeto gráfico](/manual/api/reference/graph/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="21ce205d" xml:space="preserve">
+        <source>##### Host graph items
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|sortorder|&lt;|integer|Draw order. The smaller value is drawn first. Can be used to draw lines or regions behind (or in front of) another.|
+|drawtype|&lt;|string|Draw style of the graph item.&lt;br&gt;Supported for NORMAL graphs.&lt;br&gt;Possible values:^[1](#footnotes)^ SINGLE\_LINE (0, default), FILLED\_REGION (1), BOLD\_LINE (2), DOTTED\_LINE (3), DASHED\_LINE (4), GRADIENT\_LINE (5).|
+|color|&lt;|string|Element color (6 symbols, hex).|
+|yaxisside|&lt;|string|Side of the graph where the graph item's Y scale will be drawn.&lt;br&gt;Supported for NORMAL and STACKED graphs.|&lt;br&gt;Possible values:^[1](#footnotes)^ LEFT (0, default), RIGHT (1).|
+|calc\_fnc|&lt;|string|Data to draw if more than one value exists for an item.&lt;br&gt;Possible values:^[1](#footnotes)^ MIN (1), AVG (2, default), MAX (4), ALL (7; minimum, average, and maximum; supported for simple graphs), LAST (9, supported for pie/exploded graphs).|
+|type|&lt;|string|Graph item type.&lt;br&gt;Possible values:^[1](#footnotes)^ SIMPLE (0, default), GRAPH\_SUM (2; value of the item represents the whole pie; supported for pie/exploded graphs).|
+|item|&lt;| |(required) Individual item.|
+|&lt;|host|string|(required) Item host.|
+|^|key|string|(required) Item key.|
+
+::: noteclassic
+See also: [Graph item object](/manual/api/reference/graphitem/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>##### Itens do gráfico do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|sortorder|&lt;|integer|Ordem de desenho. O menor valor é desenhado primeiro. Pode ser usado para desenhar linhas ou regiões atrás (ou na frente) de outra.|
+|drawtype|&lt;|string|Estilo de desenho do item do gráfico.&lt;br&gt;Suportado para gráficos NORMAIS.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ SINGLE\_LINE (0, padrão), FILLED\_REGION (1), BOLD\_LINE (2), DOTTED\_LINE (3), DASHED\_LINE (4), GRADIENT\_LINE (5).|
+|color|&lt;|string|Cor do elemento (6 símbolos, hex).|
+|yaxisside|&lt;|string|Lado do gráfico onde a escala Y do item do gráfico será desenhada.&lt;br&gt;Suportado para gráficos NORMAIS e EMPILHADOS.|&lt;br&gt;Valores possíveis:^[1](#footnotes)^ LEFT (0, padrão), RIGHT (1).|
+|calc\_fnc|&lt;|string|Dados a serem desenhados se mais de um valor existir para um item.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ MIN (1), AVG (2, padrão), MAX (4), ALL (7; mínimo, média e máximo; suportado para gráficos simples), LAST (9, suportado para gráficos de pizza/explodidos).|
+|type|&lt;|string|Tipo de item do gráfico.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ SIMPLE (0, padrão), GRAPH\_SUM (2; o valor do item representa toda a pizza; suportado para gráficos de pizza/explodidos).|
+|item|&lt;| |(obrigatório) Item individual.|
+|&lt;|host|string|(obrigatório) Host do item.|
+|^|key|string|(obrigatório) Chave do item.|
+
+::: noteclassic
+Veja também: [Objeto de item de gráfico](/manual/api/reference/graphitem/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="216805df" xml:space="preserve">
+        <source>#### Host value maps
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(required) Unique identifier for this value map.|
+|name|&lt;|string|(required) Value map name.|
+|mapping|&lt;| |Root element for mappings.|
+|&lt;|type|string|Mapping match type.&lt;br&gt;Possible values:^[1](#footnotes)^ EQUAL (0, default), GREATER_OR_EQUAL (2), LESS_OR_EQUAL (3), IN_RANGE (4), REGEXP (5), DEFAULT (6).|
+|^|value|string|Original value.|
+|^|newvalue|string|(required) Value to which the original value is mapped to.|
+
+::: noteclassic
+See also: [Value map object](/manual/api/reference/valuemap/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Mapas de valores do host
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|uuid|&lt;|string|(obrigatório) Identificador exclusivo para este mapa de valores.|
+|name|&lt;|string|(obrigatório) Nome do mapa de valores.|
+|mapping|&lt;| |Elemento raiz para mapeamentos.|
+|&lt;|type|string|Tipo de correspondência de mapeamento.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ EQUAL (0, padrão), GREATER_OR_EQUAL (2), LESS_OR_EQUAL (3), IN_RANGE (4), REGEXP (5), DEFAULT (6).|
+|^|value|string|Valor original.|
+|^|newvalue|string|(obrigatório) Valor para o qual o valor original é mapeado.|
+
+::: noteclassic
+Veja também: [Objeto de mapa de valores](/manual/api/reference/valuemap/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="869bd76e" xml:space="preserve">
+        <source>## Footnotes
+
+^1^ API integer values in brackets, for example, ENABLED (0), are mentioned only for reference.
+For more information, see the linked API object page in the table entry or at the end of each section.</source>
+        <target>## Notas de rodapé
+
+^1^ Os valores inteiros da API entre colchetes, por exemplo, ENABLED (0), são mencionados apenas para referência.
+Para obter mais informações, consulte a página do objeto da API vinculada na entrada da tabela ou no final de cada seção.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

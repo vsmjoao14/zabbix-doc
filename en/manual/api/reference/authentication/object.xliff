@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/authentication/object.md">
+    <body>
+      <trans-unit id="e73a60a4" xml:space="preserve">
+        <source># Authentication object
+
+The following objects are directly related to the `authentication` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/authentication/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2df9176c" xml:space="preserve">
+        <source>### Authentication
+
+The authentication object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|authentication\_type|integer|Default authentication.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Internal;&lt;br&gt;1 - LDAP.|
+|http\_auth\_enabled|integer|HTTP authentication.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `$ALLOW_HTTP_AUTH` is enabled in the [frontend configuration file](/manual/installation/frontend#install) (*zabbix.conf.php*).|
+|http\_login\_form|integer|Default login form.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Zabbix login form;&lt;br&gt;1 - HTTP login form.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `$ALLOW_HTTP_AUTH` is enabled in the [frontend configuration file](/manual/installation/frontend#install) (*zabbix.conf.php*).|
+|http\_strip\_domains|string|Domain name to remove.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `$ALLOW_HTTP_AUTH` is enabled in the [frontend configuration file](/manual/installation/frontend#install) (*zabbix.conf.php*).|
+|http\_case\_sensitive|integer|HTTP case-sensitive login.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Off;&lt;br&gt;1 - *(default)* On.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `$ALLOW_HTTP_AUTH` is enabled in the [frontend configuration file](/manual/installation/frontend#install) (*zabbix.conf.php*).|
+|ldap\_auth\_enabled|integer|LDAP authentication.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|ldap\_case\_sensitive|integer|LDAP case-sensitive login.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Off;&lt;br&gt;1 - *(default)* On.|
+|ldap\_userdirectoryid|ID|ID of the default user directory for LDAP authentication.&lt;br&gt;Used for user groups with `gui_access` set to LDAP or System default.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `ldap_auth_enabled` is set to "Enabled"|
+|saml\_auth\_enabled|integer|SAML authentication.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|saml\_case\_sensitive|integer|SAML case-sensitive login.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Off;&lt;br&gt;1 - *(default)* On.|
+|passwd\_min\_length|integer|Password minimal length requirement.&lt;br&gt;&lt;br&gt;Possible values range from 1 to 70.&lt;br&gt;&lt;br&gt;Default: 8.|
+|passwd\_check\_rules|integer|Password checking rules.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;0 - Check password length;&lt;br&gt;1 - Check if password uses uppercase and lowercase Latin letters;&lt;br&gt;2 - Check if password uses digits;&lt;br&gt;4 - Check if password uses special characters;&lt;br&gt;8 - *(default)* Check if password is not in the list of commonly used passwords and does not contain derivations of word "Zabbix" or user's name, last name, or username.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 15 for checking all rules).|
+|ldap\_jit\_status|integer|Status of LDAP provisioning.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled for configured LDAP IdPs;&lt;br&gt;1 - Enabled for configured LDAP IdPs.|
+|saml\_jit\_status|integer|Status of SAML provisioning.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled for configured SAML IdPs;&lt;br&gt;1 - Enabled for configured SAML IdPs.|
+|jit\_provision\_interval|string|Time interval between JIT provision requests for logged-in user.&lt;br&gt;Accepts seconds and time unit with suffix with month and year support (3600s,60m,1h,1d,1M,1y). Minimum value: 1h.&lt;br&gt;&lt;br&gt;Default: 1h.&lt;br&gt;&lt;br&gt;Available only for LDAP provisioning.|
+|disabled\_usrgrpid|ID|ID of the user group to assign the deprovisioned user to.&lt;br&gt;The user group must be disabled and cannot be enabled or deleted when configured.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `ldap_jit_status` is set to "Enabled for configured LDAP IdPs", or `saml_jit_status` is set to "Enabled for configured SAML IdPs"|
+|mfa\_status|integer|[Multi-factor authentication](/manual/web_interface/frontend_sections/users/authentication/mfa).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled (for all configured MFA methods);&lt;br&gt;1 - Enabled (for all configured MFA methods).|
+|mfaid|ID|Default [MFA method](/manual/api/reference/mfa/object) for [user groups](/manual/api/reference/usergroup/object#user-group) with MFA enabled.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `mfa_status` is set to "Enabled"|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/authentication/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

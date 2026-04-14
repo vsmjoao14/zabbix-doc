@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/media/email.md">
+    <body>
+      <trans-unit id="d40475f4" xml:space="preserve">
+        <source># 1 Email</source>
+        <target># 1 Email</target>
+      </trans-unit>
+      <trans-unit id="9d59e93d" xml:space="preserve">
+        <source>#### Overview
+
+To configure email as the delivery channel for messages, you need to configure email as the media type and assign specific addresses to users.
+
+::: noteclassic
+Multiple notifications for single event will be grouped together on the same email thread.
+:::</source>
+        <target>#### Visão geral
+
+Para configurar o e-mail como canal de entrega de mensagens, é necessário configurar o e-mail como tipo de mídia e atribuir endereços específicos aos usuários.
+
+::: noteclassic
+Múltiplas notificações para um único evento serão agrupadas no mesmo tópico de e-mail.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3711e99d" xml:space="preserve">
+        <source>#### Configuration
+
+To configure email as the media type:
+
+1. Go to *Alerts &gt; Media types*.
+2. Click on *Create media type* (or click on *Email* in the list of pre-defined media types).
+
+The **Media type** tab contains general media type attributes:
+
+![](../../../../../assets/en/manual/config/notifications/media/media_email.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+:::notewarning
+Password is exported in clear text when exporting email media type configuration.
+:::
+
+The following parameters are specific for the email media type:
+
+|Parameter|Description|
+|--|--------|
+|*Email provider*|Select the email provider: *Generic SMTP*, *Gmail*, *Gmail relay*, *Office365*, or *Office365 relay*.&lt;br&gt;If you select the Gmail/Office365-related options, you will only need to supply the sender email address and password; such options as *SMTP server*, *SMTP server port*, *SMTP helo*, and *Connection security* will be automatically filled by Zabbix. See also: [Automated Gmail/Office365 media types](/manual/config/notifications/media#automated-gmailoffice365-media-types). |
+|*SMTP server*|Set an SMTP server to handle outgoing messages.&lt;br&gt;This field is available if *Generic SMTP* is selected as the email provider.|
+|*SMTP server port*|Set the SMTP server port to handle outgoing messages.&lt;br&gt;This field is available if *Generic SMTP* is selected as the email provider.|
+|*Email*|The address entered here will be used as the **From** address for the messages sent.&lt;br&gt;Adding a sender display name (like "Zabbix\_info" in *Zabbix\_info &lt;zabbix\@company.com&gt;* in the screenshot above) with the actual email address is supported.&lt;br&gt;There are some restrictions on display names in Zabbix emails in comparison to what is allowed by RFC 5322, as illustrated by examples:&lt;br&gt;Valid examples:&lt;br&gt;*zabbix\@company.com* (only email address, no need to use angle brackets)&lt;br&gt;*Zabbix\_info &lt;zabbix\@company.com&gt;* (display name and email address in angle brackets)&lt;br&gt;*∑Ω-monitoring &lt;zabbix\@company.com&gt;* (UTF-8 characters in display name)&lt;br&gt;Invalid examples:&lt;br&gt;*Zabbix HQ zabbix\@company.com* (display name present but no angle brackets around email address)&lt;br&gt;*"Zabbix\\@\\&lt;H(comment)Q\\&gt;" &lt;zabbix\@company.com&gt;* (although valid by RFC 5322, quoted pairs and comments are not supported in Zabbix emails)|
+|*SMTP helo*|Set a correct SMTP helo value, normally a domain name.&lt;br&gt;If empty, the domain name of the email will be sent (i.e., what comes after `@` in the *Email* field). If it is impossible to fetch the domain name, a debug-level warning will be logged and the server hostname will be sent as the domain for HELO command.&lt;br&gt;This field is available if *Generic SMTP* is selected as the email provider.|
+|*Connection security*|Select the level of connection security:&lt;br&gt;**None** - do not use the [CURLOPT\_USE\_SSL](http://curl.haxx.se/libcurl/c/CURLOPT_USE_SSL.html) option&lt;br&gt;**STARTTLS** - use the CURLOPT\_USE\_SSL option with CURLUSESSL\_ALL value&lt;br&gt;**SSL/TLS** - use of CURLOPT\_USE\_SSL is optional|
+|*SSL verify peer*|Mark the checkbox to verify the SSL certificate of the SMTP server.&lt;br&gt;The value of "SSLCALocation" server configuration directive should be put into [CURLOPT\_CAPATH](http://curl.haxx.se/libcurl/c/CURLOPT_CAPATH.html) for certificate validation.&lt;br&gt;This sets cURL option [CURLOPT\_SSL\_VERIFYPEER](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYPEER.html).|
+|*SSL verify host*|Mark the checkbox to verify that the *Common Name* field or the *Subject Alternate Name* field of the SMTP server certificate matches.&lt;br&gt;This sets cURL option [CURLOPT\_SSL\_VERIFYHOST](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html).|
+|*Authentication*|Select the level of authentication:&lt;br&gt;**None** - no cURL options are set&lt;br&gt;**Username and password** - implies "AUTH=\*" leaving the choice of authentication mechanism to cURL|
+|*Username*|User name to use in authentication.&lt;br&gt;This sets the value of [CURLOPT\_USERNAME](http://curl.haxx.se/libcurl/c/CURLOPT_USERNAME.html).&lt;br&gt;[User macros](/manual/appendix/macros/supported_by_location_user#other-locations) supported.|
+|*Password*|Password to use in authentication.&lt;br&gt;This sets the value of [CURLOPT\_PASSWORD](http://curl.haxx.se/libcurl/c/CURLOPT_PASSWORD.html).&lt;br&gt;[User macros](/manual/appendix/macros/supported_by_location_user#other-locations) supported.&lt;br&gt;The value entered here is exported as is when media type configuration is exported. To avoid exposing sensitive credentials in exported files, use a user macro (for example `{$EMAIL_SMTP_PASSWORD}`) instead of a literal password — the macro reference will be exported while the secret value should be (re)configured on the destination system.|
+|*Message format*|Select message format:&lt;br&gt;**HTML** - send as HTML&lt;br&gt;**Plain text** - send as plain text|
+
+::: noteimportant
+To enable SMTP authentication, Zabbix server must be compiled with the `--with-libcurl` [compilation](/manual/installation/install#configure_the_sources) option, which requires libcurl (see [server](/manual/installation/requirements#serverproxy) requirements for version details).
+:::
+
+See also [common media type parameters](/manual/config/notifications/media#common_parameters) for details on how to configure default messages and alert processing options.</source>
+        <target>#### Configuração
+
+Para configurar e-mail como tipo de mídia:
+
+1. Vá para *Alertas &gt; Tipos de mídia*.
+2. Clique em *Criar tipo de mídia* (ou clique em *E-mail* na lista de tipos de mídia predefinidos).
+
+A aba **Tipo de mídia** contém atributos gerais do tipo de mídia:
+
+![](../../../../../assets/en/manual/config/notifications/media/media_email.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+:::notewarning
+A senha é exportada em texto claro ao exportar a configuração do tipo de mídia de e-mail.
+:::
+
+Os seguintes parâmetros são específicos para o tipo de mídia de e-mail:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Provedor de e-mail*|Selecione o provedor de e-mail: *SMTP genérico*, *Gmail*, *Gmail relay*, *Office365* ou *Office365 relay*.&lt;br&gt;Se você selecionar as opções relacionadas ao Gmail/Office365, será necessário apenas fornecer o endereço de e-mail do remetente e a senha; opções como *Servidor SMTP*, *Porta do servidor SMTP*, *SMTP helo* e *Segurança da conexão* serão preenchidas automaticamente pelo Zabbix. Veja também: [Tipos de mídia automatizados do Gmail/Office365](/manual/config/notifications/media#automated-gmailoffice365-media-types). |
+|*Servidor SMTP*|Defina um servidor SMTP para lidar com mensagens de saída.&lt;br&gt;Este campo está disponível se *SMTP genérico* for selecionado como provedor de e-mail.|
+|*Porta do servidor SMTP*|Defina a porta do servidor SMTP para lidar com mensagens de saída.&lt;br&gt;Este campo está disponível se *SMTP genérico* for selecionado como provedor de e-mail.|
+|*E-mail*|O endereço inserido aqui será usado como o endereço **De** para as mensagens enviadas.&lt;br&gt;Adicionar um nome de exibição do remetente (como "Zabbix\_info" em *Zabbix\_info &lt;zabbix\@company.com&gt;* na captura de tela acima) com o endereço de e-mail real é suportado.&lt;br&gt;Existem algumas restrições para nomes de exibição em e-mails do Zabbix em comparação com o que é permitido pelo RFC 5322, conforme ilustrado pelos exemplos:&lt;br&gt;Exemplos válidos:&lt;br&gt;*zabbix\@company.com* (apenas endereço de e-mail, não é necessário usar colchetes angulares)&lt;br&gt;*Zabbix\_info &lt;zabbix\@company.com&gt;* (nome de exibição e endereço de e-mail entre colchetes angulares)&lt;br&gt;*∑Ω-monitoring &lt;zabbix\@company.com&gt;* (caracteres UTF-8 no nome de exibição)&lt;br&gt;Exemplos inválidos:&lt;br&gt;*Zabbix HQ zabbix\@company.com* (nome de exibição presente, mas sem colchetes angulares ao redor do endereço de e-mail)&lt;br&gt;*"Zabbix\\@\\&lt;H(comment)Q\\&gt;" &lt;zabbix\@company.com&gt;* (embora válido pelo RFC 5322, pares entre aspas e comentários não são suportados em e-mails do Zabbix)|
+|*SMTP helo*|Defina um valor SMTP helo correto, normalmente um nome de domínio.&lt;br&gt;Se estiver vazio, o nome de domínio do e-mail será enviado (ou seja, o que vem após `@` no campo *E-mail*). Se não for possível obter o nome de domínio, um aviso de nível de depuração será registrado e o nome do host do servidor será enviado como domínio para o comando HELO.&lt;br&gt;Este campo está disponível se *SMTP genérico* for selecionado como provedor de e-mail.|
+|*Segurança da conexão*|Selecione o nível de segurança da conexão:&lt;br&gt;**Nenhum** - não usar a opção [CURLOPT\_USE\_SSL](http://curl.haxx.se/libcurl/c/CURLOPT_USE_SSL.html)&lt;br&gt;**STARTTLS** - usar a opção CURLOPT\_USE\_SSL com valor CURLUSESSL\_ALL&lt;br&gt;**SSL/TLS** - o uso de CURLOPT\_USE\_SSL é opcional|
+|*Verificar par SSL*|Marque a caixa de seleção para verificar o certificado SSL do servidor SMTP.&lt;br&gt;O valor da diretiva de configuração do servidor "SSLCALocation" deve ser colocado em [CURLOPT\_CAPATH](http://curl.haxx.se/libcurl/c/CURLOPT_CAPATH.html) para validação do certificado.&lt;br&gt;Isso define a opção cURL [CURLOPT\_SSL\_VERIFYPEER](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYPEER.html).|
+|*Verificar host SSL*|Marque a caixa de seleção para verificar se o campo *Common Name* ou o campo *Subject Alternate Name* do certificado do servidor SMTP corresponde.&lt;br&gt;Isso define a opção cURL [CURLOPT\_SSL\_VERIFYHOST](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html).|
+|*Autenticação*|Selecione o nível de autenticação:&lt;br&gt;**Nenhum** - nenhuma opção cURL é definida&lt;br&gt;**Nome de usuário e senha** - implica "AUTH=\*" deixando a escolha do mecanismo de autenticação para o cURL|
+|*Nome de usuário*|Nome de usuário a ser usado na autenticação.&lt;br&gt;Isso define o valor de [CURLOPT\_USERNAME](http://curl.haxx.se/libcurl/c/CURLOPT_USERNAME.html).&lt;br&gt;[Macros de usuário](/manual/appendix/macros/supported_by_location_user#other-locations) suportadas.|
+|*Senha*|Senha a ser usada na autenticação.&lt;br&gt;Isso define o valor de [CURLOPT\_PASSWORD](http://curl.haxx.se/libcurl/c/CURLOPT_PASSWORD.html).&lt;br&gt;[Macros de usuário](/manual/appendix/macros/supported_by_location_user#other-locations) suportadas.&lt;br&gt;O valor inserido aqui é exportado como está ao exportar a configuração do tipo de mídia. Para evitar expor credenciais confidenciais em arquivos exportados, use uma macro de usuário (por exemplo, `{$EMAIL_SMTP_PASSWORD}`) em vez de uma senha literal — a referência da macro será exportada enquanto o valor secreto deve ser (re)configurado no sistema de destino.|
+|*Formato da mensagem*|Selecione o formato da mensagem:&lt;br&gt;**HTML** - enviar como HTML&lt;br&gt;**Texto simples** - enviar como texto simples|
+
+::: noteimportant
+Para habilitar a autenticação SMTP, o servidor Zabbix deve ser compilado com a opção de [compilação](/manual/installation/install#configure_the_sources) `--with-libcurl`, que requer o libcurl (veja os requisitos do [servidor](/manual/installation/requirements#serverproxy) para detalhes da versão).
+:::
+
+Veja também [parâmetros comuns do tipo de mídia](/manual/config/notifications/media#common_parameters) para detalhes sobre como configurar mensagens padrão e opções de processamento de alertas.</target>
+      </trans-unit>
+      <trans-unit id="98f29ec0" xml:space="preserve">
+        <source>
+#### Testing
+
+To test whether a configured email media type works correctly:
+
+1. Locate the relevant email in the [list](/manual/config/notifications/media#overview) of media types.
+2. Click on *Test* in the last column of the list (a testing window will open).
+3. Enter a *Send to* recipient address, message body and, optionally, subject.
+4. Click on *Test* to send a test message.
+
+Test success or failure message will be displayed in the same window:
+
+![](../../../../../assets/en/manual/config/notifications/media/test_email0.png){width="600"}</source>
+        <target>#### Testando
+
+Para testar se um tipo de mídia de e-mail configurado funciona corretamente:
+
+1. Localize o e-mail relevante na [lista](/manual/config/notifications/media#overview) de tipos de mídia.
+2. Clique em *Testar* na última coluna da lista (uma janela de teste será aberta).
+3. Digite um endereço de destinatário em *Enviar para*, o corpo da mensagem e, opcionalmente, o assunto.
+4. Clique em *Testar* para enviar uma mensagem de teste.
+
+Uma mensagem de sucesso ou falha no teste será exibida na mesma janela:
+
+![](../../../../../assets/en/manual/config/notifications/media/test_email0.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="5e74f274" xml:space="preserve">
+        <source>#### User media
+
+Once the email media type is configured, go to the *Users &gt; Users* section and edit user profile to assign email media to the user.
+Steps for setting up user media, being common for all media types, are described on the [Media types](/manual/config/notifications/media#user_media) page.</source>
+        <target>#### Mídia do usuário
+
+Depois que o tipo de mídia de e-mail for configurado, vá para a seção *Usuários &gt; Usuários* e edite o perfil do usuário para atribuir a mídia de e-mail ao usuário.
+As etapas para configurar a mídia do usuário, comuns a todos os tipos de mídia, estão descritas na página [Tipos de mídia](/manual/config/notifications/media#user_media).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

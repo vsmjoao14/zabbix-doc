@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/templategroup/massremove.md">
+    <body>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source># templategroup.massremove</source>
+        <target># templategroup.massremove</target>
+      </trans-unit>
+      <trans-unit id="b5ff62ed" xml:space="preserve">
+        <source>### Description
+
+`object templategroup.massremove(object parameters)`
+
+This method allows to remove related objects from multiple template groups.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object templategroup.massremove(object parameters)`
+
+Este método permite remover objetos relacionados de vários grupos de templates.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6102edd8" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the template groups to update
+and the objects that should be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupids|ID/array|IDs of the [template groups](/manual/api/reference/templategroup/object#template-group) to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|templateids|ID/array|IDs of the [templates](/manual/api/reference/template/object#template) to remove from all template groups.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos grupos de template a serem atualizados
+e os objetos que devem ser removidos.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groupids|ID/array|IDs dos [grupos de template](/manual/api/reference/templategroup/object#template-group) a serem atualizados.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|templateids|ID/array|IDs dos [templates](/manual/api/reference/template/object#template) a serem removidos de todos os grupos de template.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="2acda80b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated template
+groups under the `groupids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos grupos de template atualizados na propriedade `groupids`.</target>
+      </trans-unit>
+      <trans-unit id="6044f589" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="2f48a174" xml:space="preserve">
+        <source>#### Removing templates from template groups
+
+Remove two templates from the given template groups.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "templategroup.massremove",
+    "params": {
+        "groupids": [
+            "5",
+            "6"
+        ],
+        "templateids": [
+            "30050",
+            "30001"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Removendo templates de grupos de templates
+
+Remove dois templates dos grupos de templates fornecidos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "templategroup.massremove",
+    "params": {
+        "groupids": [
+            "5",
+            "6"
+        ],
+        "templateids": [
+            "30050",
+            "30001"
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="1d275edf" xml:space="preserve">
+        <source>### Source
+
+CTemplateGroup::massRemove() in
+*ui/include/classes/api/services/CTemplateGroup.php*.</source>
+        <target>### Fonte
+
+CTemplateGroup::massRemove() em
+*ui/include/classes/api/services/CTemplateGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

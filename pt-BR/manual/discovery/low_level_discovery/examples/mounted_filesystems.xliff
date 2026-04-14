@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/mounted_filesystems.md">
+    <body>
+      <trans-unit id="5067cf1d" xml:space="preserve">
+        <source># 1 Discovery of mounted filesystems</source>
+        <target># 1 Descoberta de sistemas de arquivos montados</target>
+      </trans-unit>
+      <trans-unit id="fe14cbff" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to discover mounted filesystems and their properties:
+
+-   mountpoint name 
+-   filesystem type 
+-   filesystem size 
+-   inode statistics
+-   mount options
+
+To do that, you may use a combination of:
+
+-   the [`vfs.fs.get`](/manual/config/items/itemtypes/zabbix_agent#vfs.fs.get) agent item as the master item
+-   dependent low-level discovery rule and item prototypes</source>
+        <target>#### Visão geral
+
+É possível descobrir sistemas de arquivos montados e suas propriedades:
+
+-   nome do ponto de montagem
+-   tipo de sistema de arquivos
+-   tamanho do sistema de arquivos
+-   estatísticas de inode
+-   opções de montagem
+
+Para isso, você pode usar uma combinação de:
+
+-   o item agent [`vfs.fs.get`](/manual/config/items/itemtypes/zabbix_agent#vfs.fs.get) como item mestre
+-   regra de descoberta de baixo nível dependente e protótipos de item</target>
+      </trans-unit>
+      <trans-unit id="5d32b87c" xml:space="preserve">
+        <source>#### Configuration</source>
+        <target>#### Comfiguração</target>
+      </trans-unit>
+      <trans-unit id="194f3d7a" xml:space="preserve">
+        <source>##### Master item
+
+Create a Zabbix agent item using the following key:
+
+    vfs.fs.get
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_item.png)
+
+Set the type of information to "Text" for possibly big JSON data.
+
+The data returned by this item will contain something like the following
+for a mounted filesystem:
+
+``` {.java}
+[
+  {
+    "fsname": "/",
+    "fstype": "ext4",
+    "bytes": {
+      "total": 249405239296,
+      "free": 24069537792,
+      "used": 212595294208,
+      "pfree": 10.170306,
+      "pused": 89.829694
+    },
+    "inodes": {
+      "total": 15532032,
+      "free": 12656665,
+      "used": 2875367,
+      "pfree": 81.487503,
+      "pused": 18.512497
+    },
+    "options": "rw,noatime,errors=remount-ro"
+  }
+]
+```</source>
+        <target>##### Item mestre
+
+Crie um item do agent Zabbix usando a seguinte chave:
+
+    vfs.fs.get
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_item.png)
+
+Defina o tipo de informação como "Texto" para possíveis grandes dados JSON.
+
+Os dados retornados por este item conterão algo como o seguinte
+para um sistema de arquivos montado:
+
+``` {.java}
+[
+  {
+    "fsname": "/",
+    "fstype": "ext4",
+    "bytes": {
+      "total": 249405239296,
+      "free": 24069537792,
+      "used": 212595294208,
+      "pfree": 10.170306,
+      "pused": 89.829694
+    },
+    "inodes": {
+      "total": 15532032,
+      "free": 12656665,
+      "used": 2875367,
+      "pfree": 81.487503,
+      "pused": 18.512497
+    },
+    "options": "rw,noatime,errors=remount-ro"
+  }
+]
+```</target>
+      </trans-unit>
+      <trans-unit id="c379fb62" xml:space="preserve">
+        <source>##### Dependent LLD rule
+
+Create a low-level discovery rule as "Dependent item" type:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld.png)
+
+As master item select the `vfs.fs.get` item we created.
+
+In the "LLD macros" tab define custom macros with the corresponding
+JSONPath:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld_b.png)
+
+In the "Filters" tab you may add a regular expression that filters only **read-write** filesystems:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld_c.png)</source>
+        <target>##### Regra LLD dependente
+
+Crie uma regra de descoberta de baixo nível do tipo "item dependente":
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld.png)
+
+Como item mestre, selecione o item `vfs.fs.get` que criamos.
+
+Na aba "Macros LLD", defina macros personalizadas com o respectivo JSONPath:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld_b.png)
+
+Na aba "Filtros", você pode adicionar uma expressão regular que filtra apenas sistemas de arquivos **leitura-escrita**:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_lld_c.png)</target>
+      </trans-unit>
+      <trans-unit id="2011da1c" xml:space="preserve">
+        <source>##### Dependent item prototype
+
+Create an item prototype with "Dependent item" type in this LLD rule. As
+master item for this prototype select the `vfs.fs.get` item we created.
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_prototype.png)
+
+Note the use of custom macros in the item prototype name and key:
+
+-   *Name*: Free disk space on {\#FSNAME}, type: {\#FSTYPE}
+-   *Key*: Free\[{\#FSNAME}\]
+
+As type of information, use:
+
+-   *Numeric (unsigned)* for metrics like 'free', 'total', 'used'
+-   *Numeric (float)* for metrics like 'pfree', 'pused' (percentage)
+
+In the item prototype "Preprocessing" tab select JSONPath and use the
+following JSONPath expression as parameter:
+
+    $.[?(@.fsname=='{#FSNAME}')].bytes.free.first()
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_prototype_b.png)
+
+When discovery starts, one item per each mountpoint will be created.
+This item will return the number of free bytes for the given mountpoint.</source>
+        <target>##### Protótipo de item dependente
+
+Crie um protótipo de item com o tipo "Item dependente" nesta regra LLD. Como
+item mestre para este protótipo selecione o item `vfs.fs.get` que criamos.
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_prototype.png)
+
+Observe o uso de macros personalizadas no nome e na chave do protótipo do item:
+
+- *Nome*: Espaço livre em disco em {\#FSNAME}, digite: {\#FSTYPE}
+- *Chave*: Grátis\[{\#FSNAME}\]
+
+Como tipo de informação, use:
+
+- *Numérico (sem sinal)* para métricas como 'gratuito', 'total', 'usado'
+- *Numeric (float)* para métricas como 'pfree', 'pused' (porcentagem)
+
+Na guia "Pré-processamento" do protótipo do item, selecione JSONPath e use o
+seguinte expressão JSONPath como parâmetro:
+
+    $.[?(@.fsname=='{#FSNAME}')].bytes.free.first()
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/fs_get_prototype_b.png)
+
+Quando a descoberta for iniciada, será criado um item por cada ponto de montagem.
+Este item retornará o número de bytes livres para o ponto de montagem fornecido.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

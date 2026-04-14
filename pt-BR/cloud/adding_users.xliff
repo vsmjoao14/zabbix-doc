@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="cloud/adding_users.md">
+    <body>
+      <trans-unit id="c17ec0cb" xml:space="preserve">
+        <source># Adding users</source>
+        <target># Adicionando usuários</target>
+      </trans-unit>
+      <trans-unit id="9c880c53" xml:space="preserve">
+        <source>
+## Introduction
+
+The following examples describe how to add users to your organization and nodes.
+
+:::noteclassic
+Copying, clearing, and resetting frontend password can be only performed by the owner.  
+:::</source>
+        <target>## Introdução
+
+Os exemplos a seguir descrevem como adicionar usuários à sua organização e nós.
+
+:::noteclassic
+Copiar, limpar e redefinir a senha do frontend só pode ser realizado pelo proprietário.  
+:::</target>
+      </trans-unit>
+      <trans-unit id="a06c0f19" xml:space="preserve">
+        <source>
+## Adding users to organizations
+
+Similar to [users](/manual/config/users_and_usergroups) in Zabbix, you can create users in Zabbix Cloud and assign them roles to control what they can do within an organization and its nodes.
+
+To add users to your organization:
+
+1\. Open the *All organizations* page.
+
+2\. Click the ![](../../assets/en/cloud/quickstart/organization_management_button.png){width="30"} settings button of the particular organization to enter its management menu.
+
+![](../../assets/en/cloud/quickstart/private_organization_management.png){width="600"}
+
+3\. In the *Users* or *Admins* tab, click *Add new user*.
+
+4\. Enter the user's email and select a role: *Administrator* or *User*.
+
+Note that selecting the *User* role adds the user to the organization, but does not [grant access](#adding-users-to-nodes) to any nodes.
+
+Each role grants a different level of access:
+
+-   **User** - can access nodes they're assigned to and can perform configuration tasks that do not generate charges, for example:
+    -   Manage [access filters](/cloud/node_configuration#access-filters-tab)
+    -   Configure [encryption](/cloud/node_configuration#encryption-tab)
+    -   Set [history/trend](/cloud/node_configuration#history-tab) retention periods
+    -   Schedule [maintenance](/cloud/node_configuration#maintenance-tab)
+
+-   **Administrator** - has all User permissions and can also perform actions that may generate charges, for example:
+    -   Create and restore [backups](/cloud/node_configuration#backups-tab)
+    -   [Upgrade or downgrade](/cloud/node_configuration#upgrade-tab) node resources (compute tier and disk size)
+    -   Cancel subscriptions
+
+-   **Owner** - has full control over the organization. In addition to all Administrator permissions, the Owner can:
+    -   [Create and destroy](/cloud/node_configuration) nodes
+    -   Add or remove Users and Administrators
+    -   Rename or delete the organization
+    -   Manage billing details
+
+::: noteimportant
+The Owner's payment method is charged for all services. If bank confirmation is required, the Owner must authorize the transaction, even if it was initiated by an Administrator.
+:::
+
+The invited user will be added with a *Pending* status. 
+You can revoke the invite or resend it (resending is available once every 10 minutes—the button will be disabled if this limit is reached).
+
+![](../../assets/en/cloud/quickstart/pending_invitation.png){width="600"}</source>
+        <target>## Adicionando usuários às organizações
+
+Semelhante aos [usuários](/manual/config/users_and_usergroups) no Zabbix, você pode criar usuários no Zabbix Cloud e atribuir a eles papéis para controlar o que eles podem fazer dentro de uma organização e seus nós.
+
+Para adicionar usuários à sua organização:
+
+1\. Abra a página *Todas as organizações*.
+
+2\. Clique no botão ![](../../assets/en/cloud/quickstart/organization_management_button.png){width="30"} de configurações da organização desejada para acessar o menu de gerenciamento.
+
+![](../../assets/en/cloud/quickstart/private_organization_management.png){width="600"}
+
+3\. Na aba *Usuários* ou *Administradores*, clique em *Adicionar novo usuário*.
+
+4\. Insira o e-mail do usuário e selecione um papel: *Administrador* ou *Usuário*.
+
+Note que selecionar o papel *Usuário* adiciona o usuário à organização, mas não [concede acesso](#adding-users-to-nodes) a nenhum nó.
+
+Cada papel concede um nível diferente de acesso:
+
+- **Usuário** – pode acessar os nós aos quais está atribuído e pode executar tarefas de configuração que **não geram custos**, por exemplo:
+  - Gerenciar [filtros de acesso](/cloud/node_configuration#access-filters-tab)
+  - Configurar [criptografia](/cloud/node_configuration#encryption-tab)
+  - Definir períodos de retenção de [histórico/tendência](/cloud/node_configuration#history-tab)
+  - Agendar [manutenção](/cloud/node_configuration#maintenance-tab)
+
+- **Administrador** – possui todas as permissões do Usuário e também pode realizar ações que **podem gerar custos**, por exemplo:
+  - Criar e restaurar [backups](/cloud/node_configuration#backups-tab)
+  - [Atualizar ou rebaixar](/cloud/node_configuration#upgrade-tab) recursos do nó (nível de computação e tamanho do disco)
+  - Cancelar assinaturas
+
+- **Proprietário** – tem controle total sobre a organização. Além de todas as permissões do Administrador, o Proprietário pode:
+  - [Criar e destruir](/cloud/node_configuration) nós
+  - Adicionar ou remover Usuários e Administradores
+  - Renomear ou deletar a organização
+  - Gerenciar detalhes de cobrança
+
+::: noteimportant
+O método de pagamento do Proprietário é cobrado por todos os serviços. Se for necessária a confirmação bancária, o Proprietário deve autorizar a transação, mesmo que tenha sido iniciada por um Administrador.
+:::
+
+O usuário convidado será adicionado com status *Pendente*.  
+Você pode revogar o convite ou reenviá-lo (o reenvio está disponível a cada 10 minutos — o botão ficará desabilitado se esse limite for atingido).
+
+![](../../assets/en/cloud/quickstart/pending_invitation.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="42efd3cb" xml:space="preserve">
+        <source>
+## Adding users to nodes
+
+To add the user to the node: 
+
+1. Go to the *Nodes* tab.
+2. Click *Grant Access*.
+3. Select a user [added to the organization](#adding-users-to-organizations) from the dropdown.
+4. Click *Grant access*.
+
+![](../../assets/en/cloud/quickstart/nodes_tab.png){width="600"}
+
+Alternatively, you can grant access from the [*Node configuration*](/cloud/node_configuration) window:
+
+1. Click the ![](../../assets/en/cloud/quickstart/organization_management_button.png){width="30"} settings button.  
+2. Select *Add user*.
+3. Choose a user and click *Grant access*.
+
+Invited users must accept the invitation by creating a Zabbix Cloud account using the same email address where the invitation was sent.
+If the user already has a Zabbix Cloud account under that email, they must sign in and confirm the invitation. 
+Invitations are tied to a specific email address and cannot be accepted from a different account.</source>
+        <target>## Adicionando usuários aos nós
+
+Para adicionar o usuário ao nó:
+
+1. Acesse a aba *Nós*.
+2. Clique em *Conceder acesso*.
+3. Selecione um usuário [adicionado à organização](#adding-users-to-organizations) no menu suspenso.
+4. Clique em *Conceder acesso*.
+
+![](../../assets/en/cloud/quickstart/nodes_tab.png){width="600"}
+
+Como alternativa, você pode conceder acesso na janela [*Configuração do nó*](/cloud/node_configuration):
+
+1. Clique no botão de configurações ![](../../assets/en/cloud/quickstart/organization_management_button.png){width="30"}.
+2. Selecione *Adicionar usuário*.
+3. Selecione um usuário e clique em *Conceder acesso*.
+
+Os usuários convidados devem aceitar o convite criando uma conta no Zabbix Cloud usando o mesmo endereço de e-mail para onde o convite foi enviado.
+Se o usuário já tiver uma conta no Zabbix Cloud com esse e-mail, ele deverá efetuar login e confirmar o convite.
+Os convites são vinculados a um endereço de e-mail específico e não podem ser aceitos de uma conta diferente.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

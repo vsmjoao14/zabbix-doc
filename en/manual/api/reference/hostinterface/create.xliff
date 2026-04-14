@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/hostinterface/create.md">
+    <body>
+      <trans-unit id="0bfa3a60" xml:space="preserve">
+        <source># hostinterface.create</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e87d74af" xml:space="preserve">
+        <source>### Description
+
+`object hostinterface.create(object/array hostInterfaces)`
+
+This method allows to create new host interfaces.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e81b8e01" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Host interfaces to create.
+
+The method accepts host interfaces with the [standard host interface properties](object#host-interface).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4b59ae6b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created host
+interfaces under the `interfaceids` property. The order of the returned
+IDs matches the order of the passed host interfaces.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="150295f4" xml:space="preserve">
+        <source>#### Create a new interface
+
+Create a secondary IP agent interface on host "30052."
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.create",
+    "params": {
+        "hostid": "30052",
+        "main": "0",
+        "type": "1",
+        "useip": "1",
+        "ip": "127.0.0.1",
+        "dns": "",
+        "port": "10050"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30062"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c22176c4" xml:space="preserve">
+        <source>#### Create an interface with SNMP details
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.create",
+    "params": {
+        "hostid": "10456",
+        "main": "0",
+        "type": "2",
+        "useip": "1",
+        "ip": "127.0.0.1",
+        "dns": "",
+        "port": "1601",
+        "details": {
+            "version": "2",
+            "bulk": "1",
+            "community": "{$SNMP_COMMUNITY}"
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30063"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9afed0b0" xml:space="preserve">
+        <source>### See also
+
+-   [hostinterface.massadd](massadd)
+-   [host.massadd](/manual/api/reference/host/massadd)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5b41f219" xml:space="preserve">
+        <source>### Source
+
+CHostInterface::create() in
+*ui/include/classes/api/services/CHostInterface.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/hostinterface/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

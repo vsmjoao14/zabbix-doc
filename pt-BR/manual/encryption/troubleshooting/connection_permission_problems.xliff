@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/encryption/troubleshooting/connection_permission_problems.md">
+    <body>
+      <trans-unit id="fb73521a" xml:space="preserve">
+        <source># 1 Connection type or permission problems</source>
+        <target># 1 Tipo de conexão ou problemas de permissão</target>
+      </trans-unit>
+      <trans-unit id="0b784e66" xml:space="preserve">
+        <source>#### Server is configured to connect with PSK to agent but agent accepts only unencrypted connections
+
+In server or proxy log (with *GnuTLS* 3.3.16)
+
+    Get value from agent failed: zbx_tls_connect(): gnutls_handshake() failed: \
+        -110 The TLS connection was non-properly terminated.
+
+In server or proxy log (with *OpenSSL* 1.0.2c)
+
+    Get value from agent failed: TCP connection successful, cannot establish TLS to [[127.0.0.1]:10050]: \
+        Connection closed by peer. Check allowed connection types and access rights</source>
+        <target>#### O servidor está configurado para se conectar com o PSK ao agente, mas o agente aceita apenas conexões não criptografadas
+
+No log do servidor ou proxy (com *GnuTLS* 3.3.16)
+
+     Falha ao obter valor do agente: zbx_tls_connect(): gnutls_handshake() falhou: \
+         -110 A conexão TLS foi finalizada incorretamente.
+
+No log do servidor ou proxy (com *OpenSSL* 1.0.2c)
+
+     Falha ao obter valor do agente: conexão TCP bem-sucedida, não é possível estabelecer TLS para [[127.0.0.1]:10050]: \
+         Conexão fechada por peer. Verifique os tipos de conexão permitidos e os direitos de acesso</target>
+      </trans-unit>
+      <trans-unit id="ed16b359" xml:space="preserve">
+        <source>#### One side connects with certificate but other side accepts only PSK or vice versa
+
+In any log (with *GnuTLS*):
+
+    failed to accept an incoming connection: from 127.0.0.1: zbx_tls_accept(): gnutls_handshake() failed:\
+        -21 Could not negotiate a supported cipher suite.
+
+In any log (with *OpenSSL* 1.0.2c):
+
+    failed to accept an incoming connection: from 127.0.0.1: TLS handshake returned error code 1:\
+        file .\ssl\s3_srvr.c line 1411: error:1408A0C1:SSL routines:ssl3_get_client_hello:no shared cipher:\
+        TLS write fatal alert "handshake failure"</source>
+        <target>#### Um lado se conecta com o certificado, mas o outro lado aceita apenas PSK ou vice-versa
+
+Em qualquer log (com *GnuTLS*):
+
+     falhou ao aceitar uma conexão de entrada: de 127.0.0.1: zbx_tls_accept(): gnutls_handshake() falhou:\
+         -21 Não foi possível negociar um conjunto de cifras suportado.
+
+Em qualquer log (com *OpenSSL* 1.0.2c):
+
+     falhou ao aceitar uma conexão de entrada: de 127.0.0.1: o handshake TLS retornou o código de erro 1:\
+         arquivo .\ssl\s3_srvr.c linha 1411: erro:1408A0C1:rotinas SSL:ssl3_get_client_hello:nenhuma cifra compartilhada:\
+         TLS escreve alerta fatal "falha de handshake"</target>
+      </trans-unit>
+      <trans-unit id="16bf8f0a" xml:space="preserve">
+        <source>#### Attempting to use Zabbix sender compiled with TLS support to send data to Zabbix server/proxy compiled without TLS</source>
+        <target>#### Tentando usar o remetente Zabbix compilado com suporte a TLS para enviar dados para o servidor/proxy Zabbix compilado sem TLS</target>
+      </trans-unit>
+      <trans-unit id="01fece69" xml:space="preserve">
+        <source>##### In connecting-side log:
+
+Linux:
+
+    ...In zbx_tls_init_child()
+    ...OpenSSL library (version OpenSSL 1.1.1  11 Sep 2018) initialized
+    ...
+    ...In zbx_tls_connect(): psk_identity:"PSK test sender"
+    ...End of zbx_tls_connect():FAIL error:'connection closed by peer'
+    ...send value error: TCP successful, cannot establish TLS to [[localhost]:10051]: connection closed by peer
+
+Windows:
+
+    ...OpenSSL library (version OpenSSL 1.1.1a  20 Nov 2018) initialized
+    ...
+    ...In zbx_tls_connect(): psk_identity:"PSK test sender"
+    ...zbx_psk_client_cb() requested PSK identity "PSK test sender"
+    ...End of zbx_tls_connect():FAIL error:'SSL_connect() I/O error: [0x00000000] The operation completed successfully.'
+    ...send value error: TCP successful, cannot establish TLS to [[192.168.1.2]:10051]: SSL_connect() I/O error: [0x00000000] The operation completed successfully.</source>
+        <target>##### No log do lado da conexão:
+
+Linux:
+
+     ...Em zbx_tls_init_child()
+     ...Biblioteca OpenSSL (versão OpenSSL 1.1.1 11 de setembro de 2018) inicializada
+     ...
+     ...Em zbx_tls_connect(): psk_identity:"PSK teste remetente"
+     ...Fim do erro zbx_tls_connect():FAIL: 'conexão fechada por peer'
+     ...send value error: TCP bem-sucedido, não é possível estabelecer TLS para [[localhost]:10051]: conexão fechada por peer
+
+Janelas:
+
+     ...Biblioteca OpenSSL (versão OpenSSL 1.1.1a 20 de novembro de 2018) inicializada
+     ...
+     ...Em zbx_tls_connect(): psk_identity:"PSK teste remetente"
+     ...zbx_psk_client_cb() solicitou a identidade PSK "PSK teste remetente"
+     ...Fim do erro zbx_tls_connect():FAIL: 'Erro de E/S SSL_connect(): [0x00000000] A operação foi concluída com êxito.'
+     ...send value error: TCP bem-sucedido, não é possível estabelecer TLS para [[192.168.1.2]:10051]: SSL_connect() Erro de E/S: [0x00000000] A operação foi concluída com êxito.</target>
+      </trans-unit>
+      <trans-unit id="2cb90759" xml:space="preserve">
+        <source>##### In accepting-side log:
+
+    ...failed to accept an incoming connection: from 127.0.0.1: support for TLS was not compiled in</source>
+        <target>##### No log do lado da aceitação:
+
+     ... falhou ao aceitar uma conexão de entrada: de 127.0.0.1: suporte para TLS não foi compilado em</target>
+      </trans-unit>
+      <trans-unit id="aa226719" xml:space="preserve">
+        <source>#### One side connects with PSK but other side uses LibreSSL or has been compiled without encryption support
+
+LibreSSL does not support PSK.
+
+In connecting-side log:
+
+    ...TCP successful, cannot establish TLS to [[192.168.1.2]:10050]: SSL_connect() I/O error: [0] Success
+
+In accepting-side log:
+
+    ...failed to accept an incoming connection: from 192.168.1.2: support for PSK was not compiled in
+
+In Zabbix frontend:
+
+    Get value from agent failed: TCP successful, cannot establish TLS to [[192.168.1.2]:10050]: SSL_connect() I/O error: [0] Success</source>
+        <target>#### Um lado se conecta ao PSK, mas o outro lado usa LibreSSL ou foi compilado sem suporte de criptografia
+
+LibreSSL não suporta PSK.
+
+No log do lado da conexão:
+
+     ...TCP bem-sucedido, não é possível estabelecer TLS para [[192.168.1.2]:10050]: SSL_connect() Erro de E/S: [0] Sucesso
+
+No log do lado da aceitação:
+
+     ...falha ao aceitar uma conexão de entrada: de 192.168.1.2: suporte para PSK não foi compilado em
+
+Na interface do Zabbix:
+
+     Falha ao obter valor do agente: TCP bem-sucedido, não é possível estabelecer TLS para [[192.168.1.2]:10050]: SSL_connect() Erro de E/S: [0] Sucesso</target>
+      </trans-unit>
+      <trans-unit id="c03da918" xml:space="preserve">
+        <source>#### One side connects with PSK but other side uses OpenSSL with PSK support disabled
+
+In connecting-side log:
+
+    ...TCP successful, cannot establish TLS to [[192.168.1.2]:10050]: SSL_connect() set result code to SSL_ERROR_SSL: file ../ssl/record/rec_layer_s3.c line 1536: error:14094410:SSL routines:ssl3_read_bytes:sslv3 alert handshake failure: SSL alert number 40: TLS read fatal alert "handshake failure"
+
+In accepting-side log:
+
+    ...failed to accept an incoming connection: from 192.168.1.2: TLS handshake set result code to 1: file ssl/statem/statem_srvr.c line 1422: error:1417A0C1:SSL routines:tls_post_process_client_hello:no shared cipher: TLS write fatal alert "handshake failure"</source>
+        <target>#### Um lado se conecta ao PSK, mas o outro lado usa OpenSSL com suporte a PSK desativado
+
+No log do lado da conexão:
+
+     ...TCP bem-sucedido, não é possível estabelecer TLS para [[192.168.1.2]:10050]: SSL_connect() definir código de resultado para SSL_ERROR_SSL: arquivo ../ssl/record/rec_layer_s3.c linha 1536: erro:14094410:Rotinas SSL: ssl3_read_bytes:sslv3 alert handshake failure: SSL alert number 40: TLS read fatal alert "handshake failure"
+
+No log do lado da aceitação:
+
+     ...falha ao aceitar uma conexão de entrada: de 192.168.1.2: código de resultado do conjunto de handshake TLS para 1: arquivo ssl/statem/statem_srvr.c linha 1422: erro:1417A0C1:SSL rotinas:tls_post_process_client_hello:no shared cipher: TLS write fatal alerta "falha no handshake"</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

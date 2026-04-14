@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/cookies.md">
+    <body>
+      <trans-unit id="faf2deb0" xml:space="preserve">
+        <source># 10 Cookies used by Zabbix</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/cookies.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="50a6addc" xml:space="preserve">
+        <source>#### Overview
+
+This page provides a list of cookies used by Zabbix.
+
+|Name|Description|Values|Expires/Max-Age|HttpOnly^[1](#footnotes)^|Secure^[2](#footnotes)^|
+|--|------|--|------|--|--|
+|ZBX\_SESSION\_NAME|Zabbix frontend session data, stored as JSON encoded by Base64| |Session (expires when the browsing session ends)|\+|\+ (only if HTTPS is enabled on a web server)|
+|tab|Active tab number; this cookie is only used on pages with multiple tabs (e.g. *Host*, *Trigger* or *Action* configuration page) and is created, when a user navigates from a primary tab to another tab (such as *Tags* or *Dependencies* tab).&lt;br&gt;&lt;br&gt;0 is used for the primary tab.|Example: 1|Session (expires when the browsing session ends)|\-|\-|
+|browserwarning\_ignore|Whether a warning about using an outdated browser should be ignored.|yes|Session (expires when the browsing session ends)|\-|\-|
+|system-message-ok|A message to show as soon as page is reloaded.|Plain text message|Session (expires when the browsing session ends) or as soon as page is reloaded|\+|\-|
+|system-message-error|An error message to show as soon as page is reloaded.|Plain text message|Session (expires when the browsing session ends) or as soon as page is reloaded|\+|\-|
+
+::: noteclassic
+ Forcing 'HttpOnly' flag on Zabbix cookies by a webserver
+directive is not supported. 
+:::
+
+#### Footnotes
+
+^**1**^ When `HttpOnly` is 'true' the cookie will be made accessible only
+    through the HTTP protocol. This means that the cookie won't be
+    accessible by scripting languages, such as JavaScript. This setting
+    can effectively help to reduce identity theft through XSS attacks
+    (although it is not supported by all browsers).
+
+^**2**^ `Secure` indicates that the cookie should only be transmitted over
+    a secure HTTPS connection from the client. When set to 'true', the
+    cookie will only be set if a secure connection exists.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/cookies.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

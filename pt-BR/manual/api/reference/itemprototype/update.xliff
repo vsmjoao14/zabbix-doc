@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/itemprototype/update.md">
+    <body>
+      <trans-unit id="cc00d3db" xml:space="preserve">
+        <source># itemprototype.update</source>
+        <target># itemprototype.update</target>
+      </trans-unit>
+      <trans-unit id="63442cbb" xml:space="preserve">
+        <source>### Description
+
+`object itemprototype.update(object/array itemPrototypes)`
+
+This method allows to update existing item prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object itemprototype.update(object/array itemPrototypes)`
+
+Este método permite atualizar protótipos de item existentes.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="16fcb884" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Item prototype properties to be updated.
+
+The `itemid` property must be defined for each item prototype, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+Additionally to the [standard item prototype
+properties](object#item-prototype), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|preprocessing|array|[Item prototype preprocessing](/manual/api/reference/itemprototype/object#item-prototype-preprocessing) options to replace the current preprocessing options.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *read-only* for inherited objects|
+|tags|array|[Item prototype tags](/manual/api/reference/itemprototype/object#item-prototype-tag).|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do protótipo de item a serem atualizadas.
+
+A propriedade `itemid` deve ser definida para cada protótipo de item, todas as outras
+propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas
+as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do protótipo de item](object#item-prototype), o método aceita os seguintes
+parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|preprocessing|array|Opções de [pré-processamento do protótipo de item](/manual/api/reference/itemprototype/object#item-prototype-preprocessing) para substituir as opções de pré-processamento atuais.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *somente leitura* para objetos herdados|
+|tags|array|[Tags do protótipo de item](/manual/api/reference/itemprototype/object#item-prototype-tag).|</target>
+      </trans-unit>
+      <trans-unit id="f7f1feb9" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated item
+prototypes under the `itemids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos protótipos de 
+itens atualizados na propriedade `itemids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="48cea947" xml:space="preserve">
+        <source>#### Changing the interface of an item prototype
+
+Change the host interface that will be used by discovered items.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "27428",
+        "interfaceid": "132"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "27428"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando a interface de um protótipo de item
+
+Altere a interface do host que será usada pelos itens descobertos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "27428",
+        "interfaceid": "132"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "27428"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e1d8fc73" xml:space="preserve">
+        <source>#### Update dependent item prototype
+
+Update Dependent item prototype with new Master item prototype ID. Only
+dependencies on same host (template/discovery rule) are allowed,
+therefore Master and Dependent item should have same hostid and ruleid.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "master_itemid": "25570",
+        "itemid": "189030"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "189030"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualizar protótipo de item dependente
+
+Atualiza o protótipo de item dependente com um novo ID de protótipo de item mestre. Apenas dependências no mesmo host (template/regra de descoberta) são permitidas, portanto, o item mestre e o item dependente devem ter o mesmo hostid e ruleid.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "master_itemid": "25570",
+        "itemid": "189030"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "189030"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="d7fe7206" xml:space="preserve">
+        <source>#### Update HTTP agent item prototype
+
+Change query fields and remove all custom headers.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid":"28305",
+        "query_fields": [
+            {
+                "name": "random",
+                "value": "qwertyuiopasdfghjklzxcvbnm"
+            }
+        ],
+        "headers": []
+    }
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "28305"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualizar protótipo de item de agente HTTP
+
+Altere os campos de consulta e remova todos os cabeçalhos personalizados.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid":"28305",
+        "query_fields": [
+            {
+                "name": "random",
+                "value": "qwertyuiopasdfghjklzxcvbnm"
+            }
+        ],
+        "headers": []
+    }
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "28305"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e5fc44e0" xml:space="preserve">
+        <source>#### Updating item preprocessing options
+
+Update an item prototype with item preprocessing rule "Custom multiplier".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "44211",
+        "preprocessing": [
+            {
+                "type": 1,
+                "params": "4",
+                "error_handler": 2,
+                "error_handler_params": "5"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "44211"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualizando opções de pré-processamento de item
+
+Atualize um protótipo de item com a regra de pré-processamento de item "Multiplicador personalizado".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "44211",
+        "preprocessing": [
+            {
+                "type": 1,
+                "params": "4",
+                "error_handler": 2,
+                "error_handler_params": "5"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "44211"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="15ba4525" xml:space="preserve">
+        <source>#### Updating a script item prototype
+
+Update a script item prototype with a different script and remove
+unnecessary parameters that were used by previous script.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "23865",
+        "parameters": [],
+        "script": "Zabbix.log(3, 'Log test');\nreturn 1;"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "23865"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualizando um protótipo de item de script
+
+Atualize um protótipo de item de script com um script diferente e remova
+parâmetros desnecessários que foram usados pelo script anterior.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.update",
+    "params": {
+        "itemid": "23865",
+        "parameters": [],
+        "script": "Zabbix.log(3, 'Log test');\nreturn 1;"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemids": [
+            "23865"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="bc6956c2" xml:space="preserve">
+        <source>### Source
+
+CItemPrototype::update() in
+*ui/include/classes/api/services/CItemPrototype.php*.</source>
+        <target>### Fonte
+
+CItemPrototype::update() in
+*ui/include/classes/api/services/CItemPrototype.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

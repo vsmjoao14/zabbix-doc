@@ -1,0 +1,389 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graph/get.md">
+    <body>
+      <trans-unit id="cdc53a5f" xml:space="preserve">
+        <source># graph.get</source>
+        <target>## graph.get</target>
+      </trans-unit>
+      <trans-unit id="d2f8406d" xml:space="preserve">
+        <source>### Description
+
+`integer/array graph.get(object parameters)`
+
+The method allows to retrieve graphs according to the given parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array graph.get(object parameters)`
+
+O método permite recuperar gráficos de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="5b1c5b22" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|graphids|ID/array|Return only graphs with the given IDs.|
+|groupids|ID/array|Return only graphs that belong to hosts or templates in the given host groups or template groups.|
+|templateids|ID/array|Return only graph that belong to the given templates.|
+|hostids|ID/array|Return only graphs that belong to the given hosts.|
+|itemids|ID/array|Return only graphs that contain the given items.|
+|templated|boolean|If set to `true` return only graphs that belong to templates.|
+|inherited|boolean|If set to `true` return only graphs inherited from a template.|
+|expandName|flag|Expand macros in the graph name.|
+|selectHostGroups|query|Return a [`hostgroups`](/manual/api/reference/hostgroup/object) property with the host groups that the graph belongs to.|
+|selectTemplateGroups|query|Return a [`templategroups`](/manual/api/reference/templategroup/object) property with the template groups that the graph belongs to.|
+|selectTemplates|query|Return a [`templates`](/manual/api/reference/template/object) property with the templates that the graph belongs to.|
+|selectHosts|query|Return a [`hosts`](/manual/api/reference/host/object) property with the hosts that the graph belongs to.|
+|selectItems|query|Return an [`items`](/manual/api/reference/item/object) property with the items used in the graph.|
+|selectGraphDiscovery|query|Return a `graphDiscovery` property with the graph discovery object. The graph discovery objects links the graph to a graph prototype from which it was created.&lt;br&gt;&lt;br&gt;It has the following properties:&lt;br&gt;`graphid` - `(ID)` ID of the graph;&lt;br&gt;`parent_graphid` - `(ID)` ID of the graph prototype from which the graph has been created;&lt;br&gt;`lastcheck` - `(timestamp)` time when the graph was last discovered;&lt;br&gt;`status` - `(int)` graph discovery status:&lt;br&gt;0 - *(default)* graph is discovered,&lt;br&gt;1 - graph is not discovered anymore;&lt;br&gt;`ts_delete` - `(timestamp)` time when a graph that is no longer discovered will be deleted.|
+|selectGraphItems|query|Return a [`gitems`](/manual/api/reference/graphitem/object) property with the items used in the graph.|
+|selectDiscoveryRule|query|Return a [`discoveryRule`](/manual/api/reference/drule/object) property with the low-level discovery rule that created the graph.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Does not support properties of `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Supports additional properties:&lt;br&gt;`host` - technical name of the host that the graph belongs to;&lt;br&gt;`hostid` - ID of the host that the graph belongs to.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `graphid`, `name`, `graphtype`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(deprecated)|query|This parameter is deprecated, please use `selectHostGroups` or `selectTemplateGroups` instead.&lt;br&gt;Return a `groups` property with the host groups and template groups that the graph belongs to.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|graphids|ID/array|Retorna apenas gráficos com os IDs fornecidos.|
+|groupids|ID/array|Retorna apenas gráficos que pertencem a hosts ou templates nos grupos de hosts ou grupos de templates fornecidos.|
+|templateids|ID/array|Retorna apenas gráficos que pertencem aos templates fornecidos.|
+|hostids|ID/array|Retorna apenas gráficos que pertencem aos hosts fornecidos.|
+|itemids|ID/array|Retorna apenas gráficos que contêm os items fornecidos.|
+|templated|boolean|Se definido como `true`, retorna apenas gráficos que pertencem a templates.|
+|inherited|boolean|Se definido como `true`, retorna apenas gráficos herdados de um template.|
+|expandName|flag|Expande macros no nome do gráfico.|
+|selectHostGroups|query|Retorna uma propriedade [`hostgroups`](/manual/api/reference/hostgroup/object) com os grupos de hosts aos quais o gráfico pertence.|
+|selectTemplateGroups|query|Retorna uma propriedade [`templategroups`](/manual/api/reference/templategroup/object) com os grupos de templates aos quais o gráfico pertence.|
+|selectTemplates|query|Retorna uma propriedade [`templates`](/manual/api/reference/template/object) com os templates aos quais o gráfico pertence.|
+|selectHosts|query|Retorna uma propriedade [`hosts`](/manual/api/reference/host/object) com os hosts aos quais o gráfico pertence.|
+|selectItems|query|Retorna uma propriedade [`items`](/manual/api/reference/item/object) com os items usados no gráfico.|
+|selectGraphDiscovery|query|Retorna uma propriedade `graphDiscovery` com o objeto de descoberta de gráfico. O objeto de descoberta de gráfico vincula o gráfico a um protótipo de gráfico a partir do qual ele foi criado.&lt;br&gt;&lt;br&gt;Possui as seguintes propriedades:&lt;br&gt;`graphid` - `(ID)` ID do gráfico;&lt;br&gt;`parent_graphid` - `(ID)` ID do protótipo de gráfico a partir do qual o gráfico foi criado;&lt;br&gt;`lastcheck` - `(timestamp)` hora em que o gráfico foi descoberto pela última vez;&lt;br&gt;`status` - `(int)` status da descoberta do gráfico:&lt;br&gt;0 - *(padrão)* gráfico descoberto,&lt;br&gt;1 - gráfico não é mais descoberto;&lt;br&gt;`ts_delete` - `(timestamp)` hora em que um gráfico que não é mais descoberto será excluído.|
+|selectGraphItems|query|Retorna uma propriedade [`gitems`](/manual/api/reference/graphitem/object) com os items usados no gráfico.|
+|selectDiscoveryRule|query|Retorna uma propriedade [`discoveryRule`](/manual/api/reference/drule/object) com a regra de descoberta de baixo nível que criou o gráfico.|
+|filter|object|Retorna apenas os resultados que correspondem exatamente ao filtro fornecido.&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades e os valores são um único valor ou um array de valores para comparar.&lt;br&gt;&lt;br&gt;Não suporta propriedades do tipo de dado `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Suporta propriedades adicionais:&lt;br&gt;`host` - nome técnico do host ao qual o gráfico pertence;&lt;br&gt;`hostid` - ID do host ao qual o gráfico pertence.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `graphid`, `name`, `graphtype`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(obsoleto)|query|Este parâmetro está obsoleto, use `selectHostGroups` ou `selectTemplateGroups` em seu lugar.&lt;br&gt;Retorna uma propriedade `groups` com os grupos de hosts e grupos de templates aos quais o gráfico pertence.|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="e7fae381" xml:space="preserve">
+        <source>#### Retrieving graphs from hosts
+
+Retrieve all graphs from host "10107" and sort them by name.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.get",
+    "params": {
+        "output": "extend",
+        "hostids": 10107,
+        "sortfield": "name"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "graphid": "612",
+            "name": "CPU jumps",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "439",
+            "show_work_period": "1",
+            "show_triggers": "1",
+            "graphtype": "0",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "0",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "613",
+            "name": "CPU load",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "433",
+            "show_work_period": "1",
+            "show_triggers": "1",
+            "graphtype": "0",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "1",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "614",
+            "name": "CPU utilization",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "387",
+            "show_work_period": "1",
+            "show_triggers": "0",
+            "graphtype": "1",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "1",
+            "ymax_type": "1",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "645",
+            "name": "Disk space usage /",
+            "width": "600",
+            "height": "340",
+            "yaxismin": "0",
+            "yaxismax": "0",
+            "templateid": "0",
+            "show_work_period": "0",
+            "show_triggers": "0",
+            "graphtype": "2",
+            "show_legend": "1",
+            "show_3d": "1",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "0",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "4"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando gráficos de hosts
+
+Recupere todos os gráficos do host "10107" e classifique-os por nome.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.get",
+    "params": {
+        "output": "extend",
+        "hostids": 10107,
+        "sortfield": "name"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "graphid": "612",
+            "name": "CPU jumps",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "439",
+            "show_work_period": "1",
+            "show_triggers": "1",
+            "graphtype": "0",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "0",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "613",
+            "name": "CPU load",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "433",
+            "show_work_period": "1",
+            "show_triggers": "1",
+            "graphtype": "0",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "1",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "614",
+            "name": "CPU utilization",
+            "width": "900",
+            "height": "200",
+            "yaxismin": "0",
+            "yaxismax": "100",
+            "templateid": "387",
+            "show_work_period": "1",
+            "show_triggers": "0",
+            "graphtype": "1",
+            "show_legend": "1",
+            "show_3d": "0",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "1",
+            "ymax_type": "1",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "0"
+        },
+        {
+            "graphid": "645",
+            "name": "Disk space usage /",
+            "width": "600",
+            "height": "340",
+            "yaxismin": "0",
+            "yaxismax": "0",
+            "templateid": "0",
+            "show_work_period": "0",
+            "show_triggers": "0",
+            "graphtype": "2",
+            "show_legend": "1",
+            "show_3d": "1",
+            "percent_left": "0",
+            "percent_right": "0",
+            "ymin_type": "0",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "flags": "4"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e4f96e80" xml:space="preserve">
+        <source>### See also
+
+-   [Discovery
+    rule](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Graph item](/manual/api/reference/graphitem/object#graph-item)
+-   [Item](/manual/api/reference/item/object#item)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Host group](/manual/api/reference/hostgroup/object#host-group)
+-   [Template](/manual/api/reference/template/object#template)
+-   [Template group](/manual/api/reference/templategroup/object#template-group)</source>
+        <target>### Veja também
+
+-   [Regra de descoberta](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Item do gráfico](/manual/api/reference/graphitem/object#graph-item)
+-   [Item](/manual/api/reference/item/object#item)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Grupo de hosts](/manual/api/reference/hostgroup/object#host-group)
+-   [Template](/manual/api/reference/template/object#template)
+-   [Grupo de templates](/manual/api/reference/templategroup/object#template-group)</target>
+      </trans-unit>
+      <trans-unit id="6f7b2d0a" xml:space="preserve">
+        <source>### Source
+
+CGraph::get() in *ui/include/classes/api/services/CGraph.php*.</source>
+        <target>### Fonte
+
+CGraph::get() em *ui/include/classes/api/services/CGraph.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

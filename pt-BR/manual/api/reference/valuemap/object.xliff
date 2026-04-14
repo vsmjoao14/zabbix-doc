@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/valuemap/object.md">
+    <body>
+      <trans-unit id="41154bde" xml:space="preserve">
+        <source># Value map object
+
+The following objects are directly related to the `valuemap` API.</source>
+        <target># Objeto de mapa de valores
+
+Os seguintes objetos estão diretamente relacionados à API `valuemap`.</target>
+      </trans-unit>
+      <trans-unit id="65471f47" xml:space="preserve">
+        <source>### Value map
+
+The value map object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|valuemapid|ID|ID of the value map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|hostid|ID|ID of the host or template that the value map belongs to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*&lt;br&gt;- *required* for create operations|
+|name|string|Name of the value map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|mappings|array|Value mappings for current value map. The mapping object is [described in detail below](object#value-mappings).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|uuid|string|Universal unique identifier, used for linking imported value maps to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the value map belongs to a template|</source>
+        <target>### Mapa de valores
+
+O objeto mapa de valores possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|valuemapid|ID|ID do mapa de valores.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|hostid|ID|ID do host ou template ao qual o mapa de valores pertence.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome do mapa de valores.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|mappings|array|Mapeamentos de valores para o mapa de valores atual. O objeto de mapeamento é [descrito em detalhes abaixo](object#value-mappings).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|uuid|string|Identificador único universal, usado para vincular mapas de valores importados aos já existentes. Gerado automaticamente, se não for fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se o mapa de valores pertencer a um template|</target>
+      </trans-unit>
+      <trans-unit id="145a9918" xml:space="preserve">
+        <source>#### Value mappings
+
+The value mappings object defines value mappings of the value map. It
+has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|Mapping match type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* mapping will be applied if value is equal;&lt;br&gt;1 - mapping will be applied if value is greater or equal^1^;&lt;br&gt;2 - mapping will be applied if value is less or equal^1^;&lt;br&gt;3 - mapping will be applied if value is in range (ranges are inclusive; multiple ranges, separated by comma character, can be defined)^1^;&lt;br&gt;4 - mapping will be applied if value matches a regular expression^2^;&lt;br&gt;5 - if no matches are found, mapping will not be applied, and the default value will be used.&lt;br&gt;&lt;br&gt;If `type` is set to "0", "1", "2", "3", "4", then `value` cannot be empty.&lt;br&gt;&lt;br&gt;If `type` is set to "5", then `value` must be empty.|
+|value|string|Original value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "1", "2", "3", "4"&lt;br&gt;- *supported* if `type` is set to "5"|
+|newvalue|string|Value to which the original value is mapped to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+
+^1^ supported only for items having value type "numeric unsigned", "numeric float".&lt;br&gt;
+^2^ supported only for items having value type "character".&lt;br&gt;</source>
+        <target>#### Mapeamentos de valores
+
+O objeto de mapeamentos de valores define os mapeamentos de valores do mapa de valores. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|Tipo de correspondência do mapeamento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* o mapeamento será aplicado se o valor for igual;&lt;br&gt;1 - o mapeamento será aplicado se o valor for maior ou igual^1^;&lt;br&gt;2 - o mapeamento será aplicado se o valor for menor ou igual^1^;&lt;br&gt;3 - o mapeamento será aplicado se o valor estiver em um intervalo (os intervalos são inclusivos; vários intervalos, separados por vírgula, podem ser definidos)^1^;&lt;br&gt;4 - o mapeamento será aplicado se o valor corresponder a uma expressão regular^2^;&lt;br&gt;5 - se nenhuma correspondência for encontrada, o mapeamento não será aplicado e o valor padrão será usado.&lt;br&gt;&lt;br&gt;Se `type` for definido como "0", "1", "2", "3", "4", então `value` não pode estar vazio.&lt;br&gt;&lt;br&gt;Se `type` for definido como "5", então `value` deve estar vazio.|
+|value|string|Valor original.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "1", "2", "3", "4"&lt;br&gt;- *suportado* se `type` for definido como "5"|
+|newvalue|string|Valor para o qual o valor original é mapeado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+
+^1^ suportado apenas para items com tipo de valor "numérico sem sinal", "numérico flutuante".&lt;br&gt;
+^2^ suportado apenas para items com tipo de valor "caractere".&lt;br&gt;</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

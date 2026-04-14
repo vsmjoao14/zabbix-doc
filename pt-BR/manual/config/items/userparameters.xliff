@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/userparameters.md">
+    <body>
+      <trans-unit id="70a6015a" xml:space="preserve">
+        <source># 5 User parameters</source>
+        <target># 5 Parâmetros do usuário</target>
+      </trans-unit>
+      <trans-unit id="9a4b2756" xml:space="preserve">
+        <source>#### Overview
+
+Sometimes you may want to run an agent check that does not come
+predefined with Zabbix. This is where user parameters come to help.
+
+You may write a command that retrieves the data you need and include it
+in the user parameter in the [agent configuration
+file](/manual/appendix/config/zabbix_agentd) ('UserParameter'
+configuration parameter).
+
+A user parameter has the following syntax:
+
+    UserParameter=&lt;key&gt;,&lt;command&gt;
+
+As you can see, a user parameter also contains a key. The key will be
+necessary when configuring an item. Enter a key of your choice that will
+be easy to reference (it must be unique within a host).
+
+Restart the agent or use the agent [runtime
+control](/manual/concepts/agent#runtime_control) option to pick up the
+new parameter, e. g.:
+
+    zabbix_agentd -R userparameter_reload
+
+Then, when [configuring an item](/manual/config/items/item), enter the key to reference the
+command from the user parameter you want executed.
+
+User parameters are commands executed by Zabbix agent.
+Note that up to 16MB of data can be returned before [item value preprocessing](/manual/config/items/preprocessing) steps.
+
+**/bin/sh** is used as a command line interpreter under UNIX operating systems.
+User parameters obey the agent check timeout; if timeout is reached the forked user parameter process is terminated.
+
+See also:
+
+-   [Step-by-step
+    tutorial](/manual/config/items/userparameters/extending_agent) on
+    making use of user parameters
+-   [Command execution](/manual/appendix/command_execution)</source>
+        <target>#### Visão geral
+
+Às vezes, você pode querer executar uma verificação de agent que não vem
+predefinida no Zabbix. É aí que os parâmetros de usuário ajudam.
+
+Você pode escrever um comando que recupere os dados necessários e incluí-lo
+no parâmetro de usuário no [arquivo de configuração do
+agent](/manual/appendix/config/zabbix_agentd) (parâmetro de configuração 'UserParameter').
+
+Um parâmetro de usuário tem a seguinte sintaxe:
+
+    UserParameter=&lt;chave&gt;,&lt;comando&gt;
+
+Como você pode ver, um parâmetro de usuário também contém uma chave. A chave será
+necessária ao configurar um item. Digite uma chave de sua escolha que seja
+fácil de referenciar (deve ser única dentro de um host).
+
+Reinicie o agent ou use a opção de [controle em tempo de execução do
+agent](/manual/concepts/agent#runtime_control) para carregar o novo parâmetro, por exemplo:
+
+    zabbix_agentd -R userparameter_reload
+
+Em seguida, ao [configurar um item](/manual/config/items/item), insira a chave para referenciar o
+comando do parâmetro de usuário que você deseja executar.
+
+Os parâmetros de usuário são comandos executados pelo agent do Zabbix.
+Observe que até 16MB de dados podem ser retornados antes das etapas de [pré-processamento do valor do item](/manual/config/items/preprocessing).
+
+**/bin/sh** é usado como interpretador de linha de comando em sistemas operacionais UNIX.
+Os parâmetros de usuário obedecem ao tempo limite de verificação do agent; se o tempo limite for atingido, o processo do parâmetro de usuário bifurcado será encerrado.
+
+Veja também:
+
+-   [Tutorial passo a passo](/manual/config/items/userparameters/extending_agent) sobre
+    como usar parâmetros de usuário
+-   [Execução de comandos](/manual/appendix/command_execution)</target>
+      </trans-unit>
+      <trans-unit id="53dfad45" xml:space="preserve">
+        <source>##### Examples of simple user parameters
+
+A simple command:
+
+    UserParameter=ping,echo 1
+
+The agent will always return '1' for an item with 'ping' key.
+
+A more complex example:
+
+    UserParameter=mysql.ping,mysqladmin -uroot ping | grep -c alive
+
+The agent will return '1', if MySQL server is alive, '0' - otherwise.</source>
+        <target>##### Exemplos de parâmetros de usuário simples
+
+Um comando simples:
+
+     UserParameter=ping,echo 1
+
+O agente sempre retornará '1' para um item com a chave 'ping'.
+
+Um exemplo mais complexo:
+
+     UserParameter=mysql.ping,mysqladmin -uroot ping | grep -c vivo
+
+O agente retornará '1', se o servidor MySQL estiver ativo, '0' - caso contrário.</target>
+      </trans-unit>
+      <trans-unit id="e619711f" xml:space="preserve">
+        <source>#### Flexible user parameters
+
+Flexible user parameters accept parameters with the key. This way a
+flexible user parameter can be the basis for creating several items.
+
+Flexible user parameters have the following syntax:
+
+    UserParameter=key[*],command
+
+|Parameter|Description|
+|--|--------|
+|**Key**|Unique item key. The \[\*\] defines that this key accepts parameters within the brackets.&lt;br&gt;Parameters are given when configuring the item.|
+|**Command**|Command to be executed to evaluate value of the key.&lt;br&gt;*For flexible user parameters only*:&lt;br&gt;You may use positional references $1…$9 in the command to refer to the respective parameter in the item key.&lt;br&gt;Zabbix parses the parameters enclosed in \[ \] of the item key and substitutes $1,...,$9 in the command accordingly.&lt;br&gt;$0 will be substituted by the original command (prior to expansion of $0,...,$9) to be run.&lt;br&gt;Positional references are interpreted regardless of whether they are enclosed between double (") or single (') quotes.&lt;br&gt;To use positional references unaltered, specify a double dollar sign - for example, awk '{print $$2}'. In this case `$$2` will actually turn into `$2` when executing the command.|
+
+::: noteimportant
+Positional references with the $ sign are searched
+for and replaced by Zabbix agent only for flexible user parameters. For
+simple user parameters, such reference processing is skipped and,
+therefore, any $ sign quoting is not necessary.
+:::
+
+::: noteimportant
+Certain characters are not allowed in user parameters by default.
+For the complete list of characters, see [UnsafeUserParameters](/manual/appendix/config/zabbix_agentd#unsafeuserparameters).
+:::</source>
+        <target>#### Parâmetros de usuário flexíveis
+
+Parâmetros de usuário flexíveis aceitam parâmetros com a chave. Desta forma, um parâmetro de usuário flexível pode ser a base para criar vários items.
+
+Parâmetros de usuário flexíveis têm a seguinte sintaxe:
+
+    UserParameter=key[*],command
+
+|Parâmetro|Descrição|
+|--|--------|
+|**Key**|Chave de item única. O \[\*\] define que esta chave aceita parâmetros dentro dos colchetes.&lt;br&gt;Os parâmetros são fornecidos ao configurar o item.|
+|**Command**|Comando a ser executado para avaliar o valor da chave.&lt;br&gt;*Apenas para parâmetros de usuário flexíveis*:&lt;br&gt;Você pode usar referências posicionais $1…$9 no comando para se referir ao respectivo parâmetro na chave do item.&lt;br&gt;O Zabbix analisa os parâmetros entre \[ \] da chave do item e substitui $1,...,$9 no comando de acordo.&lt;br&gt;$0 será substituído pelo comando original (antes da expansão de $0,...,$9) a ser executado.&lt;br&gt;Referências posicionais são interpretadas independentemente de estarem entre aspas duplas (") ou simples (').&lt;br&gt;Para usar referências posicionais sem alteração, especifique um cifrão duplo - por exemplo, awk '{print $$2}'. Neste caso, `$$2` será convertido em `$2` ao executar o comando.|
+
+::: noteimportant
+Referências posicionais com o sinal $ são procuradas
+e substituídas pelo agent Zabbix apenas para parâmetros de usuário flexíveis. Para
+parâmetros de usuário simples, esse processamento de referência é ignorado e,
+portanto, qualquer citação do sinal $ não é necessária.
+:::
+
+::: noteimportant
+Certos caracteres não são permitidos em parâmetros de usuário por padrão.
+Para a lista completa de caracteres, consulte [UnsafeUserParameters](/manual/appendix/config/zabbix_agentd#unsafeuserparameters).
+:::</target>
+      </trans-unit>
+      <trans-unit id="5c6e8e3c" xml:space="preserve">
+        <source>##### Example 1
+
+Something very simple:
+
+    UserParameter=ping[*],echo $1
+
+We may define unlimited number of items for monitoring all having format
+ping\[something\].
+
+-   ping\[0\] - will always return '0'
+-   ping\[aaa\] - will always return 'aaa'</source>
+        <target>##### Exemplo 1
+
+Algo muito simples:
+
+     UserParameter=ping[*],echo $1
+
+Podemos definir um número ilimitado de itens para monitoramento, todos com formato
+ping\[algo\].
+
+- ping\[0\] - sempre retornará '0'
+- ping\[aaa\] - sempre retornará 'aaa'</target>
+      </trans-unit>
+      <trans-unit id="db2a6e16" xml:space="preserve">
+        <source>##### Example 2
+
+Let's add more sense!
+
+    UserParameter=mysql.ping[*],mysqladmin -u$1 -p$2 ping | grep -c alive
+
+This parameter can be used for monitoring availability of MySQL
+database. We can pass user name and password:
+
+    mysql.ping[zabbix,our_password]</source>
+        <target>##### Exemplo 2
+
+Vamos adicionar mais sentido!
+
+     UserParameter=mysql.ping[*],mysqladmin -u$1 -p$2 ping | grep -c vivo
+
+Este parâmetro pode ser usado para monitorar a disponibilidade do MySQL
+base de dados. Podemos passar nome de usuário e senha:
+
+     mysql.ping[zabbix,our_password]</target>
+      </trans-unit>
+      <trans-unit id="dd3ac3fa" xml:space="preserve">
+        <source>##### Example 3
+
+How many lines matching a regular expression in a file?
+
+    UserParameter=wc[*],grep -c "$2" $1
+
+This parameter can be used to calculate number of lines in a file.
+
+    wc[/etc/passwd,root]
+    wc[/etc/services,zabbix]</source>
+        <target>##### Exemplo 3
+
+Quantas linhas correspondem a uma expressão regular em um arquivo?
+
+     UserParameter=wc[*],grep -c "$2" $1
+
+Este parâmetro pode ser usado para calcular o número de linhas em um arquivo.
+
+     wc[/etc/passwd,root]
+     wc[/etc/services,zabbix]</target>
+      </trans-unit>
+      <trans-unit id="a5d86054" xml:space="preserve">
+        <source>#### Command result
+
+The return value of the command is a standard output together with a standard error produced by the command.
+
+::: noteimportant
+An item that returns text (character, log, or text type of information) will not become unsupported in case of a standard error output.
+:::
+
+The return value is limited to 16MB (including trailing whitespace that is truncated); [database limits](/manual/config/items/item#text-data-limits) also apply.
+
+User parameters that return text (character, log, or text type of information) can also return a whitespace.
+In case of an invalid result, the item will become unsupported.</source>
+        <target>#### Resultado do comando
+
+O valor de retorno do comando é uma saída padrão juntamente com um erro padrão produzido pelo comando.
+
+::: noteimportant
+Um item que retorna texto (caractere, log ou tipo de informação de texto) não ficará não suportado em caso de uma saída de erro padrão.
+:::
+
+O valor de retorno é limitado a 16MB (incluindo espaços em branco à direita que são truncados); [limites do banco de dados](/manual/config/items/item#text-data-limits) também se aplicam.
+
+Parâmetros de usuário que retornam texto (caractere, log ou tipo de informação de texto) também podem retornar um espaço em branco.
+Em caso de resultado inválido, o item ficará não suportado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

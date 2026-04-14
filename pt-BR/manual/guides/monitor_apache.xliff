@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_apache.md">
+    <body>
+      <trans-unit id="ecf9c397" xml:space="preserve">
+        <source>
+# 3 Monitor Apache via HTTP</source>
+        <target># 3 Monitorar o Apache via HTTP</target>
+      </trans-unit>
+      <trans-unit id="10fb7eeb" xml:space="preserve">
+        <source>
+## Introduction
+
+This page shows a quick and simple way to start monitoring an Apache web server without installing any 
+additional software.</source>
+        <target>## Introdução
+
+Esta página mostra uma maneira rápida e simples de começar a monitorar um servidor web Apache sem instalar nenhum software adicional.</target>
+      </trans-unit>
+      <trans-unit id="faa6dcc9" xml:space="preserve">
+        <source>
+**Who this guide is for**
+
+This guide is designed for new Zabbix users and contains the minimum set of steps required to enable basic monitoring 
+of your Apache installation. If you are looking for deep customization options or require more advanced configuration, 
+see [Configuration](/manual/config) section of Zabbix manual.  </source>
+        <target>**Para quem é este guia**
+
+Este guia foi desenvolvido para novos usuários do Zabbix e contém o conjunto mínimo de etapas necessárias para habilitar o monitoramento básico da sua instalação do Apache. Se você procura opções de personalização avançadas ou precisa de uma configuração mais detalhada, consulte a seção [Configuração](/manual/config) do manual do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="3b4f784a" xml:space="preserve">
+        <source>
+**Prerequisites**
+
+Before proceeding with this installation guide, you must [download and install](https://www.zabbix.com/download) Zabbix 
+server and Zabbix frontend according to instructions for your OS.  </source>
+        <target>**Pré-requisitos**
+
+Antes de prosseguir com este guia de instalação, você deve [baixar e instalar](https://www.zabbix.com/download) o Zabbix 
+server e o Zabbix frontend de acordo com as instruções para o seu sistema operacional.</target>
+      </trans-unit>
+      <trans-unit id="f10ccc2e" xml:space="preserve">
+        <source>
+## Prepare Apache
+
+1\. Check, which Apache version you are using:
+
+On RHEL-based system, run:
+
+    httpd -v
+
+On Debian/Ubuntu, run:
+
+    apache2 -v
+
+2\. Make sure that the [Status module](https://httpd.apache.org/docs/2.4/mod/mod_status.html) is enabled in your Apache 
+instance. 
+
+On RHEL-based system, run:
+
+    httpd -M | grep status
+    status_module (shared)
+    
+On Debian/Ubuntu, run:
+    
+    apache2ctl -M | grep status
+    status_module (shared)
+
+If you don't see status_module in the list, enable the module 
+by running:
+
+On RHEL-based system, run:
+
+    LoadModule status_module /usr/lib/apache2/modules/mod_status.so
+   
+On Debian/Ubuntu, run:
+
+    sudo /usr/sbin/a2enmod status
+
+3\. Edit Apache configuration file to allow access to status reports from Zabbix server IP. 
+
+On an RHEL-based system: `/etc/httpd/conf.modules.d/status.conf`:
+
+    sudo vi /etc/httpd/conf.modules.d/status.conf
+
+On Debian/Ubuntu:  `/etc/apache2/mods-enabled/status.conf`:
+
+    sudo vi /etc/apache2/mods-enabled/status.conf
+
+Add the following lines to the file (**replace 198.51.100.255** with your Zabbix server IP address):
+
+* For Apache 2.2:
+\
+    &lt;Location /server-status&gt;
+    SetHandler server-status
+
+    Order Deny,Allow
+    Deny from all
+    Allow from 198.51.100.255
+    &lt;/Location&gt;
+
+- For Apache 2.4:
+\
+    &lt;Location "/server-status"&gt;
+    SetHandler server-status
+    Require ip 198.51.100.255
+    &lt;/Location&gt;
+
+4\. Restart Apache
+
+On an RHEL-based system, run:
+
+    sudo systemctl restart httpd
+   
+On Debian/Ubuntu, run:
+
+    sudo systemctl restart apache2 
+
+5\. To check, if everything is configured correctly, run (**replace 198.51.100.255** with your Zabbix server IP address):
+
+    curl 198.51.100.255/server-status
+
+The response should contain Apache web server statistics. </source>
+        <target>## Preparar o Apache
+
+1\. Verifique qual versão do Apache você está usando:
+
+Em sistemas baseados em RHEL, execute:
+
+    httpd -v
+
+No Debian/Ubuntu, execute:
+
+    apache2 -v
+
+2\. Certifique-se de que o [módulo Status](https://httpd.apache.org/docs/2.4/mod/mod_status.html) está habilitado em sua instância do Apache.
+
+Em sistemas baseados em RHEL, execute:
+
+    httpd -M | grep status
+    status_module (shared)
+    
+No Debian/Ubuntu, execute:
+    
+    apache2ctl -M | grep status
+    status_module (shared)
+
+Se você não visualizar o status_module na lista, habilite o módulo executando:
+
+Em sistemas baseados em RHEL, execute:
+
+    LoadModule status_module /usr/lib/apache2/modules/mod_status.so
+   
+No Debian/Ubuntu, execute:
+
+    sudo /usr/sbin/a2enmod status
+
+3\. Edite o arquivo de configuração do Apache para permitir o acesso aos relatórios de status a partir do IP do Zabbix server.
+
+Em sistemas baseados em RHEL: `/etc/httpd/conf.modules.d/status.conf`:
+
+    sudo vi /etc/httpd/conf.modules.d/status.conf
+
+No Debian/Ubuntu:  `/etc/apache2/mods-enabled/status.conf`:
+
+    sudo vi /etc/apache2/mods-enabled/status.conf
+
+Adicione as seguintes linhas ao arquivo (**substitua 198.51.100.255** pelo endereço IP do seu Zabbix server):
+
+* Para Apache 2.2:
+\
+    &lt;Location /server-status&gt;
+    SetHandler server-status
+
+    Order Deny,Allow
+    Deny from all
+    Allow from 198.51.100.255
+    &lt;/Location&gt;
+
+- Para Apache 2.4:
+\
+    &lt;Location "/server-status"&gt;
+    SetHandler server-status
+    Require ip 198.51.100.255
+    &lt;/Location&gt;
+
+4\. Reinicie o Apache
+
+Em sistemas baseados em RHEL, execute:
+
+    sudo systemctl restart httpd
+   
+No Debian/Ubuntu, execute:
+
+    sudo systemctl restart apache2 
+
+5\. Para verificar se tudo está configurado corretamente, execute (**substitua 198.51.100.255** pelo endereço IP do seu Zabbix server):
+
+    curl 198.51.100.255/server-status
+
+A resposta deve conter as estatísticas do servidor web Apache.</target>
+      </trans-unit>
+      <trans-unit id="1c8f60ff" xml:space="preserve">
+        <source>
+## Configure Zabbix for monitoring
+
+1\. Log into Zabbix frontend.
+
+2\. [Create a host](/manual/config/hosts/host) in Zabbix web interface. 
+
+This host will represent your Apache server. 
+
+3\. In the *Interfaces* parameter, add *Agent* interface and specify your Apache instance IP address. 
+**You don't need to install Zabbix agent on the machine**, the interface will only be used for resolving {HOST.CONN} macro. 
+This macro is used in template items to locate Apache instance.  
+
+4\. In the *Templates* parameter, type or select *Apache by HTTP*. 
+
+![](../../../assets/en/manual/guides/apache_host.png)
+
+5\. Switch to the **Macros** tab and select *Inherited and host macros* mode. Check that values of the macros 
+{$APACHE.STATUS.PORT} and {$APACHE.STATUS.SCHEME} suit your installation settings. 
+By default, the port is 80 and the scheme is http. Change macro values if you use different port and/or scheme. 
+
+![](../../../assets/en/manual/guides/apache_host_macros.png){width="600"}</source>
+        <target>## Configure o Zabbix para monitoramento
+
+1\. Faça login no frontend do Zabbix.
+
+2\. [Crie um host](/manual/config/hosts/host) na interface web do Zabbix.
+
+Este host representará seu servidor Apache.
+
+3\. No parâmetro *Interfaces*, adicione a interface *Agent* e especifique o endereço IP da instância do Apache.
+**Você não precisa instalar o agent do Zabbix na máquina**, a interface será usada apenas para resolver a macro {HOST.CONN}.
+Esta macro é usada nos items do template para localizar a instância do Apache.
+
+4\. No parâmetro *Templates*, digite ou selecione *Apache by HTTP*.
+
+![](../../../assets/en/manual/guides/apache_host.png)
+
+5\. Mude para a guia **Macros** e selecione o modo *Macros herdadas e do host*. Verifique se os valores das macros
+{$APACHE.STATUS.PORT} e {$APACHE.STATUS.SCHEME} correspondem às configurações da sua instalação.
+Por padrão, a porta é 80 e o esquema é http. Altere os valores das macros se você usar uma porta e/ou esquema diferente.
+
+![](../../../assets/en/manual/guides/apache_host_macros.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="478d88e2" xml:space="preserve">
+        <source>
+## View collected metrics
+
+Congratulations! At this point, Zabbix is already monitoring your Apache web server. 
+
+To view collected metrics, open the *Monitoring-&gt;Hosts* 
+[menu section](/manual/web_interface/frontend_sections/monitoring/hosts) and click on the *Dashboards* next to the host. 
+
+![](../../../assets/en/manual/guides/apache_hosts.png){width="600"}
+
+This action will take you to the host dashboard with most important metrics collected from Apache /server-status page.
+
+![](../../../assets/en/manual/guides/apache_dashboard.png){width="600"}
+
+Alternatively, from the *Monitoring-&gt;Hosts*, you can click on the *Latest data* to view all the latest collected metrics 
+in a list.
+
+![](../../../assets/en/manual/guides/apache_latest_data.png){width="600"}</source>
+        <target>## Visualizar métricas coletadas
+
+Parabéns! Neste ponto, o Zabbix já está monitorando seu servidor web Apache.
+
+Para visualizar as métricas coletadas, abra a seção de menu *Monitoramento-&gt;Hosts* 
+[menu section](/manual/web_interface/frontend_sections/monitoring/hosts) e clique em *Dashboards* ao lado do host.
+
+![](../../../assets/en/manual/guides/apache_hosts.png){width="600"}
+
+Esta ação o levará ao dashboard do host com as métricas mais importantes coletadas da página Apache /server-status.
+
+![](../../../assets/en/manual/guides/apache_dashboard.png){width="600"}
+
+Alternativamente, em *Monitoramento-&gt;Hosts*, você pode clicar em *Últimos dados* para visualizar todas as métricas coletadas mais recentes em uma lista.
+
+![](../../../assets/en/manual/guides/apache_latest_data.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="59785b62" xml:space="preserve">
+        <source>
+## Set up problem alerts
+
+Zabbix can notify you about a problem with your infrastructure using a variety of methods. 
+This guide provides configuration steps for sending email alerts. 
+
+1\. Go to the *User settings -&gt; Profile*, switch to the tab *Media* and [add your email](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Follow the guide for [Receiving problem notification](/manual/quickstart/notification).
+
+Next time, when Zabbix detects a problem you should receive an alert via email.</source>
+        <target>## Configurar alertas de problemas
+
+O Zabbix pode notificá-lo sobre um problema em sua infraestrutura usando uma variedade de métodos.
+Este guia fornece etapas de configuração para o envio de alertas por e-mail.
+
+1\. Vá para *Configurações do usuário -&gt; Perfil*, alterne para a guia *Mídia* e [adicione seu e-mail](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Siga o guia para [Receber notificação de problema](/manual/quickstart/notification).
+
+Da próxima vez que o Zabbix detectar um problema, você deverá receber um alerta por e-mail.</target>
+      </trans-unit>
+      <trans-unit id="21fefdf9" xml:space="preserve">
+        <source>
+## Test your configuration
+
+To simulate real problem and receive a test problem alert:
+
+1\. Open the *Apache server* host configuration in Zabbix. 
+
+2\. Switch to the Macros tab and select *Inherited and host macros*. 
+
+3\. Press *Change* next to {$APACHE.STATUS.PORT} macro and set a different port. 
+
+4\. Press Update to save host configuration. 
+
+5\. In a few minutes, Zabbix will detect the problem *Apache service is down*, because now it cannot connect to the instance. 
+It will appear in the Monitoring-&gt;Problems section.
+
+![](../../../assets/en/manual/guides/apache_problem.png){width="600"}
+
+If the alerts are [configured](#set-up-problem-alerts), you will also receive the problem notification. 
+
+6\. Change the macro value back to resolve the problem and continue monitoring Apache. </source>
+        <target>## Teste sua configuração
+
+Para simular um problema real e receber um alerta de problema de teste:
+
+1\. Abra a configuração do host *Apache server* no Zabbix.
+
+2\. Mude para a aba Macros e selecione *Macros herdadas e do host*.
+
+3\. Pressione *Alterar* ao lado da macro {$APACHE.STATUS.PORT} e defina uma porta diferente.
+
+4\. Pressione Atualizar para salvar a configuração do host.
+
+5\. Em alguns minutos, o Zabbix detectará o problema *Apache service is down*, porque agora não pode se conectar à instância.
+Ele aparecerá na seção Monitoramento-&gt;Problemas.
+
+![](../../../assets/en/manual/guides/apache_problem.png){width="600"}
+
+Se os alertas estiverem [configurados](#set-up-problem-alerts), você também receberá a notificação do problema.
+
+6\. Altere o valor da macro de volta para resolver o problema e continue monitorando o Apache.</target>
+      </trans-unit>
+      <trans-unit id="fe48fbbc" xml:space="preserve">
+        <source>
+**See also:**
+
+- [Web server hardening](/manual/best_practices/security/web_server) - recommended settings for greater web server security.
+- [Creating an item](/manual/config/items/item) - how to start monitoring additional metrics.
+- [HTTP items](/manual/config/items/itemtypes/zabbix_agent) - how to monitor custom metrics using HTTP agent.
+- [Problem escalations](/manual/config/notifications/action/escalations) - how to create multi-step alert scenarios 
+  (e.g., first send message to the system administrator, then, if a problem is not resolved in 45 minutes, send message 
+  to the data center manager).</source>
+        <target>**Veja também:**
+
+- [Fortalecimento do servidor web](/manual/best_practices/security/web_server) - configurações recomendadas para maior segurança do servidor web.
+- [Criando um item](/manual/config/items/item) - como começar a monitorar métricas adicionais.
+- [Itens HTTP](/manual/config/items/itemtypes/zabbix_agent) - como monitorar métricas personalizadas usando o agente HTTP.
+- [Escalonamentos de problemas](/manual/config/notifications/action/escalations) - como criar cenários de alerta em várias etapas 
+  (por exemplo, primeiro enviar mensagem para o administrador do sistema, depois, se um problema não for resolvido em 45 minutos, enviar mensagem 
+  para o gerente do data center).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

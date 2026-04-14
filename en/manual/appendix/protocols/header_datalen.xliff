@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/protocols/header_datalen.md">
+    <body>
+      <trans-unit id="9153def3" xml:space="preserve">
+        <source># 6 Header</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/protocols/header_datalen.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="faa3c87b" xml:space="preserve">
+        <source>#### Overview
+
+The header is present in all request and response messages between Zabbix components. 
+It is required to determine the message length, if it is compressed or not, if it is a large packet or not.
+
+Zabbix communications protocol has 1GB packet size limit per connection. The limit of 1GB 
+is applied to both the received packet data length and the uncompressed data length.
+
+When sending configuration to Zabbix proxy, the packet size limit is increased to 4GB to allow 
+syncing large configurations. When data length before compression exceeds 4GB, Zabbix server automatically 
+starts using the large packet format (0x04 flag) which increases the packet size limit to 16GB.
+
+Note that while a large packet format can be used for sending any data, currently only the Zabbix proxy 
+configuration syncer can handle packets that are larger than 1GB.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/protocols/header_datalen.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="409c40cc" xml:space="preserve">
+        <source>
+#### Structure
+
+The header consists of four fields. All numbers in the header are formatted as little-endian.
+
+|Field|Size|Size&lt;br&gt;(large packet)|Description|
+|--|-|-|------|
+|`&lt;PROTOCOL&gt;`|4|4|`"ZBXD"` or `5A 42 58 44`|
+|`&lt;FLAGS&gt;`|1|1|Protocol flags:&lt;br&gt;`0x01` - Zabbix communications protocol&lt;br&gt;`0x02` - compression&lt;br&gt;`0x04` - large packet|
+|`&lt;DATALEN&gt;`|4|8|Data length.|
+|`&lt;RESERVED&gt;`|4|8|When compression is used (`0x02` flag) - the length of uncompressed data&lt;br&gt;When compression is not used - `00 00 00 00`|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/protocols/header_datalen.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8698de59" xml:space="preserve">
+        <source>#### Examples
+
+Here are some code snippets showing how to add Zabbix protocol header to the data you want to send in order 
+to obtain the packet you should send to Zabbix so that it is interpreted correctly. These code snippets 
+assume that the data is not larger than 1GB, thus the large packet format is not used.
+
+##### Python
+  
+```python
+packet = b"ZBXD\1" + struct.pack("&lt;II", len(data), 0) + data
+```
+
+or
+
+```python
+def zbx_create_header(plain_data_size, compressed_data_size=None):
+    protocol = b"ZBXD"
+    flags = 0x01
+    if compressed_data_size is None:
+        datalen = plain_data_size
+        reserved = 0
+    else:
+        flags |= 0x02
+        datalen = compressed_data_size
+        reserved = plain_data_size
+    return protocol + struct.pack("&lt;BII", flags, datalen, reserved)
+
+packet = zbx_create_header(len(data)) + data
+```
+
+##### Perl
+
+```perl
+my $packet = "ZBXD\1" . pack("(II)&lt;", length($data), 0) . $data;
+```
+
+or
+
+```perl
+sub zbx_create_header($;$)
+{
+    my $plain_data_size = shift;
+    my $compressed_data_size = shift;
+
+    my $protocol = "ZBXD";
+    my $flags = 0x01;
+    my $datalen;
+    my $reserved;
+
+    if (!defined($compressed_data_size))
+    {
+        $datalen = $plain_data_size;
+        $reserved = 0;
+    }
+    else
+    {
+        $flags |= 0x02;
+        $datalen = $compressed_data_size;
+        $reserved = $plain_data_size;
+    }
+
+    return $protocol . chr($flags) . pack("(II)&lt;", $datalen, $reserved);
+}
+
+my $packet = zbx_create_header(length($data)) . $data;
+```
+
+##### PHP
+
+```php
+$packet = "ZBXD\1" . pack("VV", strlen($data), 0) . $data;
+```
+
+or
+
+```php
+function zbx_create_header($plain_data_size, $compressed_data_size = null)
+{
+    $protocol = "ZBXD";
+    $flags = 0x01;
+    if (is_null($compressed_data_size))
+    {
+        $datalen = $plain_data_size;
+        $reserved = 0;
+    }
+    else
+    {
+        $flags |= 0x02;
+        $datalen = $compressed_data_size;
+        $reserved = $plain_data_size;
+    }
+    return $protocol . chr($flags) . pack("VV", $datalen, $reserved);
+}
+
+$packet = zbx_create_header(strlen($data)) . $data;
+```
+
+##### Bash
+  
+```bash
+datalen=$(printf "%08x" ${#data})
+datalen="\\x${datalen:6:2}\\x${datalen:4:2}\\x${datalen:2:2}\\x${datalen:0:2}"
+printf "ZBXD\1${datalen}\0\0\0\0%s" "$data"
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/protocols/header_datalen.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

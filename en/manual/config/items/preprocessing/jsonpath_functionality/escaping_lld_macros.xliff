@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/preprocessing/jsonpath_functionality/escaping_lld_macros.md">
+    <body>
+      <trans-unit id="c19f94bc" xml:space="preserve">
+        <source># 1 Escaping special characters from LLD macro values in JSONPath
+
+When low-level discovery macros are used in JSONPath preprocessing and
+their values are resolved, the following rules of escaping special
+characters are applied:
+
+-   only backslash (\\) and double quote (") characters are considered
+    for escaping;
+-   if the resolved macro value contains these characters, each of them
+    is escaped with a backslash;
+-   if they are already escaped with a backslash, it is not considered
+    as escaping and both the backslash and the following special
+    characters are escaped once again.
+
+For example:
+
+|JSONPath|LLD macro value|After substitution|
+|--------|---------------|------------------|
+|$.\[?(@.value == "{\#MACRO}")\]|special "value"|$.\[?(@.value == "special \\"value\\"")\]|
+|^|c:\\temp|$.\[?(@.value == "c:\\\\temp")\]|
+|^|a\\\\b|$.\[?(@.value == "a\\\\\\\\b")\]|
+
+When used in the expression, the macro that may have special characters
+should be enclosed in double quotes:
+
+|JSONPath|LLD macro value|After substitution|Result|
+|--------|--------|--------|--------|
+|$.\[?(@.value == "{\#MACRO}")\]|special "value"|$.\[?(@.value == "special \\"value\\"")\]|OK|
+|$.\[?(@.value == {\#MACRO})\]|^|$.\[?(@.value == special \\"value\\")\]|**Bad JSONPath expression**|
+
+When used in the path, the macro that may have special characters should
+be enclosed in square brackets **and** double quotes:
+
+|JSONPath|LLD macro value|After substitution|Result|
+|--------|--------|--------|--------|
+|$.\["{\#MACRO}"\].value|c:\\temp|$.\["c:\\\\temp"\].value|OK|
+|$.{\#MACRO}.value|^|$.c:\\\\temp.value|**Bad JSONPath expression**|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/preprocessing/jsonpath_functionality/escaping_lld_macros.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

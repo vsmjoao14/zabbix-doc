@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/time_zone.md">
+    <body>
+      <trans-unit id="7eb2710c" xml:space="preserve">
+        <source># 11 Time zones</source>
+        <target># 11 Fuso horário</target>
+      </trans-unit>
+      <trans-unit id="e102f05a" xml:space="preserve">
+        <source>#### Overview
+
+The frontend time zone can be set globally in the frontend and adjusted
+for individual users.
+
+![](../../../assets/en/manual/web_interface/time_zone_global.png)
+
+If *System* is selected, the web server time zone will be used for the
+frontend (including the value of 'date.timezone' of php.ini, if set),
+while Zabbix server will use the time zone of the machine it is running
+on.
+
+::: noteclassic
+Zabbix server will only use the specified global/user
+time zone when expanding macros in notifications (e.g. {EVENT.TIME} can
+expand to a different time zone per user) and for the time limit when
+notifications are sent (see "When active" setting in user [media
+configuration](/manual/config/notifications/media#user_media)).
+:::
+
+The choice of time zone does not affect the frontend time/date format. Instead, you may adjust the interface language (either at installation or under [user settings](/manual/web_interface/user_profile#user-profile)) - selecting *English (en_US)* will also enable the US time/date format in the frontend.</source>
+        <target>#### Visão geral
+
+O fuso horário do frontend pode ser definido globalmente no frontend e ajustado para usuários individuais.
+
+![](../../../assets/en/manual/web_interface/time_zone_global.png)
+
+Se *System* for selecionado, o fuso horário do servidor web será usado para o frontend (incluindo o valor de 'date.timezone' do php.ini, se definido), enquanto o Zabbix server usará o fuso horário da máquina em que está sendo executado.
+
+::: noteclassic
+O Zabbix server só usará o fuso horário global/usuário especificado ao expandir macros em notificações (por exemplo, {EVENT.TIME} pode expandir para um fuso horário diferente por usuário) e para o limite de tempo quando as notificações são enviadas (veja a configuração "Quando ativo" na [configuração de mídia](/manual/config/notifications/media#user_media) do usuário).
+:::
+
+A escolha do fuso horário não afeta o formato de data/hora do frontend. Em vez disso, você pode ajustar o idioma da interface (durante a instalação ou em [configurações do usuário](/manual/web_interface/user_profile#user-profile)) - selecionar *English (en_US)* também habilitará o formato de data/hora dos EUA no frontend.</target>
+      </trans-unit>
+      <trans-unit id="297606c9" xml:space="preserve">
+        <source>#### Configuration
+
+The global time zone:
+
+-   can be set manually when [installing](/manual/installation/frontend)
+    the frontend
+-   can be modified in *Administration* → *General* →
+    *[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*
+
+User-level time zone:
+
+-   can be set when
+    [configuring/updating](/manual/config/users_and_usergroups/user#general_attributes)
+    a user
+-   can be set by each user in their [user
+    profile](/manual/web_interface/user_profile#user-profile)
+
+**See also:** Aligning time zones when using [scheduling intervals](/manual/config/items/item/custom_intervals#aligning-time-zones-for-proxies-and-agent).</source>
+        <target>#### Configuração
+
+O fuso horário global:
+
+-   pode ser definido manualmente ao [instalar](/manual/installation/frontend)
+    o frontend
+-   pode ser modificado em *Administração* → *Geral* →
+    *[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*
+
+Fuso horário no nível do usuário:
+
+-   pode ser definido ao
+    [configurar/atualizar](/manual/config/users_and_usergroups/user#general_attributes)
+    um usuário
+-   pode ser definido por cada usuário em seu [perfil de
+    usuário](/manual/web_interface/user_profile#user-profile)
+
+**Veja também:** Alinhando fusos horários ao usar [intervalos de agendamento](/manual/config/items/item/custom_intervals#aligning-time-zones-for-proxies-and-agent).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

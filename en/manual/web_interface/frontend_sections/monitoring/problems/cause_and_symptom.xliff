@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md">
+    <body>
+      <trans-unit id="06b863a3" xml:space="preserve">
+        <source># 1 Cause and symptom problems</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9c4b3959" xml:space="preserve">
+        <source>#### Overview
+
+By default all new problems are classified as cause problems. It is possible to manually reclassify certain problems as symptom problems of the cause problem.
+
+For example, power outage may be the actual root cause why some host is unreachable or some service is down. In this case, "host is unreachable" and "service is down" problems must be classified as symptom problems of "power outage" - the cause problem.
+
+The cause-symptom hierarchy supports only two levels. A problem that is already a symptom cannot be assigned "subordinate" symptom problems; any problems assigned as symptoms to a symptom problem will become symptoms of the same cause problem.
+
+Only cause problems are counted in problem totals in maps, dashboard widgets such as *Problems by severity* or *Problem hosts*, etc. However, problem ranking does not affect services.
+
+A symptom problem can be linked to only one cause problem. Symptom problems are not automatically resolved, if the cause problem is resolved or closed.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="28035598" xml:space="preserve">
+        <source>#### Configuration
+
+To reclassify a problem as symptom problem, first select it in the list of [problems](/manual/web_interface/frontend_sections/monitoring/problems). One or several problems can be selected.
+
+Then go to the cause problem, and in its context menu click on the *Mark selected as symptoms* option.
+
+![cause\_symptom\_conf.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_conf.png)
+
+After that, the selected problems will be updated by the server to symptom problems of the cause problem. 
+
+While the status of the problem is being updated, it is displayed in one of two ways:
+
+- A blinking "UPDATING" status is displayed in the Status column;
+- A blinking ![icon\_symptom.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_symptom.png) or 
+![icon\_cause.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_cause.png) icon in the Info column 
+(this is in effect if *Problems* only are selected in the filter and thus the Status column is not shown).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="13ae56a5" xml:space="preserve">
+        <source>#### Display
+
+Symptom problems are displayed below the cause problem and marked accordingly in *Monitoring* -&gt; *Problems* (and the *Problems* dashboard widget) - with an icon, smaller font and different background.
+
+![cause\_symptom\_display2.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display2.png)
+
+In collapsed view, only the cause problem is seen; the existence of symptom problems is indicated by the number in the beginning of the line and the icon for expanding the view.
+
+![cause\_symptom\_display.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display.png)
+
+It is also possible to additionally display symptom problems in normal font and in their own line. For that select *Show symptoms* in the filter settings or the widget configuration.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fad06f5a" xml:space="preserve">
+        <source>#### Reverting to cause problem
+
+A symptom problem can be reverted back to a cause problem. To do that, either:
+
+* click on the *Mark as cause* option in the context menu of the symptom problem;
+* mark the *Convert to cause* option in to the [problem update](/manual/acknowledgment#updating-problems) screen and click on *Update* (this option will also work if several problems are selected).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

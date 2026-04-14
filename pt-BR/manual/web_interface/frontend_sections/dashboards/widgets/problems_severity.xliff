@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/problems_severity.md">
+    <body>
+      <trans-unit id="4b675dc4" xml:space="preserve">
+        <source># 23 Problems by severity</source>
+        <target># 23 Problemas por gravidade</target>
+      </trans-unit>
+      <trans-unit id="5f30193d" xml:space="preserve">
+        <source>#### Overview
+
+In this widget, you can display the problem count by severity. You can limit what
+hosts and triggers are displayed in the widget and define how the
+problem count is displayed.
+
+The problem count is displayed only for cause problems.</source>
+        <target>#### Visão geral
+
+Neste widget, você pode exibir a contagem de problemas por gravidade. Você pode limitar quais hosts e triggers são exibidos no widget e definir como a contagem de problemas é exibida.
+
+A contagem de problemas é exibida apenas para problemas de causa.</target>
+      </trans-unit>
+      <trans-unit id="20ab3b4d" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Problems by severity* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/problems_by_severity.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups to display in the widget.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;Specifying a parent host group implicitly selects all nested host groups.&lt;br&gt;Host data from these host groups will be displayed in the widget; if no host groups are entered, all host groups will be displayed.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Exclude host groups*|Select host groups to hide from the widget.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;Specifying a parent host group implicitly selects all nested host groups.&lt;br&gt;Host data from these host groups will not be displayed in the widget. For example, hosts 001, 002, 003 may be in Group A and hosts 002, 003 in Group B as well. If we select to *show* Group A and *exclude* Group B at the same time, only data from host 001 will be displayed in the dashboard.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Select hosts to display in the widget.&lt;br&gt;Alternatively, select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;If no hosts are entered, all hosts will be displayed.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Problem*|You can limit the number of problem hosts displayed by the problem name.&lt;br&gt;If you enter a string here, only those hosts with problems whose name contains the entered string will be displayed.&lt;br&gt;Macros are not expanded.|
+|*Severity*|Mark problem severities to filter problems to be displayed in the widget.&lt;br&gt;If no severities are marked, all problems will be displayed.|
+|*Problem tags*|Specify problem tags to limit the number of problems displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the *Or* condition;&lt;br&gt;**Or** - enough if one condition is met.|
+|*Show*|Select the show option:&lt;br&gt;**Host groups** - display problems per host group;&lt;br&gt;**Totals** - display a problem total for all selected host groups in colored blocks corresponding to the problem severity.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards), and only a problem total will be displayed.|
+|*Layout*|Select the layout option:&lt;br&gt;**Horizontal** - colored blocks of totals will be displayed horizontally;&lt;br&gt;**Vertical** - colored blocks of totals will be displayed vertically.&lt;br&gt;This parameter is available if *Show* is set to "Totals".|
+|*Show operational data*|Display operational data (see description of *[Operational data](/manual/web_interface/frontend_sections/monitoring/problems#operational-data-of-problems)* in *Monitoring* &gt; *Problems*) as:&lt;br&gt;**None** - operational data will not be displayed&lt;br&gt;**Separately** - operational data will be displayed as a separate line&lt;br&gt;**With problem name** - operational data will be displayed together with the problem name.|
+|*Show suppressed problems*|Mark the checkbox to display problems that would otherwise be suppressed (not shown) because of host maintenance.|
+|*Hide groups without problems*|Mark the *Hide groups without problems* option to hide data from host groups without problems in the widget.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Problem display*|Display problem count as:&lt;br&gt;**All** - full problem count will be displayed;&lt;br&gt;**Separated** - unacknowledged problem count will be displayed separated as a number of the total problem count;&lt;br&gt;**Unacknowledged only** - only the unacknowledged problem count will be displayed.|
+|*Show timeline*|Mark the checkbox to display a visual timeline.|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Problemas por severidade* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/problems_by_severity.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Grupos de hosts*|Selecione grupos de hosts para exibir no widget.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para grupos de hosts.&lt;br&gt;Este campo é auto-completável, então ao começar a digitar o nome de um grupo será exibida uma lista suspensa de grupos correspondentes.&lt;br&gt;Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados.&lt;br&gt;Os dados dos hosts desses grupos de hosts serão exibidos no widget; se nenhum grupo de hosts for inserido, todos os grupos de hosts serão exibidos.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Excluir grupos de hosts*|Selecione grupos de hosts para ocultar do widget.&lt;br&gt;Este campo é auto-completável, então ao começar a digitar o nome de um grupo será exibida uma lista suspensa de grupos correspondentes.&lt;br&gt;Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados.&lt;br&gt;Os dados dos hosts desses grupos de hosts não serão exibidos no widget. Por exemplo, os hosts 001, 002, 003 podem estar no Grupo A e os hosts 002, 003 também no Grupo B. Se selecionarmos *exibir* o Grupo A e *excluir* o Grupo B ao mesmo tempo, apenas os dados do host 001 serão exibidos no dashboard.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Selecione hosts para exibir no widget.&lt;br&gt;Como alternativa, selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este campo é auto-completável, então ao começar a digitar o nome de um host será exibida uma lista suspensa de hosts correspondentes.&lt;br&gt;Se nenhum host for inserido, todos os hosts serão exibidos.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Problema*|Você pode limitar o número de hosts com problemas exibidos pelo nome do problema.&lt;br&gt;Se você inserir uma string aqui, apenas aqueles hosts com problemas cujo nome contenha a string inserida serão exibidos.&lt;br&gt;Macros não são expandidas.|
+|*Severidade*|Marque as severidades dos problemas para filtrar os problemas a serem exibidos no widget.&lt;br&gt;Se nenhuma severidade for marcada, todos os problemas serão exibidos.|
+|*Tags do problema*|Especifique tags de problemas para limitar o número de problemas exibidos no widget.&lt;br&gt;É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag é sempre sensível a maiúsculas e minúsculas.&lt;br&gt;&lt;br&gt;Existem vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (sensível a maiúsculas e minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não sensível a maiúsculas e minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tags especificados;&lt;br&gt;**Diferente** - exclui os nomes e valores de tags especificados (sensível a maiúsculas e minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não sensível a maiúsculas e minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição *Ou*;&lt;br&gt;**Ou** - basta que uma condição seja atendida.|
+|*Exibir*|Selecione a opção de exibição:&lt;br&gt;**Grupos de hosts** - exibe problemas por grupo de hosts;&lt;br&gt;**Totais** - exibe um total de problemas para todos os grupos de hosts selecionados em blocos coloridos correspondentes à severidade do problema.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards), e apenas um total de problemas será exibido.|
+|*Layout*|Selecione a opção de layout:&lt;br&gt;**Horizontal** - blocos coloridos de totais serão exibidos horizontalmente;&lt;br&gt;**Vertical** - blocos coloridos de totais serão exibidos verticalmente.&lt;br&gt;Este parâmetro está disponível se *Exibir* estiver definido como "Totais".|
+|*Exibir dados operacionais*|Exibe dados operacionais (veja a descrição de *[Dados operacionais](/manual/web_interface/frontend_sections/monitoring/problems#operational-data-of-problems)* em *Monitoramento* &gt; *Problemas*) como:&lt;br&gt;**Nenhum** - dados operacionais não serão exibidos&lt;br&gt;**Separadamente** - dados operacionais serão exibidos como uma linha separada&lt;br&gt;**Com o nome do problema** - dados operacionais serão exibidos junto com o nome do problema.|
+|*Exibir problemas suprimidos*|Marque a caixa de seleção para exibir problemas que, de outra forma, seriam suprimidos (não exibidos) devido à manutenção do host.|
+|*Ocultar grupos sem problemas*|Marque a opção *Ocultar grupos sem problemas* para ocultar dados de grupos de hosts sem problemas no widget.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Exibição de problemas*|Exibe a contagem de problemas como:&lt;br&gt;**Todos** - a contagem total de problemas será exibida;&lt;br&gt;**Separados** - a contagem de problemas não reconhecidos será exibida separadamente como um número do total de problemas;&lt;br&gt;**Apenas não reconhecidos** - apenas a contagem de problemas não reconhecidos será exibida.|
+|*Exibir linha do tempo*|Marque a caixa de seleção para exibir uma linha do tempo visual.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

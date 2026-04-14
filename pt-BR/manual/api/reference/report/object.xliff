@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/report/object.md">
+    <body>
+      <trans-unit id="6b675424" xml:space="preserve">
+        <source># Report object
+
+The following objects are directly related to the `report` API.</source>
+        <target># Objeto report
+
+Os seguintes objetos estão diretamente relacionados à API `report`.</target>
+      </trans-unit>
+      <trans-unit id="94caf5ac" xml:space="preserve">
+        <source>### Report
+
+The report object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|reportid|ID|ID of the report.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|userid|ID|ID of the user who created the report.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|name|string|Unique name of the report.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|dashboardid|ID|ID of the dashboard that the report is based on.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|period|integer|Period for which the report will be prepared.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* previous day;&lt;br&gt;1 - previous week;&lt;br&gt;2 - previous month;&lt;br&gt;3 - previous year.|
+|cycle|integer|Period repeating schedule.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* daily;&lt;br&gt;1 - weekly;&lt;br&gt;2 - monthly;&lt;br&gt;3 - yearly.|
+|start\_time|integer|Time of the day, in seconds, when the report will be prepared for sending.&lt;br&gt;&lt;br&gt;Default: 0.|
+|weekdays|integer|Days of the week for sending the report.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - Monday;&lt;br&gt;2 - Tuesday;&lt;br&gt;4 - Wednesday;&lt;br&gt;8 - Thursday;&lt;br&gt;16 - Friday;&lt;br&gt;32 - Saturday;&lt;br&gt;64 - Sunday.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 21 for Monday, Wednesday, and Friday).&lt;br&gt;&lt;br&gt;Default: 0.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `cycle` is set to "weekly".|
+|active\_since|string|On which date to start.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;empty string - *(default)* not specified (stored as 0);&lt;br&gt;specific date in YYYY-MM-DD format (stored as a timestamp of the beginning of a day (00:00:00)).|
+|active\_till|string|On which date to end.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;empty string - *(default)* not specified (stored as 0);&lt;br&gt;specific date in YYYY-MM-DD format (stored as a timestamp of the end of a day (23:59:59)).|
+|subject|string|Report message subject.|
+|message|string|Report message text.|
+|status|integer|Whether the report is enabled or disabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|description|text|Description of the report.|
+|state|integer|State of the report.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* report was not yet processed;&lt;br&gt;1 - report was generated and successfully sent to all recipients;&lt;br&gt;2 - report generating failed; "info" contains error information;&lt;br&gt;3 - report was generated, but sending to some (or all) recipients failed; "info" contains error information.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|lastsent|timestamp|Unix timestamp of the last successfully sent report.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|info|string|Error description or additional information.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Relatório
+
+O objeto relatório possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|reportid|ID|ID do relatório.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|userid|ID|ID do usuário que criou o relatório.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome único do relatório.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|dashboardid|ID|ID do dashboard no qual o relatório é baseado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|period|integer|Período para o qual o relatório será preparado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* dia anterior;&lt;br&gt;1 - semana anterior;&lt;br&gt;2 - mês anterior;&lt;br&gt;3 - ano anterior.|
+|cycle|integer|Agendamento de repetição do período.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* diariamente;&lt;br&gt;1 - semanalmente;&lt;br&gt;2 - mensalmente;&lt;br&gt;3 - anualmente.|
+|start\_time|integer|Hora do dia, em segundos, em que o relatório será preparado para envio.&lt;br&gt;&lt;br&gt;Padrão: 0.|
+|weekdays|integer|Dias da semana para envio do relatório.&lt;br&gt;&lt;br&gt;Valores possíveis de bitmap:&lt;br&gt;1 - Segunda-feira;&lt;br&gt;2 - Terça-feira;&lt;br&gt;4 - Quarta-feira;&lt;br&gt;8 - Quinta-feira;&lt;br&gt;16 - Sexta-feira;&lt;br&gt;32 - Sábado;&lt;br&gt;64 - Domingo.&lt;br&gt;&lt;br&gt;Este é um campo de máscara de bits; qualquer soma dos valores possíveis é aceitável (por exemplo, 21 para segunda, quarta e sexta-feira).&lt;br&gt;&lt;br&gt;Padrão: 0.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `cycle` for definido como "weekly".|
+|active\_since|string|Data de início.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;string vazia - *(padrão)* não especificado (armazenado como 0);&lt;br&gt;data específica no formato AAAA-MM-DD (armazenado como timestamp do início do dia (00:00:00)).|
+|active\_till|string|Data de término.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;string vazia - *(padrão)* não especificado (armazenado como 0);&lt;br&gt;data específica no formato AAAA-MM-DD (armazenado como timestamp do final do dia (23:59:59)).|
+|subject|string|Assunto da mensagem do relatório.|
+|message|string|Texto da mensagem do relatório.|
+|status|integer|Se o relatório está habilitado ou desabilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|description|text|Descrição do relatório.|
+|state|integer|Estado do relatório.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* relatório ainda não processado;&lt;br&gt;1 - relatório foi gerado e enviado com sucesso para todos os destinatários;&lt;br&gt;2 - falha ao gerar o relatório; "info" contém informações de erro;&lt;br&gt;3 - relatório foi gerado, mas o envio para alguns (ou todos) destinatários falhou; "info" contém informações de erro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|lastsent|timestamp|Timestamp Unix do último relatório enviado com sucesso.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|info|string|Descrição do erro ou informações adicionais.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+      <trans-unit id="b2778637" xml:space="preserve">
+        <source>### Users
+
+The users object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|userid|ID|ID of user to send the report to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|access\_userid|ID|ID of user on whose behalf the report will be generated.&lt;br&gt;&lt;br&gt;0 - *(default)* Generate report by recipient.|
+|exclude|integer|Whether to exclude the user from mailing list.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Include;&lt;br&gt;1 - Exclude.|</source>
+        <target>### Usuários
+
+O objeto users possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|userid|ID|ID do usuário para o qual o relatório será enviado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|access\_userid|ID|ID do usuário em nome do qual o relatório será gerado.&lt;br&gt;&lt;br&gt;0 - *(padrão)* Gerar relatório pelo destinatário.|
+|exclude|integer|Se deve excluir o usuário da lista de e-mails.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Incluir;&lt;br&gt;1 - Excluir.|</target>
+      </trans-unit>
+      <trans-unit id="483e81dc" xml:space="preserve">
+        <source>### User groups
+
+The user groups object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|usrgrpid|ID|ID of user group to send the report to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|access\_userid|ID|ID of user on whose behalf the report will be generated.&lt;br&gt;&lt;br&gt;0 - *(default)* Generate report by recipient.|</source>
+        <target>### Grupos de usuários
+
+O objeto de grupos de usuários possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|usrgrpid|ID|ID do grupo de usuários para o qual o relatório será enviado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|access\_userid|ID|ID do usuário em nome do qual o relatório será gerado.&lt;br&gt;&lt;br&gt;0 - *(padrão)* Gerar relatório pelo destinatário.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

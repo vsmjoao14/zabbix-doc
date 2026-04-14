@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/templates.md">
+    <body>
+      <trans-unit id="bd7905d8" xml:space="preserve">
+        <source># 8 Templates and template groups</source>
+        <target># 8 Templates e grupos de templates</target>
+      </trans-unit>
+      <trans-unit id="59f74d33" xml:space="preserve">
+        <source>#### Overview
+
+The use of templates is an excellent way of reducing one's
+workload and streamlining the Zabbix configuration. A template is a set of entities that can be conveniently applied to
+multiple hosts. 
+
+The entities may be:
+
+-   items
+-   triggers
+-   graphs
+-   dashboards
+-   low-level discovery rules
+-   web scenarios
+
+As many hosts in real life are identical or fairly similar so it
+naturally follows that the set of entities (items, triggers, graphs,...)
+you have created for one host, may be useful for many. Of course, you
+could copy them to each new host, but that would be a lot of manual
+work. Instead, with templates you can copy them to one template and then
+apply the template to as many hosts as needed.
+
+When a template is linked to a host, all entities (items, triggers,
+graphs,...) of the template are added to the host. Templates are
+assigned to each individual host directly (and not to a host group).
+
+Templates are often used to group entities for particular services or
+applications (like Apache, MySQL, PostgreSQL, Postfix...) and then
+applied to hosts running those services.
+
+Another benefit of using templates is when something has to be changed
+for all the hosts. Changing something on the template level once will
+propagate the change to all the linked hosts.
+
+Templates are organized in [template groups](/manual/config/templates/template_groups).
+
+
+Proceed to [creating and configuring a
+template](/manual/config/templates/template).</source>
+        <target>#### Visão geral
+
+O uso de templates é uma excelente maneira de reduzir o trabalho e simplificar a configuração do Zabbix. Um template é um conjunto de entidades que podem ser convenientemente aplicadas a vários hosts.
+
+As entidades podem ser:
+
+-   items
+-   triggers
+-   gráficos
+-   dashboards
+-   regras de descoberta de baixo nível
+-   cenários web
+
+Como muitos hosts na vida real são idênticos ou bastante semelhantes, é natural que o conjunto de entidades (items, triggers, gráficos,...) que você criou para um host possa ser útil para muitos outros. Claro, você poderia copiá-los para cada novo host, mas isso seria muito trabalho manual. Em vez disso, com templates você pode copiá-los para um template e então aplicar o template a quantos hosts forem necessários.
+
+Quando um template é vinculado a um host, todas as entidades (items, triggers, gráficos,...) do template são adicionadas ao host. Os templates são atribuídos a cada host individualmente (e não a um grupo de hosts).
+
+Os templates são frequentemente usados para agrupar entidades para serviços ou aplicativos específicos (como Apache, MySQL, PostgreSQL, Postfix...) e, em seguida, aplicados aos hosts que executam esses serviços.
+
+Outro benefício do uso de templates é quando algo precisa ser alterado para todos os hosts. Alterar algo no nível do template uma vez propagará a alteração para todos os hosts vinculados.
+
+Os templates são organizados em [grupos de templates](/manual/config/templates/template_groups).
+
+
+Continue para [criar e configurar um template](/manual/config/templates/template).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

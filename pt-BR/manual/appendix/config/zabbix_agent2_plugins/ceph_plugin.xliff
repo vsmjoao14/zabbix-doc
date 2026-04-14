@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/ceph_plugin.md">
+    <body>
+      <trans-unit id="7549d0ca" xml:space="preserve">
+        <source># 1 Ceph plugin</source>
+        <target># 1 Plugin Ceph</target>
+      </trans-unit>
+      <trans-unit id="e123c786" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the Ceph Zabbix agent 2
+plugin configuration file (ceph.conf). 
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração do
+plugin Ceph do Zabbix agent 2 (ceph.conf). Note que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores nos
+    arquivos de configuração transportados;
+-   O Zabbix suporta apenas arquivos de configuração codificados em UTF-8
+    sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários começando com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="30c690c4" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Ceph.Default.ApiKey|no| | |Default API key for connecting to Ceph; used if no value is specified in an item key or named session.|
+|Plugins.Ceph.Default.User|no| | |Default username for connecting to Ceph; used if no value is specified in an item key or named session.|
+|Plugins.Ceph.Default.Uri|no| |https://localhost:8003 |Default URI for connecting to Ceph; used if no value is specified in an item key or named session. &lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Only `https` scheme is supported; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=8003).&lt;br&gt;Examples: `https://127.0.0.1:8003`&lt;br&gt;`localhost`|
+|Plugins.Ceph.InsecureSkipVerify|no|false / true|false|Determines whether an http client should verify the server's certificate chain and host name.&lt;br&gt;If *true*, TLS accepts any certificate presented by the server and any host name in that certificate. In this mode, TLS is susceptible to man-in-the-middle attacks (should be used only for testing).|
+|Plugins.Ceph.KeepAlive|no|60-900|300|The maximum time of waiting (in seconds) before unused plugin connections are closed.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.ApiKey|no| | |Named session API key.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.User|no| | |Named session username.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.Uri|no| | |Connection string of a named session.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Only `https` scheme is supported; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=8003).&lt;br&gt;Examples: `https://127.0.0.1:8003`&lt;br&gt;`localhost`|
+|Plugins.Ceph.Timeout|no|1-30|global timeout|Request execution timeout (the duration, in seconds, to wait for a request to complete before shutting it down).|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.Ceph.Default.ApiKey|não| | |Chave de API padrão para conexão com o Ceph; usada se nenhum valor for especificado em uma chave de item ou sessão nomeada.|
+|Plugins.Ceph.Default.User|não| | |Nome de usuário padrão para conexão com o Ceph; usado se nenhum valor for especificado em uma chave de item ou sessão nomeada.|
+|Plugins.Ceph.Default.Uri|não| |https://localhost:8003 |URI padrão para conexão com o Ceph; usada se nenhum valor for especificado em uma chave de item ou sessão nomeada. &lt;br&gt;&lt;br&gt;Não deve incluir credenciais embutidas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato de URI.&lt;br&gt;Apenas o esquema `https` é suportado; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=8003).&lt;br&gt;Exemplos: `https://127.0.0.1:8003`&lt;br&gt;`localhost`|
+|Plugins.Ceph.InsecureSkipVerify|não|false / true|false|Determina se um cliente http deve verificar a cadeia de certificados do servidor e o nome do host.&lt;br&gt;Se *true*, o TLS aceita qualquer certificado apresentado pelo servidor e qualquer nome de host nesse certificado. Neste modo, o TLS é suscetível a ataques man-in-the-middle (deve ser usado apenas para testes).|
+|Plugins.Ceph.KeepAlive|não|60-900|300|O tempo máximo de espera (em segundos) antes que conexões de plugin não utilizadas sejam fechadas.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.ApiKey|não| | |Chave de API da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso em chaves de item.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.User|não| | |Nome de usuário da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso em chaves de item.|
+|Plugins.Ceph.Sessions.&lt;SessionName&gt;.Uri|não| | |String de conexão de uma sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso em chaves de item.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais embutidas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato de URI.&lt;br&gt;Apenas o esquema `https` é suportado; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=8003).&lt;br&gt;Exemplos: `https://127.0.0.1:8003`&lt;br&gt;`localhost`|
+|Plugins.Ceph.Timeout|não|1-30|timeout global|Timeout de execução da requisição (a duração, em segundos, para aguardar a conclusão de uma requisição antes de encerrá-la).|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

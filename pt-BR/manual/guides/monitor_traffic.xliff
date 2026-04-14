@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_traffic.md">
+    <body>
+      <trans-unit id="heading" xml:space="preserve">
+        <source># 6 Monitor network traffic with Zabbix</source>
+        <target># 6 Monitorar o tráfego de rede com o Zabbix</target>
+      </trans-unit>
+      <trans-unit id="intro" xml:space="preserve">
+        <source>### Introduction
+
+This page walks you through the steps required to start basic monitoring of your network traffic with Zabbix. </source>
+        <target>### Introdução
+
+Esta página orienta você nas etapas necessárias para iniciar o monitoramento básico do tráfego de rede com o Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="purpose" xml:space="preserve">
+        <source>**Who this guide is for**
+
+This guide is designed for new Zabbix users and contains the minimum set of steps required to enable basic monitoring of 
+your network traffic. If you are looking for deep customization options or require more advanced configuration, 
+see the [Configuration](/manual/config) section of Zabbix manual.  </source>
+        <target>**Para quem é este guia**
+
+Este guia foi desenvolvido para novos usuários do Zabbix e contém o conjunto mínimo de etapas necessárias para ativar o monitoramento básico do tráfego de rede.
+Se você procura opções de personalização avançadas ou precisa de uma configuração mais detalhada,
+consulte a seção [Configuração](/manual/config) do manual do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="require" xml:space="preserve">
+        <source>**Prerequisites**
+
+Before proceeding with this guide, you need to [download and install](https://www.zabbix.com/download) Zabbix 
+server, Zabbix frontend and Zabbix agent according to the instructions for your OS. 
+Note that you should install Zabbix agent on the machine that requires traffic monitoring.
+This can be either the same host where Zabbix server is installed or a different host.
+
+This guide will provide the instructions on configuring the network traffic monitoring of *eth0* interface
+on a separate machine named *Remote host*.</source>
+        <target>**Pré-requisitos**
+
+Antes de prosseguir com este guia, você precisa [baixar e instalar](https://www.zabbix.com/download) o Zabbix 
+server, o Zabbix frontend e o Zabbix agent de acordo com as instruções para o seu sistema operacional.
+Observe que você deve instalar o Zabbix agent na máquina que requer o monitoramento de tráfego.
+Esta pode ser a mesma máquina onde o Zabbix server está instalado ou uma máquina diferente.
+
+Este guia fornecerá as instruções para configurar o monitoramento do tráfego de rede da interface *eth0*
+em uma máquina separada chamada *Remote host*.</target>
+      </trans-unit>
+      <trans-unit id="configure" xml:space="preserve">
+        <source>### Configure Zabbix for monitoring
+
+Zabbix agent can collect metrics in active or passive mode (simultaneously).
+See [Passive and active agent checks](/manual/appendix/items/activepassive) for more info.
+In this guide, monitoring by means of passive checks will be described.</source>
+        <target>### Configurar o Zabbix para monitoramento
+
+O agent do Zabbix pode coletar métricas nos modos ativo ou passivo (simultaneamente).
+Veja [Verificações ativas e passivas do agent](/manual/appendix/items/activepassive) para mais informações.
+Neste guia, o monitoramento por meio de verificações passivas será descrito.</target>
+      </trans-unit>
+      <trans-unit id="agent" xml:space="preserve">
+        <source>##### Configuring Zabbix agent
+
+1\. Open the agent configuration file on the machine where the agent is installed (by default, the path is */usr/local/etc/zabbix_agentd.conf*):
+ 
+    sudo vi /usr/local/etc/zabbix_agentd.conf
+
+2\. Add the IP address or DNS name of your Zabbix server to the *Server* parameter. For example:
+
+    Server=192.0.2.22
+
+3\. Restart Zabbix agent:
+
+    systemctl restart zabbix-agent</source>
+        <target>##### Configurando o agent Zabbix
+
+1\. Abra o arquivo de configuração do agent na máquina onde o agent está instalado (por padrão, o caminho é */usr/local/etc/zabbix_agentd.conf*):
+ 
+    sudo vi /usr/local/etc/zabbix_agentd.conf
+
+2\. Adicione o endereço IP ou o nome DNS do seu server Zabbix ao parâmetro *Server*. Por exemplo:
+
+    Server=192.0.2.22
+
+3\. Reinicie o agent Zabbix:
+
+    systemctl restart zabbix-agent</target>
+      </trans-unit>
+      <trans-unit id="frontend" xml:space="preserve">
+        <source>##### Zabbix frontend
+
+1\. Log into Zabbix frontend.
+
+2\. [Create a host](/manual/config/hosts/host) in Zabbix web interface, specifying the IP address or DNS name
+of the machine on which the agent is installed.
+
+![](../../../assets/en/manual/guides/traffic_host.png){width="600"}</source>
+        <target>##### Frontend do Zabbix
+
+1\. Faça login no frontend do Zabbix.
+
+2\. [Crie um host](/manual/config/hosts/host) na interface web do Zabbix, especificando o endereço IP ou o nome DNS
+da máquina na qual o agent está instalado.
+
+![](../../../assets/en/manual/guides/traffic_host.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="item" xml:space="preserve">
+        <source>### Create items
+
+Follow the instructions on [creating an item](/manual/config/items/item) to add the items for traffic monitoring, namely:
+
+-   [Incoming traffic](/manual/config/items/itemtypes/zabbix_agent#net.if.in)
+-   [Outgoing traffic](/manual/config/items/itemtypes/zabbix_agent#net.if.out)
+-   [Total traffic](/manual/config/items/itemtypes/zabbix_agent#net.if.total)
+
+A simple setup for the incoming traffic monitoring item would look as follows:
+
+![](../../../assets/en/manual/guides/traffic_item.png){width="600"}
+
+To make the collected data suitable for practical use, you can set some [preprocessing](/manual/config/items/preprocessing)
+steps when creating the items. In the given case, those can be multiplication by 8 (to convert bytes to bits)
+and presentation as change per second.
+
+![](../../../assets/en/manual/guides/traffic_item_prepr.png){width="600"}</source>
+        <target>### Criar items
+
+Siga as instruções em [criando um item](/manual/config/items/item) para adicionar os items para monitoramento de tráfego, a saber:
+
+-   [Tráfego de entrada](/manual/config/items/itemtypes/zabbix_agent#net.if.in)
+-   [Tráfego de saída](/manual/config/items/itemtypes/zabbix_agent#net.if.out)
+-   [Tráfego total](/manual/config/items/itemtypes/zabbix_agent#net.if.total)
+
+Uma configuração simples para o item de monitoramento de tráfego de entrada seria a seguinte:
+
+![](../../../assets/en/manual/guides/traffic_item.png){width="600"}
+
+Para tornar os dados coletados adequados para uso prático, você pode definir algumas etapas de [pré-processamento](/manual/config/items/preprocessing)
+ao criar os items. No caso apresentado, pode ser a multiplicação por 8 (para converter bytes em bits)
+e apresentação como alteração por segundo.
+
+![](../../../assets/en/manual/guides/traffic_item_prepr.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="data" xml:space="preserve">
+        <source>### View collected data
+
+Congratulations! At this point, Zabbix is already monitoring your network traffic. 
+
+To view collected metrics, open the [*Monitoring → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts)
+menu section and click on the *Latest data* in the row of the host.
+
+![](../../../assets/en/manual/guides/traffic_latest.png){width="600"}
+
+You will see the traffic data.
+
+![](../../../assets/en/manual/guides/traffic_graph.png){width="600"}</source>
+        <target>### Visualizar dados coletados
+
+Parabéns! Neste ponto, o Zabbix já está monitorando o tráfego da sua rede.
+
+Para visualizar as métricas coletadas, abra a seção de menu [*Monitoramento → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts)
+e clique em *Últimos dados* na linha do host.
+
+![](../../../assets/en/manual/guides/traffic_latest.png){width="600"}
+
+Você verá os dados de tráfego.
+
+![](../../../assets/en/manual/guides/traffic_graph.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="graph" xml:space="preserve">
+        <source>### View graphs
+
+The data collected can be displayed as [graphs](/manual/web_interface/frontend_sections/monitoring/hosts/graphs).
+To view those, in the *Latest data* section click on *Graph* in the row of the item
+or select required items and click on *Display graph* below.
+
+![](../../../assets/en/manual/guides/traffic_graph2.png){width="600"}</source>
+        <target>### Visualizar gráficos
+
+Os dados coletados podem ser exibidos como [gráficos](/manual/web_interface/frontend_sections/monitoring/hosts/graphs).
+Para visualizá-los, na seção *Últimos dados*, clique em *Gráfico* na linha do item
+ou selecione os itens necessários e clique em *Exibir gráfico* abaixo.
+
+![](../../../assets/en/manual/guides/traffic_graph2.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="trigger" xml:space="preserve">
+        <source>### Configure triggers
+
+You can set [triggers](/manual/config/triggers) to detect abnormal network traffic. See the instructions on
+[configuring a trigger](/manual/config/triggers/trigger) and add the trigger signalling that
+the total traffic is too high, for example:
+
+![](../../../assets/en/manual/guides/traffic_trigger.png){width="600"}
+
+Now make the traffic exceed the threshold you have set in the trigger expression
+and navigate to the *Monitoring → Problems* to check that the problem is listed there.
+
+![](../../../assets/en/manual/guides/traffic_problem.png){width="600"}</source>
+        <target>### Configurar triggers
+
+Você pode definir [triggers](/manual/config/triggers) para detectar tráfego de rede anormal. Veja as instruções sobre
+[como configurar um trigger](/manual/config/triggers/trigger) e adicione o trigger sinalizando que
+o tráfego total está muito alto, por exemplo:
+
+![](../../../assets/en/manual/guides/traffic_trigger.png){width="600"}
+
+Agora faça o tráfego exceder o limite que você definiu na expressão do trigger
+e navegue até *Monitoramento → Problemas* para verificar se o problema está listado lá.
+
+![](../../../assets/en/manual/guides/traffic_problem.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="problem" xml:space="preserve">
+        <source>### Set up problem alerts
+
+There are several ways of getting notifications about the problem.
+Email being the most popular one, follow the instructions on setting up a
+[problem notification](/manual/quickstart/notification) via email.
+You can also choose other [media types](/manual/config/notifications/media) to be used
+for the notification delivery.</source>
+        <target>### Configurar alertas de problema
+
+Existem várias maneiras de receber notificações sobre o problema.
+O e-mail é a mais popular, siga as instruções para configurar uma
+[notificação de problema](/manual/quickstart/notification) por e-mail.
+Você também pode escolher outros [tipos de mídia](/manual/config/notifications/media) para serem usados
+na entrega da notificação.</target>
+      </trans-unit>
+      <trans-unit id="further" xml:space="preserve">
+        <source>**See also:**
+
+- [Problem escalations](/manual/config/notifications/action/escalations) - how to create multi-step alert scenarios 
+(e.g., first send message to the system administrator, then, if a problem is not resolved in 45 minutes, 
+send message to the data center manager).
+- [Problem acknowledgment](/manual/acknowledgment) - how to indicate that the problem is known,
+make comments on resolving it, suppress or close the problem.
+- [Monitor Linux with Zabbix agent](/manual/guides/monitor_linux) - how to start basic monitoring
+of the most important items by linking a pre-configured template.</source>
+        <target>**Veja também:**
+
+- [Escalonamentos de problemas](/manual/config/notifications/action/escalations) - como criar cenários de alerta em várias etapas
+(por exemplo, primeiro enviar mensagem ao administrador do sistema, depois, se o problema não for resolvido em 45 minutos,
+enviar mensagem ao gerente do data center).
+- [Reconhecimento de problemas](/manual/acknowledgment) - como indicar que o problema é conhecido,
+fazer comentários sobre sua resolução, suprimir ou fechar o problema.
+- [Monitorar Linux com Zabbix agent](/manual/guides/monitor_linux) - como iniciar o monitoramento básico
+dos itens mais importantes vinculando um template pré-configurado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

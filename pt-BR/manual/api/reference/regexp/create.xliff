@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/regexp/create.md">
+    <body>
+      <trans-unit id="acf00dc8" xml:space="preserve">
+        <source># regexp.create</source>
+        <target># regexp.create</target>
+      </trans-unit>
+      <trans-unit id="3c60fab5" xml:space="preserve">
+        <source>### Description
+
+`object regexp.create(object/array regularExpressions)`
+
+This method allows to create new global regular expressions.
+
+::: noteclassic
+This method is only available to *Super admin* user types.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object regexp.create(object/array regularExpressions)`
+
+Este método permite criar novas expressões regulares globais.
+
+::: noteclassic
+Este método está disponível apenas para tipos de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja
+[Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="f518ef9f" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Regular expressions to create.
+
+Additionally to the [standard properties](object), the method accepts
+the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|expressions|array|[Expressions](/manual/api/reference/regexp/object#expressions) options.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object/array)` Expressões regulares a serem criadas.
+
+Além das [propriedades padrão](object), o método aceita
+os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|expressions|array|Opções de [expressões](/manual/api/reference/regexp/object#expressions).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="f0011f1b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created regular
+expressions under the `regexpids` property.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs das expressões regulares criadas sob a propriedade `regexpids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="3d653b4d" xml:space="preserve">
+        <source>#### Creating a new global regular expression.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "regexp.create",
+    "params": {
+      "name": "Storage devices for SNMP discovery",
+      "test_string": "/boot",
+      "expressions": [
+        {
+          "expression": "^(Physical memory|Virtual memory|Memory buffers|Cached memory|Swap space)$",
+          "expression_type": "4",
+          "case_sensitive": "1"
+        }
+      ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "regexpids": [
+            "16"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando uma nova expressão regular global.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "regexp.create",
+    "params": {
+      "name": "Storage devices for SNMP discovery",
+      "test_string": "/boot",
+      "expressions": [
+        {
+          "expression": "^(Physical memory|Virtual memory|Memory buffers|Cached memory|Swap space)$",
+          "expression_type": "4",
+          "case_sensitive": "1"
+        }
+      ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "regexpids": [
+            "16"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="cf9f5f19" xml:space="preserve">
+        <source>### Source
+
+CRegexp::create() in *ui/include/classes/api/services/CRegexp.php*.</source>
+        <target>### Fonte
+
+CRegexp::create() in *ui/include/classes/api/services/CRegexp.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

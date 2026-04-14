@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/regexp/object.md">
+    <body>
+      <trans-unit id="da0b13a3" xml:space="preserve">
+        <source># Regular expression object
+
+The following objects are directly related to the `regexp` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/regexp/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="37784778" xml:space="preserve">
+        <source>### Regular expression
+
+The global regular expression object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|regexpid|ID|ID of the regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|test\_string|string|Test string.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/regexp/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ecdb1dfd" xml:space="preserve">
+        <source>### Expressions
+
+The expressions object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|expression|string|Regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|expression\_type|integer|Type of Regular expression.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Character string included;&lt;br&gt;1 - Any character string included;&lt;br&gt;2 - Character string not included;&lt;br&gt;3 - Result is TRUE;&lt;br&gt;4 - Result is FALSE.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|exp\_delimiter|string|Expression delimiter.&lt;br&gt;&lt;br&gt;Default value: `","`.&lt;br&gt;&lt;br&gt;Possible values: `","` or `"."`, or `"/"`.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `expression_type` is set to "Any character string included"|
+|case\_sensitive|integer|Case sensitivity.&lt;br&gt;&lt;br&gt;Default value: `0`.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Case insensitive;&lt;br&gt;1 - Case sensitive.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/regexp/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/value_cache.md">
+    <body>
+      <trans-unit id="23de852a" xml:space="preserve">
+        <source># 10 Value cache</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/value_cache.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f73e0537" xml:space="preserve">
+        <source>#### Overview
+
+To make the calculation of trigger expressions, calculated items and
+some macros much faster, a value cache option is supported by the Zabbix
+server.
+
+This in-memory cache can be used for accessing historical data, instead
+of making direct SQL calls to the database. If historical values are not
+present in the cache, the missing values are requested from the database
+and the cache updated accordingly.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/value_cache.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3add2a5c" xml:space="preserve">
+        <source>Item values remain in value cache either until:
+
+-   the item is deleted (cached values are deleted after the next configuration sync);
+-   the item value is outside the time or count range specified in the trigger/calculated item expression
+    (cached value is removed when a new value is received);
+-   the time or count range specified in the trigger/calculated item expression is changed
+    so that less data is required for calculation (unnecessary cached values are removed after 24 hours).
+
+::: notetip
+Value cache status can be observed by using the server [runtime control](/manual/concepts/server#runtime-control) option
+`diaginfo` (or `diaginfo=valuecache`) and inspecting the section for value cache diagnostic information.
+This can be useful for determining misconfigured triggers or calculated items.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/value_cache.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1fb59f91" xml:space="preserve">
+        <source>To enable the value cache functionality, an optional **ValueCacheSize**
+parameter is supported by the Zabbix server
+[configuration](/manual/appendix/config/zabbix_server) file.
+
+Two internal items are supported for monitoring the value cache:
+**zabbix\[vcache,buffer,&lt;mode&gt;\]** and
+**zabbix\[vcache,cache,&lt;parameter&gt;\]**. See more details with
+[internal items](/manual/config/items/itemtypes/internal).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/value_cache.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

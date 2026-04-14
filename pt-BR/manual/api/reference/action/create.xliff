@@ -1,0 +1,803 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/action/create.md">
+    <body>
+      <trans-unit id="c7f202d4" xml:space="preserve">
+        <source># action.create</source>
+        <target>#ação.criar</target>
+      </trans-unit>
+      <trans-unit id="71c93aa0" xml:space="preserve">
+        <source>### Description
+
+`object action.create(object/array actions)`
+
+This method allows to create new actions.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object action.create(object/array actions)`
+
+Este método permite criar novas ações.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="5a9be3c9" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Actions to create.
+
+Additionally to the [standard action properties](object#action), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|filter|object|[Action filter](/manual/api/reference/action/object#action-filter) object for the action.|
+|operations|array|[Action operations](/manual/api/reference/action/object#action-operation) to create for the action.|
+|recovery\_operations|array|[Action recovery operations](/manual/api/reference/action/object#action-recovery-operation) to create for the action.|
+|update\_operations|array|[Action update operations](/manual/api/reference/action/object#action-update-operation) to create for the action.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Ações a serem criadas.
+
+Além das [propriedades padrão da ação](object#action), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|filter|object|Objeto [Action filter](/manual/api/reference/action/object#action-filter) para a ação.|
+|operations|array|[Operações de ação](/manual/api/reference/action/object#action-operation) a serem criadas para a ação.|
+|recovery\_operations|array|[Operações de recuperação de ação](/manual/api/reference/action/object#action-recovery-operation) a serem criadas para a ação.|
+|update\_operations|array|[Operações de atualização de ação](/manual/api/reference/action/object#action-update-operation) a serem criadas para a ação.|</target>
+      </trans-unit>
+      <trans-unit id="2830affd" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created actions
+under the `actionids` property. The order of the returned IDs matches
+the order of the passed actions.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs das ações criadas
+sob a propriedade `actionids`. A ordem dos IDs retornados corresponde
+a ordem das ações passadas.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="afc96865" xml:space="preserve">
+        <source>#### Create a trigger action
+
+Create a trigger action that will begin once a trigger (with the word "memory" in its name) from host "10084" goes into a PROBLEM state.
+The action will have 4 configured operations.
+The first and immediate operation will send a message to all users in user group "7" via media type "1".
+If the event is not resolved in 30 minutes, the second operation will run [script](/manual/web_interface/frontend_sections/alerts/scripts#configuring-a-global-script) "5" (script with scope "Action operation") on all hosts in group "2".
+If the event is resolved, a recovery operation will notify all users who received any messages regarding the problem.
+If the event is updated, an acknowledge/update operation will notify (with a custom subject and message) all users who received any messages regarding the problem.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Trigger action",
+        "eventsource": 0,
+        "esc_period": "30m",
+        "filter": {
+            "evaltype": 0,
+            "conditions": [
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10084"
+                },
+                {
+                    "conditiontype": 3,
+                    "operator": 2,
+                    "value": "memory"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 0,
+                "esc_step_from": 1,
+                "esc_step_to": 1,
+                "opmessage_grp": [
+                    {
+                        "usrgrpid": "7"
+                    }
+                ],
+                "opmessage": {
+                    "default_msg": 1,
+                    "mediatypeid": "1"
+                }
+            },
+            {
+                "operationtype": 1,
+                "esc_step_from": 2,
+                "esc_step_to": 2,
+                "opconditions": [
+                    {
+                        "conditiontype": 14,
+                        "operator": 0,
+                        "value": "0"
+                    }
+                ],
+                "opcommand_grp": [
+                    {
+                        "groupid": "2"
+                    }
+                ],
+                "opcommand": {
+                    "scriptid": "5"
+                }
+            }
+        ],
+        "recovery_operations": [
+            {
+                "operationtype": "11",
+                "opmessage": {
+                    "default_msg": 1
+                }
+            }
+        ],
+        "update_operations": [
+            {
+                "operationtype": "12",
+                "opmessage": {
+                    "default_msg": 0,
+                    "message": "Custom update operation message body",
+                    "subject": "Custom update operation message subject"
+                }
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "17"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar uma ação de trigger
+
+Crie uma ação de trigger que será iniciada assim que uma trigger (com a palavra "memory" em seu nome) do host "10084" entrar em estado de PROBLEMA.
+A ação terá 4 operações configuradas.
+A primeira operação, imediata, enviará uma mensagem para todos os usuários do grupo de usuários "7" via tipo de mídia "1".
+Se o evento não for resolvido em 30 minutos, a segunda operação executará o [script](/manual/web_interface/frontend_sections/alerts/scripts#configuring-a-global-script) "5" (script com escopo "Operação de ação") em todos os hosts do grupo "2".
+Se o evento for resolvido, uma operação de recuperação notificará todos os usuários que receberam qualquer mensagem sobre o problema.
+Se o evento for atualizado, uma operação de reconhecimento/atualização notificará (com assunto e mensagem personalizados) todos os usuários que receberam qualquer mensagem sobre o problema.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Trigger action",
+        "eventsource": 0,
+        "esc_period": "30m",
+        "filter": {
+            "evaltype": 0,
+            "conditions": [
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10084"
+                },
+                {
+                    "conditiontype": 3,
+                    "operator": 2,
+                    "value": "memory"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 0,
+                "esc_step_from": 1,
+                "esc_step_to": 1,
+                "opmessage_grp": [
+                    {
+                        "usrgrpid": "7"
+                    }
+                ],
+                "opmessage": {
+                    "default_msg": 1,
+                    "mediatypeid": "1"
+                }
+            },
+            {
+                "operationtype": 1,
+                "esc_step_from": 2,
+                "esc_step_to": 2,
+                "opconditions": [
+                    {
+                        "conditiontype": 14,
+                        "operator": 0,
+                        "value": "0"
+                    }
+                ],
+                "opcommand_grp": [
+                    {
+                        "groupid": "2"
+                    }
+                ],
+                "opcommand": {
+                    "scriptid": "5"
+                }
+            }
+        ],
+        "recovery_operations": [
+            {
+                "operationtype": "11",
+                "opmessage": {
+                    "default_msg": 1
+                }
+            }
+        ],
+        "update_operations": [
+            {
+                "operationtype": "12",
+                "opmessage": {
+                    "default_msg": 0,
+                    "message": "Custom update operation message body",
+                    "subject": "Custom update operation message subject"
+                }
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "17"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="53bdbb4b" xml:space="preserve">
+        <source>#### Create a discovery action
+
+Create a discovery action that will link template "10001" to discovered hosts.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Discovery action",
+        "eventsource": 1,
+        "filter": {
+            "evaltype": 0,
+            "conditions": [
+                {
+                    "conditiontype": 21,
+                    "operator": 0,
+                    "value": "1"
+                },
+                {
+                    "conditiontype": 10,
+                    "operator": 0,
+                    "value": "2"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 6,
+                "optemplate": [
+                    {
+                        "templateid": "10001"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "18"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar uma ação de descoberta
+
+Crie uma ação de descoberta que vinculará o template "10001" aos hosts descobertos.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Discovery action",
+        "eventsource": 1,
+        "filter": {
+            "evaltype": 0,
+            "conditions": [
+                {
+                    "conditiontype": 21,
+                    "operator": 0,
+                    "value": "1"
+                },
+                {
+                    "conditiontype": 10,
+                    "operator": 0,
+                    "value": "2"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 6,
+                "optemplate": [
+                    {
+                        "templateid": "10001"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "18"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="de84bbc4" xml:space="preserve">
+        <source>#### Using a custom expression filter
+
+Create a trigger action that uses a custom expression - "A and (B or C)" - for evaluating action conditions.
+Once a trigger with a severity higher or equal to "Warning" from host "10084" or host "10106" goes into a PROBLEM state,
+the action will send a message to all users in user group "7" via media type "1".
+The formula IDs "A", "B" and "C" have been chosen arbitrarily.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Trigger action",
+        "eventsource": 0,
+        "esc_period": "15m",
+        "filter": {
+            "evaltype": 3,
+            "formula": "A and (B or C)",
+            "conditions": [
+                {
+                    "conditiontype": 4,
+                    "operator": 5,
+                    "value": "2",
+                    "formulaid": "A"
+                },
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10084",
+                    "formulaid": "B"
+                },
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10106",
+                    "formulaid": "C"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 0,
+                "esc_step_from": 1,
+                "esc_step_to": 1,
+                "opmessage_grp": [
+                    {
+                        "usrgrpid": "7"
+                    }
+                ],
+                "opmessage": {
+                    "default_msg": 1,
+                    "mediatypeid": "1"
+                }
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "18"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Usando um filtro de expressão personalizada
+
+Crie uma ação de trigger que use uma expressão personalizada - "A and (B or C)" - para avaliar as condições da ação.
+Assim que um trigger com severidade maior ou igual a "Warning" do host "10084" ou do host "10106" entrar em estado de PROBLEMA,
+a ação enviará uma mensagem para todos os usuários no grupo de usuários "7" via tipo de mídia "1".
+Os IDs de fórmula "A", "B" e "C" foram escolhidos arbitrariamente.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Trigger action",
+        "eventsource": 0,
+        "esc_period": "15m",
+        "filter": {
+            "evaltype": 3,
+            "formula": "A and (B or C)",
+            "conditions": [
+                {
+                    "conditiontype": 4,
+                    "operator": 5,
+                    "value": "2",
+                    "formulaid": "A"
+                },
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10084",
+                    "formulaid": "B"
+                },
+                {
+                    "conditiontype": 1,
+                    "operator": 0,
+                    "value": "10106",
+                    "formulaid": "C"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": 0,
+                "esc_step_from": 1,
+                "esc_step_to": 1,
+                "opmessage_grp": [
+                    {
+                        "usrgrpid": "7"
+                    }
+                ],
+                "opmessage": {
+                    "default_msg": 1,
+                    "mediatypeid": "1"
+                }
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "18"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="b81a306b" xml:space="preserve">
+        <source>#### Create agent autoregistration rule
+
+Create an autoregistration action that adds a host to host group "2" when the host name contains "SRV" or metadata contains "AlmaLinux".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Register Linux servers",
+        "eventsource": "2",
+        "filter": {
+            "evaltype": "2",
+            "conditions": [
+                {
+                    "conditiontype": "22",
+                    "operator": "2",
+                    "value": "SRV"
+                },
+                {
+                    "conditiontype": "24",
+                    "operator": "2",
+                    "value": "AlmaLinux"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": "4",
+                "opgroup": [
+                    {
+                        "groupid": "2"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            19
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar regra de auto-registro de agent
+
+Crie uma ação de auto-registro que adicione um host ao grupo de hosts "2" quando o nome do host contiver "SRV" ou os metadados contiverem "AlmaLinux".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Register Linux servers",
+        "eventsource": "2",
+        "filter": {
+            "evaltype": "2",
+            "conditions": [
+                {
+                    "conditiontype": "22",
+                    "operator": "2",
+                    "value": "SRV"
+                },
+                {
+                    "conditiontype": "24",
+                    "operator": "2",
+                    "value": "AlmaLinux"
+                }
+            ]
+        },
+        "operations": [
+            {
+                "operationtype": "4",
+                "opgroup": [
+                    {
+                        "groupid": "2"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            19
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="35a2b594" xml:space="preserve">
+        <source>#### Create agent autoregistration rule with host tags
+
+Create an autoregistration action that adds a host to host group "2" and adds two host tags.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Register Linux servers with tags",
+        "eventsource": "2",
+        "operations": [
+            {
+                "operationtype": "4",
+                "opgroup": [
+                    {
+                        "groupid": "2"
+                    }
+                ]
+            },
+            {
+                "operationtype": "13",
+                "optag": [
+                    {
+                        "tag": "location",
+                        "value": "office"
+                    },
+                    {
+                        "tag": "city",
+                        "value": "Riga"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            20
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar regra de auto-registro de agent com tags de host
+
+Crie uma ação de auto-registro que adicione um host ao grupo de hosts "2" e adicione duas tags de host.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.create",
+    "params": {
+        "name": "Register Linux servers with tags",
+        "eventsource": "2",
+        "operations": [
+            {
+                "operationtype": "4",
+                "opgroup": [
+                    {
+                        "groupid": "2"
+                    }
+                ]
+            },
+            {
+                "operationtype": "13",
+                "optag": [
+                    {
+                        "tag": "location",
+                        "value": "office"
+                    },
+                    {
+                        "tag": "city",
+                        "value": "Riga"
+                    }
+                ]
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            20
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="755496f7" xml:space="preserve">
+        <source>### See also
+
+-   [Action filter](object#action-filter)
+-   [Action operation](object#action-operation)
+-   [Script](/manual/api/reference/script/object)</source>
+        <target>### Veja também
+
+-   [Filtro de ação](object#action-filter)
+-   [Operação de ação](object#action-operation)
+-   [Script](/manual/api/reference/script/object)</target>
+      </trans-unit>
+      <trans-unit id="32335876" xml:space="preserve">
+        <source>### Source
+
+CAction::create() in *ui/include/classes/api/services/CAction.php*.</source>
+        <target>### Fonte
+
+CAction::create() in *ui/include/classes/api/services/CAction.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/notes.md">
+    <body>
+      <trans-unit id="54ecc26e" xml:space="preserve">
+        <source># 5 Notes on low-level discovery</source>
+        <target># 5 Notas sobre descoberta de baixo nível</target>
+      </trans-unit>
+      <trans-unit id="40e2ce9f" xml:space="preserve">
+        <source>#### Using LLD macros in user macro contexts
+
+LLD macros may be used inside user macro context, for example, [in
+trigger
+prototypes](/manual/config/macros/user_macros_context#use_cases).</source>
+        <target>#### Usando macros LLD em contextos de macro de usuário
+
+As macros LLD podem ser usadas dentro do contexto da macro do usuário, por exemplo, [em
+acionar
+protótipos](/manual/config/macros/user_macros_context#use_cases).</target>
+      </trans-unit>
+      <trans-unit id="071e9701" xml:space="preserve">
+        <source>#### Multiple LLD rules for the same item
+
+It is possible to define several low-level discovery rules with the same discovery item.
+
+To do that you need to define the Alias agent
+[parameter](/manual/appendix/config/zabbix_agentd), allowing to use
+altered discovery item keys in different discovery rules, for example
+`vfs.fs.discovery[foo]`, `vfs.fs.discovery[bar]`, etc.</source>
+        <target>#### Várias regras de LLD para o mesmo item
+
+É possível definir várias regras de descoberta de baixo nível com o mesmo item de descoberta.
+
+Para isso, você precisa definir o parâmetro Alias do agent
+[parâmetro](/manual/appendix/config/zabbix_agentd), permitindo usar
+chaves de item de descoberta alteradas em diferentes regras de descoberta, por exemplo
+`vfs.fs.discovery[foo]`, `vfs.fs.discovery[bar]`, etc.</target>
+      </trans-unit>
+      <trans-unit id="a8d6d602" xml:space="preserve">
+        <source>#### Data limits for return values
+
+There is no limit for low-level discovery rule JSON data if it is received directly by Zabbix server.
+This is because the return values are processed without being stored in a database.
+
+There is also no limit for custom low-level discovery rules.
+However, if custom low-level discovery rule data is retrieved using a user parameter, the user parameter [return value limit](/manual/config/items/userparameters#command-result) applies.
+
+If data has to go through Zabbix proxy, it has to store this data in the database.
+In such a case, [database limits](/manual/config/items/item#text-data-limits) apply.</source>
+        <target>#### Limites de dados para valores de retorno
+
+Não há limite para os dados JSON da regra de descoberta de baixo nível se forem recebidos diretamente pelo Zabbix server.
+Isso ocorre porque os valores de retorno são processados sem serem armazenados em um banco de dados.
+
+Também não há limite para regras de descoberta de baixo nível personalizadas.
+No entanto, se os dados da regra de descoberta de baixo nível personalizada forem recuperados usando um parâmetro de usuário, o [limite de valor de retorno do parâmetro de usuário](/manual/config/items/userparameters#command-result) se aplica.
+
+Se os dados tiverem que passar pelo Zabbix proxy, eles terão que ser armazenados no banco de dados.
+Nesse caso, os [limites do banco de dados](/manual/config/items/item#text-data-limits) se aplicam.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

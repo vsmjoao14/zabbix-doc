@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/graphitem/object.md">
+    <body>
+      <trans-unit id="168caa7a" xml:space="preserve">
+        <source># Graph item object
+
+The following objects are directly related to the `graphitem` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphitem/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f6083c57" xml:space="preserve">
+        <source>### Graph item
+
+::: noteclassic
+Graph items can only be modified via the `graph`
+API.
+:::
+
+The graph item object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|gitemid|ID|ID of the graph item.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|color|string|Graph item's draw color as a hexadecimal color code.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|itemid|ID|ID of the item.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|calc\_fnc|integer|Value of the item that will be displayed.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - minimum value;&lt;br&gt;2 - *(default)* average value;&lt;br&gt;4 - maximum value;&lt;br&gt;7 - all values;&lt;br&gt;9 - last value, used only by pie and exploded graphs.|
+|drawtype|integer|Draw style of the graph item.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* line;&lt;br&gt;1 - filled region;&lt;br&gt;2 - bold line;&lt;br&gt;3 - dot;&lt;br&gt;4 - dashed line;&lt;br&gt;5 - gradient line.|
+|graphid|ID|ID of the graph that the graph item belongs to.|
+|sortorder|integer|Position of the item in the graph.&lt;br&gt;&lt;br&gt;Default: starts with "0" and increases by one with each entry.|
+|type|integer|Type of graph item.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* simple;&lt;br&gt;2 - graph sum, used only by pie and exploded graphs.|
+|yaxisside|integer|Side of the graph where the graph item's Y scale will be drawn.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* left side;&lt;br&gt;1 - right side.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphitem/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

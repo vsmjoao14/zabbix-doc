@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/discoveryrule/copy.md">
+    <body>
+      <trans-unit id="04928fa3" xml:space="preserve">
+        <source># discoveryrule.copy</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9c0108a2" xml:space="preserve">
+        <source>
+::: noteimportant
+This method is deprecated and will be removed in the future.
+Instead, you can configure LLD rules on templates and apply these templates to other templates or hosts, effectively copying the LLD rules to the specified targets.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8ae93b5b" xml:space="preserve">
+        <source>### Description
+
+`object discoveryrule.copy(object parameters)`
+
+This method allows to copy LLD rules with all of the prototypes to the
+given hosts.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="47295f20" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the LLD rules to copy and the target
+hosts.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|discoveryids|array|IDs of the [LLD rules](/manual/api/reference/discoveryrule/object#lld-rule) to be copied.|
+|hostids|array|IDs of the [hosts](/manual/api/reference/host/object#host) to copy the LLD rules to.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b8760eee" xml:space="preserve">
+        <source>### Return values
+
+`(boolean)` Returns `true` if the copying was successful.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="91be874e" xml:space="preserve">
+        <source>#### Copy an LLD rule to multiple hosts
+
+Copy an LLD rule to two hosts.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "discoveryrule.copy",
+    "params": {
+        "discoveryids": [
+            "27426"
+        ],
+        "hostids": [
+            "10196",
+            "10197"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": true,
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8870f994" xml:space="preserve">
+        <source>### Source
+
+CDiscoveryRule::copy() in
+*ui/include/classes/api/services/CDiscoveryRule.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/discoveryrule/copy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

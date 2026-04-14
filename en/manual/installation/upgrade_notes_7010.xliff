@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/installation/upgrade_notes_7010.md">
+    <body>
+      <trans-unit id="d617909d" xml:space="preserve">
+        <source># 21 Upgrade notes for 7.0.10</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7010.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7956e0fa" xml:space="preserve">
+        <source>
+## Breaking changes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7010.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="015fd01e" xml:space="preserve">
+        <source>
+#### MSSQL Zabbix agent 2 plugin update
+
+The template [MSSQL by Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mssql_agent2?at=refs%2Fheads%2Frelease%2F7.0) has been updated with filters to include or exclude discovered quorum members by name as well as a service filter that allows filtering by cluster name to exclude empty clusters. To have the template work without errors, the [MSSQL Zabbix agent 2 plugin](/manual/appendix/config/zabbix_agent2_plugins/mssql_plugin) must be updated to a version equal to or above 7.0.10.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7010.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d9c132ec" xml:space="preserve">
+        <source>## Other</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7010.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ea4717af" xml:space="preserve">
+        <source>#### Improved DNS resolution handling for agent pollers
+
+In this version, the agent poller will attempt to connect to all addresses returned by the DNS lookup. This improvement ensures that if one IP address is unreachable, the agent poller can try the next one, increasing the likelihood of a successful connection.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7010.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

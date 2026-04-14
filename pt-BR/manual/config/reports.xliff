@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/reports.md">
+    <body>
+      <trans-unit id="b7726307" xml:space="preserve">
+        <source># 14 Scheduled reports</source>
+        <target># 14 Relatórios agendados</target>
+      </trans-unit>
+      <trans-unit id="ebee5a26" xml:space="preserve">
+        <source>#### Overview
+
+With the *Scheduled reports* feature, you can set up a PDF version of a given dashboard to be sent to specified recipients at recurring intervals.
+
+![](/assets/en/manual/web_interface/scheduled_report_pdf_example.png){width="600"}
+
+Pre-requisites:
+
+-   Zabbix web service must be installed and configured correctly to enable scheduled report generation - see [Setting up scheduled reports](/manual/appendix/install/web_service) for instructions.
+-   A user must have a [user role](/manual/web_interface/frontend_sections/users/user_roles) of type *Admin* or *Super admin* with the following permissions:
+    - *Scheduled reports* in the *Access to UI elements* block (to view report settings)
+    - *Manage scheduled reports* in the *Access to actions* block (to create/edit reports)
+
+To create a scheduled report in Zabbix frontend, do the following:
+
+-   Go to: *Reports* &gt; *Scheduled reports*.
+-   Click *Create report* in the upper right corner of the screen.
+-   Enter parameters of the report in the form.
+
+You can also create a report by opening an existing one, clicking the *Clone* button, and then saving it under a different name.</source>
+        <target>#### Visão geral
+
+Com o recurso *Relatórios agendados*, você pode configurar o envio de uma versão em PDF de um determinado dashboard para destinatários especificados em intervalos recorrentes.
+
+![](/assets/en/manual/web_interface/scheduled_report_pdf_example.png){width="600"}
+
+Pré-requisitos:
+
+-   O serviço web do Zabbix deve estar instalado e configurado corretamente para permitir a geração de relatórios agendados - consulte [Configurando relatórios agendados](/manual/appendix/install/web_service) para instruções.
+-   Um usuário deve ter uma [função de usuário](/manual/web_interface/frontend_sections/users/user_roles) do tipo *Admin* ou *Super admin* com as seguintes permissões:
+    - *Relatórios agendados* no bloco *Acesso aos elementos da interface* (para visualizar as configurações do relatório)
+    - *Gerenciar relatórios agendados* no bloco *Acesso às ações* (para criar/editar relatórios)
+
+Para criar um relatório agendado no frontend do Zabbix, faça o seguinte:
+
+-   Vá para: *Relatórios* &gt; *Relatórios agendados*.
+-   Clique em *Criar relatório* no canto superior direito da tela.
+-   Insira os parâmetros do relatório no formulário.
+
+Você também pode criar um relatório abrindo um já existente, clicando no botão *Clonar* e, em seguida, salvando-o com um nome diferente.</target>
+      </trans-unit>
+      <trans-unit id="3569c870" xml:space="preserve">
+        <source>#### Configuration
+
+The *Scheduled reports* tab contains general report attributes.
+
+![](../../../assets/en/manual/web_interface/scheduled_report.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Owner*|User that creates a report. *Super admin* level users are allowed to change the owner. For *Admin* level users, this field is read-only.|
+|*Name*|Name of the report; must be unique.|
+|*Dashboard*|Dashboard on which the report is based; only one dashboard can be selected at a time. To select a dashboard, start typing the name - a list of matching dashboards will appear; scroll down to select. Alternatively, you may click *Select* next to the field and select a dashboard from the displayed list.|
+|*Period*|Time period for which the report will be prepared. Select the previous day, week, month, or year.|
+|*Cycle*|Report generation frequency. The reports can be sent daily, weekly, monthly, or yearly. "Weekly" mode allows to select days of the week when the report will be sent.|
+|*Start time*|Time of the day in the format hh:mm when the report will be prepared. Note that Zabbix server time zone will be used.|
+|*Repeat on*|Days of the week when the report will be sent. This field is available only if *Cycle* is set to "Weekly".|
+|*Start date*|Date when regular report generation should be started.|
+|*End date*|Date when regular report generation should be stopped.|
+|*Subject*|Subject of the report email. Supports {TIME} macro.|
+|*Message*|Body of the report email. Supports {TIME} macro.|
+|*Subscriptions*|List of report recipients. By default, includes only the report owner. Any Zabbix user with configured email media may be specified as a report recipient.&lt;br&gt;Click *Add user* or *Add user group* to add more recipients.&lt;br&gt;Click the username to edit settings:&lt;br&gt;*Generate report by* - whether the report data should be generated based on the dashboard permissions of the current user or the recipient.&lt;br&gt;*Status* - select "Include" to send the report to the user or "Exclude" to prevent sending the report to this user. At least one user must have the "Include" status. The "Exclude" status can be used to exclude specific users from a user group that is included.&lt;br&gt;&lt;br&gt;Note that users with insufficient permissions (that is, users with a role based on the *Admin* user type who are not members of the same user group as the recipient or report owner) will see "Inaccessible user" or "Inaccessible user group" instead of the actual names in the fields *Recipient* and *Generate report by*; the fields *Status* and *Action* will be displayed as read-only.|
+|*Enabled*|Report status. Clearing this checkbox will disable the report.|
+|*Description*|An optional description of the report. This description is for internal use and will not be sent to report recipients.|</source>
+        <target>#### Configuração
+
+A aba *Relatórios agendados* contém os atributos gerais do relatório.
+
+![](../../../assets/en/manual/web_interface/scheduled_report.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Proprietário*|Usuário que cria o relatório. Usuários com nível *Super admin* podem alterar o proprietário. Para usuários com nível *Admin*, este campo é somente leitura.|
+|*Nome*|Nome do relatório; deve ser único.|
+|*Dashboard*|Dashboard no qual o relatório é baseado; apenas um dashboard pode ser selecionado por vez. Para selecionar um dashboard, comece a digitar o nome - uma lista de dashboards correspondentes aparecerá; role para baixo para selecionar. Alternativamente, você pode clicar em *Selecionar* ao lado do campo e selecionar um dashboard da lista exibida.|
+|*Período*|Período de tempo para o qual o relatório será preparado. Selecione o dia, semana, mês ou ano anterior.|
+|*Ciclo*|Frequência de geração do relatório. Os relatórios podem ser enviados diariamente, semanalmente, mensalmente ou anualmente. O modo "Semanal" permite selecionar os dias da semana em que o relatório será enviado.|
+|*Hora de início*|Hora do dia no formato hh:mm em que o relatório será preparado. Observe que será usado o fuso horário do Zabbix server.|
+|*Repetir em*|Dias da semana em que o relatório será enviado. Este campo está disponível apenas se o *Ciclo* estiver definido como "Semanal".|
+|*Data de início*|Data em que a geração regular do relatório deve ser iniciada.|
+|*Data de término*|Data em que a geração regular do relatório deve ser interrompida.|
+|*Assunto*|Assunto do e-mail do relatório. Suporta a macro {TIME}.|
+|*Mensagem*|Corpo do e-mail do relatório. Suporta a macro {TIME}.|
+|*Assinaturas*|Lista de destinatários do relatório. Por padrão, inclui apenas o proprietário do relatório. Qualquer usuário do Zabbix com mídia de e-mail configurada pode ser especificado como destinatário do relatório.&lt;br&gt;Clique em *Adicionar usuário* ou *Adicionar grupo de usuários* para adicionar mais destinatários.&lt;br&gt;Clique no nome de usuário para editar as configurações:&lt;br&gt;*Gerar relatório por* - se os dados do relatório devem ser gerados com base nas permissões do dashboard do usuário atual ou do destinatário.&lt;br&gt;*Status* - selecione "Incluir" para enviar o relatório ao usuário ou "Excluir" para impedir o envio do relatório a esse usuário. Pelo menos um usuário deve ter o status "Incluir". O status "Excluir" pode ser usado para excluir usuários específicos de um grupo de usuários que está incluído.&lt;br&gt;&lt;br&gt;Observe que usuários com permissões insuficientes (ou seja, usuários com uma função baseada no tipo de usuário *Admin* que não são membros do mesmo grupo de usuários que o destinatário ou proprietário do relatório) verão "Usuário inacessível" ou "Grupo de usuários inacessível" em vez dos nomes reais nos campos *Destinatário* e *Gerar relatório por*; os campos *Status* e *Ação* serão exibidos como somente leitura.|
+|*Habilitado*|Status do relatório. Desmarcar esta caixa desabilitará o relatório.|
+|*Descrição*|Uma descrição opcional do relatório. Esta descrição é para uso interno e não será enviada aos destinatários do relatório.|</target>
+      </trans-unit>
+      <trans-unit id="85d102d6" xml:space="preserve">
+        <source>##### Form buttons
+
+Buttons at the bottom of the form allow to perform several operations.
+
+|   |   |
+|--|--------|
+|![](../../../assets/en/manual/config/button_add.png)|Add a report. This button is only available for new reports.|
+|![](../../../assets/en/manual/config/button_update.png)|Update the properties of a report.|
+|![](../../../assets/en/manual/config/button_clone.png)|Create another report based on the properties of the current report.|
+|![](../../../assets/en/manual/config/button_test.png)|Test if report configuration is correct by sending a report to the current user.|
+|![](../../../assets/en/manual/config/button_delete.png)|Delete the report.|
+|![](../../../assets/en/manual/config/button_cancel.png)|Cancel the editing of report properties.|</source>
+        <target>##### Botões do formulário
+
+Os botões na parte inferior do formulário permitem realizar várias operações.
+
+|   |   |
+|--|--------|
+|![](../../../assets/en/manual/config/button_add.png)|Adicionar um relatório. Este botão está disponível apenas para novos relatórios.|
+|![](../../../assets/en/manual/config/button_update.png)|Atualizar as propriedades de um relatório.|
+|![](../../../assets/en/manual/config/button_clone.png)|Criar outro relatório com base nas propriedades do relatório atual.|
+|![](../../../assets/en/manual/config/button_test.png)|Testar se a configuração do relatório está correta enviando um relatório para o usuário atual.|
+|![](../../../assets/en/manual/config/button_delete.png)|Excluir o relatório.|
+|![](../../../assets/en/manual/config/button_cancel.png)|Cancelar a edição das propriedades do relatório.|</target>
+      </trans-unit>
+      <trans-unit id="89bf58f3" xml:space="preserve">
+        <source>##### Testing
+
+To test a report, click the *Test* button at the bottom of the report configuration form.
+
+::: noteclassic
+The *Test* button is not available if the report configuration form has been opened from the dashboard [action menu](/manual/web_interface/frontend_sections/dashboards#viewing_and_editing_a_dashboard).
+:::
+
+If the configuration is correct, the test report is sent immediately to the current user.
+For test reports, subscribers and *Generate report by* user settings are ignored.
+
+If the configuration is incorrect, an error message is displayed describing the possible cause.
+
+![](../../../assets/en/manual/web_interface/report_test_error.png)</source>
+        <target>##### Testando
+
+Para testar um relatório, clique no botão *Testar* na parte inferior do formulário de configuração do relatório.
+
+::: noteclassic
+O botão *Testar* não está disponível se o formulário de configuração do relatório foi aberto a partir do [menu de ações](/manual/web_interface/frontend_sections/dashboards#viewing_and_editing_a_dashboard) do dashboard.
+:::
+
+Se a configuração estiver correta, o relatório de teste é enviado imediatamente para o usuário atual.
+Para relatórios de teste, as configurações de assinantes e de usuário em *Gerar relatório por* são ignoradas.
+
+Se a configuração estiver incorreta, uma mensagem de erro é exibida descrevendo a possível causa.
+
+![](../../../assets/pt/manual/web_interface/report_test_error.png)</target>
+      </trans-unit>
+      <trans-unit id="f360cc6f" xml:space="preserve">
+        <source>##### Updating a report
+
+To update an existing report, click the report name, make the required configuration changes, and then click the *Update* button.
+
+If an existing report is updated by another user and this user changes the Dashboard, upon clicking the *Update* button, a warning message "Report generated by other users will be changed to the current user" will be displayed.
+
+![](../../../assets/en/manual/web_interface/report_update.png)
+
+Clicking *OK* at this step will lead to the following changes:
+
+-   *Generate report by* settings will be updated to display the user who edited the report last (unless *Generate report by* is set to the recipient).
+-   Users that have been displayed as "Inaccessible user" or "Inaccessible user group" will be deleted from the list of report subscribers.
+
+Clicking *Cancel* will close the configuration form and cancel the report update.</source>
+        <target>##### Atualizando um relatório
+
+Para atualizar um relatório existente, clique no nome do relatório, faça as alterações de configuração necessárias e clique no botão *Atualizar*.
+
+Se um relatório existente for atualizado por outro usuário e esse usuário alterar o Dashboard, ao clicar no botão *Atualizar*, será exibida uma mensagem de aviso "O relatório gerado por outros usuários será alterado para o usuário atual".
+
+![](../../../assets/en/manual/web_interface/report_update.png)
+
+Clicar em *OK* nesta etapa levará às seguintes alterações:
+
+- As configurações de *Gerar relatório por* serão atualizadas para exibir o usuário que editou o relatório por último (a menos que *Gerar relatório por* esteja definido para o destinatário).
+- Usuários que foram exibidos como "Usuário inacessível" ou "Grupo de usuários inacessível" serão excluídos da lista de assinantes do relatório.
+
+Clicar em *Cancelar* fechará o formulário de configuração e cancelará a atualização do relatório.</target>
+      </trans-unit>
+      <trans-unit id="58eab3c1" xml:space="preserve">
+        <source>##### Cloning a report
+
+To quickly clone an existing report, click the *Clone* button at the bottom of an existing report configuration form.
+When cloning a report created by another user, the current user becomes the owner of the new report.
+
+Report settings will be copied to the new report configuration form with respect to user permissions:
+
+-   If the user who clones a report has no permissions to a dashboard, the *Dashboard* field will be cleared.
+-   If the user who clones a report has no permissions to some users or user groups in the *Subscriptions* list, inaccessible recipients will not be cloned.
+-   *Generate report by* settings will be updated to display the current user (unless *Generate report by* is set to the recipient).
+
+Change the required settings and the report name, then click *Add*.</source>
+        <target>##### Clonando um relatório
+
+Para clonar rapidamente um relatório existente, clique no botão *Clonar* na parte inferior de um formulário de configuração de relatório existente.
+Ao clonar um relatório criado por outro usuário, o usuário atual se torna o proprietário do novo relatório.
+
+As configurações do relatório serão copiadas para o novo formulário de configuração do relatório, respeitando as permissões do usuário:
+
+-   Se o usuário que clona um relatório não tiver permissões para um dashboard, o campo *Dashboard* será limpo.
+-   Se o usuário que clona um relatório não tiver permissões para alguns usuários ou grupos de usuários na lista de *Assinaturas*, os destinatários inacessíveis não serão clonados.
+-   As configurações de *Gerar relatório por* serão atualizadas para exibir o usuário atual (a menos que *Gerar relatório por* esteja definido para o destinatário).
+
+Altere as configurações necessárias e o nome do relatório e clique em *Adicionar*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

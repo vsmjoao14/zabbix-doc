@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/system.md">
+    <body>
+      <trans-unit id="d8b4b063" xml:space="preserve">
+        <source># 25 System information</source>
+        <target># 25 Informações do sistema</target>
+      </trans-unit>
+      <trans-unit id="acdd6f8c" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*System Information*](/manual/web_interface/frontend_sections/dashboards/widgets/system) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *System information* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <target>### Descrição
+
+Esses parâmetros e os possíveis valores de propriedade para os respectivos objetos de campo do widget do dashboard permitem configurar o widget [*Informações do sistema*](/manual/web_interface/frontend_sections/dashboards/widgets/system) nos métodos `dashboard.create` e `dashboard.update`.
+
+::: noteimportant
+As propriedades `fields` do widget não são validadas durante a criação ou atualização de um dashboard.
+Isso permite que os usuários modifiquem [widgets internos](/manual/web_interface/frontend_sections/dashboards/widgets) e criem [widgets personalizados](/devel/modules/tutorials/widget), mas também introduz o risco de criar ou atualizar widgets incorretamente.
+Para garantir a criação ou atualização bem-sucedida do widget *Informações do sistema*, consulte o comportamento dos parâmetros descrito nas tabelas abaixo.
+:::</target>
+      </trans-unit>
+      <trans-unit id="59ca3d9b" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *System Information* widget.
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Refresh interval*|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - *(default)* 15 minutes.|
+|*Show*|0|info_type|0 - *(default)* System stats;&lt;br&gt;1 - High availability nodes.|
+|*Show software update check details*|0|show_software_update_check_details|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if [`AllowSoftwareUpdateCheck`](/manual/appendix/config/zabbix_server#allowsoftwareupdatecheck) in Zabbix server configuration is enabled and *Show* is set to "System stats"|</source>
+        <target>### Parâmetros
+
+Os seguintes parâmetros são suportados para o widget *Informações do sistema*.
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Intervalo de atualização*|0|rf_rate|0 - Sem atualização;&lt;br&gt;10 - 10 segundos;&lt;br&gt;30 - 30 segundos;&lt;br&gt;60 - 1 minuto;&lt;br&gt;120 - 2 minutos;&lt;br&gt;600 - 10 minutos;&lt;br&gt;900 - *(padrão)* 15 minutos.|
+|*Mostrar*|0|info_type|0 - *(padrão)* Estatísticas do sistema;&lt;br&gt;1 - Nós de alta disponibilidade.|
+|*Mostrar detalhes da verificação de atualização de software*|0|show_software_update_check_details|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se [`AllowSoftwareUpdateCheck`](/manual/appendix/config/zabbix_server#allowsoftwareupdatecheck) na configuração do Zabbix server estiver habilitado e *Mostrar* estiver definido como "Estatísticas do sistema"|</target>
+      </trans-unit>
+      <trans-unit id="c23d8683" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *System information* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <target>### Exemplos
+
+Os exemplos a seguir visam apenas descrever a configuração dos objetos de campo do widget do painel para o widget *Informações do sistema*.
+Para obter mais informações sobre como configurar um painel, consulte [`dashboard.create`](/manual/api/reference/dashboard/create).</target>
+      </trans-unit>
+      <trans-unit id="91f3e344" xml:space="preserve">
+        <source>#### Configuring a *System information* widget
+
+Configure a *System information* widget that displays system stats with a refresh interval of 10 minutes and software update check enabled.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "systeminfo",
+                        "name": "System information",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "rf_rate",
+                                "value": 600
+                            },
+                            {
+                                "type": 0,
+                                "name": "show_software_update_check_details",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Configurando um widget *Informações do sistema*
+
+Configure um widget *Informações do sistema* que exibe estatísticas do sistema com um intervalo de atualização de 10 minutos e verificação de atualização de software ativada.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "systeminfo",
+                        "name": "System information",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "rf_rate",
+                                "value": 600
+                            },
+                            {
+                                "type": 0,
+                                "name": "show_software_update_check_details",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="ee77e7cb" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <target>### Veja também
+
+-   [Campo do widget do dashboard](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

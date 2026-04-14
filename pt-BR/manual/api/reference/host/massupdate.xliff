@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/host/massupdate.md">
+    <body>
+      <trans-unit id="4a6b3375" xml:space="preserve">
+        <source># host.massupdate</source>
+        <target>## host.massupdate</target>
+      </trans-unit>
+      <trans-unit id="10cbc072" xml:space="preserve">
+        <source>### Description
+
+`object host.massupdate(object parameters)`
+
+This method allows to simultaneously replace or remove related objects
+and update properties on multiple hosts.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object host.massupdate(object parameters)`
+
+Este método permite substituir ou remover objetos relacionados simultaneamente
+e atualizar propriedades em vários hosts.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6d664071" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the hosts to update and the
+properties that should be updated.
+
+Additionally to the [standard host properties](object#host), the method
+accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) to be updated.&lt;br&gt;&lt;br&gt;The hosts must have only the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|groups|object/array|[Host groups](/manual/api/reference/hostgroup/object) to replace the current host groups the hosts belong to.&lt;br&gt;&lt;br&gt;The host groups must have only the `groupid` property defined.|
+|interfaces|object/array|[Host interfaces](/manual/api/reference/hostinterface/object) to replace the current host interfaces on the given hosts.|
+|inventory|object|[Host inventory](/manual/api/reference/host/object#host-inventory) properties.&lt;br&gt;&lt;br&gt;Host inventory mode cannot be updated using the `inventory` parameter, use `inventory_mode` instead.|
+|macros|object/array|[User macros](/manual/api/reference/usermacro/object) to replace the current user macros on the given hosts.|
+|templates|object/array|[Templates](/manual/api/reference/template/object) to replace the currently linked templates on the given hosts.&lt;br&gt;&lt;br&gt;The templates must have only the `templateid` property defined.|
+|templates\_clear|object/array|[Templates](/manual/api/reference/template/object) to unlink and clear from the given hosts.&lt;br&gt;&lt;br&gt;The templates must have only the `templateid` property defined.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos hosts a serem atualizados e as propriedades que devem ser atualizadas.
+
+Além das [propriedades padrão do host](object#host), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) a serem atualizados.&lt;br&gt;&lt;br&gt;Os hosts devem ter apenas a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|groups|object/array|[Grupos de hosts](/manual/api/reference/hostgroup/object) para substituir os grupos de hosts atuais aos quais os hosts pertencem.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter apenas a propriedade `groupid` definida.|
+|interfaces|object/array|[Interfaces de host](/manual/api/reference/hostinterface/object) para substituir as interfaces de host atuais nos hosts fornecidos.|
+|inventory|object|Propriedades do [Inventário do host](/manual/api/reference/host/object#host-inventory).&lt;br&gt;&lt;br&gt;O modo de inventário do host não pode ser atualizado usando o parâmetro `inventory`, use `inventory_mode` em vez disso.|
+|macros|object/array|[Macros de usuário](/manual/api/reference/usermacro/object) para substituir as macros de usuário atuais nos hosts fornecidos.|
+|templates|object/array|[Templates](/manual/api/reference/template/object) para substituir os templates atualmente vinculados nos hosts fornecidos.&lt;br&gt;&lt;br&gt;Os templates devem ter apenas a propriedade `templateid` definida.|
+|templates\_clear|object/array|[Templates](/manual/api/reference/template/object) para desvincular e limpar dos hosts fornecidos.&lt;br&gt;&lt;br&gt;Os templates devem ter apenas a propriedade `templateid` definida.|</target>
+      </trans-unit>
+      <trans-unit id="d166b99b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated hosts
+under the `hostids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos hosts atualizados
+sob a propriedade `hostids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4a8d8b94" xml:space="preserve">
+        <source>#### Enabling multiple hosts
+
+Enable monitoring of two hosts, that is, set their status to "0".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.massupdate",
+    "params": {
+        "hosts": [
+            {
+                "hostid": "69665"
+            },
+            {
+                "hostid": "69666"
+            }
+        ],
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "69665",
+            "69666"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Habilitando múltiplos hosts
+
+Habilite o monitoramento de dois hosts, ou seja, defina seu status como "0".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.massupdate",
+    "params": {
+        "hosts": [
+            {
+                "hostid": "69665"
+            },
+            {
+                "hostid": "69666"
+            }
+        ],
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "69665",
+            "69666"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="4b09fb40" xml:space="preserve">
+        <source>### See also
+
+-   [host.update](update)
+-   [host.massadd](massadd)
+-   [host.massremove](massremove)
+-   [Host group](/manual/api/reference/hostgroup/object#host-group)
+-   [Template](/manual/api/reference/template/object#host-group)
+-   [User
+    macro](/manual/api/reference/usermacro/object#hosttemplate-level-macro)
+-   [Host
+    interface](/manual/api/reference/hostinterface/object#host-interface)</source>
+        <target>### Veja também
+
+-   [host.update](update)
+-   [host.massadd](massadd)
+-   [host.massremove](massremove)
+-   [Grupo de host](/manual/api/reference/hostgroup/object#host-group)
+-   [Template](/manual/api/reference/template/object#host-group)
+-   [Macro de usuário](/manual/api/reference/usermacro/object#hosttemplate-level-macro)
+-   [Interface de host](/manual/api/reference/hostinterface/object#host-interface)</target>
+      </trans-unit>
+      <trans-unit id="ad74e98b" xml:space="preserve">
+        <source>### Source
+
+CHost::massUpdate() in *ui/include/classes/api/services/CHost.php*.</source>
+        <target>### Fonte
+
+CHost::massUpdate() em *ui/include/classes/api/services/CHost.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

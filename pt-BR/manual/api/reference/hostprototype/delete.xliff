@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostprototype/delete.md">
+    <body>
+      <trans-unit id="8f15992f" xml:space="preserve">
+        <source># hostprototype.delete</source>
+        <target># hostprototype.delete</target>
+      </trans-unit>
+      <trans-unit id="f7c792a6" xml:space="preserve">
+        <source>### Description
+
+`object hostprototype.delete(array hostPrototypeIds)`
+
+This method allows to delete host prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostprototype.delete(array hostPrototypeIds)`
+
+Este método permite excluir protótipos de host.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="65284f99" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the host prototypes to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos protótipos de host a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="78e6f07c" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted host
+prototypes under the `hostids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do host excluído
+protótipos sob a propriedade `hostids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="48be53a2" xml:space="preserve">
+        <source>#### Deleting multiple host prototypes
+
+Delete two host prototypes.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostprototype.delete",
+    "params": [
+        "10103",
+        "10105"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "10103",
+            "10105"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo múltiplos protótipos de host
+
+Exclua dois protótipos de host.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostprototype.delete",
+    "params": [
+        "10103",
+        "10105"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hostids": [
+            "10103",
+            "10105"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="dd993f84" xml:space="preserve">
+        <source>### Source
+
+CHostPrototype::delete() in
+*ui/include/classes/api/services/CHostPrototype.php*.</source>
+        <target>### Fonte
+
+CHostPrototype::delete() in
+*ui/include/classes/api/services/CHostPrototype.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

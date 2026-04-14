@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/maintenance/update.md">
+    <body>
+      <trans-unit id="8c711e69" xml:space="preserve">
+        <source># maintenance.update</source>
+        <target># maintenance.update</target>
+      </trans-unit>
+      <trans-unit id="292dcffa" xml:space="preserve">
+        <source>### Description
+
+`object maintenance.update(object/array maintenances)`
+
+This method allows to update existing maintenances.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object maintenance.update(object/array maintenances)`
+
+Este método permite atualizar manutenções existentes.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="678c22b3" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Maintenance properties to be updated.
+
+The `maintenanceid` property must be defined for each maintenance, all
+other properties are optional. Only the passed properties will be
+updated, all others will remain unchanged.
+
+Additionally to the [standard maintenance
+properties](object#maintenance), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groups|object/array|[Host groups](/manual/api/reference/hostgroup/object) to replace the current groups.&lt;br&gt;&lt;br&gt;The host groups must have only the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `hosts` is not set|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) to replace the current hosts.&lt;br&gt;&lt;br&gt;The hosts must have only the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `groups` is not set|
+|timeperiods|object/array|Maintenance [time periods](/manual/api/reference/maintenance/object#time-period) to replace the current periods.|
+|tags|object/array|[Problem tags](/manual/api/reference/maintenance/object#problem-tag) to replace the current tags.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if `maintenance_type` of [Maintenance object](object#maintenance) is set to "with data collection"|
+|groupids&lt;br&gt;(deprecated)|array|This parameter is deprecated, please use `groups` instead.&lt;br&gt;IDs of the host groups that will undergo maintenance.|
+|hostids&lt;br&gt;(deprecated)|array|This parameter is deprecated, please use `hosts` instead.&lt;br&gt;IDs of the hosts that will undergo maintenance.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades de manutenção a serem atualizadas.
+
+A propriedade `maintenanceid` deve ser definida para cada manutenção, todas as outras propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas.
+
+Além das [propriedades padrão de manutenção](object#maintenance), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groups|object/array|[Grupos de hosts](/manual/api/reference/hostgroup/object) para substituir os grupos atuais.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter apenas a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `hosts` não estiver definido|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) para substituir os hosts atuais.&lt;br&gt;&lt;br&gt;Os hosts devem ter apenas a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `groups` não estiver definido|
+|timeperiods|object/array|[Períodos de tempo](/manual/api/reference/maintenance/object#time-period) de manutenção para substituir os períodos atuais.|
+|tags|object/array|[Tags de problema](/manual/api/reference/maintenance/object#problem-tag) para substituir as tags atuais.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se `maintenance_type` do [objeto Maintenance](object#maintenance) estiver definido como "com coleta de dados"|
+|groupids&lt;br&gt;(obsoleto)|array|Este parâmetro está obsoleto, por favor use `groups` em seu lugar.&lt;br&gt;IDs dos grupos de hosts que entrarão em manutenção.|
+|hostids&lt;br&gt;(obsoleto)|array|Este parâmetro está obsoleto, por favor use `hosts` em seu lugar.&lt;br&gt;IDs dos hosts que entrarão em manutenção.|</target>
+      </trans-unit>
+      <trans-unit id="b9ffa219" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated
+maintenances under the `maintenanceids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs das manutenções atualizadas na propriedade `maintenanceids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="25215f8d" xml:space="preserve">
+        <source>#### Assigning different hosts
+
+Replace the hosts currently assigned to maintenance with two different ones.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "maintenance.update",
+    "params": {
+        "maintenanceid": "3",
+        "hosts": [
+            {"hostid": "10085"},
+            {"hostid": "10084"}
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "maintenanceids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atribuindo hosts diferentes
+
+Substitua os hosts atualmente atribuídos à manutenção por dois diferentes.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "maintenance.update",
+    "params": {
+        "maintenanceid": "3",
+        "hosts": [
+            {"hostid": "10085"},
+            {"hostid": "10084"}
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "maintenanceids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="82b3ef0e" xml:space="preserve">
+        <source>### See also
+
+-   [Time period](object#time-period)</source>
+        <target>### Veja também
+
+-   [Período de tempo](object#time-period)</target>
+      </trans-unit>
+      <trans-unit id="63ad1661" xml:space="preserve">
+        <source>### Source
+
+CMaintenance::update() in
+*ui/include/classes/api/services/CMaintenance.php*.</source>
+        <target>### Fonte
+
+CMaintenance::update() in
+*ui/include/classes/api/services/CMaintenance.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

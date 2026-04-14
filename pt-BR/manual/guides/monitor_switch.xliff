@@ -1,0 +1,771 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_switch.md">
+    <body>
+      <trans-unit id="7d35b712" xml:space="preserve">
+        <source># 10 Monitor a network switch or router with Zabbix</source>
+        <target># 10 Monitore um switch ou roteador de rede com o Zabbix</target>
+      </trans-unit>
+      <trans-unit id="aea68f1a" xml:space="preserve">
+        <source>## Introduction
+
+This guide walks you through the steps required to start basic monitoring of your network switch or router using Zabbix.
+A Cisco router is used as an example, but the procedure applies to any SNMP-enabled network device.
+
+**Who this guide is for**
+
+This guide is designed for new Zabbix users and network administrators who want to quickly enable basic monitoring for network devices.
+If you require deep customization or advanced configuration options, please refer to the [SNMP agent](/manual/config/items/itemtypes/snmp) page or the [Configuration](/manual/config) section of Zabbix manual.
+
+**Prerequisites**
+
+Before proceeding with this guide, ensure that you have:
+
+-   Zabbix server and Zabbix frontend installed: install according to the instructions for your operating system (see [Installation from packages](/manual/installation/install_from_packages) and [Web interface installation](/manual/installation/frontend)).
+-   Zabbix agent installed if monitoring local network metrics.
+-   SNMP-enabled device: a network switch or router (for example, a Cisco router) with SNMP enabled.
+-   [MIB files](/manual/config/items/itemtypes/snmp/mibs) installed: Installing MIB files enables Zabbix to translate numeric OIDs into human‐readable names and descriptions.
+Without proper MIB support, you may see only numeric values, making it harder to configure items and troubleshoot issues.
+
+To install MIB files on Ubuntu:
+
+1\. Install the MIB downloader package:
+
+```bash
+sudo apt-get update
+sudo apt-get install snmp-mibs-downloader
+```
+
+If you need to add vendor-specific MIBs (e.g., from Cisco, Juniper), place them in the appropriate MIB directory:
+
+-   For Linux-based systems common locations include /usr/share/snmp/mibs/ or /usr/local/share/snmp/mibs/.
+-   For Zabbix installations MIB files can be stored in /var/lib/zabbix/mibs/.
+
+Ensure the MIBDIRS environment variable or the snmp.conf file includes the correct path.
+
+To verify that your system recognizes the new MIBs, use:
+
+```bash
+snmptranslate -IR -On &lt;MIB-NAME&gt;::&lt;object&gt;
+```
+
+For detailed instructions, refer to your SNMP library documentation:
+
+-   [Cisco MIBs](https://github.com/cisco/cisco-mibs)
+-   [Juniper MIBs](https://apps.juniper.net/mib-explorer/)
+
+2\. Edit ``/etc/snmp/snmp.conf`` and comment out the line that starts with `mibs :` to allow the system to load all available MIBs.
+
+3\. Verify by running an ``snmpwalk`` (for example, ``snmpwalk -v 2c -c &lt;your_community_string&gt; &lt;device_IP&gt;``) and check that OIDs are displayed with descriptive names.
+
+Depending on your environment, some steps in this guide may slightly differ.
+This guide is based on an environment running Ubuntu and a Cisco Catalyst 3750V2-24FS network device being monitored.
+
+It is assumed that your network device is already physically installed and connected.</source>
+        <target>## Introdução
+
+Este guia orienta você nas etapas necessárias para iniciar o monitoramento básico do seu switch ou roteador de rede usando o Zabbix.
+Um roteador Cisco é usado como exemplo, mas o procedimento se aplica a qualquer dispositivo de rede habilitado para SNMP.
+
+**Para quem é este guia**
+
+Este guia foi desenvolvido para novos usuários do Zabbix e administradores de rede que desejam ativar rapidamente o monitoramento básico de dispositivos de rede.
+Se você precisar de personalização avançada ou opções de configuração avançadas, consulte a página do [agente SNMP](/manual/config/items/itemtypes/snmp) ou a seção [Configuração](/manual/config) do manual do Zabbix.
+
+**Pré-requisitos**
+
+Antes de prosseguir com este guia, certifique-se de que você tenha:
+
+-   Zabbix server e Zabbix frontend instalados: instale de acordo com as instruções para o seu sistema operacional (consulte [Instalação a partir de pacotes](/manual/installation/install_from_packages) e [Instalação da interface web](/manual/installation/frontend)).
+-   Zabbix agent instalado se for monitorar métricas de rede locais.
+-   Dispositivo habilitado para SNMP: um switch ou roteador de rede (por exemplo, um roteador Cisco) com SNMP ativado.
+-   [Arquivos MIB](/manual/config/items/itemtypes/snmp/mibs) instalados: a instalação dos arquivos MIB permite que o Zabbix traduza OIDs numéricos em nomes e descrições legíveis.
+Sem o suporte adequado a MIB, você pode ver apenas valores numéricos, tornando mais difícil configurar items e solucionar problemas.
+
+Para instalar arquivos MIB no Ubuntu:
+
+1\. Instale o pacote de download de MIB:
+
+```bash
+sudo apt-get update
+sudo apt-get install snmp-mibs-downloader
+```
+
+Se você precisar adicionar MIBs específicas de fornecedores (por exemplo, da Cisco, Juniper), coloque-as no diretório MIB apropriado:
+
+-   Para sistemas baseados em Linux, os locais comuns incluem /usr/share/snmp/mibs/ ou /usr/local/share/snmp/mibs/.
+-   Para instalações do Zabbix, os arquivos MIB podem ser armazenados em /var/lib/zabbix/mibs/.
+
+Certifique-se de que a variável de ambiente MIBDIRS ou o arquivo snmp.conf inclua o caminho correto.
+
+Para verificar se o seu sistema reconhece as novas MIBs, use:
+
+```bash
+snmptranslate -IR -On &lt;MIB-NAME&gt;::&lt;object&gt;
+```
+
+Para instruções detalhadas, consulte a documentação da sua biblioteca SNMP:
+
+-   [Cisco MIBs](https://github.com/cisco/cisco-mibs)
+-   [Juniper MIBs](https://apps.juniper.net/mib-explorer/)
+
+2\. Edite o arquivo ``/etc/snmp/snmp.conf`` e comente a linha que começa com `mibs :` para permitir que o sistema carregue todas as MIBs disponíveis.
+
+3\. Verifique executando um ``snmpwalk`` (por exemplo, ``snmpwalk -v 2c -c &lt;sua_string_de_comunidade&gt; &lt;IP_do_dispositivo&gt;``) e verifique se os OIDs são exibidos com nomes descritivos.
+
+Dependendo do seu ambiente, algumas etapas deste guia podem ser ligeiramente diferentes.
+Este guia é baseado em um ambiente executando Ubuntu e um dispositivo de rede Cisco Catalyst 3750V2-24FS sendo monitorado.
+
+Pressupõe-se que seu dispositivo de rede já esteja fisicamente instalado e conectado.</target>
+      </trans-unit>
+      <trans-unit id="703f62e1" xml:space="preserve">
+        <source>
+## Configure the network device (Cisco router example)
+
+For monitoring via SNMP, you must configure your network device to allow SNMP queries.
+The example below is for SNMPv2 and does not take into account existing settings.
+Caution: applying these commands may override current SNMP configurations.
+
+For a Cisco router, the configuration typically involves steps written below.</source>
+        <target>## Configurar o dispositivo de rede (exemplo de roteador Cisco)
+
+Para monitoramento via SNMP, você deve configurar seu dispositivo de rede para permitir consultas SNMP.
+O exemplo abaixo é para SNMPv2 e não leva em consideração as configurações existentes.
+Atenção: aplicar esses comandos pode substituir as configurações SNMP atuais.
+
+Para um roteador Cisco, a configuração normalmente envolve as etapas descritas abaixo.</target>
+      </trans-unit>
+      <trans-unit id="e36b1d35" xml:space="preserve">
+        <source>
+### SNMPv2 Example
+
+1\. Enable SNMP and set community string.
+
+[Log in](https://www.cisco.com/c/en/us/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb4982-access-an-smb-switch-cli-using-ssh-or-telnet.html) to your Cisco router's console and enter configuration mode:
+
+```default
+configure terminal
+```
+
+Then, [enable SNMP](https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html) by specifying a read-only community string.
+For example:
+
+```default
+snmp-server community &lt;your_community_string&gt; RO
+```
+
+Replace ``&lt;your_community_string&gt;`` with your secure community string.
+Note: the RO (Read-Only) option allows SNMP to retrieve data from the device but prevents any configuration changes.
+
+It is recommended to restrict SNMP access to only the necessary devices for security reasons.
+For further guidance on configuring access control lists (ACLs), refer to [Cisco's official documentation](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3000/sw/security/503_u2_2/Cisco_n3k_security_cg_503_u2_2_chapter7.html?dtid=osscdc000283).
+
+2\. Save the configuration.
+
+Save your changes to ensure SNMP settings persist after a reboot:
+
+```default
+write memory
+```</source>
+        <target>### Exemplo SNMPv2
+
+1\. Habilite o SNMP e defina a string da comunidade.
+
+[Faça login](https://www.cisco.com/c/en/us/support/docs/smb/switches/cisco-small-business-300-series-managed-switches/smb4982-access-an-smb-switch-cli-using-ssh-or-telnet.html) no console do seu roteador Cisco e entre no modo de configuração:
+
+```default
+configure terminal
+```
+
+Em seguida, [habilite o SNMP](https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html) especificando uma string de comunidade somente leitura.
+Por exemplo:
+
+```default
+snmp-server community &lt;your_community_string&gt; RO
+```
+
+Substitua ``&lt;your_community_string&gt;`` pela sua string de comunidade segura.
+Nota: a opção RO (Read-Only) permite que o SNMP recupere dados do dispositivo, mas impede quaisquer alterações de configuração.
+
+Recomenda-se restringir o acesso SNMP apenas aos dispositivos necessários por motivos de segurança.
+Para obter mais orientações sobre como configurar listas de controle de acesso (ACLs), consulte a [documentação oficial da Cisco](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus3000/sw/security/503_u2_2/Cisco_n3k_security_cg_503_u2_2_chapter7.html?dtid=osscdc000283).
+
+2\. Salve a configuração.
+
+Salve suas alterações para garantir que as configurações do SNMP persistam após uma reinicialização:
+
+```default
+write memory
+```</target>
+      </trans-unit>
+      <trans-unit id="87017956" xml:space="preserve">
+        <source>
+### SNMPv3 Example
+
+SNMPv3 provides enhanced security with authentication and encryption.
+Its configuration is more secure than SNMPv2 and should be verified against your device-specific documentation.
+
+1\. Create an SNMP group.
+
+Configure an SNMPv3 group with privacy (encryption) enabled:
+
+```default
+configure terminal
+snmp-server group &lt;your_group&gt; v3 priv
+```
+
+2\. Create an SNMP user.
+
+Add an SNMPv3 user with authentication and privacy.
+Replace the placeholders with your desired values:
+
+```default
+snmp-server user &lt;your_user&gt; &lt;your_group&gt; v3 auth md5 &lt;auth_password&gt; priv aes 128 &lt;priv_password&gt;
+```
+
+3\. Save the configuration:
+
+```default
+write memory
+```
+
+For further details or model-specific instructions, you may refer to external [Cisco SNMP configuration tutorials](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-cfg-snmp-support.html).
+This guide, however, provides the basic steps for enabling SNMP monitoring.</source>
+        <target>### Exemplo SNMPv3
+
+O SNMPv3 oferece segurança aprimorada com autenticação e criptografia.
+Sua configuração é mais segura do que o SNMPv2 e deve ser verificada de acordo com a documentação específica do seu dispositivo.
+
+1\. Crie um grupo SNMP.
+
+Configure um grupo SNMPv3 com privacidade (criptografia) ativada:
+
+```default
+configure terminal
+snmp-server group &lt;seu_grupo&gt; v3 priv
+```
+
+2\. Crie um usuário SNMP.
+
+Adicione um usuário SNMPv3 com autenticação e privacidade.
+Substitua os espaços reservados pelos valores desejados:
+
+```default
+snmp-server user &lt;seu_usuario&gt; &lt;seu_grupo&gt; v3 auth md5 &lt;senha_autenticacao&gt; priv aes 128 &lt;senha_privacidade&gt;
+```
+
+3\. Salve a configuração:
+
+```default
+write memory
+```
+
+Para mais detalhes ou instruções específicas para o modelo, consulte os [tutoriais de configuração SNMP da Cisco](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-cfg-snmp-support.html).
+Este guia, no entanto, fornece as etapas básicas para habilitar o monitoramento SNMP.</target>
+      </trans-unit>
+      <trans-unit id="8df5d064" xml:space="preserve">
+        <source>
+## Configure Zabbix frontend</source>
+        <target>## Configurar o frontend do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="3dc3ccce" xml:space="preserve">
+        <source>
+### Create a host in Zabbix frontend
+
+1\. Log into Zabbix frontend.
+
+2\. Add a new host.
+
+Navigate to *Data collection &gt; Hosts* and click on *Create host*.
+
+-   *Host name*: enter a name for your device (e.g., "Cisco Router").
+-   Host groups: select an existing group or create a new group such as "Network Devices".
+-   Interfaces:
+    -   Click *Add* under Interfaces.
+    -   Choose *SNMP* as the interface type.
+    -   Enter the IP address or DNS name of your Cisco router.
+    -   Set the default SNMP port (usually 161).
+    -   Use the drop-down menu to select the appropriate SNMP version (e.g. SNMPv2).
+    -   For SNMPv1/v2, enter the community string in the *SNMP community* field.
+    For SNMPv3, additional credentials (*Context name*, *Security name*, and *Security level*, etc.) will be prompted.
+
+3\. Link Templates
+
+In the *Templates* field, select the SNMP template that best matches your device.
+Zabbix provides a range of pre-built [SNMP templates](/manual/config/templates_out_of_the_box/network_devices#devices) for many device families.
+For example, if you are monitoring a Cisco device, choose the template that corresponds to your device’s OS or model (such as Cisco IOS SNMP or Cisco Catalyst 3750\&lt;device model\&gt; SNMP).
+
+4\. Click on *Add* to save the host.
+
+![](../../../assets/en/manual/guides/switch_host.png){width="600"}
+
+![](../../../assets/en/manual/guides/switch_host1.png){width="600"}</source>
+        <target>### Crie um host no frontend do Zabbix
+
+1\. Faça login no frontend do Zabbix.
+
+2\. Adicione um novo host.
+
+Navegue até *Coleta de dados &gt; Hosts* e clique em *Criar host*.
+
+-   *Nome do host*: insira um nome para o seu dispositivo (por exemplo, "Cisco Router").
+-   Grupos de hosts: selecione um grupo existente ou crie um novo grupo, como "Dispositivos de Rede".
+-   Interfaces:
+    -   Clique em *Adicionar* em Interfaces.
+    -   Escolha *SNMP* como o tipo de interface.
+    -   Insira o endereço IP ou nome DNS do seu roteador Cisco.
+    -   Defina a porta SNMP padrão (geralmente 161).
+    -   Use o menu suspenso para selecionar a versão SNMP apropriada (por exemplo, SNMPv2).
+    -   Para SNMPv1/v2, insira a string de comunidade no campo *Comunidade SNMP*.
+    Para SNMPv3, credenciais adicionais (*Nome do contexto*, *Nome de segurança* e *Nível de segurança*, etc.) serão solicitadas.
+
+3\. Vincule templates
+
+No campo *Templates*, selecione o template SNMP que melhor corresponde ao seu dispositivo.
+O Zabbix fornece uma variedade de [templates SNMP](/manual/config/templates_out_of_the_box/network_devices#devices) pré-construídos para várias famílias de dispositivos.
+Por exemplo, se você estiver monitorando um dispositivo Cisco, escolha o template que corresponde ao sistema operacional ou modelo do seu dispositivo (como Cisco IOS SNMP ou Cisco Catalyst 3750\&lt;modelo do dispositivo\&gt; SNMP).
+
+4\. Clique em *Adicionar* para salvar o host.
+
+![](../../../assets/en/manual/guides/switch_host.png){width="600"}
+
+![](../../../assets/en/manual/guides/switch_host1.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="a35d4c3a" xml:space="preserve">
+        <source>## View collected metrics
+
+Congratulations! Zabbix is now set up to monitor your network device.
+
+Latest Data:
+
+-   Navigate to Monitoring &gt; Latest data in the Zabbix frontend.
+
+![](../../../assets/en/manual/guides/switch_hosts.png){width="600"}
+
+-   Select your “Cisco Router” host (or discovered hosts) to view metrics such as hardware and network uptime, ICMP loss, ping, and response time, etc.
+
+![](../../../assets/en/manual/guides/switch_data.png){width="600"}
+
+-   Graphs and screens:
+
+To visualize the performance data, click on *Graphs* next to the SNMP items to see detailed metrics.
+
+As a next step, you can:
+
+-   [Add custom SNMP items](#create_snmp_items) to monitor additional metrics.
+-   [Set up problem alerts](#set_up_problem_alerts) to receive notifications about potential issues.</source>
+        <target>## Visualizar métricas coletadas
+
+Parabéns! O Zabbix agora está configurado para monitorar seu dispositivo de rede.
+
+Últimos Dados:
+
+-   Navegue até Monitoramento &gt; Últimos dados no frontend do Zabbix.
+
+![](../../../assets/en/manual/guides/switch_hosts.png){width="600"}
+
+-   Selecione seu host “Cisco Router” (ou hosts descobertos) para visualizar métricas como tempo de atividade de hardware e rede, perda de ICMP, ping, tempo de resposta, etc.
+
+![](../../../assets/en/manual/guides/switch_data.png){width="600"}
+
+-   Gráficos e telas:
+
+Para visualizar os dados de desempenho, clique em *Gráficos* ao lado dos itens SNMP para ver métricas detalhadas.
+
+Como próximo passo, você pode:
+
+-   [Adicionar itens SNMP personalizados](#create_snmp_items) para monitorar métricas adicionais.
+-   [Configurar alertas de problemas](#set_up_problem_alerts) para receber notificações sobre possíveis problemas.</target>
+      </trans-unit>
+      <trans-unit id="ff776e8a" xml:space="preserve">
+        <source>### Create SNMP items
+
+Once the host is set up, you can create items to monitor specific metrics.
+Note: this step is optional if you're using a template, as templates already contain default sets of items.
+
+1\. Identify the SNMP OID:
+
+Use the ``snmpwalk`` command to list available OIDs on your device.
+For example:
+
+```bash
+snmpwalk -v 2c -c &lt;your_community_string&gt; &lt;device_IP&gt; .
+```
+
+Find the OID for the metric you wish to monitor (for instance, IF-MIB::ifHCInOctets.3 for incoming traffic on port 3).
+To get the numeric OID, you can use:
+
+```bash
+snmpget -v 2c -c &lt;your_community_string&gt; -On &lt;device_IP&gt; IF-MIB::ifHCInOctets.3
+```
+
+2\. Create an SNMP item:
+
+-   Navigate to *Data collection &gt; Hosts* and click on the *Items* tab for your SNMP host and click *Create item*.
+-   *Name*: enter a descriptive name (e.g., “Port 3 Incoming Traffic”).
+-   *Type*: select *SNMP agent*.
+-   *Key*: provide a meaningful key (e.g., ``cisco.ifHCInOctets.3``).
+-   *Host interface*: ensure the SNMP interface is selected.
+-   *SNMP OID*: enter the OID using one of the supported formats, for example:
+    -   ``get[1.3.6.1.2.1.31.1.1.1.6.3]`` for a single value;
+    -   ``walk[1.3.6.1.2.1.31.1.1.1.6.3]`` to retrieve a subtree of values asynchronously.
+
+![](../../../assets/en/manual/guides/switch_item.png){width="600"}
+
+-   *Preprocessing* (if needed): if the item returns a cumulative counter (such as interface traffic), navigate to the *Preprocessing* tab, and add a preprocessing step like “Change per second” to calculate the rate.
+
+![](../../../assets/en/manual/guides/switch_preprocessing.png){width="600"}
+
+To retrieve multiple values in one SNMP transaction, you can specify several OIDs using the syntax ``walk[OID1,OID2,...]``.</source>
+        <target>### Criar items SNMP
+
+Depois que o host estiver configurado, você pode criar items para monitorar métricas específicas.
+Nota: esta etapa é opcional se você estiver usando um template, pois os templates já contêm conjuntos padrão de items.
+
+1\. Identifique o OID SNMP:
+
+Use o comando ``snmpwalk`` para listar os OIDs disponíveis em seu dispositivo.
+Por exemplo:
+
+```bash
+snmpwalk -v 2c -c &lt;sua_string_de_comunidade&gt; &lt;IP_do_dispositivo&gt; .
+```
+
+Encontre o OID para a métrica que deseja monitorar (por exemplo, IF-MIB::ifHCInOctets.3 para tráfego de entrada na porta 3).
+Para obter o OID numérico, você pode usar:
+
+```bash
+snmpget -v 2c -c &lt;sua_string_de_comunidade&gt; -On &lt;IP_do_dispositivo&gt; IF-MIB::ifHCInOctets.3
+```
+
+2\. Crie um item SNMP:
+
+-   Navegue até *Coleta de dados &gt; Hosts*, clique na guia *Items* do seu host SNMP e clique em *Criar item*.
+-   *Nome*: insira um nome descritivo (por exemplo, “Tráfego de entrada da porta 3”).
+-   *Tipo*: selecione *SNMP agent*.
+-   *Chave*: forneça uma chave significativa (por exemplo, ``cisco.ifHCInOctets.3``).
+-   *Interface do host*: certifique-se de que a interface SNMP está selecionada.
+-   *OID SNMP*: insira o OID usando um dos formatos suportados, por exemplo:
+    -   ``get[1.3.6.1.2.1.31.1.1.1.6.3]`` para um único valor;
+    -   ``walk[1.3.6.1.2.1.31.1.1.1.6.3]`` para recuperar uma subárvore de valores de forma assíncrona.
+
+![](../../../assets/en/manual/guides/switch_item.png){width="600"}
+
+-   *Pré-processamento* (se necessário): se o item retornar um contador cumulativo (como tráfego de interface), navegue até a guia *Pré-processamento* e adicione uma etapa de pré-processamento como “Alteração por segundo” para calcular a taxa.
+
+![](../../../assets/en/manual/guides/switch_preprocessing.png){width="600"}
+
+Para recuperar vários valores em uma única transação SNMP, você pode especificar vários OIDs usando a sintaxe ``walk[OID1,OID2,...]``.</target>
+      </trans-unit>
+      <trans-unit id="1b28232c" xml:space="preserve">
+        <source>### Translating OIDs between Numeric and MIB Names
+
+When working with SNMP, you might need to convert between numeric OIDs and their corresponding MIB names.
+This translation helps in identifying and troubleshooting metrics more easily.
+
+-   Translating a MIB name to a numeric OID: use the ``snmptranslate`` command with the ``-On`` option.
+For example, to translate the MIB name ``IF-MIB::ifHCInOctets.3`` to its numeric OID, run:
+
+```bash
+snmptranslate -On IF-MIB::ifHCInOctets.3
+```
+
+This command might output:
+
+```bash
+.1.3.6.1.2.1.31.1.1.1.6.3
+```
+
+-   Translating a numeric OID to its MIB name: use the ``snmptranslate`` command with the ``-IR`` (or ``-m ALL``) option to reverse the translation.
+For example, to translate the numeric OID ``.1.3.6.1.2.1.31.1.1.1.6.3`` back to its MIB name, run:
+
+```bash
+snmptranslate -IR -On .1.3.6.1.2.1.31.1.1.1.6.3
+```
+
+This command might output:
+
+```bash
+IF-MIB::ifHCInOctets.3
+```</source>
+        <target>### Traduzindo OIDs entre Números e Nomes de MIB
+
+Ao trabalhar com SNMP, pode ser necessário converter entre OIDs numéricos e seus respectivos nomes de MIB.
+Essa tradução ajuda a identificar e solucionar problemas de métricas com mais facilidade.
+
+-   Traduzindo um nome de MIB para um OID numérico: use o comando ``snmptranslate`` com a opção ``-On``.
+Por exemplo, para traduzir o nome de MIB ``IF-MIB::ifHCInOctets.3`` para seu OID numérico, execute:
+
+```bash
+snmptranslate -On IF-MIB::ifHCInOctets.3
+```
+
+Esse comando pode retornar:
+
+```bash
+.1.3.6.1.2.1.31.1.1.1.6.3
+```
+
+-   Traduzindo um OID numérico para seu nome de MIB: use o comando ``snmptranslate`` com a opção ``-IR`` (ou ``-m ALL``) para reverter a tradução.
+Por exemplo, para traduzir o OID numérico ``.1.3.6.1.2.1.31.1.1.1.6.3`` de volta para seu nome de MIB, execute:
+
+```bash
+snmptranslate -IR -On .1.3.6.1.2.1.31.1.1.1.6.3
+```
+
+Esse comando pode retornar:
+
+```bash
+IF-MIB::ifHCInOctets.3
+```</target>
+      </trans-unit>
+      <trans-unit id="c98bb7b1" xml:space="preserve">
+        <source>## Set up problem alerts
+
+This guide provides basic configuration steps for sending email alerts.
+
+1\. Navigate to [*User settings &gt; Profile*](/manual/web_interface/user_profile), switch to the *Media* tab and [add your email](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Follow the guide for [Receiving a problem notification](/manual/quickstart/notification).
+
+Next time, when Zabbix detects a problem, you should receive an alert via email.</source>
+        <target>## Configurar alertas de problemas
+
+Este guia fornece etapas básicas de configuração para o envio de alertas por e-mail.
+
+1\. Navegue até [*Configurações do usuário &gt; Perfil*](/manual/web_interface/user_profile), alterne para a guia *Mídia* e [adicione seu e-mail](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Siga o guia para [Receber uma notificação de problema](/manual/quickstart/notification).
+
+Da próxima vez que o Zabbix detectar um problema, você deverá receber um alerta por e-mail.</target>
+      </trans-unit>
+      <trans-unit id="a0c24d90" xml:space="preserve">
+        <source>## Test your configuration
+
+To ensure that Zabbix correctly detects network performance issues, simulate a real problem by increasing the ICMP ping response time threshold.
+
+1\. Open your "Cisco Router" host configuration in Zabbix.
+
+2\. Navigate to the *Macros* tab and select *Inherited and host macros*.
+
+3\. Locate the ``{$ICMP_RESPONSE_TIME_WARN}`` macro (or a similar response time threshold macro).
+
+4\. Set a very low value (e.g., 0.001) to trigger an alert when the ping response exceeds this value.
+
+5\. Click *Update* to apply the changes.
+
+6\. Wait a few moments for Zabbix to detect the simulated issue.
+
+7\. Navigate to *Monitoring &gt; Problems* to verify that an alert appears (e.g., "High ICMP ping response time").
+
+![](../../../assets/en/manual/guides/switch_problem.png){width="600"}
+
+If alerts are [configured](#set-up-problem-alerts), you should also receive a problem alert.
+
+8\. Revert the macro value to its original setting and click *Update* to save the changes.
+
+9\. Confirm that the problem is resolved and disappears from the *Problems* section.</source>
+        <target>## Teste sua configuração
+
+Para garantir que o Zabbix detecte corretamente problemas de desempenho de rede, simule um problema real aumentando o limite de tempo de resposta do ping ICMP.
+
+1\. Abra a configuração do seu host "Cisco Router" no Zabbix.
+
+2\. Navegue até a guia *Macros* e selecione *Macros herdadas e do host*.
+
+3\. Localize a macro ``{$ICMP_RESPONSE_TIME_WARN}`` (ou uma macro semelhante de limite de tempo de resposta).
+
+4\. Defina um valor muito baixo (por exemplo, 0.001) para acionar um alerta quando a resposta do ping exceder esse valor.
+
+5\. Clique em *Atualizar* para aplicar as alterações.
+
+6\. Aguarde alguns instantes para que o Zabbix detecte o problema simulado.
+
+7\. Navegue até *Monitoramento &gt; Problemas* para verificar se um alerta aparece (por exemplo, "Tempo de resposta do ping ICMP alto").
+
+![](../../../assets/en/manual/guides/switch_problem.png){width="600"}
+
+Se os alertas estiverem [configurados](#set-up-problem-alerts), você também deverá receber um alerta de problema.
+
+8\. Retorne o valor da macro para sua configuração original e clique em *Atualizar* para salvar as alterações.
+
+9\. Confirme que o problema foi resolvido e desapareceu da seção *Problemas*.</target>
+      </trans-unit>
+      <trans-unit id="d7537870" xml:space="preserve">
+        <source>## Troubleshooting SNMP Monitoring
+
+If you notice that the SNMP icon in the Zabbix frontend appears RED or no data is collected, try the following steps:
+
+1\. Check SNMP connectivity.
+
+For SNMPv2 run the following command from your Zabbix server:
+
+```bash
+snmpwalk -v 2c -c &lt;community_string&gt; &lt;device_IP&gt; .
+```
+
+This command verifies that the device responds to SNMP queries.
+
+For SNMPv3, include the appropriate SNMPv3 credentials:
+
+```bash
+snmpwalk -v3 -u &lt;your_user&gt; -l authPriv -a MD5 -A &lt;auth_password&gt; -x AES -X &lt;priv_password&gt; &lt;device_IP&gt; .
+```
+
+This verifies that SNMPv3 credentials are correct and the device is responding securely.
+
+2\. Ensure that MIB files are installed and enabled as described in the [prerequisites](#prerequisites).
+To ensure that, following command must not give error when you query a network device:
+
+```bash
+snmpwalk -v 2c -c &lt;your_community_string&gt; &lt;device_IP&gt; ifInOctets
+```
+
+This should return translated OIDs without errors.
+
+3\. Confirm that the SNMP version and credentials configured in Zabbix match those set on your device.
+For instance, review the SNMP settings in the Zabbix host configuration and verify them against your device’s configuration.
+On a Cisco device, you might check the SNMP settings by running:
+
+```default
+show running-config | include snmp
+```
+
+This ensures that the community string (for SNMPv2) or SNMPv3 user details are correct.
+
+4\. Verify that SNMP is correctly enabled on your network device.
+On a Cisco router, log in to the console and run:
+
+```default
+show running-config | include snmp
+```
+
+This command displays the active SNMP configuration and helps confirm that SNMP is properly configured.
+
+5\. Ensure that no firewalls or network issues are blocking SNMP traffic (typically on port 161) between the Zabbix server and the device.
+You can test connectivity using:
+
+nc -zv &lt;device_IP&gt; 161
+
+``nc -zv`` checks if port 161 is open and listening on the device.
+
+Additionally, if you are using UFW on Ubuntu, check the firewall status:
+
+```bash
+sudo ufw status
+```
+
+Or, for iptables:
+
+```bash
+sudo iptables -L -n
+```
+
+6\. Review the Zabbix server log files for any SNMP-related errors to help pinpoint the issue:
+
+```bash
+tail -f /tmp/zabbix_server.log
+```
+
+``tail -f`` allows you to monitor log updates in real time.</source>
+        <target>## Solução de problemas de monitoramento SNMP
+
+Se você notar que o ícone SNMP no frontend do Zabbix aparece VERMELHO ou nenhum dado é coletado, tente as seguintes etapas:
+
+1\. Verifique a conectividade SNMP.
+
+Para SNMPv2, execute o seguinte comando a partir do seu servidor Zabbix:
+
+```bash
+snmpwalk -v 2c -c &lt;community_string&gt; &lt;device_IP&gt; .
+```
+
+Este comando verifica se o dispositivo responde a consultas SNMP.
+
+Para SNMPv3, inclua as credenciais SNMPv3 apropriadas:
+
+```bash
+snmpwalk -v3 -u &lt;your_user&gt; -l authPriv -a MD5 -A &lt;auth_password&gt; -x AES -X &lt;priv_password&gt; &lt;device_IP&gt; .
+```
+
+Isso verifica se as credenciais SNMPv3 estão corretas e se o dispositivo está respondendo de forma segura.
+
+2\. Certifique-se de que os arquivos MIB estejam instalados e habilitados conforme descrito nos [pré-requisitos](#prerequisites).
+Para garantir isso, o seguinte comando não deve apresentar erro ao consultar um dispositivo de rede:
+
+```bash
+snmpwalk -v 2c -c &lt;your_community_string&gt; &lt;device_IP&gt; ifInOctets
+```
+
+Isso deve retornar OIDs traduzidos sem erros.
+
+3\. Confirme se a versão SNMP e as credenciais configuradas no Zabbix correspondem às definidas em seu dispositivo.
+Por exemplo, revise as configurações SNMP na configuração do host do Zabbix e verifique-as em relação à configuração do seu dispositivo.
+Em um dispositivo Cisco, você pode verificar as configurações SNMP executando:
+
+```default
+show running-config | include snmp
+```
+
+Isso garante que a string de comunidade (para SNMPv2) ou os detalhes do usuário SNMPv3 estejam corretos.
+
+4\. Verifique se o SNMP está corretamente habilitado em seu dispositivo de rede.
+Em um roteador Cisco, faça login no console e execute:
+
+```default
+show running-config | include snmp
+```
+
+Este comando exibe a configuração SNMP ativa e ajuda a confirmar se o SNMP está configurado corretamente.
+
+5\. Certifique-se de que nenhum firewall ou problema de rede esteja bloqueando o tráfego SNMP (normalmente na porta 161) entre o servidor Zabbix e o dispositivo.
+Você pode testar a conectividade usando:
+
+nc -zv &lt;device_IP&gt; 161
+
+``nc -zv`` verifica se a porta 161 está aberta e ouvindo no dispositivo.
+
+Além disso, se você estiver usando UFW no Ubuntu, verifique o status do firewall:
+
+```bash
+sudo ufw status
+```
+
+Ou, para iptables:
+
+```bash
+sudo iptables -L -n
+```
+
+6\. Revise os arquivos de log do servidor Zabbix para quaisquer erros relacionados ao SNMP para ajudar a identificar o problema:
+
+```bash
+tail -f /tmp/zabbix_server.log
+```
+
+``tail -f`` permite monitorar as atualizações do log em tempo real.</target>
+      </trans-unit>
+      <trans-unit id="aeb05d60" xml:space="preserve">
+        <source>
+**See also:**
+
+- [Creating an item](/manual/config/items/item) - learn how to add additional metrics.
+- [SNMP agent](/manual/config/items/itemtypes/snmp) - additional information on SNMP monitoring with Zabbix.
+- [Standardized templates for network devices](/manual/config/templates_out_of_the_box/network_devices) - information on available SNMP templates.
+- [Discovery of SNMP OIDs](/manual/discovery/low_level_discovery/examples/snmp_oids_walk) - additional information on SNMP discovery on a switch.
+- [Configuring a network discovery rule](/manual/discovery/network_discovery/rule) - additional information on how to configure a network discovery rule used by Zabbix to discover hosts and services.</source>
+        <target>**Veja também:**
+
+- [Criando um item](/manual/config/items/item) - saiba como adicionar métricas adicionais.
+- [SNMP agent](/manual/config/items/itemtypes/snmp) - informações adicionais sobre o monitoramento SNMP com o Zabbix.
+- [Templates padronizados para dispositivos de rede](/manual/config/templates_out_of_the_box/network_devices) - informações sobre os templates SNMP disponíveis.
+- [Descoberta de OIDs SNMP](/manual/discovery/low_level_discovery/examples/snmp_oids_walk) - informações adicionais sobre a descoberta SNMP em um switch.
+- [Configurando uma regra de descoberta de rede](/manual/discovery/network_discovery/rule) - informações adicionais sobre como configurar uma regra de descoberta de rede usada pelo Zabbix para descobrir hosts e serviços.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

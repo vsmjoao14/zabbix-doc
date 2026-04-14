@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/changes.md">
+    <body>
+      <trans-unit id="0288c9d9" xml:space="preserve">
+        <source># Changes to extension development
+
+This page lists all changes to developing custom Zabbix extensions.</source>
+        <target># Mudanças no desenvolvimento de extensões
+
+Essa página lista todas as mudanças no desenvolvimento de extensões personalizadas do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="ac597f9b" xml:space="preserve">
+        <source>### Changes from 6.4 to 7.0</source>
+        <target>### Mudanças da 6.4 para 7.0</target>
+      </trans-unit>
+      <trans-unit id="b89e6d52" xml:space="preserve">
+        <source>[ZBXNEXT-8086](https://support.zabbix.com/browse/ZBXNEXT-8086) The `template_support` object key is no longer supported for the `manifest.json` file [`widget`](/devel/modules/file_structure/manifest#widget) parameter.
+It is no longer required to determine whether a widget should be available on template dashboards, because, since Zabbix 7.0, template dashboards support all widgets.
+For more information, see [What's new in Zabbix 7.0.0](/manual/introduction/whatsnew700#expanded-widget-availability-on-template-dashboards).</source>
+        <target>[ZBXNEXT-8086](https://support.zabbix.com/browse/ZBXNEXT-8086) A chave de objeto `template_support` não é mais suportada para o parâmetro `manifest.json` [`widget`](/devel/modules/file_structure/manifest#widget).
+Não é mais necessário determinar se um widget deve estar disponível em dashboards de template, pois, desde o Zabbix 7.0, dashboards de template suportam todos os widgets.
+Para mais informações, consulte [O que há de novo no Zabbix 7.0.0](/manual/introduction/whatsnew700#expanded-widget-availability-on-template-dashboards).</target>
+      </trans-unit>
+      <trans-unit id="046078fa" xml:space="preserve">
+        <source>[ZBXNEXT-8145](https://support.zabbix.com/browse/ZBXNEXT-8145), [ZBXNEXT-8683](https://support.zabbix.com/browse/ZBXNEXT-8683), [ZBXNEXT-8686](https://support.zabbix.com/browse/ZBXNEXT-8686) The following [CWidgetField](/devel/modules/widgets/configuration#cwidgetfield) form field classes have been created:
+
+-   *CWidgetFieldTimePeriod*
+-   *CWidgetFieldPatternSelect*
+-   *CWidgetFieldPatternSelectItem*
+-   *CWidgetFieldPatternSelectHost* (replaces *CWidgetFieldHostPatternSelect*)
+-   *CWidgetFieldMultiSelectOverrideHost* (replaces *CWidgetFieldWidgetSelect*)
+
+The *CWidgetFieldGraphDataSet* and *CWidgetFieldGraphOverride* classes have been removed.
+
+For class description, refer to the [CWidgetField](/devel/modules/widgets/configuration#cwidgetfield) section.</source>
+        <target>[ZBXNEXT-8145](https://support.zabbix.com/browse/ZBXNEXT-8145), [ZBXNEXT-8683](https://support.zabbix.com/browse/ZBXNEXT-8683), [ZBXNEXT-8686](https://support.zabbix.com/browse/ZBXNEXT-8686) As seguintes classes de campo de formulário [CWidgetField](/devel/modules/widgets/configuration#cwidgetfield) foram criadas:
+
+-   *CWidgetFieldTimePeriod*
+-   *CWidgetFieldPatternSelect*
+-   *CWidgetFieldPatternSelectItem*
+-   *CWidgetFieldPatternSelectHost* (substitui *CWidgetFieldHostPatternSelect*)
+-   *CWidgetFieldMultiSelectOverrideHost* (substitui *CWidgetFieldWidgetSelect*)
+
+As classes *CWidgetFieldGraphDataSet* e *CWidgetFieldGraphOverride* foram removidas.
+
+Para obter a descrição das classes, consulte a seção [CWidgetField](/devel/modules/widgets/configuration#cwidgetfield).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

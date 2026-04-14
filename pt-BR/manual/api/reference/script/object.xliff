@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/script/object.md">
+    <body>
+      <trans-unit id="8b1700c1" xml:space="preserve">
+        <source># Script object
+
+The following objects are directly related to the `script` API.</source>
+        <target># Objeto script
+
+Os seguintes objetos estão diretamente relacionados à API `script`.</target>
+      </trans-unit>
+      <trans-unit id="9c6db006" xml:space="preserve">
+        <source>### Script
+
+The script object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|scriptid|ID|ID of the script.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the script.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|type|integer|Script type.&lt;br&gt;&lt;br&gt;Possible values if `scope` is set to "action operation":&lt;br&gt;0 - Script;&lt;br&gt;1 - IPMI;&lt;br&gt;2 - SSH;&lt;br&gt;3 - TELNET;&lt;br&gt;5 - Webhook.&lt;br&gt;&lt;br&gt;Possible values if `scope` is set to "manual host action" or "manual event action":&lt;br&gt;6 - URL.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|command|string|Command to run.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Script", "IPMI", "SSH", "TELNET", or "Webhook"|
+|scope|integer|Script scope.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - action operation;&lt;br&gt;2 - manual host action;&lt;br&gt;4 - manual event action.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|execute\_on|integer|Where to run the script.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - run on Zabbix agent;&lt;br&gt;1 - run on Zabbix server. It is *supported* only if execution of global scripts is enabled on Zabbix server;&lt;br&gt;2 - *(default)* run on Zabbix server or proxy.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Script"|
+|menu\_path|string|Folders separated by slash that form a menu like navigation in frontend when clicked on host or event.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `scope` is set to "manual host action" or "manual event action"|
+|authtype|integer|Authentication method used for SSH script type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - password;&lt;br&gt;1 - public key.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "SSH"|
+|username|string|User name used for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH" or "TELNET"|
+|password|string|Password used for SSH scripts with password authentication and TELNET scripts.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "SSH" and `authtype` is set to "password", or `type` is set to "TELNET"|
+|publickey|string|Name of the public key file used for SSH scripts with public key authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH" and `authtype` is set to "public key"|
+|privatekey|string|Name of the private key file used for SSH scripts with public key authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH" and `authtype` is set to "public key"|
+|port|string|Port number used for SSH and TELNET scripts.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "SSH" or "TELNET"|
+|groupid|ID|ID of the host group that the script can be run on.&lt;br&gt;&lt;br&gt;If set to "0", the script will be available on all host groups.&lt;br&gt;&lt;br&gt;Default: 0.|
+|usrgrpid|ID|ID of the user group that will be allowed to run the script.&lt;br&gt;&lt;br&gt;If set to "0", the script will be available for all user groups.&lt;br&gt;&lt;br&gt;Default: 0.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `scope` is set to "manual host action" or "manual event action"|
+|host\_access|integer|Host permissions needed to run the script.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;2 - *(default)* read;&lt;br&gt;3 - write.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `scope` is set to "manual host action" or "manual event action"|
+|confirmation|string|Confirmation pop up text.&lt;br&gt;The pop up will appear when trying to run the script from the Zabbix frontend.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `scope` is set to "manual host action" or "manual event action"|
+|timeout|string|Webhook script execution timeout in seconds. Time suffixes are supported (e.g., 30s, 1m).&lt;br&gt;&lt;br&gt;Possible values: 1-60s.&lt;br&gt;&lt;br&gt;Default: 30s.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Webhook"|
+|parameters|array|Array of [webhook input parameters](/manual/api/reference/script/object#webhook-parameters).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Webhook"|
+|description|string|Description of the script.|
+|url|string|User defined URL.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "URL"|
+|new_window|integer|Open URL in a new window.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - *(default)* Yes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "URL"|
+|manualinput|integer|Indicates whether the script accepts user-provided input.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Disabled;&lt;br&gt;1 - Enabled;&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `scope` is set to "manual host action" or "manual event action"|
+|manualinput_prompt|string|Manual input prompt text.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `manualinput` is set to "Enabled"|
+|manualinput_validator|string|A character string field used to validate the user provided input. The string consists of either a regular expression or a set of values separated by commas.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `manualinput` is set to "Enabled"|
+|manualinput_validator_type|integer|Determines the type of user input expected.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* String. Indicates that manualinput_validator is to be treated as a regular expression;&lt;br&gt;1 - List. Indicates that manualinput_validator is to be treated as a comma-separated list of possible input values.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `manualinput` is set to "Enabled"|
+|manualinput_default_value|string|Default value for auto-filling user input.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `manualinput_validator_type` is set to "String"|</source>
+        <target>### Script
+
+O objeto script possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|scriptid|ID|ID do script.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do script.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|type|integer|Tipo de script.&lt;br&gt;&lt;br&gt;Valores possíveis se `scope` estiver definido como "operação de ação":&lt;br&gt;0 - Script;&lt;br&gt;1 - IPMI;&lt;br&gt;2 - SSH;&lt;br&gt;3 - TELNET;&lt;br&gt;5 - Webhook.&lt;br&gt;&lt;br&gt;Valores possíveis se `scope` estiver definido como "ação manual de host" ou "ação manual de evento":&lt;br&gt;6 - URL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|command|string|Comando a ser executado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "Script", "IPMI", "SSH", "TELNET" ou "Webhook"|
+|scope|integer|Escopo do script.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - operação de ação;&lt;br&gt;2 - ação manual de host;&lt;br&gt;4 - ação manual de evento.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|execute\_on|integer|Onde executar o script.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - executar no Zabbix agent;&lt;br&gt;1 - executar no Zabbix server. É *suportado* apenas se a execução de scripts globais estiver habilitada no Zabbix server;&lt;br&gt;2 - *(padrão)* executar no Zabbix server ou proxy.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "Script"|
+|menu\_path|string|Pastas separadas por barra que formam uma navegação tipo menu no frontend ao clicar no host ou evento.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `scope` estiver definido como "ação manual de host" ou "ação manual de evento"|
+|authtype|integer|Método de autenticação usado para o tipo de script SSH.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - senha;&lt;br&gt;1 - chave pública.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "SSH"|
+|username|string|Nome de usuário usado para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "SSH" ou "TELNET"|
+|password|string|Senha usada para scripts SSH com autenticação por senha e scripts TELNET.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "SSH" e `authtype` estiver definido como "senha", ou `type` estiver definido como "TELNET"|
+|publickey|string|Nome do arquivo de chave pública usado para scripts SSH com autenticação por chave pública.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "SSH" e `authtype` estiver definido como "chave pública"|
+|privatekey|string|Nome do arquivo de chave privada usado para scripts SSH com autenticação por chave pública.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "SSH" e `authtype` estiver definido como "chave pública"|
+|port|string|Número da porta usada para scripts SSH e TELNET.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "SSH" ou "TELNET"|
+|groupid|ID|ID do grupo de hosts no qual o script pode ser executado.&lt;br&gt;&lt;br&gt;Se definido como "0", o script estará disponível em todos os grupos de hosts.&lt;br&gt;&lt;br&gt;Padrão: 0.|
+|usrgrpid|ID|ID do grupo de usuários que terá permissão para executar o script.&lt;br&gt;&lt;br&gt;Se definido como "0", o script estará disponível para todos os grupos de usuários.&lt;br&gt;&lt;br&gt;Padrão: 0.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `scope` estiver definido como "ação manual de host" ou "ação manual de evento"|
+|host\_access|integer|Permissões de host necessárias para executar o script.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;2 - *(padrão)* leitura;&lt;br&gt;3 - gravação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `scope` estiver definido como "ação manual de host" ou "ação manual de evento"|
+|confirmation|string|Texto do pop-up de confirmação.&lt;br&gt;O pop-up aparecerá ao tentar executar o script a partir do frontend do Zabbix.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `scope` estiver definido como "ação manual de host" ou "ação manual de evento"|
+|timeout|string|Tempo limite de execução do script webhook em segundos. Sufixos de tempo são suportados (por exemplo, 30s, 1m).&lt;br&gt;&lt;br&gt;Valores possíveis: 1-60s.&lt;br&gt;&lt;br&gt;Padrão: 30s.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "Webhook"|
+|parameters|array|Array de [parâmetros de entrada do webhook](/manual/api/reference/script/object#webhook-parameters).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "Webhook"|
+|description|string|Descrição do script.|
+|url|string|URL definida pelo usuário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "URL"|
+|new_window|integer|Abrir URL em uma nova janela.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não;&lt;br&gt;1 - *(padrão)* Sim.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` estiver definido como "URL"|
+|manualinput|integer|Indica se o script aceita entrada fornecida pelo usuário.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado;&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `scope` estiver definido como "ação manual de host" ou "ação manual de evento"|
+|manualinput_prompt|string|Texto do prompt de entrada manual.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `manualinput` estiver definido como "Habilitado"|
+|manualinput_validator|string|Um campo de string de caracteres usado para validar a entrada fornecida pelo usuário. A string consiste em uma expressão regular ou um conjunto de valores separados por vírgulas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `manualinput` estiver definido como "Habilitado"|
+|manualinput_validator_type|integer|Determina o tipo de entrada do usuário esperada.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* String. Indica que manualinput_validator deve ser tratado como uma expressão regular;&lt;br&gt;1 - Lista. Indica que manualinput_validator deve ser tratado como uma lista de valores possíveis separados por vírgulas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `manualinput` estiver definido como "Habilitado"|
+|manualinput_default_value|string|Valor padrão para preenchimento automático da entrada do usuário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `manualinput_validator_type` estiver definido como "String"|</target>
+      </trans-unit>
+      <trans-unit id="05b0e37d" xml:space="preserve">
+        <source>#### Webhook parameters
+
+Parameters passed to webhook script when it is called have the following
+properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Parameter name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Parameter value. Supports [macros](/manual/appendix/macros/supported_by_location).|</source>
+        <target>#### Parâmetros do webhook
+
+Os parâmetros passados para o script do webhook quando ele é chamado possuem as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome do parâmetro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do parâmetro. Suporta [macros](/manual/appendix/macros/supported_by_location).|</target>
+      </trans-unit>
+      <trans-unit id="587d2fd0" xml:space="preserve">
+        <source>### Debug
+
+Debug information of executed webhook script. The debug object has the
+following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|logs|array|Array of [log entries](/manual/api/reference/script/object#log-entry).|
+|ms|string|Script execution duration in milliseconds.|</source>
+        <target>### Depuração
+
+Informações de depuração do script webhook executado. O objeto de depuração possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|logs|array|Array de [entradas de log](/manual/api/reference/script/object#log-entry).|
+|ms|string|Duração da execução do script em milissegundos.|</target>
+      </trans-unit>
+      <trans-unit id="8ea23127" xml:space="preserve">
+        <source>#### Log entry
+
+The log entry object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|level|integer|Log level.|
+|ms|string|The time elapsed in milliseconds since the script was run before log entry was added.|
+|message|string|Log message.|</source>
+        <target>#### Entrada de log
+
+O objeto de entrada de log possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|level|integer|Nível de log.|
+|ms|string|O tempo decorrido em milissegundos desde que o script foi executado antes da entrada de log ser adicionada.|
+|message|string|Mensagem de log.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

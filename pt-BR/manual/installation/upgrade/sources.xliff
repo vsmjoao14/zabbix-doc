@@ -1,0 +1,325 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade/sources.md">
+    <body>
+      <trans-unit id="7900383c" xml:space="preserve">
+        <source># 1 Upgrade from sources</source>
+        <target># 1 Atualização a partir do código-fonte</target>
+      </trans-unit>
+      <trans-unit id="92c7a8e5" xml:space="preserve">
+        <source>#### Overview
+
+This section provides the steps required for a successful
+[upgrade](/manual/installation/upgrade) from Zabbix **6.4**.x to Zabbix
+**7.0**.x using official Zabbix sources.
+
+::: notewarning
+Before the upgrade make sure to read the relevant
+[**upgrade notes**](/manual/installation/upgrade)!
+:::
+
+You may also want to check the
+[requirements](/manual/installation/requirements) for 7.0.
+
+::: notetip
+It may be handy to run two parallel SSH sessions during
+the upgrade, executing the upgrade steps in one and monitoring the
+server/proxy logs in another. For example, run
+`tail -f zabbix_server.log` or `tail -f zabbix_proxy.log` in the second
+SSH session showing you the latest log file entries and possible errors
+in real time. This can be critical for production
+instances.
+:::</source>
+        <target>#### Visão geral
+
+Esta seção fornece as etapas necessárias para uma
+[atualização](/manual/installation/upgrade) bem-sucedida do Zabbix **6.4**.x para o Zabbix
+**7.0**.x usando fontes oficiais do Zabbix.
+
+::: notewarning
+Antes da atualização, certifique-se de ler as
+[**notas de atualização**](/manual/installation/upgrade) relevantes!
+:::
+
+Você também pode querer verificar os
+[requisitos](/manual/installation/requirements) para a versão 7.0.
+
+::: notetip
+Pode ser útil executar duas sessões SSH paralelas durante
+a atualização, executando as etapas de atualização em uma e monitorando os
+logs do server/proxy em outra. Por exemplo, execute
+`tail -f zabbix_server.log` ou `tail -f zabbix_proxy.log` na segunda
+sessão SSH para mostrar as últimas entradas do arquivo de log e possíveis erros
+em tempo real. Isso pode ser crítico para instâncias de produção.
+:::</target>
+      </trans-unit>
+      <trans-unit id="101d6faf" xml:space="preserve">
+        <source>#### Server upgrade process</source>
+        <target>#### Processo de atualização do server</target>
+      </trans-unit>
+      <trans-unit id="b8308740" xml:space="preserve">
+        <source>##### 1 Stop server
+
+Stop Zabbix server to make sure that no new data is inserted into
+database.</source>
+        <target>##### 1 Parar o server
+
+Pare o Zabbix server para garantir que nenhum novo dado seja inserido no banco de dados.</target>
+      </trans-unit>
+      <trans-unit id="ab13a6a4" xml:space="preserve">
+        <source>##### 2 Back up the existing Zabbix database
+
+This is a very important step. Make sure that you have a backup of your
+database. It will help if the upgrade procedure fails (lack of disk
+space, power off, any unexpected problem).</source>
+        <target>##### 2 Faça backup do banco de dados Zabbix existente
+
+Esta é uma etapa muito importante. Certifique-se de que você tem um backup do seu banco de dados. Isso ajudará caso o procedimento de atualização falhe (falta de espaço em disco, desligamento, qualquer problema inesperado).</target>
+      </trans-unit>
+      <trans-unit id="d2778675" xml:space="preserve">
+        <source>##### 3 Back up configuration files, PHP files and Zabbix binaries
+
+Make a backup copy of Zabbix binaries, configuration files and the PHP
+file directory.</source>
+        <target>##### 3 Faça backup dos arquivos de configuração, arquivos PHP e binários do Zabbix
+
+Faça uma cópia de backup dos binários do Zabbix, arquivos de configuração e do diretório de arquivos PHP.</target>
+      </trans-unit>
+      <trans-unit id="2bb75ddd" xml:space="preserve">
+        <source>##### 4 Install new server binaries
+
+Use these
+[instructions](/manual/installation/install#installing_zabbix_daemons)
+to compile Zabbix server from sources.</source>
+        <target>##### 4 Instale os novos binários do server
+
+Use estas
+[instruções](/manual/installation/install#installing_zabbix_daemons)
+para compilar o Zabbix server a partir do código-fonte.</target>
+      </trans-unit>
+      <trans-unit id="ec6edae7" xml:space="preserve">
+        <source>##### 5 Review server configuration parameters
+
+Make sure to review [Upgrade notes](/manual/installation/upgrade_notes_700) to check if any changes in the configuration parameters are required.
+
+For new optional parameters, see the [What's
+new](/manual/introduction/whatsnew700) page.</source>
+        <target>##### 5 Revisar os parâmetros de configuração do server
+
+Certifique-se de revisar as [Notas de atualização](/manual/installation/upgrade_notes_700) para verificar se são necessárias alterações nos parâmetros de configuração.
+
+Para novos parâmetros opcionais, consulte a página [O que há de novo](/manual/introduction/whatsnew700).</target>
+      </trans-unit>
+      <trans-unit id="a01e967f" xml:space="preserve">
+        <source>##### 6 Start new Zabbix binaries
+
+Start new binaries. Check log files to see if the binaries have started
+successfully.
+
+Zabbix server will automatically upgrade the database. When starting up,
+Zabbix server reports the current (mandatory and optional) and required
+database versions. If the current mandatory version is older than the
+required version, Zabbix server automatically executes the required
+database upgrade patches. The start and progress level (percentage) of
+the database upgrade is written to the Zabbix server log file. When the
+upgrade is completed, a "database upgrade fully completed" message is
+written to the log file. If any of the upgrade patches fail, Zabbix
+server will not start. Zabbix server will also not start if the current
+mandatory database version is newer than the required one. Zabbix server
+will only start if the current mandatory database version corresponds to
+the required mandatory version.
+
+    8673:20161117:104750.259 current database version (mandatory/optional): 03040000/03040000
+    8673:20161117:104750.259 required mandatory version: 03040000
+
+Before you start the server:
+
+-   Make sure the database user has enough permissions (create table,
+    drop table, create index, drop index)
+-   Make sure you have enough free disk space.</source>
+        <target>##### 6 Inicie os novos binários do Zabbix
+
+Inicie os novos binários. Verifique os arquivos de log para ver se os binários foram iniciados com sucesso.
+
+O servidor Zabbix atualizará automaticamente o banco de dados. Ao iniciar, o servidor Zabbix informa as versões atuais (obrigatórias e opcionais) e as versões exigidas do banco de dados. Se a versão obrigatória atual for mais antiga que a versão exigida, o servidor Zabbix executa automaticamente os patches de atualização necessários no banco de dados. O início e o nível de progresso (porcentagem) da atualização do banco de dados são registrados no arquivo de log do servidor Zabbix. Quando a atualização for concluída, uma mensagem "database upgrade fully completed" será registrada no arquivo de log. Se algum dos patches de atualização falhar, o servidor Zabbix não será iniciado. O servidor Zabbix também não será iniciado se a versão obrigatória atual do banco de dados for mais recente que a exigida. O servidor Zabbix só será iniciado se a versão obrigatória atual do banco de dados corresponder à versão obrigatória exigida.
+
+    8673:20161117:104750.259 current database version (mandatory/optional): 03040000/03040000
+    8673:20161117:104750.259 required mandatory version: 03040000
+
+Antes de iniciar o servidor:
+
+-   Certifique-se de que o usuário do banco de dados tenha permissões suficientes (create table, drop table, create index, drop index)
+-   Certifique-se de que há espaço livre suficiente em disco.</target>
+      </trans-unit>
+      <trans-unit id="22e0e4e9" xml:space="preserve">
+        <source>##### 7 Install new Zabbix web interface
+
+The minimum required PHP version is 8.0.0. Update if needed and follow
+[installation instructions](/manual/installation/frontend).</source>
+        <target>##### 7 Instale a nova interface web do Zabbix
+
+A versão mínima do PHP necessária é 8.0.0. Atualize se necessário e siga as
+[instruções de instalação](/manual/installation/frontend).</target>
+      </trans-unit>
+      <trans-unit id="49e4f43e" xml:space="preserve">
+        <source>##### 8 Clear web browser cookies and cache
+
+After the upgrade you may need to clear web browser cookies and web
+browser cache for the Zabbix web interface to work properly.</source>
+        <target>##### 8 Limpe os cookies e o cache do navegador
+
+Após a atualização, pode ser necessário limpar os cookies e o cache do navegador para que a interface web do Zabbix funcione corretamente.</target>
+      </trans-unit>
+      <trans-unit id="75f5b3ed" xml:space="preserve">
+        <source>#### Proxy upgrade process</source>
+        <target>#### Processo de atualização do proxy</target>
+      </trans-unit>
+      <trans-unit id="f33e6ddb" xml:space="preserve">
+        <source>##### 1 Stop proxy
+
+Stop Zabbix proxy.</source>
+        <target>##### 1 Parar o proxy
+
+Pare o proxy Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="2e03c550" xml:space="preserve">
+        <source>##### 2 Back up configuration files and Zabbix proxy binaries
+
+Make a backup copy of the Zabbix proxy binary and configuration file.</source>
+        <target>##### 2 Faça backup dos arquivos de configuração e binários do Zabbix proxy
+
+Faça uma cópia de backup do binário do Zabbix proxy e do arquivo de configuração.</target>
+      </trans-unit>
+      <trans-unit id="024201dc" xml:space="preserve">
+        <source>##### 3 Install new proxy binaries
+
+Use these
+[instructions](/manual/installation/install#installing-zabbix-daemons)
+to compile Zabbix proxy from sources.</source>
+        <target>##### 3 Instale os novos binários do proxy
+
+Use estas
+[instruções](/manual/installation/install#installing-zabbix-daemons)
+para compilar o proxy Zabbix a partir do código-fonte.</target>
+      </trans-unit>
+      <trans-unit id="2fbda571" xml:space="preserve">
+        <source>##### 4 Review proxy configuration parameters
+
+Make sure to review [Upgrade notes](/manual/installation/upgrade_notes_700) to check if any changes in the configuration parameters are required.
+
+For new optional parameters, see the [What's
+new](/manual/introduction/whatsnew700) page.</source>
+        <target>##### 4 Revisar os parâmetros de configuração do proxy
+
+Certifique-se de revisar as [Notas de atualização](/manual/installation/upgrade_notes_700) para verificar se são necessárias alterações nos parâmetros de configuração.
+
+Para novos parâmetros opcionais, consulte a página [O que há de novo](/manual/introduction/whatsnew700).</target>
+      </trans-unit>
+      <trans-unit id="520f43c6" xml:space="preserve">
+        <source>##### 5 Start new Zabbix proxy
+
+Start the new Zabbix proxy. Check log files to see if the proxy has
+started successfully.
+
+Zabbix proxy will automatically upgrade the database. Database upgrade
+takes place similarly as when starting [Zabbix
+server](/manual/installation/upgrade/sources#start-new-zabbix-binaries).</source>
+        <target>##### 5 Inicie o novo proxy Zabbix
+
+Inicie o novo proxy Zabbix. Verifique os arquivos de log para ver se o proxy foi iniciado com sucesso.
+
+O proxy Zabbix atualizará automaticamente o banco de dados. A atualização do banco de dados ocorre de forma semelhante à inicialização do [server Zabbix](/manual/installation/upgrade/sources#start-new-zabbix-binaries).</target>
+      </trans-unit>
+      <trans-unit id="59736bba" xml:space="preserve">
+        <source>#### Agent upgrade process
+
+::: noteimportant
+Upgrading agents is not mandatory. You only need
+to upgrade agents if it is required to access the new
+functionality.
+:::
+
+The upgrade procedure described in this section may be used for
+upgrading both the Zabbix agent and the Zabbix agent 2.</source>
+        <target>#### Processo de atualização do agent
+
+::: noteimportant
+A atualização dos agents não é obrigatória. Você só precisa
+atualizar os agents se for necessário acessar a nova
+funcionalidade.
+:::
+
+O procedimento de atualização descrito nesta seção pode ser usado para
+atualizar tanto o agent Zabbix quanto o agent Zabbix 2.</target>
+      </trans-unit>
+      <trans-unit id="02698e69" xml:space="preserve">
+        <source>##### 1 Stop agent
+
+Stop Zabbix agent.</source>
+        <target>##### 1 Parar o agent
+
+Pare o agent do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="50263823" xml:space="preserve">
+        <source>##### 2 Back up configuration files and Zabbix agent binaries
+
+Make a backup copy of the Zabbix agent binary and configuration file.</source>
+        <target>##### 2 Faça backup dos arquivos de configuração e dos binários do agent Zabbix
+
+Faça uma cópia de backup do binário do agent Zabbix e do arquivo de configuração.</target>
+      </trans-unit>
+      <trans-unit id="467f56b3" xml:space="preserve">
+        <source>##### 3 Install new agent binaries
+
+Use these
+[instructions](/manual/installation/install#installing_zabbix_daemons)
+to compile Zabbix agent from sources.
+
+Alternatively, you may download pre-compiled Zabbix agents from the
+[Zabbix download page](http://www.zabbix.com/download.php).</source>
+        <target>##### 3 Instale os binários do novo agent
+
+Use estas
+[instruções](/manual/installation/install#installing_zabbix_daemons)
+para compilar o agent Zabbix a partir do código-fonte.
+
+Como alternativa, você pode baixar agents Zabbix pré-compilados da
+[página de download do Zabbix](http://www.zabbix.com/download.php).</target>
+      </trans-unit>
+      <trans-unit id="34721aad" xml:space="preserve">
+        <source>##### 4 Review agent configuration parameters
+
+Make sure to review [Upgrade notes](/manual/installation/upgrade_notes_700) to check if any changes in the configuration parameters are required.
+
+For new optional parameters, see the [What's
+new](/manual/introduction/whatsnew700) page.</source>
+        <target>##### 4 Revisar os parâmetros de configuração do agent
+
+Certifique-se de revisar as [Notas de atualização](/manual/installation/upgrade_notes_700) para verificar se são necessárias alterações nos parâmetros de configuração.
+
+Para novos parâmetros opcionais, consulte a página [O que há de novo](/manual/introduction/whatsnew700).</target>
+      </trans-unit>
+      <trans-unit id="04c253a7" xml:space="preserve">
+        <source>##### 5 Start new Zabbix agent
+
+Start the new Zabbix agent. Check log files to see if the agent has
+started successfully.</source>
+        <target>##### 5 Inicie o novo agent do Zabbix
+
+Inicie o novo agent do Zabbix. Verifique os arquivos de log para ver se o agent foi iniciado com sucesso.</target>
+      </trans-unit>
+      <trans-unit id="a06019d2" xml:space="preserve">
+        <source>#### Upgrade between minor versions
+
+When upgrading between minor versions of 7.0.x (for example from 7.0.1
+to 7.0.3) it is required to execute the same actions for
+server/proxy/agent as during the upgrade between major versions. The
+only difference is that when upgrading between minor versions no changes
+to the database are made.</source>
+        <target>#### Atualização entre versões secundárias
+
+Ao atualizar entre versões secundárias do 7.0.x (por exemplo, da 7.0.1 para a 7.0.3), é necessário executar as mesmas ações para server/proxy/agent que durante a atualização entre versões principais. A única diferença é que, ao atualizar entre versões secundárias, nenhuma alteração no banco de dados é feita.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

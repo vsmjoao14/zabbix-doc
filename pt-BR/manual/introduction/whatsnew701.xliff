@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/whatsnew701.md">
+    <body>
+      <trans-unit id="5ec0c7f0" xml:space="preserve">
+        <source># 6 What's new in Zabbix 7.0.1
+
+See [breaking changes](/manual/installation/upgrade_notes_701#breaking_changes) for this version.</source>
+        <target># 6 O que há de novo no Zabbix 7.0.1
+
+Veja as [alterações incompatíveis](/manual/installation/upgrade_notes_701#breaking_changes) para esta versão.</target>
+      </trans-unit>
+      <trans-unit id="b189cf87" xml:space="preserve">
+        <source>## Items</source>
+        <target>## Items</target>
+      </trans-unit>
+      <trans-unit id="4aa20d72" xml:space="preserve">
+        <source>#### VMware event log monitoring
+
+The [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) item now also returns user information.</source>
+        <target>#### Monitoramento do log de eventos do VMware
+
+O item [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) agora também retorna informações do usuário.</target>
+      </trans-unit>
+      <trans-unit id="eb3b2d28" xml:space="preserve">
+        <source>#### DNS service performance
+
+The [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) item now returns a response time instead of `0` when the DNS server responds with an error code (for example, `NXDOMAIN` or `SERVFAIL`).</source>
+        <target>#### Desempenho do serviço DNS
+
+O item [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) agora retorna um tempo de resposta em vez de `0` quando o servidor DNS responde com um código de erro (por exemplo, `NXDOMAIN` ou `SERVFAIL`).</target>
+      </trans-unit>
+      <trans-unit id="398808fd" xml:space="preserve">
+        <source>#### More secure JavaScript preprocessing
+
+The JavaScript function [atob](/manual/config/items/preprocessing/javascript/javascript_objects#global-javscript-functions) now returns an array of 8-bit unsigned integers instead of a decoded string.</source>
+        <target>#### Pré-processamento JavaScript mais seguro
+
+A função JavaScript [atob](/manual/config/items/preprocessing/javascript/javascript_objects#global-javscript-functions) agora retorna um array de inteiros sem sinal de 8 bits em vez de uma string decodificada.</target>
+      </trans-unit>
+      <trans-unit id="a6fc8de0" xml:space="preserve">
+        <source>## Frontend</source>
+        <target>## Frontend</target>
+      </trans-unit>
+      <trans-unit id="21772542" xml:space="preserve">
+        <source>#### Pie chart visual options
+
+With the [*Pie chart*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#displaying-options) widget set to display a doughnut chart, you can now configure the *Stroke width* parameter - the width of the chart sector border.
+
+Additionally, when hovering over a sector, it now enlarges outward for a smoother visual effect, replacing the previous pop-out behavior.</source>
+        <target>#### Opções visuais do gráfico de pizza
+
+Com o widget [*Pie chart*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#displaying-options) configurado para exibir um gráfico de rosca, agora é possível configurar o parâmetro *Stroke width* - a largura da borda do setor do gráfico.
+
+Além disso, ao passar o mouse sobre um setor, ele agora se expande para fora para um efeito visual mais suave, substituindo o comportamento anterior de destacar o setor.</target>
+      </trans-unit>
+      <trans-unit id="70fb0ad8" xml:space="preserve">
+        <source>#### Pie chart and Graph data source options
+
+The "Item list" type data sets for [*Graph*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set) and [*Pie chart*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#data-set) widgets now support selecting compatible widgets as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for items.</source>
+        <target>#### Opções de fonte de dados para Gráfico de pizza e Gráfico
+
+Os conjuntos de dados do tipo "Lista de items" para os widgets [*Gráfico*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set) e [*Gráfico de pizza*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#data-set) agora suportam a seleção de widgets compatíveis como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para items.</target>
+      </trans-unit>
+      <trans-unit id="27c969c8" xml:space="preserve">
+        <source>## Templates</source>
+        <target>## Templates</target>
+      </trans-unit>
+      <trans-unit id="7566f5b7" xml:space="preserve">
+        <source>
+For new templates and changes to existing templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.1).</source>
+        <target>Para novos templates e alterações em templates existentes, consulte [Alterações de templates](/manual/installation/template_changes#changes-in-7.0.1).</target>
+      </trans-unit>
+      <trans-unit id="77b04b84" xml:space="preserve">
+        <source>## Databases</source>
+        <target>## Bancos de dados</target>
+      </trans-unit>
+      <trans-unit id="ee4d11aa" xml:space="preserve">
+        <source>#### MySQL 8.4 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MySQL is now 8.4.X.</source>
+        <target>#### Suporte ao MySQL 8.4
+
+A versão máxima [suportada](/manual/installation/requirements#third-party-external-surrounding-software) para o MySQL agora é 8.4.X.</target>
+      </trans-unit>
+      <trans-unit id="12e5bf66" xml:space="preserve">
+        <source>#### MariaDB 11.4 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MariaDB is now 11.4.X.</source>
+        <target>#### Suporte ao MariaDB 11.4
+
+A [versão suportada](/manual/installation/requirements#third-party-external-surrounding-software) máxima para o MariaDB agora é 11.4.X.</target>
+      </trans-unit>
+      <trans-unit id="1883ad86" xml:space="preserve">
+        <source>#### TimescaleDB 2.15 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.15.X.</source>
+        <target>#### Suporte ao TimescaleDB 2.15
+
+A [versão máxima suportada](/manual/installation/requirements#third-party-external-surrounding-software) para o TimescaleDB agora é 2.15.X.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

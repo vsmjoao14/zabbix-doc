@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/best_practices/configuration.md">
+    <body>
+      <trans-unit id="fe9e2978" xml:space="preserve">
+        <source># 2 Configuration best practices</source>
+        <target># 2 Melhores práticas de configuração</target>
+      </trans-unit>
+      <trans-unit id="28bc317f" xml:space="preserve">
+        <source>### Overview
+
+This section outlines best practices for configuring Zabbix to achieve optimal performance and ease of use. 
+The recommendations are based on the advice of Zabbix developers and practical experience of Zabbix trainers and support engineers.
+
+Every Zabbix installation is unique and some of these guidelines might not be suitable for your specific configuration.
+However, it is recommended to try to adhere to these guidelines as much as possible to avoid common potential issues.
+
+:::notetip
+If you believe this page could be improved, we'd love to hear from you! Please highlight the text in question and press **ctrl+Enter** to report a mistake or share your feedback. 
+:::</source>
+        <target>### Visão geral
+
+Esta seção descreve as melhores práticas para configurar o Zabbix a fim de obter o melhor desempenho e facilidade de uso.
+As recomendações são baseadas nos conselhos dos desenvolvedores do Zabbix e na experiência prática de instrutores e engenheiros de suporte do Zabbix.
+
+Cada instalação do Zabbix é única e algumas dessas diretrizes podem não ser adequadas para sua configuração específica.
+No entanto, recomenda-se tentar seguir essas diretrizes tanto quanto possível para evitar problemas potenciais comuns.
+
+:::notetip
+Se você acredita que esta página pode ser melhorada, adoraríamos ouvir sua opinião! Por favor, destaque o texto em questão e pressione **ctrl+Enter** para relatar um erro ou compartilhar seu feedback.
+:::</target>
+      </trans-unit>
+      <trans-unit id="072ed520" xml:space="preserve">
+        <source>### Hosts and items</source>
+        <target>### Hosts e items</target>
+      </trans-unit>
+      <trans-unit id="330dd01f" xml:space="preserve">
+        <source>#### Defining a host
+
+A host in Zabbix is not a physical machine or device, but a logical entity.
+For monitoring purposes, you can create separate hosts for a database or, for example, a virtual machine.
+Alternatively, you can create a generic host *John's laptop* and monitor all metrics under that host. 
+
+The best practice is to create a separate host for each independent instance such as a virtual machine, a database, a container, or a network switch. By utilizing this approach, you will:
+
+1. Avoid clutter in the monitoring data by having separate items, triggers, and alert notifications for each host. 
+
+2. Fine-tune user-access levels.
+You can configure [user-roles](/manual/web_interface/frontend_sections/users/user_roles) to grant access to viewing and/or configuring only specific hosts.
+See also [the principle of least privilege](/manual/best_practices/security/access_control#principle-of-least-privilege).</source>
+        <target>#### Definindo um host
+
+Um host no Zabbix não é uma máquina ou dispositivo físico, mas uma entidade lógica.
+Para fins de monitoramento, você pode criar hosts separados para um banco de dados ou, por exemplo, uma máquina virtual.
+Alternativamente, você pode criar um host genérico *Notebook do João* e monitorar todas as métricas sob esse host.
+
+A melhor prática é criar um host separado para cada instância independente, como uma máquina virtual, um banco de dados, um container ou um switch de rede. Ao utilizar essa abordagem, você irá:
+
+1. Evitar confusão nos dados de monitoramento, tendo itens, triggers e notificações de alerta separados para cada host.
+
+2. Ajustar os níveis de acesso dos usuários.
+Você pode configurar [funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para conceder acesso à visualização e/ou configuração de apenas hosts específicos.
+Veja também [o princípio do menor privilégio](/manual/best_practices/security/access_control#principle-of-least-privilege).</target>
+      </trans-unit>
+      <trans-unit id="8db12f37" xml:space="preserve">
+        <source>#### Hosts with duplicated items
+
+If you have several similar hosts, such as *Network switch 1* and *Network switch 2*, Zabbix provides multiple ways to quickly recreate the host.
+You can simply clone a host with all of its metrics by pressing the Clone button, but in this case, to update an item later, you will need to do it manually on each host. 
+
+The best practice is to create a template with all of the required metrics, for example, *Network switch template*.
+Then group the similar hosts into a host group, for the example above it could be *Network switches*.
+Now, in the *Data Collection -&gt; Hosts* section you can filter all hosts by host group and use the *Mass update* button to link the template to all of your network switches.</source>
+        <target>#### Hosts com itens duplicados
+
+Se você tiver vários hosts semelhantes, como *Network switch 1* e *Network switch 2*, o Zabbix oferece várias maneiras de recriar rapidamente o host.
+Você pode simplesmente clonar um host com todas as suas métricas pressionando o botão Clonar, mas, nesse caso, para atualizar um item posteriormente, será necessário fazê-lo manualmente em cada host.
+
+A melhor prática é criar um template com todas as métricas necessárias, por exemplo, *Network switch template*.
+Em seguida, agrupe os hosts semelhantes em um grupo de hosts, para o exemplo acima, poderia ser *Network switches*.
+Agora, na seção *Coleta de dados -&gt; Hosts*, você pode filtrar todos os hosts por grupo de hosts e usar o botão *Atualização em massa* para vincular o template a todos os seus switches de rede.</target>
+      </trans-unit>
+      <trans-unit id="1a8f9462" xml:space="preserve">
+        <source>#### Dependent items
+
+To minimize the number of requests to the target entity, Zabbix allows the creation of master and dependent items.
+In this case, the master item collects a large set of information in a single request.
+Then dependent items can be configured to extract specific pieces of data from that collection via preprocessing and store them as individual metrics.
+
+For example, the master item might collect a JSON or XML response containing multiple metrics or execute a database query that returns multiple columns of data (e.g., number of open connections, aborted connections, maximum allowed simultaneous connections, and total cumulative connections since startup), and dependent items will parse and store each required value separately.
+
+The best practice for this configuration is to discard master item's history right after collection and only keep the dependent items data. </source>
+        <target>#### Items dependentes
+
+Para minimizar o número de solicitações à entidade de destino, o Zabbix permite a criação de items mestre e dependentes.
+Neste caso, o item mestre coleta um grande conjunto de informações em uma única solicitação.
+Em seguida, os items dependentes podem ser configurados para extrair partes específicas desses dados por meio de pré-processamento e armazená-las como métricas individuais.
+
+Por exemplo, o item mestre pode coletar uma resposta JSON ou XML contendo várias métricas ou executar uma consulta de banco de dados que retorna várias colunas de dados (por exemplo, número de conexões abertas, conexões abortadas, número máximo de conexões simultâneas permitidas e total acumulado de conexões desde a inicialização), e os items dependentes irão analisar e armazenar cada valor necessário separadamente.
+
+A melhor prática para essa configuração é descartar o histórico do item mestre logo após a coleta e manter apenas os dados dos items dependentes.</target>
+      </trans-unit>
+      <trans-unit id="773f6eb4" xml:space="preserve">
+        <source>### Servers and proxies
+
+If all hosts are in the same local network as the Zabbix server and there are no scalability or performance concerns, you may not need a proxy.
+In larger or more complex environments, directly monitoring hosts with the Zabbix server may not be sufficient.
+Adding a proxy and assigning part of the hosts to that proxy allows for a more even load distribution. 
+
+The best practice is to add a Zabbix proxy when:
+
+1. You are monitoring multiple hosts using various metric collection methods behind a firewall.
+The proxy will gather data from the hosts and forward it to the Zabbix server, reducing the need for opening multiple firewall ports.
+
+2. You are monitoring remote locations, branches, and/or networks.
+In case of a network interruption between the Zabbix server and your remote locations, the Zabbix proxies deployed in the remote locations will continue data collection and send the collected data back to the Zabbix server whenever the network connection is restored.
+
+3. You have a large-scale deployment and want to reduce the load on Zabbix server and improve performance.
+The definition of a large-scale deployment is very broad and depends not only on the number of hosts, but also on the number of values collected per second. </source>
+        <target>### Servidores e proxies
+
+Se todos os hosts estiverem na mesma rede local que o Zabbix server e não houver preocupações com escalabilidade ou desempenho, talvez você não precise de um proxy.
+Em ambientes maiores ou mais complexos, monitorar hosts diretamente com o Zabbix server pode não ser suficiente.
+Adicionar um proxy e atribuir parte dos hosts a esse proxy permite uma distribuição de carga mais equilibrada.
+
+A melhor prática é adicionar um Zabbix proxy quando:
+
+1. Você está monitorando vários hosts usando vários métodos de coleta de métricas atrás de um firewall.
+O proxy coletará dados dos hosts e os encaminhará para o Zabbix server, reduzindo a necessidade de abrir várias portas no firewall.
+
+2. Você está monitorando locais remotos, filiais e/ou redes.
+Em caso de uma interrupção de rede entre o Zabbix server e seus locais remotos, os Zabbix proxies implantados nos locais remotos continuarão a coleta de dados e enviarão os dados coletados de volta ao Zabbix server sempre que a conexão de rede for restabelecida.
+
+3. Você possui uma implantação em larga escala e deseja reduzir a carga no Zabbix server e melhorar o desempenho.
+A definição de uma implantação em larga escala é muito ampla e depende não apenas do número de hosts, mas também do número de valores coletados por segundo.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

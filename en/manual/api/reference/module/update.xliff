@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/module/update.md">
+    <body>
+      <trans-unit id="05e9a4a1" xml:space="preserve">
+        <source># module.update</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="779d6c90" xml:space="preserve">
+        <source>### Description
+
+`object module.update(object/array modules)`
+
+This method allows to update existing modules.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ad356045" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Module properties to be updated.
+
+The `moduleid` property must be defined for each module, all other properties are optional.
+Only the specified properties will be updated.
+
+The method accepts modules with the [standard module properties](object#module).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cc12ced5" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated modules under the `moduleids` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="161c7484" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ee634823" xml:space="preserve">
+        <source>#### Disabling a module
+
+Disable module "25".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "module.update",
+    "params": {
+        "moduleid": "25",
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "moduleids": [
+            "25"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="28606e62" xml:space="preserve">
+        <source>### See also
+
+-   [Module](object#module)
+-   [Frontend modules](/manual/extensions/frontendmodules)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9dc6573c" xml:space="preserve">
+        <source>### Source
+
+CModule::update() in *ui/include/classes/api/services/CModule.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/module/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

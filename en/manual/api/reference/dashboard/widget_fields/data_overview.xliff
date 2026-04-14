@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/data_overview.md">
+    <body>
+      <trans-unit id="522e6f46" xml:space="preserve">
+        <source># 3 Data overview</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ae03fe60" xml:space="preserve">
+        <source>::: noteimportant
+This widget is deprecated and will be removed in the upcoming major release.
+Consider using the [*Top hosts*](/manual/api/reference/dashboard/widget_fields/top_hosts) widget instead.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="10fd6f8e" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*Data overview*](/manual/web_interface/frontend_sections/dashboards/widgets/data_overview) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *Data overview* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d1871136" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Data overview* widget.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Refresh interval*|&lt;|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - *(default)* 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - 15 minutes.|
+|*Host groups*|&lt;|2|groupids.0|[Host group](/manual/api/reference/hostgroup/get) ID.&lt;br&gt;&lt;br&gt;Note: To configure multiple host groups, create a dashboard widget field object for each host group with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Host groups (Widget)*|1|groupids.\_reference|Instead of [Host group](/manual/api/reference/hostgroup/get) ID:&lt;br&gt;`ABCDE._hostgroupids` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for host groups.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Hosts*|&lt;|3|hostids.0|[Host](/manual/api/reference/host/get) ID.&lt;br&gt;&lt;br&gt;Note: To configure multiple hosts, create a dashboard widget field object for each host with an incremented number in the property name. For multiple hosts, the parameter *Host groups* must either be not configured at all or configured with at least one host group that the configured hosts belong to.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Hosts (Widget/Dashboard)*|1|hostids.\_reference|Instead of [Host](/manual/api/reference/host/get) ID:&lt;br&gt;`DASHBOARD.hostids` - set the [*Host* selector](/manual/web_interface/frontend_sections/dashboards/widgets#override-host) as the data source for hosts;&lt;br&gt;`ABCDE._hostids` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for hosts.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Item tags*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Evaluation type*|0|evaltype|0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|^|*Tag name*|1|tags.0.tag|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Item tags*|
+|^|*Operator*|0|tags.0.operator|0 - Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Item tags*|
+|^|*Tag value*|1|tags.0.value|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Item tags*|
+|*Show suppressed problems*|&lt;|0|show_suppressed|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Hosts location*|&lt;|0|style|0 - *(default)* Left;&lt;br&gt;1 - Top.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9f13be38" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Data overview* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="afab3ffb" xml:space="preserve">
+        <source>#### Configuring a *Data overview* widget
+
+Configure a *Data overview* widget that displays data for host "10084" and only for items for which the tag with the name "component" contains value "cpu".
+In addition, display the data with hosts located on top.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "dataover",
+                        "name": "Data overview",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 3,
+                                "name": "hostids.0",
+                                "value": 10084
+                            },
+                            {
+                                "type": 1,
+                                "name": "tags.0.tag",
+                                "value": "component"
+                            },
+                            {
+                                "type": 0,
+                                "name": "tags.0.operator",
+                                "value": 0
+                            },
+                            {
+                                "type": 1,
+                                "name": "tags.0.value",
+                                "value": "cpu"
+                            },
+                            {
+                                "type": 0,
+                                "name": "style",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a871b266" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/data_overview.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

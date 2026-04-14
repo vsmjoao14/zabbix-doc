@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/menu/host_menu.md">
+    <body>
+      <trans-unit id="5bf78e6f" xml:space="preserve">
+        <source>
+# 2 Host menu</source>
+        <target># 2 Menu de contexto de host</target>
+      </trans-unit>
+      <trans-unit id="5b802363" xml:space="preserve">
+        <source>
+#### Overview
+
+The host menu contains shortcuts to actions or frontend sections that are 
+frequently required for a host.
+
+The host menu can be opened by clicking on the host name.
+
+![](../../../../assets/en/manual/web_interface/host_context_menu.png)</source>
+        <target>#### Visão geral
+
+O menu do host contém atalhos para ações ou seções do frontend que são frequentemente necessárias para um host.
+
+O menu do host pode ser aberto clicando no nome do host.
+
+![](../../../../assets/en/manual/web_interface/host_context_menu.png)</target>
+      </trans-unit>
+      <trans-unit id="60febe87" xml:space="preserve">
+        <source>
+#### Content
+
+The host context menu has four sections: *View*, *Configuration*, *Links*, and *Scripts*.
+For the entities that are not configured, links are disabled and displayed in gray color.
+The sections *Scripts* and *Links* are displayed if their entities are configured.
+
+*View* section contains links to:
+
+-  **Dashboards** - opens widgets and graphs.
+-  **Problems** - opens the *Problems* section with the list of unresolved problems of the underlying trigger.
+-  **Latest data** - opens the *Latest data* section with the list of all the latest data of the current host.
+-  **Graphs** - opens simple graphs of the current host.
+-  **Web**- opens the link to the configured web scenarios.
+-  **Inventory** - opens the link to the inventory of the current host.
+
+*Configuration* section contains links to:
+
+-  **Host** - configuration form of the current host.
+-  **Items** - the list of the current host items.
+-  **Triggers** - the list of the current host triggers.
+-  **Graphs** - simple graphs of the current host.
+-  **Discovery** - the list of low-level discovery rules of the current host.
+-  **Web** - the list of web scenarios of the current host.
+
+::: notetip
+Note that configuration section is available only for Admin and Super admin users.
+:::
+
+*Links* section contains links to:
+
+-  access a configured [trigger URL](/manual/config/triggers/trigger#configuration).
+-  access custom links configured in [Global scripts](/manual/web_interface/frontend_sections/alerts/scripts)
+  (with scope *Manual host action* and type 'URL').
+
+*Scripts* section allows to execute [global scripts](/manual/web_interface/frontend_sections/alerts/scripts)
+configured for the current host. These scripts need to have their scope defined as *Manual host action* to be available
+in the host menu.</source>
+        <target>#### Conteúdo
+
+O menu de contexto do host possui quatro seções: *Visualizar*, *Configuração*, *Links* e *Scripts*.
+Para as entidades que não estão configuradas, os links são desabilitados e exibidos na cor cinza.
+As seções *Scripts* e *Links* são exibidas se suas entidades estiverem configuradas.
+
+A seção *Visualizar* contém links para:
+
+-  **Dashboards** - abre widgets e gráficos.
+-  **Problemas** - abre a seção *Problemas* com a lista de problemas não resolvidos do trigger subjacente.
+-  **Últimos dados** - abre a seção *Últimos dados* com a lista de todos os últimos dados do host atual.
+-  **Gráficos** - abre gráficos simples do host atual.
+-  **Web** - abre o link para os cenários web configurados.
+-  **Inventário** - abre o link para o inventário do host atual.
+
+A seção *Configuração* contém links para:
+
+-  **Host** - formulário de configuração do host atual.
+-  **Itens** - a lista de items do host atual.
+-  **Triggers** - a lista de triggers do host atual.
+-  **Gráficos** - gráficos simples do host atual.
+-  **Descoberta** - a lista de regras de descoberta de baixo nível do host atual.
+-  **Web** - a lista de cenários web do host atual.
+
+::: notetip
+Observe que a seção de configuração está disponível apenas para usuários Admin e Super admin.
+:::
+
+A seção *Links* contém links para:
+
+-  acessar uma [URL do trigger](/manual/config/triggers/trigger#configuration) configurada.
+-  acessar links personalizados configurados em [Scripts globais](/manual/web_interface/frontend_sections/alerts/scripts)
+  (com escopo *Ação manual do host* e tipo 'URL').
+
+A seção *Scripts* permite executar [scripts globais](/manual/web_interface/frontend_sections/alerts/scripts)
+configurados para o host atual. Esses scripts precisam ter seu escopo definido como *Ação manual do host* para estarem disponíveis
+no menu do host.</target>
+      </trans-unit>
+      <trans-unit id="3ad956d9" xml:space="preserve">
+        <source>
+#### Supported locations
+
+The host menu is accessible by clicking on a host name in various frontend sections, for example:
+
+- Dashboards [widgets](/manual/web_interface/frontend_sections/dashboards/widgets), such as Data overview, Trigger
+  overview, Problems, etc.
+- Monitoring → [Problems](/manual/web_interface/frontend_sections/monitoring/problems)
+- Monitoring → [Problems](/manual/web_interface/frontend_sections/monitoring/problems) → Event details
+- Monitoring → [Hosts](/manual/web_interface/frontend_sections/monitoring/hosts)
+- Monitoring → Hosts → [Web Monitoring](/manual/web_interface/frontend_sections/monitoring/hosts/web)
+- Monitoring → [Latest data](/manual/web_interface/frontend_sections/monitoring/latest_data)
+- Monitoring → [Maps](/manual/web_interface/frontend_sections/monitoring/maps)
+- Inventory → [Hosts](/manual/web_interface/frontend_sections/inventory/hosts)
+- Reports → [Top 100 triggers](/manual/web_interface/frontend_sections/reports/triggers_top)</source>
+        <target>#### Locais suportados
+
+O menu de host é acessível clicando no nome do host em várias seções do frontend, por exemplo:
+
+- Dashboards [widgets](/manual/web_interface/frontend_sections/dashboards/widgets), como Visão geral dos dados, Visão geral dos triggers, Problemas, etc.
+- Monitoramento → [Problemas](/manual/web_interface/frontend_sections/monitoring/problems)
+- Monitoramento → [Problemas](/manual/web_interface/frontend_sections/monitoring/problems) → Detalhes do evento
+- Monitoramento → [Hosts](/manual/web_interface/frontend_sections/monitoring/hosts)
+- Monitoramento → Hosts → [Web Monitoring](/manual/web_interface/frontend_sections/monitoring/hosts/web)
+- Monitoramento → [Últimos dados](/manual/web_interface/frontend_sections/monitoring/latest_data)
+- Monitoramento → [Mapas](/manual/web_interface/frontend_sections/monitoring/maps)
+- Inventário → [Hosts](/manual/web_interface/frontend_sections/inventory/hosts)
+- Relatórios → [Top 100 triggers](/manual/web_interface/frontend_sections/reports/triggers_top)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

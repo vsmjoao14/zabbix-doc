@@ -1,0 +1,503 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/simple_checks.md">
+    <body>
+      <trans-unit id="be4ab03d" xml:space="preserve">
+        <source># 5 Simple checks</source>
+        <target># 5 Verificações simples</target>
+      </trans-unit>
+      <trans-unit id="76023448" xml:space="preserve">
+        <source>### Overview
+
+Simple checks are normally used for remote agent-less checks of services.
+
+Note that Zabbix agent is not needed for simple checks. Zabbix
+server/proxy is responsible for the processing of simple checks (making
+external connections, etc).
+
+Examples of using simple checks:
+
+    net.tcp.service[ftp,,155]
+    net.tcp.service[http]
+    net.tcp.service.perf[http,,8080]
+    net.udp.service.perf[ntp]
+
+::: noteclassic
+*User name* and *Password* fields (limited to 255 characters) in simple check item configuration are used for VMware monitoring items; ignored otherwise.
+:::</source>
+        <target>### Visão geral
+
+As verificações simples são normalmente usadas para verificações remotas sem agent de serviços.
+
+Observe que o agent Zabbix não é necessário para verificações simples. O server/proxy Zabbix é responsável pelo processamento das verificações simples (realizando conexões externas, etc).
+
+Exemplos de uso de verificações simples:
+
+    net.tcp.service[ftp,,155]
+    net.tcp.service[http]
+    net.tcp.service.perf[http,,8080]
+    net.udp.service.perf[ntp]
+
+::: noteclassic
+Os campos *Nome de usuário* e *Senha* (limitados a 255 caracteres) na configuração do item de verificação simples são usados para itens de monitoramento VMware; ignorados caso contrário.
+:::</target>
+      </trans-unit>
+      <trans-unit id="f59a5ccc" xml:space="preserve">
+        <source>### Supported checks
+
+The item keys are listed without optional parameters and additional information. Click on the item key to see the full details.
+
+See also [VMware monitoring item keys](/manual/vm_monitoring/vmware_keys).
+
+|Item key|Description|
+|--|--------|
+|[icmpping](#icmpping)|The host accessibility by ICMP ping.|
+|[icmppingloss](#icmppingloss)|The percentage of lost packets.|
+|[icmppingsec](#icmppingsec)|The ICMP ping response time.|
+|[net.tcp.service](#nettcpservice)|Checks if a service is running and accepting TCP connections.|
+|[net.tcp.service.perf](#nettcpserviceperf)|Checks the performance of a TCP service.|
+|[net.udp.service](#netudpservice)|Checks if a service is running and responding to UDP requests.|
+|[net.udp.service.perf](#netudpserviceperf)|Checks the performance of a UDP service.|</source>
+        <target>### Verificações suportadas
+
+As chaves de item são listadas sem parâmetros opcionais e informações adicionais. Clique na chave do item para ver os detalhes completos.
+
+Veja também [chaves de item de monitoramento VMware](/manual/vm_monitoring/vmware_keys).
+
+|Chave do item|Descrição|
+|--|--------|
+|[icmpping](#icmpping)|Acessibilidade do host por ICMP ping.|
+|[icmppingloss](#icmppingloss)|A porcentagem de pacotes perdidos.|
+|[icmppingsec](#icmppingsec)|O tempo de resposta do ICMP ping.|
+|[net.tcp.service](#nettcpservice)|Verifica se um serviço está em execução e aceitando conexões TCP.|
+|[net.tcp.service.perf](#nettcpserviceperf)|Verifica o desempenho de um serviço TCP.|
+|[net.udp.service](#netudpservice)|Verifica se um serviço está em execução e respondendo a solicitações UDP.|
+|[net.udp.service.perf](#netudpserviceperf)|Verifica o desempenho de um serviço UDP.|</target>
+      </trans-unit>
+      <trans-unit id="23d7246f" xml:space="preserve">
+        <source>
+### Item key details
+
+Parameters without angle brackets are mandatory. Parameters marked with angle brackets **&lt;** **&gt;** are optional.</source>
+        <target>### Detalhes da chave do item
+
+Parâmetros sem colchetes angulares são obrigatórios. Parâmetros marcados com colchetes angulares **&lt;** **&gt;** são opcionais.</target>
+      </trans-unit>
+      <trans-unit id="7d8dff2e" xml:space="preserve">
+        <source>
+##### icmpping\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;options&gt;\] {#icmpping}
+
+&lt;br&gt;
+The host accessibility by ICMP ping.&lt;br&gt;
+Return value: *0* - ICMP ping fails; *1* - ICMP ping successful.
+
+Parameters:
+
+-   **target** - the host IP or DNS name;
+-   **packets** - the number of packets;
+-   **interval** - the time between successive packets in milliseconds;
+-   **size** - the packet size in bytes;
+-   **timeout** - the timeout in milliseconds;
+-   **options** - used for allowing redirect: if empty (default value), redirected responses are treated as target host down; if set to *allow_redirect*, redirected responses are treated as target host up.
+
+See also the table of [default values](#default-values).
+
+Example:
+
+    icmpping[,4] #If at least one packet of the four is returned, the item will return 1.</source>
+        <target>##### icmpping\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;options&gt;\] {#icmpping}
+
+&lt;br&gt;
+Acessibilidade do host por ICMP ping.&lt;br&gt;
+Valor de retorno: *0* - ICMP ping falhou; *1* - ICMP ping bem-sucedido.
+
+Parâmetros:
+
+-   **target** - o IP do host ou nome DNS;
+-   **packets** - o número de pacotes;
+-   **interval** - o tempo entre pacotes sucessivos em milissegundos;
+-   **size** - o tamanho do pacote em bytes;
+-   **timeout** - o tempo limite em milissegundos;
+-   **options** - usado para permitir redirecionamento: se vazio (valor padrão), respostas redirecionadas são tratadas como host de destino inativo; se definido como *allow_redirect*, respostas redirecionadas são tratadas como host de destino ativo.
+
+Veja também a tabela de [valores padrão](#default-values).
+
+Exemplo:
+
+    icmpping[,4] #Se pelo menos um pacote dos quatro for retornado, o item retornará 1.</target>
+      </trans-unit>
+      <trans-unit id="6cd0f1b1" xml:space="preserve">
+        <source>
+##### icmppingloss\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;options&gt;\] {#icmppingloss}
+
+&lt;br&gt;
+The percentage of lost packets.&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **target** - the host IP or DNS name;
+-   **packets** - the number of packets;
+-   **interval** - the time between successive packets in milliseconds;
+-   **size** - the packet size in bytes;
+-   **timeout** - the timeout in milliseconds;
+-   **options** - used for allowing redirect: if empty (default value), redirected responses are treated as target host down; if set to *allow_redirect*, redirected responses are treated as target host up.
+
+See also the table of [default values](#default-values).</source>
+        <target>##### icmppingloss\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;options&gt;\] {#icmppingloss}
+
+&lt;br&gt;
+A porcentagem de pacotes perdidos.&lt;br&gt;
+Valor de retorno: *Float*.
+
+Parâmetros:
+
+-   **target** - o IP ou nome DNS do host;
+-   **packets** - o número de pacotes;
+-   **interval** - o tempo entre pacotes sucessivos em milissegundos;
+-   **size** - o tamanho do pacote em bytes;
+-   **timeout** - o tempo limite em milissegundos;
+-   **options** - usado para permitir redirecionamento: se vazio (valor padrão), respostas redirecionadas são tratadas como host de destino inativo; se definido como *allow_redirect*, respostas redirecionadas são tratadas como host de destino ativo.
+
+Veja também a tabela de [valores padrão](#default-values).</target>
+      </trans-unit>
+      <trans-unit id="b5636838" xml:space="preserve">
+        <source>
+##### icmppingsec\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;mode&gt;,&lt;options&gt;\] {#icmppingsec}
+
+&lt;br&gt;
+The ICMP ping response time (in seconds).&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **target** - the host IP or DNS name;
+-   **packets** - the number of packets;
+-   **interval** - the time between successive packets in milliseconds;
+-   **size** - the packet size in bytes;
+-   **timeout** - the timeout in milliseconds;
+-   **mode** - possible values: *min*, *max*, or *avg* (default);
+-   **options** - used for allowing redirect: if empty (default value), redirected responses are treated as target host down; if set to *allow_redirect*, redirected responses are treated as target host up.
+
+Comments:
+
+-   Packets which are lost or timed out are not used in the calculation;
+-   If the host is not available (timeout reached), the item will return 0;
+-   If the return value is less than 0.0001 seconds, the value will be set to 0.0001 seconds;
+-   See also the table of [default values](#default-values).</source>
+        <target>##### icmppingsec\[&lt;target&gt;,&lt;packets&gt;,&lt;interval&gt;,&lt;size&gt;,&lt;timeout&gt;,&lt;mode&gt;,&lt;options&gt;\] {#icmppingsec}
+
+&lt;br&gt;
+O tempo de resposta do ping ICMP (em segundos).&lt;br&gt;
+Valor de retorno: *Float*.
+
+Parâmetros:
+
+-   **target** - o IP ou nome DNS do host;
+-   **packets** - o número de pacotes;
+-   **interval** - o tempo entre pacotes sucessivos em milissegundos;
+-   **size** - o tamanho do pacote em bytes;
+-   **timeout** - o tempo limite em milissegundos;
+-   **mode** - valores possíveis: *min*, *max* ou *avg* (padrão);
+-   **options** - usado para permitir redirecionamento: se vazio (valor padrão), respostas redirecionadas são tratadas como host de destino inativo; se definido como *allow_redirect*, respostas redirecionadas são tratadas como host de destino ativo.
+
+Comentários:
+
+-   Pacotes que são perdidos ou atingem o tempo limite não são usados no cálculo;
+-   Se o host não estiver disponível (tempo limite atingido), o item retornará 0;
+-   Se o valor de retorno for menor que 0,0001 segundos, o valor será definido como 0,0001 segundos;
+-   Veja também a tabela de [valores padrão](#default-values).</target>
+      </trans-unit>
+      <trans-unit id="b0a71170" xml:space="preserve">
+        <source>
+##### net.tcp.service[service,&lt;ip&gt;,&lt;port&gt;] {#nettcpservice}
+
+&lt;br&gt;
+Checks if a service is running and accepting TCP connections.&lt;br&gt;
+Return value: *0* - the service is down; *1* - the service is running.
+
+Parameters:
+
+-   **service** - possible values: *ssh*, *ldap*, *smtp*, *ftp*, *http*, *pop*, *nntp*, *imap*, *tcp*, *https*, *telnet* (see [details](/manual/appendix/items/service_check_details));
+-   **ip** - the IP address or DNS name (by default the host IP/DNS is used);
+-   **port** - the port number (by default the standard service port number is used).
+
+Comments:
+
+-   Note that with *tcp* service indicating the port is mandatory;
+-   These checks may result in additional messages in system daemon logfiles (SMTP and SSH sessions being logged usually);
+-   Checking of encrypted protocols (like IMAP on port 993 or POP on port 995) is currently not supported. As a workaround, please use `net.tcp.service[tcp,&lt;ip&gt;,port]` for checks like these.
+
+Example:
+
+    net.tcp.service[ftp,,45] #This item can be used to test the availability of FTP server on TCP port 45.
+
+::: noteimportant
+If SELinux is running in enforced mode, custom TCP/UDP simple checks may be blocked by the policy. To verify and allow the new outgoing connection, review audit denials: with ``grep denied /var/log/audit/audit.log``
+:::</source>
+        <target>##### net.tcp.service[service,&lt;ip&gt;,&lt;port&gt;] {#nettcpservice}
+
+&lt;br&gt;
+Verifica se um serviço está em execução e aceitando conexões TCP.&lt;br&gt;
+Valor de retorno: *0* - o serviço está inativo; *1* - o serviço está em execução.
+
+Parâmetros:
+
+-   **service** - valores possíveis: *ssh*, *ldap*, *smtp*, *ftp*, *http*, *pop*, *nntp*, *imap*, *tcp*, *https*, *telnet* (veja [detalhes](/manual/appendix/items/service_check_details));
+-   **ip** - o endereço IP ou nome DNS (por padrão, o IP/DNS do host é usado);
+-   **port** - o número da porta (por padrão, o número da porta padrão do serviço é usado).
+
+Comentários:
+
+-   Observe que com o serviço *tcp* é obrigatório indicar a porta;
+-   Essas verificações podem resultar em mensagens adicionais nos arquivos de log do daemon do sistema (sessões SMTP e SSH geralmente são registradas);
+-   A verificação de protocolos criptografados (como IMAP na porta 993 ou POP na porta 995) atualmente não é suportada. Como alternativa, use `net.tcp.service[tcp,&lt;ip&gt;,port]` para verificações como essas.
+
+Exemplo:
+
+    net.tcp.service[ftp,,45] #Este item pode ser usado para testar a disponibilidade do servidor FTP na porta TCP 45.
+
+::: noteimportant
+Se o SELinux estiver em modo de reforço, verificações simples personalizadas de TCP/UDP podem ser bloqueadas pela política. Para verificar e permitir a nova conexão de saída, revise as negações de auditoria: com ``grep denied /var/log/audit/audit.log``
+:::</target>
+      </trans-unit>
+      <trans-unit id="946385b4" xml:space="preserve">
+        <source>
+##### net.tcp.service.perf[service,&lt;ip&gt;,&lt;port&gt;] {#nettcpserviceperf}
+
+&lt;br&gt;
+Checks the performance of a TCP service.&lt;br&gt;
+Return value: *Float*: *0.000000* - the service is down; *seconds* - the number of seconds spent while connecting to the service.
+
+Parameters:
+
+-   **service** - possible values: *ssh*, *ldap*, *smtp*, *ftp*, *http*, *pop*, *nntp*, *imap*, *tcp*, *https*, *telnet* (see [details](/manual/appendix/items/service_check_details));
+-   **ip** - the IP address or DNS name (by default the host IP/DNS is used);
+-   **port** - the port number (by default the standard service port number is used).
+
+Comments:
+
+-   Note that with *tcp* service indicating the port is mandatory;
+-   Checking of encrypted protocols (like IMAP on port 993 or POP on port 995) is currently not supported. As a workaround, please use `net.tcp.service[tcp,&lt;ip&gt;,port]` for checks like these.
+
+Example:
+
+    net.tcp.service.perf[ssh] #This item can be used to test the speed of initial response from SSH server.</source>
+        <target>##### net.tcp.service.perf[service,&lt;ip&gt;,&lt;port&gt;] {#nettcpserviceperf}
+
+&lt;br&gt;
+Verifica o desempenho de um serviço TCP.&lt;br&gt;
+Valor de retorno: *Float*: *0.000000* - o serviço está inativo; *segundos* - o número de segundos gastos ao conectar-se ao serviço.
+
+Parâmetros:
+
+-   **service** - valores possíveis: *ssh*, *ldap*, *smtp*, *ftp*, *http*, *pop*, *nntp*, *imap*, *tcp*, *https*, *telnet* (veja [detalhes](/manual/appendix/items/service_check_details));
+-   **ip** - o endereço IP ou nome DNS (por padrão, o IP/DNS do host é usado);
+-   **port** - o número da porta (por padrão, o número da porta padrão do serviço é usado).
+
+Comentários:
+
+-   Observe que com o serviço *tcp* a indicação da porta é obrigatória;
+-   A verificação de protocolos criptografados (como IMAP na porta 993 ou POP na porta 995) atualmente não é suportada. Como alternativa, use `net.tcp.service[tcp,&lt;ip&gt;,port]` para verificações como essas.
+
+Exemplo:
+
+    net.tcp.service.perf[ssh] #Este item pode ser usado para testar a velocidade da resposta inicial do servidor SSH.</target>
+      </trans-unit>
+      <trans-unit id="2859223a" xml:space="preserve">
+        <source>
+##### net.udp.service[service,&lt;ip&gt;,&lt;port&gt;] {#netudpservice}
+
+&lt;br&gt;
+Checks if a service is running and responding to UDP requests.&lt;br&gt;
+Return value: *0* - the service is down; *1* - the service is running.
+
+Parameters:
+
+-   **service** - possible values: *ntp* (see [details](/manual/appendix/items/service_check_details));
+-   **ip** - the IP address or DNS name (by default the host IP/DNS is used);
+-   **port** - the port number (by default the standard service port number is used).
+
+Example:
+
+    net.udp.service[ntp,,45] #This item can be used to test the availability of NTP service on UDP port 45.</source>
+        <target>##### net.udp.service[service,&lt;ip&gt;,&lt;port&gt;] {#netudpservice}
+
+&lt;br&gt;
+Verifica se um serviço está em execução e respondendo a solicitações UDP.&lt;br&gt;
+Valor de retorno: *0* - o serviço está inativo; *1* - o serviço está em execução.
+
+Parâmetros:
+
+-   **service** - valores possíveis: *ntp* (veja [detalhes](/manual/appendix/items/service_check_details));
+-   **ip** - o endereço IP ou nome DNS (por padrão, o IP/DNS do host é usado);
+-   **port** - o número da porta (por padrão, o número da porta padrão do serviço é usado).
+
+Exemplo:
+
+    net.udp.service[ntp,,45] #Este item pode ser usado para testar a disponibilidade do serviço NTP na porta UDP 45.</target>
+      </trans-unit>
+      <trans-unit id="9cf5922c" xml:space="preserve">
+        <source>
+##### net.udp.service.perf[service,&lt;ip&gt;,&lt;port&gt;] {#netudpserviceperf}
+
+&lt;br&gt;
+Checks the performance of a UDP service.&lt;br&gt;
+Return value: *Float*: *0.000000* - the service is down; *seconds* - the number of seconds spent waiting for response from the service.
+
+Parameters:
+
+-   **service** - possible values: *ntp* (see [details](/manual/appendix/items/service_check_details));
+-   **ip** - the IP address or DNS name (by default the host IP/DNS is used);
+-   **port** - the port number (by default the standard service port number is used).
+
+Example:
+
+    net.udp.service.perf[ntp] #This item can be used to test the response time from NTP service.</source>
+        <target>##### net.udp.service.perf[service,&lt;ip&gt;,&lt;port&gt;] {#netudpserviceperf}
+
+&lt;br&gt;
+Verifica o desempenho de um serviço UDP.&lt;br&gt;
+Valor de retorno: *Float*: *0.000000* - o serviço está inativo; *segundos* - o número de segundos gastos aguardando a resposta do serviço.
+
+Parâmetros:
+
+-   **service** - valores possíveis: *ntp* (veja [detalhes](/manual/appendix/items/service_check_details));
+-   **ip** - o endereço IP ou nome DNS (por padrão, o IP/DNS do host é usado);
+-   **port** - o número da porta (por padrão, o número da porta padrão do serviço é usado).
+
+Exemplo:
+
+    net.udp.service.perf[ntp] #Este item pode ser usado para testar o tempo de resposta do serviço NTP.</target>
+      </trans-unit>
+      <trans-unit id="85612a2b" xml:space="preserve">
+        <source>  
+::: noteimportant
+For SourceIP support in LDAP simple checks (e.g. `net.tcp.service[ldap]`), OpenLDAP version 2.6.1 or above is required.
+:::</source>
+        <target>::: noteimportant
+Para suporte a SourceIP em verificações simples de LDAP (por exemplo, `net.tcp.service[ldap]`), é necessário o OpenLDAP versão 2.6.1 ou superior.
+:::</target>
+      </trans-unit>
+      <trans-unit id="92a6c4ae" xml:space="preserve">
+        <source>##### Timeout processing
+
+Zabbix will not process a simple check longer than the *Timeout* seconds defined in the [item configuration](/manual/config/items/item#configuration) form.
+For [VMware items](/manual/vm_monitoring/vmware_keys) items,
+Zabbix will not process a simple check longer than the `Timeout` seconds defined in the Zabbix [server](/manual/appendix/config/zabbix_server#timeout) or [proxy](/manual/appendix/config/zabbix_proxy#timeout) configuration file. For [icmpping*](#icmp-pings) items, the timeout and retries values are specified directly in the item key and not influenced by the global `Timeout` parameter. Ensure these values are configured appropriately in the item key. Note that a hardcoded maximum possible timeout of 600 seconds is applied to [icmpping*](#icmp-pings) items (since Zabbix 7.0.22).</source>
+        <target>##### Processamento de timeout
+
+O Zabbix não processará uma verificação simples por mais do que os segundos definidos em *Timeout* no formulário de [configuração do item](/manual/config/items/item#configuration).
+Para [itens VMware](/manual/vm_monitoring/vmware_keys),
+o Zabbix não processará uma verificação simples por mais do que os segundos definidos em `Timeout` no arquivo de configuração do Zabbix [server](/manual/appendix/config/zabbix_server#timeout) ou [proxy](/manual/appendix/config/zabbix_proxy#timeout). Para itens [icmpping*](#icmp-pings), os valores de timeout e tentativas são especificados diretamente na chave do item e não são influenciados pelo parâmetro global `Timeout`. Certifique-se de que esses valores estejam configurados adequadamente na chave do item. Observe que um tempo limite máximo possível codificado de 600 segundos é aplicado aos itens [icmpping*](#icmp-pings) (desde o Zabbix 7.0.22).</target>
+      </trans-unit>
+      <trans-unit id="b08a4508" xml:space="preserve">
+        <source>### ICMP pings
+
+Zabbix uses an external utility **[fping](https://fping.org/)** to process ICMP pings (**icmpping**, **icmppingloss**, **icmppingsec**).</source>
+        <target>### Pings ICMP
+
+O Zabbix usa o utilitário externo **[fping](https://fping.org/)** para processar pings ICMP (**icmpping**, **icmppingloss**, **icmppingsec**).</target>
+      </trans-unit>
+      <trans-unit id="e3dd9826" xml:space="preserve">
+        <source>
+##### Installation
+
+fping is not included with Zabbix and needs to be installed separately:
+
+- Various Unix-based platforms have the fping package in their default repositories, but it is not pre-installed. In this case you can use the package manager to install fping.
+
+- Zabbix provides [fping packages](http://repo.zabbix.com/non-supported/rhel/) for RHEL. Please note that these packages are provided without official support.
+
+- fping can also be compiled [from source](https://github.com/schweikert/fping/blob/develop/README.md#installation).</source>
+        <target>##### Instalação
+
+fping não está incluído no Zabbix e precisa ser instalado separadamente:
+
+- Várias plataformas baseadas em Unix possuem o pacote fping em seus repositórios padrão, mas ele não é pré-instalado. Neste caso, você pode usar o gerenciador de pacotes para instalar o fping.
+
+- O Zabbix fornece [pacotes fping](http://repo.zabbix.com/non-supported/rhel/) para RHEL. Observe que esses pacotes são fornecidos sem suporte oficial.
+
+- O fping também pode ser compilado [a partir do código-fonte](https://github.com/schweikert/fping/blob/develop/README.md#installation).</target>
+      </trans-unit>
+      <trans-unit id="9ced6345" xml:space="preserve">
+        <source>
+##### Configuration
+
+Specify fping location in the *[FpingLocation](/manual/appendix/config/zabbix_server#fpinglocation)* parameter of Zabbix server/proxy configuration file 
+(or *[Fping6Location](/manual/appendix/config/zabbix_server#fping6location)* parameter for using IPv6 addresses).
+
+fping should be executable by the user Zabbix server/proxy run as and this user should have sufficient rights.
+
+See also: [Known issues](/manual/installation/known_issues#simple_checks) for processing simple checks with fping versions below 3.10.</source>
+        <target>##### Configuração
+
+Especifique o local do fping no parâmetro *[FpingLocation](/manual/appendix/config/zabbix_server#fpinglocation)* do arquivo de configuração do Zabbix server/proxy
+(ou o parâmetro *[Fping6Location](/manual/appendix/config/zabbix_server#fping6location)* para usar endereços IPv6).
+
+O fping deve ser executável pelo usuário que executa o Zabbix server/proxy e este usuário deve ter direitos suficientes.
+
+Veja também: [Problemas conhecidos](/manual/installation/known_issues#simple_checks) para o processamento de verificações simples com versões do fping abaixo de 3.10.</target>
+      </trans-unit>
+      <trans-unit id="3c21487d" xml:space="preserve">
+        <source>
+##### Default values
+
+Defaults, limits and description of values for ICMP check parameters:
+
+|Parameter|Unit|Description|Fping's flag|Defaults set by|&lt;|Allowed limits&lt;br&gt;by Zabbix|&lt;|
+|--|--|--------|-|--|--|--|--|
+| | | | |**fping**|**Zabbix**|**min**|**max**|
+|packets|number|number of request packets sent to a target|-C| |3|1|10000|
+|interval|milliseconds|time to wait between successive packets to an individual target|-p|1000| |20|unlimited|
+|size|bytes|packet size in bytes&lt;br&gt;56 bytes on x86, 68 bytes on x86_64|-b|56 or 68| |24|65507|
+|timeout|milliseconds|**fping v3.x** - timeout to wait after last packet sent, affected by *-C* flag&lt;br&gt; **fping v4.x** - individual timeout for each packet|-t|**fping v3.x** - 500&lt;br&gt;**fping v4.x** and newer - inherited from *-p* flag, but not more than 2000| |50|unlimited|
+
+The defaults may differ slightly depending on the platform and version.
+
+In addition, Zabbix uses fping options *-i interval ms* (do not mix up with the item parameter *interval* mentioned in the table above,
+which corresponds to fping option *-p*) and *-S source IP address* (or *-I* in older fping versions).
+These options are auto-detected by running checks with different option combinations.
+Zabbix tries to detect the minimal value in milliseconds that fping allows to use with *-i* by trying 3 values: 0, 1 and 10.
+The value that first succeeds is then used for subsequent ICMP checks.
+This process is done by each [ICMP pinger](/manual/concepts/server#server_process_types_and_threads) process individually.
+
+Auto-detected fping options are invalidated every hour and detected again on the next attempt to perform ICMP check.
+Set [DebugLevel](/manual/appendix/config/zabbix_server#debuglevel)&gt;=4 in order to view details of this process in the server or proxy log file.
+
+Zabbix writes IP addresses to be checked by any of the three *icmpping\** keys to a temporary file, which is then passed to fping.
+If items have different key parameters, only the ones with identical key parameters are written to a single file.
+All IP addresses written to the single file will be checked by fping in parallel,
+so Zabbix ICMP pinger process will spend fixed amount of time disregarding the number of IP addresses in the file.</source>
+        <target>##### Valores padrão
+
+Valores padrão, limites e descrição dos valores para parâmetros de checagem ICMP:
+
+|Parâmetro|Unidade|Descrição|Flag do fping|Padrões definidos por|&lt;|Limites permitidos&lt;br&gt;pelo Zabbix|&lt;|
+|--|--|--------|-|--|--|--|--|
+| | | | |**fping**|**Zabbix**|**min**|**max**|
+|packets|número|número de pacotes de requisição enviados para um destino|-C| |3|1|10000|
+|interval|milissegundos|tempo de espera entre pacotes sucessivos para um destino individual|-p|1000| |20|ilimitado|
+|size|bytes|tamanho do pacote em bytes&lt;br&gt;56 bytes em x86, 68 bytes em x86_64|-b|56 ou 68| |24|65507|
+|timeout|milissegundos|**fping v3.x** - tempo limite para aguardar após o último pacote enviado, afetado pela flag *-C*&lt;br&gt; **fping v4.x** - tempo limite individual para cada pacote|-t|**fping v3.x** - 500&lt;br&gt;**fping v4.x** e mais recentes - herdado da flag *-p*, mas não mais que 2000| |50|ilimitado|
+
+Os valores padrão podem diferir ligeiramente dependendo da plataforma e versão.
+
+Além disso, o Zabbix usa as opções do fping *-i intervalo ms* (não confunda com o parâmetro do item *interval* mencionado na tabela acima,
+que corresponde à opção do fping *-p*) e *-S endereço IP de origem* (ou *-I* em versões mais antigas do fping).
+Essas opções são detectadas automaticamente executando checagens com diferentes combinações de opções.
+O Zabbix tenta detectar o valor mínimo em milissegundos que o fping permite usar com *-i* tentando 3 valores: 0, 1 e 10.
+O valor que primeiro for bem-sucedido é então usado para as checagens ICMP subsequentes.
+Esse processo é feito por cada processo [ICMP pinger](/manual/concepts/server#server_process_types_and_threads) individualmente.
+
+As opções do fping detectadas automaticamente são invalidadas a cada hora e detectadas novamente na próxima tentativa de realizar a checagem ICMP.
+Defina [DebugLevel](/manual/appendix/config/zabbix_server#debuglevel)&gt;=4 para visualizar detalhes desse processo no arquivo de log do server ou proxy.
+
+O Zabbix grava os endereços IP a serem verificados por qualquer uma das três chaves *icmpping\** em um arquivo temporário, que é então passado para o fping.
+Se os itens tiverem parâmetros de chave diferentes, apenas aqueles com parâmetros de chave idênticos são gravados em um único arquivo.
+Todos os endereços IP gravados no mesmo arquivo serão verificados pelo fping em paralelo,
+então o processo ICMP pinger do Zabbix gastará uma quantidade fixa de tempo, desconsiderando o número de endereços IP no arquivo.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/itemprototype/delete.md">
+    <body>
+      <trans-unit id="1b9515ab" xml:space="preserve">
+        <source># itemprototype.delete</source>
+        <target># itemprototype.delete</target>
+      </trans-unit>
+      <trans-unit id="ee2fdfa0" xml:space="preserve">
+        <source>### Description
+
+`object itemprototype.delete(array itemPrototypeIds)`
+
+This method allows to delete item prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object itemprototype.delete(array itemPrototypeIds)`
+
+Este método permite excluir protótipos de item.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="7755a7b3" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the item prototypes to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos protótipos de itens a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="db63ca62" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted item
+prototypes under the `prototypeids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do item excluído
+protótipos sob a propriedade `prototypeids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="0c135019" xml:space="preserve">
+        <source>#### Deleting multiple item prototypes
+
+Delete two item prototypes.&lt;br&gt;
+Dependent item prototypes are removed automatically if master item or item prototype is deleted.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.delete",
+    "params": [
+        "27352",
+        "27356"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "prototypeids": [
+            "27352",
+            "27356"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo múltiplos protótipos de item
+
+Exclua dois protótipos de item.&lt;br&gt;
+Protótipos de item dependentes são removidos automaticamente se o item mestre ou o protótipo de item for excluído.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "itemprototype.delete",
+    "params": [
+        "27352",
+        "27356"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "prototypeids": [
+            "27352",
+            "27356"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8cee4f1f" xml:space="preserve">
+        <source>### Source
+
+CItemPrototype::delete() in
+*ui/include/classes/api/services/CItemPrototype.php*.</source>
+        <target>### Fonte
+
+CItemPrototype::delete() in
+*ui/include/classes/api/services/CItemPrototype.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/suffixes.md">
+    <body>
+      <trans-unit id="4d5c1b80" xml:space="preserve">
+        <source># 7 Unit symbols</source>
+        <target># 7 Símbolos de unidade</target>
+      </trans-unit>
+      <trans-unit id="393f9290" xml:space="preserve">
+        <source>#### Overview
+
+Working with large values such as 86400, 104857600, or 1000000 can be challenging and can lead to errors.
+To simplify configuration and improve readability, Zabbix supports unit symbols (suffixes) that function as value multipliers.
+
+Trigger expressions without suffixes:
+
+```bash
+last(/host/system.uptime)&lt;86400
+avg(/host/system.cpu.load,600s)&lt;10
+last(/host/vm.memory.size[available])&lt;20971520
+```
+
+Trigger expressions with suffixes:
+
+```bash
+last(/host/system.uptime)&lt;1d
+avg(/host/system.cpu.load,10m)&lt;10
+last(/host/vm.memory.size[available])&lt;20M
+```
+
+Suffixes can also simplify the configuration of other entities, such as items, widgets, etc., and help display item values in a human-readable format.
+
+::: noteclassic
+To see if an entity configuration field supports suffixes, always see the relevant page for the entity being configured.
+:::</source>
+        <target>#### Visão geral
+
+Trabalhar com valores grandes como 86400, 104857600 ou 1000000 pode ser desafiador e levar a erros.
+Para simplificar a configuração e melhorar a legibilidade, o Zabbix suporta símbolos de unidade (sufixos) que funcionam como multiplicadores de valor.
+
+Expressões de trigger sem sufixos:
+
+```bash
+last(/host/system.uptime)&lt;86400
+avg(/host/system.cpu.load,600s)&lt;10
+last(/host/vm.memory.size[available])&lt;20971520
+```
+
+Expressões de trigger com sufixos:
+
+```bash
+last(/host/system.uptime)&lt;1d
+avg(/host/system.cpu.load,10m)&lt;10
+last(/host/vm.memory.size[available])&lt;20M
+```
+
+Os sufixos também podem simplificar a configuração de outras entidades, como items, widgets, etc., e ajudar a exibir os valores dos items em um formato legível por humanos.
+
+::: noteclassic
+Para saber se um campo de configuração de entidade suporta sufixos, sempre consulte a página relevante para a entidade que está sendo configurada.
+:::</target>
+      </trans-unit>
+      <trans-unit id="163b4f50" xml:space="preserve">
+        <source>#### Time suffixes
+
+Zabbix frontend supports the following time suffixes in entity configuration:
+
+-   **s** - seconds *(when used, works the same as the raw value)*
+-   **m** - minutes
+-   **h** - hours
+-   **d** - days
+-   **w** - weeks
+-   **M** - months *([trend functions](/manual/appendix/functions/trends) only)*
+-   **y** - years *([trend functions](/manual/appendix/functions/trends) only)*
+
+Time suffixes are supported only with integer numbers.
+For example, 1h is supported, but 1,5h or 1.5h is not supported; use 90m instead.</source>
+        <target>#### Sufixos de tempo
+
+O frontend do Zabbix suporta os seguintes sufixos de tempo na configuração de entidades:
+
+-   **s** - segundos *(quando usado, funciona da mesma forma que o valor bruto)*
+-   **m** - minutos
+-   **h** - horas
+-   **d** - dias
+-   **w** - semanas
+-   **M** - meses *([funções de tendências](/manual/appendix/functions/trends) apenas)*
+-   **y** - anos *([funções de tendências](/manual/appendix/functions/trends) apenas)*
+
+Os sufixos de tempo são suportados apenas com números inteiros.
+Por exemplo, 1h é suportado, mas 1,5h ou 1.5h não é suportado; use 90m em vez disso.</target>
+      </trans-unit>
+      <trans-unit id="11368220" xml:space="preserve">
+        <source>#### Memory size suffixes
+
+Zabbix supports the following memory size suffixes:
+
+-   **K** - kilobytes
+-   **M** - megabytes
+-   **G** - gigabytes
+-   **T** - terabytes</source>
+        <target>#### Sufixos de tamanho de memória
+
+O Zabbix suporta os seguintes sufixos de tamanho de memória:
+
+-   **K** - kilobytes
+-   **M** - megabytes
+-   **G** - gigabytes
+-   **T** - terabytes</target>
+      </trans-unit>
+      <trans-unit id="c9f73444" xml:space="preserve">
+        <source>#### Item value suffixes
+
+Suffixes can also be used to display numeric item values in a human-readable format.
+
+To enable this, use one of the following suffixes in the *Units* field when [configuring an item](/manual/config/items/item#configuration):
+
+-   **B** - bytes
+-   **Bps** - bytes per second
+-   **s** - seconds, displayed using up to three largest non-zero time units
+-   **uptime** - elapsed time in hh:mm:ss or N days, hh:mm:ss
+-   **unixtime** - Unix timestamp, formatted as yyyy.mm.dd hh:mm:ss
+
+The following additional rules apply to how these suffixes are interpreted and displayed:
+
+-   For B and Bps, Zabbix uses base-2 conversion (1K = 1024B), following the [JEDEC](https://en.wikipedia.org/wiki/JEDEC_memory_standards) standard.
+-   For other units (such as Hz, W, etc.), Zabbix uses base-10 conversion (1K = 1000).
+-   For s (seconds):
+    -   The format includes yyy mmm ddd hhh mmm sss ms; only up to three largest non-zero time units are displayed (e.g., 1M 10d 4h).
+    -   If a unit is zero and between two non-zero units, it is omitted (e.g., 10d 56m instead of 10d 0h 56m).
+
+When *Units* are used, the following multiplier suffixes are automatically applied to item values:
+
+-   **K**, **M**, **G**, **T** - kilo, mega, giga, tera
+-   **P**, **E**, **Z**, **Y** - peta, exa, zetta, yotta *(these are applied in frontend only)*
+
+To prevent unit conversion, use the `!` prefix (e.g., !B or !s).
+
+The following examples show how received item values are converted based on the specified units:
+
+```bash
+1 B → 1 B
+1024 B → 1 KB
+1536 B → 1.5 KB
+881764 B → 881.76 KB
+881764 !B → 881764 B
+
+0.0000155 s → 0.016ms
+3470400 s → 1M 10d 4h
+2606400 s → 1M 4h
+2592000 s → 1M
+2592001 s → 1M
+2592001 !s → 2592001 s
+
+17764 uptime → 04:56:04
+86400 uptime → 1 day, 00:00:00
+881764 uptime → 10 days, 04:56:04
+32417764 uptime → 375 days, 04:56:04
+32417764 !uptime → 32417764 uptime
+
+881764 unixtime → 1970-01-11 04:56:04 AM
+
+17764 Hz → 17.76 KHz
+86400 Hz → 86.4 KHz
+881764 Hz → 881.76 KHz
+32417764 Hz → 32.42 MHz
+
+0 ! → 0
+0 !! → 0 !
+```
+
+::: noteclassic
+Before Zabbix 4.0, there was a hardcoded unit stoplist consisting of `ms`, `rpm`, `RPM`, `%`.
+This stoplist has been deprecated, thus the correct way to prevent converting such units is `!ms`, `!rpm`, `!RPM`, `!%`.
+:::</source>
+        <target>#### Sufixos de valor do item
+
+Sufixos também podem ser usados para exibir valores numéricos de item em um formato legível por humanos.
+
+Para habilitar isso, use um dos seguintes sufixos no campo *Unidades* ao [configurar um item](/manual/config/items/item#configuration):
+
+-   **B** - bytes
+-   **Bps** - bytes por segundo
+-   **s** - segundos, exibidos usando até três maiores unidades de tempo diferentes de zero
+-   **uptime** - tempo decorrido em hh:mm:ss ou N dias, hh:mm:ss
+-   **unixtime** - timestamp Unix, formatado como yyyy.mm.dd hh:mm:ss
+
+As seguintes regras adicionais se aplicam a como esses sufixos são interpretados e exibidos:
+
+-   Para B e Bps, o Zabbix usa conversão em base 2 (1K = 1024B), seguindo o padrão [JEDEC](https://en.wikipedia.org/wiki/JEDEC_memory_standards).
+-   Para outras unidades (como Hz, W, etc.), o Zabbix usa conversão em base 10 (1K = 1000).
+-   Para s (segundos):
+    -   O formato inclui yyy mmm ddd hhh mmm sss ms; apenas até três maiores unidades de tempo diferentes de zero são exibidas (por exemplo, 1M 10d 4h).
+    -   Se uma unidade for zero e estiver entre duas unidades diferentes de zero, ela é omitida (por exemplo, 10d 56m em vez de 10d 0h 56m).
+
+Quando *Unidades* são usadas, os seguintes sufixos multiplicadores são aplicados automaticamente aos valores dos itens:
+
+-   **K**, **M**, **G**, **T** - quilo, mega, giga, tera
+-   **P**, **E**, **Z**, **Y** - peta, exa, zetta, yotta *(estes são aplicados apenas no frontend)*
+
+Para evitar a conversão de unidades, use o prefixo `!` (por exemplo, !B ou !s).
+
+Os exemplos a seguir mostram como os valores dos itens recebidos são convertidos com base nas unidades especificadas:
+
+```bash
+1 B → 1 B
+1024 B → 1 KB
+1536 B → 1.5 KB
+881764 B → 881.76 KB
+881764 !B → 881764 B
+
+0.0000155 s → 0.016ms
+3470400 s → 1M 10d 4h
+2606400 s → 1M 4h
+2592000 s → 1M
+2592001 s → 1M
+2592001 !s → 2592001 s
+
+17764 uptime → 04:56:04
+86400 uptime → 1 day, 00:00:00
+881764 uptime → 10 days, 04:56:04
+32417764 uptime → 375 days, 04:56:04
+32417764 !uptime → 32417764 uptime
+
+881764 unixtime → 1970-01-11 04:56:04 AM
+
+17764 Hz → 17.76 KHz
+86400 Hz → 86.4 KHz
+881764 Hz → 881.76 KHz
+32417764 Hz → 32.42 MHz
+
+0 ! → 0
+0 !! → 0 !
+```
+
+::: noteclassic
+Antes do Zabbix 4.0, havia uma lista de unidades bloqueadas codificada, composta por `ms`, `rpm`, `RPM`, `%`.
+Esta lista foi descontinuada, portanto, a maneira correta de evitar a conversão dessas unidades é `!ms`, `!rpm`, `!RPM`, `!%`.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

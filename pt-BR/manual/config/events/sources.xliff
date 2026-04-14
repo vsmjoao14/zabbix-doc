@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/events/sources.md">
+    <body>
+      <trans-unit id="e9a8ab7a" xml:space="preserve">
+        <source># 2 Other event sources</source>
+        <target># 2 Outras fontes de eventos</target>
+      </trans-unit>
+      <trans-unit id="071dda8a" xml:space="preserve">
+        <source>#### Service events
+
+Service events are generated only if service actions for these events
+are enabled. In this case, each service status change creates a new
+event:
+
+-   Problem event - when service status is changed from OK to PROBLEM
+-   OK event - when service status is changed from PROBLEM to OK
+
+The event contains details of the service state change - when it
+happened and what the new state is.</source>
+        <target>#### Eventos de serviço
+
+Eventos de serviço são gerados apenas se as ações de serviço para esses eventos estiverem habilitadas. Nesse caso, cada alteração de status do serviço cria um novo evento:
+
+-   Evento de problema - quando o status do serviço é alterado de OK para PROBLEMA
+-   Evento de OK - quando o status do serviço é alterado de PROBLEMA para OK
+
+O evento contém detalhes da alteração do estado do serviço - quando ocorreu e qual é o novo estado.</target>
+      </trans-unit>
+      <trans-unit id="3ae80f24" xml:space="preserve">
+        <source>#### Discovery events
+
+Zabbix periodically scans the IP ranges defined in network discovery
+rules. Frequency of the check is configurable for each rule
+individually. Once a host or a service is discovered, a discovery event
+(or several events) are generated.
+
+Zabbix generates the following events:
+
+|Event|When generated|
+|--|--------|
+|Service Up|Every time Zabbix detects active service.|
+|Service Down|Every time Zabbix cannot detect service.|
+|Host Up|If at least one of the services is UP for the IP.|
+|Host Down|If all services are not responding.|
+|Service Discovered|If the service is back after downtime or discovered for the first time.|
+|Service Lost|If the service is lost after being up.|
+|Host Discovered|If host is back after downtime or discovered for the first time.|
+|Host Lost|If host is lost after being up.|</source>
+        <target>#### Eventos de descoberta
+
+O Zabbix verifica periodicamente os intervalos de IP definidos nas regras de descoberta de rede.
+A frequência da verificação é configurável para cada regra individualmente. Uma vez que um host ou serviço é descoberto, um evento de descoberta (ou vários eventos) é gerado.
+
+O Zabbix gera os seguintes eventos:
+
+|Evento|Quando é gerado|
+|--|--------|
+|Serviço Ativo|Toda vez que o Zabbix detecta um serviço ativo.|
+|Serviço Inativo|Toda vez que o Zabbix não consegue detectar o serviço.|
+|Host Ativo|Se pelo menos um dos serviços estiver ATIVO para o IP.|
+|Host Inativo|Se todos os serviços não estiverem respondendo.|
+|Serviço Descoberto|Se o serviço voltar após uma indisponibilidade ou for descoberto pela primeira vez.|
+|Serviço Perdido|Se o serviço for perdido após estar ativo.|
+|Host Descoberto|Se o host voltar após uma indisponibilidade ou for descoberto pela primeira vez.|
+|Host Perdido|Se o host for perdido após estar ativo.|</target>
+      </trans-unit>
+      <trans-unit id="5d514e59" xml:space="preserve">
+        <source>#### Active agent autoregistration events
+
+Active agent autoregistration creates events in Zabbix.
+
+If configured, active agent autoregistration event is created when a
+previously unknown active agent asks for checks or if the host metadata
+has changed. The server adds a new auto-registered host, using the
+received IP address and port of the agent.
+
+For more information, see the [active agent
+autoregistration](/manual/discovery/auto_registration) page.</source>
+        <target>#### Eventos de autorregistro de agent ativo
+
+O autorregistro de agent ativo cria eventos no Zabbix.
+
+Se configurado, um evento de autorregistro de agent ativo é criado quando um agent ativo anteriormente desconhecido solicita verificações ou se os metadados do host foram alterados. O server adiciona um novo host autorregistrado, usando o endereço IP e a porta recebidos do agent.
+
+Para mais informações, consulte a página de [autoregistro de agent ativo](/manual/discovery/auto_registration).</target>
+      </trans-unit>
+      <trans-unit id="d156b0a7" xml:space="preserve">
+        <source>#### Internal events
+
+Internal events happen when:
+
+-   an item changes state from 'normal' to 'unsupported'
+-   an item changes state from 'unsupported' to 'normal'
+-   a low-level discovery rule changes state from 'normal' to
+    'unsupported'
+-   a low-level discovery rule changes state from 'unsupported' to
+    'normal'
+-   a trigger changes state from 'normal' to 'unknown'
+-   a trigger changes state from 'unknown' to 'normal'
+
+The aim of introducing internal events is to allow users to be notified when any internal event
+takes place, for example, an item becomes unsupported and stops gathering data.
+
+Internal events are only created when internal actions for these events
+are enabled. To stop generation of internal events (for example, for
+items becoming unsupported), disable all actions for internal events in
+Alerts → Actions → Internal actions.
+
+::: noteclassic
+ If internal actions are disabled, while an object is in the 'unsupported' state, recovery event for this object will still be created.
+
+If internal actions are enabled, while an object is in the 'unsupported'
+state, recovery event for this object will be created, even though
+'problem event' has not been created for the object. 
+:::
+
+See also: [Receiving notification on unsupported items](/manual/config/notifications/unsupported_item)</source>
+        <target>#### Eventos internos
+
+Eventos internos ocorrem quando:
+
+-   um item muda de estado de 'normal' para 'não suportado'
+-   um item muda de estado de 'não suportado' para 'normal'
+-   uma regra de descoberta de baixo nível muda de estado de 'normal' para 'não suportado'
+-   uma regra de descoberta de baixo nível muda de estado de 'não suportado' para 'normal'
+-   um trigger muda de estado de 'normal' para 'desconhecido'
+-   um trigger muda de estado de 'desconhecido' para 'normal'
+
+O objetivo de introduzir eventos internos é permitir que os usuários sejam notificados quando qualquer evento interno ocorrer, por exemplo, um item se tornar não suportado e parar de coletar dados.
+
+Eventos internos só são criados quando ações internas para esses eventos estão habilitadas. Para interromper a geração de eventos internos (por exemplo, para itens que se tornam não suportados), desabilite todas as ações para eventos internos em Alertas → Ações → Ações internas.
+
+::: noteclassic
+ Se as ações internas estiverem desabilitadas, enquanto um objeto estiver no estado 'não suportado', o evento de recuperação para esse objeto ainda será criado.
+
+Se as ações internas estiverem habilitadas, enquanto um objeto estiver no estado 'não suportado', o evento de recuperação para esse objeto será criado, mesmo que o 'evento de problema' não tenha sido criado para o objeto.
+:::
+
+Veja também: [Recebendo notificação sobre itens não suportados](/manual/config/notifications/unsupported_item)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

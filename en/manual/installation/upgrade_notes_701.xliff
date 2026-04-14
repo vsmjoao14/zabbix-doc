@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/installation/upgrade_notes_701.md">
+    <body>
+      <trans-unit id="22873601" xml:space="preserve">
+        <source># 12 Upgrade notes for 7.0.1</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e6bd2985" xml:space="preserve">
+        <source>
+## Breaking changes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9012edf5" xml:space="preserve">
+        <source>#### Server crash with TimescaleDB after upgrade from 7.0
+
+Upgrading to Zabbix 7.0.1 (or later) from Zabbix 7.0.0 with TimescaleDB results in a server crash.
+This issue is caused by a workaround to a compression job issue in the auditlog table in Zabbix 7.0 that irreversibly changed the compression policy of the auditlog table.
+
+See [known issues](/manual/installation/known_issues#server-crash-with-timescaledb-after-upgrade-from-7.0) for details of fixing the auditlog table manually.
+
+Note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.1 (or later).
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="47dea655" xml:space="preserve">
+        <source>#### Database restore error with PostgreSQL/TimescaleDB after upgrade from 7.0.0-7.0.4
+
+Using [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) to restore a PostgreSQL or TimescaleDB backup created in Zabbix 7.0.0-7.0.4 will result in a missing `base36_decode` function error, causing the restore to fail.
+This error occurs when restoring a backup created with [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+See [known issues](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) for details on fixing this issue manually **before** creating the backup.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.5.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="08d65c3c" xml:space="preserve">
+        <source>
+## Other</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d1d6b5e3" xml:space="preserve">
+        <source>#### New index on auditlog table
+
+A new index has been added to the `auditlog` table to improve database and frontend response times when filtering records by *Recordset ID* in the [Audit log](/manual/web_interface/frontend_sections/reports/audit_log).
+
+Note that users with large audit logs may experience extended upgrade times due to the database size.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8814f21f" xml:space="preserve">
+        <source>#### Minimum required TimescaleDB version
+
+The minimum required version of TimescaleDB is now 2.13.0.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="162dc06f" xml:space="preserve">
+        <source>
+#### Server to stop with read-only database
+
+A standalone Zabbix server will now stop if the database becomes read-only.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="14671bdb" xml:space="preserve">
+        <source>## Items</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2913900f" xml:space="preserve">
+        <source>#### VMware event log monitoring
+
+The [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) item now also returns user information.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="47a151ed" xml:space="preserve">
+        <source>#### DNS service performance
+
+The [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) item now returns a response time instead of `0` when the DNS server responds with an error code (for example, `NXDOMAIN` or `SERVFAIL`).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/iconmap/object.md">
+    <body>
+      <trans-unit id="b72559a5" xml:space="preserve">
+        <source># Icon map object
+
+The following objects are directly related to the `iconmap` API.</source>
+        <target># Objeto de mapa de ícones
+
+Os seguintes objetos estão diretamente relacionados à API `iconmap`.</target>
+      </trans-unit>
+      <trans-unit id="74882a27" xml:space="preserve">
+        <source>### Icon map
+
+The icon map object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|iconmapid|ID|ID of the icon map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|default\_iconid|ID|ID of the default icon.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|name|string|Name of the icon map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|</source>
+        <target>### Mapa de ícones
+
+O objeto mapa de ícones possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|iconmapid|ID|ID do mapa de ícones.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|default\_iconid|ID|ID do ícone padrão.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome do mapa de ícones.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|</target>
+      </trans-unit>
+      <trans-unit id="e88b40af" xml:space="preserve">
+        <source>### Icon mapping
+
+The icon mapping object defines a specific icon to be used for hosts
+with a certain inventory field value. It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|iconid|ID|ID of the icon used by the icon mapping.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|expression|string|Expression to match the inventory field against.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|inventory\_link|integer|ID of the host inventory field.&lt;br&gt;&lt;br&gt;Refer to the [host inventory object](/manual/api/reference/host/object#host-inventory) for a list of supported inventory fields.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|sortorder|integer|Position of the icon mapping in the icon map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Mapeamento de ícones
+
+O objeto de mapeamento de ícones define um ícone específico a ser usado para hosts
+com um determinado valor de campo de inventário. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|iconid|ID|ID do ícone usado pelo mapeamento de ícones.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|expression|string|Expressão para comparar com o campo de inventário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|inventory\_link|integer|ID do campo de inventário do host.&lt;br&gt;&lt;br&gt;Consulte o [objeto de inventário do host](/manual/api/reference/host/object#host-inventory) para obter uma lista de campos de inventário suportados.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|sortorder|integer|Posição do mapeamento de ícones no mapa de ícones.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/special_notes_include.md">
+    <body>
+      <trans-unit id="b03b9977" xml:space="preserve">
+        <source># 10 Inclusion</source>
+        <target># 10 Inclusão</target>
+      </trans-unit>
+      <trans-unit id="15833d02" xml:space="preserve">
+        <source>#### Overview
+
+Additional files or directories can be included into server, proxy, agent, and web service configuration using the `Include` parameter.</source>
+        <target>#### Visão geral
+
+Arquivos ou diretórios adicionais podem ser incluídos na configuração do server, proxy, agent e web service usando o parâmetro `Include`.</target>
+      </trans-unit>
+      <trans-unit id="c13f85cf" xml:space="preserve">
+        <source>#### Notes on inclusion
+
+If the `Include` parameter is used for including a file, the file must be readable.
+
+If the `Include` parameter is used for including a directory:
+
+- All files in the directory must be readable.
+- No particular order of inclusion should be assumed (e.g. files are not included in alphabetical order). Therefore do not define one parameter in several ''Include'' files (e.g. to override a general setting with a specific one).
+- All files in the directory are included into configuration.
+- Beware of file backup copies automatically created by some text editors. For example, if editing the ''include/my_specific.conf'' file produces a backup copy ''include/my_specific_conf.BAK'' then both files will be included. Move ''include/my_specific.conf.BAK'' out of the "Include" directory. On Linux, contents of the ''Include'' directory can be checked with a ''ls -al'' command for unnecessary files.
+
+If the `Include` parameter is used for including files using a pattern:
+
+- All files matching the pattern must be readable.
+- No particular order of inclusion should be assumed (e.g. files are not included in alphabetical order). Therefore do not define one parameter in several ''Include'' files (e.g. to override a general setting with a specific one).</source>
+        <target>#### Notas sobre inclusão
+
+Se o parâmetro `Include` for usado para incluir um arquivo, o arquivo deve ser legível.
+
+Se o parâmetro `Include` for usado para incluir um diretório:
+
+- Todos os arquivos no diretório devem ser legíveis.
+- Não se deve assumir nenhuma ordem específica de inclusão (por exemplo, os arquivos não são incluídos em ordem alfabética). Portanto, não defina um parâmetro em vários arquivos ''Include'' (por exemplo, para substituir uma configuração geral por uma específica).
+- Todos os arquivos no diretório são incluídos na configuração.
+- Cuidado com cópias de backup de arquivos criadas automaticamente por alguns editores de texto. Por exemplo, se ao editar o arquivo ''include/my_specific.conf'' for criada uma cópia de backup ''include/my_specific_conf.BAK'', ambos os arquivos serão incluídos. Mova o arquivo ''include/my_specific.conf.BAK'' para fora do diretório "Include". No Linux, o conteúdo do diretório ''Include'' pode ser verificado com o comando ''ls -al'' para arquivos desnecessários.
+
+Se o parâmetro `Include` for usado para incluir arquivos usando um padrão:
+
+- Todos os arquivos que correspondam ao padrão devem ser legíveis.
+- Não se deve assumir nenhuma ordem específica de inclusão (por exemplo, os arquivos não são incluídos em ordem alfabética). Portanto, não defina um parâmetro em vários arquivos ''Include'' (por exemplo, para substituir uma configuração geral por uma específica).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

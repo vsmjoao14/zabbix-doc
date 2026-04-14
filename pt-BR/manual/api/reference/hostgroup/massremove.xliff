@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostgroup/massremove.md">
+    <body>
+      <trans-unit id="8703e8df" xml:space="preserve">
+        <source># hostgroup.massremove</source>
+        <target># hostgroup.massremove</target>
+      </trans-unit>
+      <trans-unit id="bcf1ded4" xml:space="preserve">
+        <source>### Description
+
+`object hostgroup.massremove(object parameters)`
+
+This method allows to remove related objects from multiple host groups.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostgroup.massremove(object parameters)`
+
+Este método permite remover objetos relacionados de vários grupos de hosts.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6b7b7475" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the host groups to update
+and the objects that should be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupids|ID/array|IDs of the host groups to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|hostids|ID/array|IDs of the [hosts](/manual/api/reference/host/object) to remove from all host groups.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos grupos de hosts a serem atualizados
+e os objetos que devem ser removidos.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groupids|ID/array|IDs dos grupos de hosts a serem atualizados.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|hostids|ID/array|IDs dos [hosts](/manual/api/reference/host/object) a serem removidos de todos os grupos de hosts.|</target>
+      </trans-unit>
+      <trans-unit id="736f3b05" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated host
+groups under the `groupids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do host atualizado
+grupos sob a propriedade `groupids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="cf36d4e8" xml:space="preserve">
+        <source>#### Removing hosts from host groups
+
+Remove two hosts from the given host groups.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massremove",
+    "params": {
+        "groupids": [
+            "5",
+            "6"
+        ],
+        "hostids": [
+            "30050",
+            "30001"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Removendo hosts de grupos de hosts
+
+Remova dois hosts dos grupos de hosts fornecidos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massremove",
+    "params": {
+        "groupids": [
+            "5",
+            "6"
+        ],
+        "hostids": [
+            "30050",
+            "30001"
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3700b99d" xml:space="preserve">
+        <source>### Source
+
+CHostGroup::massRemove() in
+*ui/include/classes/api/services/CHostGroup.php*.</source>
+        <target>### Fonte
+
+CHostGroup::massRemove() in
+*ui/include/classes/api/services/CHostGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

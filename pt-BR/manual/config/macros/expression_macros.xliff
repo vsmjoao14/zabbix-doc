@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/macros/expression_macros.md">
+    <body>
+      <trans-unit id="b9198e3b" xml:space="preserve">
+        <source># 6 Expression macros</source>
+        <target># 6 Macros de expressão</target>
+      </trans-unit>
+      <trans-unit id="e27300f7" xml:space="preserve">
+        <source>#### Overview
+
+Expression macros let you perform calculations in fields.
+
+Their value is calculated by first resolving any inner macros and then evaluating the resulting expression.
+
+Syntax:
+
+```html
+{?EXPRESSION}
+```
+
+`EXPRESSION` uses the same syntax and supports the same [functions](/manual/appendix/functions) as [trigger expressions](/manual/config/triggers/expression).
+
+Example:
+
+```html
+{?trendavg(/host/item1,1M:now/M)/trendavg(/host/item1,1M:now/M-1y)*100}
+```
+
+For locations that support expression macros, search for "{?EXPRESSION}" in the [supported macro](/manual/appendix/macros/supported_by_location) table.
+
+Notes on usage:
+
+-   Use [{HOST.HOST&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#hosthost) and [{ITEM.KEY&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#itemkey) macros to reference hosts and items—for example, `{?max(/{HOST.HOST}/{ITEM.KEY},3h)}`
+-   In templates, use [{HOST.HOST&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#hosthost) macros or omit the host altogether for the first host—for example, `{?avg(//item1,1h)}`—instead of template names, as template names are not replaced with host names during [template linking](/manual/config/templates/linking).
+
+See also [Trigger expression examples](/manual/config/triggers/expression#example_18) for an example of using an expression macro in an event name.</source>
+        <target>#### Visão geral
+
+As macros de expressão permitem que você realize cálculos em campos.
+
+Seu valor é calculado primeiro resolvendo quaisquer macros internas e, em seguida, avaliando a expressão resultante.
+
+Sintaxe:
+
+```html
+{?EXPRESSION}
+```
+
+`EXPRESSION` usa a mesma sintaxe e suporta as mesmas [funções](/manual/appendix/functions) que as [expressões de trigger](/manual/config/triggers/expression).
+
+Exemplo:
+
+```html
+{?trendavg(/host/item1,1M:now/M)/trendavg(/host/item1,1M:now/M-1y)*100}
+```
+
+Para locais que suportam macros de expressão, procure por "{?EXPRESSION}" na tabela de [macros suportadas](/manual/appendix/macros/supported_by_location).
+
+Notas sobre o uso:
+
+-   Use as macros [{HOST.HOST&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#hosthost) e [{ITEM.KEY&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#itemkey) para referenciar hosts e items—por exemplo, `{?max(/{HOST.HOST}/{ITEM.KEY},3h)}`
+-   Em templates, use as macros [{HOST.HOST&lt;1-9&gt;}](/manual/appendix/macros/supported_by_location#hosthost) ou omita o host completamente para o primeiro host—por exemplo, `{?avg(//item1,1h)}`—em vez dos nomes dos templates, pois os nomes dos templates não são substituídos pelos nomes dos hosts durante o [vinculamento de templates](/manual/config/templates/linking).
+
+Veja também [Exemplos de expressão de trigger](/manual/config/triggers/expression#example_18) para um exemplo de uso de uma macro de expressão em um nome de evento.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

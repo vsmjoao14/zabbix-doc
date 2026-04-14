@@ -1,0 +1,389 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/clock.md">
+    <body>
+      <trans-unit id="be6356d8" xml:space="preserve">
+        <source># 2 Clock</source>
+        <target># 2 Relógio (clock)</target>
+      </trans-unit>
+      <trans-unit id="9d7a8838" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*Clock*](/manual/web_interface/frontend_sections/dashboards/widgets/clock) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *Clock* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <target>### Descrição
+
+Esses parâmetros e os possíveis valores de propriedade para os respectivos objetos de campo do widget de dashboard permitem configurar o widget [*Relógio*](/manual/web_interface/frontend_sections/dashboards/widgets/clock) nos métodos `dashboard.create` e `dashboard.update`.
+
+::: noteimportant
+As propriedades `fields` do widget não são validadas durante a criação ou atualização de um dashboard.
+Isso permite que os usuários modifiquem [widgets internos](/manual/web_interface/frontend_sections/dashboards/widgets) e criem [widgets personalizados](/devel/modules/tutorials/widget), mas também introduz o risco de criar ou atualizar widgets incorretamente.
+Para garantir a criação ou atualização bem-sucedida do widget *Relógio*, consulte o comportamento dos parâmetros descritos nas tabelas abaixo.
+:::</target>
+      </trans-unit>
+      <trans-unit id="28857267" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Clock* widget.
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Refresh interval*|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - *(default)* 15 minutes.|
+|*Time type*|0|time_type|0 - *(default)* Local time;&lt;br&gt;1 - Server time;&lt;br&gt;2 - Host time.|
+|*Clock type*|0|clock_type|0 - *(default)* Analog;&lt;br&gt;1 - Digital.|
+
+The following parameters are supported if *Time type* is set to "Host time".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Item*|4|itemid.0|[Item](/manual/api/reference/item/get) ID.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+
+The following parameters are supported if *Clock type* is set to "Digital".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Show*|0|show.0|1 - Date;&lt;br&gt;2 - *(default)* Time;&lt;br&gt;3 - Time zone.&lt;br&gt;&lt;br&gt;Note: To configure multiple values, create a dashboard widget field object for each value with an incremented number in the property name.|</source>
+        <target>### Parâmetros
+
+Os seguintes parâmetros são suportados para o widget *Clock*.
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Intervalo de atualização*|0|rf_rate|0 - Sem atualização;&lt;br&gt;10 - 10 segundos;&lt;br&gt;30 - 30 segundos;&lt;br&gt;60 - 1 minuto;&lt;br&gt;120 - 2 minutos;&lt;br&gt;600 - 10 minutos;&lt;br&gt;900 - *(padrão)* 15 minutos.|
+|*Tipo de hora*|0|time_type|0 - *(padrão)* Hora local;&lt;br&gt;1 - Hora do servidor;&lt;br&gt;2 - Hora do host.|
+|*Tipo de relógio*|0|clock_type|0 - *(padrão)* Analógico;&lt;br&gt;1 - Digital.|
+
+Os seguintes parâmetros são suportados se o *Tipo de hora* estiver definido como "Hora do host".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Item*|4|itemid.0|ID do [item](/manual/api/reference/item/get).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+
+Os seguintes parâmetros são suportados se o *Tipo de relógio* estiver definido como "Digital".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Mostrar*|0|show.0|1 - Data;&lt;br&gt;2 - *(padrão)* Hora;&lt;br&gt;3 - Fuso horário.&lt;br&gt;&lt;br&gt;Observação: Para configurar vários valores, crie um objeto de campo de widget de dashboard para cada valor com um número incrementado no nome da propriedade.|</target>
+      </trans-unit>
+      <trans-unit id="ab3ddf88" xml:space="preserve">
+        <source>#### Advanced configuration
+
+The following advanced configuration parameters are supported if *Clock type* is set to "Digital".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Background color*|1|bg_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|</source>
+        <target>#### Configuração avançada
+
+Os seguintes parâmetros de configuração avançada são suportados se o *Tipo de relógio* estiver definido como "Digital".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Cor de fundo*|1|bg_color|Código de cor hexadecimal (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|</target>
+      </trans-unit>
+      <trans-unit id="9f05ef41" xml:space="preserve">
+        <source>##### Date
+
+The following advanced configuration parameters are supported if *Clock type* is set to "Digital", and *Show* is set to "Date".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Bold*|0|date_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Color*|1|date_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|</source>
+        <target>##### Data
+
+Os seguintes parâmetros de configuração avançada são suportados se o *Tipo de relógio* estiver definido como "Digital" e *Mostrar* estiver definido como "Data".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Negrito*|0|date_bold|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Cor*|1|date_color|Código de cor hexadecimal (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|</target>
+      </trans-unit>
+      <trans-unit id="76db53db" xml:space="preserve">
+        <source>##### Time
+
+The following advanced configuration parameters are supported if *Clock type* is set to "Digital", and *Show* is set to "Time".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Bold*|0|time_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Color*|1|time_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Seconds*|0|time_sec|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|*Format*|0|time_format|0 - *(default)* 24-hour;&lt;br&gt;1 - 12-hour.|</source>
+        <target>##### Hora
+
+Os seguintes parâmetros de configuração avançada são suportados se o *Tipo de relógio* estiver definido como "Digital" e *Mostrar* estiver definido como "Hora".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Negrito*|0|time_bold|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Cor*|1|time_color|Código de cor hexadecimal (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|*Segundos*|0|time_sec|0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|*Formato*|0|time_format|0 - *(padrão)* 24 horas;&lt;br&gt;1 - 12 horas.|</target>
+      </trans-unit>
+      <trans-unit id="b6649dee" xml:space="preserve">
+        <source>##### Time zone
+
+The following advanced configuration parameters are supported if *Clock type* is set to "Digital", and *Show* is set to "Time zone".
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Bold*|0|tzone_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Color*|1|tzone_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Time zone*|1|tzone_timezone|Valid timezone string (e.g. `Europe/Riga`, `system`, `UTC`, etc.). For the full list of supported time zones please refer to [PHP documentation](https://www.php.net/manual/en/timezones.php).&lt;br&gt;&lt;br&gt;Default: `local`.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Time type* is set to "Local time" or "Server time"|
+|*Format*|0|tzone_format|0 - *(default)* Short;&lt;br&gt;1 - Full.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Time type* is set to "Local time" or "Server time"|</source>
+        <target>##### Fuso horário
+
+Os seguintes parâmetros de configuração avançada são suportados se o *Tipo de relógio* estiver definido como "Digital" e *Mostrar* estiver definido como "Fuso horário".
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Negrito*|0|tzone_bold|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Cor*|1|tzone_color|Código de cor hexadecimal (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|*Fuso horário*|1|tzone_timezone|String de fuso horário válida (por exemplo, `Europe/Riga`, `system`, `UTC`, etc.). Para a lista completa de fusos horários suportados, consulte a [documentação do PHP](https://www.php.net/manual/pt_BR/timezones.php).&lt;br&gt;&lt;br&gt;Padrão: `local`.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Tipo de hora* estiver definido como "Hora local" ou "Hora do servidor"|
+|*Formato*|0|tzone_format|0 - *(padrão)* Curto;&lt;br&gt;1 - Completo.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Tipo de hora* estiver definido como "Hora local" ou "Hora do servidor"|</target>
+      </trans-unit>
+      <trans-unit id="3b5604a0" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Clock* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <target>### Exemplos
+
+Os seguintes exemplos visam apenas descrever a configuração do campo objetos de dashboard widget para o o widget *relógio* (clock). Para mais informações sobre configuração de deshboard, veja [`dashboard.create`](/manual/api/reference/dashboard/create).</target>
+      </trans-unit>
+      <trans-unit id="4be326f4" xml:space="preserve">
+        <source>#### Configuring a *Clock* widget
+
+Configure a *Clock* widget that displays local date, time and time zone in a customized digital clock. 
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "clock",
+                        "name": "Clock",
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 3,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "clock_type",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.0",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.1",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.2",
+                                "value": 3
+                            },
+                            {
+                                "type": 1,
+                                "name": "date_color",
+                                "value": "E1E1E1"
+                            },
+                            {
+                                "type": 0,
+                                "name": "time_bold",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "tzone_color",
+                                "value": "E1E1E1"
+                            },
+                            {
+                                "type": 1,
+                                "name": "tzone_timezone",
+                                "value": "Europe/Riga"
+                            },
+                            {
+                                "type": 0,
+                                "name": "tzone_format",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Configurando um widget *Clock*
+
+Configure um widget *Clock* que exibe a data, hora e fuso horário local em um relógio digital personalizado.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "clock",
+                        "name": "Clock",
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 3,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "clock_type",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.0",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.1",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.2",
+                                "value": 3
+                            },
+                            {
+                                "type": 1,
+                                "name": "date_color",
+                                "value": "E1E1E1"
+                            },
+                            {
+                                "type": 0,
+                                "name": "time_bold",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "tzone_color",
+                                "value": "E1E1E1"
+                            },
+                            {
+                                "type": 1,
+                                "name": "tzone_timezone",
+                                "value": "Europe/Riga"
+                            },
+                            {
+                                "type": 0,
+                                "name": "tzone_format",
+                                "value": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c9d720b7" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <target>## Veja também
+
+-[Campo widget do dashboard](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-[`dashboard.create`](/manual/api/reference/dashboard/create)
+-[`dashboard.update`](/manual/api/reference/dashboard/update)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

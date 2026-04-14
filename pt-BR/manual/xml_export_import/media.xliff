@@ -1,0 +1,751 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/xml_export_import/media.md">
+    <body>
+      <trans-unit id="923acd1d" xml:space="preserve">
+        <source># 6 Media types</source>
+        <target># 5 Tipos de mídia</target>
+      </trans-unit>
+      <trans-unit id="e0b517c9" xml:space="preserve">
+        <source>#### Overview
+
+Media types are [exported](/manual/xml_export_import) with all related objects and object relations.</source>
+        <target>#### Visão geral
+
+Os tipos de mídia são [exportados](/manual/xml_export_import) com todos os objetos relacionados e relações de objetos.</target>
+      </trans-unit>
+      <trans-unit id="7e0a36b8" xml:space="preserve">
+        <source>#### Exporting
+
+To export media types, do the following:
+
+1. Go to *Alerts* → *Media types*.
+2. Mark the checkboxes of the media types to export.
+3. Click *Export* below the list.
+
+![](../../../assets/en/manual/xml_export_import/export_mediatypes.png)
+
+Depending on the selected format, media types are exported to a local file with a default name:
+
+-   `zabbix_export_mediatypes.yaml` - in YAML export (default option for export);
+-   `zabbix_export_mediatypes.xml` - in XML export;
+-   `zabbix_export_mediatypes.json` - in JSON export.</source>
+        <target>#### Exportando
+
+Para exportar tipos de mídia, faça o seguinte:
+
+1. Vá para *Alertas* → *Tipos de mídia*.
+2. Marque as caixas de seleção dos tipos de mídia a serem exportados.
+3. Clique em *Exportar* abaixo da lista.
+
+![](../../../assets/en/manual/xml_export_import/export_mediatypes.png)
+
+Dependendo do formato selecionado, os tipos de mídia são exportados para um arquivo local com um nome padrão:
+
+-   `zabbix_export_mediatypes.yaml` - na exportação YAML (opção padrão para exportação);
+-   `zabbix_export_mediatypes.xml` - na exportação XML;
+-   `zabbix_export_mediatypes.json` - na exportação JSON.</target>
+      </trans-unit>
+      <trans-unit id="7f828bf2" xml:space="preserve">
+        <source>#### Importing
+
+To import media types, do the following:
+
+1. Go to *Alerts* → *Media types*.
+2. Click *Import* in the top right corner.
+3. Select the import file.
+4. Mark the required options in import rules.
+5. Click *Import* in the bottom right corner of the configuration form.
+
+![](../../../assets/en/manual/xml_export_import/import_media.png){width="600"}
+
+Import rules:
+
+|Rule|Description|
+|----|-----------|
+|*Update existing*|Existing elements will be updated using data from the import file. Otherwise, they will not be updated.|
+|*Create new*|New elements will be created using data from the import file. Otherwise, they will not be created.|
+
+A success or failure message of the import will be displayed in the frontend.</source>
+        <target>#### Importando
+
+Para importar tipos de mídia, faça o seguinte:
+
+1. Vá para *Alertas* → *Tipos de mídia*.
+2. Clique em *Importar* no canto superior direito.
+3. Selecione o arquivo de importação.
+4. Marque as opções necessárias nas regras de importação.
+5. Clique em *Importar* no canto inferior direito do formulário de configuração.
+
+![](../../../assets/en/manual/xml_export_import/import_media.png){width="600"}
+
+Regras de importação:
+
+|Regra|Descrição|
+|-----|---------|
+|*Atualizar existentes*|Os elementos existentes serão atualizados usando os dados do arquivo de importação. Caso contrário, eles não serão atualizados.|
+|*Criar novos*|Novos elementos serão criados usando os dados do arquivo de importação. Caso contrário, eles não serão criados.|
+
+Uma mensagem de sucesso ou falha da importação será exibida no frontend.</target>
+      </trans-unit>
+      <trans-unit id="480f411a" xml:space="preserve">
+        <source>#### Export format
+
+Export to YAML:
+
+```yaml
+zabbix_export:
+  version: '7.0'
+  media_types:
+    - name: Pushover
+      type: WEBHOOK
+      parameters:
+        - name: endpoint
+          value: 'https://api.pushover.net/1/messages.json'
+        - name: eventid
+          value: '{EVENT.ID}'
+        - name: event_nseverity
+          value: '{EVENT.NSEVERITY}'
+        - name: event_source
+          value: '{EVENT.SOURCE}'
+        - name: event_value
+          value: '{EVENT.VALUE}'
+        - name: expire
+          value: '1200'
+        - name: message
+          value: '{ALERT.MESSAGE}'
+        - name: priority_average
+          value: '0'
+        - name: priority_default
+          value: '0'
+        - name: priority_disaster
+          value: '0'
+        - name: priority_high
+          value: '0'
+        - name: priority_information
+          value: '0'
+        - name: priority_not_classified
+          value: '0'
+        - name: priority_warning
+          value: '0'
+        - name: retry
+          value: '60'
+        - name: title
+          value: '{ALERT.SUBJECT}'
+        - name: token
+          value: '&lt;PUSHOVER TOKEN HERE&gt;'
+        - name: triggerid
+          value: '{TRIGGER.ID}'
+        - name: url
+          value: '{$ZABBIX.URL}'
+        - name: url_title
+          value: Zabbix
+        - name: user
+          value: '{ALERT.SENDTO}'
+      status: DISABLED
+      max_sessions: '0'
+      script: |
+        try {
+            var params = JSON.parse(value),
+                request = new HttpRequest(),
+                data,
+                response,
+                severities = [
+                    {name: 'not_classified', color: '#97AAB3'},
+                    {name: 'information', color: '#7499FF'},
+                    {name: 'warning', color: '#FFC859'},
+                    {name: 'average', color: '#FFA059'},
+                    {name: 'high', color: '#E97659'},
+                    {name: 'disaster', color: '#E45959'},
+                    {name: 'resolved', color: '#009900'},
+                    {name: 'default', color: '#000000'}
+                ],
+                priority;
+        
+            if (typeof params.HTTPProxy === 'string' &amp;&amp; params.HTTPProxy.trim() !== '') {
+                request.setProxy(params.HTTPProxy);
+            }
+    
+            if ([0, 1, 2, 3].indexOf(parseInt(params.event_source)) === -1) {
+                throw 'Incorrect "event_source" parameter given: "' + params.event_source + '".\nMust be 0-3.';
+            }
+       
+            if (params.event_value !== '0' &amp;&amp; params.event_value !== '1'
+                &amp;&amp; (params.event_source === '0' || params.event_source === '3')) {
+                throw 'Incorrect "event_value" parameter given: ' + params.event_value + '\nMust be 0 or 1.';
+            }
+      
+            if ([0, 1, 2, 3, 4, 5].indexOf(parseInt(params.event_nseverity)) === -1) {
+                params.event_nseverity = '7';
+            }
+      
+            if (params.event_value === '0') {
+                params.event_nseverity = '6';
+            }
+     
+            priority = params['priority_' + severities[params.event_nseverity].name] || params.priority_default;
+      
+            if (isNaN(priority) || priority &lt; -2 || priority &gt; 2) {
+                throw '"priority" should be -2..2';
+            }
+      
+            if (params.event_source === '0' &amp;&amp; isNaN(params.triggerid)) {
+                throw 'field "triggerid" is not a number';
+            }
+      
+            if (isNaN(params.eventid)) {
+                throw 'field "eventid" is not a number';
+            }
+      
+            if (typeof params.message !== 'string' || params.message.trim() === '') {
+                throw 'field "message" cannot be empty';
+            }
+        
+            data = {
+                token: params.token,
+                user: params.user,
+                title: params.title,
+                message: params.message,
+                url: (params.event_source === '0') 
+                    ? params.url + '/tr_events.php?triggerid=' + params.triggerid + '&amp;eventid=' + params.eventid
+                    : params.url,
+                url_title: params.url_title,
+                priority: priority
+            };
+        
+            if (priority == 2) {
+                if (isNaN(params.retry) || params.retry &lt; 30) {
+                    throw 'field "retry" should be a number with value of at least 30 if "priority" is set to 2';
+                }
+       
+                if (isNaN(params.expire) || params.expire &gt; 10800) {
+                    throw 'field "expire" should be a number with value of at most 10800 if "priority" is set to 2';
+                }
+        
+                data.retry = params.retry;
+                data.expire = params.expire;
+            }
+       
+            data = JSON.stringify(data);
+            Zabbix.log(4, '[ Pushover Webhook ] Sending request: ' + params.endpoint + '\n' + data);
+    
+            request.addHeader('Content-Type: application/json');
+            response = request.post(params.endpoint, data);
+       
+            Zabbix.log(4, '[ Pushover Webhook ] Received response with status code ' + request.getStatus() + '\n' + response);
+       
+            if (response !== null) {
+                try {
+                    response = JSON.parse(response);
+                }
+                catch (error) {
+                    Zabbix.log(4, '[ Pushover Webhook ] Failed to parse response received from Pushover');
+                    response = null;
+                }
+            }
+       
+            if (request.getStatus() != 200 || response === null || typeof response !== 'object' || response.status !== 1) {
+                if (response !== null &amp;&amp; typeof response === 'object' &amp;&amp; typeof response.errors === 'object'
+                        &amp;&amp; typeof response.errors[0] === 'string') {
+                    throw response.errors[0];
+                }
+                else {
+                    throw 'Unknown error. Check debug log for more information.';
+                }
+            }
+        
+            return 'OK';
+        }
+        catch (error) {
+            Zabbix.log(4, '[ Pushover Webhook ] Pushover notification failed: ' + error);
+            throw 'Pushover notification failed: ' + error;
+        }
+      description: |
+        Please refer to setup guide here: https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pushover
+        
+        Set token parameter with to your Pushover application key.
+        When assigning Pushover media to the Zabbix user - add user key into send to field.
+      message_templates:
+        - event_source: TRIGGERS
+          operation_mode: PROBLEM
+          subject: 'Problem: {EVENT.NAME}'
+          message: |
+            Problem started at {EVENT.TIME} on {EVENT.DATE}
+            Problem name: {EVENT.NAME}
+            Host: {HOST.NAME}
+            Severity: {EVENT.SEVERITY}
+            Operational data: {EVENT.OPDATA}
+            Original problem ID: {EVENT.ID}
+            {TRIGGER.URL}
+        - event_source: TRIGGERS
+          operation_mode: RECOVERY
+          subject: 'Resolved in {EVENT.DURATION}: {EVENT.NAME}'
+          message: |
+            Problem has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
+            Problem name: {EVENT.NAME}
+            Problem duration: {EVENT.DURATION}
+            Host: {HOST.NAME}
+            Severity: {EVENT.SEVERITY}
+            Original problem ID: {EVENT.ID}
+            {TRIGGER.URL}
+        - event_source: TRIGGERS
+          operation_mode: UPDATE
+          subject: 'Updated problem in {EVENT.AGE}: {EVENT.NAME}'
+          message: |
+            {USER.FULLNAME} {EVENT.UPDATE.ACTION} problem at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
+            {EVENT.UPDATE.MESSAGE}
+          
+            Current problem status is {EVENT.STATUS}, age is {EVENT.AGE}, acknowledged: {EVENT.ACK.STATUS}.
+        - event_source: DISCOVERY
+          operation_mode: PROBLEM
+          subject: 'Discovery: {DISCOVERY.DEVICE.STATUS} {DISCOVERY.DEVICE.IPADDRESS}'
+          message: |
+            Discovery rule: {DISCOVERY.RULE.NAME}
+           
+            Device IP: {DISCOVERY.DEVICE.IPADDRESS}
+            Device DNS: {DISCOVERY.DEVICE.DNS}
+            Device status: {DISCOVERY.DEVICE.STATUS}
+            Device uptime: {DISCOVERY.DEVICE.UPTIME}
+            
+            Device service name: {DISCOVERY.SERVICE.NAME}
+            Device service port: {DISCOVERY.SERVICE.PORT}
+            Device service status: {DISCOVERY.SERVICE.STATUS}
+            Device service uptime: {DISCOVERY.SERVICE.UPTIME}
+        - event_source: AUTOREGISTRATION
+          operation_mode: PROBLEM
+          subject: 'Autoregistration: {HOST.HOST}'
+          message: |
+            Host name: {HOST.HOST}
+            Host IP: {HOST.IP}
+            Agent port: {HOST.PORT}
+```</source>
+        <target>#### Formato de exportação
+
+Exportar para YAML:
+
+```yaml
+zabbix_export:
+  version: '7.0'
+  media_types:
+    - name: Pushover
+      type: WEBHOOK
+      parameters:
+        - name: endpoint
+          value: 'https://api.pushover.net/1/messages.json'
+        - name: eventid
+          value: '{EVENT.ID}'
+        - name: event_nseverity
+          value: '{EVENT.NSEVERITY}'
+        - name: event_source
+          value: '{EVENT.SOURCE}'
+        - name: event_value
+          value: '{EVENT.VALUE}'
+        - name: expire
+          value: '1200'
+        - name: message
+          value: '{ALERT.MESSAGE}'
+        - name: priority_average
+          value: '0'
+        - name: priority_default
+          value: '0'
+        - name: priority_disaster
+          value: '0'
+        - name: priority_high
+          value: '0'
+        - name: priority_information
+          value: '0'
+        - name: priority_not_classified
+          value: '0'
+        - name: priority_warning
+          value: '0'
+        - name: retry
+          value: '60'
+        - name: title
+          value: '{ALERT.SUBJECT}'
+        - name: token
+          value: '&lt;PUSHOVER TOKEN HERE&gt;'
+        - name: triggerid
+          value: '{TRIGGER.ID}'
+        - name: url
+          value: '{$ZABBIX.URL}'
+        - name: url_title
+          value: Zabbix
+        - name: user
+          value: '{ALERT.SENDTO}'
+      status: DISABLED
+      max_sessions: '0'
+      script: |
+        try {
+            var params = JSON.parse(value),
+                request = new HttpRequest(),
+                data,
+                response,
+                severities = [
+                    {name: 'not_classified', color: '#97AAB3'},
+                    {name: 'information', color: '#7499FF'},
+                    {name: 'warning', color: '#FFC859'},
+                    {name: 'average', color: '#FFA059'},
+                    {name: 'high', color: '#E97659'},
+                    {name: 'disaster', color: '#E45959'},
+                    {name: 'resolved', color: '#009900'},
+                    {name: 'default', color: '#000000'}
+                ],
+                priority;
+        
+            if (typeof params.HTTPProxy === 'string' &amp;&amp; params.HTTPProxy.trim() !== '') {
+                request.setProxy(params.HTTPProxy);
+            }
+    
+            if ([0, 1, 2, 3].indexOf(parseInt(params.event_source)) === -1) {
+                throw 'Incorrect "event_source" parameter given: "' + params.event_source + '".\nMust be 0-3.';
+            }
+       
+            if (params.event_value !== '0' &amp;&amp; params.event_value !== '1'
+                &amp;&amp; (params.event_source === '0' || params.event_source === '3')) {
+                throw 'Incorrect "event_value" parameter given: ' + params.event_value + '\nMust be 0 or 1.';
+            }
+      
+            if ([0, 1, 2, 3, 4, 5].indexOf(parseInt(params.event_nseverity)) === -1) {
+                params.event_nseverity = '7';
+            }
+      
+            if (params.event_value === '0') {
+                params.event_nseverity = '6';
+            }
+     
+            priority = params['priority_' + severities[params.event_nseverity].name] || params.priority_default;
+      
+            if (isNaN(priority) || priority &lt; -2 || priority &gt; 2) {
+                throw '"priority" should be -2..2';
+            }
+      
+            if (params.event_source === '0' &amp;&amp; isNaN(params.triggerid)) {
+                throw 'field "triggerid" is not a number';
+            }
+      
+            if (isNaN(params.eventid)) {
+                throw 'field "eventid" is not a number';
+            }
+      
+            if (typeof params.message !== 'string' || params.message.trim() === '') {
+                throw 'field "message" cannot be empty';
+            }
+        
+            data = {
+                token: params.token,
+                user: params.user,
+                title: params.title,
+                message: params.message,
+                url: (params.event_source === '0') 
+                    ? params.url + '/tr_events.php?triggerid=' + params.triggerid + '&amp;eventid=' + params.eventid
+                    : params.url,
+                url_title: params.url_title,
+                priority: priority
+            };
+        
+            if (priority == 2) {
+                if (isNaN(params.retry) || params.retry &lt; 30) {
+                    throw 'field "retry" should be a number with value of at least 30 if "priority" is set to 2';
+                }
+       
+                if (isNaN(params.expire) || params.expire &gt; 10800) {
+                    throw 'field "expire" should be a number with value of at most 10800 if "priority" is set to 2';
+                }
+        
+                data.retry = params.retry;
+                data.expire = params.expire;
+            }
+       
+            data = JSON.stringify(data);
+            Zabbix.log(4, '[ Pushover Webhook ] Sending request: ' + params.endpoint + '\n' + data);
+    
+            request.addHeader('Content-Type: application/json');
+            response = request.post(params.endpoint, data);
+       
+            Zabbix.log(4, '[ Pushover Webhook ] Received response with status code ' + request.getStatus() + '\n' + response);
+       
+            if (response !== null) {
+                try {
+                    response = JSON.parse(response);
+                }
+                catch (error) {
+                    Zabbix.log(4, '[ Pushover Webhook ] Failed to parse response received from Pushover');
+                    response = null;
+                }
+            }
+       
+            if (request.getStatus() != 200 || response === null || typeof response !== 'object' || response.status !== 1) {
+                if (response !== null &amp;&amp; typeof response === 'object' &amp;&amp; typeof response.errors === 'object'
+                        &amp;&amp; typeof response.errors[0] === 'string') {
+                    throw response.errors[0];
+                }
+                else {
+                    throw 'Unknown error. Check debug log for more information.';
+                }
+            }
+        
+            return 'OK';
+        }
+        catch (error) {
+            Zabbix.log(4, '[ Pushover Webhook ] Pushover notification failed: ' + error);
+            throw 'Pushover notification failed: ' + error;
+        }
+      description: |
+        Consulte o guia de configuração aqui: https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pushover
+        
+        Defina o parâmetro token com a chave do seu aplicativo Pushover.
+        Ao atribuir o meio Pushover ao usuário do Zabbix - adicione a chave do usuário no campo enviar para.
+      message_templates:
+        - event_source: TRIGGERS
+          operation_mode: PROBLEM
+          subject: 'Problema: {EVENT.NAME}'
+          message: |
+            Problema iniciado às {EVENT.TIME} em {EVENT.DATE}
+            Nome do problema: {EVENT.NAME}
+            Host: {HOST.NAME}
+            Severidade: {EVENT.SEVERITY}
+            Dados operacionais: {EVENT.OPDATA}
+            ID do problema original: {EVENT.ID}
+            {TRIGGER.URL}
+        - event_source: TRIGGERS
+          operation_mode: RECOVERY
+          subject: 'Resolvido em {EVENT.DURATION}: {EVENT.NAME}'
+          message: |
+            O problema foi resolvido às {EVENT.RECOVERY.TIME} em {EVENT.RECOVERY.DATE}
+            Nome do problema: {EVENT.NAME}
+            Duração do problema: {EVENT.DURATION}
+            Host: {HOST.NAME}
+            Severidade: {EVENT.SEVERITY}
+            ID do problema original: {EVENT.ID}
+            {TRIGGER.URL}
+        - event_source: TRIGGERS
+          operation_mode: UPDATE
+          subject: 'Problema atualizado em {EVENT.AGE}: {EVENT.NAME}'
+          message: |
+            {USER.FULLNAME} {EVENT.UPDATE.ACTION} problema em {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
+            {EVENT.UPDATE.MESSAGE}
+          
+            O status atual do problema é {EVENT.STATUS}, idade é {EVENT.AGE}, reconhecido: {EVENT.ACK.STATUS}.
+        - event_source: DISCOVERY
+          operation_mode: PROBLEM
+          subject: 'Descoberta: {DISCOVERY.DEVICE.STATUS} {DISCOVERY.DEVICE.IPADDRESS}'
+          message: |
+            Regra de descoberta: {DISCOVERY.RULE.NAME}
+           
+            IP do dispositivo: {DISCOVERY.DEVICE.IPADDRESS}
+            DNS do dispositivo: {DISCOVERY.DEVICE.DNS}
+            Status do dispositivo: {DISCOVERY.DEVICE.STATUS}
+            Uptime do dispositivo: {DISCOVERY.DEVICE.UPTIME}
+            
+            Nome do serviço do dispositivo: {DISCOVERY.SERVICE.NAME}
+            Porta do serviço do dispositivo: {DISCOVERY.SERVICE.PORT}
+            Status do serviço do dispositivo: {DISCOVERY.SERVICE.STATUS}
+            Uptime do serviço do dispositivo: {DISCOVERY.SERVICE.UPTIME}
+        - event_source: AUTOREGISTRATION
+          operation_mode: PROBLEM
+          subject: 'Autoregistro: {HOST.HOST}'
+          message: |
+            Nome do host: {HOST.HOST}
+            IP do host: {HOST.IP}
+            Porta do agent: {HOST.PORT}
+```</target>
+      </trans-unit>
+      <trans-unit id="f0190043" xml:space="preserve">
+        <source>#### Exported elements
+
+Exported elements are explained in the table below.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|name|&lt;|string|(required) Media type name.|
+|type|&lt;|string|(required) Transport used by the media type.&lt;br&gt;Possible values:^[1](#footnotes)^ EMAIL (0), SMS (1), SCRIPT (2), WEBHOOK (4).|
+|status|&lt;|string|Whether the media type is enabled.&lt;br&gt;Possible values:^[1](#footnotes)^ ENABLED (0, default), DISABLED (1)|
+|max\_sessions|&lt;|integer|The maximum number of alerts that can be processed in parallel.&lt;br&gt;Possible values for SMS:^[1](#footnotes)^ 1 (default).&lt;br&gt;Possible values for other media types:^[1](#footnotes)^ 0-100 (where 0 - unlimited).|
+|attempts|&lt;|integer|The maximum number of attempts to send an alert.&lt;br&gt;Possible values:^[1](#footnotes)^ 1-10 (default: 3).|
+|attempt\_interval|&lt;|string|The interval (using seconds or [time suffix](/manual/appendix/suffixes#time-suffixes)) between retry attempts.&lt;br&gt;Possible values:^[1](#footnotes)^ 0-60s (default: 10s).|
+|description|&lt;|string|Media type description.|
+|message\_templates|&lt;| |Root element for media type message templates.|
+|&lt;|event\_source|string|(required) Event source.&lt;br&gt;Possible values:^[1](#footnotes)^ TRIGGERS (0), DISCOVERY (1), AUTOREGISTRATION (2), INTERNAL (3), SERVICE (4).|
+|^|operation\_mode|string|Operation mode.&lt;br&gt;Possible values:^[1](#footnotes)^ PROBLEM (0), RECOVERY (1), UPDATE (2).|
+|^|subject|string|Message subject.|
+|^|message|string|Message body.|
+
+::: noteclassic
+See also: [Media type object](/manual/api/reference/mediatype/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>#### Elementos exportados
+
+Os elementos exportados são explicados na tabela abaixo.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|name|&lt;|string|(obrigatório) Nome do tipo de mídia.|
+|type|&lt;|string|(obrigatório) Transporte usado pelo tipo de mídia.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ EMAIL (0), SMS (1), SCRIPT (2), WEBHOOK (4).|
+|status|&lt;|string|Se o tipo de mídia está habilitado.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ ENABLED (0, padrão), DISABLED (1)|
+|max\_sessions|&lt;|integer|O número máximo de alertas que podem ser processados em paralelo.&lt;br&gt;Valores possíveis para SMS:^[1](#footnotes)^ 1 (padrão).&lt;br&gt;Valores possíveis para outros tipos de mídia:^[1](#footnotes)^ 0-100 (onde 0 - ilimitado).|
+|attempts|&lt;|integer|O número máximo de tentativas para enviar um alerta.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ 1-10 (padrão: 3).|
+|attempt\_interval|&lt;|string|O intervalo (usando segundos ou [sufixo de tempo](/manual/appendix/suffixes#time-suffixes)) entre as tentativas de repetição.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ 0-60s (padrão: 10s).|
+|description|&lt;|string|Descrição do tipo de mídia.|
+|message\_templates|&lt;| |Elemento raiz para modelos de mensagem do tipo de mídia.|
+|&lt;|event\_source|string|(obrigatório) Fonte do evento.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ TRIGGERS (0), DISCOVERY (1), AUTOREGISTRATION (2), INTERNAL (3), SERVICE (4).|
+|^|operation\_mode|string|Modo de operação.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ PROBLEM (0), RECOVERY (1), UPDATE (2).|
+|^|subject|string|Assunto da mensagem.|
+|^|message|string|Corpo da mensagem.|
+
+::: noteclassic
+Veja também: [Objeto media type](/manual/api/reference/mediatype/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="f8c574e0" xml:space="preserve">
+        <source>**Email**
+
+The following additional elements are exported only for the *Email* media type.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|provider|&lt;|string|Email provider.|
+|smtp\_server|&lt;|string|SMTP server.|
+|smtp\_port|&lt;|integer|SMTP server port to connect to.&lt;br&gt;Default: 25.|
+|smtp\_helo|&lt;|string|SMTP helo.|
+|smtp\_email|&lt;|string|Email address from which notifications will be sent.|
+|smtp\_security|&lt;|string|SMTP connection security level to use.&lt;br&gt;Possible values:^[1](#footnotes)^ NONE (0, default), STARTTLS (1), SSL\_OR\_TLS (2).|
+|smtp\_verify\_host|&lt;|string|SSL verify host for SMTP.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|smtp\_verify\_peer|&lt;|string|SSL verify peer for SMTP.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|smtp\_authentication|&lt;|string|SMTP authentication method to use.&lt;br&gt;Possible values:^[1](#footnotes)^ NONE (0, default), PASSWORD (1).|
+|username|&lt;|string|Username.|
+|password|&lt;|string|Authentication password.|
+|message\_format|&lt;|string|Message format.&lt;br&gt;Possible values:^[1](#footnotes)^ TEXT (0), HTML (1, default).|
+
+::: noteclassic
+See also: [Media type object](/manual/api/reference/mediatype/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>**Email**
+
+Os seguintes elementos adicionais são exportados apenas para o tipo de mídia *Email*.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|provider|&lt;|string|Provedor de email.|
+|smtp\_server|&lt;|string|Servidor SMTP.|
+|smtp\_port|&lt;|integer|Porta do servidor SMTP para conectar.&lt;br&gt;Padrão: 25.|
+|smtp\_helo|&lt;|string|SMTP helo.|
+|smtp\_email|&lt;|string|Endereço de email a partir do qual as notificações serão enviadas.|
+|smtp\_security|&lt;|string|Nível de segurança da conexão SMTP a ser usado.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NONE (0, padrão), STARTTLS (1), SSL\_OR\_TLS (2).|
+|smtp\_verify\_host|&lt;|string|Verificação de host SSL para SMTP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|smtp\_verify\_peer|&lt;|string|Verificação de peer SSL para SMTP.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|smtp\_authentication|&lt;|string|Método de autenticação SMTP a ser usado.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NONE (0, padrão), PASSWORD (1).|
+|username|&lt;|string|Nome de usuário.|
+|password|&lt;|string|Senha de autenticação.|
+|message\_format|&lt;|string|Formato da mensagem.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ TEXT (0), HTML (1, padrão).|
+
+::: noteclassic
+Veja também: [Objeto Media type](/manual/api/reference/mediatype/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="bb543a21" xml:space="preserve">
+        <source>**SMS**
+
+The following additional elements are exported only for the *SMS* media type.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|gsm\_modem|&lt;|string|(required) Serial device name of the GSM modem.|
+
+::: noteclassic
+See also: [Media type object](/manual/api/reference/mediatype/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>**SMS**
+
+Os seguintes elementos adicionais são exportados apenas para o tipo de mídia *SMS*.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|gsm\_modem|&lt;|string|(obrigatório) Nome do dispositivo serial do modem GSM.|
+
+::: noteclassic
+Veja também: [Objeto de tipo de mídia](/manual/api/reference/mediatype/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="fdd6388b" xml:space="preserve">
+        <source>**Script**
+
+The following additional elements are exported only for the *Script* media type.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|script name|&lt;|string|(required) Script name.|
+|parameters|&lt;| |Root element for script parameters.|
+|&lt;|sortorder|string|(required) Order of the script parameters passed to the script as command-line arguments.|
+|^|value|string|Script parameter value.|
+
+::: noteclassic
+See also: [Media type object](/manual/api/reference/mediatype/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>**Script**
+
+Os seguintes elementos adicionais são exportados apenas para o tipo de mídia *Script*.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|script name|&lt;|string|(obrigatório) Nome do script.|
+|parameters|&lt;| |Elemento raiz para parâmetros do script.|
+|&lt;|sortorder|string|(obrigatório) Ordem dos parâmetros do script passados para o script como argumentos de linha de comando.|
+|^|value|string|Valor do parâmetro do script.|
+
+::: noteclassic
+Veja também: [Objeto media type](/manual/api/reference/mediatype/object) (consulte a propriedade relevante com o mesmo nome).
+:::</target>
+      </trans-unit>
+      <trans-unit id="7429c5ea" xml:space="preserve">
+        <source>**Webhook**
+
+The following additional elements are exported only for the *Webhook* media type.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|script|&lt;|string|Script.|
+|timeout|&lt;|string|Javascript script HTTP request timeout interval.&lt;br&gt;Possible values:^[1](#footnotes)^ 1-60s (default: 30s).|
+|process\_tags|&lt;|string|Whether to process returned tags.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|show\_event\_menu|&lt;|string|Indicates the presence of an entry in the event menu if the {EVENT.TAGS.\*} macro was successfully resolved in `event_menu_url` and `event_menu_name` fields.&lt;br&gt;Possible values:^[1](#footnotes)^ NO (0, default), YES (1).|
+|event\_menu\_url|&lt;|string|URL of the event menu entry. Supports {EVENT.TAGS.\*} macro.|
+|event\_menu\_name|&lt;|string|Name of the event menu entry. Supports {EVENT.TAGS.\*} macro.|
+|parameters|&lt;| |Root element for webhook media type parameters.|
+|&lt;|name|string|(required) Webhook parameter name.|
+|^|value|string|Webhook parameter value.|
+
+::: noteclassic
+See also: [Media type object](/manual/api/reference/mediatype/object) (refer to the relevant property with a matching name).
+:::</source>
+        <target>**Webhook**
+
+Os seguintes elementos adicionais são exportados apenas para o tipo de mídia *Webhook*.
+
+|Elemento|&lt;|Tipo|Descrição|
+|-|---|---|-----------------------|
+|script|&lt;|string|Script.|
+|timeout|&lt;|string|Intervalo de tempo limite para requisição HTTP do script Javascript.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ 1-60s (padrão: 30s).|
+|process\_tags|&lt;|string|Se as tags retornadas devem ser processadas.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|show\_event\_menu|&lt;|string|Indica a presença de uma entrada no menu de eventos se a macro {EVENT.TAGS.\*} foi resolvida com sucesso nos campos `event_menu_url` e `event_menu_name`.&lt;br&gt;Valores possíveis:^[1](#footnotes)^ NO (0, padrão), YES (1).|
+|event\_menu\_url|&lt;|string|URL da entrada do menu de eventos. Suporta a macro {EVENT.TAGS.\*}.|
+|event\_menu\_name|&lt;|string|Nome da entrada do menu de eventos. Suporta a macro {EVENT.TAGS.\*}.|
+|parameters|&lt;| |Elemento raiz para parâmetros do tipo de mídia webhook.|
+|&lt;|name|string|(obrigatório) Nome do parâmetro do webhook.|
+|^|value|string|Valor do parâmetro do webhook.|
+
+::: noteclassic
+Veja também: [Objeto media type](/manual/api/reference/mediatype/object) (consulte a propriedade relevante com o nome correspondente).
+:::</target>
+      </trans-unit>
+      <trans-unit id="c1b1c6ab" xml:space="preserve">
+        <source>#### Footnotes
+
+^1^ API integer values in brackets, for example, ENABLED (0), are mentioned only for reference.
+For more information, see the linked API object page in the table entry or at the end of each section.</source>
+        <target>#### Notas de rodapé
+
+^1^ Os valores inteiros da API entre colchetes, por exemplo, ENABLED (0), são mencionados apenas para referência.
+Para obter mais informações, consulte a página do objeto da API vinculada na entrada da tabela ou no final de cada seção.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

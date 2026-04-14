@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/monitoring/problems/cause_and_symptom.md">
+    <body>
+      <trans-unit id="06b863a3" xml:space="preserve">
+        <source># 1 Cause and symptom problems</source>
+        <target># 1 Problemas de causa e sintoma</target>
+      </trans-unit>
+      <trans-unit id="9c4b3959" xml:space="preserve">
+        <source>#### Overview
+
+By default all new problems are classified as cause problems. It is possible to manually reclassify certain problems as symptom problems of the cause problem.
+
+For example, power outage may be the actual root cause why some host is unreachable or some service is down. In this case, "host is unreachable" and "service is down" problems must be classified as symptom problems of "power outage" - the cause problem.
+
+The cause-symptom hierarchy supports only two levels. A problem that is already a symptom cannot be assigned "subordinate" symptom problems; any problems assigned as symptoms to a symptom problem will become symptoms of the same cause problem.
+
+Only cause problems are counted in problem totals in maps, dashboard widgets such as *Problems by severity* or *Problem hosts*, etc. However, problem ranking does not affect services.
+
+A symptom problem can be linked to only one cause problem. Symptom problems are not automatically resolved, if the cause problem is resolved or closed.</source>
+        <target>#### Visão geral
+
+Por padrão, todos os novos problemas são classificados como problemas de causa. É possível reclassificar manualmente certos problemas como problemas de sintoma do problema de causa.
+
+Por exemplo, uma queda de energia pode ser a verdadeira causa raiz de um host estar inacessível ou de algum serviço estar fora do ar. Nesse caso, os problemas "host está inacessível" e "serviço está fora do ar" devem ser classificados como problemas de sintoma de "queda de energia" - o problema de causa.
+
+A hierarquia causa-sintoma suporta apenas dois níveis. Um problema que já é um sintoma não pode ter problemas de sintoma "subordinados" atribuídos a ele; quaisquer problemas atribuídos como sintomas a um problema de sintoma se tornarão sintomas do mesmo problema de causa.
+
+Apenas problemas de causa são contabilizados nos totais de problemas em mapas, widgets do dashboard como *Problemas por severidade* ou *Hosts com problemas*, etc. No entanto, a classificação de problemas não afeta os serviços.
+
+Um problema de sintoma pode ser vinculado a apenas um problema de causa. Problemas de sintoma não são resolvidos automaticamente se o problema de causa for resolvido ou fechado.</target>
+      </trans-unit>
+      <trans-unit id="28035598" xml:space="preserve">
+        <source>#### Configuration
+
+To reclassify a problem as symptom problem, first select it in the list of [problems](/manual/web_interface/frontend_sections/monitoring/problems). One or several problems can be selected.
+
+Then go to the cause problem, and in its context menu click on the *Mark selected as symptoms* option.
+
+![cause\_symptom\_conf.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_conf.png)
+
+After that, the selected problems will be updated by the server to symptom problems of the cause problem. 
+
+While the status of the problem is being updated, it is displayed in one of two ways:
+
+- A blinking "UPDATING" status is displayed in the Status column;
+- A blinking ![icon\_symptom.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_symptom.png) or 
+![icon\_cause.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_cause.png) icon in the Info column 
+(this is in effect if *Problems* only are selected in the filter and thus the Status column is not shown).</source>
+        <target>#### Configuração
+
+Para reclassificar um problema como um problema sintoma, primeiro selecione-o na lista de [problemas](/manual/web_interface/frontend_sections/monitoring/problems). Um ou vários problemas podem ser selecionados.
+
+Em seguida, vá para o problema causa e, em seu menu de contexto, clique na opção *Marcar selecionados como sintomas*.
+
+![cause\_symptom\_conf.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_conf.png)
+
+Depois disso, os problemas selecionados serão atualizados pelo server para problemas sintoma do problema causa.
+
+Enquanto o status do problema está sendo atualizado, ele é exibido de uma das duas maneiras:
+
+- Um status "ATUALIZANDO" piscando é exibido na coluna Status;
+- Um ícone piscando ![icon\_symptom.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_symptom.png) ou 
+![icon\_cause.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_cause.png) na coluna Info 
+(isto ocorre se apenas *Problemas* estiverem selecionados no filtro e, portanto, a coluna Status não for exibida).</target>
+      </trans-unit>
+      <trans-unit id="13ae56a5" xml:space="preserve">
+        <source>#### Display
+
+Symptom problems are displayed below the cause problem and marked accordingly in *Monitoring* -&gt; *Problems* (and the *Problems* dashboard widget) - with an icon, smaller font and different background.
+
+![cause\_symptom\_display2.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display2.png)
+
+In collapsed view, only the cause problem is seen; the existence of symptom problems is indicated by the number in the beginning of the line and the icon for expanding the view.
+
+![cause\_symptom\_display.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display.png)
+
+It is also possible to additionally display symptom problems in normal font and in their own line. For that select *Show symptoms* in the filter settings or the widget configuration.</source>
+        <target>#### Exibição
+
+Os problemas de sintoma são exibidos abaixo do problema de causa e marcados de acordo em *Monitoramento* -&gt; *Problemas* (e no widget de painel *Problemas*) - com um ícone, fonte menor e fundo diferente.
+
+![cause\_symptom\_display2.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display2.png)
+
+Na visualização recolhida, apenas o problema de causa é visto; a existência de problemas de sintoma é indicada pelo número no início da linha e pelo ícone para expandir a visualização.
+
+![cause\_symptom\_display.png](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/cause_symptom_display.png)
+
+Também é possível exibir adicionalmente os problemas de sintoma em fonte normal e em sua própria linha. Para isso, selecione *Mostrar sintomas* nas configurações do filtro ou na configuração do widget.</target>
+      </trans-unit>
+      <trans-unit id="fad06f5a" xml:space="preserve">
+        <source>#### Reverting to cause problem
+
+A symptom problem can be reverted back to a cause problem. To do that, either:
+
+* click on the *Mark as cause* option in the context menu of the symptom problem;
+* mark the *Convert to cause* option in to the [problem update](/manual/acknowledgment#updating-problems) screen and click on *Update* (this option will also work if several problems are selected).</source>
+        <target>#### Reverter para problema de causa
+
+Um problema de sintoma pode ser revertido para um problema de causa. Para isso, faça o seguinte:
+
+* clique na opção *Marcar como causa* no menu de contexto do problema de sintoma;
+* marque a opção *Converter para causa* na tela de [atualização de problema](/manual/acknowledgment#updating-problems) e clique em *Atualizar* (esta opção também funcionará se vários problemas forem selecionados).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,374 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/task/create.md">
+    <body>
+      <trans-unit id="c9bc126a" xml:space="preserve">
+        <source># task.create</source>
+        <target># task.create</target>
+      </trans-unit>
+      <trans-unit id="0e3179d3" xml:space="preserve">
+        <source>### Description
+
+`object task.create(object/array tasks)`
+
+This method allows to create tasks.
+
+::: noteclassic
+This method is available to users of any type (to *Admin* and *User* type users since Zabbix 7.0.19).
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object task.create(object/array tasks)`
+
+Este método permite criar tarefas.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo (para usuários do tipo *Admin* e *User* desde o Zabbix 7.0.19).
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="2574c234" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` A task to create.
+
+The method accepts tasks with the [standard task properties](object#task-object).
+
+Note that 'Execute now' tasks can be created only for the following types of items/discovery rules:
+
+-   Zabbix agent (passive)
+-   Simple check
+-   SNMP agent (v1/v2/v3)
+-   Zabbix internal
+-   External check
+-   Database monitor
+-   HTTP agent
+-   IPMI agent
+-   SSH agent
+-   TELNET agent
+-   JMX agent
+-   Calculated
+-   Dependent item
+-   Script
+-   Browser
+
+If the item/discovery rule is of type "Dependent item", then its master item must also be one of the above types.</source>
+        <target>### Parâmetros
+
+`(object/array)` Uma tarefa a ser criada.
+
+O método aceita tarefas com as [propriedades padrão da tarefa](object#task-object).
+
+Observe que tarefas 'Executar agora' podem ser criadas apenas para os seguintes tipos de items/regras de descoberta:
+
+-   Zabbix agent (passivo)
+-   Verificação simples
+-   SNMP agent (v1/v2/v3)
+-   Zabbix internal
+-   Verificação externa
+-   Monitor de banco de dados
+-   HTTP agent
+-   IPMI agent
+-   SSH agent
+-   TELNET agent
+-   JMX agent
+-   Calculado
+-   Item dependente
+-   Script
+-   Navegador
+
+Se o item/regra de descoberta for do tipo "Item dependente", então seu item mestre também deve ser um dos tipos acima.</target>
+      </trans-unit>
+      <trans-unit id="ab87ce2a" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created tasks
+under the `taskids` property. One task is created for each item and
+low-level discovery rule. The order of the returned IDs matches the
+order of the passed `itemids`.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs das tarefas criadas na propriedade `taskids`. Uma tarefa é criada para cada item e regra de descoberta de baixo nível. A ordem dos IDs retornados corresponde à ordem dos `itemids` passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="5c5fa6f1" xml:space="preserve">
+        <source>#### Creating a task
+
+Create an 'Execute now' task for an item and a low-level discovery rule.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 6,
+            "request": {
+                "itemid": "10092"
+            }
+        },
+        {
+            "type": 6,
+            "request": {
+                "itemid": "10093"
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```
+
+Create a 'Refresh proxy configuration' task for two proxies.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 2,
+            "request": {
+                "proxyids": ["10459", "10460"]
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```
+
+Create a 'Diagnostic information' task.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 1,
+            "request": {
+                "alerting": {
+                    "stats": [
+                        "alerts"
+                    ],
+                    "top": {
+                        "media.alerts": 10
+                    }
+                },
+                "lld": {
+                    "stats": "extend",
+                    "top": {
+                        "values": 5
+                    }
+                }
+            },
+            "proxyid": 0
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando uma tarefa
+
+Crie uma tarefa 'Executar agora' para um item e uma regra de descoberta de baixo nível.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 6,
+            "request": {
+                "itemid": "10092"
+            }
+        },
+        {
+            "type": 6,
+            "request": {
+                "itemid": "10093"
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```
+
+Crie uma tarefa 'Atualizar configuração do proxy' para dois proxies.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 2,
+            "request": {
+                "proxyids": ["10459", "10460"]
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```
+
+Crie uma tarefa 'Informações de diagnóstico'.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "task.create",
+    "params": [
+        {
+            "type": 1,
+            "request": {
+                "alerting": {
+                    "stats": [
+                        "alerts"
+                    ],
+                    "top": {
+                        "media.alerts": 10
+                    }
+                },
+                "lld": {
+                    "stats": "extend",
+                    "top": {
+                        "values": 5
+                    }
+                }
+            },
+            "proxyid": 0
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "taskids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="d87c906b" xml:space="preserve">
+        <source>### See also
+
+-   [Task](/manual/api/reference/task/object)
+-   ['Execute now' request object](/manual/api/reference/task/object#execute-now-request-object)
+-   ['Refresh proxy configuration' request object](/manual/api/reference/task/object#refresh-proxy-configuration-request-object)
+-   ['Diagnostic information' request object](/manual/api/reference/task/object#diagnostic-information-request-object)</source>
+        <target>### Veja também
+
+-   [Task](/manual/api/reference/task/object)
+-   [Objeto de solicitação 'Executar agora'](/manual/api/reference/task/object#execute-now-request-object)
+-   [Objeto de solicitação 'Atualizar configuração do proxy'](/manual/api/reference/task/object#refresh-proxy-configuration-request-object)
+-   [Objeto de solicitação 'Informações de diagnóstico'](/manual/api/reference/task/object#diagnostic-information-request-object)</target>
+      </trans-unit>
+      <trans-unit id="be350bd3" xml:space="preserve">
+        <source>### Source
+
+CTask::create() in *ui/include/classes/api/services/CTask.php*.</source>
+        <target>### Fonte
+
+CTask::create() in *ui/include/classes/api/services/CTask.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

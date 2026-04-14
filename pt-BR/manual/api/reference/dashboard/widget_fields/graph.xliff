@@ -1,0 +1,739 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/graph.md">
+    <body>
+      <trans-unit id="6d33dfbd" xml:space="preserve">
+        <source># 9 Graph</source>
+        <target># 9 Gráfico</target>
+      </trans-unit>
+      <trans-unit id="5c2abed1" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure the [*Graph*](/manual/web_interface/frontend_sections/dashboards/widgets/graph) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *Graph* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <target>### Descrição
+
+Esses parâmetros e os possíveis valores de propriedade para os respectivos objetos de campo do widget de dashboard permitem configurar o widget [*Gráfico*](/manual/web_interface/frontend_sections/dashboards/widgets/graph) nos métodos `dashboard.create` e `dashboard.update`.
+
+::: noteimportant
+As propriedades `fields` do widget não são validadas durante a criação ou atualização de um dashboard.
+Isso permite que os usuários modifiquem [widgets internos](/manual/web_interface/frontend_sections/dashboards/widgets) e criem [widgets personalizados](/devel/modules/tutorials/widget), mas também introduz o risco de criar ou atualizar widgets incorretamente.
+Para garantir a criação ou atualização bem-sucedida do widget *Gráfico*, consulte o comportamento dos parâmetros descrito nas tabelas abaixo.
+:::</target>
+      </trans-unit>
+      <trans-unit id="75d80010" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Graph* widget.
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Refresh interval*|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - *(default)* 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - 15 minutes.|
+|*Reference*|1|reference|Any string value consisting of 5 characters (e.g., `ABCDE` or `JBPNL`). This value must be unique within the dashboard to which the widget belongs.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+Os seguintes parâmetros são suportados para o widget *Gráfico*.
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Intervalo de atualização*|0|rf_rate|0 - Sem atualização;&lt;br&gt;10 - 10 segundos;&lt;br&gt;30 - 30 segundos;&lt;br&gt;60 - *(padrão)* 1 minuto;&lt;br&gt;120 - 2 minutos;&lt;br&gt;600 - 10 minutos;&lt;br&gt;900 - 15 minutos.|
+|*Referência*|1|reference|Qualquer valor de string consistindo de 5 caracteres (por exemplo, `ABCDE` ou `JBPNL`). Este valor deve ser único dentro do dashboard ao qual o widget pertence.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="9cf31911" xml:space="preserve">
+        <source>#### Data set
+
+The following parameters are supported for configuring a *Data set*.
+
+::: noteclassic
+The first number in the property name (e.g. ds.0.hosts.0, ds.0.items.0) represents the particular data set, while the second number, if present, represents the configured host or item.
+:::
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Data set type*|&lt;|0|ds.0.dataset_type|0 - Item list;&lt;br&gt;1 - *(default)* Item patterns.|
+|&lt;|*Items*|4|ds.0.itemids.0|[Item](/manual/api/reference/item/get) ID.&lt;br&gt;&lt;br&gt;When configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object), only items configured on the template should be set.&lt;br&gt;&lt;br&gt;Note: To configure multiple items, create a dashboard widget field object for each item with an incremented number in the property name.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Data set type* is set to "Item list" and *Items (Widget)* is not set|
+|^|*Items (Widget)*|1|ds.0.itemids.0.\_reference|Instead of [Item](/manual/api/reference/item/get) ID:&lt;br&gt;`ABCDE._itemid` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for items.&lt;br&gt;&lt;br&gt;Note: To configure multiple widgets, create a dashboard widget field object for each widget with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is supported since Zabbix 7.0.1.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Data set type* is set to "Item list" and *Items* is not set|
+|^|*Color*|1|ds.0.color.0|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Data set type* is set to "Item list"|
+|^|*Host patterns*|1|ds.0.hosts.0|[Host](/manual/api/reference/host/get) name or pattern (e.g., "Zabbix\*").&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Data set type* is set to "Item patterns"&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|^|*Item patterns*|1|ds.0.items.0|[Item](/manual/api/reference/item/get) name or pattern (e.g., "\*: Number of processed \*values per second").&lt;br&gt;&lt;br&gt;When configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object), only the patterns for items configured on the template should be set.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Data set type* is set to "Item patterns"|
+|^|*Color*|1|ds.0.color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `FF465C`.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Data set type* is set to "Item patterns"|
+|*Draw*|&lt;|0|ds.0.type|0 - *(default)* Line;&lt;br&gt;1 - Points;&lt;br&gt;2 - Staircase;&lt;br&gt;3 - Bar.|
+|*Stacked*|&lt;|0|ds.0.stacked|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Draw* is set to "Line", "Staircase", or "Bar"|
+|*Width*|&lt;|0|ds.0.width|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 1.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Draw* is set to "Line" or "Staircase"|
+|*Point size*|&lt;|0|ds.0.pointsize|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 3.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Draw* is set to "Points"|
+|*Transparency*|&lt;|0|ds.0.transparency|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 5.|
+|*Fill*|&lt;|0|ds.0.fill|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 3.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Draw* is set to "Line" or "Staircase"|
+|*Missing data*|&lt;|0|ds.0.missingdatafunc|0 - *(default)* None;&lt;br&gt;1 - Connected;&lt;br&gt;2 - Treat as 0;&lt;br&gt;3 - Last known.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Draw* is set to "Line" or "Staircase"|
+|*Y-axis*|&lt;|0|ds.0.axisy|0 - *(default)* Left;&lt;br&gt;1 - Right.|
+|*Time shift*|&lt;|1|ds.0.timeshift|Valid time string (e.g. `3600`, `1h`, etc.).&lt;br&gt;You may use [time suffixes](/manual/appendix/suffixes#time-suffixes). Negative values are also allowed.&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Aggregation function*|&lt;|0|ds.0.aggregate_function|0 - *(default)* not used;&lt;br&gt;1 - min;&lt;br&gt;2 - max;&lt;br&gt;3 - avg;&lt;br&gt;4 - count;&lt;br&gt;5 - sum;&lt;br&gt;6 - first;&lt;br&gt;7 - last.|
+|*Aggregation interval*|&lt;|1|ds.0.aggregate_interval|Valid time string (e.g. `3600`, `1h`, etc.).&lt;br&gt;You may use [time suffixes](/manual/appendix/suffixes#time-suffixes).&lt;br&gt;&lt;br&gt;Default: `1h`.|
+|*Aggregate*|&lt;|0|ds.0.aggregate_grouping|0 - *(default)* Each item;&lt;br&gt;1 - Data set.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Aggregation function* is set to "min", "max", "avg", "count", "sum", "first", or "last"|
+|*Approximation*|&lt;|0|ds.0.approximation|1 - min;&lt;br&gt;2 - *(default)* avg;&lt;br&gt;4 - max;&lt;br&gt;7 - all.|
+|*Data set label*|&lt;|1|ds.0.data_set_label|Any string value.&lt;br&gt;&lt;br&gt;Default: `""` (empty).|</source>
+        <target>#### Conjunto de dados
+
+Os seguintes parâmetros são suportados para configurar um *Conjunto de dados*.
+
+::: noteclassic
+O primeiro número no nome da propriedade (por exemplo, ds.0.hosts.0, ds.0.items.0) representa o conjunto de dados específico, enquanto o segundo número, se presente, representa o host ou item configurado.
+:::
+
+|Parâmetro|&lt;|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-|--------|--|--------|-------------------------------|
+|*Tipo de conjunto de dados*|&lt;|0|ds.0.dataset_type|0 - Lista de items;&lt;br&gt;1 - *(padrão)* Padrões de items.|
+|&lt;|*Items*|4|ds.0.itemids.0|ID do [Item](/manual/api/reference/item/get).&lt;br&gt;&lt;br&gt;Ao configurar o widget em um [dashboard de template](/manual/api/reference/templatedashboard/object), apenas os items configurados no template devem ser definidos.&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos items, crie um objeto de campo de widget de dashboard para cada item com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se *Tipo de conjunto de dados* estiver definido como "Lista de items" e *Items (Widget)* não estiver definido|
+|^|*Items (Widget)*|1|ds.0.itemids.0.\_reference|Em vez do ID do [Item](/manual/api/reference/item/get):&lt;br&gt;`ABCDE._itemid` - defina um [widget compatível](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (com seu parâmetro *Referência* definido como "`ABCDE`") como a fonte de dados para os items.&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos widgets, crie um objeto de campo de widget de dashboard para cada widget com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;Este parâmetro é suportado desde o Zabbix 7.0.1.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se *Tipo de conjunto de dados* estiver definido como "Lista de items" e *Items* não estiver definido|
+|^|*Cor*|1|ds.0.color.0|Código hexadecimal da cor (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se *Tipo de conjunto de dados* estiver definido como "Lista de items"|
+|^|*Padrões de host*|1|ds.0.hosts.0|Nome ou padrão do [Host](/manual/api/reference/host/get) (por exemplo, "Zabbix\*").&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se *Tipo de conjunto de dados* estiver definido como "Padrões de items"&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado ao configurar o widget em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|^|*Padrões de items*|1|ds.0.items.0|Nome ou padrão do [Item](/manual/api/reference/item/get) (por exemplo, "\*: Número de valores processados por segundo").&lt;br&gt;&lt;br&gt;Ao configurar o widget em um [dashboard de template](/manual/api/reference/templatedashboard/object), apenas os padrões para items configurados no template devem ser definidos.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se *Tipo de conjunto de dados* estiver definido como "Padrões de items"|
+|^|*Cor*|1|ds.0.color|Código hexadecimal da cor (por exemplo, `FF0000`).&lt;br&gt;&lt;br&gt;Padrão: `FF465C`.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Tipo de conjunto de dados* estiver definido como "Padrões de items"|
+|*Desenhar*|&lt;|0|ds.0.type|0 - *(padrão)* Linha;&lt;br&gt;1 - Pontos;&lt;br&gt;2 - Escada;&lt;br&gt;3 - Barra.|
+|*Empilhado*|&lt;|0|ds.0.stacked|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Desenhar* estiver definido como "Linha", "Escada" ou "Barra"|
+|*Largura*|&lt;|0|ds.0.width|Os valores possíveis variam de 1-10.&lt;br&gt;&lt;br&gt;Padrão: 1.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Desenhar* estiver definido como "Linha" ou "Escada"|
+|*Tamanho do ponto*|&lt;|0|ds.0.pointsize|Os valores possíveis variam de 1-10.&lt;br&gt;&lt;br&gt;Padrão: 3.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Desenhar* estiver definido como "Pontos"|
+|*Transparência*|&lt;|0|ds.0.transparency|Os valores possíveis variam de 1-10.&lt;br&gt;&lt;br&gt;Padrão: 5.|
+|*Preenchimento*|&lt;|0|ds.0.fill|Os valores possíveis variam de 1-10.&lt;br&gt;&lt;br&gt;Padrão: 3.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Desenhar* estiver definido como "Linha" ou "Escada"|
+|*Dados ausentes*|&lt;|0|ds.0.missingdatafunc|0 - *(padrão)* Nenhum;&lt;br&gt;1 - Conectado;&lt;br&gt;2 - Tratar como 0;&lt;br&gt;3 - Último conhecido.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Desenhar* estiver definido como "Linha" ou "Escada"|
+|*Eixo Y*|&lt;|0|ds.0.axisy|0 - *(padrão)* Esquerda;&lt;br&gt;1 - Direita.|
+|*Deslocamento de tempo*|&lt;|1|ds.0.timeshift|String de tempo válida (por exemplo, `3600`, `1h`, etc.).&lt;br&gt;Você pode usar [sufixos de tempo](/manual/appendix/suffixes#time-suffixes). Valores negativos também são permitidos.&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|*Função de agregação*|&lt;|0|ds.0.aggregate_function|0 - *(padrão)* não usado;&lt;br&gt;1 - min;&lt;br&gt;2 - max;&lt;br&gt;3 - avg;&lt;br&gt;4 - count;&lt;br&gt;5 - sum;&lt;br&gt;6 - first;&lt;br&gt;7 - last.|
+|*Intervalo de agregação*|&lt;|1|ds.0.aggregate_interval|String de tempo válida (por exemplo, `3600`, `1h`, etc.).&lt;br&gt;Você pode usar [sufixos de tempo](/manual/appendix/suffixes#time-suffixes).&lt;br&gt;&lt;br&gt;Padrão: `1h`.|
+|*Agregado*|&lt;|0|ds.0.aggregate_grouping|0 - *(padrão)* Cada item;&lt;br&gt;1 - Conjunto de dados.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Função de agregação* estiver definido como "min", "max", "avg", "count", "sum", "first" ou "last"|
+|*Aproximação*|&lt;|0|ds.0.approximation|1 - min;&lt;br&gt;2 - *(padrão)* avg;&lt;br&gt;4 - max;&lt;br&gt;7 - all.|
+|*Rótulo do conjunto de dados*|&lt;|1|ds.0.data_set_label|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|</target>
+      </trans-unit>
+      <trans-unit id="1e2d4083" xml:space="preserve">
+        <source>#### Display options
+
+The following parameters are supported for configuring *Display options*.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*History data selection*|&lt;|0|source|0 - *(default)* Auto;&lt;br&gt;1 - History;&lt;br&gt;2 - Trends.|
+|*Simple triggers*|&lt;|0|simple_triggers|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Working time*|&lt;|0|working_time|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Percentile line (left)*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Status*|0|percentile_left|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Left"|
+|^|*Value*|0|percentile_left_value|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Left"|
+|*Percentile line (right)*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Status*|0|percentile_right|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Right"|
+|^|*Value*|0|percentile_right_value|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Right"|</source>
+        <target>#### Opções de exibição
+
+Os seguintes parâmetros são suportados para configurar as *Opções de exibição*.
+
+|Parâmetro|&lt;|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-|--------|--|--------|-------------------------------|
+|*Seleção de dados históricos*|&lt;|0|source|0 - *(padrão)* Automático;&lt;br&gt;1 - Histórico;&lt;br&gt;2 - Tendências.|
+|*Triggers simples*|&lt;|0|simple_triggers|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Horário de trabalho*|&lt;|0|working_time|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Linha de percentil (esquerda)*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Status*|0|percentile_left|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Esquerda"|
+|^|*Valor*|0|percentile_left_value|Os valores possíveis variam de 1-100.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Esquerda"|
+|*Linha de percentil (direita)*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Status*|0|percentile_right|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Direita"|
+|^|*Valor*|0|percentile_right_value|Os valores possíveis variam de 1-100.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Direita"|</target>
+      </trans-unit>
+      <trans-unit id="2fc4e743" xml:space="preserve">
+        <source>#### Time period
+
+The following parameters are supported for configuring *Time period*.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Time period*|&lt;|1|time_period.\_reference|`DASHBOARD._timeperiod` - set the [*Time period* selector](/manual/web_interface/time_period_selector) as the data source;&lt;br&gt;`ABCDE._timeperiod` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source.&lt;br&gt;&lt;br&gt;Default: `DASHBOARD._timeperiod`&lt;br&gt;&lt;br&gt;Alternatively, you can set the time period only in the *From* and *To* parameters.|
+|&lt;|*From*|1|time_period.from|Valid time string in absolute (`YYYY-MM-DD hh:mm:ss`) or [relative](/manual/web_interface/time_period_selector) time syntax (`now`, `now/d`, `now/w-1w`, etc.).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Time period* is not set&lt;br&gt;- *required* if `time_period.to` is set|
+|^|*To*|1|time_period.to|Valid time string in absolute (`YYYY-MM-DD hh:mm:ss`) or [relative](/manual/web_interface/time_period_selector) time syntax (`now`, `now/d`, `now/w-1w`, etc.).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Time period* is not set&lt;br&gt;- *required* if `time_period.from` is set|</source>
+        <target>#### Período de tempo
+
+Os seguintes parâmetros são suportados para configurar o *Período de tempo*.
+
+|Parâmetro|&lt;|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-|--------|--|--------|-------------------------------|
+|*Período de tempo*|&lt;|1|time_period.\_reference|`DASHBOARD._timeperiod` - define o [seletor *Período de tempo*](/manual/web_interface/time_period_selector) como a fonte de dados;&lt;br&gt;`ABCDE._timeperiod` - define um [widget compatível](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (com seu parâmetro *Referência* definido como "`ABCDE`") como a fonte de dados.&lt;br&gt;&lt;br&gt;Padrão: `DASHBOARD._timeperiod`&lt;br&gt;&lt;br&gt;Alternativamente, você pode definir o período de tempo apenas nos parâmetros *De* e *Até*.|
+|&lt;|*De*|1|time_period.from|String de tempo válida na sintaxe absoluta (`YYYY-MM-DD hh:mm:ss`) ou [relativa](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Período de tempo* não estiver definido&lt;br&gt;- *obrigatório* se `time_period.to` estiver definido|
+|^|*Até*|1|time_period.to|String de tempo válida na sintaxe absoluta (`YYYY-MM-DD hh:mm:ss`) ou [relativa](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Período de tempo* não estiver definido&lt;br&gt;- *obrigatório* se `time_period.from` estiver definido|</target>
+      </trans-unit>
+      <trans-unit id="bca60ab8" xml:space="preserve">
+        <source>#### Axes
+
+The following parameters are supported for configuring *Axes*.
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Left Y*|0|lefty|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Left"|
+|*Right Y*|0|righty|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Y-axis* (in [*Data set*](#data-set) configuration) is set to "Right"|
+|*Min*|1|lefty_min|Any numeric value.&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|^|^|righty_min|^|
+|*Max*|1|lefty_max|Any numeric value.&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|^|^|righty_max|^|
+|*Units* (type)|0|lefty_units|0 - *(default)* Auto;&lt;br&gt;1 - Static.|
+|^|^|righty_units|^|
+|*Units* (value)|1|lefty_static_units|Any string value.&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|^|^|righty_static_units|^|
+|*X-Axis*|0|xaxis|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|</source>
+        <target>#### Eixos
+
+Os seguintes parâmetros são suportados para configurar *Eixos*.
+
+|Parâmetro|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Y Esquerdo*|0|lefty|0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Esquerdo"|
+|*Y Direito*|0|righty|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se o *Eixo Y* (na configuração do [*Conjunto de dados*](#data-set)) estiver definido como "Direito"|
+|*Mín*|1|lefty_min|Qualquer valor numérico.&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|^|^|righty_min|^|
+|*Máx*|1|lefty_max|Qualquer valor numérico.&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|^|^|righty_max|^|
+|*Unidades* (tipo)|0|lefty_units|0 - *(padrão)* Automático;&lt;br&gt;1 - Estático.|
+|^|^|righty_units|^|
+|*Unidades* (valor)|1|lefty_static_units|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Padrão: `""` (vazio).|
+|^|^|righty_static_units|^|
+|*Eixo X*|0|xaxis|0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|</target>
+      </trans-unit>
+      <trans-unit id="09de7a04" xml:space="preserve">
+        <source>#### Legend
+
+The following parameters are supported for configuring *Legend*.
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Show legend*|0|legend|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled"|
+|*Display min/avg/max*|0|legend_statistic|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled"|
+|*Show aggregation function*|0|legend_aggregation|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled"|
+|*Rows*|0|legend_lines_mode|0 - *(default)* Fixed;&lt;br&gt;1 - Variable.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled"|
+|*Number of rows/*&lt;br&gt;*Maximum number of rows*|0|legend_lines|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 1.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled"|
+|*Number of columns*|0|legend_columns|Possible values range from 1-4.&lt;br&gt;&lt;br&gt;Default: 4.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show legend* is set to "Enabled", and *Display min/avg/max* is set to "Disabled"|</source>
+        <target>#### Legenda
+
+Os seguintes parâmetros são suportados para configurar a *Legenda*.
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Mostrar legenda*|0|legend|0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado"|
+|*Exibir min/méd/max*|0|legend_statistic|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado"|
+|*Mostrar função de agregação*|0|legend_aggregation|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado"|
+|*Linhas*|0|legend_lines_mode|0 - *(padrão)* Fixo;&lt;br&gt;1 - Variável.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado"|
+|*Número de linhas/*&lt;br&gt;*Número máximo de linhas*|0|legend_lines|Os valores possíveis variam de 1 a 10.&lt;br&gt;&lt;br&gt;Padrão: 1.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado"|
+|*Número de colunas*|0|legend_columns|Os valores possíveis variam de 1 a 4.&lt;br&gt;&lt;br&gt;Padrão: 4.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se *Mostrar legenda* estiver definido como "Habilitado" e *Exibir min/méd/max* estiver definido como "Desabilitado"|</target>
+      </trans-unit>
+      <trans-unit id="82002e68" xml:space="preserve">
+        <source>#### Problems
+
+The following parameters are supported for configuring *Problems*.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Show problems*|&lt;|0|show_problems|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Selected items only*|&lt;|0|graph_item_problems|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|*Problem hosts*|&lt;|1|problemhosts.0|[Host](/manual/api/reference/host/get) name.&lt;br&gt;&lt;br&gt;Note: The number in the property name references the configured host.&lt;br&gt;To configure multiple hosts, create a dashboard widget field object for each host with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Severity*|&lt;|0|severities.0|0 - Not classified;&lt;br&gt;1 - Information;&lt;br&gt;2 - Warning;&lt;br&gt;3 - Average;&lt;br&gt;4 - High;&lt;br&gt;5 - Disaster.&lt;br&gt;&lt;br&gt;Default: empty (all enabled).&lt;br&gt;&lt;br&gt;Note: To configure multiple values, create a dashboard widget field object for each value with an incremented number in the property name.|
+|*Problem*|&lt;|1|problem_name|Problem [event name](/manual/config/triggers/trigger#configuration) (case insensitive, full name or part of it).|
+|*Problem tags*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Evaluation type*|0|evaltype|0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|^|*Tag name*|1|tags.0.tag|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|
+|^|*Operator*|0|tags.0.operator|0 - Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|
+|^|*Tag value*|1|tags.0.value|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|</source>
+        <target>#### Problemas
+
+Os seguintes parâmetros são suportados para configurar *Problemas*.
+
+|Parâmetro|&lt;|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-|--------|--|--------|-------------------------------|
+|*Mostrar problemas*|&lt;|0|show_problems|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Apenas itens selecionados*|&lt;|0|graph_item_problems|0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|*Hosts de problema*|&lt;|1|problemhosts.0|Nome do [host](/manual/api/reference/host/get).&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência ao host configurado.&lt;br&gt;Para configurar vários hosts, crie um objeto de campo de widget de dashboard para cada host com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se estiver configurando o widget em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Gravidade*|&lt;|0|severities.0|0 - Não classificado;&lt;br&gt;1 - Informação;&lt;br&gt;2 - Aviso;&lt;br&gt;3 - Médio;&lt;br&gt;4 - Alto;&lt;br&gt;5 - Desastre.&lt;br&gt;&lt;br&gt;Padrão: vazio (todos habilitados).&lt;br&gt;&lt;br&gt;Nota: Para configurar vários valores, crie um objeto de campo de widget de dashboard para cada valor com um número incrementado no nome da propriedade.|
+|*Problema*|&lt;|1|problem_name|[Nome do evento](/manual/config/triggers/trigger#configuration) do problema (não diferencia maiúsculas de minúsculas, nome completo ou parte dele).|
+|*Tags de problema*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Tipo de avaliação*|0|evaltype|0 - *(padrão)* E/Ou;&lt;br&gt;2 - Ou.|
+|^|*Nome da tag*|1|tags.0.tag|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags de problema*|
+|^|*Operador*|0|tags.0.operator|0 - Contém;&lt;br&gt;1 - Igual;&lt;br&gt;2 - Não contém;&lt;br&gt;3 - Diferente;&lt;br&gt;4 - Existe;&lt;br&gt;5 - Não existe.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags de problema*|
+|^|*Valor da tag*|1|tags.0.value|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags de problema*|</target>
+      </trans-unit>
+      <trans-unit id="4097ae32" xml:space="preserve">
+        <source>#### Overrides
+
+The following parameters are supported for configuring *Overrides*.
+
+::: noteclassic
+The first number in the property name (e.g. or.0.hosts.0, or.0.items.0) represents the particular data set, while the second number, if present, represents the configured host or item.
+:::
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Host patterns*|1|or.0.hosts.0|[Host](/manual/api/reference/host/get) name or pattern (e.g. `Zabbix*`).&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Overrides*|
+|*Item patterns*|1|or.0.items.0|[Item](/manual/api/reference/item/get) name or pattern (e.g. `*: Number of processed *values per second`).&lt;br&gt;When configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object), only the patterns for items configured on the template should be set.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Overrides*|
+|*Base color*|1|or.0.color|Hexadecimal color code (e.g. `FF0000`).|
+|*Width*|0|or.0.width|Possible values range from 1-10.|
+|*Draw*|0|or.0.type|0 - Line;&lt;br&gt;1 - Points;&lt;br&gt;2 - Staircase;&lt;br&gt;3 - Bar.|
+|*Transparency*|0|or.0.transparency|Possible values range from 1-10.|
+|*Fill*|0|or.0.fill|Possible values range from 1-10.|
+|*Point size*|0|or.0.pointsize|Possible values range from 1-10.|
+|*Missing data*|0|or.0.missingdatafunc|0 - None;&lt;br&gt;1 - Connected;&lt;br&gt;2 - Treat as 0;&lt;br&gt;3 - Last known.|
+|*Y-axis*|0|or.0.axisy|0 - Left;&lt;br&gt;1 - Right.|
+|*Time shift*|1|or.0.timeshift|Valid time string (e.g. `3600`, `1h`, etc.).&lt;br&gt;You may use [time suffixes](/manual/appendix/suffixes#time-suffixes). Negative values are allowed.|</source>
+        <target>#### Substituições
+
+Os seguintes parâmetros são suportados para configurar *Substituições*.
+
+::: noteclassic
+O primeiro número no nome da propriedade (por exemplo, or.0.hosts.0, or.0.items.0) representa o conjunto de dados específico, enquanto o segundo número, se presente, representa o host ou item configurado.
+:::
+
+|Parâmetro|[tipo](/manual/api/reference/dashboard/object#dashboard-widget-field)|nome|valor|
+|-----|-|-----|-------------------|
+|*Padrões de host*|1|or.0.hosts.0|Nome ou padrão do [host](/manual/api/reference/host/get) (por exemplo, `Zabbix*`).&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Substituições*|
+|*Padrões de item*|1|or.0.items.0|Nome ou padrão do [item](/manual/api/reference/item/get) (por exemplo, `*: Number of processed *values per second`).&lt;br&gt;Ao configurar o widget em um [dashboard de template](/manual/api/reference/templatedashboard/object), apenas os padrões para os itens configurados no template devem ser definidos.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Substituições*|
+|*Cor base*|1|or.0.color|Código de cor hexadecimal (por exemplo, `FF0000`).|
+|*Largura*|0|or.0.width|Os valores possíveis variam de 1-10.|
+|*Desenhar*|0|or.0.type|0 - Linha;&lt;br&gt;1 - Pontos;&lt;br&gt;2 - Degrau;&lt;br&gt;3 - Barra.|
+|*Transparência*|0|or.0.transparency|Os valores possíveis variam de 1-10.|
+|*Preenchimento*|0|or.0.fill|Os valores possíveis variam de 1-10.|
+|*Tamanho do ponto*|0|or.0.pointsize|Os valores possíveis variam de 1-10.|
+|*Dados ausentes*|0|or.0.missingdatafunc|0 - Nenhum;&lt;br&gt;1 - Conectado;&lt;br&gt;2 - Tratar como 0;&lt;br&gt;3 - Último conhecido.|
+|*Eixo Y*|0|or.0.axisy|0 - Esquerda;&lt;br&gt;1 - Direita.|
+|*Deslocamento de tempo*|1|or.0.timeshift|String de tempo válida (por exemplo, `3600`, `1h`, etc.).&lt;br&gt;Você pode usar [sufixos de tempo](/manual/appendix/suffixes#time-suffixes). Valores negativos são permitidos.|</target>
+      </trans-unit>
+      <trans-unit id="5887cb51" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Graph* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <target>### Exemplos
+
+Os exemplos a seguir têm como objetivo apenas descrever a configuração dos objetos de campo do widget do dashboard para o widget *Gráfico*.
+Para obter mais informações sobre como configurar um dashboard, consulte [`dashboard.create`](/manual/api/reference/dashboard/create).</target>
+      </trans-unit>
+      <trans-unit id="102e83b4" xml:space="preserve">
+        <source>#### Configuring a *Graph* widget
+
+Configure a *Graph* widget in the following way:
+
+-   2 data sets for a total of 9 items on 1 host.
+-   The first data set is of type "Item list" and consists of 3 items that are represented by lines with a different color, but the same width, transparency, and fill.
+-   The second data set is of type "Item patterns", consists of 6 items, has a configured aggregation, and is represented by a line with a custom color, width, transparency, and fill.
+-   The second data set also has a custom data set label.
+-   Data in the graph are displayed for a time period of the last 3 hours.
+-   Problems in the graph are displayed only for the configured items.
+-   Graph has two Y axes of which the right Y axis displays values only for the second data set.
+-   Graph legend displays configured items in 4 rows, as well as minimum, maximum and average values of the data sets.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "svggraph",
+                        "name": "Graph",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "ds.0.dataset_type",
+                                "value": 0
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.0",
+                                "value": 23264
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.0",
+                                "value": "FF0000"
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.1",
+                                "value": 23269
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.1",
+                                "value": "BF00FF"
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.2",
+                                "value": 23257
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.2",
+                                "value": "0040FF"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.width",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.transparency",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.fill",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.hosts.0",
+                                "value": "Zabbix server"
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.items.0",
+                                "value": "*: Number of processed *values per second"
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.color",
+                                "value": "000000"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.transparency",
+                                "value": 0
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.fill",
+                                "value": 0
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.axisy",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.aggregate_function",
+                                "value": 3
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.aggregate_interval",
+                                "value": "1m"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.aggregate_grouping",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.data_set_label",
+                                "value": "Number of processed values per second"
+                            },
+                            {
+                                "type": 0,
+                                "name": "graph_time",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "time_period.from",
+                                "value": "now-3h"
+                            },
+                            {
+                                "type": 1,
+                                "name": "time_period.to",
+                                "value": "now"
+                            },
+                            {
+                                "type": 0,
+                                "name": "legend_statistic",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "legend_lines",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "show_problems",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "reference",
+                                "value": "YZABC"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Configurando um widget *Graph*
+
+Configure um widget *Graph* da seguinte forma:
+
+-   2 conjuntos de dados para um total de 9 items em 1 host.
+-   O primeiro conjunto de dados é do tipo "Item list" e consiste em 3 items que são representados por linhas com cores diferentes, mas com a mesma largura, transparência e preenchimento.
+-   O segundo conjunto de dados é do tipo "Item patterns", consiste em 6 items, possui uma agregação configurada e é representado por uma linha com cor, largura, transparência e preenchimento personalizados.
+-   O segundo conjunto de dados também possui um rótulo de conjunto de dados personalizado.
+-   Os dados no gráfico são exibidos para um período de tempo das últimas 3 horas.
+-   Os problemas no gráfico são exibidos apenas para os items configurados.
+-   O gráfico possui dois eixos Y, dos quais o eixo Y direito exibe valores apenas para o segundo conjunto de dados.
+-   A legenda do gráfico exibe os items configurados em 4 linhas, bem como os valores mínimo, máximo e médio dos conjuntos de dados.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "svggraph",
+                        "name": "Graph",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 0,
+                                "name": "ds.0.dataset_type",
+                                "value": 0
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.0",
+                                "value": 23264
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.0",
+                                "value": "FF0000"
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.1",
+                                "value": 23269
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.1",
+                                "value": "BF00FF"
+                            },
+                            {
+                                "type": 4,
+                                "name": "ds.0.itemids.2",
+                                "value": 23257
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.0.color.2",
+                                "value": "0040FF"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.width",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.transparency",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.0.fill",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.hosts.0",
+                                "value": "Zabbix server"
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.items.0",
+                                "value": "*: Number of processed *values per second"
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.color",
+                                "value": "000000"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.transparency",
+                                "value": 0
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.fill",
+                                "value": 0
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.axisy",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.aggregate_function",
+                                "value": 3
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.aggregate_interval",
+                                "value": "1m"
+                            },
+                            {
+                                "type": 0,
+                                "name": "ds.1.aggregate_grouping",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "ds.1.data_set_label",
+                                "value": "Number of processed values per second"
+                            },
+                            {
+                                "type": 0,
+                                "name": "graph_time",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "time_period.from",
+                                "value": "now-3h"
+                            },
+                            {
+                                "type": 1,
+                                "name": "time_period.to",
+                                "value": "now"
+                            },
+                            {
+                                "type": 0,
+                                "name": "legend_statistic",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "legend_lines",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "show_problems",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "reference",
+                                "value": "YZABC"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3c27dd53" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <target>### Veja também
+
+-   [Campo do widget do dashboard](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

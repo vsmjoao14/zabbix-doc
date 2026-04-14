@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/iconmap/get.md">
+    <body>
+      <trans-unit id="8e76cf8c" xml:space="preserve">
+        <source># iconmap.get</source>
+        <target># iconmap.get</target>
+      </trans-unit>
+      <trans-unit id="04265e54" xml:space="preserve">
+        <source>### Description
+
+`integer/array iconmap.get(object parameters)`
+
+The method allows to retrieve icon maps according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array iconmap.get(object parameters)`
+
+O método permite recuperar mapas de ícones de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="efcde208" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|iconmapids|ID/array|Return only icon maps with the given IDs.|
+|sysmapids|ID/array|Return only icon maps that are used in the given maps.|
+|selectMappings|query|Return a [`mappings`](/manual/api/reference/iconmap/object#icon-mapping) property with the icon mappings used.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `iconmapid`, `name`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|iconmapids|ID/array|Retornar apenas mapas de ícones com os IDs fornecidos.|
+|sysmapids|ID/array|Retornar apenas mapas de ícones que são usados nos mapas fornecidos.|
+|selectMappings|query|Retornar uma propriedade [`mappings`](/manual/api/reference/iconmap/object#icon-mapping) com os mapeamentos de ícones usados.|
+|sortfield|string/array|Ordenar o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `iconmapid`, `name`.|
+|countOutput|boolean|Estes parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="016ff9fc" xml:space="preserve">
+        <source>#### Retrieve an icon map
+
+Retrieve all data about icon map "3".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.get",
+    "params": {
+        "iconmapids": "3",
+        "output": "extend",
+        "selectMappings": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "mappings": [
+                {
+                    "iconmappingid": "3",
+                    "iconmapid": "3",
+                    "iconid": "6",
+                    "inventory_link": "1",
+                    "expression": "server",
+                    "sortorder": "0"
+                },
+                {
+                    "iconmappingid": "4",
+                    "iconmapid": "3",
+                    "iconid": "10",
+                    "inventory_link": "1",
+                    "expression": "switch",
+                    "sortorder": "1"
+                }
+            ],
+            "iconmapid": "3",
+            "name": "Host type icons",
+            "default_iconid": "2"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperar um mapa de ícones
+
+Recupere todos os dados sobre o mapa de ícones "3".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.get",
+    "params": {
+        "iconmapids": "3",
+        "output": "extend",
+        "selectMappings": "extend"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "mappings": [
+                {
+                    "iconmappingid": "3",
+                    "iconmapid": "3",
+                    "iconid": "6",
+                    "inventory_link": "1",
+                    "expression": "server",
+                    "sortorder": "0"
+                },
+                {
+                    "iconmappingid": "4",
+                    "iconmapid": "3",
+                    "iconid": "10",
+                    "inventory_link": "1",
+                    "expression": "switch",
+                    "sortorder": "1"
+                }
+            ],
+            "iconmapid": "3",
+            "name": "Host type icons",
+            "default_iconid": "2"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8df05cf6" xml:space="preserve">
+        <source>### See also
+
+-   [Icon mapping](object#icon-mapping)</source>
+        <target>### Veja também
+
+-   [Mapeamento de ícones](object#icon-mapping)</target>
+      </trans-unit>
+      <trans-unit id="2420d0f0" xml:space="preserve">
+        <source>### Source
+
+CIconMap::get() in *ui/include/classes/api/services/CIconMap.php*.</source>
+        <target>### Fonte
+
+CIconMap::get() em *ui/include/classes/api/services/CIconMap.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

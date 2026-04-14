@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/queue.md">
+    <body>
+      <trans-unit id="c981b8ac" xml:space="preserve">
+        <source># 9 Queue</source>
+        <target># 9 Fila</target>
+      </trans-unit>
+      <trans-unit id="bf7ec8ec" xml:space="preserve">
+        <source>#### Overview
+
+The queue displays items that are waiting for a refresh. The queue is
+just a **logical** representation of data. There is no IPC queue or any
+other queue mechanism in Zabbix.
+
+Items monitored by proxies are also included in the queue - they will be
+counted as queued for the proxy history data update period.
+
+Only items with scheduled refresh times are displayed in the queue. This
+means that the following item types are excluded from the queue:
+
+-   log, logrt and event log active Zabbix agent items
+-   SNMP trap items
+-   trapper items
+-   web monitoring items
+-   dependent items
+
+Statistics shown by the queue is a good indicator of the performance of
+Zabbix server.
+
+The queue is retrieved directly from Zabbix server using JSON protocol.
+The information is available only if Zabbix server is running.
+
+:::noteimportant
+Items are not counted in the queue if the item interface becomes unavailable due to connection problems or agent not working properly.
+:::</source>
+        <target>#### Visão geral
+
+A fila exibe os items que estão aguardando atualização. A fila é apenas uma representação **lógica** dos dados. Não existe uma fila IPC ou qualquer outro mecanismo de fila no Zabbix.
+
+Items monitorados por proxies também são incluídos na fila - eles serão contados como em fila durante o período de atualização dos dados históricos do proxy.
+
+Apenas items com tempos de atualização agendados são exibidos na fila. Isso significa que os seguintes tipos de items são excluídos da fila:
+
+-   items ativos de log, logrt e event log do agent Zabbix
+-   items SNMP trap
+-   items trapper
+-   items de monitoramento web
+-   items dependentes
+
+As estatísticas mostradas pela fila são um bom indicador do desempenho do Zabbix server.
+
+A fila é recuperada diretamente do Zabbix server usando o protocolo JSON. A informação está disponível apenas se o Zabbix server estiver em execução.
+
+:::noteimportant
+Os items não são contados na fila se a interface do item se tornar indisponível devido a problemas de conexão ou ao agent não estar funcionando corretamente.
+:::</target>
+      </trans-unit>
+      <trans-unit id="f73c67a5" xml:space="preserve">
+        <source>#### Reading the queue
+
+To read the queue, go to *Administration &gt; Queue &gt; Queue overview*.
+
+![](../../../../assets/en/manual/config/items/queue.png){width="600"}
+
+The picture here is generally "ok" so we may assume that the server is
+doing fine.
+
+The queue shows some items waiting up to 30 seconds. It would be great
+to know what items these are.
+
+To do just that, select *Queue details* in the title dropdown. Now you
+can see a list of those delayed items.
+
+![](../../../../assets/en/manual/config/items/queue_details.png){width="600"}
+
+With these details provided it may be possible to find out why these
+items might be delayed.
+
+With one or two delayed items there perhaps is no cause for alarm. They
+might get updated in a second. However, if you see a bunch of items
+getting delayed for too long, there might be a more serious problem.
+
+**See also:** Aligning time zones when using [scheduling intervals](/manual/config/items/item/custom_intervals#aligning-time-zones-for-proxies-and-agent).
+
+![](../../../../assets/en/manual/config/items/queue_b.png){width="600"}</source>
+        <target>#### Lendo a fila
+
+Para ler a fila, vá para *Administração &gt; Fila &gt; Visão geral da fila*.
+
+![](../../../../assets/en/manual/config/items/queue.png){width="600"}
+
+A imagem aqui está geralmente "ok", então podemos supor que o server está indo bem.
+
+A fila mostra alguns items esperando até 30 segundos. Seria ótimo saber quais items são esses.
+
+Para fazer isso, selecione *Detalhes da fila* no menu suspenso do título. Agora você pode ver uma lista desses items atrasados.
+
+![](../../../../assets/en/manual/config/items/queue_details.png){width="600"}
+
+Com esses detalhes fornecidos, pode ser possível descobrir por que esses items podem estar atrasados.
+
+Com um ou dois items atrasados, talvez não haja motivo para alarme. Eles podem ser atualizados em um segundo. No entanto, se você vir vários items sendo atrasados por muito tempo, pode haver um problema mais sério.
+
+**Veja também:** Alinhando fusos horários ao usar [intervalos de agendamento](/manual/config/items/item/custom_intervals#aligning-time-zones-for-proxies-and-agent).
+
+![](../../../../assets/en/manual/config/items/queue_b.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="1e93992f" xml:space="preserve">
+        <source>#### Queue item
+
+A special internal item **zabbix\[queue,&lt;from&gt;,&lt;to&gt;\]** can
+be used to monitor the health of the queue in Zabbix. It will return the
+number of items delayed by the set amount of time. For more information
+see [Internal items](/manual/config/items/itemtypes/internal).</source>
+        <target>#### Item da fila
+
+Existe um item especial de uso interno ao Zabbix que responde pela chave
+**zabbix\[queue,&lt;from&gt;,&lt;to&gt;\]** e pode ser utilizado para
+monitorar a saúde da fila do Zabbix. Ele irá retornar a quantidade de
+itens em atraso em um determinado tempo. Para maiores detalhes favor
+consultar o manual de [itens
+internos](/pt/manual/config/items/itemtypes/internal).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

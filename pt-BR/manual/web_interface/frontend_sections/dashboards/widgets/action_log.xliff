@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/action_log.md">
+    <body>
+      <trans-unit id="38b63d3a" xml:space="preserve">
+        <source># 1 Action log</source>
+        <target># 1 Log de ações</target>
+      </trans-unit>
+      <trans-unit id="b37edab5" xml:space="preserve">
+        <source>#### Overview
+
+In the action log widget, you can display details of action operations (notifications, remote commands).
+It replicates information from *Reports → [Action log](/manual/web_interface/frontend_sections/reports/action_log)*.
+
+Up to 1000 records can be displayed (100 before Zabbix 7.0.6).</source>
+        <target>#### Visão geral
+
+No widget de log de ação, você pode exibir detalhes das operações de ação (notificações, comandos remotos).
+Ele replica informações de *Relatórios → [Log de ação](/manual/web_interface/frontend_sections/reports/action_log)*.
+
+Até 1000 registros podem ser exibidos (100 antes do Zabbix 7.0.6).</target>
+      </trans-unit>
+      <trans-unit id="95422d28" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Action log* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/action_log.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Recipients*|Filter entries by recipients. This field is auto-complete, so starting to type the name of a recipient will offer a dropdown of matching recipients. If no recipients are selected, details of action operations for all recipients will be displayed.|
+|*Actions*|Filter entries by actions. This field is auto-complete, so starting to type the name of an action will offer a dropdown of matching actions. If no actions are selected, details of action operations for all actions will be displayed.|
+|*Media types*|Filter entries by media types. This field is auto-complete, so starting to type the name of a media type will offer a dropdown of matching media types. If no media types are selected, details of action operations for all media types will be displayed.|
+|*Status*|Mark the checkbox to filter entries by the respective status:&lt;br&gt;**In progress** - action operations that are in progress are displayed;&lt;br&gt;**Sent/Executed** - action operations that have sent a notification or have been executed are displayed;&lt;br&gt;**Failed** - action operations that have failed are displayed.|
+|*Search string*|Filter entries by the content of the message/remote command. If you enter a string here, only those action operations whose message/remote command contains the entered string will be displayed. Macros are not resolved.|
+|*Time period*|Filter entries by time period. Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*Sort entries by*|Sort entries by:&lt;br&gt;**Time** (descending or ascending);&lt;br&gt;**Type** (descending or ascending);&lt;br&gt;**Status** (descending or ascending);&lt;br&gt;**Recipient** (descending or ascending).|
+|*Show lines*|Set how many action log lines will be displayed in the widget.|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Action log* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/action_log.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Destinatários*|Filtra as entradas por destinatários. Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um destinatário, será exibida uma lista suspensa de destinatários correspondentes. Se nenhum destinatário for selecionado, os detalhes das operações de ação para todos os destinatários serão exibidos.|
+|*Ações*|Filtra as entradas por ações. Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de uma ação, será exibida uma lista suspensa de ações correspondentes. Se nenhuma ação for selecionada, os detalhes das operações de ação para todas as ações serão exibidos.|
+|*Tipos de mídia*|Filtra as entradas por tipos de mídia. Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um tipo de mídia, será exibida uma lista suspensa de tipos de mídia correspondentes. Se nenhum tipo de mídia for selecionado, os detalhes das operações de ação para todos os tipos de mídia serão exibidos.|
+|*Status*|Marque a caixa de seleção para filtrar as entradas pelo respectivo status:&lt;br&gt;**Em andamento** - são exibidas as operações de ação que estão em andamento;&lt;br&gt;**Enviado/Executado** - são exibidas as operações de ação que enviaram uma notificação ou foram executadas;&lt;br&gt;**Falhou** - são exibidas as operações de ação que falharam.|
+|*String de pesquisa*|Filtra as entradas pelo conteúdo da mensagem/comando remoto. Se você inserir uma string aqui, somente as operações de ação cuja mensagem/comando remoto contenha a string inserida serão exibidas. Macros não são resolvidas.|
+|*Período de tempo*|Filtra as entradas por período de tempo. Selecione a [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para o período de tempo:&lt;br&gt;**Dashboard** - define o seletor *Período de tempo* como fonte de dados;&lt;br&gt;**Widget** - define um widget compatível especificado no parâmetro *Widget* como fonte de dados;&lt;br&gt;**Personalizado** - define o período de tempo especificado nos parâmetros *De* e *Até* como fonte de dados; se definido, um ícone de relógio será exibido no canto superior direito do widget, indicando o tempo definido ao passar o mouse.|
+|*Widget*|Digite ou selecione um widget compatível como fonte de dados para o período de tempo.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Widget".|
+|*De*|Digite ou selecione o início do período de tempo.&lt;br&gt;A [sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Até*|Digite ou selecione o final do período de tempo.&lt;br&gt;A [sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Ordenar entradas por*|Ordena as entradas por:&lt;br&gt;**Hora** (decrescente ou crescente);&lt;br&gt;**Tipo** (decrescente ou crescente);&lt;br&gt;**Status** (decrescente ou crescente);&lt;br&gt;**Destinatário** (decrescente ou crescente).|
+|*Exibir linhas*|Define quantas linhas do log de ações serão exibidas no widget.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

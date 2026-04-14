@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/widgets.md">
+    <body>
+      <trans-unit id="7d26eea5" xml:space="preserve">
+        <source># Widgets
+
+Widgets are Zabbix frontend modules used for the dashboards.
+Unless otherwise noted, all module guidelines are also applicable to widgets.
+
+However, a widget is notably different from a module. To build a widget:
+
+- specify the type "widget" in the [manifest.json file](/devel/modules/file_structure/manifest) ("type": "widget");
+- include at least two views: one for the [widget presentation mode](/devel/modules/widgets/presentation#widget-view) and one for the [widget configuration mode](/devel/modules/widgets/configuration#widget-configuration-view) (example.widget.view.php and example.widget.edit.php);
+- and a [controller](/devel/modules/widgets/presentation#widget-actions) for widget presentation (WidgetView.php);
+- use and extend default [widget classes](/devel/modules/widgets/configuration).</source>
+        <target># Widgets
+
+Os widgets são módulos de front-end do Zabbix usados para os painéis.
+Salvo indicação em contrário, todas as diretrizes do módulo também se aplicam aos widgets.
+
+Entretanto, um widget é notavelmente diferente de um módulo. Para criar um widget:
+
+- especifique o tipo "widget" no [arquivo manifest.json] (/devel/modules/file_structure/manifest) ("type": "widget");
+- inclua pelo menos duas exibições: uma para o [modo de apresentação do widget](/devel/modules/widgets/presentation#widget-view) e uma para o [modo de configuração do widget](/devel/modules/widgets/configuration#widget-configuration-view) (example.widget.view.php e example.widget.edit.php);
+- e um [controlador](/devel/modules/widgets/presentation#widget-actions) para apresentação do widget (WidgetView.php);
+- usar e estender [classes de widget] padrão (/devel/modules/widgets/configuration).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/macros.md">
+    <body>
+      <trans-unit id="03ce9d2a" xml:space="preserve">
+        <source># 11 Macros</source>
+        <target># 11 Macros</target>
+      </trans-unit>
+      <trans-unit id="4c81df7a" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix supports a number of built-in macros which may be used in various
+situations. These macros are variables, identified by a specific syntax:
+
+    {MACRO} 
+
+Macros resolve to a specific value depending on the context.
+
+Effective use of macros allows to save time and make Zabbix
+configuration more transparent.
+
+In one of typical uses, a macro may be used in a template. Thus a
+trigger on a template may be named "Processor load is too high on
+{HOST.NAME}". When the template is applied to the host, such as Zabbix
+server, the name will resolve to "Processor load is too high on Zabbix
+server" when the trigger is displayed in the Monitoring section.
+
+Macros may be used in item key parameters. A macro may be used for only
+a part of the parameter, for example
+`item.key[server_{HOST.HOST}_local]`. Double-quoting the parameter is
+not necessary as Zabbix will take care of any ambiguous special symbols,
+if present in the resolved macro.
+
+There are other types of macros in Zabbix.
+
+Zabbix supports the following macros:
+
+-   `{MACRO}` - built-in macro (see [full list](/manual/appendix/macros/supported_by_location))
+-   `{&lt;macro&gt;.&lt;func&gt;(&lt;params&gt;)}` - macro [functions](/manual/config/macros/macro_functions)
+-   `{$MACRO}` - [user-defined macro](/manual/config/macros/user_macros), optionally [with context](/manual/config/macros/user_macros_context)
+-   `{#MACRO}` - macro for [low-level discovery](/manual/config/macros/lld_macros)
+-   `{?EXPRESSION}` - [expression macro](/manual/config/macros/expression_macros)</source>
+        <target>#### Visão geral
+
+O Zabbix suporta vários macros internos que podem ser usados em várias situações. Esses macros são variáveis, identificadas por uma sintaxe específica:
+
+    {MACRO} 
+
+Os macros são resolvidos para um valor específico dependendo do contexto.
+
+O uso eficaz de macros permite economizar tempo e tornar a configuração do Zabbix mais transparente.
+
+Em um dos usos típicos, um macro pode ser usado em um template. Assim, um trigger em um template pode ser nomeado como "Processor load is too high on {HOST.NAME}". Quando o template é aplicado ao host, como o Zabbix server, o nome será resolvido para "Processor load is too high on Zabbix server" quando o trigger for exibido na seção Monitoramento.
+
+Macros podem ser usados nos parâmetros da chave do item. Um macro pode ser usado apenas para uma parte do parâmetro, por exemplo, `item.key[server_{HOST.HOST}_local]`. Não é necessário colocar o parâmetro entre aspas duplas, pois o Zabbix cuidará de quaisquer símbolos especiais ambíguos, se presentes no macro resolvido.
+
+Existem outros tipos de macros no Zabbix.
+
+O Zabbix suporta os seguintes macros:
+
+-   `{MACRO}` - macro interno (veja a [lista completa](/manual/appendix/macros/supported_by_location))
+-   `{&lt;macro&gt;.&lt;func&gt;(&lt;params&gt;)}` - [funções de macro](/manual/config/macros/macro_functions)
+-   `{$MACRO}` - [macro definido pelo usuário](/manual/config/macros/user_macros), opcionalmente [com contexto](/manual/config/macros/user_macros_context)
+-   `{#MACRO}` - macro para [descoberta de baixo nível](/manual/config/macros/lld_macros)
+-   `{?EXPRESSION}` - [macro de expressão](/manual/config/macros/expression_macros)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

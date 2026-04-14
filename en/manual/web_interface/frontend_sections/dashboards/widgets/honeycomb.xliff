@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md">
+    <body>
+      <trans-unit id="118a3e1f" xml:space="preserve">
+        <source># 12 Honeycomb</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d207f6a0" xml:space="preserve">
+        <source>#### Overview
+
+The honeycomb widget offers a dynamic overview of the monitored network infrastructure and resources, where host groups, such as virtual machines and network devices, along with their respective items, are visually represented as interactive hexagonal cells.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb.png){width="450"}
+
+The widget can be visually fine-tuned using the [advanced configuration](#advanced-configuration) options to create a wide variety of visual styles.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb_styles.png){width="450"}
+
+On mouseover, the focused honeycomb cell enlarges for improved visibility.
+Clicking a cell highlights its border until another cell is selected.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb_mouseover.png){width="450"}
+
+The number of displayed honeycomb cells is constrained by the widget's size and the minimum cell size (32 pixels).
+If all cells cannot fit within the widget, an ellipsis is shown as the final cell.
+
+The widget can be resized to fit more cells.
+On resize, the honeycomb cell size and positioning are dynamically adjusted.
+Each row in the honeycomb will maintain an equal cell count, except for the last row if the total cell count is not divisible by the row's cell count.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="252a1a1b" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Honeycomb* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb_configuration.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;Selecting a parent host group implicitly selects all nested host groups; if no host groups are selected, the widget will display all host groups containing hosts with items matching the selected *Item pattern* (see below).&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Select hosts.&lt;br&gt;Alternatively, select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;If no hosts are selected, the widget will display all hosts with items matching the selected *Item pattern* (see below).&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Host tags*|Specify tags to limit the number of hosts displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set.&lt;br&gt;Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Item patterns*|Enter item patterns or select existing items as item patterns. Data of items that match the entered or selected patterns will be displayed on the honeycomb. The *Item patterns* parameter is mandatory.&lt;br&gt;&lt;br&gt;Wildcard patterns may be used for selection (for example, `*` will return items that match zero or more characters; `Zabbix*` will return items that start with "Zabbix").&lt;br&gt;To specify a wildcard pattern, enter the string manually and press *Enter*. When you start typing, a dropdown list will show matching items limited to those belonging to selected *Hosts* or hosts within selected *Host groups*, if any. The wildcard symbol is always interpreted, therefore, it is not possible to add, for example, an item named *item\** individually, if there are other matching items (e.g., item2, item3).&lt;br&gt;&lt;br&gt;When configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards), this parameter allows selecting only [items configured on the template](/manual/config/templates/template#adding-items-triggers-graphs).|
+|*Item tags*|Specify tags to limit the number of items displayed in the widget. For more information, see *Host tags* above.|
+|*Show hosts in maintenance*|Mark this checkbox to display hosts in maintenance (in this case, maintenance icon will be shown next to the host name).&lt;br&gt;This parameter is labeled *Show data in maintenance* when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Show*|Mark this checkbox to display the respective honeycomb cell element - primary label, secondary label.&lt;br&gt;At least one element must be selected.|
+|*Advanced configuration*|Click the *Advanced configuration* label to display [advanced configuration](#advanced-configuration) options.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0c7729e9" xml:space="preserve">
+        <source>##### Advanced configuration
+
+Advanced configuration options are available in the collapsible *Advanced configuration* section and only for elements selected in the *Show* field (see above) and the background color or thresholds for honeycomb cells.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb_advanced_configuration.png){width="600"}
+
+|   |   |
+|--|--------|
+|***Primary/Secondary label***|&lt;|
+|*Type*|Select the label type:&lt;br&gt;**Text** - the label will display the text specified in the *Text* parameter;&lt;br&gt;**Value** - the label will display the item value with decimal places as specified in the *Decimal places* parameter.|
+|*Text*|Enter the label text. This text may override the default item name.&lt;br&gt;Multiline text is supported. A combination of text and [supported macros](/manual/appendix/macros/supported_by_location) is possible.&lt;br&gt;{HOST.\*}, {ITEM.\*}, {INVENTORY.\*}, and [user macros](/manual/appendix/macros/supported_by_location_user#other-locations) are supported.&lt;br&gt;Honeycomb cells are ordered alphabetically by host name, and, within each host, by item name.&lt;br&gt;This parameter is available if *Type* is set to "Text".|
+|*Decimal places*|Enter the number of decimal places to display with the value.&lt;br&gt;This parameter is available if *Type* is set to "Value", and affects only items that return [numeric (float)](/manual/config/items/item#configuration) data.|
+|*Size*|Select the label size:&lt;br&gt;**Auto** - use automatically adjusted label size;&lt;br&gt;**Custom** - enter a custom label size (in percent, relative to the honeycomb cell size).&lt;br&gt;Note that labels that do not fit the honeycomb cell size are truncated.|
+|*Bold*|Mark the checkbox to display item units in bold.|
+|*Color*|Select the item units color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. To return to the default color, click the *Use default* button in the color picker.|
+|***Units***|&lt;|
+|*Units*|Mark the checkbox to display units with the item value.&lt;br&gt;If you enter a unit name, it will override the units set in the [item configuration](/manual/config/items/item#configuration).&lt;br&gt;This parameter is available if *Type* is set to "Text".|
+|*Position*|Select the position of the item units (before or after the item value).&lt;br&gt;This parameter is ignored for the following [time-related units](/manual/config/items/item#configuration): unixtime, uptime, s.&lt;br&gt;This parameter is available if *Type* is set to "Text".|
+|***Background color***|&lt;|
+|*Background color*|Select the honeycomb cells background color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. To return to the default color, click the *Use default* button in the color picker.|
+|***Thresholds***|&lt;|
+|*Color interpolation*|Mark the checkbox to enable smooth transitioning between threshold colors for honeycomb cells.&lt;br&gt;This parameter is available if two or more thresholds are set.|
+|*Threshold*|Click *Add* to add a threshold, select a threshold color from the color picker, and specify a numeric value.&lt;br&gt;The thresholds list will be sorted in ascending order when saved.&lt;br&gt;Note that the colors configured as thresholds will be displayed correctly only for numeric items.&lt;br&gt;[Suffixes](/manual/appendix/suffixes) (for example, "1d", "2w", "4K", "8G") are supported. [Value mappings](/manual/config/items/mapping) are supported.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cfae3e46" xml:space="preserve">
+        <source>
+The information displayed by the honeycomb widget can be downloaded as a *.png* image using the [widget menu](/manual/web_interface/frontend_sections/dashboards#widget_menu):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/honeycomb_download.png){width="600"}
+
+A screenshot of the widget will be saved to the *Downloads* folder.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/honeycomb.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

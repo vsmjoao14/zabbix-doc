@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/authentication/update.md">
+    <body>
+      <trans-unit id="35521717" xml:space="preserve">
+        <source># authentication.update</source>
+        <target># authentication.update</target>
+      </trans-unit>
+      <trans-unit id="4244aae4" xml:space="preserve">
+        <source>### Description
+
+`object authentication.update(object authentication)`
+
+This method allows to update existing authentication settings.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object authentication.update(object authentication)`
+Este método permite atualizar as configurações de autenticação existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Ver
+[User roles](/manual/web_interface/frontend_sections/users/user_roles) para maiores informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6894664c" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` [Authentication properties](object#authentication) to be updated.</source>
+        <target>### Parâmetros
+
+`(object)` [Authentication properties](object#authentication) a serem atualizados.</target>
+      </trans-unit>
+      <trans-unit id="440363c6" xml:space="preserve">
+        <source>### Return values
+
+`(array)` Returns an array with the names of updated parameters.</source>
+        <target>### Valores de retorno
+
+`(array)` Retorna o array com os nomes dos parâmetros atualizados.</target>
+      </trans-unit>
+      <trans-unit id="f95d3166" xml:space="preserve">
+        <source>### Examples
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "authentication.update",
+    "params": {
+        "http_auth_enabled": 1,
+        "http_case_sensitive": 0,
+        "http_login_form": 1
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        "http_auth_enabled",
+        "http_case_sensitive",
+        "http_login_form"
+    ],
+    "id": 1
+}
+```</source>
+        <target>### Exemplos
+
+[Request](/manual/api#performing-requests):
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "authentication.update",
+    "params": {
+        "http_auth_enabled": 1,
+        "http_case_sensitive": 0,
+        "http_login_form": 1
+    },
+    "auth": "038e1d7b1735c6a5436ee9eae095879e",
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        "http_auth_enabled",
+        "http_case_sensitive",
+        "http_login_form"
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8e7357d5" xml:space="preserve">
+        <source>### Source
+
+CAuthentication::update() in *ui/include/classes/api/services/CAuthentication.php*.</source>
+        <target>### Fonte
+
+CAuthentication::update() em *ui/include/classes/api/services/CAuthentication.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/best_practices/security.md">
+    <body>
+      <trans-unit id="7ef4b2b9" xml:space="preserve">
+        <source># 1 Security best practices</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b9719f19" xml:space="preserve">
+        <source>#### Overview
+
+This section contains best practices for setting up Zabbix in a secure way.
+
+The practices in this section are not required for the functioning of Zabbix but are recommended for better system security.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="40e70f9e" xml:space="preserve">
+        <source>#### UTF-8 encoding
+
+UTF-8 is the only encoding supported by Zabbix.
+It is known to work without any security flaws.
+Users should be aware that there are known security issues if using some of the other encodings.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="62eeb2ec" xml:space="preserve">
+        <source>#### Windows installer paths
+
+When using Windows installers, it is recommended to use the default paths provided by the installer.
+Using custom paths without proper permissions could compromise the security of the installation.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="be700c90" xml:space="preserve">
+        <source>#### Macros in user-defined global scripts
+
+To enhance security, it is recommended to use [macro functions](/manual/config/macros/macro_functions) instead of plain macros in user-defined global [scripts](/manual/web_interface/frontend_sections/alerts/scripts), as macros are not automatically escaped.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ba0d4036" xml:space="preserve">
+        <source>#### Zabbix Security Advisories and CVE database
+
+See [*Zabbix Security Advisories and CVE database*](https://www.zabbix.com/security_advisories).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="templates" xml:space="preserve">
+        <source>#### HTML email templates
+
+When creating or editing [message templates](/manual/config/notifications/media#message-templates) used for HTML emails, always wrap every macro with the `htmlencode()` macro function.
+For example: 
+
+```default
+&lt;b&gt;Problem started&lt;/b&gt; at {{EVENT.TIME}.htmlencode()} on {{EVENT.DATE}.htmlencode()}&lt;br&gt;&lt;b&gt;Problem name:&lt;/b&gt;
+{{EVENT.NAME}.htmlencode()}&lt;br&gt;&lt;b&gt;Host:&lt;/b&gt; {{HOST.NAME}.htmlencode()}
+&lt;br&gt;&lt;b&gt;Severity:&lt;/b&gt;
+{{EVENT.SEVERITY}.htmlencode()}&lt;br&gt;&lt;b&gt;Operational
+data:&lt;/b&gt; {{EVENT.OPDATA}.htmlencode()}&lt;br&gt;&lt;b&gt;Original problem ID:&lt;/b&gt; {{EVENT.ID}.htmlencode()}&lt;br&gt;{{TRIGGER.URL}.htmlencode()}
+```
+
+Using `htmlencode()` ensures that any HTML characters in macro values are escaped and prevents injection of HTML into notifications (for example, an attacker inserting a malicious/phishing link into a notification).
+
+Note: the default HTML email messages provided by Zabbix already apply `htmlencode()` to macros.
+This guidance applies when editing existing templates or creating new ones — verify that macros are encoded before using a template to send HTML email.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

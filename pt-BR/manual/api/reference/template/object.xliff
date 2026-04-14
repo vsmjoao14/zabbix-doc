@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/template/object.md">
+    <body>
+      <trans-unit id="ac6966b9" xml:space="preserve">
+        <source># Template object
+
+The following objects are directly related to the `template` API.</source>
+        <target># Objeto template
+
+Os seguintes objetos estão diretamente relacionados à API `template`.</target>
+      </trans-unit>
+      <trans-unit id="ccfaad06" xml:space="preserve">
+        <source>### Template
+
+The template object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|templateid|ID|ID of the template.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|host|string|Technical name of the template.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the template.|
+|name|string|Visible name of the template.&lt;br&gt;&lt;br&gt;Default: `host` property value.|
+|uuid|string|Universal unique identifier, used for linking imported templates to already existing ones. Auto-generated, if not given.|
+|vendor_name|string|Template vendor name.&lt;br&gt;&lt;br&gt;For create operations, both `vendor_name` and `vendor_version` should be either set or left empty. For update operations, `vendor_version` can be left empty if it has a value in the database.|
+|vendor_version|string|Template vendor version.&lt;br&gt;&lt;br&gt;For create operations, both `vendor_name` and `vendor_version` should be either set or left empty. For update operations, `vendor_name` can be left empty if it has a value in the database.|</source>
+        <target>### Template
+
+O objeto template possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|templateid|ID|ID do template.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|host|string|Nome técnico do template.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|description|text|Descrição do template.|
+|name|string|Nome visível do template.&lt;br&gt;&lt;br&gt;Padrão: valor da propriedade `host`.|
+|uuid|string|Identificador universal único, usado para vincular templates importados aos já existentes. Gerado automaticamente, se não for fornecido.|
+|vendor_name|string|Nome do fornecedor do template.&lt;br&gt;&lt;br&gt;Para operações de criação, tanto `vendor_name` quanto `vendor_version` devem ser definidos ou deixados em branco. Para operações de atualização, `vendor_version` pode ser deixado em branco se houver um valor no banco de dados.|
+|vendor_version|string|Versão do fornecedor do template.&lt;br&gt;&lt;br&gt;Para operações de criação, tanto `vendor_name` quanto `vendor_version` devem ser definidos ou deixados em branco. Para operações de atualização, `vendor_name` pode ser deixado em branco se houver um valor no banco de dados.|</target>
+      </trans-unit>
+      <trans-unit id="2248aef2" xml:space="preserve">
+        <source>### Template tag
+
+The template tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Template tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Template tag value.|</source>
+        <target>### Tag de template
+
+O objeto de tag de template possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag do template.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag do template.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/installation/upgrade_notes_7013.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># 24 Upgrade notes for 7.0.13</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fdf1e4ea" xml:space="preserve">
+        <source>#### Secret macro resolution
+
+[Secret user macro](/manual/config/macros/secret_macros) values will now remain masked in [locations](/manual/config/macros/secret_macros#unmasked-locations) that support secret macro resolution if they are referenced indirectly.
+For example, {ITEM.KEY}, {ITEM.KEY&lt;1-9&gt;}, {LLDRULE.KEY} built-in macros used in media types (Script or Webhook parameters) will resolve to item keys containing masked secret macros, such as `net.tcp.port[******,******]` instead of `net.tcp.port[192.0.2.0,80]`.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e6a5ac09" xml:space="preserve">
+        <source>#### Interface availability calculation
+
+Host interface availability overall status calculation is now only affected by Zabbix agent, IPMI agent, JMX agent, or SNMP agent items. Other item types using interface like simple checks can't change the interface status so they are now excluded from the overall status calculation.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

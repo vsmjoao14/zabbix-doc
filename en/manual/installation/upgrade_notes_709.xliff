@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/installation/upgrade_notes_709.md">
+    <body>
+      <trans-unit id="9fdcf924" xml:space="preserve">
+        <source># 20 Upgrade notes for 7.0.9</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_709.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9ab0f4a6" xml:space="preserve">
+        <source>
+## Breaking changes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_709.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ac0a266c" xml:space="preserve">
+        <source>
+#### Java 11 required for Java gateway
+
+Zabbix Java gateway now requires Java 11 for runtime (building from source is still possible with Java 8), due to updated minimum logback library versions:
+
+|Library|New minimum version|Old minimum version|
+|------|--|--|
+|[logback-classic](https://mvnrepository.com/artifact/ch.qos.logback/logback-classic)|**1.5.16**|1.2.9|
+|[logback-core](https://mvnrepository.com/artifact/ch.qos.logback/logback-core)|**1.5.16**|1.2.9|
+|[slf4j-api](https://mvnrepository.com/artifact/org.slf4j/slf4j-api)|**2.0.16**|1.7.32|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_709.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

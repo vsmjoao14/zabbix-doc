@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/mediatype/object.md">
+    <body>
+      <trans-unit id="2fbbc9a6" xml:space="preserve">
+        <source># Media type object
+
+The following objects are directly related to the `mediatype` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mediatype/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4630c87a" xml:space="preserve">
+        <source>### Media type
+
+The media type object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mediatypeid|ID|ID of the media type.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the media type.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|type|integer|Transport used by the media type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Email;&lt;br&gt;1 - Script;&lt;br&gt;2 - SMS;&lt;br&gt;4 - Webhook.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|exec\_path|string|Name of the script file (e.g., notification.sh) that is located in the directory specified in the [AlertScriptsPath](/manual/appendix/config/zabbix_server#alertscriptspath) server configuration parameter.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Script"|
+|gsm\_modem|string|Serial device name of the GSM modem.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SMS"|
+|passwd|string|Authentication password.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `smtp_authentication` is set to "Normal password"|
+|provider|integer|Email provider.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Generic SMTP;&lt;br&gt;1 - Gmail;&lt;br&gt;2 - Gmail relay;&lt;br&gt;3 - Office365;&lt;br&gt;4 - Office365 relay.|
+|smtp\_email|string|Email address from which notifications will be sent.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Email"|
+|smtp\_helo|string|SMTP HELO.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|smtp\_server|string|SMTP server.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Email"|
+|smtp\_port|integer|SMTP server port to connect to.&lt;br&gt;&lt;br&gt;Default: 25.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|smtp\_security|integer|SMTP connection security level to use.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* None;&lt;br&gt;1 - STARTTLS;&lt;br&gt;2 - SSL/TLS.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|smtp\_verify\_host|integer|SSL verify host for SMTP.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* No;&lt;br&gt;1 - Yes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `smtp_security` is set to "STARTTLS" or "SSL/TLS"|
+|smtp\_verify\_peer|integer|SSL verify peer for SMTP.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* No;&lt;br&gt;1 - Yes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `smtp_security` is set to "STARTTLS" or "SSL/TLS"|
+|smtp\_authentication|integer|SMTP authentication method to use.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* None;&lt;br&gt;1 - Normal password.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|status|integer|Whether the media type is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Enabled;&lt;br&gt;1 - Disabled.|
+|username|string|User name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `smtp_authentication` is set to "Normal password"|
+|maxsessions|integer|The maximum number of alerts that can be processed in parallel.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "SMS": 1.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "Email", "Script", or "Webhook": 0-100.&lt;br&gt;&lt;br&gt;Default: 1.|
+|maxattempts|integer|The maximum number of attempts to send an alert.&lt;br&gt;&lt;br&gt;Possible values: 1-100.&lt;br&gt;&lt;br&gt;Default: 3.|
+|attempt\_interval|string|The interval between retry attempts.&lt;br&gt;Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Possible values: 0-1h.&lt;br&gt;&lt;br&gt;Default: 10s.|
+|content\_type&lt;br&gt;(deprecated)|integer|This parameter is deprecated, please use `message_format` instead.&lt;br&gt;Message format.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Plain text;&lt;br&gt;1 - *(default)* HTML.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|message\_format|integer|Message format.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Plain text;&lt;br&gt;1 - *(default)* HTML.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Email"|
+|script|text|Webhook script body (JavaScript).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Webhook"|
+|timeout|string|Webhook script timeout.&lt;br&gt;Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Possible values: 1-60s.&lt;br&gt;&lt;br&gt;Default: 30s.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Webhook"|
+|process\_tags|integer|Process JSON property values in Webhook script response as tags. These tags are added to any existing problem tags.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Ignore webhook script response;&lt;br&gt;1 - Process webhook script response as tags.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Webhook"|
+|show\_event\_menu|integer|Include an entry in the [event menu](/manual/web_interface/menu/event_menu) that links to a custom URL. Also adds the `urls` property to the output of [problem.get](/manual/api/reference/problem/get) and [event.get](/manual/api/reference/event/get).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not include event menu entry or `urls` property;&lt;br&gt;1 - Include event menu entry and `urls` property.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Webhook"|
+|event\_menu\_url|string|URL used in the [event menu](/manual/web_interface/menu/event_menu) entry and in the `urls` property returned by [problem.get](/manual/api/reference/problem/get) and [event.get](/manual/api/reference/event/get).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `show_event_menu` is set to "Include event menu entry and `urls` property"|
+|event\_menu\_name|string|Name used for the [event menu](/manual/web_interface/menu/event_menu) entry and in the `urls` property returned by [problem.get](/manual/api/reference/problem/get) and [event.get](/manual/api/reference/event/get).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `show_event_menu` is set to "Include event menu entry and `urls` property"|
+|parameters|array|[Webhook](#webhook-parameters) or [script](#script-parameters) parameters.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Webhook" or "Script"|
+|description|text|Media type description.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mediatype/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="46e1e59a" xml:space="preserve">
+        <source>#### Webhook parameters
+
+Webhook parameters have the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Parameter name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Parameter value, supports macros.&lt;br&gt;Supported macros are described on the [Supported macros](/manual/appendix/macros/supported_by_location) page.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mediatype/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="parameters" xml:space="preserve">
+        <source>#### Script parameters
+
+Script parameters have the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|sortorder|integer|The order in which parameter values will be passed to the script as command-line arguments, starting with 0 as the first one.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Parameter value, supports macros.&lt;br&gt;Supported macros are described on the [Supported macros](/manual/appendix/macros/supported_by_location) page.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mediatype/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9c81491f" xml:space="preserve">
+        <source>### Message template
+
+The message template object defines a template that will be used as a
+default message for action operations to send a notification. It has the
+following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|eventsource|integer|Event source.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Triggers;&lt;br&gt;1 - Discovery;&lt;br&gt;2 - Autoregistration;&lt;br&gt;3 - Internal;&lt;br&gt;4 - Services.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|recovery|integer|Operation mode.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Operations;&lt;br&gt;1 - Recovery operations;&lt;br&gt;2 - Update operations.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|subject|string|Message subject.|
+|message|string|Message text.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/mediatype/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/iconmap/update.md">
+    <body>
+      <trans-unit id="b7611ecd" xml:space="preserve">
+        <source># iconmap.update</source>
+        <target># iconmap.update</target>
+      </trans-unit>
+      <trans-unit id="15ec7450" xml:space="preserve">
+        <source>### Description
+
+`object iconmap.update(object/array iconMaps)`
+
+This method allows to update existing icon maps.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object iconmap.update(object/array iconMaps)`
+
+Este método permite atualizar mapas de ícones existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja
+[Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6f92ef73" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Icon map properties to be updated.
+
+The `iconmapid` property must be defined for each icon map, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+Additionally to the [standard icon map properties](object#icon-map), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mappings|array|[Icon mappings](/manual/api/reference/iconmap/object#icon-mapping) to replace the existing icon mappings.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do mapa de ícones a serem atualizadas.
+
+A propriedade `iconmapid` deve ser definida para cada mapa de ícones, todas as outras
+propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas
+as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do mapa de ícones](object#icon-map), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|mappings|array|[Mapeamentos de ícones](/manual/api/reference/iconmap/object#icon-mapping) para substituir os mapeamentos de ícones existentes.|</target>
+      </trans-unit>
+      <trans-unit id="a1dbbc92" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated icon maps
+under the `iconmapids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos mapas de ícones atualizados
+sob a propriedade `iconmapids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="7013c996" xml:space="preserve">
+        <source>#### Rename icon map
+
+Rename an icon map to "OS icons".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.update",
+    "params": {
+        "iconmapid": "1",
+        "name": "OS icons"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "iconmapids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Renomear mapa de ícones
+
+Renomear um mapa de ícones para "OS icons".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.update",
+    "params": {
+        "iconmapid": "1",
+        "name": "OS icons"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "iconmapids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8df05cf6" xml:space="preserve">
+        <source>### See also
+
+-   [Icon mapping](object#icon-mapping)</source>
+        <target>### Veja também
+
+-   [Mapeamento de ícones](object#icon-mapping)</target>
+      </trans-unit>
+      <trans-unit id="f35a7b0b" xml:space="preserve">
+        <source>### Source
+
+CIconMap::update() in *ui/include/classes/api/services/CIconMap.php*.</source>
+        <target>### Fonte
+
+CIconMap::update() em *ui/include/classes/api/services/CIconMap.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

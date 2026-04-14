@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/installation/upgrade_notes_705.md">
+    <body>
+      <trans-unit id="192929f7" xml:space="preserve">
+        <source># 16 Upgrade notes for 7.0.5</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7d198729" xml:space="preserve">
+        <source>## Breaking changes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ecd28cac" xml:space="preserve">
+        <source>#### Database restore error with PostgreSQL/TimescaleDB after upgrade from 7.0.0-7.0.4
+
+Using [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) to restore a PostgreSQL or TimescaleDB backup created in Zabbix 7.0.0-7.0.4 will result in a missing `base36_decode` function error, causing the restore to fail.
+This error occurs when restoring a backup created with [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+See [known issues](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) for details on fixing this issue manually **before** creating the backup.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.5.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="620dff4b" xml:space="preserve">
+        <source>## Other</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9859ffd9" xml:space="preserve">
+        <source>#### Agent 2 package support for RHEL 6 dropped
+
+Since Zabbix 7.0.5, Zabbix agent 2 packages are no longer available for [RHEL 6](https://repo.zabbix.com/zabbix/6.0/rhel/6/x86_64/) due to Go 1.22 (and newer) being incompatible with GCC 4.4.7 provided by RHEL 6, which results in compilation errors.
+Note, however, that [Zabbix agent packages](/manual/installation/install_from_packages/rhel) are still supported.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cbe7e4be" xml:space="preserve">
+        <source>
+#### Item history widget
+
+Line breaks are now observed when displaying a textual value with line returns in the *[Item history](/manual/web_interface/frontend_sections/dashboards/widgets/item_history)* widget with display option set to "As is". Additionally, no wrapping has been implemented in case of "As is" display with horizontal layout or vertical layout with one column. With vertical layout and more than one column word wrapping is observed.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/installation/upgrade_notes_705.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

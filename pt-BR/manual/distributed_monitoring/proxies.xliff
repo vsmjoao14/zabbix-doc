@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/distributed_monitoring/proxies.md">
+    <body>
+      <trans-unit id="0a2d9a93" xml:space="preserve">
+        <source># 1 Proxies</source>
+        <target># 1 Proxies</target>
+      </trans-unit>
+      <trans-unit id="5a59cd81" xml:space="preserve">
+        <source>### Overview
+
+A Zabbix proxy can collect performance and availability data on behalf
+of the Zabbix server. This way, a proxy can take on itself some of the
+load of collecting data and offload the Zabbix server.
+
+Also, using a proxy is the easiest way of implementing centralized and
+distributed monitoring, when all agents and proxies report to one Zabbix
+server and all data is collected centrally.
+
+A Zabbix proxy can be used to:
+
+-   Monitor remote locations
+-   Monitor locations having unreliable communications
+-   Offload the Zabbix server when monitoring thousands of devices
+-   Simplify the maintenance of distributed monitoring
+
+![](../../../assets/en/manual/proxies/proxy.png){width="600"}
+
+The proxy requires only one TCP connection to the Zabbix server. This
+way it is easier to get around a firewall as you only need to configure
+one firewall rule.
+
+::: noteimportant
+Zabbix proxy must use a separate database.
+Pointing it to the Zabbix server database will break the
+configuration.
+:::
+
+All data collected by the proxy is stored locally before transmitting it
+over to the server. This way no data is lost due to any temporary
+communication problems with the server. The *ProxyLocalBuffer* and
+*ProxyOfflineBuffer* parameters in the [proxy configuration
+file](/manual/appendix/config/zabbix_proxy) control for how long the
+data are kept locally.
+
+::: noteimportant
+It may happen that a proxy, which receives the
+latest configuration changes directly from Zabbix server database, has a
+more up-to-date configuration than Zabbix server whose configuration may
+not be updated as fast due to the value of
+[CacheUpdateFrequency](/manual/appendix/config/zabbix_server). As a
+result, proxy may start gathering data and send them to Zabbix server
+that ignores these data.
+:::
+
+Zabbix proxy is a data collector. It does not calculate triggers,
+process events or send alerts. For an overview of what proxy
+functionality is, review the following table:
+
+|Function|&lt;|Supported by proxy|
+|--------|-|------------------|
+|Items|&lt;|&lt;|
+|&lt;|*Zabbix agent checks*|**Yes**|
+|^|*Zabbix agent checks (active)*|**Yes** ^1^|
+|^|*Simple checks*|**Yes**|
+|^|*Trapper items*|**Yes**|
+|^|*SNMP checks*|**Yes**|
+|^|*SNMP traps*|**Yes**|
+|^|*IPMI checks*|**Yes**|
+|^|*JMX checks*|**Yes**|
+|^|*Log file monitoring*|**Yes**|
+|^|*Internal checks*|**Yes**|
+|^|*SSH checks*|**Yes**|
+|^|*Telnet checks*|**Yes**|
+|^|*External checks*|**Yes**|
+|^|*Dependent items*|**Yes**|
+|^|*Script items*|**Yes**|
+|^|*Browser items*|**Yes**|
+|Built-in web monitoring|&lt;|**Yes**|
+|Item value preprocessing|&lt;|**Yes**|
+|Network discovery|&lt;|**Yes**|
+|Active agent autoregistration|&lt;|**Yes**|
+|Low-level discovery|&lt;|**Yes** ^2^|
+|Remote commands|&lt;|**Yes**|
+|Calculating triggers|&lt;|*No*|
+|Processing events|&lt;|*No*|
+|Event correlation|&lt;|*No*|
+|Sending alerts|&lt;|*No*|
+
+::: noteclassic
+\[1\] To make sure that an agent asks the proxy (and not the
+server) for active checks, the proxy must be listed in the
+**ServerActive** parameter in the agent configuration file.&lt;br&gt;
+\[2\] For LLD, Zabbix proxy only collects and preprocesses 
+the data and then sends it to Zabbix server for further 
+processing.
+:::</source>
+        <target>### Visão geral
+
+Um proxy Zabbix pode coletar dados de desempenho e disponibilidade em nome do Zabbix server. Dessa forma, um proxy pode assumir parte da carga de coleta de dados e aliviar o Zabbix server.
+
+Além disso, usar um proxy é a maneira mais fácil de implementar o monitoramento centralizado e distribuído, quando todos os agents e proxies reportam para um único Zabbix server e todos os dados são coletados centralmente.
+
+Um proxy Zabbix pode ser usado para:
+
+-   Monitorar locais remotos
+-   Monitorar locais com comunicações não confiáveis
+-   Aliviar o Zabbix server ao monitorar milhares de dispositivos
+-   Simplificar a manutenção do monitoramento distribuído
+
+![](../../../assets/en/manual/proxies/proxy.png){width="600"}
+
+O proxy requer apenas uma conexão TCP com o Zabbix server. Dessa forma, é mais fácil contornar um firewall, pois você só precisa configurar uma regra de firewall.
+
+::: noteimportant
+O proxy Zabbix deve usar um banco de dados separado.
+Apontá-lo para o banco de dados do Zabbix server irá quebrar a configuração.
+:::
+
+Todos os dados coletados pelo proxy são armazenados localmente antes de serem transmitidos para o server. Dessa forma, nenhum dado é perdido devido a problemas temporários de comunicação com o server. Os parâmetros *ProxyLocalBuffer* e *ProxyOfflineBuffer* no [arquivo de configuração do proxy](/manual/appendix/config/zabbix_proxy) controlam por quanto tempo os dados são mantidos localmente.
+
+::: noteimportant
+Pode acontecer de um proxy, que recebe as últimas alterações de configuração diretamente do banco de dados do Zabbix server, ter uma configuração mais atualizada do que o Zabbix server, cuja configuração pode não ser atualizada tão rapidamente devido ao valor de [CacheUpdateFrequency](/manual/appendix/config/zabbix_server). Como resultado, o proxy pode começar a coletar dados e enviá-los para o Zabbix server, que ignora esses dados.
+:::
+
+O proxy Zabbix é um coletor de dados. Ele não calcula triggers, processa eventos ou envia alertas. Para uma visão geral da funcionalidade do proxy, consulte a tabela a seguir:
+
+|Função|&lt;|Suportado pelo proxy|
+|--------|-|------------------|
+|Items|&lt;|&lt;|
+|&lt;|*Zabbix agent checks*|**Sim**|
+|^|*Zabbix agent checks (active)*|**Sim** ^1^|
+|^|*Simple checks*|**Sim**|
+|^|*Trapper items*|**Sim**|
+|^|*SNMP checks*|**Sim**|
+|^|*SNMP traps*|**Sim**|
+|^|*IPMI checks*|**Sim**|
+|^|*JMX checks*|**Sim**|
+|^|*Log file monitoring*|**Sim**|
+|^|*Internal checks*|**Sim**|
+|^|*SSH checks*|**Sim**|
+|^|*Telnet checks*|**Sim**|
+|^|*External checks*|**Sim**|
+|^|*Dependent items*|**Sim**|
+|^|*Script items*|**Sim**|
+|^|*Browser items*|**Sim**|
+|Monitoramento web embutido|&lt;|**Sim**|
+|Pré-processamento de valor de item|&lt;|**Sim**|
+|Descoberta de rede|&lt;|**Sim**|
+|Autoregistro de agent ativo|&lt;|**Sim**|
+|Descoberta de baixo nível|&lt;|**Sim** ^2^|
+|Comandos remotos|&lt;|**Sim**|
+|Cálculo de triggers|&lt;|*Não*|
+|Processamento de eventos|&lt;|*Não*|
+|Correlação de eventos|&lt;|*Não*|
+|Envio de alertas|&lt;|*Não*|
+
+::: noteclassic
+\[1\] Para garantir que um agent solicite ao proxy (e não ao server) as verificações ativas, o proxy deve estar listado no parâmetro **ServerActive** no arquivo de configuração do agent.&lt;br&gt;
+\[2\] Para LLD, o proxy Zabbix apenas coleta e pré-processa os dados e, em seguida, os envia para o Zabbix server para processamento adicional.
+:::</target>
+      </trans-unit>
+      <trans-unit id="737fe0c2" xml:space="preserve">
+        <source>##### Protection from overloading
+
+If Zabbix server was down for some time, and proxies have collected a lot of data, 
+and then the server starts, it may get overloaded (history cache usage stays at 95-100% for some time). 
+This overload could result in a performance hit, where checks are processed slower 
+than they should. Protection from this scenario was implemented to avoid problems that arise 
+due to overloading history cache.
+
+When Zabbix server history cache is full the history cache write access is being 
+throttled, stalling server data gathering processes. The most common history cache 
+overload case is after server downtime when proxies are uploading gathered data. To avoid 
+this proxy throttling was added (currently it cannot be disabled).
+
+Zabbix server will stop accepting data from proxies when history cache usage reaches 80%. 
+Instead those proxies will be put on a throttling list. This will continue until the cache usage 
+falls down to 60%. Now server will start accepting data from proxies one by one, defined by the 
+throttling list. This means the first proxy that attempted to upload data during the throttling 
+period will be served first and until it's done the server will not accept data from other proxies.
+
+This throttling mode will continue until either cache usage hits 80% again or falls down to 20% 
+or the throttling list is empty. In the first case the server will stop accepting proxy data again. 
+In the other two cases the server will start working normally, accepting data from all proxies.
+
+The above information can be illustrated in the following table:
+
+|History write &lt;br&gt;cache usage|Zabbix server mode|Zabbix server action|
+|--|--|------|
+|Reaches 80% |Wait|Stops accepting proxy data, but maintains a *throttling list* (prioritized list of proxies to be contacted later).|
+|Drops to 60% |Throttled|Starts processing the throttling list, but still not accepting proxy data.|
+|Drops to 20% |Normal|Drops the throttling list and starts accepting proxy data normally.|
+
+You may use the [zabbix[wcache,history,pused]](/manual/config/items/itemtypes/internal#wcache) internal item to correlate this behavior of Zabbix server with a metric.</source>
+        <target>##### Proteção contra sobrecarga
+
+Se o Zabbix server ficar fora do ar por algum tempo e os proxies coletarem muitos dados, 
+e então o server for iniciado, ele pode ficar sobrecarregado (o uso do cache de histórico permanece em 95-100% por algum tempo). 
+Essa sobrecarga pode resultar em uma queda de desempenho, onde as verificações são processadas mais lentamente 
+do que deveriam. A proteção contra esse cenário foi implementada para evitar problemas que surgem 
+devido à sobrecarga do cache de histórico.
+
+Quando o cache de histórico do Zabbix server está cheio, o acesso de gravação ao cache de histórico é 
+reduzido, paralisando os processos de coleta de dados do server. O caso mais comum de sobrecarga do cache de histórico 
+é após o tempo de inatividade do server, quando os proxies estão enviando os dados coletados. Para evitar 
+isso, foi adicionada a limitação de proxy (atualmente não pode ser desabilitada).
+
+O Zabbix server deixará de aceitar dados dos proxies quando o uso do cache de histórico atingir 80%. 
+Em vez disso, esses proxies serão colocados em uma lista de limitação. Isso continuará até que o uso do cache 
+caia para 60%. Agora o server começará a aceitar dados dos proxies um por um, definidos pela 
+lista de limitação. Isso significa que o primeiro proxy que tentou enviar dados durante o período de limitação 
+será atendido primeiro e, até que termine, o server não aceitará dados de outros proxies.
+
+Esse modo de limitação continuará até que o uso do cache atinja 80% novamente, caia para 20% 
+ou a lista de limitação fique vazia. No primeiro caso, o server deixará de aceitar dados do proxy novamente. 
+Nos outros dois casos, o server voltará a funcionar normalmente, aceitando dados de todos os proxies.
+
+As informações acima podem ser ilustradas na tabela a seguir:
+
+|Uso do cache de gravação &lt;br&gt;do histórico|Modo do Zabbix server|Ação do Zabbix server|
+|--|--|------|
+|Atinge 80% |Aguardando|Para de aceitar dados do proxy, mas mantém uma *lista de limitação* (lista priorizada de proxies a serem contatados posteriormente).|
+|Cai para 60% |Limitado|Começa a processar a lista de limitação, mas ainda não aceita dados do proxy.|
+|Cai para 20% |Normal|Descarta a lista de limitação e começa a aceitar dados do proxy normalmente.|
+
+Você pode usar o item interno [zabbix[wcache,history,pused]](/manual/config/items/itemtypes/internal#wcache) para correlacionar esse comportamento do Zabbix server com uma métrica.</target>
+      </trans-unit>
+      <trans-unit id="e3203196" xml:space="preserve">
+        <source>### Configuration
+
+Once you have [installed](/manual/installation/install) and
+[configured](/manual/appendix/config/zabbix_proxy) a proxy, it is time
+to configure it in the Zabbix frontend.</source>
+        <target>### Configuração
+
+Depois de [instalar](/manual/installation/install) e
+[configurar](/manual/appendix/config/zabbix_proxy) um proxy, é hora
+de configurá-lo no frontend do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="a5555aaf" xml:space="preserve">
+        <source>##### Adding proxies
+
+To configure a proxy in Zabbix frontend:
+
+-   Go to: *Administration → Proxies*
+-   Click on *Create proxy*
+
+![](../../../assets/en/manual/distributed_monitoring/proxy.png){width="600"}
+
+|Parameter|&lt;|Description|
+|-|----------|----------------------------------------|
+|*Proxy name*|&lt;|Enter the proxy name. It must be the same name as in the *Hostname* parameter in the proxy configuration file.|
+|*Proxy group*|&lt;|Select one proxy group for proxy [load balancing/high availability](/manual/distributed_monitoring/proxies/ha).|
+|*Address for active agents*|&lt;|Enter address the monitored active agents or senders must connect to. Supported **only** for Zabbix 7.0 agents or later.&lt;br&gt;This address is used to connect to both active and passive proxies. This field is only available if a proxy group is selected in the *Proxy group* field.|
+| |*Address*|IP address/DNS name to connect to.|
+|^|*Port*|TCP port number (10051 by default) to connect to. User macros are supported.|
+|*Proxy mode*|&lt;|Select the proxy mode.&lt;br&gt;**Active** - the proxy will connect to the Zabbix server and request configuration data&lt;br&gt;**Passive** - Zabbix server connects to the proxy&lt;br&gt;*Note* that without encrypted communications (sensitive) proxy configuration data may become available to parties having access to the Zabbix server trapper port when using an active proxy. This is possible because anyone may pretend to be an active proxy and request configuration data if authentication does not take place or proxy addresses are not limited in the *Proxy address* field.|
+|*Proxy address*|&lt;|If specified then active proxy requests are only accepted from this list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of active Zabbix proxy.&lt;br&gt;This field is only available if an active proxy is selected in the *Proxy mode* field. Macros are not supported.|
+|*Interface*|&lt;|Enter interface details for a passive proxy.&lt;br&gt;This field is only available if a passive proxy is selected in the Proxy mode field.|
+| |*Address*|IP address/DNS name of the passive proxy.|
+|^|*Port*|TCP port number of the passive proxy (10051 by default). User macros are supported.|
+|*Description*|&lt;|Enter the proxy description.|
+
+The **Encryption** tab allows you to require encrypted connections with
+the proxy.
+
+|Parameter|Description|
+|--|--------|
+|*Connections to proxy*|How the server connects to the passive proxy: no encryption (default), using PSK (pre-shared key) or certificate.|
+|*Connections from proxy*|Select what type of connections are allowed from the active proxy. Several connection types can be selected at the same time (useful for testing and switching to other connection type). Default is "No encryption".|
+|*Issuer*|Allowed issuer of certificate. Certificate is first validated with CA (certificate authority). If it is valid, signed by the CA, then the *Issuer* field can be used to further restrict allowed CA. This field is optional, intended to use if your Zabbix installation uses certificates from multiple CAs.|
+|*Subject*|Allowed subject of certificate. Certificate is first validated with CA. If it is valid, signed by the CA, then the *Subject* field can be used to allow only one value of *Subject* string. If this field is empty then any valid certificate signed by the configured CA is accepted.|
+|*PSK identity*|Pre-shared key identity string.&lt;br&gt;Do not put sensitive information in the PSK identity, it is transmitted unencrypted over the network to inform a receiver which PSK to use.|
+|*PSK*|Pre-shared key (hex-string). Maximum length: 512 hex-digits (256-byte PSK) if Zabbix uses GnuTLS or OpenSSL library, 64 hex-digits (32-byte PSK) if Zabbix uses mbed TLS (PolarSSL) library. Example: 1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952|
+
+The **Timeouts** tab allows you to override [global](/manual/web_interface/frontend_sections/administration/general#timeouts) timeouts for item types that support it.
+
+![](../../../assets/en/manual/distributed_monitoring/proxy_timeout.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Timeouts for item types*|Select the timeout option:&lt;br&gt;**Global** - global timeout is used (displayed in the grayed out *Timeout* field for each item type);&lt;br&gt;**Override** - custom timeout is used (set in the *Timeout* field for each item type). Allowed range: 1 - 600s (default: inherited from [global](/manual/web_interface/frontend_sections/administration/general#timeouts) timeouts). [Time suffixes](/manual/appendix/suffixes#time-suffixes), e.g. 30s, 1m, and [user macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;&lt;br&gt;Clicking the *Global timeouts* link allows you to configure [global](/manual/web_interface/frontend_sections/administration/general#timeouts) timeouts. Note that the *Global timeouts* link is visible only to users of *Super admin* type with permissions to the *Administration* → [*General*](/manual/web_interface/frontend_sections/administration/general) frontend section.&lt;br&gt;&lt;br&gt;Supported item types:&lt;br&gt;- [Zabbix agent](/manual/config/items/itemtypes/zabbix_agent) (both passive and active checks)&lt;br&gt;- [Simple check](/manual/config/items/itemtypes/simple_checks) (except `icmpping*`, `vmware.*` items)&lt;br&gt;- [SNMP agent](/manual/config/items/itemtypes/snmp) (only for SNMP `walk[OID]` and `get[OID]` items)&lt;br&gt;- [External check](/manual/config/items/itemtypes/external)&lt;br&gt;- [Database monitor](/manual/config/items/itemtypes/odbc_checks)&lt;br&gt;- [HTTP agent](/manual/config/items/itemtypes/http)&lt;br&gt;- [SSH agent](/manual/config/items/itemtypes/ssh_checks)&lt;br&gt;- [TELNET agent](/manual/config/items/itemtypes/telnet_checks)&lt;br&gt;- [Script](/manual/config/items/itemtypes/script)&lt;br&gt;- [Browser](/manual/config/items/itemtypes/browser)&lt;br&gt;&lt;br&gt;Note that the timeouts set under **Override** will prevail over the global ones but will be overridden by individual item timeouts if those are set under [item configuration](/manual/config/items/item#configuration).|
+
+::: noteclassic
+If proxy major version does not match server major version,
+![](../../../assets/en/manual/distributed_monitoring/info_yellow.png){class="nozoom"} icon will be displayed
+next to *Timeouts for item types*, with the hover message
+"Timeouts disabled because the proxy and server versions do not match".
+In such cases, the proxy will use the [`Timeout`](/manual/appendix/config/zabbix_proxy#timeout) parameter from the proxy configuration file.
+:::
+
+The editing form of an existing proxy has the following additional buttons:
+
+-    *Refresh configuration* - refresh configuration of the proxy
+-    *Clone* - create a new proxy based on the properties of the existing proxy
+-    *Delete* - delete the proxy</source>
+        <target>##### Adicionando proxies
+
+Para configurar um proxy no frontend do Zabbix:
+
+-   Vá para: *Administração → Proxies*
+-   Clique em *Criar proxy*
+
+![](../../../assets/en/manual/distributed_monitoring/proxy.png){width="600"}
+
+|Parâmetro|&lt;|Descrição|
+|-|----------|----------------------------------------|
+|*Nome do proxy*|&lt;|Digite o nome do proxy. Deve ser o mesmo nome do parâmetro *Hostname* no arquivo de configuração do proxy.|
+|*Grupo de proxy*|&lt;|Selecione um grupo de proxy para [balanceamento de carga/alta disponibilidade](/manual/distributed_monitoring/proxies/ha) do proxy.|
+|*Endereço para agents ativos*|&lt;|Digite o endereço ao qual os agents ativos monitorados ou senders devem se conectar. Suportado **apenas** para agents Zabbix 7.0 ou posterior.&lt;br&gt;Este endereço é usado para conectar tanto proxies ativos quanto passivos. Este campo só está disponível se um grupo de proxy for selecionado no campo *Grupo de proxy*.|
+| |*Endereço*|Endereço IP/nome DNS para conectar.|
+|^|*Porta*|Número da porta TCP (10051 por padrão) para conectar. Macros de usuário são suportadas.|
+|*Modo do proxy*|&lt;|Selecione o modo do proxy.&lt;br&gt;**Ativo** - o proxy irá se conectar ao Zabbix server e solicitar dados de configuração&lt;br&gt;**Passivo** - o Zabbix server se conecta ao proxy&lt;br&gt;*Nota* que, sem comunicações criptografadas, os dados de configuração do proxy (sensíveis) podem ficar disponíveis para partes que tenham acesso à porta trapper do Zabbix server ao usar um proxy ativo. Isso é possível porque qualquer um pode se passar por um proxy ativo e solicitar dados de configuração se a autenticação não ocorrer ou se os endereços do proxy não forem limitados no campo *Endereço do proxy*.|
+|*Endereço do proxy*|&lt;|Se especificado, as solicitações do proxy ativo só serão aceitas desta lista de endereços IP separados por vírgula, opcionalmente em notação CIDR, ou nomes DNS do proxy Zabbix ativo.&lt;br&gt;Este campo só está disponível se um proxy ativo for selecionado no campo *Modo do proxy*. Macros não são suportadas.|
+|*Interface*|&lt;|Digite os detalhes da interface para um proxy passivo.&lt;br&gt;Este campo só está disponível se um proxy passivo for selecionado no campo Modo do proxy.|
+| |*Endereço*|Endereço IP/nome DNS do proxy passivo.|
+|^|*Porta*|Número da porta TCP do proxy passivo (10051 por padrão). Macros de usuário são suportadas.|
+|*Descrição*|&lt;|Digite a descrição do proxy.|
+
+A aba **Criptografia** permite exigir conexões criptografadas com
+o proxy.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Conexões para o proxy*|Como o server se conecta ao proxy passivo: sem criptografia (padrão), usando PSK (chave pré-compartilhada) ou certificado.|
+|*Conexões do proxy*|Selecione que tipo de conexões são permitidas do proxy ativo. Vários tipos de conexão podem ser selecionados ao mesmo tempo (útil para testes e troca para outro tipo de conexão). O padrão é "Sem criptografia".|
+|*Emissor*|Emissor permitido do certificado. O certificado é primeiro validado com a CA (autoridade certificadora). Se for válido, assinado pela CA, então o campo *Emissor* pode ser usado para restringir ainda mais a CA permitida. Este campo é opcional, destinado ao uso se sua instalação do Zabbix usar certificados de várias CAs.|
+|*Sujeito*|Sujeito permitido do certificado. O certificado é primeiro validado com a CA. Se for válido, assinado pela CA, então o campo *Sujeito* pode ser usado para permitir apenas um valor da string *Sujeito*. Se este campo estiver vazio, qualquer certificado válido assinado pela CA configurada é aceito.|
+|*Identidade PSK*|String de identidade da chave pré-compartilhada.&lt;br&gt;Não coloque informações sensíveis na identidade PSK, ela é transmitida sem criptografia pela rede para informar ao receptor qual PSK usar.|
+|*PSK*|Chave pré-compartilhada (hex-string). Comprimento máximo: 512 dígitos hexadecimais (PSK de 256 bytes) se o Zabbix usar a biblioteca GnuTLS ou OpenSSL, 64 dígitos hexadecimais (PSK de 32 bytes) se o Zabbix usar a biblioteca mbed TLS (PolarSSL). Exemplo: 1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952|
+
+A aba **Timeouts** permite substituir os timeouts [globais](/manual/web_interface/frontend_sections/administration/general#timeouts) para tipos de item que suportam isso.
+
+![](../../../assets/en/manual/distributed_monitoring/proxy_timeout.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Timeouts para tipos de item*|Selecione a opção de timeout:&lt;br&gt;**Global** - o timeout global é usado (exibido no campo *Timeout* esmaecido para cada tipo de item);&lt;br&gt;**Substituir** - o timeout personalizado é usado (definido no campo *Timeout* para cada tipo de item). Faixa permitida: 1 - 600s (padrão: herdado dos timeouts [globais](/manual/web_interface/frontend_sections/administration/general#timeouts)). [Sufixos de tempo](/manual/appendix/suffixes#time-suffixes), por exemplo, 30s, 1m, e [macros de usuário](/manual/config/macros/user_macros) são suportados.&lt;br&gt;&lt;br&gt;Clicar no link *Timeouts globais* permite configurar os timeouts [globais](/manual/web_interface/frontend_sections/administration/general#timeouts). Observe que o link *Timeouts globais* é visível apenas para usuários do tipo *Super admin* com permissões para a seção de frontend *Administração* → [*Geral*](/manual/web_interface/frontend_sections/administration/general).&lt;br&gt;&lt;br&gt;Tipos de item suportados:&lt;br&gt;- [Zabbix agent](/manual/config/items/itemtypes/zabbix_agent) (verificações passivas e ativas)&lt;br&gt;- [Verificação simples](/manual/config/items/itemtypes/simple_checks) (exceto itens `icmpping*`, `vmware.*`)&lt;br&gt;- [SNMP agent](/manual/config/items/itemtypes/snmp) (apenas para itens SNMP `walk[OID]` e `get[OID]`)&lt;br&gt;- [Verificação externa](/manual/config/items/itemtypes/external)&lt;br&gt;- [Monitor de banco de dados](/manual/config/items/itemtypes/odbc_checks)&lt;br&gt;- [HTTP agent](/manual/config/items/itemtypes/http)&lt;br&gt;- [SSH agent](/manual/config/items/itemtypes/ssh_checks)&lt;br&gt;- [TELNET agent](/manual/config/items/itemtypes/telnet_checks)&lt;br&gt;- [Script](/manual/config/items/itemtypes/script)&lt;br&gt;- [Browser](/manual/config/items/itemtypes/browser)&lt;br&gt;&lt;br&gt;Observe que os timeouts definidos em **Substituir** prevalecerão sobre os globais, mas serão substituídos por timeouts individuais de item se estes forem definidos na [configuração do item](/manual/config/items/item#configuration).|
+
+::: noteclassic
+Se a versão principal do proxy não corresponder à versão principal do server,
+![](../../../assets/en/manual/distributed_monitoring/info_yellow.png){class="nozoom"} o ícone será exibido
+ao lado de *Timeouts para tipos de item*, com a mensagem ao passar o mouse
+"Timeouts desabilitados porque as versões do proxy e do server não correspondem".
+Nesses casos, o proxy usará o parâmetro [`Timeout`](/manual/appendix/config/zabbix_proxy#timeout) do arquivo de configuração do proxy.
+:::
+
+O formulário de edição de um proxy existente possui os seguintes botões adicionais:
+
+-    *Atualizar configuração* - atualiza a configuração do proxy
+-    *Clonar* - cria um novo proxy com base nas propriedades do proxy existente
+-    *Excluir* - exclui o proxy</target>
+      </trans-unit>
+      <trans-unit id="96c17aaf" xml:space="preserve">
+        <source>##### Host configuration
+
+You can specify that an individual host should be monitored by a proxy or proxy group 
+in the [host configuration](/manual/config/hosts/host) form, using the
+*Monitored by* field.
+
+![](../../../assets/en/manual/proxies/proxy_set.png){width="600"}
+
+Host [mass update](/manual/config/hosts/hostupdate) is another way of
+specifying that hosts should be monitored by a proxy or proxy group.</source>
+        <target>##### Configuração do host
+
+Você pode especificar que um host individual deve ser monitorado por um proxy ou grupo de proxies 
+no formulário de [configuração do host](/manual/config/hosts/host), usando o
+campo *Monitorado por*.
+
+![](../../../assets/en/manual/proxies/proxy_set.png){width="600"}
+
+A [atualização em massa](/manual/config/hosts/hostupdate) de hosts é outra maneira de
+especificar que hosts devem ser monitorados por um proxy ou grupo de proxies.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

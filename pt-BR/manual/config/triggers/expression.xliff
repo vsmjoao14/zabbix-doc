@@ -1,0 +1,1084 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/triggers/expression.md">
+    <body>
+      <trans-unit id="510ac9cc" xml:space="preserve">
+        <source># 2 Trigger expression</source>
+        <target># 2 Expressão de trigger</target>
+      </trans-unit>
+      <trans-unit id="473bcd5e" xml:space="preserve">
+        <source>#### Overview
+
+The expressions used in [triggers](/manual/config/triggers) are very flexible.
+You can use them to create complex logical tests regarding monitored statistics.
+
+A simple expression uses a **function** that is applied to the item with some parameters.
+The function returns a result that is compared to the threshold, using an operator and a constant.
+
+The syntax of a simple useful expression is `function(/host/key,parameter)&lt;operator&gt;&lt;constant&gt;`.
+
+For example:
+
+```default
+min(/Zabbix server/net.if.in[eth0,bytes],5m)&gt;100K
+```
+
+will trigger if the number of received bytes during the last five minutes was always over 100 kilobytes.
+
+While the syntax is exactly the same, from the functional point of view there are two types of trigger expressions:
+
+-   problem expression - defines the conditions of the problem
+-   recovery expression (optional) - defines additional conditions of the problem resolution
+
+When defining a problem expression alone, this expression will be used both as the problem threshold and the problem recovery threshold.
+As soon as the problem expression evaluates to TRUE, there is a problem.
+As soon as the problem expression evaluates to FALSE, the problem is resolved.
+
+When defining both problem expression and the supplemental recovery expression, problem resolution becomes more complex: not only does the problem expression have to be FALSE, but also the recovery expression has to be TRUE.
+This is useful to create [hysteresis](#hysteresis) and avoid trigger flapping.
+
+:::noteclassic
+It is unproductive to use the {TRIGGER.VALUE} macro in a recovery expression because this expression is only evaluated when the trigger is in the "Problem" state.Consequently, {TRIGGER.VALUE} will always resolve to "1" (which indicates a "Problem" state) while evaluating the expression.
+:::</source>
+        <target>#### Visão geral
+
+As expressões usadas em [triggers](/manual/config/triggers) são muito flexíveis.
+Você pode usá-las para criar testes lógicos complexos em relação às estatísticas monitoradas.
+
+Uma expressão simples usa uma **função** que é aplicada ao item com alguns parâmetros.
+A função retorna um resultado que é comparado ao limite, usando um operador e uma constante.
+
+A sintaxe de uma expressão simples e útil é `function(/host/key,parameter)&lt;operator&gt;&lt;constant&gt;`.
+
+Por exemplo:
+
+```default
+min(/Zabbix server/net.if.in[eth0,bytes],5m)&gt;100K
+```
+
+será disparado se o número de bytes recebidos durante os últimos cinco minutos estiver sempre acima de 100 kilobytes.
+
+Embora a sintaxe seja exatamente a mesma, do ponto de vista funcional existem dois tipos de expressões de trigger:
+
+-   expressão de problema - define as condições do problema
+-   expressão de recuperação (opcional) - define condições adicionais para a resolução do problema
+
+Ao definir apenas uma expressão de problema, essa expressão será usada tanto como limite de problema quanto como limite de recuperação do problema.
+Assim que a expressão de problema for avaliada como VERDADEIRA, há um problema.
+Assim que a expressão de problema for avaliada como FALSA, o problema é resolvido.
+
+Ao definir tanto a expressão de problema quanto a expressão de recuperação suplementar, a resolução do problema se torna mais complexa: não apenas a expressão de problema deve ser FALSA, mas também a expressão de recuperação deve ser VERDADEIRA.
+Isso é útil para criar [histerese](#hysteresis) e evitar flapping de triggers.
+
+:::noteclassic
+É improdutivo usar a macro {TRIGGER.VALUE} em uma expressão de recuperação porque essa expressão só é avaliada quando o trigger está no estado "Problema". Consequentemente, {TRIGGER.VALUE} sempre será resolvido como "1" (que indica um estado de "Problema") ao avaliar a expressão.
+:::</target>
+      </trans-unit>
+      <trans-unit id="d4e5ef03" xml:space="preserve">
+        <source>#### Functions
+
+Functions allow to calculate the collected values (average, minimum, maximum, sum), find strings, reference current time and other factors.
+
+A complete list of [supported functions](/manual/appendix/functions) is available.
+
+Typically functions return numeric values for comparison.
+When returning strings, comparison is possible with the **=** and **&lt;&gt;** operators (see [example](#example-14)).</source>
+        <target>#### Funções
+
+As funções permitem calcular os valores coletados (média, mínimo, máximo, soma), encontrar strings, referenciar o tempo atual e outros fatores.
+
+Uma lista completa das [funções suportadas](/manual/appendix/functions) está disponível.
+
+Normalmente, as funções retornam valores numéricos para comparação.
+Ao retornar strings, a comparação é possível com os operadores **=** e **&lt;&gt;** (veja o [exemplo](#example-14)).</target>
+      </trans-unit>
+      <trans-unit id="b255de16" xml:space="preserve">
+        <source>#### Function parameters
+
+Function parameters allow to specify:
+
+-   host and item key (functions referencing the host item history only)
+-   function-specific parameters
+-   other expressions (not available for functions referencing the host item history, see [other expressions](#other-expressions) for examples)
+
+The host and item key can be specified as `/host/key`.&lt;br&gt;
+Omission of the host name in the first parameter (i.e. as in `function(//key,parameter,...)`) is only supported in certain contexts:
+
+-   In the formula of calculated items
+-   In expression macros, which can be used in:
+    -   The [*Event name*](/manual/config/triggers/trigger#configuration) field
+    -   Graph name
+    -   The label of "Host" and "Trigger" [map elements](/manual/config/visualization/maps/map#adding-elements)
+
+In these contexts, you may also use the [`{HOST.HOST}`](/manual/appendix/macros/supported_by_location#hosts) macro.
+`{HOST.HOST&lt;1-9&gt;}` could be used in the case of the *Event name* field and the "Trigger" map element to refer to a specific item in the trigger expression.
+When the host name is omitted or replaced by `{HOST.HOST}` in these contexts, the reference points to the first item in the trigger expression or to the first item in the graph.
+Outside of these supported contexts, omitting the host name in trigger expressions will result in an error.
+See [Example 18](#example-18) for an illustration of double-slash usage in Event name macros.
+
+The referenced item must be in a supported state (except for **nodata()** function, which is calculated for unsupported items as well).
+
+While other trigger expressions as function parameters are limited to non-history functions in triggers, this limitation does not apply in [calculated items](/manual/config/items/itemtypes/calculated).</source>
+        <target>#### Parâmetros da função
+
+Os parâmetros da função permitem especificar:
+
+-   host e chave do item (funções que referenciam apenas o histórico do item do host)
+-   parâmetros específicos da função
+-   outras expressões (não disponível para funções que referenciam apenas o histórico do item do host, veja [outras expressões](#other-expressions) para exemplos)
+
+O host e a chave do item podem ser especificados como `/host/key`.&lt;br&gt;
+A omissão do nome do host no primeiro parâmetro (ou seja, como em `function(//key,parameter,...)`) só é suportada em certos contextos:
+
+-   Na fórmula de items calculados
+-   Em macros de expressão, que podem ser usadas em:
+    -   O campo [*Nome do evento*](/manual/config/triggers/trigger#configuration)
+    -   Nome do gráfico
+    -   O rótulo dos elementos de mapa "Host" e "Trigger" [elementos de mapa](/manual/config/visualization/maps/map#adding-elements)
+
+Nesses contextos, você também pode usar a macro [`{HOST.HOST}`](/manual/appendix/macros/supported_by_location#hosts).
+`{HOST.HOST&lt;1-9&gt;}` pode ser usado no caso do campo *Nome do evento* e do elemento de mapa "Trigger" para se referir a um item específico na expressão do trigger.
+Quando o nome do host é omitido ou substituído por `{HOST.HOST}` nesses contextos, a referência aponta para o primeiro item na expressão do trigger ou para o primeiro item no gráfico.
+Fora desses contextos suportados, omitir o nome do host em expressões de trigger resultará em erro.
+Veja o [Exemplo 18](#example-18) para uma ilustração do uso de barra dupla em macros de Nome do evento.
+
+O item referenciado deve estar em um estado suportado (exceto para a função **nodata()**, que também é calculada para itens não suportados).
+
+Enquanto outras expressões de trigger como parâmetros de função são limitadas a funções sem histórico em triggers, essa limitação não se aplica em [items calculados](/manual/config/items/itemtypes/calculated).</target>
+      </trans-unit>
+      <trans-unit id="cf9e09bb" xml:space="preserve">
+        <source>##### Function-specific parameters
+
+Function-specific parameters are placed after the item key and are separated from the item key by a comma.
+See the [supported functions](/manual/appendix/functions) for a complete list of these parameters.
+
+Most of numeric functions accept time as a parameter.
+You may use seconds or [time suffixes](/manual/appendix/suffixes) to indicate time.
+Preceded by a hash mark, the parameter has a different meaning:
+
+|Expression|Description|
+|----------|-----------|
+|**sum**(/host/key,**10m)**|Sum of values in the last 10 minutes.|
+|**sum**(/host/key,**\#10)**|Sum of the last ten values.|
+
+Parameters with a hash mark have a different meaning with the function **last** - they denote the Nth previous value, so given the values 30, 70, 20, 60, 50 (from the most recent to the least recent):
+
+-   `last(/host/key,#2)` would return '70'
+-   `last(/host/key,#5)` would return '50'</source>
+        <target>##### Parâmetros específicos da função
+
+Os parâmetros específicos da função são colocados após a chave do item e são separados da chave do item por uma vírgula.
+Veja as [funções suportadas](/manual/appendix/functions) para uma lista completa desses parâmetros.
+
+A maioria das funções numéricas aceita tempo como parâmetro.
+Você pode usar segundos ou [sufixos de tempo](/manual/appendix/suffixes) para indicar o tempo.
+Precedido por um sinal de cerquilha, o parâmetro tem um significado diferente:
+
+|Expressão|Descrição|
+|----------|-----------|
+|**sum**(/host/key,**10m)**|Soma dos valores nos últimos 10 minutos.|
+|**sum**(/host/key,**\#10)**|Soma dos últimos dez valores.|
+
+Parâmetros com um sinal de cerquilha têm um significado diferente com a função **last** - eles denotam o N-ésimo valor anterior, então, dados os valores 30, 70, 20, 60, 50 (do mais recente para o menos recente):
+
+-   `last(/host/key,#2)` retornaria '70'
+-   `last(/host/key,#5)` retornaria '50'</target>
+      </trans-unit>
+      <trans-unit id="6699e631" xml:space="preserve">
+        <source>##### Time shift
+
+An optional time shift is supported with time or value count as the function parameter.
+This parameter allows to reference data from a period of time in the past.
+
+Time shift starts with `now` - specifying the current time, and is followed by `+N&lt;time unit&gt;` or `-N&lt;time unit&gt;` - to add or subtract N time units.
+
+For example, `avg(/host/key,1h:now-1d)` will return the average value for an hour one day ago.
+
+::: noteimportant
+Time shift specified in months (M) and years (y) is only supported for [trend functions](/manual/appendix/functions/trends). Other functions support seconds (s), minutes (m), hours (h), days (d), and weeks (w).
+:::
+
+**Time shift with absolute time periods**
+
+Absolute time periods are supported in the time shift parameter, for example, midnight to midnight for a day, Monday-Sunday for a week, first day-last day of
+the month for a month.
+
+Time shift for absolute time periods starts with `now` - specifying the current time, and is followed by any number of time operations: `/&lt;time unit&gt;` - defines the beginning and end of the time unit, for example, midnight to midnight for a day, `+N&lt;time unit&gt;` or `-N&lt;time unit&gt;` - to add or subtract N time units.
+
+Please note that the value of time shift can be greater or equal to 0, while the time period minimum value is 1.
+
+|Parameter|Description|
+|--|--------|
+|1d:now/d|Yesterday|
+|1d:now/d+1d|Today|
+|2d:now/d+1d|Last 2 days|
+|1w:now/w|Last week|
+|1w:now/w+1w|This week|</source>
+        <target>##### Deslocamento de tempo
+
+Um deslocamento de tempo opcional é suportado com tempo ou contagem de valores como parâmetro da função.
+Este parâmetro permite referenciar dados de um período de tempo no passado.
+
+O deslocamento de tempo começa com `now` - especificando o tempo atual, e é seguido por `+N&lt;unidade de tempo&gt;` ou `-N&lt;unidade de tempo&gt;` - para adicionar ou subtrair N unidades de tempo.
+
+Por exemplo, `avg(/host/key,1h:now-1d)` retornará o valor médio para uma hora um dia atrás.
+
+::: noteimportant
+O deslocamento de tempo especificado em meses (M) e anos (y) é suportado apenas para [funções de tendência](/manual/appendix/functions/trends). Outras funções suportam segundos (s), minutos (m), horas (h), dias (d) e semanas (w).
+:::
+
+**Deslocamento de tempo com períodos de tempo absolutos**
+
+Períodos de tempo absolutos são suportados no parâmetro de deslocamento de tempo, por exemplo, meia-noite à meia-noite para um dia, segunda-feira a domingo para uma semana, primeiro dia ao último dia do mês para um mês.
+
+O deslocamento de tempo para períodos de tempo absolutos começa com `now` - especificando o tempo atual, e é seguido por qualquer número de operações de tempo: `/&lt;unidade de tempo&gt;` - define o início e o fim da unidade de tempo, por exemplo, meia-noite à meia-noite para um dia, `+N&lt;unidade de tempo&gt;` ou `-N&lt;unidade de tempo&gt;` - para adicionar ou subtrair N unidades de tempo.
+
+Observe que o valor do deslocamento de tempo pode ser maior ou igual a 0, enquanto o valor mínimo do período de tempo é 1.
+
+|Parâmetro|Descrição|
+|--|--------|
+|1d:now/d|Ontem|
+|1d:now/d+1d|Hoje|
+|2d:now/d+1d|Últimos 2 dias|
+|1w:now/w|Semana passada|
+|1w:now/w+1w|Esta semana|</target>
+      </trans-unit>
+      <trans-unit id="c5d3ec54" xml:space="preserve">
+        <source>##### Other expressions
+
+Function parameters may contain other expressions, as in the following syntax:
+
+```default
+min(min(/host/key,1h),min(/host2/key2,1h)*10)
+```
+
+Note that other expressions may not be used, if the function references item history.
+For example, the following syntax is **not** allowed:
+
+~~`min(/host/key,#5*10)`~~</source>
+        <target>##### Outras expressões
+
+Os parâmetros da função podem conter outras expressões, conforme a seguinte sintaxe:
+
+```default
+min(min(/host/key,1h),min(/host2/key2,1h)*10)
+```
+
+Observe que outras expressões não podem ser usadas se a função fizer referência ao histórico do item.
+Por exemplo, a seguinte sintaxe **não** é permitida:
+
+~~`min(/host/key,#5*10)`~~</target>
+      </trans-unit>
+      <trans-unit id="10bc91a2" xml:space="preserve">
+        <source>#### Operators
+
+The following operators are supported for triggers **(in descending priority of execution)**:
+
+|Priority|Operator|Definition|**Notes for [unknown values](/manual/config/triggers/expression#expressions-with-unknown-operands)**|Force cast operand to float ^**1**^|
+|-|-|----|----------------|--|
+|**1**|**-**|Unary minus|**-**Unknown → Unknown|Yes|
+|**2**|**not**|Logical NOT|**not** Unknown → Unknown|Yes|
+|**3**|**\***|Multiplication|0 **\*** Unknown → Unknown&lt;br&gt;(yes, Unknown, not 0 - to not lose&lt;br&gt;Unknown in arithmetic operations)&lt;br&gt;1.2 **\*** Unknown → Unknown|Yes|
+|&lt;|**/**|Division|Unknown **/** 0 → error&lt;br&gt;Unknown **/** 1.2 → Unknown&lt;br&gt;0.0 **/** Unknown → Unknown|Yes|
+|**4**|**+**|Arithmetical plus|1.2 **+** Unknown → Unknown|Yes|
+|&lt;|**-**|Arithmetical minus|1.2 **-** Unknown → Unknown|Yes|
+|**5**|**\&lt;**|Less than. The operator is defined as:&lt;br&gt;&lt;br&gt;A&lt;B ⇔ (A&lt;B-0.000001)|1.2 **&lt;** Unknown → Unknown|Yes|
+|&lt;|**&lt;=**|Less than or equal to. The operator is defined as:&lt;br&gt;&lt;br&gt;A&lt;=B ⇔ (A≤B+0.000001)|Unknown **&lt;=** Unknown → Unknown|Yes|
+|&lt;|**&gt;**|More than. The operator is defined as:&lt;br&gt;&lt;br&gt;A&gt;B ⇔ (A&gt;B+0.000001)| |Yes|
+|&lt;|**&gt;=**|More than or equal to. The operator is defined as:&lt;br&gt;&lt;br&gt;A&gt;=B ⇔ (A≥B-0.000001)| |Yes|
+|**6**|**=**|Is equal. The operator is defined as:&lt;br&gt;&lt;br&gt;A=B ⇔ (A≥B-0.000001) and (A≤B+0.000001)| |No ^**1**^|
+|&lt;|**&lt;&gt;**|Not equal. The operator is defined as:&lt;br&gt;&lt;br&gt;A&lt;&gt;B ⇔ (A&lt;B-0.000001) or (A&gt;B+0.000001)| |No ^**1**^|
+|**7**|**and**|Logical AND|0 **and** Unknown → 0&lt;br&gt;1 **and** Unknown → Unknown&lt;br&gt;Unknown **and** Unknown → Unknown|Yes|
+|**8**|**or**|Logical OR|1 **or** Unknown → 1&lt;br&gt;0 **or** Unknown → Unknown&lt;br&gt;Unknown **or** Unknown → Unknown|Yes|
+
+^**1**^ String operand is still cast to numeric if:
+
+-   another operand is numeric
+-   operator other than **=** or **&lt;&gt;** is used on an operand
+
+On relational operators (`&lt;`, `&lt;=`, `&gt;`, `&gt;=`): if the cast fails (for example, on `""`), the expression yields Unknown (no string-comparison fallback).
+
+On equality operators (`=`, `&lt;&gt;`): if the cast fails, operands are compared as raw strings.
+
+**not**, **and** and **or** operators are case-sensitive and must be in lowercase.
+They also must be surrounded by spaces or parentheses.
+
+All operators, except unary **-** and **not**, have left-to-right associativity.
+Unary **-** and **not** are non-associative (meaning **-(-1)** and **not (not 1)** should be used instead of **--1** and **not not 1**).
+
+Evaluation result:
+
+-   **&lt;**, **&lt;=**, **&gt;**, **&gt;=**, **=**, **&lt;&gt;** operators shall yield '1' in the trigger expression if the specified relation is true and '0' if it is false.
+If at least one operand is Unknown the result is Unknown;
+-   **and** for known operands shall yield '1' if both of its operands compare unequal to '0'; otherwise, it yields '0'; for unknown operands **and** yields '0' only if one operand compares equal to '0'; otherwise, it yields 'Unknown';
+-   **or** for known operands shall yield '1' if either of its operands compare unequal to '0'; otherwise, it yields '0'; for unknown operands **or** yields '1' only if one operand compares unequal to '0'; otherwise, it yields 'Unknown';
+-   The result of the logical negation operator **not** for a known operand is '0' if the value of its operand compares unequal to '0'; '1' if the value of its operand compares equal to '0'.
+For unknown operand **not** yields 'Unknown'.</source>
+        <target>#### Operadores
+
+Os seguintes operadores são suportados para triggers **(em ordem decrescente de prioridade de execução)**:
+
+|Prioridade|Operador|Definição|**Notas para [valores desconhecidos](/manual/config/triggers/expression#expressions-with-unknown-operands)**|Forçar conversão do operando para float ^**1**^|
+|-|-|----|----------------|--|
+|**1**|**-**|Menos unário|**-**Desconhecido → Desconhecido|Sim|
+|**2**|**not**|NOT lógico|**not** Desconhecido → Desconhecido|Sim|
+|**3**|**\***|Multiplicação|0 **\*** Desconhecido → Desconhecido&lt;br&gt;(sim, Desconhecido, não 0 - para não perder&lt;br&gt;Desconhecido em operações aritméticas)&lt;br&gt;1.2 **\*** Desconhecido → Desconhecido|Sim|
+|&lt;|**/**|Divisão|Desconhecido **/** 0 → erro&lt;br&gt;Desconhecido **/** 1.2 → Desconhecido&lt;br&gt;0.0 **/** Desconhecido → Desconhecido|Sim|
+|**4**|**+**|Soma aritmética|1.2 **+** Desconhecido → Desconhecido|Sim|
+|&lt;|**-**|Subtração aritmética|1.2 **-** Desconhecido → Desconhecido|Sim|
+|**5**|**\&lt;**|Menor que. O operador é definido como:&lt;br&gt;&lt;br&gt;A&lt;B ⇔ (A&lt;B-0.000001)|1.2 **&lt;** Desconhecido → Desconhecido|Sim|
+|&lt;|**&lt;=**|Menor ou igual a. O operador é definido como:&lt;br&gt;&lt;br&gt;A&lt;=B ⇔ (A≤B+0.000001)|Desconhecido **&lt;=** Desconhecido → Desconhecido|Sim|
+|&lt;|**&gt;**|Maior que. O operador é definido como:&lt;br&gt;&lt;br&gt;A&gt;B ⇔ (A&gt;B+0.000001)| |Sim|
+|&lt;|**&gt;=**|Maior ou igual a. O operador é definido como:&lt;br&gt;&lt;br&gt;A&gt;=B ⇔ (A≥B-0.000001)| |Sim|
+|**6**|**=**|É igual. O operador é definido como:&lt;br&gt;&lt;br&gt;A=B ⇔ (A≥B-0.000001) e (A≤B+0.000001)| |Não ^**1**^|
+|&lt;|**&lt;&gt;**|Diferente. O operador é definido como:&lt;br&gt;&lt;br&gt;A&lt;&gt;B ⇔ (A&lt;B-0.000001) ou (A&gt;B+0.000001)| |Não ^**1**^|
+|**7**|**and**|AND lógico|0 **and** Desconhecido → 0&lt;br&gt;1 **and** Desconhecido → Desconhecido&lt;br&gt;Desconhecido **and** Desconhecido → Desconhecido|Sim|
+|**8**|**or**|OR lógico|1 **or** Desconhecido → 1&lt;br&gt;0 **or** Desconhecido → Desconhecido&lt;br&gt;Desconhecido **or** Desconhecido → Desconhecido|Sim|
+
+^**1**^ O operando string ainda é convertido para numérico se:
+
+-   outro operando for numérico
+-   operador diferente de **=** ou **&lt;&gt;** for usado em um operando
+
+Sobre operadores relacionais (`&lt;`, `&lt;=`, `&gt;`, `&gt;=`): se a conversão falhar (por exemplo, em `""`), a expressão resulta em Desconhecido (sem fallback para comparação de strings).
+
+Sobre operadores de igualdade (`=`, `&lt;&gt;`): se a conversão falhar, os operandos são comparados como strings brutas.
+
+Os operadores **not**, **and** e **or** diferenciam maiúsculas de minúsculas e devem estar em minúsculas.
+Eles também devem ser cercados por espaços ou parênteses.
+
+Todos os operadores, exceto o **-** unário e o **not**, têm associatividade da esquerda para a direita.
+O **-** unário e o **not** são não associativos (ou seja, **-(-1)** e **not (not 1)** devem ser usados em vez de **--1** e **not not 1**).
+
+Resultado da avaliação:
+
+-   Os operadores **&lt;**, **&lt;=**, **&gt;**, **&gt;=**, **=**, **&lt;&gt;** devem resultar em '1' na expressão do trigger se a relação especificada for verdadeira e '0' se for falsa.
+Se pelo menos um operando for Desconhecido, o resultado será Desconhecido;
+-   **and** para operandos conhecidos deve resultar em '1' se ambos os operandos forem diferentes de '0'; caso contrário, resulta em '0'; para operandos desconhecidos, **and** resulta em '0' apenas se um operando for igual a '0'; caso contrário, resulta em 'Desconhecido';
+-   **or** para operandos conhecidos deve resultar em '1' se qualquer um dos operandos for diferente de '0'; caso contrário, resulta em '0'; para operandos desconhecidos, **or** resulta em '1' apenas se um operando for diferente de '0'; caso contrário, resulta em 'Desconhecido';
+-   O resultado do operador de negação lógica **not** para um operando conhecido é '0' se o valor do operando for diferente de '0'; '1' se o valor do operando for igual a '0'.
+Para operando desconhecido, **not** resulta em 'Desconhecido'.</target>
+      </trans-unit>
+      <trans-unit id="195c3f4f" xml:space="preserve">
+        <source>#### Value caching
+
+Values required for trigger evaluation are cached by Zabbix server.
+Because of this trigger evaluation causes a higher database load for some time after the server restarts.
+The value cache is not cleared when item history values are removed (either manually or by housekeeper), so the server will use the cached values until they are older than the time periods defined in trigger functions or server is restarted.
+
+::: noteclassic
+If there is no recent data in the cache and there is no defined querying period in the function, Zabbix will by default go as far back in the past as one week to query the database for historical values.
+:::</source>
+        <target>#### Cache de valores
+
+Os valores necessários para a avaliação do trigger são armazenados em cache pelo Zabbix server.
+Por causa disso, a avaliação do trigger causa uma carga maior no banco de dados por algum tempo após a reinicialização do server.
+O cache de valores não é limpo quando os valores do histórico do item são removidos (seja manualmente ou pelo housekeeper), então o server usará os valores em cache até que eles sejam mais antigos do que os períodos de tempo definidos nas funções do trigger ou até que o server seja reiniciado.
+
+::: noteclassic
+Se não houver dados recentes no cache e não houver um período de consulta definido na função, o Zabbix, por padrão, irá buscar no passado até uma semana para consultar o banco de dados por valores históricos.
+:::</target>
+      </trans-unit>
+      <trans-unit id="abac99e3" xml:space="preserve">
+        <source>#### Examples of triggers</source>
+        <target>#### Exemplos de triggers</target>
+      </trans-unit>
+      <trans-unit id="17b607dc" xml:space="preserve">
+        <source>##### Example 1
+
+The processor load is too high on Zabbix server.
+
+```default
+last(/Zabbix server/system.cpu.load[all,avg1])&gt;5
+```
+
+By using the function 'last()', we are referencing the most recent value.
+`/Zabbix server/system.cpu.load[all,avg1]` gives a short name of the monitored parameter.
+It specifies that the host is 'Zabbix server' and the key being monitored is 'system.cpu.load\[all,avg1\]'.
+Finally, `&gt;5` means that the trigger is in the PROBLEM state whenever the most recent processor load measurement from Zabbix server is greater than 5.</source>
+        <target>##### Exemplo 1
+
+A carga do processador está muito alta no Zabbix server.
+
+```default
+last(/Zabbix server/system.cpu.load[all,avg1])&gt;5
+```
+
+Ao usar a função 'last()', estamos referenciando o valor mais recente.
+`/Zabbix server/system.cpu.load[all,avg1]` fornece um nome curto para o parâmetro monitorado.
+Especifica que o host é 'Zabbix server' e a chave monitorada é 'system.cpu.load\[all,avg1\]'.
+Finalmente, `&gt;5` significa que o trigger está no estado PROBLEM sempre que a medição mais recente da carga do processador do Zabbix server for maior que 5.</target>
+      </trans-unit>
+      <trans-unit id="9a129732" xml:space="preserve">
+        <source>##### Example 2
+
+www.example.com is overloaded.
+
+```default
+last(/www.example.com/system.cpu.load[all,avg1])&gt;5 or min(/www.example.com/system.cpu.load[all,avg1],10m)&gt;2 
+```
+
+The expression is true when either the current processor load is more than 5 or the processor load was more than 2 during last 10 minutes.</source>
+        <target>##### Exemplo 2
+
+www.example.com está sobrecarregado.
+
+```default
+last(/www.example.com/system.cpu.load[all,avg1])&gt;5 or min(/www.example.com/system.cpu.load[all,avg1],10m)&gt;2 
+```
+
+A expressão é verdadeira quando a carga atual do processador é superior a 5 ou a carga do processador foi superior a 2 nos últimos 10 minutos.</target>
+      </trans-unit>
+      <trans-unit id="49592749" xml:space="preserve">
+        <source>##### Example 3
+
+/etc/passwd has been changed.
+
+```default
+last(/www.example.com/vfs.file.cksum[/etc/passwd],#1)&lt;&gt;last(/www.example.com/vfs.file.cksum[/etc/passwd],#2)
+```
+
+The expression is true when the previous value of /etc/passwd checksum differs from the most recent one.
+
+Similar expressions could be useful to monitor changes in important files, such as /etc/passwd, /etc/inetd.conf, /kernel, etc.</source>
+        <target>##### Exemplo 3
+
+/etc/passwd foi alterado.
+
+```default
+last(/www.example.com/vfs.file.cksum[/etc/passwd],#1)&lt;&gt;last(/www.example.com/vfs.file.cksum[/etc/passwd],#2)
+```
+
+A expressão é verdadeira quando o valor anterior do checksum de /etc/passwd difere do mais recente.
+
+Expressões semelhantes podem ser úteis para monitorar alterações em arquivos importantes, como /etc/passwd, /etc/inetd.conf, /kernel, etc.</target>
+      </trans-unit>
+      <trans-unit id="46e72843" xml:space="preserve">
+        <source>##### Example 4
+
+Someone is downloading a large file from the Internet.
+
+Use of function min:
+
+```default
+min(/www.example.com/net.if.in[eth0,bytes],5m)&gt;100K
+```
+
+The expression is true when number of received bytes on eth0 is more than 100 KB within last 5 minutes.</source>
+        <target>##### Exemplo 4
+
+Alguém está baixando um arquivo grande da Internet.
+
+Uso da função min:
+
+```default
+min(/www.example.com/net.if.in[eth0,bytes],5m)&gt;100K
+```
+
+A expressão é verdadeira quando o número de bytes recebidos na eth0 é maior que 100 KB nos últimos 5 minutos.</target>
+      </trans-unit>
+      <trans-unit id="7956e04e" xml:space="preserve">
+        <source>##### Example 5
+
+Both nodes of clustered SMTP server are down.
+
+Note use of two different hosts in one expression:
+
+```default
+last(/smtp1.example.com/net.tcp.service[smtp])=0 and last(/smtp2.example.com/net.tcp.service[smtp])=0
+```
+
+The expression is true when both SMTP servers are down on both smtp1.example.com and smtp2.example.com.</source>
+        <target>##### Exemplo 5
+
+Ambos os nós do servidor SMTP em cluster estão inativos.
+
+Observe o uso de dois hosts diferentes em uma expressão:
+
+```default
+last(/smtp1.example.com/net.tcp.service[smtp])=0 and last(/smtp2.example.com/net.tcp.service[smtp])=0
+```
+
+A expressão é verdadeira quando ambos os servidores SMTP estão inativos em smtp1.example.com e smtp2.example.com.</target>
+      </trans-unit>
+      <trans-unit id="62cfb014" xml:space="preserve">
+        <source>##### Example 6
+
+Zabbix agent needs to be upgraded.
+
+Use of function find():
+
+```default
+find(/example.example.com/agent.version,,"like","beta8")=1
+```
+
+The expression is true if Zabbix agent has version beta8.</source>
+        <target>##### Exemplo 6
+
+O agent do Zabbix precisa ser atualizado.
+
+Uso da função find():
+
+```default
+find(/example.example.com/agent.version,,"like","beta8")=1
+```
+
+A expressão é verdadeira se o agent do Zabbix tiver a versão beta8.</target>
+      </trans-unit>
+      <trans-unit id="567b88a9" xml:space="preserve">
+        <source>##### Example 7
+
+Server is unreachable.
+
+```default
+count(/example.example.com/icmpping,30m,,"0")&gt;5
+```
+
+The expression is true if host "example.example.com" is unreachable more than 5 times in the last 30 minutes.</source>
+        <target>##### Exemplo 7
+
+O servidor está inacessível.
+
+```default
+count(/example.example.com/icmpping,30m,,"0")&gt;5
+```
+
+A expressão é verdadeira se o host "example.example.com" estiver inacessível mais de 5 vezes nos últimos 30 minutos.</target>
+      </trans-unit>
+      <trans-unit id="2f13cb92" xml:space="preserve">
+        <source>##### Example 8
+
+No heartbeats within last 3 minutes.
+
+Use of function nodata():
+
+```default
+nodata(/example.example.com/tick,3m)=1
+```
+
+To make use of this trigger, 'tick' must be defined as a Zabbix [trapper](/manual/config/items/itemtypes/trapper) item.
+The host should periodically send data for this item using zabbix\_sender.
+If no data is received within 180 seconds, the trigger value becomes PROBLEM.
+
+*Note* that 'nodata' can be used for any item type.</source>
+        <target>##### Exemplo 8
+
+Sem heartbeats nos últimos 3 minutos.
+
+Uso da função nodata():
+
+```default
+nodata(/example.example.com/tick,3m)=1
+```
+
+Para utilizar este trigger, 'tick' deve ser definido como um item [trapper](/manual/config/items/itemtypes/trapper) do Zabbix.
+O host deve enviar periodicamente dados para este item usando o zabbix\_sender.
+Se nenhum dado for recebido em 180 segundos, o valor do trigger se tornará PROBLEMA.
+
+*Observe* que 'nodata' pode ser usado para qualquer tipo de item.</target>
+      </trans-unit>
+      <trans-unit id="2c48905a" xml:space="preserve">
+        <source>##### Example 9
+
+CPU activity at night time.
+
+Use of function time():
+
+```default
+min(/Zabbix server/system.cpu.load[all,avg1],5m)&gt;2 and time()&lt;060000
+```
+
+The trigger may change its state to problem only at night time (00:00 - 06:00).</source>
+        <target>##### Exemplo 9
+
+Atividade da CPU durante a noite.
+
+Uso da função time():
+
+```default
+min(/Zabbix server/system.cpu.load[all,avg1],5m)&gt;2 and time()&lt;060000
+```
+
+O trigger pode mudar seu estado para problema apenas durante a noite (00:00 - 06:00).</target>
+      </trans-unit>
+      <trans-unit id="7e0ba13a" xml:space="preserve">
+        <source>##### Example 10
+
+CPU activity at any time with exception.
+
+Use of function time() and **not** operator:
+
+```default
+min(/zabbix/system.cpu.load[all,avg1],5m)&gt;2
+and not (dayofweek()=7 and time()&gt;230000)
+and not (dayofweek()=1 and time()&lt;010000)
+```
+
+The trigger may change its state to problem at any time, except for 2 hours on a week change (Sunday, 23:00 - Monday, 01:00).</source>
+        <target>##### Exemplo 10
+
+Atividade da CPU a qualquer momento, com exceção.
+
+Uso da função time() e do operador **not**:
+
+```default
+min(/zabbix/system.cpu.load[all,avg1],5m)&gt;2
+and not (dayofweek()=7 and time()&gt;230000)
+and not (dayofweek()=1 and time()&lt;010000)
+```
+
+O trigger pode mudar seu estado para problema a qualquer momento, exceto por 2 horas na mudança da semana (domingo, 23:00 - segunda-feira, 01:00).</target>
+      </trans-unit>
+      <trans-unit id="0e6bfc51" xml:space="preserve">
+        <source>##### Example 11
+
+Check if client local time is in sync with Zabbix server time.
+
+Use of function fuzzytime():
+
+```default
+fuzzytime(/MySQL_DB/system.localtime,10s)=0
+```
+
+The trigger will change to the problem state in case when local time on server MySQL\_DB and Zabbix server differs by more than 10 seconds.
+Note that 'system.localtime' must be configured as a [passive check](/manual/appendix/items/activepassive#passive-checks) for Zabbix agent; on Zabbix agent 2 it may be configured as an active check.</source>
+        <target>##### Exemplo 11
+
+Verifique se a hora local do cliente está sincronizada com a hora do servidor Zabbix.
+
+Uso da função fuzzytime():
+
+```default
+fuzzytime(/MySQL_DB/system.localtime,10s)=0
+```
+
+O trigger mudará para o estado de problema caso a hora local no servidor MySQL\_DB e no servidor Zabbix difira por mais de 10 segundos.
+Observe que 'system.localtime' deve ser configurado como uma [verificação passiva](/manual/appendix/items/activepassive#passive-checks) para o agent Zabbix; no agent Zabbix 2 pode ser configurado como uma verificação ativa.</target>
+      </trans-unit>
+      <trans-unit id="47b2e2fd" xml:space="preserve">
+        <source>##### Example 12
+
+Comparing average load today with average load of the same time yesterday (using time shift as `now-1d`).
+
+```default
+avg(/server/system.cpu.load,1h)/avg(/server/system.cpu.load,1h:now-1d)&gt;2
+```
+
+The trigger will fire if the average load of the last hour tops the average load of the same hour yesterday more than two times.</source>
+        <target>##### Exemplo 12
+
+Comparando a carga média de hoje com a carga média do mesmo horário de ontem (usando deslocamento de tempo como `now-1d`).
+
+```default
+avg(/server/system.cpu.load,1h)/avg(/server/system.cpu.load,1h:now-1d)&gt;2
+```
+
+O trigger será disparado se a carga média da última hora ultrapassar a carga média da mesma hora de ontem em mais de duas vezes.</target>
+      </trans-unit>
+      <trans-unit id="bb0f5278" xml:space="preserve">
+        <source>##### Example 13
+
+Using the value of another item to get a trigger threshold:
+
+```default
+last(/Template PfSense/hrStorageFree[{#SNMPVALUE}])&lt;last(/Template PfSense/hrStorageSize[{#SNMPVALUE}])*0.1
+```
+
+The trigger will fire if the free storage drops below 10 percent.</source>
+        <target>##### Exemplo 13
+
+Usando o valor de outro item para obter um limite de trigger:
+
+```default
+last(/Template PfSense/hrStorageFree[{#SNMPVALUE}])&lt;last(/Template PfSense/hrStorageSize[{#SNMPVALUE}])*0.1
+```
+
+O trigger será acionado se o armazenamento livre cair abaixo de 10 por cento.</target>
+      </trans-unit>
+      <trans-unit id="0cc34ec7" xml:space="preserve">
+        <source>##### Example 14
+
+Using [evaluation result](#operators) to get the number of triggers over a threshold:
+
+```default
+(last(/server1/system.cpu.load[all,avg1])&gt;5) + (last(/server2/system.cpu.load[all,avg1])&gt;5) + (last(/server3/system.cpu.load[all,avg1])&gt;5)&gt;=2
+```
+
+The trigger will fire if at least two of the triggers in the expression are in a problem state.</source>
+        <target>##### Exemplo 14
+
+Usando [resultado da avaliação](#operators) para obter o número de triggers acima de um limite:
+
+```default
+(last(/server1/system.cpu.load[all,avg1])&gt;5) + (last(/server2/system.cpu.load[all,avg1])&gt;5) + (last(/server3/system.cpu.load[all,avg1])&gt;5)&gt;=2
+```
+
+O trigger será disparado se pelo menos dois dos triggers na expressão estiverem em estado de problema.</target>
+      </trans-unit>
+      <trans-unit id="adfc6b9d" xml:space="preserve">
+        <source>##### Example 15
+
+Comparing string values of two items - operands here are functions that return strings.
+
+Problem: create an alert if Ubuntu version is different on different hosts
+
+```default
+last(/NY Zabbix server/vfs.file.contents[/etc/os-release])&lt;&gt;last(/LA Zabbix server/vfs.file.contents[/etc/os-release])
+```</source>
+        <target>##### Exemplo 15
+
+Comparando valores de string de dois items - os operandos aqui são funções que retornam strings.
+
+Problema: criar um alerta se a versão do Ubuntu for diferente em hosts diferentes
+
+```default
+last(/NY Zabbix server/vfs.file.contents[/etc/os-release])&lt;&gt;last(/LA Zabbix server/vfs.file.contents[/etc/os-release])
+```</target>
+      </trans-unit>
+      <trans-unit id="c2b4949f" xml:space="preserve">
+        <source>##### Example 16
+
+Comparing two string values - operands are:
+
+-   a function that returns a string
+-   a combination of macros and strings
+
+Problem: detect changes in the DNS query
+
+The item key is:
+
+```default
+net.dns.record[192.0.2.0,{$WEBSITE_NAME},{$DNS_RESOURCE_RECORD_TYPE},2,1]
+```
+
+with macros defined as
+
+```default
+{$WEBSITE_NAME} = example.com
+{$DNS_RESOURCE_RECORD_TYPE} = MX
+```
+
+and normally returns:
+
+```default
+example.com           MX       0 mail.example.com
+```
+
+So our trigger expression to detect if the DNS query result deviated from the expected result is:
+
+```default
+last(/Zabbix server/net.dns.record[192.0.2.0,{$WEBSITE_NAME},{$DNS_RESOURCE_RECORD_TYPE},2,1])&lt;&gt;"{$WEBSITE_NAME}           {$DNS_RESOURCE_RECORD_TYPE}       0 mail.{$WEBSITE_NAME}"
+```
+
+Notice the quotes around the second operand.</source>
+        <target>##### Exemplo 16
+
+Comparando dois valores de string - os operandos são:
+
+-   uma função que retorna uma string
+-   uma combinação de macros e strings
+
+Problema: detectar alterações na consulta DNS
+
+A chave do item é:
+
+```default
+net.dns.record[192.0.2.0,{$WEBSITE_NAME},{$DNS_RESOURCE_RECORD_TYPE},2,1]
+```
+
+com macros definidas como
+
+```default
+{$WEBSITE_NAME} = example.com
+{$DNS_RESOURCE_RECORD_TYPE} = MX
+```
+
+e normalmente retorna:
+
+```default
+example.com           MX       0 mail.example.com
+```
+
+Portanto, nossa expressão de trigger para detectar se o resultado da consulta DNS se desviou do resultado esperado é:
+
+```default
+last(/Zabbix server/net.dns.record[192.0.2.0,{$WEBSITE_NAME},{$DNS_RESOURCE_RECORD_TYPE},2,1])&lt;&gt;"{$WEBSITE_NAME}           {$DNS_RESOURCE_RECORD_TYPE}       0 mail.{$WEBSITE_NAME}"
+```
+
+Observe as aspas ao redor do segundo operando.</target>
+      </trans-unit>
+      <trans-unit id="60fad4fc" xml:space="preserve">
+        <source>##### Example 17
+
+Comparing two string values - operands are:
+
+-   a function that returns a string
+-   a string constant with special characters \\ and "
+
+Problem: detect if the `/tmp/hello` file content is equal to:
+
+```default
+\" //hello ?\"
+```
+
+Option 1. Write the string directly:
+
+```default
+last(/Zabbix server/vfs.file.contents[/tmp/hello])="\\\" //hello ?\\\""
+```
+
+Notice how \\ and " characters are escaped when the string gets compared directly.
+
+Option 2. Use a macro
+
+```default
+{$HELLO_MACRO} = \" //hello ?\"
+```
+
+in the expression:
+
+```default
+last(/Zabbix server/vfs.file.contents[/tmp/hello])={$HELLO_MACRO}
+```</source>
+        <target>##### Exemplo 17
+
+Comparando dois valores de string - os operandos são:
+
+-   uma função que retorna uma string
+-   uma constante de string com caracteres especiais \\ e "
+
+Problema: detectar se o conteúdo do arquivo `/tmp/hello` é igual a:
+
+```default
+\" //hello ?\"
+```
+
+Opção 1. Escreva a string diretamente:
+
+```default
+last(/Zabbix server/vfs.file.contents[/tmp/hello])="\\\" //hello ?\\\""
+```
+
+Observe como os caracteres \\ e " são escapados quando a string é comparada diretamente.
+
+Opção 2. Use uma macro
+
+```default
+{$HELLO_MACRO} = \" //hello ?\"
+```
+
+na expressão:
+
+```default
+last(/Zabbix server/vfs.file.contents[/tmp/hello])={$HELLO_MACRO}
+```</target>
+      </trans-unit>
+      <trans-unit id="6906462b" xml:space="preserve">
+        <source>##### Example 18
+
+Comparing long-term periods.
+
+Problem: Load of Exchange server increased by more than 10% last month
+
+```default
+trendavg(/Exchange/system.cpu.load,1M:now/M)&gt;1.1*trendavg(/Exchange/system.cpu.load,1M:now/M-1M)
+```
+
+You may also use the [Event name](/manual/config/triggers/trigger#configuration) field in trigger configuration to build a meaningful alert message, for example to receive something like
+
+`"Load of Exchange server increased by 24% in July (0.69) comparing to June (0.56)"`
+
+the event name must be defined as:
+
+```default
+Load of {HOST.HOST} server increased by {{?100*trendavg(//system.cpu.load,1M:now/M)/trendavg(//system.cpu.load,1M:now/M-1M)}.fmtnum(0)}% in {{TIME}.fmttime(%B,-1M)} ({{?trendavg(//system.cpu.load,1M:now/M)}.fmtnum(2)}) comparing to {{TIME}.fmttime(%B,-2M)} ({{?trendavg(//system.cpu.load,1M:now/M-1M)}.fmtnum(2)})
+```
+
+It is also useful to allow manual closing in trigger configuration for this kind of problem.</source>
+        <target>##### Exemplo 18
+
+Comparando períodos de longo prazo.
+
+Problema: A carga do servidor Exchange aumentou mais de 10% no mês passado
+
+```default
+trendavg(/Exchange/system.cpu.load,1M:now/M)&gt;1.1*trendavg(/Exchange/system.cpu.load,1M:now/M-1M)
+```
+
+Você também pode usar o campo [Nome do evento](/manual/config/triggers/trigger#configuration) na configuração do trigger para construir uma mensagem de alerta significativa, por exemplo, para receber algo como
+
+`"A carga do servidor Exchange aumentou em 24% em julho (0,69) em comparação com junho (0,56)"`
+
+o nome do evento deve ser definido como:
+
+```default
+Load of {HOST.HOST} server increased by {{?100*trendavg(//system.cpu.load,1M:now/M)/trendavg(//system.cpu.load,1M:now/M-1M)}.fmtnum(0)}% in {{TIME}.fmttime(%B,-1M)} ({{?trendavg(//system.cpu.load,1M:now/M)}.fmtnum(2)}) comparing to {{TIME}.fmttime(%B,-2M)} ({{?trendavg(//system.cpu.load,1M:now/M-1M)}.fmtnum(2)})
+```
+
+Também é útil permitir o fechamento manual na configuração do trigger para esse tipo de problema.</target>
+      </trans-unit>
+      <trans-unit id="contribute" xml:space="preserve">
+        <source>
+::: note-contribute
+Have a trigger expressions example that might be useful to others? Use the [Example suggestion form](#report-example) to send it to Zabbix developers.
+:::</source>
+        <target>
+::: nota-contribuição
+Você tem um exemplo de trigger expressions que pode ser útil para outras pessoas? Utilize o formulário [Example suggestion form](#report-example) para enviá-lo aos desenvolvedores do Zabbix.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3f1b1c81" xml:space="preserve">
+        <source>#### Hysteresis
+
+Sometimes an interval is needed between problem and recovery states, rather than a simple threshold.
+For example, if we want to define a trigger that reports a problem when server room temperature goes above 20°C and we want it to stay in the problem state until the temperature drops below 15°C, a simple trigger threshold at 20°C will not be enough.
+
+Instead, we need to define a trigger expression for the problem event first (temperature above 20°C).
+Then we need to define an additional recovery condition (temperature below 15°C).
+This is done by defining an additional *Recovery expression* parameter when [defining](/manual/config/triggers/trigger) a trigger.
+
+In this case, problem recovery will take place in two steps:
+
+-   First, the problem expression (temperature above 20°C) will have to evaluate to FALSE
+-   Second, the recovery expression (temperature below 15°C) will have to evaluate to TRUE
+
+The recovery expression will be evaluated only when the problem event is resolved first.
+
+::: notewarning
+The recovery expression being TRUE alone does not resolve a problem if the problem expression is still TRUE!
+:::</source>
+        <target>#### Histerese
+
+Às vezes, é necessário um intervalo entre os estados de problema e recuperação, em vez de um simples limiar.
+Por exemplo, se quisermos definir um trigger que relate um problema quando a temperatura da sala do servidor ultrapassar 20°C e quisermos que ele permaneça no estado de problema até que a temperatura caia abaixo de 15°C, um simples limiar de trigger em 20°C não será suficiente.
+
+Em vez disso, precisamos definir primeiro uma expressão de trigger para o evento de problema (temperatura acima de 20°C).
+Em seguida, precisamos definir uma condição adicional de recuperação (temperatura abaixo de 15°C).
+Isso é feito definindo um parâmetro adicional *Expressão de recuperação* ao [definir](/manual/config/triggers/trigger) um trigger.
+
+Neste caso, a recuperação do problema ocorrerá em duas etapas:
+
+-   Primeiro, a expressão de problema (temperatura acima de 20°C) terá que ser avaliada como FALSA
+-   Em segundo lugar, a expressão de recuperação (temperatura abaixo de 15°C) terá que ser avaliada como VERDADEIRA
+
+A expressão de recuperação será avaliada somente quando o evento de problema for resolvido primeiro.
+
+::: notewarning
+A expressão de recuperação sendo VERDADEIRA sozinha não resolve um problema se a expressão de problema ainda for VERDADEIRA!
+:::</target>
+      </trans-unit>
+      <trans-unit id="942a7e0e" xml:space="preserve">
+        <source>##### Example 1
+
+Temperature in server room is too high.
+
+Problem expression:
+
+```default
+last(/server/temp)&gt;20
+```
+
+Recovery expression:
+
+```default
+last(/server/temp)&lt;=15
+```</source>
+        <target>##### Exemplo 1
+
+A temperatura na sala do servidor está muito alta.
+
+Expressão do problema:
+
+```default
+last(/server/temp)&gt;20
+```
+
+Expressão de recuperação:
+
+```default
+last(/server/temp)&lt;=15
+```</target>
+      </trans-unit>
+      <trans-unit id="bddf0717" xml:space="preserve">
+        <source>##### Example 2
+
+Free disk space is too low.
+
+Problem expression: it is less than 10GB for last 5 minutes
+
+```default
+max(/server/vfs.fs.size[/,free],5m)&lt;10G
+```
+
+Recovery expression: it is more than 40GB for last 10 minutes
+
+```default
+min(/server/vfs.fs.size[/,free],10m)&gt;40G
+```</source>
+        <target>##### Exemplo 2
+
+O espaço livre em disco está muito baixo.
+
+Expressão do problema: é menor que 10GB nos últimos 5 minutos
+
+```default
+max(/server/vfs.fs.size[/,free],5m)&lt;10G
+```
+
+Expressão de recuperação: é maior que 40GB nos últimos 10 minutos
+
+```default
+min(/server/vfs.fs.size[/,free],10m)&gt;40G
+```</target>
+      </trans-unit>
+      <trans-unit id="6fc2eb1c" xml:space="preserve">
+        <source>#### Expressions with unknown operands
+
+Generally an unknown operand (such as an unsupported item) in the expression will immediately render the trigger value to `Unknown`.
+
+However, in some cases unknown operands (unsupported items, function errors) are admitted into expression evaluation:
+
+-   The `nodata()` function is evaluated regardless of whether the referenced item is supported or not.
+-   Logical expressions with OR and AND can be evaluated to known values in two cases regardless of unknown operands:
+    -   **Case 1**: "`1 or some_function(unsupported_item1) or some_function(unsupported_item2) or ...`" can be evaluated to known result ('1' or "Problem"),
+    -   **Case 2**: "`0 and some_function(unsupported_item1) and some_function(unsupported_item2) and ...`" can be evaluated to known result ('0' or "OK").&lt;br&gt;
+        Zabbix tries to evaluate such logical expressions by taking unsupported items as unknown operands.
+        In the two cases above a known value will be produced ("Problem" or "OK", respectively); in **all other** cases the trigger will evaluate to `Unknown`.
+-   If the function evaluation for a supported item results in error, the function value becomes `Unknown` and it takes part as unknown operand in further expression evaluation.
+
+Note that unknown operands may "disappear" only in logical expressions as described above.
+In arithmetic expressions unknown operands always lead to the result `Unknown` (except division by 0).
+
+::: noteimportant
+An expression that results in `Unknown` does not change the trigger state ("Problem/OK").
+So, if it was "Problem" (see Case 1), it stays in the same problem state even if the known part is resolved ('1' becomes '0'), because the expression is now evaluated to `Unknown` and that does not change the trigger state.
+:::
+
+If a trigger expression with several unsupported items evaluates to `Unknown` the error message in the frontend refers to the last unsupported item evaluated.</source>
+        <target>#### Expressões com operandos desconhecidos
+
+Geralmente, um operando desconhecido (como um item não suportado) na expressão fará com que o valor do trigger seja imediatamente definido como `Desconhecido`.
+
+No entanto, em alguns casos, operandos desconhecidos (itens não suportados, erros de função) são admitidos na avaliação da expressão:
+
+-   A função `nodata()` é avaliada independentemente de o item referenciado ser suportado ou não.
+-   Expressões lógicas com OR e AND podem ser avaliadas para valores conhecidos em dois casos, independentemente de operandos desconhecidos:
+    -   **Caso 1**: "`1 or alguma_função(item_não_suportado1) or alguma_função(item_não_suportado2) or ...`" pode ser avaliado para um resultado conhecido ('1' ou "Problema"),
+    -   **Caso 2**: "`0 and alguma_função(item_não_suportado1) and alguma_função(item_não_suportado2) and ...`" pode ser avaliado para um resultado conhecido ('0' ou "OK").&lt;br&gt;
+        O Zabbix tenta avaliar tais expressões lógicas considerando itens não suportados como operandos desconhecidos.
+        Nos dois casos acima, um valor conhecido será produzido ("Problema" ou "OK", respectivamente); em **todos os outros** casos, o trigger será avaliado como `Desconhecido`.
+-   Se a avaliação da função para um item suportado resultar em erro, o valor da função se torna `Desconhecido` e ela participa como operando desconhecido em avaliações posteriores da expressão.
+
+Observe que operandos desconhecidos podem "desaparecer" apenas em expressões lógicas, conforme descrito acima.
+Em expressões aritméticas, operandos desconhecidos sempre levam ao resultado `Desconhecido` (exceto divisão por 0).
+
+::: noteimportant
+Uma expressão que resulta em `Desconhecido` não altera o estado do trigger ("Problema/OK").
+Portanto, se estava em "Problema" (veja o Caso 1), permanece no mesmo estado de problema mesmo que a parte conhecida seja resolvida ('1' se torne '0'), porque a expressão agora é avaliada como `Desconhecido` e isso não altera o estado do trigger.
+:::
+
+Se uma expressão de trigger com vários itens não suportados for avaliada como `Desconhecido`, a mensagem de erro no frontend se refere ao último item não suportado avaliado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

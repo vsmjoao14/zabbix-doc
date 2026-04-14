@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/operation/other.md">
+    <body>
+      <trans-unit id="ec342157" xml:space="preserve">
+        <source># 3 Additional operations</source>
+        <target># 3 Operações adicionais</target>
+      </trans-unit>
+      <trans-unit id="748f7486" xml:space="preserve">
+        <source>#### Overview
+
+In this section you may find some details of [additional
+operations](/manual/config/notifications/action/operation) for
+discovery/autoregistration events.</source>
+        <target>#### Visão geral
+
+Nesta seção você pode encontrar alguns detalhes de [adicionais
+operações](/manual/config/notifications/action/operation) para
+eventos de descoberta/autoregistro.</target>
+      </trans-unit>
+      <trans-unit id="903c037b" xml:space="preserve">
+        <source>##### Adding host
+
+Hosts are added during the discovery process, as soon as a host is
+discovered, rather than at the end of the discovery process.
+
+::: notetip
+As network discovery can take some time due to many
+unavailable hosts/services having patience and using reasonable IP
+ranges is advisable.
+:::
+
+When adding a host, its name is decided by the standard
+**gethostbyname** function. If the host can be resolved, resolved name
+is used. If not, the IP address is used. Besides, if IPv6 address must
+be used for a host name, then all ":" (colons) are replaced by "\_"
+(underscores), since colons are not allowed in host names.
+
+::: noteimportant
+If performing discovery by a proxy, currently
+hostname lookup still takes place on Zabbix server.
+:::
+
+::: noteimportant
+If a host already exists in Zabbix configuration with the same name as 
+a newly discovered one, Zabbix will add **\_N** to the hostname, 
+where **N** is increasing number, starting with 2.
+:::</source>
+        <target>##### Adicionando host
+
+Hosts são adicionados durante o processo de descoberta, assim que um host é descoberto, em vez de no final do processo de descoberta.
+
+::: notetip
+Como a descoberta de rede pode levar algum tempo devido a muitos hosts/serviços indisponíveis, é aconselhável ter paciência e usar intervalos de IP razoáveis.
+:::
+
+Ao adicionar um host, seu nome é decidido pela função padrão **gethostbyname**. Se o host puder ser resolvido, o nome resolvido será usado. Caso contrário, o endereço IP será usado. Além disso, se o endereço IPv6 precisar ser usado como nome do host, todos os ":" (dois-pontos) serão substituídos por "\_" (sublinhados), pois dois-pontos não são permitidos em nomes de host.
+
+::: noteimportant
+Se estiver realizando a descoberta por um proxy, atualmente a pesquisa do nome do host ainda ocorre no Zabbix server.
+:::
+
+::: noteimportant
+Se já existir um host na configuração do Zabbix com o mesmo nome de um recém-descoberto, o Zabbix adicionará **\_N** ao nome do host, onde **N** é um número crescente, começando por 2.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

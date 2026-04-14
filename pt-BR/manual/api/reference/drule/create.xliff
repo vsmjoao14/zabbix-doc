@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/drule/create.md">
+    <body>
+      <trans-unit id="8102730f" xml:space="preserve">
+        <source># drule.create</source>
+        <target># drule.create</target>
+      </trans-unit>
+      <trans-unit id="9e7d03a2" xml:space="preserve">
+        <source>### Description
+
+`object drule.create(object/array discoveryRules)`
+
+This method allows to create new discovery rules.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object drule.create(object/array discoveryRules)`
+
+Este método permite criar novas regras de descoberta.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="7afdb3b3" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Discovery rules to create.
+
+Additionally to the [standard discovery rule
+properties](object#discovery-rule), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dchecks|array|[Discovery checks](/manual/api/reference/dcheck/object) to create for the discovery rule.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object/array)` Regras de descoberta a serem criadas.
+
+Além das [propriedades padrão da regra de descoberta](object#discovery-rule), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dchecks|array|[Verificações de descoberta](/manual/api/reference/dcheck/object) a serem criadas para a regra de descoberta.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="2eb6d0d5" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created
+discovery rules under the `druleids` property. The order of the
+returned IDs matches the order of the passed discovery rules.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs das
+regras de descoberta sob a propriedade `druleids`. A ordem dos IDs retornados correspondem à ordem das regras de descoberta passadas.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b03b87c1" xml:space="preserve">
+        <source>#### Create a discovery rule
+
+Create a discovery rule to find machines running the Zabbix agent in the
+local network. The rule must use a single Zabbix agent check on port
+10050.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "drule.create",
+    "params": {
+        "name": "Zabbix agent discovery",
+        "iprange": "192.168.1.1-255",
+        "concurrency_max": "10",
+        "dchecks": [
+            {
+                "type": "9",
+                "key_": "system.uname",
+                "ports": "10050",
+                "uniq": "0"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "druleids": [
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar uma regra de descoberta
+
+Crie uma regra de descoberta para encontrar máquinas executando o agent Zabbix na
+rede local. A regra deve usar uma única verificação do agent Zabbix na porta
+10050.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "drule.create",
+    "params": {
+        "name": "Zabbix agent discovery",
+        "iprange": "192.168.1.1-255",
+        "concurrency_max": "10",
+        "dchecks": [
+            {
+                "type": "9",
+                "key_": "system.uname",
+                "ports": "10050",
+                "uniq": "0"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "druleids": [
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="54664cce" xml:space="preserve">
+        <source>### See also
+
+-   [Discovery
+    check](/manual/api/reference/dcheck/object#discovery-check)</source>
+        <target>### Veja também
+
+-   [Discovery
+    check](/manual/api/reference/dcheck/object#discovery-check)</target>
+      </trans-unit>
+      <trans-unit id="1333854c" xml:space="preserve">
+        <source>### Source
+
+CDRule::create() in *ui/include/classes/api/services/CDRule.php*.</source>
+        <target>### Fonte
+
+CDRule::create() in *ui/include/classes/api/services/CDRule.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

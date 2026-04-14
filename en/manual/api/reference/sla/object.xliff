@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/sla/object.md">
+    <body>
+      <trans-unit id="4e570b8c" xml:space="preserve">
+        <source># SLA object
+
+The following objects are directly related to the `sla` (Service Level Agreement) API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8451803c" xml:space="preserve">
+        <source>### SLA
+
+The SLA object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|slaid|ID|ID of the SLA.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the SLA.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|period|integer|Reporting period of the SLA.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - daily;&lt;br&gt;1 - weekly;&lt;br&gt;2 - monthly;&lt;br&gt;3 - quarterly;&lt;br&gt;4 - annually.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|slo|float|Minimum acceptable Service Level Objective expressed as a percent. If the Service Level Indicator (SLI) drops lower, the SLA is considered to be in problem/unfulfilled state.&lt;br&gt;&lt;br&gt;Possible values: 0-100 (up to 4 fractional digits).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|effective_date|integer|Effective date of the SLA.&lt;br&gt;&lt;br&gt;Possible values: date timestamp in UTC.|
+|timezone|string|Reporting time zone, for example: `Europe/London`, `UTC`.&lt;br&gt;&lt;br&gt;For the full list of supported time zones please refer to [PHP documentation](https://www.php.net/manual/en/timezones.php).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|status|integer|Status of the SLA.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* disabled SLA;&lt;br&gt;1 - enabled SLA.|
+|description|string|Description of the SLA.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="632f7fa7" xml:space="preserve">
+        <source>### SLA schedule
+
+The SLA schedule object defines periods where the connected service(s) are scheduled to be in working order.
+It has the following properties.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="db954c0c" xml:space="preserve">
+        <source>|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|period\_from|integer|Starting time of the recurrent weekly period of time (inclusive).&lt;br&gt;&lt;br&gt;Possible values: number of seconds (counting from Sunday).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|period\_to|integer|Ending time of the recurrent weekly period of time (exclusive).&lt;br&gt;&lt;br&gt;Possible values: number of seconds (counting from Sunday).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5bbe7eb6" xml:space="preserve">
+        <source>### SLA excluded downtime
+
+The excluded downtime object defines periods where the connected service(s) are scheduled to be out of working order,
+without affecting SLI, e.g., undergoing planned maintenance.
+It has the following properties.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fa71231c" xml:space="preserve">
+        <source>
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Name of the excluded downtime.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|period\_from|integer|Starting time of the excluded downtime (inclusive).&lt;br&gt;&lt;br&gt;Possible values: timestamp.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|period\_to|integer|Ending time of the excluded downtime (exclusive).&lt;br&gt;&lt;br&gt;Possible values: timestamp.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9f9ccbfd" xml:space="preserve">
+        <source>### SLA service tag
+
+The SLA service tag object links services to include in the calculations for the SLA. It has the following properties.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e4881380" xml:space="preserve">
+        <source>|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|SLA service tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|operator|integer|SLA service tag [operator](/manual/it_services/sla#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Equals;&lt;br&gt;2 - Contains.|
+|value|string|SLA service tag value.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

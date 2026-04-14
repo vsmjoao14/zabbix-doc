@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade_notes_701.md">
+    <body>
+      <trans-unit id="22873601" xml:space="preserve">
+        <source># 12 Upgrade notes for 7.0.1</source>
+        <target># 12 Notas de atualização para 7.0.1</target>
+      </trans-unit>
+      <trans-unit id="e6bd2985" xml:space="preserve">
+        <source>
+## Breaking changes</source>
+        <target>## Mudanças incompatíveis</target>
+      </trans-unit>
+      <trans-unit id="9012edf5" xml:space="preserve">
+        <source>#### Server crash with TimescaleDB after upgrade from 7.0
+
+Upgrading to Zabbix 7.0.1 (or later) from Zabbix 7.0.0 with TimescaleDB results in a server crash.
+This issue is caused by a workaround to a compression job issue in the auditlog table in Zabbix 7.0 that irreversibly changed the compression policy of the auditlog table.
+
+See [known issues](/manual/installation/known_issues#server-crash-with-timescaledb-after-upgrade-from-7.0) for details of fixing the auditlog table manually.
+
+Note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.1 (or later).
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <target>#### Falha do server com TimescaleDB após atualização da versão 7.0
+
+Atualizar para o Zabbix 7.0.1 (ou posterior) a partir do Zabbix 7.0.0 com TimescaleDB resulta em uma falha do server.
+Esse problema é causado por uma solução alternativa para um problema de compressão na tabela auditlog no Zabbix 7.0 que alterou irreversivelmente a política de compressão da tabela auditlog.
+
+Veja [problemas conhecidos](/manual/installation/known_issues#server-crash-with-timescaledb-after-upgrade-from-7.0) para detalhes de como corrigir a tabela auditlog manualmente.
+
+Observe que não deve haver tais problemas para atualizações de versões do Zabbix anteriores à 7.0 para a 7.0.1 (ou posterior).
+Para instruções de atualização, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</target>
+      </trans-unit>
+      <trans-unit id="47dea655" xml:space="preserve">
+        <source>#### Database restore error with PostgreSQL/TimescaleDB after upgrade from 7.0.0-7.0.4
+
+Using [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) to restore a PostgreSQL or TimescaleDB backup created in Zabbix 7.0.0-7.0.4 will result in a missing `base36_decode` function error, causing the restore to fail.
+This error occurs when restoring a backup created with [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+See [known issues](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) for details on fixing this issue manually **before** creating the backup.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.5.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <target>#### Erro de restauração do banco de dados com PostgreSQL/TimescaleDB após atualização da versão 7.0.0-7.0.4
+
+Usar o [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) para restaurar um backup do PostgreSQL ou TimescaleDB criado no Zabbix 7.0.0-7.0.4 resultará em um erro de função `base36_decode` ausente, fazendo com que a restauração falhe.
+Esse erro ocorre ao restaurar um backup criado com [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+Consulte [problemas conhecidos](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) para obter detalhes sobre como corrigir esse problema manualmente **antes** de criar o backup.
+
+Se você ainda não atualizou para o Zabbix 7.0.0, observe que não deve haver tais problemas para atualizações de versões anteriores à 7.0 do Zabbix para a 7.0.5.
+Para instruções de atualização, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</target>
+      </trans-unit>
+      <trans-unit id="08d65c3c" xml:space="preserve">
+        <source>
+## Other</source>
+        <target>## Outros</target>
+      </trans-unit>
+      <trans-unit id="d1d6b5e3" xml:space="preserve">
+        <source>#### New index on auditlog table
+
+A new index has been added to the `auditlog` table to improve database and frontend response times when filtering records by *Recordset ID* in the [Audit log](/manual/web_interface/frontend_sections/reports/audit_log).
+
+Note that users with large audit logs may experience extended upgrade times due to the database size.</source>
+        <target>#### Novo índice na tabela auditlog
+
+Um novo índice foi adicionado à tabela `auditlog` para melhorar os tempos de resposta do banco de dados e do frontend ao filtrar registros por *ID do conjunto de registros* no [Log de auditoria](/manual/web_interface/frontend_sections/reports/audit_log).
+
+Observe que usuários com grandes logs de auditoria podem experimentar tempos de atualização prolongados devido ao tamanho do banco de dados.</target>
+      </trans-unit>
+      <trans-unit id="8814f21f" xml:space="preserve">
+        <source>#### Minimum required TimescaleDB version
+
+The minimum required version of TimescaleDB is now 2.13.0.</source>
+        <target>#### Versão mínima exigida do TimescaleDB
+
+A versão mínima exigida do TimescaleDB agora é 2.13.0.</target>
+      </trans-unit>
+      <trans-unit id="162dc06f" xml:space="preserve">
+        <source>
+#### Server to stop with read-only database
+
+A standalone Zabbix server will now stop if the database becomes read-only.</source>
+        <target>#### O server será interrompido com banco de dados somente leitura
+
+Um server Zabbix independente agora será interrompido se o banco de dados se tornar somente leitura.</target>
+      </trans-unit>
+      <trans-unit id="14671bdb" xml:space="preserve">
+        <source>## Items</source>
+        <target>## Items</target>
+      </trans-unit>
+      <trans-unit id="2913900f" xml:space="preserve">
+        <source>#### VMware event log monitoring
+
+The [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) item now also returns user information.</source>
+        <target>#### Monitoramento de log de eventos do VMware
+
+O item [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) agora também retorna informações do usuário.</target>
+      </trans-unit>
+      <trans-unit id="47a151ed" xml:space="preserve">
+        <source>#### DNS service performance
+
+The [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) item now returns a response time instead of `0` when the DNS server responds with an error code (for example, `NXDOMAIN` or `SERVFAIL`).</source>
+        <target>#### Desempenho do serviço DNS
+
+O item [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) agora retorna um tempo de resposta em vez de `0` quando o servidor DNS responde com um código de erro (por exemplo, `NXDOMAIN` ou `SERVFAIL`).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

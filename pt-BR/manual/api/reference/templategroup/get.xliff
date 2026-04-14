@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/templategroup/get.md">
+    <body>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source># templategroup.get</source>
+        <target># templategroup.get</target>
+      </trans-unit>
+      <trans-unit id="b5ff62ed" xml:space="preserve">
+        <source>### Description
+
+`integer/array templategroup.get(object parameters)`
+
+The method allows to retrieve template groups according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array templategroup.get(object parameters)`
+
+O método permite recuperar grupos de templates de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6102edd8" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|graphids|ID/array|Return only template groups that contain templates with the given graphs.|
+|groupids|ID/array|Return only template groups with the given template group IDs.|
+|templateids|ID/array|Return only template groups that contain the given templates.|
+|triggerids|ID/array|Return only template groups that contain templates with the given triggers.|
+|with\_graphs|boolean|Return only template groups that contain templates with graphs.|
+|with\_graph\_prototypes|boolean|Return only template groups that contain templates with graph prototypes.|
+|with\_httptests|boolean|Return only template groups that contain templates with web checks.|
+|with\_items|boolean|Return only template groups that contain templates with items.&lt;br&gt;&lt;br&gt;Overrides the `with_simple_graph_items` parameters.|
+|with\_item\_prototypes|boolean|Return only template groups that contain templates with item prototypes.&lt;br&gt;&lt;br&gt;Overrides the `with_simple_graph_item_prototypes` parameter.|
+|with\_simple\_graph\_item\_prototypes|boolean|Return only template groups that contain templates with item prototypes, which are enabled for creation and have numeric type of information.|
+|with\_simple\_graph\_items|boolean|Return only template groups that contain templates with numeric items.|
+|with\_templates|boolean|Return only template groups that contain templates.|
+|with\_triggers|boolean|Return only template groups that contain templates with triggers.|
+|selectTemplates|query|Return a [`templates`](/manual/api/reference/template/object) property with the templates that belong to the template group.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|limitSelects|integer|Limits the number of records returned by subselects.&lt;br&gt;&lt;br&gt;Applies to the following subselects:&lt;br&gt;`selectTemplates` - results will be sorted by `template`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `groupid`, `name`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|graphids|ID/array|Retorna apenas grupos de templates que contenham templates com os gráficos informados.|
+|groupids|ID/array|Retorna apenas grupos de templates com os IDs de grupo de template informados.|
+|templateids|ID/array|Retorna apenas grupos de templates que contenham os templates informados.|
+|triggerids|ID/array|Retorna apenas grupos de templates que contenham templates com os triggers informados.|
+|with\_graphs|boolean|Retorna apenas grupos de templates que contenham templates com gráficos.|
+|with\_graph\_prototypes|boolean|Retorna apenas grupos de templates que contenham templates com protótipos de gráficos.|
+|with\_httptests|boolean|Retorna apenas grupos de templates que contenham templates com verificações web.|
+|with\_items|boolean|Retorna apenas grupos de templates que contenham templates com items.&lt;br&gt;&lt;br&gt;Sobrescreve os parâmetros `with_simple_graph_items`.|
+|with\_item\_prototypes|boolean|Retorna apenas grupos de templates que contenham templates com protótipos de item.&lt;br&gt;&lt;br&gt;Sobrescreve o parâmetro `with_simple_graph_item_prototypes`.|
+|with\_simple\_graph\_item\_prototypes|boolean|Retorna apenas grupos de templates que contenham templates com protótipos de item, que estejam habilitados para criação e tenham tipo de informação numérica.|
+|with\_simple\_graph\_items|boolean|Retorna apenas grupos de templates que contenham templates com items numéricos.|
+|with\_templates|boolean|Retorna apenas grupos de templates que contenham templates.|
+|with\_triggers|boolean|Retorna apenas grupos de templates que contenham templates com triggers.|
+|selectTemplates|query|Retorna uma propriedade [`templates`](/manual/api/reference/template/object) com os templates que pertencem ao grupo de template.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|limitSelects|integer|Limita o número de registros retornados por subconsultas.&lt;br&gt;&lt;br&gt;Aplica-se às seguintes subconsultas:&lt;br&gt;`selectTemplates` - os resultados serão classificados por `template`.|
+|sortfield|string/array|Classifica o resultado pelas propriedades informadas.&lt;br&gt;&lt;br&gt;Valores possíveis: `groupid`, `name`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="2bc18eb2" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+-   um array de objetos;
+-   a contagem de objetos recuperados, se o parâmetro `countOutput` foi utilizado.</target>
+      </trans-unit>
+      <trans-unit id="802b3dd1" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="c32b9462" xml:space="preserve">
+        <source>#### Retrieving data by name
+
+Retrieve all data about two template groups named "Templates/Databases" and
+"Templates/Modules".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "templategroup.get",
+    "params": {
+        "output": "extend",
+        "filter": {
+            "name": [
+                "Templates/Databases",
+                "Templates/Modules"
+            ]
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "groupid": "13",
+            "name": "Templates/Databases",
+            "uuid": "748ad4d098d447d492bb935c907f652f"
+        },
+        {
+            "groupid": "8",
+            "name": "Templates/Modules",
+            "uuid": "57b7ae836ca64446ba2c296389c009b7"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando dados pelo nome
+
+Recupere todos os dados sobre dois grupos de template chamados "Templates/Databases" e
+"Templates/Modules".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "templategroup.get",
+    "params": {
+        "output": "extend",
+        "filter": {
+            "name": [
+                "Templates/Databases",
+                "Templates/Modules"
+            ]
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "groupid": "13",
+            "name": "Templates/Databases",
+            "uuid": "748ad4d098d447d492bb935c907f652f"
+        },
+        {
+            "groupid": "8",
+            "name": "Templates/Modules",
+            "uuid": "57b7ae836ca64446ba2c296389c009b7"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="585b4960" xml:space="preserve">
+        <source>### See also
+
+-   [Template](/manual/api/reference/template/object#template)</source>
+        <target>### Veja também
+
+-   [Template](/manual/api/reference/template/object#template)</target>
+      </trans-unit>
+      <trans-unit id="31239fd5" xml:space="preserve">
+        <source>### Source
+
+CTemplateGroup::get() in *ui/include/classes/api/services/CTemplateGroup.php*.</source>
+        <target>### Fonte
+
+CTemplateGroup::get() em *ui/include/classes/api/services/CTemplateGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/proxygroup/object.md">
+    <body>
+      <trans-unit id="184c01b6" xml:space="preserve">
+        <source># Proxy group object
+
+The following objects are directly related to the `proxygroup` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/proxygroup/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="98298e41" xml:space="preserve">
+        <source>### Proxy group
+
+The proxy group object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|proxy_groupid|ID|ID of the proxy group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the proxy group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the proxy group.|
+|failover_delay|string|Period during which a proxy in the proxy group must communicate with Zabbix server to be considered online.&lt;br&gt;&lt;br&gt;Time suffixes are supported, e.g. 30s, 1m.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Possible values: 10s-15m.&lt;br&gt;&lt;br&gt;Default: 1m.|
+|min_online|string|Minimum number of online proxies required to keep the proxy group online.&lt;br&gt;&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Possible values range: 1-1000.&lt;br&gt;&lt;br&gt;Default: 1.|
+|state|integer|State of the proxy group.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Unknown;&lt;br&gt;1 - Offline;&lt;br&gt;2 - Recovering;&lt;br&gt;3 - Online;&lt;br&gt;4 - Degrading.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/proxygroup/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

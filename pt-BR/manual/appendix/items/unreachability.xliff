@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/items/unreachability.md">
+    <body>
+      <trans-unit id="02f012f5" xml:space="preserve">
+        <source># 11 Unreachable/unavailable host interface settings</source>
+        <target># 11 Configurações de interface de host inacessível/indisponível</target>
+      </trans-unit>
+      <trans-unit id="b32082d6" xml:space="preserve">
+        <source>#### Overview
+
+Several configuration
+[parameters](/manual/appendix/config/zabbix_server) define how Zabbix
+server should behave when an agent check (Zabbix, SNMP, IPMI, JMX) fails
+and a host interface becomes unreachable.</source>
+        <target>#### Visão geral
+
+Diversos [parâmetros de
+configuração](/pt/manual/appendix/config/zabbix_server) definem como o
+Zabbix Server irá agir quando uma verificação de agente (Zabbix, SNMP,
+IPMI, JMX) falhar e um host passar a se tornar inacessível.</target>
+      </trans-unit>
+      <trans-unit id="e56dd03b" xml:space="preserve">
+        <source>#### Unreachable interface
+
+A host interface is treated as unreachable after a failed check (network
+error, timeout) by Zabbix, SNMP, IPMI or JMX agents. Since Zabbix 6.2.0, active Zabbix agent checks also affect interface availability. When active checks become unavailable, they contribute to the overall availability status of the agent interface.
+
+From the moment an interface becomes unreachable, [**UnreachableDelay**](/manual/appendix/config/zabbix_server#unreachabledelay) defines how often it is rechecked using one of the items (including LLD rules). 
+These rechecks are performed by unreachable pollers (or IPMI pollers for IPMI checks). 
+By default, the interval between consecutive reachability checks is 15 seconds.
+
+::: noteimportant
+Checks performed by asynchronous pollers are not moved to unreachable pollers.
+:::
+
+In the Zabbix server log unreachability is indicated by messages like:
+
+    Zabbix agent item "system.cpu.load[percpu,avg1]" on host "New host" failed: first network error, wait for 15 seconds
+    Zabbix agent item "system.cpu.load[percpu,avg15]" on host "New host" failed: another network error, wait for 15 seconds
+
+The log messages specify the exact item that failed and its type (Zabbix agent).
+
+::: noteclassic
+The *Timeout* parameter will also affect how early an
+interface is rechecked during unreachability. If Timeout is set to 20
+seconds and UnreachableDelay to 30 seconds, the next check will be in 50
+seconds after the first attempt.
+:::
+
+The **UnreachablePeriod** parameter defines the total duration of the unreachability
+period. By default UnreachablePeriod is 45 seconds.
+This value should be several times larger than UnreachableDelay to ensure that an interface is rechecked multiple times before being marked as unavailable. 
+
+An internal item, [zabbix\[host,active_agent,available\]](/manual/config/items/itemtypes/internal#active.available), allows monitoring the availability of active checks in unreachable scenarios.</source>
+        <target>#### Interface inacessível
+
+Uma interface de host é tratada como inacessível após uma verificação com falha (erro de rede, timeout) pelos agentes Zabbix, SNMP, IPMI ou JMX. Desde o Zabbix 6.2.0, as verificações ativas do agent Zabbix também afetam a disponibilidade da interface. Quando as verificações ativas se tornam indisponíveis, elas contribuem para o status geral de disponibilidade da interface do agent.
+
+A partir do momento em que uma interface se torna inacessível, o parâmetro [**UnreachableDelay**](/manual/appendix/config/zabbix_server#unreachabledelay) define com que frequência ela será rechecada usando um dos items (incluindo regras LLD).
+Essas rechecagens são realizadas por pollers de inacessibilidade (ou pollers IPMI para verificações IPMI).
+Por padrão, o intervalo entre verificações consecutivas de acessibilidade é de 15 segundos.
+
+::: noteimportant
+As verificações realizadas por pollers assíncronos não são movidas para pollers de inacessibilidade.
+:::
+
+No log do server Zabbix, a inacessibilidade é indicada por mensagens como:
+
+    Zabbix agent item "system.cpu.load[percpu,avg1]" on host "New host" failed: first network error, wait for 15 seconds
+    Zabbix agent item "system.cpu.load[percpu,avg15]" on host "New host" failed: another network error, wait for 15 seconds
+
+As mensagens de log especificam exatamente o item que falhou e seu tipo (agent Zabbix).
+
+::: noteclassic
+O parâmetro *Timeout* também afetará o quão cedo uma interface será rechecada durante a inacessibilidade. Se o Timeout estiver definido para 20 segundos e o UnreachableDelay para 30 segundos, a próxima verificação será em 50 segundos após a primeira tentativa.
+:::
+
+O parâmetro **UnreachablePeriod** define a duração total do período de inacessibilidade. Por padrão, o UnreachablePeriod é de 45 segundos.
+Esse valor deve ser várias vezes maior que o UnreachableDelay para garantir que uma interface seja rechecada várias vezes antes de ser marcada como indisponível.
+
+Um item interno, [zabbix\[host,active_agent,available\]](/manual/config/items/itemtypes/internal#active.available), permite monitorar a disponibilidade de verificações ativas em cenários de inacessibilidade.</target>
+      </trans-unit>
+      <trans-unit id="ba32db14" xml:space="preserve">
+        <source>##### Switching interface back to available
+
+When the unreachability period is over, the interface is polled again,
+decreasing priority for item that turned the interface into unreachable
+state. If the unreachable interface reappears, the monitoring returns to
+normal automatically:
+
+    resuming Zabbix agent checks on host "New host": connection restored
+
+::: noteclassic
+Once interface becomes available, the host does not poll all
+its items immediately for two reasons:
+
+-   It might overload the host.
+-   The interface restore time is not always matching planned item
+    polling schedule time.
+
+So, after the interface becomes available, items are not polled
+immediately, but they are getting rescheduled to their next polling
+round.
+:::</source>
+        <target>##### Alternando a interface de volta para disponível
+
+Quando o período de inacessibilidade termina, a interface é sondada novamente,
+diminuindo a prioridade para o item que tornou a interface inacessível
+Estado. Se a interface inacessível reaparecer, o monitoramento retorna ao
+normal automaticamente:
+
+    retomando as verificações do agente Zabbix no host "Novo host": conexão restaurada
+
+::: noteclassic
+Uma vez que a interface se torna disponível, o host não pesquisa todos
+seus itens imediatamente por dois motivos:
+
+- Pode sobrecarregar o host.
+- O tempo de restauração da interface nem sempre corresponde ao item planejado
+    horário da agenda de votação.
+
+Assim, após a disponibilização da interface, os itens não são pesquisados
+imediatamente, mas eles estão sendo remarcados para a próxima votação
+volta.
+:::</target>
+      </trans-unit>
+      <trans-unit id="36969217" xml:space="preserve">
+        <source>#### Unavailable interface
+
+After the UnreachablePeriod ends and the interface has not reappeared,
+the interface is treated as unavailable.
+
+In the server log it is indicated by messages like these:
+
+    temporarily disabling Zabbix agent checks on host "New host": interface unavailable
+
+and in the
+[frontend](/manual/web_interface/frontend_sections/data_collection/hosts)
+the host availability icon goes from green/gray to yellow/red (the unavailable interface details can be seen in the hint box that is
+displayed when a mouse is positioned on the host availability icon):
+
+![](../../../../assets/en/manual/config/unavailable.png)
+
+The **UnavailableDelay** parameter defines how often an interface is
+checked during interface unavailability.
+
+By default it is 60 seconds (so in this case "temporarily disabling",
+from the log message above, will mean disabling checks for one minute).
+
+When the connection to the interface is restored, the monitoring returns
+to normal automatically, too:
+
+    enabling Zabbix agent checks on host "New host": interface became available</source>
+        <target>#### Interface indisponível
+
+Após o término do UnreachablePeriod e a interface não ter reaparecido,
+a interface é tratada como indisponível.
+
+No log do server isso é indicado por mensagens como estas:
+
+    temporarily disabling Zabbix agent checks on host "New host": interface unavailable
+
+e no
+[frontend](/manual/web_interface/frontend_sections/data_collection/hosts)
+o ícone de disponibilidade do host vai de verde/cinza para amarelo/vermelho (os detalhes da interface indisponível podem ser vistos na caixa de dica que é
+exibida quando o mouse é posicionado sobre o ícone de disponibilidade do host):
+
+![](../../../../assets/en/manual/config/unavailable.png)
+
+O parâmetro **UnavailableDelay** define com que frequência uma interface é
+verificada durante a indisponibilidade da interface.
+
+Por padrão, é de 60 segundos (então, neste caso, "temporarily disabling",
+da mensagem de log acima, significará desabilitar as verificações por um minuto).
+
+Quando a conexão com a interface é restaurada, o monitoramento retorna
+ao normal automaticamente também:
+
+    enabling Zabbix agent checks on host "New host": interface became available</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

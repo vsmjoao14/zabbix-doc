@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/mongodb_plugin.md">
+    <body>
+      <trans-unit id="f68118e5" xml:space="preserve">
+        <source># 6 MongoDB plugin</source>
+        <target># 6 Plugin do MongoDB</target>
+      </trans-unit>
+      <trans-unit id="a831e9b6" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the MongoDB Zabbix agent 2 plugin configuration file (mongo.conf).
+
+The MongoDB plugin is a loadable plugin and is available and fully described in the [MongoDB plugin repository](https://git.zabbix.com/projects/AP/repos/mongodb/browse).
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the shipped configuration files.
+-   Zabbix supports configuration files only in UTF-8 encoding without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comments starting with "\#" are only supported at the beginning of the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração do plugin MongoDB Zabbix agent 2 (mongo.conf).
+
+O plugin MongoDB é um plugin carregável e está disponível e totalmente descrito no [repositório do plugin MongoDB](https://git.zabbix.com/projects/AP/repos/mongodb/browse).
+
+Observe que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores nos arquivos de configuração fornecidos.
+-   O Zabbix suporta arquivos de configuração apenas na codificação UTF-8 sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comentários iniciados com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="eaba6cbf" xml:space="preserve">
+        <source>
+#### Options
+
+|Parameter|Description|
+|---------|-----------|
+|-V --version|Print the plugin version and license information.|
+|-h --help|Print help information (shorthand).|</source>
+        <target>#### Options
+
+|Parameter|Description|
+|---------|-----------|
+|-V --version|Print the plugin version and license information.|
+|-h --help|Print help information (shorthand).|</target>
+      </trans-unit>
+      <trans-unit id="83498ede" xml:space="preserve">
+        <source>
+#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.MongoDB.Default.Password|no| | |Default password for connecting to MongoDB; used if no value is specified in an item key or named session.|
+|Plugins.MongoDB.Default.Uri|no| | |Default URI for connecting to MongoDB; used if no value is specified in an item key or named session. &lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Only `tcp` scheme is supported; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=27017).&lt;br&gt;Examples: `tcp://127.0.0.1:27017`, `tcp:localhost`, `localhost`|
+|Plugins.MongoDB.Default.User|no| | |Default username for connecting to MongoDB; used if no value is specified in an item key or named session.|
+|Plugins.MongoDB.KeepAlive|no|60-900|300|The maximum time of waiting (in seconds) before unused plugin connections are closed.|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.Password|no| | |Named session password.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCAFile|no &lt;br&gt;(yes, if Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSConnect is set to one of: verify_ca, verify_full)| | |Full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCertFile|yes, if Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSKeyFile is specified| | |Full pathname of a file containing the agent certificate or certificate chain, used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSConnect|no | | |Encryption type for communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;&lt;br&gt;Supported values:&lt;br&gt;*required* - require TLS connection;&lt;br&gt;*verify\_ca* - verify certificates;&lt;br&gt;*verify\_full* - verify certificates and IP address. &lt;br&gt;&lt;br&gt; Supported since plugin version 1.2.1|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSKeyFile|yes, if Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCertFile is specified| | |Full pathname of a file containing the database private key used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.Uri|no| | |Connection string of a named session.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Only `tcp` scheme is supported; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=27017).&lt;br&gt;Examples: `tcp://127.0.0.1:27017`, `tcp:localhost`, `localhost`|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.User|no| | |Named session username.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.MongoDB.System.Path|no| | |Path to plugin executable.|
+|Plugins.MongoDB.Timeout|no|1-30|global timeout|Request execution timeout (the duration, in seconds, to wait for a request to complete before shutting it down).|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.MongoDB.Default.Password|não| | |Senha padrão para conexão com o MongoDB; usada se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.MongoDB.Default.Uri|não| | |URI padrão para conexão com o MongoDB; usada se nenhum valor for especificado na chave do item ou na sessão nomeada. &lt;br&gt;&lt;br&gt;Não deve incluir credenciais embutidas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Apenas o esquema `tcp` é suportado; o esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=27017).&lt;br&gt;Exemplos: `tcp://127.0.0.1:27017`, `tcp:localhost`, `localhost`|
+|Plugins.MongoDB.Default.User|não| | |Nome de usuário padrão para conexão com o MongoDB; usado se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.MongoDB.KeepAlive|não|60-900|300|Tempo máximo de espera (em segundos) antes que conexões de plugin não utilizadas sejam fechadas.|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.Password|não| | |Senha da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens.|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCAFile|não &lt;br&gt;(sim, se Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSConnect estiver definido como um dos valores: verify_ca, verify_full)| | |Caminho completo para um arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do peer, usado para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCertFile|sim, se Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSKeyFile for especificado| | |Caminho completo para um arquivo contendo o certificado do agent ou cadeia de certificados, usado para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSConnect|não | | |Tipo de criptografia para comunicações entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens.&lt;br&gt;&lt;br&gt;Valores suportados:&lt;br&gt;*required* - requer conexão TLS;&lt;br&gt;*verify\_ca* - verifica certificados;&lt;br&gt;*verify\_full* - verifica certificados e endereço IP. &lt;br&gt;&lt;br&gt; Suportado desde a versão 1.2.1 do plugin|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSKeyFile|sim, se Plugins.MongoDB.Sessions.&lt;SessionName&gt;.TLSCertFile for especificado| | |Caminho completo para um arquivo contendo a chave privada do banco de dados usada para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens. |
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.Uri|não| | |String de conexão de uma sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais embutidas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Apenas o esquema `tcp` é suportado; o esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=27017).&lt;br&gt;Exemplos: `tcp://127.0.0.1:27017`, `tcp:localhost`, `localhost`|
+|Plugins.MongoDB.Sessions.&lt;SessionName&gt;.User|não| | |Nome de usuário da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - defina o nome da sessão para uso nas chaves dos itens.|
+|Plugins.MongoDB.System.Path|não| | |Caminho para o executável do plugin.|
+|Plugins.MongoDB.Timeout|não|1-30|timeout global|Timeout de execução da requisição (a duração, em segundos, para aguardar a conclusão de uma requisição antes de encerrá-la).|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

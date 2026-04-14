@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/trigger/get.md">
+    <body>
+      <trans-unit id="fc5b81d2" xml:space="preserve">
+        <source># trigger.get</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e77e3d1e" xml:space="preserve">
+        <source>### Description
+
+`integer/array trigger.get(object parameters)`
+
+The method allows to retrieve triggers according to the given parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="44938a82" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|triggerids|ID/array|Return only triggers with the given IDs.|
+|groupids|ID/array|Return only triggers that belong to hosts or templates from the given host groups or template groups.|
+|templateids|ID/array|Return only triggers that belong to the given templates.|
+|hostids|ID/array|Return only triggers that belong to the given hosts.|
+|itemids|ID/array|Return only triggers that contain the given items.|
+|functions|string/array|Return only triggers that use the given functions.&lt;br&gt;&lt;br&gt;Refer to the [supported function](/manual/appendix/functions) page for a list of supported functions.|
+|group|string|Return only triggers that belong to hosts or templates from the host group or template group with the given name.|
+|host|string|Return only triggers that belong to host with the given technical name.|
+|inherited|boolean|If set to `true` return only triggers inherited from a template.|
+|templated|boolean|If set to `true` return only triggers that belong to templates.|
+|dependent|boolean|If set to `true` return only triggers that have dependencies. If set to `false` return only triggers that do not have dependencies.|
+|monitored|flag|Return only enabled triggers that belong to monitored hosts and contain only enabled items.|
+|active|flag|Return only enabled triggers that belong to monitored hosts.|
+|maintenance|boolean|If set to `true` return only enabled triggers that belong to hosts in maintenance.|
+|withUnacknowledgedEvents|flag|Return only triggers that have unacknowledged events.|
+|withAcknowledgedEvents|flag|Return only triggers with all events acknowledged.|
+|withLastEventUnacknowledged|flag|Return only triggers with the last event unacknowledged.|
+|skipDependent|flag|Skip triggers in a problem state that are dependent on other triggers. Note that the other triggers are ignored if disabled, have disabled items or disabled item hosts.|
+|lastChangeSince|timestamp|Return only triggers that have changed their state after the given time.|
+|lastChangeTill|timestamp|Return only triggers that have changed their state before the given time.|
+|only\_true|flag|Return only triggers that have recently been in a problem state.|
+|min\_severity|integer|Return only triggers with severity greater or equal than the given severity.|
+|evaltype|integer|Tag [evaluation method](/manual/web_interface/frontend_sections/data_collection/hosts/triggers#using-filter).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|tags|array|Return only triggers with the given tags.&lt;br&gt;Format: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;An empty array returns all triggers.&lt;br&gt;&lt;br&gt;Possible [operator](/manual/web_interface/frontend_sections/data_collection/hosts/triggers#using-filter) values:&lt;br&gt;0 - *(default)* Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.|
+|expandComment|flag|Expand macros in the trigger description.|
+|expandDescription|flag|Expand macros in the name of the trigger.|
+|expandExpression|flag|Expand functions and macros in the trigger expression.|
+|selectHostGroups|query|Return the host groups that the trigger belongs to in the [`hostgroups`](/manual/api/reference/hostgroup/object) property.|
+|selectHosts|query|Return the hosts that the trigger belongs to in the [`hosts`](/manual/api/reference/host/object) property.|
+|selectItems|query|Return items contained by the trigger in the [`items`](/manual/api/reference/item/object) property.|
+|selectFunctions|query|Return functions used in the trigger in the `functions` property.&lt;br&gt;&lt;br&gt;The function objects represent the functions used in the trigger expression and has the following properties:&lt;br&gt;`functionid` - `(ID)` ID of the function;&lt;br&gt;`itemid` - `(ID)` ID of the item used in the function;&lt;br&gt;`function` - `(string)` name of the function;&lt;br&gt;`parameter` - `(string)` parameter passed to the function. Query parameter is replaced by `$` symbol in returned string.|
+|selectDependencies|query|Return triggers that the trigger depends on in the `dependencies` property.|
+|selectDiscoveryRule|query|Return the [low-level discovery rule](/manual/api/reference/discoveryrule/object#discovery-rule) that created the trigger in the `discoveryRule` property.|
+|selectLastEvent|query|Return the last significant trigger event in the [`lastEvent`](/manual/api/reference/event/object) property.|
+|selectTags|query|Return the trigger tags in [`tags`](/manual/api/reference/trigger/object#trigger-tag) property.|
+|selectTemplateGroups|query|Return the template groups that the trigger belongs to in the [`templategroups`](/manual/api/reference/templategroup/object) property.|
+|selectTriggerDiscovery|query|Return the trigger discovery object in the `triggerDiscovery` property. The trigger discovery objects link the trigger to a trigger prototype from which it was created.&lt;br&gt;&lt;br&gt;It has the following properties:&lt;br&gt;`parent_triggerid` - `(ID)` ID of the trigger prototype from which the trigger has been created;&lt;br&gt;`status` - `(int)` trigger discovery status:&lt;br&gt;0 - *(default)* trigger is discovered,&lt;br&gt;1 - trigger is not discovered anymore;&lt;br&gt;`ts_delete` - `(timestamp)` time when a trigger that is no longer discovered will be deleted;&lt;br&gt;`ts_disable` - `(timestamp)` time when a trigger that is no longer discovered will be disabled;&lt;br&gt;`disable_source` - `(int)` indicator of whether trigger was disabled by an LLD rule or manually:&lt;br&gt;0 - *(default)* disabled automatically,&lt;br&gt;1 - disabled by an LLD rule.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Does not support properties of `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Supports additional properties:&lt;br&gt;`host` - technical name of the host that the trigger belongs to;&lt;br&gt;`hostid` - ID of the host that the trigger belongs to.|
+|limitSelects|integer|Limits the number of records returned by subselects.&lt;br&gt;&lt;br&gt;Applies to the following subselects:&lt;br&gt;`selectHosts` - results will be sorted by `host`.|
+|sortfield|string/array|[Sort](/manual/api/reference_commentary#common-get-method-parameters) the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `triggerid`, `description`, `status`, `priority`, `lastchange`, `hostname`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(deprecated)|query|This parameter is deprecated, please use `selectHostGroups` or `selectTemplateGroups` instead.&lt;br&gt;Return the host groups and template groups that the trigger belongs to in the `groups` property.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has been used.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3d27e76d" xml:space="preserve">
+        <source>#### Retrieving data by trigger ID
+
+Retrieve all data and the functions used in trigger "14062".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trigger.get",
+    "params": {
+        "triggerids": "14062",
+        "output": "extend",
+        "selectFunctions": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "triggerid": "14062",
+            "expression": "{13513}&lt;10m",
+            "description": "{HOST.NAME} has been restarted (uptime &lt; 10m)",
+            "url": "",
+            "status": "0",
+            "value": "0",
+            "priority": "2",
+            "lastchange": "0",
+            "comments": "The host uptime is less than 10 minutes",
+            "error": "",
+            "templateid": "10016",
+            "type": "0",
+            "state": "0",
+            "flags": "0",
+            "recovery_mode": "0",
+            "recovery_expression": "",
+            "correlation_mode": "0",
+            "correlation_tag": "",
+            "manual_close": "0",
+            "opdata": "",
+            "event_name": "",
+            "uuid": "",
+            "url_name": "",
+            "functions": [
+                {
+                    "functionid": "13513",
+                    "itemid": "24350",
+                    "parameter": "$",
+                    "function": "last"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8a31301f" xml:space="preserve">
+        <source>#### Retrieving triggers in problem state
+
+Retrieve the ID, name and severity of all triggers in problem state and sort them by severity in descending order.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trigger.get",
+    "params": {
+        "output": [
+            "triggerid",
+            "description",
+            "priority"
+        ],
+        "filter": {
+            "value": 1
+        },
+        "sortfield": "priority",
+        "sortorder": "DESC"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "triggerid": "13907",
+            "description": "Zabbix self-monitoring processes &lt; 100% busy",
+            "priority": "4"
+        },
+        {
+            "triggerid": "13824",
+            "description": "Zabbix discoverer processes more than 75% busy",
+            "priority": "3"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8005126d" xml:space="preserve">
+        <source>#### Retrieving a specific trigger with tags
+
+Retrieve a specific trigger with tags.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trigger.get",
+    "params": {
+        "output": [
+            "triggerid",
+            "description"
+        ],
+        "selectTags": "extend",
+        "triggerids": [
+            "17578"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "triggerid": "17370",
+            "description": "Service status",
+            "tags": [
+                {
+                    "tag": "service",
+                    "value": "{{ITEM.VALUE}.regsub(\"Service (.*) has stopped\", \"\\1\")}"
+                },
+                {
+                    "tag": "error",
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="222d46a0" xml:space="preserve">
+        <source>### See also
+
+-   [Discovery rule](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Item](/manual/api/reference/item/object#item)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Host group](/manual/api/reference/hostgroup/object#host-group)
+-   [Template group](/manual/api/reference/templategroup/object#template-group)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="07515392" xml:space="preserve">
+        <source>### Source
+
+CTrigger::get() in *ui/include/classes/api/services/CTrigger.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/trigger/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

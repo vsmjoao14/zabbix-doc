@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/devices.md">
+    <body>
+      <trans-unit id="e49a61f3" xml:space="preserve">
+        <source># 14 Discovery of block devices
+
+In a similar way as [file
+systems](/manual/discovery/low_level_discovery#configuring_low-level_discovery)
+are discovered, it is possible to also discover block devices and their
+type.</source>
+        <target># 14 Descoberta de dispositivos de bloco
+
+De forma semelhante à descoberta de [sistemas de arquivos](/manual/discovery/low_level_discovery#configuring_low-level_discovery), também é possível descobrir dispositivos de bloco e seu tipo.</target>
+      </trans-unit>
+      <trans-unit id="77e56d52" xml:space="preserve">
+        <source>#### Item key
+
+The item key to use in the [discovery
+rule](/manual/discovery/low_level_discovery#discovery_rule) is
+
+    vfs.dev.discovery
+
+This item is supported on Linux platforms only.
+
+You may create discovery rules using this discovery item and:
+
+-   filter: **{\#DEVNAME} matches `sd[\D]$`** - to discover devices
+    named "sd0", "sd1", "sd2", ...
+-   filter: **{\#DEVTYPE} matches `disk` AND {\#DEVNAME} does not match
+    `^loop.*`** - to discover disk type devices whose name does not
+    start with "loop"</source>
+        <target>#### Chave do item
+
+A chave do item a ser usada na [regra de descoberta](/manual/discovery/low_level_discovery#discovery_rule) é
+
+    vfs.dev.discovery
+
+Este item é suportado apenas em plataformas Linux.
+
+Você pode criar regras de descoberta usando este item de descoberta e:
+
+-   filtro: **{\#DEVNAME} corresponde a `sd[\D]$`** - para descobrir dispositivos chamados "sd0", "sd1", "sd2", ...
+-   filtro: **{\#DEVTYPE} corresponde a `disk` E {\#DEVNAME} não corresponde a `^loop.*`** - para descobrir dispositivos do tipo disco cujo nome não começa com "loop"</target>
+      </trans-unit>
+      <trans-unit id="320f7862" xml:space="preserve">
+        <source>#### Supported macros
+
+This discovery key returns two macros - {\#DEVNAME} and {\#DEVTYPE}
+identifying the block device name and type respectively, e.g.:
+
+``` {.java}
+[ 
+   { 
+      "{#DEVNAME}":"loop1",
+      "{#DEVTYPE}":"disk"
+   },
+   { 
+      "{#DEVNAME}":"dm-0",
+      "{#DEVTYPE}":"disk"
+   },
+   { 
+      "{#DEVNAME}":"sda",
+      "{#DEVTYPE}":"disk"
+   },
+   { 
+      "{#DEVNAME}":"sda1",
+      "{#DEVTYPE}":"partition"
+   }
+]
+```
+
+Block device discovery allows to use `vfs.dev.read[]` and
+`vfs.dev.write[]` items to create item prototypes using the {\#DEVNAME}
+macro, for example:
+
+-   "vfs.dev.read\[{\#DEVNAME},sps\]"
+-   "vfs.dev.write\[{\#DEVNAME},sps\]"
+
+{\#DEVTYPE} is intended for device filtering.</source>
+        <target>#### Macros compatíveis
+
+Esta chave de descoberta retorna duas macros - {\#DEVNAME} e {\#DEVTYPE}
+identificando o nome e o tipo do dispositivo de bloco respectivamente, por exemplo:
+
+``` {.java}
+[
+   {
+      "{#DEVNAME}":"loop1",
+      "{#DEVTYPE}":"disco"
+   },
+   {
+      "{#DEVNAME}":"dm-0",
+      "{#DEVTYPE}":"disco"
+   },
+   {
+      "{#DEVNAME}":"sda",
+      "{#DEVTYPE}":"disco"
+   },
+   {
+      "{#DEVNAME}":"sda1",
+      "{#DEVTYPE}":"partição"
+   }
+]
+```
+
+A descoberta de dispositivo de bloco permite usar `vfs.dev.read[]` e
+itens `vfs.dev.write[]` para criar protótipos de itens usando o {\#DEVNAME}
+macro, por exemplo:
+
+- "vfs.dev.read\[{\#DEVNAME},sps\]"
+- "vfs.dev.write\[{\#DEVNAME},sps\]"
+
+{\#DEVTYPE} destina-se à filtragem de dispositivos.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

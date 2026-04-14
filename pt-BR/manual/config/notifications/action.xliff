@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action.md">
+    <body>
+      <trans-unit id="526f6fc0" xml:space="preserve">
+        <source># 2 Actions</source>
+        <target># 2 Ações</target>
+      </trans-unit>
+      <trans-unit id="b19d9072" xml:space="preserve">
+        <source>#### Overview
+
+If you want some operations taking place as a result of events (for example, notifications sent), you need to configure actions.
+
+Actions can be defined in response to events of all supported types:
+
+-   Trigger actions - for events when trigger status changes from *OK* to *PROBLEM* and back
+-   Service actions - for events when service status changes from *OK* to *PROBLEM* and back
+-   Discovery actions - for events when network discovery takes place
+-   Autoregistration actions - for events when new active agents auto-register (or host metadata changes for registered ones)
+-   Internal actions - for events when items become unsupported or triggers go into an unknown state
+
+The key differences of service actions are: 
+
+-   User access to service actions depends on access rights to services granted by user's [role](/manual/web_interface/frontend_sections/users/user_roles)
+-   Service actions support different set of [conditions](/manual/config/notifications/action/conditions#service-actions)</source>
+        <target>#### Visão geral
+
+Se você deseja que algumas operações ocorram como resultado de eventos (por exemplo, notificações enviadas), é necessário configurar ações.
+
+As ações podem ser definidas em resposta a eventos de todos os tipos suportados:
+
+-   Ações de trigger - para eventos quando o status do trigger muda de *OK* para *PROBLEM* e vice-versa
+-   Ações de serviço - para eventos quando o status do serviço muda de *OK* para *PROBLEM* e vice-versa
+-   Ações de descoberta - para eventos quando ocorre a descoberta de rede
+-   Ações de autorregistro - para eventos quando novos agents ativos se autorregistram (ou quando a metadata do host muda para os já registrados)
+-   Ações internas - para eventos quando os items se tornam não suportados ou triggers entram em estado desconhecido
+
+As principais diferenças das ações de serviço são:
+
+-   O acesso do usuário às ações de serviço depende dos direitos de acesso aos serviços concedidos pela [função](/manual/web_interface/frontend_sections/users/user_roles) do usuário
+-   As ações de serviço suportam um conjunto diferente de [condições](/manual/config/notifications/action/conditions#service-actions)</target>
+      </trans-unit>
+      <trans-unit id="cf7fda79" xml:space="preserve">
+        <source>#### Configuring an action
+
+To configure an action, do the following:
+
+-   Go to *Alerts* &gt; *Actions* and select the required action type from the submenu (you can switch to another type later, using the title dropdown).
+-   Click on *Create action*.
+-   Name the action.
+-   Choose [conditions](/manual/config/notifications/action/conditions) upon which operations are carried out.
+-   Choose the [operations](/manual/config/notifications/action/operation) to carry out.
+
+General action attributes:
+
+![](../../../../assets/en/manual/config/notifications/action.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Unique action name.|
+|*Type of calculation*|Select the evaluation [option](/manual/config/notifications/action/conditions#type_of_calculation) for action conditions (with more than one condition):&lt;br&gt;**And** - all conditions must be met.&lt;br&gt;**Or** - enough if one condition is met.&lt;br&gt;**And/Or** - combination of the two: AND with different condition types and OR with the same condition type.&lt;br&gt;**Custom expression** - a user-defined calculation formula for evaluating action conditions.|
+|*Conditions*|List of action conditions.&lt;br&gt;Click on *Add* to add a new [condition](/manual/config/notifications/action/conditions).&lt;br&gt;If no conditions are configured, the action will run for every event that corresponds to the [action type](#overview) being configured.|
+|*Enabled*|Mark the checkbox to enable the action. Otherwise, it will be disabled.|</source>
+        <target>#### Configurando uma ação
+
+Para configurar uma ação, faça o seguinte:
+
+-   Vá para *Alertas* &gt; *Ações* e selecione o tipo de ação necessário no submenu (você pode alternar para outro tipo depois, usando o menu suspenso do título).
+-   Clique em *Criar ação*.
+-   Nomeie a ação.
+-   Escolha as [condições](/manual/config/notifications/action/conditions) sob as quais as operações serão executadas.
+-   Escolha as [operações](/manual/config/notifications/action/operation) a serem realizadas.
+
+Atributos gerais da ação:
+
+![](../../../../assets/en/manual/config/notifications/action.png)
+
+Todos os campos obrigatórios são marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome único da ação.|
+|*Tipo de cálculo*|Selecione a [opção](/manual/config/notifications/action/conditions#type_of_calculation) de avaliação para as condições da ação (com mais de uma condição):&lt;br&gt;**E** - todas as condições devem ser atendidas.&lt;br&gt;**Ou** - basta que uma condição seja atendida.&lt;br&gt;**E/Ou** - combinação dos dois: E com tipos de condição diferentes e Ou com o mesmo tipo de condição.&lt;br&gt;**Expressão personalizada** - uma fórmula de cálculo definida pelo usuário para avaliar as condições da ação.|
+|*Condições*|Lista de condições da ação.&lt;br&gt;Clique em *Adicionar* para adicionar uma nova [condição](/manual/config/notifications/action/conditions).&lt;br&gt;Se nenhuma condição for configurada, a ação será executada para cada evento que corresponda ao [tipo de ação](#overview) que está sendo configurado.|
+|*Habilitada*|Marque a caixa de seleção para habilitar a ação. Caso contrário, ela será desabilitada.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

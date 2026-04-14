@@ -1,0 +1,1024 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agentd_win.md">
+    <body>
+      <trans-unit id="a36cb226" xml:space="preserve">
+        <source># 5 Zabbix agent (Windows)</source>
+        <target># 5 Zabbix agent (Windows)</target>
+      </trans-unit>
+      <trans-unit id="c0c75d19" xml:space="preserve">
+        <source>### Overview
+
+The parameters supported by the Windows Zabbix agent configuration file (zabbix\_agentd.conf) are listed in this section.
+
+The parameters are listed without additional information.
+Click on the parameter to see the full details.
+
+|Parameter|Description|
+|--|--------|
+|[Alias](#alias)|Sets an alias for an item key.|
+|[AllowKey](#allowkey)|Allow the execution of those item keys that match a pattern.|
+|[BufferSend](#buffersend)|Do not keep data longer than N seconds in buffer.|
+|[BufferSize](#buffersize)|The maximum number of values in the memory buffer.|
+|[DebugLevel](#debuglevel)|The debug level.|
+|[DenyKey](#denykey)|Deny the execution of those item keys that match a pattern.|
+|[EnableRemoteCommands](#enableremotecommands)|Whether remote commands from Zabbix server are allowed.|
+|[HeartbeatFrequency](#heartbeatfrequency)|The frequency of heartbeat messages in seconds.|
+|[HostInterface](#hostinterface)|An optional parameter that defines the host interface.|
+|[HostInterfaceItem](#hostinterfaceitem)|An optional parameter that defines an item used for getting the host interface.|
+|[HostMetadata](#hostmetadata)|An optional parameter that defines the host metadata.|
+|[HostMetadataItem](#hostmetadataitem)|An optional parameter that defines a Zabbix agent item used for getting the host metadata.|
+|[Hostname](#hostname)|An optional parameter that defines the hostname.|
+|[HostnameItem](#hostnameitem)|An optional parameter that defines a Zabbix agent item used for getting the hostname.|
+|[Include](#include)|You may include individual files or all files in a directory in the configuration file.|
+|[ListenBacklog](#listenbacklog)|The maximum number of pending connections in the TCP queue.|
+|[ListenIP](#listenip)|A list of comma-delimited IP addresses that the agent should listen on.|
+|[ListenPort](#listenport)|The agent will listen on this port for connections from the server.|
+|[LogFile](#logfile)|The name of the log file.|
+|[LogFileSize](#logfilesize)|The maximum size of the log file.|
+|[LogRemoteCommands](#logremotecommands)|Enable logging of executed shell commands as warnings.|
+|[LogType](#logtype)|The type of the log output.|
+|[MaxLinesPerSecond](#maxlinespersecond)|The maximum number of new lines the agent will send per second to Zabbix server or proxy when processing 'log' and 'logrt' active checks.|
+|[PerfCounter](#perfcounter)|Defines a new parameter &lt;parameter\_name&gt; which is the average value for system performance counter &lt;perf\_counter\_path&gt; for the specified time period &lt;period&gt; (in seconds).|
+|[PerfCounterEn](#perfcounteren)|Defines a new parameter &lt;parameter\_name&gt; which is the average value for system performance counter &lt;perf\_counter\_path&gt; for the specified time period &lt;period&gt; (in seconds). Compared to PerfCounter, the perfcounter paths must be in English.|
+|[RefreshActiveChecks](#refreshactivechecks)|How often the list of active checks is refreshed.|
+|[Server](#server)|A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers and Zabbix proxies.|
+|[ServerActive](#serveractive)|The Zabbix server/proxy address or cluster configuration to get active checks from.|
+|[SourceIP](#sourceip)|The source IP address.|
+|[StartAgents](#startagents)|The number of pre-forked instances of zabbix\_agentd that process passive checks.|
+|[Timeout](#timeout)|Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix proxy or server.|
+|[TLSAccept](#tlsaccept)|What incoming connections to accept.|
+|[TLSCAFile](#tlscafile)|The full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.|
+|[TLSCertFile](#tlscertfile)|The full pathname of a file containing the agent certificate or certificate chain, used for encrypted communications between Zabbix components.|
+|[TLSConnect](#tlsconnect)|How the agent should connect to Zabbix server or proxy.|
+|[TLSCRLFile](#tlscrlfile)|The full pathname of a file containing revoked certificates. This parameter is used for encrypted communications between Zabbix components.|
+|[TLSKeyFile](#tlskeyfile)|The full pathname of a file containing the agent private key, used for encrypted communications between Zabbix components.|
+|[TLSPSKFile](#tlspskfile)|The full pathname of a file containing the agent pre-shared key, used for encrypted communications with Zabbix server.|
+|[TLSPSKIdentity](#tlspskidentity)|The pre-shared key identity string, used for encrypted communications with Zabbix server.|
+|[TLSServerCertIssuer](#tlsservercertissuer)|The allowed server (proxy) certificate issuer.|
+|[TLSServerCertSubject](#tlsservercertsubject)|The allowed server (proxy) certificate subject.|
+|[UnsafeUserParameters](#unsafeuserparameters)|Allow all characters to be passed in arguments to user-defined parameters.|
+|[UserParameter](#userparameter)|A user-defined parameter to monitor.|
+|[UserParameterDir](#userparameterdir)|The default search path for UserParameter commands.|
+
+All parameters are non-mandatory unless explicitly stated that the parameter is mandatory.
+
+Note that:
+
+-   The default values reflect daemon defaults, not the values in the shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported in the beginning of the line.</source>
+        <target>### Visão geral
+
+Os parâmetros suportados pelo arquivo de configuração do agent Zabbix para Windows (zabbix\_agentd.conf) estão listados nesta seção.
+
+Os parâmetros são listados sem informações adicionais.
+Clique no parâmetro para ver os detalhes completos.
+
+|Parâmetro|Descrição|
+|--|--------|
+|[Alias](#alias)|Define um alias para uma chave de item.|
+|[AllowKey](#allowkey)|Permite a execução das chaves de item que correspondem a um padrão.|
+|[BufferSend](#buffersend)|Não manter dados no buffer por mais de N segundos.|
+|[BufferSize](#buffersize)|O número máximo de valores no buffer de memória.|
+|[DebugLevel](#debuglevel)|O nível de debug.|
+|[DenyKey](#denykey)|Nega a execução das chaves de item que correspondem a um padrão.|
+|[EnableRemoteCommands](#enableremotecommands)|Se comandos remotos do Zabbix server são permitidos.|
+|[HeartbeatFrequency](#heartbeatfrequency)|A frequência das mensagens de heartbeat em segundos.|
+|[HostInterface](#hostinterface)|Um parâmetro opcional que define a interface do host.|
+|[HostInterfaceItem](#hostinterfaceitem)|Um parâmetro opcional que define um item usado para obter a interface do host.|
+|[HostMetadata](#hostmetadata)|Um parâmetro opcional que define os metadados do host.|
+|[HostMetadataItem](#hostmetadataitem)|Um parâmetro opcional que define um item do agent Zabbix usado para obter os metadados do host.|
+|[Hostname](#hostname)|Um parâmetro opcional que define o nome do host.|
+|[HostnameItem](#hostnameitem)|Um parâmetro opcional que define um item do agent Zabbix usado para obter o nome do host.|
+|[Include](#include)|Você pode incluir arquivos individuais ou todos os arquivos em um diretório no arquivo de configuração.|
+|[ListenBacklog](#listenbacklog)|O número máximo de conexões pendentes na fila TCP.|
+|[ListenIP](#listenip)|Uma lista de endereços IP separados por vírgula nos quais o agent deve escutar.|
+|[ListenPort](#listenport)|O agent irá escutar nesta porta por conexões do server.|
+|[LogFile](#logfile)|O nome do arquivo de log.|
+|[LogFileSize](#logfilesize)|O tamanho máximo do arquivo de log.|
+|[LogRemoteCommands](#logremotecommands)|Habilita o registro de comandos shell executados como avisos.|
+|[LogType](#logtype)|O tipo de saída do log.|
+|[MaxLinesPerSecond](#maxlinespersecond)|O número máximo de novas linhas que o agent enviará por segundo para o Zabbix server ou proxy ao processar verificações ativas 'log' e 'logrt'.|
+|[PerfCounter](#perfcounter)|Define um novo parâmetro &lt;parameter\_name&gt; que é o valor médio para o contador de desempenho do sistema &lt;perf\_counter\_path&gt; para o período de tempo especificado &lt;period&gt; (em segundos).|
+|[PerfCounterEn](#perfcounteren)|Define um novo parâmetro &lt;parameter\_name&gt; que é o valor médio para o contador de desempenho do sistema &lt;perf\_counter\_path&gt; para o período de tempo especificado &lt;period&gt; (em segundos). Em comparação com PerfCounter, os caminhos do perfcounter devem estar em inglês.|
+|[RefreshActiveChecks](#refreshactivechecks)|Com que frequência a lista de verificações ativas é atualizada.|
+|[Server](#server)|Uma lista de endereços IP separados por vírgula, opcionalmente na notação CIDR, ou nomes DNS dos Zabbix servers e Zabbix proxies.|
+|[ServerActive](#serveractive)|O endereço do Zabbix server/proxy ou configuração de cluster para obter verificações ativas.|
+|[SourceIP](#sourceip)|O endereço IP de origem.|
+|[StartAgents](#startagents)|O número de instâncias pré-forked do zabbix\_agentd que processam verificações passivas.|
+|[Timeout](#timeout)|Especifica quanto tempo esperar (em segundos) para estabelecer conexão e trocar dados com o Zabbix proxy ou server.|
+|[TLSAccept](#tlsaccept)|Quais conexões de entrada aceitar.|
+|[TLSCAFile](#tlscafile)|O caminho completo de um arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do par, usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSCertFile](#tlscertfile)|O caminho completo de um arquivo contendo o certificado do agent ou cadeia de certificados, usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSConnect](#tlsconnect)|Como o agent deve se conectar ao Zabbix server ou proxy.|
+|[TLSCRLFile](#tlscrlfile)|O caminho completo de um arquivo contendo certificados revogados. Este parâmetro é usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSKeyFile](#tlskeyfile)|O caminho completo de um arquivo contendo a chave privada do agent, usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSPSKFile](#tlspskfile)|O caminho completo de um arquivo contendo a chave pré-compartilhada do agent, usado para comunicações criptografadas com o Zabbix server.|
+|[TLSPSKIdentity](#tlspskidentity)|A string de identidade da chave pré-compartilhada, usada para comunicações criptografadas com o Zabbix server.|
+|[TLSServerCertIssuer](#tlsservercertissuer)|O emissor do certificado do server (proxy) permitido.|
+|[TLSServerCertSubject](#tlsservercertsubject)|O assunto do certificado do server (proxy) permitido.|
+|[UnsafeUserParameters](#unsafeuserparameters)|Permite que todos os caracteres sejam passados como argumentos para parâmetros definidos pelo usuário.|
+|[UserParameter](#userparameter)|Um parâmetro definido pelo usuário para monitorar.|
+|[UserParameterDir](#userparameterdir)|O caminho de pesquisa padrão para comandos UserParameter.|
+
+Todos os parâmetros são não obrigatórios, a menos que seja explicitamente declarado que o parâmetro é obrigatório.
+
+Observe que:
+
+-   Os valores padrão refletem os padrões do daemon, não os valores nos arquivos de configuração fornecidos;
+-   O Zabbix suporta arquivos de configuração apenas na codificação UTF-8 sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários iniciados com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="d041e5fe" xml:space="preserve">
+        <source>### Parameter details</source>
+        <target>### Detalhes do parâmetro</target>
+      </trans-unit>
+      <trans-unit id="dbac533e" xml:space="preserve">
+        <source>##### Alias
+
+Sets an alias for an item key.
+It can be used to substitute a long and complex item key with a shorter and simpler one.&lt;br&gt;
+Multiple *Alias* parameters may be present.
+Multiple parameters with the same *Alias* key are not allowed.&lt;br&gt;
+Different *Alias* keys may reference the same item key.&lt;br&gt;
+Aliases can be used in *HostMetadataItem* but not in *HostnameItem* or *PerfCounter* parameter.
+
+Example 1: Retrieving the paging file usage in percentage from the server.
+
+```default
+Alias=pg_usage:perf_counter[\Paging File(_Total)\% Usage]
+```
+
+Now the shorthand key **pg_usage** may be used to retrieve data.
+
+Example 2: Getting the CPU load with default and custom parameters.
+
+```default
+Alias=cpu.load:system.cpu.load
+Alias=cpu.load[*]:system.cpu.load[*]
+```
+
+This allows use **cpu.load** key to get the CPU load with default parameters as well as use **cpu.load[percpu,avg15]** to get specific data about the CPU load.
+
+Example 3: Running multiple [low-level discovery](/manual/discovery/low_level_discovery) rules processing the same discovery items.
+
+```default
+Alias=vfs.fs.discovery[*]:vfs.fs.discovery
+```
+
+Now it is possible to set up several discovery rules using **vfs.fs.discovery** with different parameters for each rule, e.g., **vfs.fs.discovery[foo]**, **vfs.fs.discovery[bar]**, etc.</source>
+        <target>##### Alias
+
+Define um alias para uma chave de item.
+Pode ser usado para substituir uma chave de item longa e complexa por uma mais curta e simples.&lt;br&gt;
+Vários parâmetros *Alias* podem estar presentes.
+Não são permitidos vários parâmetros com a mesma chave *Alias*.&lt;br&gt;
+Chaves *Alias* diferentes podem referenciar a mesma chave de item.&lt;br&gt;
+Aliases podem ser usados em *HostMetadataItem*, mas não nos parâmetros *HostnameItem* ou *PerfCounter*.
+
+Exemplo 1: Recuperando o uso do arquivo de paginação em porcentagem do servidor.
+
+```default
+Alias=pg_usage:perf_counter[\Paging File(_Total)\% Usage]
+```
+
+Agora a chave abreviada **pg_usage** pode ser usada para recuperar dados.
+
+Exemplo 2: Obtendo a carga da CPU com parâmetros padrão e personalizados.
+
+```default
+Alias=cpu.load:system.cpu.load
+Alias=cpu.load[*]:system.cpu.load[*]
+```
+
+Isso permite usar a chave **cpu.load** para obter a carga da CPU com parâmetros padrão, bem como usar **cpu.load[percpu,avg15]** para obter dados específicos sobre a carga da CPU.
+
+Exemplo 3: Executando várias regras de [descoberta de baixo nível](/manual/discovery/low_level_discovery) processando os mesmos itens de descoberta.
+
+```default
+Alias=vfs.fs.discovery[*]:vfs.fs.discovery
+```
+
+Agora é possível configurar várias regras de descoberta usando **vfs.fs.discovery** com parâmetros diferentes para cada regra, por exemplo, **vfs.fs.discovery[foo]**, **vfs.fs.discovery[bar]**, etc.</target>
+      </trans-unit>
+      <trans-unit id="049a5192" xml:space="preserve">
+        <source>##### AllowKey
+
+Allow the execution of those item keys that match a pattern.
+The key pattern is a wildcard expression that supports the "\*" character to match any number of any characters.&lt;br&gt;Multiple key matching rules may be defined in combination with DenyKey.
+The parameters are processed one by one according to their appearance order.
+See also: [Restricting agent checks](/manual/config/items/restrict_checks).</source>
+        <target>##### AllowKey
+
+Permite a execução das chaves de item que correspondam a um padrão.
+O padrão de chave é uma expressão curinga que suporta o caractere "\*" para corresponder a qualquer número de quaisquer caracteres.&lt;br&gt;Várias regras de correspondência de chaves podem ser definidas em combinação com DenyKey.
+Os parâmetros são processados um a um de acordo com sua ordem de aparição.
+Veja também: [Restringindo verificações do agent](/manual/config/items/restrict_checks).</target>
+      </trans-unit>
+      <trans-unit id="9341dc8c" xml:space="preserve">
+        <source>##### BufferSend
+
+Do not keep data longer than N seconds in buffer.
+
+Default: `5`&lt;br&gt;
+Range: 1-3600</source>
+        <target>##### BufferSend
+
+Não mantenha dados no buffer por mais de N segundos.
+
+Padrão: `5`&lt;br&gt;
+Intervalo: 1-3600</target>
+      </trans-unit>
+      <trans-unit id="11405d19" xml:space="preserve">
+        <source>##### BufferSize
+
+The maximum number of values in the memory buffer.
+The agent will send all collected data to the Zabbix server or proxy if the buffer is full.
+
+Default: `100`&lt;br&gt;
+Range: 2-65535</source>
+        <target>##### BufferSize
+
+O número máximo de valores no buffer de memória.
+O agent enviará todos os dados coletados para o Zabbix server ou proxy se o buffer estiver cheio.
+
+Padrão: `100`&lt;br&gt;
+Intervalo: 2-65535</target>
+      </trans-unit>
+      <trans-unit id="b292af40" xml:space="preserve">
+        <source>##### DebugLevel
+
+Specify the debug level:&lt;br&gt;*0* - basic information about starting and stopping of Zabbix processes&lt;br&gt;*1* - critical information;&lt;br&gt;*2* - error information;&lt;br&gt;*3* - warnings;&lt;br&gt;*4* - for debugging (produces lots of information);&lt;br&gt;*5* - extended debugging (produces even more information).
+
+Default: `3`&lt;br&gt;
+Range: 0-5</source>
+        <target>##### DebugLevel
+
+Especifica o nível de depuração:&lt;br&gt;*0* - informações básicas sobre o início e a parada dos processos do Zabbix&lt;br&gt;*1* - informações críticas;&lt;br&gt;*2* - informações de erro;&lt;br&gt;*3* - avisos;&lt;br&gt;*4* - para depuração (gera muitas informações);&lt;br&gt;*5* - depuração estendida (gera ainda mais informações).
+
+Padrão: `3`&lt;br&gt;
+Intervalo: 0-5</target>
+      </trans-unit>
+      <trans-unit id="9a278481" xml:space="preserve">
+        <source>##### DenyKey
+
+Deny the execution of those item keys that match a pattern.
+The key pattern is a wildcard expression that supports the "\*" character to match any number of any characters.&lt;br&gt;Multiple key matching rules may be defined in combination with AllowKey.
+The parameters are processed one by one according to their appearance order.
+See also: [Restricting agent checks](/manual/config/items/restrict_checks).</source>
+        <target>##### DenyKey
+
+Nega a execução das keys de item que correspondam a um padrão.
+O padrão de key é uma expressão curinga que suporta o caractere "\*" para corresponder a qualquer número de quaisquer caracteres.&lt;br&gt;Várias regras de correspondência de key podem ser definidas em combinação com AllowKey.
+Os parâmetros são processados um por um de acordo com sua ordem de aparição.
+Veja também: [Restringindo verificações do agent](/manual/config/items/restrict_checks).</target>
+      </trans-unit>
+      <trans-unit id="acca1798" xml:space="preserve">
+        <source>##### EnableRemoteCommands
+
+Whether remote commands from Zabbix server are allowed.
+This parameter is **deprecated**, use AllowKey=system.run\[\*\] or DenyKey=system.run\[\*\] instead.&lt;br&gt;It is an internal alias for AllowKey/DenyKey parameters depending on value:&lt;br&gt;0 - DenyKey=system.run\[\*\]&lt;br&gt;1 - AllowKey=system.run\[\*\]
+
+Default: `0`&lt;br&gt;
+Values: 0 - do not allow, 1 - allow</source>
+        <target>##### EnableRemoteCommands
+
+Se comandos remotos do Zabbix server são permitidos.
+Este parâmetro está **obsoleto**, use AllowKey=system.run\[\*\] ou DenyKey=system.run\[\*\] em vez disso.&lt;br&gt;É um alias interno para os parâmetros AllowKey/DenyKey dependendo do valor:&lt;br&gt;0 - DenyKey=system.run\[\*\]&lt;br&gt;1 - AllowKey=system.run\[\*\]
+
+Padrão: `0`&lt;br&gt;
+Valores: 0 - não permitir, 1 - permitir</target>
+      </trans-unit>
+      <trans-unit id="672f4f6e" xml:space="preserve">
+        <source>##### HeartbeatFrequency
+
+The frequency of heartbeat messages in seconds.
+Used for monitoring the availability of active checks.&lt;br&gt;0 - heartbeat messages disabled.
+
+Default: `60`&lt;br&gt;
+Range: 0-3600</source>
+        <target>##### HeartbeatFrequency
+
+A frequência das mensagens de heartbeat em segundos.
+Usado para monitorar a disponibilidade de verificações ativas.&lt;br&gt;0 - mensagens de heartbeat desabilitadas.
+
+Padrão: `60`&lt;br&gt;
+Intervalo: 0-3600</target>
+      </trans-unit>
+      <trans-unit id="99752970" xml:space="preserve">
+        <source>##### HostInterface
+
+An optional parameter that defines the host interface (IP address or DNS name) used during the host [autoregistration](/manual/discovery/auto_registration) process.
+This value will be used to populate the interface in the newly created host, and allows configuring either IP or DNS address explicitly.
+For more details, see [Using DNS as default interface](/manual/discovery/auto_registration#using_dns_as_default_interface).
+
+If not defined, the value will be acquired from HostInterfaceItem.
+
+The agent will issue an error and not start if the value is over the limit of 255 characters.
+
+Range: 0-255 characters</source>
+        <target>##### HostInterface
+
+Um parâmetro opcional que define a interface do host (endereço IP ou nome DNS) usada durante o processo de [autoregistro](/manual/discovery/auto_registration) do host.
+Esse valor será usado para preencher a interface no host recém-criado e permite configurar explicitamente o endereço IP ou DNS.
+Para mais detalhes, consulte [Usando DNS como interface padrão](/manual/discovery/auto_registration#using_dns_as_default_interface).
+
+Se não for definido, o valor será adquirido de HostInterfaceItem.
+
+O agent emitirá um erro e não iniciará se o valor ultrapassar o limite de 255 caracteres.
+
+Intervalo: 0-255 caracteres</target>
+      </trans-unit>
+      <trans-unit id="8ac8b769" xml:space="preserve">
+        <source>##### HostInterfaceItem
+
+An optional parameter that defines an item used to determine the host interface (IP address or DNS name) during the host [autoregistration](/manual/discovery/auto_registration) process.
+This value is used only if HostInterface is not defined.
+For more details, see [Using DNS as default interface](/manual/discovery/auto_registration#using_dns_as_default_interface).
+
+During an autoregistration request the agent will log a warning message if the value returned by the specified item is over the limit of 255 characters.
+
+The [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) item is supported regardless of AllowKey/DenyKey settings.</source>
+        <target>##### HostInterfaceItem
+
+Um parâmetro opcional que define um item usado para determinar a interface do host (endereço IP ou nome DNS) durante o processo de [autoregistro](/manual/discovery/auto_registration) do host.
+Esse valor é usado apenas se HostInterface não estiver definido.
+Para mais detalhes, consulte [Usando DNS como interface padrão](/manual/discovery/auto_registration#using_dns_as_default_interface).
+
+Durante uma solicitação de autoregistro, o agent registrará uma mensagem de aviso se o valor retornado pelo item especificado exceder o limite de 255 caracteres.
+
+O item [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) é suportado independentemente das configurações AllowKey/DenyKey.</target>
+      </trans-unit>
+      <trans-unit id="098e9a8d" xml:space="preserve">
+        <source>##### HostMetadata
+
+An optional parameter that defines the [metadata](/manual/discovery/auto_registration#using-host-metadata) used to identify or distinguish the host during the host [autoregistration](/manual/discovery/auto_registration) process (active agent).
+HostMetadata allows distinguishing between hosts beyond the hostname.
+
+If not defined, the value will be acquired from HostMetadataItem.
+
+The agent will issue an error and not start if the specified value is over the limit of 2034 bytes or a non-UTF-8 string.
+When a parameter expects an IP address or DNS name, values that are valid UTF-8 but are not valid IPs or DNS names will also be rejected and reported as invalid.
+
+Multi-line metadata is not supported — the output will be truncated at the first line break.
+
+Range: 0-2034 bytes</source>
+        <target>##### HostMetadata
+
+Um parâmetro opcional que define os [metadados](/manual/discovery/auto_registration#using-host-metadata) usados para identificar ou distinguir o host durante o processo de [autoregistro](/manual/discovery/auto_registration) do host (agent ativo).
+HostMetadata permite distinguir entre hosts além do nome do host.
+
+Se não for definido, o valor será adquirido de HostMetadataItem.
+
+O agent emitirá um erro e não iniciará se o valor especificado ultrapassar o limite de 2034 bytes ou for uma string que não seja UTF-8.
+Quando um parâmetro espera um endereço IP ou nome DNS, valores que são UTF-8 válidos, mas não são IPs ou nomes DNS válidos, também serão rejeitados e relatados como inválidos.
+
+Metadados de várias linhas não são suportados — a saída será truncada na primeira quebra de linha.
+
+Intervalo: 0-2034 bytes</target>
+      </trans-unit>
+      <trans-unit id="9a501923" xml:space="preserve">
+        <source>##### HostMetadataItem
+
+An optional parameter that defines a Zabbix agent item used to obtain [host metadata](/manual/discovery/auto_registration#using-host-metadata).
+This option is only used when HostMetadata is not defined.
+
+The HostMetadataItem value is retrieved on each [autoregistration](/manual/discovery/auto_registration) attempt and is used only at host autoregistration process (active agent).
+HostMetadataItem allows distinguishing between hosts beyond the hostname.
+
+User parameters, performance counters and aliases are supported.
+The [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) item is supported regardless of AllowKey/DenyKey settings.
+
+During an autoregistration request the agent will log a warning message if the value returned by the specified item is over the limit of 65535 UTF-8 code points.
+The value returned by the item must be a UTF-8 string otherwise it will be ignored.
+When a parameter expects an IP address or DNS name, values that are valid UTF-8 but are not valid IPs or DNS names will also be rejected and reported as invalid.
+
+Multi-line metadata is not supported — the output will be truncated at the first line break.</source>
+        <target>##### HostMetadataItem
+
+Um parâmetro opcional que define um item do agent Zabbix usado para obter os [metadados do host](/manual/discovery/auto_registration#using-host-metadata).
+Esta opção só é usada quando HostMetadata não está definido.
+
+O valor de HostMetadataItem é obtido em cada tentativa de [autoregistro](/manual/discovery/auto_registration) e é usado apenas no processo de autoregistro do host (agent ativo).
+HostMetadataItem permite distinguir entre hosts além do nome do host.
+
+Parâmetros de usuário, contadores de desempenho e aliases são suportados.
+O item [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) é suportado independentemente das configurações AllowKey/DenyKey.
+
+Durante uma solicitação de autoregistro, o agent registrará uma mensagem de aviso se o valor retornado pelo item especificado exceder o limite de 65535 pontos de código UTF-8.
+O valor retornado pelo item deve ser uma string UTF-8, caso contrário, será ignorado.
+Quando um parâmetro espera um endereço IP ou nome DNS, valores que são UTF-8 válidos, mas não são IPs ou nomes DNS válidos, também serão rejeitados e relatados como inválidos.
+
+Metadados de múltiplas linhas não são suportados — a saída será truncada na primeira quebra de linha.</target>
+      </trans-unit>
+      <trans-unit id="7ba40433" xml:space="preserve">
+        <source>##### Hostname
+
+A list of comma-delimited, unique, case-sensitive hostnames.
+Required for active checks and must match hostnames as configured on the server.
+The value is acquired from HostnameItem if undefined.&lt;br&gt;Allowed characters: alphanumeric, '.', ' ', '\_' and '-'.
+Maximum length: 128 characters per hostname, 2048 characters for the entire line.
+
+Default: Set by HostnameItem</source>
+        <target>##### Hostname
+
+Uma lista de nomes de host exclusivos, sensíveis a maiúsculas e minúsculas, separados por vírgulas.
+Necessário para verificações ativas e deve corresponder aos nomes de host configurados no server.
+O valor é obtido de HostnameItem se não for definido.&lt;br&gt;Caracteres permitidos: alfanuméricos, '.', ' ', '\_' e '-'.
+Comprimento máximo: 128 caracteres por nome de host, 2048 caracteres para toda a linha.
+
+Padrão: Definido por HostnameItem</target>
+      </trans-unit>
+      <trans-unit id="3d732bce" xml:space="preserve">
+        <source>##### HostnameItem
+
+An optional parameter that defines a Zabbix agent item used for getting the host name.
+This option is only used when Hostname is not defined.
+User parameters, performance counters or aliases are not supported, but the [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) item is supported regardless of AllowKey/DenyKey values.&lt;br&gt;See also a [more detailed description](/manual/appendix/install/windows_agent#configuration).
+
+Default: `system.hostname`</source>
+        <target>##### HostnameItem
+
+Um parâmetro opcional que define um item do agent Zabbix usado para obter o nome do host.
+Esta opção só é usada quando Hostname não está definido.
+Parâmetros de usuário, contadores de desempenho ou aliases não são suportados, mas o item [system.run[]](/manual/config/items/itemtypes/zabbix_agent#system.run) é suportado independentemente dos valores AllowKey/DenyKey.&lt;br&gt;Veja também uma [descrição mais detalhada](/manual/appendix/install/windows_agent#configuration).
+
+Padrão: `system.hostname`</target>
+      </trans-unit>
+      <trans-unit id="4f66fa26" xml:space="preserve">
+        <source>##### Include
+
+You may include individual files or all files in a directory in the configuration file (located in `C:\Program Files\Zabbix Agent` by default if Zabbix agent is installed using Windows MSI installer packages; located in the folder specified during installation if Zabbix agent is installed as a zip archive).
+All included files must have
+correct syntax, otherwise agent will not start.&lt;br&gt;To only include relevant files in the specified directory, the asterisk wildcard character is supported for pattern matching.&lt;br&gt;See [special notes](special_notes_include) about limitations.
+
+Example:
+
+```default
+Include=C:\Program Files\Zabbix Agent\zabbix_agentd.d\*.conf
+```</source>
+        <target>##### Include
+
+Você pode incluir arquivos individuais ou todos os arquivos em um diretório no arquivo de configuração (localizado em `C:\Program Files\Zabbix Agent` por padrão se o agent Zabbix for instalado usando os pacotes do instalador MSI do Windows; localizado na pasta especificada durante a instalação se o agent Zabbix for instalado como um arquivo zip).
+Todos os arquivos incluídos devem ter
+sintaxe correta, caso contrário o agent não iniciará.&lt;br&gt;Para incluir apenas arquivos relevantes no diretório especificado, o caractere curinga asterisco é suportado para correspondência de padrões.&lt;br&gt;Veja [notas especiais](special_notes_include) sobre limitações.
+
+Exemplo:
+
+```default
+Include=C:\Program Files\Zabbix Agent\zabbix_agentd.d\*.conf
+```</target>
+      </trans-unit>
+      <trans-unit id="f18a2cd5" xml:space="preserve">
+        <source>##### ListenBacklog
+
+The maximum number of pending connections in the TCP queue.&lt;br&gt;The default value is a hard-coded constant, which depends on the system.&lt;br&gt;The maximum supported value depends on the system, too high values may be silently truncated to the 'implementation-specified maximum'.
+
+Default: `SOMAXCONN`&lt;br&gt;
+Range: 0 - INT\_MAX</source>
+        <target>##### ListenBacklog
+
+O número máximo de conexões pendentes na fila TCP.&lt;br&gt;O valor padrão é uma constante codificada, que depende do sistema.&lt;br&gt;O valor máximo suportado depende do sistema, valores muito altos podem ser truncados silenciosamente para o 'máximo especificado pela implementação'.
+
+Padrão: `SOMAXCONN`&lt;br&gt;
+Intervalo: 0 - INT\_MAX</target>
+      </trans-unit>
+      <trans-unit id="fa6fe20d" xml:space="preserve">
+        <source>##### ListenIP
+
+A list of comma-delimited IP addresses that the agent should listen on.
+
+Default: `0.0.0.0`</source>
+        <target>##### ListenIP
+
+Uma lista de endereços IP separados por vírgula nos quais o agent deve escutar.
+
+Padrão: `0.0.0.0`</target>
+      </trans-unit>
+      <trans-unit id="04498be8" xml:space="preserve">
+        <source>##### ListenPort
+
+The agent will listen on this port for connections from the server.
+
+Default: `10050`&lt;br&gt;
+Range: 1024-32767</source>
+        <target>##### ListenPort
+
+O agent irá escutar nesta porta por conexões do server.
+
+Padrão: `10050`&lt;br&gt;
+Intervalo: 1024-32767</target>
+      </trans-unit>
+      <trans-unit id="7775e414" xml:space="preserve">
+        <source>##### LogFile
+
+The name of the agent log file.
+
+Default: `c:\zabbix_agentd.log`&lt;br&gt;
+Mandatory: Yes, if LogType is set to *file*; otherwise no</source>
+        <target>##### LogFile
+
+O nome do arquivo de log do agent.
+
+Padrão: `c:\zabbix_agentd.log`&lt;br&gt;
+Obrigatório: Sim, se LogType estiver definido como *file*; caso contrário, não</target>
+      </trans-unit>
+      <trans-unit id="9135a275" xml:space="preserve">
+        <source>##### LogFileSize
+
+The maximum size of a log file in MB.&lt;br&gt;0 - disable automatic log rotation.&lt;br&gt;*Note*: If the log file size limit is reached and file rotation fails, for whatever reason, the existing log file is truncated and started anew.
+
+Default: `1`&lt;br&gt;
+Range: 0-1024</source>
+        <target>##### LogFileSize
+
+O tamanho máximo de um arquivo de log em MB.&lt;br&gt;0 - desabilita a rotação automática de logs.&lt;br&gt;*Nota*: Se o limite de tamanho do arquivo de log for atingido e a rotação do arquivo falhar, por qualquer motivo, o arquivo de log existente será truncado e iniciado novamente.
+
+Padrão: `1`&lt;br&gt;
+Intervalo: 0-1024</target>
+      </trans-unit>
+      <trans-unit id="c654859c" xml:space="preserve">
+        <source>##### LogRemoteCommands
+
+Enable the logging of the executed shell commands as warnings.
+Commands will be logged only if executed remotely.
+Log entries will not be created if system.run\[\] is launched locally by HostMetadataItem, HostInterfaceItem or HostnameItem parameters.
+
+Default: `0`&lt;br&gt;
+Values: 0 - disabled, 1 - enabled</source>
+        <target>##### LogRemoteCommands
+
+Habilita o registro dos comandos shell executados como avisos.
+Os comandos serão registrados apenas se executados remotamente.
+As entradas de log não serão criadas se system.run\[\] for iniciado localmente pelos parâmetros HostMetadataItem, HostInterfaceItem ou HostnameItem.
+
+Padrão: `0`&lt;br&gt;
+Valores: 0 - desabilitado, 1 - habilitado</target>
+      </trans-unit>
+      <trans-unit id="ed73f4f7" xml:space="preserve">
+        <source>##### LogType
+
+The type of the log output:&lt;br&gt;*file* - write log to the file specified by LogFile parameter;&lt;br&gt;*system* - write log to Windows Event Log;&lt;br&gt;*console* - write log to standard output.
+
+Default: `file`</source>
+        <target>##### LogType
+
+O tipo de saída do log:&lt;br&gt;*file* - grava o log no arquivo especificado pelo parâmetro LogFile;&lt;br&gt;*system* - grava o log no Windows Event Log;&lt;br&gt;*console* - grava o log na saída padrão.
+
+Padrão: `file`</target>
+      </trans-unit>
+      <trans-unit id="6eaa719f" xml:space="preserve">
+        <source>##### MaxLinesPerSecond
+
+The maximum number of new lines the agent will send per second to Zabbix server or proxy when processing 'log', 'logrt', and 'eventlog' active checks.
+The provided value will be overridden by the 'maxlines' parameter, provided in the 'log', 'logrt', or 'eventlog' item key.&lt;br&gt;*Note*: Zabbix will process 10 times more new lines than set in *MaxLinesPerSecond* to seek the required string in log items.
+
+Default: `20`&lt;br&gt;
+Range: 1-1000</source>
+        <target>##### MaxLinesPerSecond
+
+O número máximo de novas linhas que o agent enviará por segundo para o Zabbix server ou proxy ao processar verificações ativas 'log', 'logrt' e 'eventlog'.
+O valor fornecido será substituído pelo parâmetro 'maxlines', fornecido na chave do item 'log', 'logrt' ou 'eventlog'.&lt;br&gt;*Nota*: O Zabbix processará 10 vezes mais novas linhas do que o definido em *MaxLinesPerSecond* para buscar a string necessária em itens de log.
+
+Padrão: `20`&lt;br&gt;
+Intervalo: 1-1000</target>
+      </trans-unit>
+      <trans-unit id="fb950f2f" xml:space="preserve">
+        <source>
+##### PerfCounter
+
+Defines a new parameter &lt;parameter\_name&gt; which is the average value for system performance counter &lt;perf\_counter\_path&gt; for the specified time period &lt;period&gt; (in seconds).&lt;br&gt;Syntax: &lt;parameter\_name&gt;,"&lt;perf\_counter\_path&gt;",&lt;period&gt;
+
+For example, if you wish to receive the average number of processor interrupts per second for the last minute, you can define a new parameter "interrupts" as the following:&lt;br&gt;
+
+```default
+PerfCounter = interrupts,"\Processor(0)\Interrupts/sec",60
+```
+
+Please note the double quotes around the performance counter path.
+The parameter name (interrupts) is to be used as the item key when creating an item.
+Samples for calculating the average value will be taken every second.&lt;br&gt;You may run "typeperf -qx" to get the list of all performance counters available in Windows.</source>
+        <target>##### PerfCounter
+
+Define um novo parâmetro &lt;parameter\_name&gt; que é o valor médio para o contador de desempenho do sistema &lt;perf\_counter\_path&gt; para o período de tempo especificado &lt;period&gt; (em segundos).&lt;br&gt;Sintaxe: &lt;parameter\_name&gt;,"&lt;perf\_counter\_path&gt;",&lt;period&gt;
+
+Por exemplo, se você deseja receber o número médio de interrupções do processador por segundo no último minuto, pode definir um novo parâmetro "interrupts" da seguinte forma:&lt;br&gt;
+
+```default
+PerfCounter = interrupts,"\Processor(0)\Interrupts/sec",60
+```
+
+Observe as aspas duplas ao redor do caminho do contador de desempenho.
+O nome do parâmetro (interrupts) deve ser usado como a chave do item ao criar um item.
+As amostras para calcular o valor médio serão coletadas a cada segundo.&lt;br&gt;Você pode executar "typeperf -qx" para obter a lista de todos os contadores de desempenho disponíveis no Windows.</target>
+      </trans-unit>
+      <trans-unit id="0f61ea9b" xml:space="preserve">
+        <source>
+##### PerfCounterEn
+
+Defines a new parameter &lt;parameter\_name&gt; which is the average value for system performance counter &lt;perf\_counter\_path&gt; for the specified time period &lt;period&gt; (in seconds).
+Compared to PerfCounter, the perfcounter paths must be in English.
+Supported only on **Windows Server 2008/Vista** and later.&lt;br&gt;Syntax: &lt;parameter\_name&gt;,"&lt;perf\_counter\_path&gt;",&lt;period&gt;
+
+For example, if you wish to receive the average number of processor interrupts per second for the last minute, you can define a new parameter "interrupts" as the following:&lt;br&gt;
+
+```default
+PerfCounterEn = interrupts,"\Processor(0)\Interrupts/sec",60
+```
+
+Please note the double quotes around the performance counter path.
+The parameter name (interrupts) is to be used as the item key when creating an item.
+Samples for calculating the average value will be taken every second.&lt;br&gt;You can find the list of English strings by viewing the following registry key: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009`.</source>
+        <target>##### PerfCounterEn
+
+Define um novo parâmetro &lt;parameter\_name&gt; que é o valor médio para o contador de desempenho do sistema &lt;perf\_counter\_path&gt; para o período de tempo especificado &lt;period&gt; (em segundos).
+Comparado ao PerfCounter, os caminhos do perfcounter devem estar em inglês.
+Suportado apenas no **Windows Server 2008/Vista** e posterior.&lt;br&gt;Sintaxe: &lt;parameter\_name&gt;,"&lt;perf\_counter\_path&gt;",&lt;period&gt;
+
+Por exemplo, se você deseja receber o número médio de interrupções do processador por segundo no último minuto, pode definir um novo parâmetro "interrupts" da seguinte forma:&lt;br&gt;
+
+```default
+PerfCounterEn = interrupts,"\Processor(0)\Interrupts/sec",60
+```
+
+Observe as aspas duplas ao redor do caminho do contador de desempenho.
+O nome do parâmetro (interrupts) deve ser usado como a chave do item ao criar um item.
+As amostras para calcular o valor médio serão coletadas a cada segundo.&lt;br&gt;Você pode encontrar a lista de strings em inglês visualizando a seguinte chave do registro: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009`.</target>
+      </trans-unit>
+      <trans-unit id="eba563a4" xml:space="preserve">
+        <source>##### RefreshActiveChecks
+
+How often the list of active checks is refreshed, in seconds.
+Note that after failing to refresh active checks the next refresh will be attempted in 60 seconds.
+
+Default: `5`&lt;br&gt;
+Range: 1-86400</source>
+        <target>##### RefreshActiveChecks
+
+Com que frequência a lista de verificações ativas é atualizada, em segundos.
+Observe que, após falhar ao atualizar as verificações ativas, a próxima atualização será tentada em 60 segundos.
+
+Padrão: `5`&lt;br&gt;
+Intervalo: 1-86400</target>
+      </trans-unit>
+      <trans-unit id="f2ed869a" xml:space="preserve">
+        <source>##### Server
+
+A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers or Zabbix proxies.
+Incoming connections will be accepted only from the hosts listed here.
+If IPv6 support is enabled then '127.0.0.1', '::127.0.0.1', '::ffff:127.0.0.1' are treated equally and '::/0' will allow any IPv4 or IPv6 address.
+'0.0.0.0/0' can be used to allow any IPv4 address.
+Note that "IPv4-compatible IPv6 addresses" (0000::/96 prefix) are supported but deprecated by [RFC4291](https://tools.ietf.org/html/rfc4291#section-2.5.5).
+Spaces are allowed.
+
+Example: 
+
+```default
+Server=127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+```
+
+Mandatory: yes, if StartAgents is not explicitly set to 0</source>
+        <target>##### Server
+
+Uma lista de endereços IP separados por vírgula, opcionalmente na notação CIDR, ou nomes DNS de servidores Zabbix ou proxies Zabbix.
+As conexões recebidas serão aceitas apenas dos hosts listados aqui.
+Se o suporte a IPv6 estiver habilitado, então '127.0.0.1', '::127.0.0.1', '::ffff:127.0.0.1' são tratados igualmente e '::/0' permitirá qualquer endereço IPv4 ou IPv6.
+'0.0.0.0/0' pode ser usado para permitir qualquer endereço IPv4.
+Observe que "endereços IPv6 compatíveis com IPv4" (prefixo 0000::/96) são suportados, mas obsoletos pelo [RFC4291](https://tools.ietf.org/html/rfc4291#section-2.5.5).
+Espaços são permitidos.
+
+Exemplo:
+
+```default
+Server=127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+```
+
+Obrigatório: sim, se StartAgents não estiver explicitamente definido como 0</target>
+      </trans-unit>
+      <trans-unit id="35ed1929" xml:space="preserve">
+        <source>##### ServerActive
+
+The Zabbix server/proxy address or cluster configuration to get active checks from.
+The server/proxy address is an IP address or DNS name and optional port separated by colon.&lt;br&gt;The cluster configuration is one or more server or proxy group member addresses separated by semicolon.
+Multiple Zabbix servers/clusters and Zabbix proxies can be specified, separated by comma.
+Unless using proxy groups, more than one Zabbix proxy should not be specified from each Zabbix server/cluster.
+If Zabbix proxy is specified then Zabbix server/cluster for that proxy should not be specified.&lt;br&gt;Multiple comma-delimited addresses can be provided to use several independent Zabbix servers in parallel.
+Spaces are allowed.&lt;br&gt;If the port is not specified, default port is used.&lt;br&gt;IPv6 addresses must be enclosed in square brackets if port for that host is specified.
+If port is not specified, square brackets for IPv6 addresses are optional.&lt;br&gt;If this parameter is not specified, active checks are disabled.
+
+Example for Zabbix proxy: 
+
+```default
+ServerActive=127.0.0.1:10051
+```
+
+Example for Zabbix proxy group:
+
+    ServerActive=proxy1.example.com;proxy2.example.com;proxy3.example.com;proxy4.example.com;proxy5.example.com
+
+Example for multiple servers: 
+
+```default
+ServerActive=127.0.0.1:20051,zabbix.domain,[::1]:30051,::1,[12fc::1]
+```
+
+Example for high availability:
+
+```default
+ServerActive=zabbix.cluster.node1;zabbix.cluster.node2:20051;zabbix.cluster.node3
+```
+
+Example for high availability with two clusters and one server:
+
+```default
+ServerActive=zabbix.cluster.node1;zabbix.cluster.node2:20051,zabbix.cluster2.node1;zabbix.cluster2.node2,zabbix.domain
+```
+
+Range: (\*)</source>
+        <target>##### ServerActive
+
+O endereço do Zabbix server/proxy ou configuração de cluster para obter verificações ativas.
+O endereço do server/proxy é um endereço IP ou nome DNS e porta opcional separada por dois pontos.&lt;br&gt;A configuração do cluster é um ou mais endereços de membros do grupo de server ou proxy separados por ponto e vírgula.
+Vários Zabbix servers/clusters e Zabbix proxies podem ser especificados, separados por vírgula.
+A menos que esteja usando grupos de proxy, não deve ser especificado mais de um Zabbix proxy de cada Zabbix server/cluster.
+Se o Zabbix proxy for especificado, então o Zabbix server/cluster para esse proxy não deve ser especificado.&lt;br&gt;Vários endereços separados por vírgula podem ser fornecidos para usar vários Zabbix servers independentes em paralelo.
+Espaços são permitidos.&lt;br&gt;Se a porta não for especificada, a porta padrão será usada.&lt;br&gt;Endereços IPv6 devem ser colocados entre colchetes se a porta para esse host for especificada.
+Se a porta não for especificada, os colchetes para endereços IPv6 são opcionais.&lt;br&gt;Se este parâmetro não for especificado, as verificações ativas serão desabilitadas.
+
+Exemplo para Zabbix proxy:
+
+```default
+ServerActive=127.0.0.1:10051
+```
+
+Exemplo para grupo de Zabbix proxy:
+
+    ServerActive=proxy1.example.com;proxy2.example.com;proxy3.example.com;proxy4.example.com;proxy5.example.com
+
+Exemplo para múltiplos servers:
+
+```default
+ServerActive=127.0.0.1:20051,zabbix.domain,[::1]:30051,::1,[12fc::1]
+```
+
+Exemplo para alta disponibilidade:
+
+```default
+ServerActive=zabbix.cluster.node1;zabbix.cluster.node2:20051;zabbix.cluster.node3
+```
+
+Exemplo para alta disponibilidade com dois clusters e um server:
+
+```default
+ServerActive=zabbix.cluster.node1;zabbix.cluster.node2:20051,zabbix.cluster2.node1;zabbix.cluster2.node2,zabbix.domain
+```
+
+Intervalo: (\*)</target>
+      </trans-unit>
+      <trans-unit id="10fc73c6" xml:space="preserve">
+        <source>##### SourceIP
+
+The source IP address for:
+
+-   outgoing connections to Zabbix server or Zabbix proxy.
+-   making connections while executing some items (web.page.get, net.tcp.port, etc.).</source>
+        <target>##### SourceIP
+
+O endereço IP de origem para:
+
+-   conexões de saída para o Zabbix server ou Zabbix proxy.
+-   fazer conexões ao executar alguns items (web.page.get, net.tcp.port, etc.).</target>
+      </trans-unit>
+      <trans-unit id="d8dd10c4" xml:space="preserve">
+        <source>##### StartAgents
+
+The number of pre-forked instances of zabbix\_agentd that process passive checks.
+If set to 0, passive checks are disabled and the agent will not listen on any TCP port.
+
+Default: `10`&lt;br&gt;
+Range: 0-100 (\*)</source>
+        <target>##### StartAgents
+
+O número de instâncias pré-forked do zabbix\_agentd que processam verificações passivas.
+Se definido como 0, as verificações passivas são desativadas e o agent não irá escutar em nenhuma porta TCP.
+
+Padrão: `10`&lt;br&gt;
+Intervalo: 0-100 (\*)</target>
+      </trans-unit>
+      <trans-unit id="895d5e50" xml:space="preserve">
+        <source>##### Timeout
+
+Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix proxy or server.&lt;br&gt;
+
+This parameter defines the duration of various communication operations, including:
+
+-   awaiting a response from the Zabbix server;
+-   sending requests to Zabbix server, including item configuration requests and item data in [active checks](/manual/appendix/items/activepassive#active-checks);
+-   retrieving log data through logfile or Windows event log monitoring;
+-   sending heartbeat messages;
+-   maximum duration for `vfs.*` checks;
+-   used by Zabbix agent modules;
+-   serving as a fallback in scenarios where a server or proxy older than version 7.0 sends checks without timeouts.
+
+This timeout will **not** be used for those agent checks that have configurable timeout settings in the frontend (on global, proxy, or per-item level).
+
+Default: `3`&lt;br&gt;
+Range: 1-30</source>
+        <target>##### Timeout
+
+Especifica quanto tempo esperar (em segundos) para estabelecer conexão e trocar dados com o Zabbix proxy ou server.&lt;br&gt;
+
+Este parâmetro define a duração de várias operações de comunicação, incluindo:
+
+-   aguardar uma resposta do Zabbix server;
+-   enviar solicitações ao Zabbix server, incluindo solicitações de configuração de item e dados de item em [verificações ativas](/manual/appendix/items/activepassive#active-checks);
+-   recuperar dados de log por meio do monitoramento de arquivos de log ou do log de eventos do Windows;
+-   enviar mensagens de heartbeat;
+-   duração máxima para verificações `vfs.*`;
+-   usado pelos módulos do Zabbix agent;
+-   servindo como fallback em cenários onde um server ou proxy anterior à versão 7.0 envia verificações sem timeouts.
+
+Este timeout **não** será usado para aquelas verificações de agent que possuem configurações de timeout configuráveis no frontend (em nível global, proxy ou por item).
+
+Padrão: `3`&lt;br&gt;
+Intervalo: 1-30</target>
+      </trans-unit>
+      <trans-unit id="fb75760f" xml:space="preserve">
+        <source>##### TLSAccept
+
+The incoming connections to accept.
+Used for passive checks.
+Multiple values can be specified, separated by comma:&lt;br&gt;*unencrypted* - accept connections without encryption (default)&lt;br&gt;*psk* - accept connections with TLS and a pre-shared key (PSK)&lt;br&gt;*cert* - accept connections with TLS and a certificate
+
+Mandatory: yes, if TLS certificate or PSK parameters are defined (even for *unencrypted* connection); otherwise no</source>
+        <target>##### TLSAccept
+
+As conexões de entrada a serem aceitas.
+Usado para verificações passivas.
+Vários valores podem ser especificados, separados por vírgula:&lt;br&gt;*unencrypted* - aceita conexões sem criptografia (padrão)&lt;br&gt;*psk* - aceita conexões com TLS e uma chave pré-compartilhada (PSK)&lt;br&gt;*cert* - aceita conexões com TLS e um certificado
+
+Obrigatório: sim, se os parâmetros de certificado TLS ou PSK forem definidos (mesmo para conexão *unencrypted*); caso contrário, não</target>
+      </trans-unit>
+      <trans-unit id="8301867c" xml:space="preserve">
+        <source>##### TLSCAFile
+
+The full pathname of the file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.</source>
+        <target>##### TLSCAFile
+
+O caminho completo do arquivo contendo o(s) certificado(s) da(s) CA(s) de nível superior para verificação do certificado do par, usado para comunicações criptografadas entre os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="8da364a3" xml:space="preserve">
+        <source>##### TLSCertFile
+
+The full pathname of the file containing the agent certificate or certificate chain, used for encrypted communications with Zabbix components.</source>
+        <target>##### TLSCertFile
+
+O caminho completo do arquivo que contém o certificado do agent ou cadeia de certificados, usado para comunicações criptografadas com os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="3f5548eb" xml:space="preserve">
+        <source>##### TLSConnect
+
+How the agent should connect to Zabbix server or proxy.
+Used for active checks.
+Only one value can be specified:&lt;br&gt;*unencrypted* - connect without encryption (default)&lt;br&gt;*psk* - connect using TLS and a pre-shared key (PSK)&lt;br&gt;*cert* - connect using TLS and a certificate
+
+Mandatory: yes, if TLS certificate or PSK parameters are defined (even for *unencrypted* connection); otherwise no</source>
+        <target>##### TLSConnect
+
+Como o agent deve se conectar ao Zabbix server ou proxy.
+Usado para verificações ativas.
+Apenas um valor pode ser especificado:&lt;br&gt;*unencrypted* - conectar sem criptografia (padrão)&lt;br&gt;*psk* - conectar usando TLS e uma chave pré-compartilhada (PSK)&lt;br&gt;*cert* - conectar usando TLS e um certificado
+
+Obrigatório: sim, se os parâmetros de certificado TLS ou PSK forem definidos (mesmo para conexão *unencrypted*); caso contrário, não</target>
+      </trans-unit>
+      <trans-unit id="95b41620" xml:space="preserve">
+        <source>##### TLSCRLFile
+
+The full pathname of the file containing revoked certificates.
+This parameter is used for encrypted communications between Zabbix components.</source>
+        <target>##### TLSCRLFile
+
+O caminho completo do arquivo contendo certificados revogados.
+Este parâmetro é usado para comunicações criptografadas entre os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="89503f46" xml:space="preserve">
+        <source>##### TLSKeyFile
+
+The full pathname of the file containing the agent private key, used for encrypted communications between Zabbix components.</source>
+        <target>##### TLSKeyFile
+
+O caminho completo do arquivo contendo a chave privada do agent, usada para comunicações criptografadas entre os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="2936868d" xml:space="preserve">
+        <source>##### TLSPSKFile
+
+The full pathname of the file containing the agent pre-shared key, used for encrypted communications with Zabbix server.</source>
+        <target>##### TLSPSKFile
+
+O caminho completo do arquivo contendo a chave pré-compartilhada do agent, usada para comunicações criptografadas com o Zabbix server.</target>
+      </trans-unit>
+      <trans-unit id="262fa198" xml:space="preserve">
+        <source>##### TLSPSKIdentity
+
+The pre-shared key identity string, used for encrypted communications with Zabbix server.</source>
+        <target>##### TLSPSKIdentity
+
+A string de identidade da chave pré-compartilhada, usada para comunicações criptografadas com o Zabbix server.</target>
+      </trans-unit>
+      <trans-unit id="9eef27fc" xml:space="preserve">
+        <source>##### TLSServerCertIssuer
+
+The allowed server (proxy) certificate issuer.</source>
+        <target>##### TLSServerCertIssuer
+
+O emissor do certificado do servidor (proxy) permitido.</target>
+      </trans-unit>
+      <trans-unit id="abaebd84" xml:space="preserve">
+        <source>##### TLSServerCertSubject
+
+The allowed server (proxy) certificate subject.</source>
+        <target>##### TLSServerCertSubject
+
+O assunto do certificado do server (proxy) permitido.</target>
+      </trans-unit>
+      <trans-unit id="a721fb91" xml:space="preserve">
+        <source>##### UnsafeUserParameters
+
+Allow all characters to be passed in arguments to user-defined parameters.
+The following characters are not allowed: \\ ' " \` \* ? \[ \] { } \~ $ ! &amp; ; ( ) &lt; &gt; \| \# @&lt;br&gt;Additionally, newline characters are not allowed.
+
+Default: `0`&lt;br&gt;
+Values: 0 - do not allow, 1 - allow</source>
+        <target>##### UnsafeUserParameters
+
+Permitir que todos os caracteres sejam passados como argumentos para parâmetros definidos pelo usuário.
+Os seguintes caracteres não são permitidos: \\ ' " \` \* ? \[ \] { } \~ $ ! &amp; ; ( ) &lt; &gt; \| \# @&lt;br&gt;Além disso, caracteres de nova linha não são permitidos.
+
+Padrão: `0`&lt;br&gt;
+Valores: 0 - não permitir, 1 - permitir</target>
+      </trans-unit>
+      <trans-unit id="8f64ff97" xml:space="preserve">
+        <source>##### UserParameter
+
+A user-defined parameter to monitor.
+There can be several user-defined parameters.&lt;br&gt;Format: UserParameter=&lt;key&gt;,&lt;shell command&gt;&lt;br&gt;Note that the shell command must not return empty string or EOL only.
+Shell commands may have relative paths, if the UserParameterDir parameter is specified.
+
+Example:
+
+```default
+UserParameter=system.test,dir /b | find /c /v ""
+UserParameter=check_cpu,.\custom\_script.bat
+```</source>
+        <target>##### UserParameter
+
+Um parâmetro definido pelo usuário para monitoramento.
+Podem haver vários parâmetros definidos pelo usuário.&lt;br&gt;Formato: UserParameter=&lt;chave&gt;,&lt;comando shell&gt;&lt;br&gt;Observe que o comando shell não deve retornar uma string vazia ou apenas EOL.
+Comandos shell podem ter caminhos relativos, se o parâmetro UserParameterDir for especificado.
+
+Exemplo:
+
+```default
+UserParameter=system.test,dir /b | find /c /v ""
+UserParameter=check_cpu,.\custom\_script.bat
+```</target>
+      </trans-unit>
+      <trans-unit id="9e2d0466" xml:space="preserve">
+        <source>##### UserParameterDir
+
+The default search path for UserParameter commands.
+If used, the agent will change its working directory to the one specified here before executing a command.
+Thereby, UserParameter commands can have a relative `./` prefix instead of a full path.
+Only one entry is allowed.
+
+Example:
+
+```default
+UserParameterDir=C:\opt\myscripts
+```</source>
+        <target>##### UserParameterDir
+
+O caminho de pesquisa padrão para comandos UserParameter.
+Se usado, o agent mudará seu diretório de trabalho para o especificado aqui antes de executar um comando.
+Assim, os comandos UserParameter podem ter um prefixo relativo `./` em vez de um caminho completo.
+Apenas uma entrada é permitida.
+
+Exemplo:
+
+```default
+UserParameterDir=C:\opt\myscripts
+```</target>
+      </trans-unit>
+      <trans-unit id="7142df61" xml:space="preserve">
+        <source>
+::: noteclassic
+ (\*) The number of active servers listed in ServerActive plus the number of pre-forked instances for passive checks specified in StartAgents must be less than 64.
+:::</source>
+        <target>::: noteclassic
+ (\*) O número de servidores ativos listados em ServerActive mais o número de instâncias pré-forked para verificações passivas especificadas em StartAgents deve ser menor que 64.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

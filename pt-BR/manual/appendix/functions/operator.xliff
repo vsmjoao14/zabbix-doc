@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/operator.md">
+    <body>
+      <trans-unit id="a5990009" xml:space="preserve">
+        <source># 7 Operator functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[between](#between)|Check if the value belongs to the given range.|
+|[in](#in)|Check if the value is equal to at least one of the listed values.|</source>
+        <target># 7 Funções de operador
+
+Todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Items calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções são listadas sem informações adicionais. Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[between](#between)|Verifica se o valor pertence ao intervalo fornecido.|
+|[in](#in)|Verifica se o valor é igual a pelo menos um dos valores listados.|</target>
+      </trans-unit>
+      <trans-unit id="3b2fb872" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Expressions are accepted as parameters</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por vírgula
+-   Expressões são aceitas como parâmetros</target>
+      </trans-unit>
+      <trans-unit id="0d7a79bf" xml:space="preserve">
+        <source>
+##### between(value,min,max) {#between}
+
+Check if the value belongs to the given range.&lt;br&gt;
+Supported value types: *Integer*, *Float*.&lt;br&gt;
+Returns: 1 - in range; 0 - otherwise.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **min** - the minimum value;&lt;br&gt;
+-   **max** - the maximum value.
+
+Example:
+
+    between(last(/host/key),1,10)=1 #trigger if the value is between 1 and 10</source>
+        <target>##### between(value,min,max) {#between}
+
+Verifica se o valor pertence ao intervalo fornecido.&lt;br&gt;
+Tipos de valores suportados: *Integer*, *Float*.&lt;br&gt;
+Retorna: 1 - dentro do intervalo; 0 - caso contrário.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **min** - o valor mínimo;&lt;br&gt;
+-   **max** - o valor máximo.
+
+Exemplo:
+
+    between(last(/host/key),1,10)=1 #trigger se o valor estiver entre 1 e 10</target>
+      </trans-unit>
+      <trans-unit id="2300beb9" xml:space="preserve">
+        <source>
+##### in(value,value1,value2,...valueN) {#in}
+
+Check if the value is equal to at least one of the listed values.&lt;br&gt;
+Supported value types: *Integer*, *Float*, *Character*, *Text*, *Log*.&lt;br&gt;
+Returns: 1 - if equal; 0 - otherwise.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **valueX** - listed values (string values must be double-quoted).
+
+The value is compared to the listed values as numbers, if all of these values can be converted to numeric; otherwise compared as strings.
+
+Example:
+
+    in(last(/host/key),5,10)=1 #trigger if the last value is equal to 5 or 10
+    in("text",last(/host/key),last(/host/key,#2))=1 #trigger if "text" is equal to either of the last 2 values</source>
+        <target>##### in(value,value1,value2,...valueN) {#in}
+
+Verifica se o valor é igual a pelo menos um dos valores listados.&lt;br&gt;
+Tipos de valores suportados: *Integer*, *Float*, *Character*, *Text*, *Log*.&lt;br&gt;
+Retorna: 1 - se igual; 0 - caso contrário.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **valueX** - valores listados (valores de string devem estar entre aspas duplas).
+
+O valor é comparado aos valores listados como números, se todos esses valores puderem ser convertidos para numéricos; caso contrário, são comparados como strings.
+
+Exemplo:
+
+    in(last(/host/key),5,10)=1 #trigger se o último valor for igual a 5 ou 10
+    in("text",last(/host/key),last(/host/key,#2))=1 #trigger se "text" for igual a qualquer um dos 2 últimos valores</target>
+      </trans-unit>
+      <trans-unit id="690cfdc0" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/reports/availability.md">
+    <body>
+      <trans-unit id="d12677af" xml:space="preserve">
+        <source># 3 Availability report</source>
+        <target># 3 Relatório de disponibilidade</target>
+      </trans-unit>
+      <trans-unit id="75fed46f" xml:space="preserve">
+        <source>#### Overview
+
+In *Reports &gt; Availability report* you can see what proportion of time each trigger has been in problem/ok state.
+The percentage of time for each state is displayed.
+
+Thus it is easy to determine the availability situation of various elements on your system.
+
+![](../../../../../assets/en/manual/web_interface/availability_host.png){width="600"}
+
+From the drop-down in the upper right corner, you can choose the selection mode - whether to display triggers by hosts or by triggers belonging to a template.
+
+![](../../../../../assets/en/manual/web_interface/availability_trigger.png){width="600"}
+
+The name of the trigger is a link to the latest events of that trigger.</source>
+        <target>#### Visão geral
+
+Em *Relatórios &gt; Relatório de disponibilidade* você pode ver qual proporção de tempo cada trigger esteve em estado de problema/ok.
+A porcentagem de tempo para cada estado é exibida.
+
+Assim, é fácil determinar a situação de disponibilidade de vários elementos em seu sistema.
+
+![](../../../../../assets/en/manual/web_interface/availability_host.png){width="600"}
+
+No menu suspenso no canto superior direito, você pode escolher o modo de seleção - se deseja exibir triggers por hosts ou por triggers pertencentes a um template.
+
+![](../../../../../assets/en/manual/web_interface/availability_trigger.png){width="600"}
+
+O nome do trigger é um link para os eventos mais recentes desse trigger.</target>
+      </trans-unit>
+      <trans-unit id="f7f02710" xml:space="preserve">
+        <source>#### Using filter
+
+The filter can help narrow down the number of hosts and/or triggers displayed.
+For better search performance, data is searched with macros unresolved.
+
+The filter is located below the *Availability report* section name.
+It can be opened and collapsed by clicking on the *Filter* tab on the right.</source>
+        <target>#### Usando o filtro
+
+O filtro pode ajudar a reduzir o número de hosts e/ou triggers exibidos.
+Para melhor desempenho na pesquisa, os dados são pesquisados com macros não resolvidas.
+
+O filtro está localizado abaixo do nome da seção *Relatório de disponibilidade*.
+Ele pode ser aberto e recolhido clicando na guia *Filtro* à direita.</target>
+      </trans-unit>
+      <trans-unit id="51ddfece" xml:space="preserve">
+        <source>##### Filtering by trigger template
+
+In the *By trigger template* mode results can be filtered by one or several parameters listed below.
+
+|Parameter|Description|
+|--|--------|
+|*Template group*|Filter hosts by triggers that are inherited from templates belonging to the selected template group.|
+|*Template*|Filter hosts by triggers that are inherited from the selected template, including nested templates.&lt;br&gt;If a nested template has its own triggers, those triggers will not be displayed.|
+|*Template trigger*|Filter hosts by the selected trigger. Other triggers of the filtered hosts will not be displayed.|
+|*Host group*|Filter hosts belonging to the selected host group.|</source>
+        <target>##### Filtrando por template de trigger
+
+No modo *Por template de trigger*, os resultados podem ser filtrados por um ou vários parâmetros listados abaixo.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Grupo de template*|Filtra hosts por triggers que são herdados de templates pertencentes ao grupo de template selecionado.|
+|*Template*|Filtra hosts por triggers que são herdados do template selecionado, incluindo templates aninhados.&lt;br&gt;Se um template aninhado tiver seus próprios triggers, esses triggers não serão exibidos.|
+|*Trigger de template*|Filtra hosts pelo trigger selecionado. Outros triggers dos hosts filtrados não serão exibidos.|
+|*Grupo de hosts*|Filtra hosts pertencentes ao grupo de hosts selecionado.|</target>
+      </trans-unit>
+      <trans-unit id="22214967" xml:space="preserve">
+        <source>##### Filtering by host
+
+In the *By host* mode results can be filtered by a host or by the host group.
+Specifying a parent host group implicitly selects all nested host groups.</source>
+        <target>##### Filtrando por host
+
+No modo *Por host*, os resultados podem ser filtrados por host ou por grupo de hosts.
+Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados.</target>
+      </trans-unit>
+      <trans-unit id="0533be8a" xml:space="preserve">
+        <source>#### Time period selector
+
+The [*Time period* selector](/manual/web_interface/time_period_selector) allows to select often required periods with one mouse click.
+The *Time period* selector can be expanded and collapsed by clicking the *Time period* tab next to the filter.
+
+Clicking on *Show* in the Graph column displays a bar graph where availability information is displayed in bar format each bar representing a past week of the current year.
+
+![](../../../../../assets/en/manual/web_interface/availability_bar.png){width="600"}
+
+The green part of a bar stands for OK time and red for problem time.</source>
+        <target>#### Seletor de período de tempo
+
+O [seletor de *Período de tempo*](/manual/web_interface/time_period_selector) permite selecionar períodos frequentemente necessários com um clique do mouse.
+O seletor de *Período de tempo* pode ser expandido e recolhido clicando na guia *Período de tempo* ao lado do filtro.
+
+Clicar em *Mostrar* na coluna Gráfico exibe um gráfico de barras onde as informações de disponibilidade são exibidas no formato de barras, cada barra representando uma semana passada do ano atual.
+
+![](../../../../../assets/en/manual/web_interface/availability_bar.png){width="600"}
+
+A parte verde de uma barra representa o tempo OK e a vermelha o tempo de problema.</target>
+      </trans-unit>
+      <trans-unit id="effect" xml:space="preserve">
+        <source>#### Effect of maintenance periods
+
+[Maintenance](/manual/maintenance) does not automatically exclude time from the availability report.
+Only maintenance [configured](/manual/maintenance#configuration) as *No data collection* stops polling (so no problems are generated) and therefore leaves the availability percentage unchanged for affected triggers.</source>
+        <target>#### Efeito dos períodos de manutenção
+
+A [manutenção](/manual/maintenance) não exclui automaticamente o tempo do relatório de disponibilidade.
+Somente a manutenção [configurada](/manual/maintenance#configuration) como *Sem coleta de dados* interrompe a coleta (portanto, nenhum problema é gerado) e, portanto, deixa a porcentagem de disponibilidade inalterada para os triggers afetados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

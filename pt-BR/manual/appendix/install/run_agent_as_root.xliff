@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/run_agent_as_root.md">
+    <body>
+      <trans-unit id="6f1ad3f2" xml:space="preserve">
+        <source># 9 Running agent as root
+
+Since Zabbix **5.0.0**, the systemd service file for Zabbix agent in [official
+packages](https://www.zabbix.com/download) explicitly includes directives for `User` and `Group`.
+Both are set to `zabbix`.
+
+It is no longer possible to configure which user Zabbix agent runs as via `zabbix_agentd.conf` file,
+because the agent will bypass this configuration and run as the user specified in the systemd service file.
+To run Zabbix agent as root you need to make the modifications described below.</source>
+        <target># 9 Executando o agent como root
+
+Desde o Zabbix **5.0.0**, o arquivo de serviço systemd para o agent Zabbix nos [pacotes oficiais](https://www.zabbix.com/download) inclui explicitamente diretivas para `User` e `Group`.
+Ambos são definidos como `zabbix`.
+
+Não é mais possível configurar qual usuário o agent Zabbix será executado através do arquivo `zabbix_agentd.conf`,
+porque o agent irá ignorar essa configuração e será executado como o usuário especificado no arquivo de serviço systemd.
+Para executar o agent Zabbix como root, você precisa fazer as modificações descritas abaixo.</target>
+      </trans-unit>
+      <trans-unit id="2f6d2fe8" xml:space="preserve">
+        <source>
+### Zabbix agent
+
+To override the default user and group for Zabbix agent, run:
+
+    systemctl edit zabbix-agent
+
+Then, add the following content:
+
+    [Service]
+    User=root
+    Group=root
+
+Reload daemons and restart the zabbix-agent service:
+
+    systemctl daemon-reload
+    systemctl restart zabbix-agent
+
+For **Zabbix agent** this re-enables the functionality of configuring user in the `zabbix_agentd.conf` file.
+Now you need to set `User=root` and `AllowRoot=1` configuration parameters in the agent [configuration file](/manual/appendix/config/zabbix_agentd).</source>
+        <target>### Zabbix agent
+
+Para substituir o usuário e grupo padrão do Zabbix agent, execute:
+
+    systemctl edit zabbix-agent
+
+Em seguida, adicione o seguinte conteúdo:
+
+    [Service]
+    User=root
+    Group=root
+
+Recarregue os daemons e reinicie o serviço zabbix-agent:
+
+    systemctl daemon-reload
+    systemctl restart zabbix-agent
+
+Para o **Zabbix agent**, isso reativa a funcionalidade de configurar o usuário no arquivo `zabbix_agentd.conf`.
+Agora você precisa definir os parâmetros de configuração `User=root` e `AllowRoot=1` no [arquivo de configuração](/manual/appendix/config/zabbix_agentd) do agent.</target>
+      </trans-unit>
+      <trans-unit id="f2ff86e2" xml:space="preserve">
+        <source>
+### Zabbix agent 2
+
+To override the default user and group for Zabbix agent 2, run:
+
+    systemctl edit zabbix-agent2
+
+Then, add the following content:
+
+    [Service]
+    User=root
+    Group=root
+
+Reload daemons and restart the zabbix-agent2 service:
+
+    systemctl daemon-reload
+    systemctl restart zabbix-agent2
+
+For **Zabbix agent2** this completely determines the user that it runs as.
+No additional modifications are required.</source>
+        <target>### Zabbix agent 2
+
+Para substituir o usuário e grupo padrão do Zabbix agent 2, execute:
+
+    systemctl edit zabbix-agent2
+
+Em seguida, adicione o seguinte conteúdo:
+
+    [Service]
+    User=root
+    Group=root
+
+Recarregue os daemons e reinicie o serviço zabbix-agent2:
+
+    systemctl daemon-reload
+    systemctl restart zabbix-agent2
+
+Para o **Zabbix agent2**, isso determina completamente o usuário com o qual ele será executado.
+Nenhuma modificação adicional é necessária.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

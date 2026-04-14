@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/concepts/agent.md">
+    <body>
+      <trans-unit id="0f9ecee9" xml:space="preserve">
+        <source># 2 Agent</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f5143fcc" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix agent is deployed on a monitoring target to actively monitor local resources and applications (hard drives, memory, processor statistics, etc.).
+
+The agent gathers operational information locally and reports data to Zabbix server for further processing.
+In case of failures (such as a hard disk running full or a crashed service process), Zabbix server can actively alert the administrators of the particular machine that reported the failure.
+
+Zabbix agents are highly efficient because of the use of native system calls for gathering statistical information.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="41e6af7c" xml:space="preserve">
+        <source>##### Passive and active checks
+
+Zabbix agents can perform passive and active checks:
+
+-   [Passive checks](/manual/appendix/items/activepassive#passive_checks) - Zabbix agent responds to a request from Zabbix server (or proxy).
+For example, the server requests data (e.g., CPU load), and the agent returns the result.
+-   [Active checks](/manual/appendix/items/activepassive#active_checks) - Zabbix agent collects and sends data without waiting for a request from Zabbix server (or proxy).
+First, it retrieves a list of monitoring items from server (CPU load, available memory, etc.), then collects the required data and periodically sends new values back to it.
+
+The agent check type is configured by selecting the respective monitoring [item type](/manual/config/items/itemtypes/zabbix_agent).
+Zabbix agent processes items of type "Zabbix agent" or "Zabbix agent (active)".</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b05a4949" xml:space="preserve">
+        <source>#### Supported platforms
+
+For supported platforms, refer to the [Requirements](/manual/installation/requirements#supported-platforms) page.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5bbb67d9" xml:space="preserve">
+        <source>#### Agent on UNIX-like systems
+
+Zabbix agent on UNIX-like systems is run on the host being monitored.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="32937b35" xml:space="preserve">
+        <source>##### Installation
+
+Zabbix agent can be installed on Linux-based systems using one of the following methods:
+
+-   [Zabbix packages](https://www.zabbix.com/download?zabbix=7.0) - select the Agent component (after selecting your Zabbix version, OS distribution, and OS version) and follow the provided instructions.
+-   [Zabbix sources](https://www.zabbix.com/download_sources#70LTS) - download the source files and compile Zabbix agent by [configuring the sources](/manual/installation/install) with the `--enable-agent` option.
+
+::: noteimportant
+In general, 32-bit Zabbix agents will work on 64-bit systems, but may fail in some cases.
+:::
+
+::: noteclassic
+Pre-compiled Zabbix agent binaries are available for [download](https://www.zabbix.com/download_agents?version=7.0+LTS&amp;os=macOS) for macOS, IBM AIX, FreeBSD, OpenBSD, and Solaris.
+Legacy binaries, compatible with current Zabbix server/proxy version, are available for [NetBSD](https://www.zabbix.com/download_agents?os=NetBSD&amp;show_legacy=1) and [HP-UX](https://www.zabbix.com/download_agents?os=HPUX&amp;show_legacy=1).
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="99f37c64" xml:space="preserve">
+        <source>##### If installed as package
+
+Zabbix agent runs as a daemon process.
+The agent can be started by executing:
+
+```bash
+systemctl start zabbix-agent
+```
+
+This will work on most of GNU/Linux systems.
+On other systems you may need to run:
+
+```default
+/etc/init.d/zabbix-agent start
+```
+
+To stop, restart, or check the status of Zabbix agent, use the following commands:
+
+```bash
+systemctl stop zabbix-agent
+systemctl restart zabbix-agent
+systemctl status zabbix-agent
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5e83177d" xml:space="preserve">
+        <source>##### Start up manually
+
+You can start Zabbix agent by locating the `zabbix_agentd` binary and running it directly; for example:
+
+```bash
+zabbix_agentd
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f276f35a" xml:space="preserve">
+        <source>#### Agent on Windows systems
+
+Zabbix agent on Windows runs as a Windows service.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="af2aa3a5" xml:space="preserve">
+        <source>##### Installation
+
+Zabbix agent can be installed on Windows using one of the following methods:
+
+-   [Pre-compiled Zabbix agent binaries](https://www.zabbix.com/download_agents?version=7.0+LTS) - download the Zabbix agent MSI installer package and follow the instructions on the [Windows agent installation from MSI](/manual/installation/install_from_packages/win_msi) page.
+-   [Zabbix sources](https://www.zabbix.com/download_sources#70LTS) - download the source files and follow the instructions on the [Building Zabbix agent on Windows](/manual/installation/install/win_agent) page.
+
+See the [Zabbix agent on Microsoft Windows](/manual/appendix/install/windows_agent#installing_agent_as_windows_service) page for additional details on installing Zabbix agent (from a ZIP archive) as a Windows service.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fa025a89" xml:space="preserve">
+        <source>#### Options
+
+It is possible to run multiple instances of the agent on a host.
+A single instance can use the default configuration file or a configuration file specified in the command line.
+In case of multiple instances each agent instance must have its own configuration file (one of the instances can use the default configuration file).
+
+The following command-line parameters can be used with Zabbix agent:
+
+|Parameter|Description|
+|--|--------|
+|**UNIX and Windows agent**|&lt;|
+|-c --config &lt;config-file&gt;|Path to the configuration file.&lt;br&gt;You may use this option to specify a configuration file that is not the default one.&lt;br&gt;On UNIX, default is /usr/local/etc/zabbix\_agentd.conf or as set by [compile-time](/manual/installation/install#installing_zabbix_daemons) variables *--sysconfdir* or *--prefix*&lt;br&gt;On Windows, default is C:\\Program Files\\Zabbix Agent\\zabbix\_agentd.conf|
+|-f --foreground|Run Zabbix agent in foreground (default: true).|
+|-p --print|Print known items and exit.&lt;br&gt;*Note*: To return [user parameter](/manual/config/items/userparameters) results as well, you must specify the configuration file (if it is not in the default location).|
+|-t --test &lt;item key&gt;|Test specified item and exit.&lt;br&gt;*Note*: To return [user parameter](/manual/config/items/userparameters) results as well, you must specify the configuration file (if it is not in the default location).|
+|-T --test-config|Validate configuration file and exit.|
+|-h --help|Display help information.|
+|-V --version|Display version number.|
+|**UNIX agent only**|&lt;|
+|-R --runtime-control &lt;option&gt;|Perform administrative functions. See [runtime control](/manual/concepts/agent#runtime_control).|
+|**Windows agent only**|&lt;|
+|-m --multiple-agents|Use multiple agent instances (with -i, -d, -s, -x options).&lt;br&gt;To distinguish service names of instances, each service name will include the Hostname value from the specified configuration file.|
+|-S --startup-type &lt;value&gt;|Set the startup type of the Zabbix Windows agent service. Allowed values:&lt;br&gt;`automatic` - *(default)* start the service automatically at Windows startup;&lt;br&gt;`delayed` - delay starting the service after the automatically started services have completed startup (available on Windows Server 2008/Vista and later versions);&lt;br&gt;`manual` - start the service manually (by a user or application);&lt;br&gt;`disabled` - disable the service, so that it cannot be started by a user or application.&lt;br&gt;You may use this option together with the -i option, or separately to modify the startup type of an already installed service.|
+|-i --install|Install Zabbix Windows agent as service.|
+|-d --uninstall|Uninstall Zabbix Windows agent service.|
+|-s --start|Start Zabbix Windows agent service.|
+|-x --stop|Stop Zabbix Windows agent service.|
+
+Specific **examples** of using command-line parameters:
+
+-   printing all built-in agent items with values
+-   testing a user parameter with "mysql.ping" key defined in the specified configuration file
+-   installing a "Zabbix Agent" service for Windows using the default path to configuration file C:\\Program Files\\Zabbix Agent\\zabbix\_agentd.conf
+-   installing a "Zabbix Agent \[Hostname\]" service for Windows using the configuration file zabbix\_agentd.conf located in the same folder as agent executable and making the service name unique by extending it by Hostname value from the config file
+-   modifying the startup type of an installed "Zabbix Agent" service for Windows using the configuration file zabbix\_agentd.conf located in the same folder as agent executable
+
+```bash
+zabbix_agentd --print
+zabbix_agentd -t "mysql.ping" -c /etc/zabbix/zabbix_agentd.conf
+zabbix_agentd.exe -i
+zabbix_agentd.exe -i -m -c zabbix_agentd.conf
+zabbix_agentd.exe -c zabbix_agentd.conf -S delayed
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6ad4cc3c" xml:space="preserve">
+        <source>##### Runtime control
+
+With runtime control options you may change the log level of agent processes.
+
+|Option|Description|Target|
+|--|------|------|
+|log\_level\_increase\[=&lt;target&gt;\]|Increase log level.&lt;br&gt;If target is not specified, all processes are affected.|Target can be specified as:&lt;br&gt;**process type** - all processes of specified type (e.g., listener)&lt;br&gt;See all [agent process types](#agent_process_types).&lt;br&gt;**process type,N** - process type and number (e.g., listener,3)&lt;br&gt;**pid** - process identifier (1 to 65535). For larger values specify target as 'process-type,N'.|
+|log\_level\_decrease\[=&lt;target&gt;\]|Decrease log level.&lt;br&gt;If target is not specified, all processes are affected.|^|
+|userparameter\_reload|Reload values of the *UserParameter* and *Include* options from the current configuration file.| |
+
+Examples:
+
+-   increasing log level of all processes
+-   increasing log level of the third listener process
+-   increasing log level of process with PID 1234
+-   decreasing log level of all active check processes
+
+
+```bash
+zabbix_agentd -R log_level_increase
+zabbix_agentd -R log_level_increase=listener,3
+zabbix_agentd -R log_level_increase=1234
+zabbix_agentd -R log_level_decrease="active checks"
+```
+
+::: noteclassic
+Runtime control is not supported on OpenBSD, NetBSD and Windows.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="929667fd" xml:space="preserve">
+        <source>#### Agent process types
+
+-   `active checks` - process for performing active checks
+-   `collector` - process for data collection
+-   `listener` - process for listening to passive checks
+
+The agent log file can be used to observe these process types.
+
+Since Zabbix 7.0.22, the agent log file is created with read-write permissions for the file owner only.
+Additionally the file is readable by the owner group.
+All other permissions are denied.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="18ab16f1" xml:space="preserve">
+        <source>#### Process user
+
+Zabbix agent on UNIX is designed to run as a non-root user.
+It will run as whatever non-root user it is started as.
+So you can run agent as any non-root user without any issues.
+
+If you will try to run it as 'root', it will switch to a hardcoded 'zabbix' user, which must be present on your system.
+You can only run agent as 'root' if you modify the 'AllowRoot' parameter in the agent configuration file accordingly.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fc6b2c61" xml:space="preserve">
+        <source>#### Configuration file
+
+For details on configuring Zabbix agent see the configuration file options for [zabbix\_agentd](/manual/appendix/config/zabbix_agentd) or [Windows agent](/manual/appendix/config/zabbix_agentd_win).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7c3bd34c" xml:space="preserve">
+        <source>#### Locale
+
+Note that the agent requires a UTF-8 locale so that some textual agent items can return the expected content.
+Most modern Unix-like systems have a UTF-8 locale as default, however, there are some systems where that may need to be set specifically.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5581c546" xml:space="preserve">
+        <source>#### Exit code
+
+Zabbix agent returns 0 in case of successful exit and 1 in case of failure.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

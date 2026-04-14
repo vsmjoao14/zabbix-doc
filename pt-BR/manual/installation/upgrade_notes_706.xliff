@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade_notes_706.md">
+    <body>
+      <trans-unit id="71b67270" xml:space="preserve">
+        <source># 17 Upgrade notes for 7.0.6</source>
+        <target># 17 Notas de atualização para 7.0.6</target>
+      </trans-unit>
+      <trans-unit id="c1bbacc6" xml:space="preserve">
+        <source>#### Asynchronous poller state calculation
+
+Asynchronous pollers are now considered busy if they have reached the limit set by the MaxConcurrentChecksPerPoller [server](/manual/appendix/config/zabbix_server#maxconcurrentchecksperpoller)/[proxy](/manual/appendix/config/zabbix_proxy#maxconcurrentchecksperpoller) configuration parameter.
+Utilization of poller processes can be monitored with the [zabbix[process,,,]](/manual/config/items/itemtypes/internal#process) internal item.</source>
+        <target>#### Cálculo do estado do poller assíncrono
+
+Os pollers assíncronos agora são considerados ocupados se atingirem o limite definido pelo parâmetro de configuração MaxConcurrentChecksPerPoller do [server](/manual/appendix/config/zabbix_server#maxconcurrentchecksperpoller)/[proxy](/manual/appendix/config/zabbix_proxy#maxconcurrentchecksperpoller).
+A utilização dos processos de poller pode ser monitorada com o item interno [zabbix[process,,,]](/manual/config/items/itemtypes/internal#process).</target>
+      </trans-unit>
+      <trans-unit id="4b0c9b78" xml:space="preserve">
+        <source>#### StartPreprocessors default increased
+
+The default value of the StartPreprocessors [server](/manual/appendix/config/zabbix_server#startpreprocessors)/[proxy](/manual/appendix/config/zabbix_proxy#startpreprocessors) configuration parameter has been increased from 3 to 16.
+To make the best use of available resources, the number of pre-started instances of preprocessing worker threads should be set to at least match the number of available CPU cores.
+If preprocessing tasks are not CPU-bound and involve frequent network requests, configuring additional workers is recommended.</source>
+        <target>#### StartPreprocessors padrão aumentado
+
+O valor padrão do parâmetro de configuração StartPreprocessors do [server](/manual/appendix/config/zabbix_server#startpreprocessors)/[proxy](/manual/appendix/config/zabbix_proxy#startpreprocessors) foi aumentado de 3 para 16.
+Para aproveitar ao máximo os recursos disponíveis, o número de instâncias pré-iniciadas de threads de trabalho de pré-processamento deve ser definido para corresponder pelo menos ao número de núcleos de CPU disponíveis.
+Se as tarefas de pré-processamento não forem limitadas pela CPU e envolverem solicitações de rede frequentes, é recomendada a configuração de trabalhadores adicionais.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

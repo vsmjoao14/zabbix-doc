@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/known_issues/compilation_issues.md">
+    <body>
+      <trans-unit id="7ceec24f" xml:space="preserve">
+        <source># 1 Compilation issues
+
+These are the known issues regarding Zabbix compilation from sources. For all other cases, see the [Known issues](/manual/installation/known_issues) page.</source>
+        <target># 1 Problemas de compilação
+
+Estes são os problemas conhecidos relacionados à compilação do Zabbix a partir do código-fonte. Para todos os outros casos, consulte a página de [Problemas conhecidos](/manual/installation/known_issues).</target>
+      </trans-unit>
+      <trans-unit id="434390ba" xml:space="preserve">
+        <source>#### Compiling Zabbix agent on HP-UX
+
+If you install the PCRE library from the popular HP-UX package site
+&lt;http://hpux.connect.org.uk&gt; (for example, from file `pcre-8.42-ia64_64-11.31.depot`), only the 64-bit version of the library will be installed in the `/usr/local/lib/hpux64` directory.
+
+In this case, for successful agent compilation, a customized option is needed for the `configure` script, for example:
+
+    CFLAGS="+DD64" ./configure --enable-agent --with-libpcre-include=/usr/local/include --with-libpcre-lib=/usr/local/lib/hpux64</source>
+        <target>#### Compilando o agent do Zabbix no HP-UX
+
+Se você instalar a biblioteca PCRE a partir do popular site de pacotes HP-UX
+&lt;http://hpux.connect.org.uk&gt; (por exemplo, a partir do arquivo `pcre-8.42-ia64_64-11.31.depot`), apenas a versão 64 bits da biblioteca será instalada no diretório `/usr/local/lib/hpux64`.
+
+Neste caso, para uma compilação bem-sucedida do agent, uma opção personalizada é necessária para o script `configure`, por exemplo:
+
+    CFLAGS="+DD64" ./configure --enable-agent --with-libpcre-include=/usr/local/include --with-libpcre-lib=/usr/local/lib/hpux64</target>
+      </trans-unit>
+      <trans-unit id="c904d9ff" xml:space="preserve">
+        <source>#### Library in a non-standard location
+
+Zabbix allows you to specify a library located in a non-standard location. In the example below, Zabbix will run `curl-config` from the specified non-standard location and use its output to determine the correct libcurl to use.
+
+    $ ./configure --enable-server --with-mysql --with-libcurl=/usr/local/bin/curl-config
+
+This will work if it is the only libcurl installed in the system, but might not if there is another libcurl installed in a standard location (by the package manager, for example). Such is the case when you need a newer version of the library for Zabbix and the older one for other applications.
+
+Therefore, specifying a component in a non-standard location will not always work when the same component also exists in a standard location.
+
+For example, if you use a newer libcurl installed in `/usr/local` with the libcurl package still installed, Zabbix might pick up the wrong one and compilation will fail:
+
+    usr/bin/ld: ../../src/libs/zbxhttp/libzbxhttp.a(http.o): in function 'zbx_http_convert_to_utf8':
+    /tmp/zabbix-master/src/libs/zbxhttp/http.c:957: undefined reference to 'curl_easy_header'
+    collect2: error: ld returned 1 exit status
+
+Here, the function `curl_easy_header()` is not available in the older `/usr/lib/x86_64-linux-gnu/libcurl.so`, but is available in the newer `/usr/local/lib/libcurl.so`.
+
+The problem lies with the order of linker flags, and one solution is to specify the full path to the library in an LDFLAGS variable:
+
+    $ LDFLAGS="-Wl,--no-as-needed /usr/local/lib/libcurl.so" ./configure --enable-server --with-mysql --with-libcurl=/usr/local/bin/curl-config
+
+Note the `-Wl,--no-as-needed` option which might be needed on some systems (see also: default linking options on [Debian-based](https://wiki.debian.org/ToolChain/DSOLinking) systems).</source>
+        <target>#### Biblioteca em um local não padrão
+
+O Zabbix permite que você especifique uma biblioteca localizada em um local não padrão. No exemplo abaixo, o Zabbix executará o `curl-config` a partir do local não padrão especificado e usará sua saída para determinar a libcurl correta a ser usada.
+
+    $ ./configure --enable-server --with-mysql --with-libcurl=/usr/local/bin/curl-config
+
+Isso funcionará se for a única libcurl instalada no sistema, mas pode não funcionar se houver outra libcurl instalada em um local padrão (pelo gerenciador de pacotes, por exemplo). Isso ocorre quando você precisa de uma versão mais recente da biblioteca para o Zabbix e de uma mais antiga para outros aplicativos.
+
+Portanto, especificar um componente em um local não padrão nem sempre funcionará quando o mesmo componente também existir em um local padrão.
+
+Por exemplo, se você usar uma libcurl mais recente instalada em `/usr/local` com o pacote libcurl ainda instalado, o Zabbix pode escolher a errada e a compilação falhará:
+
+    usr/bin/ld: ../../src/libs/zbxhttp/libzbxhttp.a(http.o): in function 'zbx_http_convert_to_utf8':
+    /tmp/zabbix-master/src/libs/zbxhttp/http.c:957: undefined reference to 'curl_easy_header'
+    collect2: error: ld returned 1 exit status
+
+Aqui, a função `curl_easy_header()` não está disponível na antiga `/usr/lib/x86_64-linux-gnu/libcurl.so`, mas está disponível na nova `/usr/local/lib/libcurl.so`.
+
+O problema está na ordem das flags do linker, e uma solução é especificar o caminho completo para a biblioteca em uma variável LDFLAGS:
+
+    $ LDFLAGS="-Wl,--no-as-needed /usr/local/lib/libcurl.so" ./configure --enable-server --with-mysql --with-libcurl=/usr/local/bin/curl-config
+
+Observe a opção `-Wl,--no-as-needed`, que pode ser necessária em alguns sistemas (veja também: opções de link padrão em sistemas [baseados em Debian](https://wiki.debian.org/ToolChain/DSOLinking)).</target>
+      </trans-unit>
+      <trans-unit id="766dd1da" xml:space="preserve">
+        <source>#### Stack size too small on some systems
+
+If Zabbix crashes or freezes due to stack overflows, you can increase the per-thread stack size using the `--with-stacksize` option when [configuring the sources](/manual/installation/install#configure-the-sources).
+This issue may occur on systems with low default thread stack limits, especially during [preprocessing](/manual/config/items/preprocessing), where multiple threads are created.
+
+The following example sets the stack size to 512 KB per thread:
+
+```bash
+./configure --enable-server --with-mysql --with-stacksize=512
+```
+
+You can check the system thread stack limits at runtime using the `ulimit -s` command on Linux-based systems.</source>
+        <target>#### Tamanho da pilha muito pequeno em alguns sistemas
+
+Se o Zabbix travar ou congelar devido a estouros de pilha, você pode aumentar o tamanho da pilha por thread usando a opção `--with-stacksize` ao [configurar os fontes](/manual/installation/install#configure-the-sources).
+Esse problema pode ocorrer em sistemas com limites de pilha de thread padrão baixos, especialmente durante o [pré-processamento](/manual/config/items/preprocessing), onde várias threads são criadas.
+
+O exemplo a seguir define o tamanho da pilha para 512 KB por thread:
+
+```bash
+./configure --enable-server --with-mysql --with-stacksize=512
+```
+
+Você pode verificar os limites de pilha de thread do sistema em tempo de execução usando o comando `ulimit -s` em sistemas baseados em Linux.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

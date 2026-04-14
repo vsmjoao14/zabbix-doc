@@ -1,0 +1,332 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manpages/zabbix_agent2.md">
+    <body>
+      <trans-unit id="9beb7cfa" xml:space="preserve">
+        <source># zabbix\_agent2
+
+Section: Maintenance Commands (8)\
+Updated: 2019-01-29\
+[Index](#index) [Return to Main Contents](/manpages)
+
+------------------------------------------------------------------------
+
+[ ]{#lbAB}</source>
+        <target># zabbix\_agent2
+
+Sessão: Comandos de Manutenção (8)\
+Atualizado: 2019-01-29\
+[Índice](#index) [Retornar ao Conteúdo Principal](/manpages)
+
+------------------------------------------------------------------------
+
+[ ]{#lbAB}</target>
+      </trans-unit>
+      <trans-unit id="942e0d82" xml:space="preserve">
+        <source>## NAME
+
+zabbix\_agent2 - Zabbix agent 2\
+\
+[ ]{#lbAC}</source>
+        <target>## NOME
+
+agente\_zabbix2 - Agente Zabbix 2\
+\
+[ ]{#lbAC}</target>
+      </trans-unit>
+      <trans-unit id="5535a811" xml:space="preserve">
+        <source>## SYNOPSIS
+
+**zabbix\_agent2** \[**-c** *config-file*\]\
+**zabbix\_agent2** \[**-c** *config-file*\] \[**-v**\] **-p**\
+**zabbix\_agent2** \[**-c** *config-file*\] \[**-v**\] **-t** *item-key*\
+**zabbix\_agent2** \[**-c** *config-file*\] **-R** *runtime-option*\
+**zabbix\_agent2** \[**-c** *config-file*\] **-T**\
+**zabbix\_agent2 -h**\
+**zabbix\_agent2 -V**\
+\
+[ ]{#lbAD}</source>
+        <target>## SINOPSE
+
+**zabbix\_agent2** \[**-c** *arquivo-configuração*\]\
+**zabbix\_agent2** \[**-c** *arquivo-configuração*\] **-p**\
+**zabbix\_agent2** \[**-c** *arquivo-configuração*\] **-t** *chave-item*\
+**zabbix\_agent2** \[**-c** *arquivo-configuração*\] **-R** *runtime-option*\
+**zabbix\_agent2 -h**\
+**zabbix\_agent2 -V**\
+\
+[ ]{#lbAD}</target>
+      </trans-unit>
+      <trans-unit id="5b789849" xml:space="preserve">
+        <source>## DESCRIPTION
+
+**zabbix\_agent2** is an application for monitoring parameters of
+various services.\
+\
+[ ]{#lbAE}</source>
+        <target>## DESCRIÇÃO
+
+**agente\_zabbix2** é uma aplicação para monitoramento de parâmetros de
+vários serviços.\
+\
+[ ]{#lbAE}</target>
+      </trans-unit>
+      <trans-unit id="7197fda6" xml:space="preserve">
+        <source>## OPTIONS
+
+**-c**, **--config** *config-file*  
+Use the alternate *config-file* instead of the default one.
+
+**-R**, **--runtime-control** *runtime-option*  
+Perform administrative functions according to *runtime-option*.</source>
+        <target>## OPÇÕES
+
+**-c**, **--config** *arquivo-configuração* · 
+Use um *arquivo-configuração* alternativo em vez do padrão.
+
+**-R**, **--runtime-control** *runtime-option* · 
+Executa funções administrativas de acordo com a opção *runtime-option*</target>
+      </trans-unit>
+      <trans-unit id="c754f1e2" xml:space="preserve">
+        <source>### 
+
+  </source>
+        <target>### 
+
+ · </target>
+      </trans-unit>
+      <trans-unit id="c730d427" xml:space="preserve">
+        <source>#### Runtime control options:
+
+  
+**userparameter_reload**  
+Reload user parameters from the configuration file
+
+  
+**log_level_increase**  
+Increase log level
+
+  
+**log_level_decrease**  
+Decrease log level
+
+  
+**help**  
+List available runtime control options
+
+  
+**metrics**  
+List available metrics
+
+  
+**version**  
+Display version
+
+
+**-p**, **--print**  
+Print known items and exit. For each item either generic defaults are
+used, or specific defaults for testing are supplied. These defaults are
+listed in square brackets as item key parameters. Returned values are
+enclosed in square brackets and prefixed with the type of the returned
+value, separated by a pipe character. For user parameters type is always
+**t**, as the agent can not determine all possible return values. Items,
+displayed as working, are not guaranteed to work from the Zabbix server
+or zabbix\_get when querying a running agent daemon as permissions or
+environment may be different. Returned value types are:
+
+  
+d  
+Number with a decimal part.
+
+  
+m  
+Not supported. This could be caused by querying an item that only works
+in the active mode like a log monitoring item or an item that requires
+multiple collected values. Permission issues or incorrect user
+parameters could also result in the not supported state.
+
+  
+s  
+Text. Maximum length not limited.
+
+  
+t  
+Text. Same as **s**.
+
+  
+u  
+Unsigned integer.
+
+\
+
+**-t**, **--test** *item-key*  
+Test single item and exit. See **--print** for output description.
+
+**-v**, **--verbose**  
+Enable verbose output when test item or print known items.
+
+**-T**, **--test-config**  
+Validate configuration file and exit.
+
+**-h**, **--help**  
+Display this help and exit.
+
+**-V**, **--version**  
+Output version information and exit.
+
+[ ]{#lbAG}</source>
+        <target>#### Opções de controle de tempo de execução (runtime):
+
+  
+**userparameter reload**  
+Recarrega parâmetros de usuário a partir do arquivo de configuração
+
+  
+**loglevel increase**  
+Aumenta o nível de log
+
+  
+**loglevel decrease**  
+Diminui o nível de log
+
+  
+**help**  
+Listar as opções de controle de tempo de execução disponíveis
+
+  
+**metrics** 
+Listar as métricas disponíveis
+
+  
+**version**  
+Exibir a versão
+
+
+**-p**, **--print**  
+Imprime os itens conhecidos e sai. Para cada item, são usados padrões genéricos ou são fornecidos padrões específicos para teste. Esses padrões são listados entre colchetes como parâmetros chave do item. Os valores retornados são colocados entre colchetes e prefixados com o tipo do valor retornado, separados por um caractere de pipe. Para os parâmetros do usuário, o tipo é sempre **t**, pois o agente não pode determinar todos os valores de retorno possíveis. Não é garantido que os itens, exibidos como funcionando, funcionem a partir do servidor Zabbix ou do zabbix\_get ao consultar um agente daemon em execução, pois as permissões ou o ambiente podem ser diferentes. Os tipos de valores retornados são:
+
+  
+d  
+Número com uma parte decimal.
+
+  
+m  
+Não suportado. Isso pode ser causado pela consulta de um item que só funciona
+no modo ativo, como um item de monitoramento de log ou um item que requer
+vários valores coletados. Problemas de permissão ou parâmetros do usuário
+incorretos também podem resultar no estado não suportado.
+
+  
+s  
+Texto. Comprimento máximo não limitado.
+
+  
+t  
+Texto. O mesmo que **s**.
+
+  
+u  
+Número inteiro sem sinal.
+
+\
+
+**-t**, **--test** *item-key*  
+Testa um único item e sai. Consulte **--print** para obter a descrição da saída.
+
+**-v**, **--verbose**
+Habilita saída verbosa no teste de item ou imprime itens conhecidos.
+
+**-T**, **--test-config**
+Valida arquivo de configuração e sai.
+
+**-h**, **--help**  
+Exibe essa ajuda e sai.
+
+**-V**, **--versão**  
+Exibe informações de versão e sai.
+
+[ ]{#lbAG}</target>
+      </trans-unit>
+      <trans-unit id="37997f11" xml:space="preserve">
+        <source>## FILES
+
+*/usr/local/etc/zabbix\_agent2.conf*  
+Default location of Zabbix agent 2 configuration file (if not modified
+during compile time).
+
+[ ]{#lbAH}</source>
+        <target>## ARQUIVOS
+
+*/usr/local/etc/zabbix\_agent2.conf*
+Local padrão do arquivo de configuração do Zabbix agent 2 (caso não seja alterado
+durante a compilação dos fontes).
+
+[ ]{#lbAH}</target>
+      </trans-unit>
+      <trans-unit id="ad1bba15" xml:space="preserve">
+        <source>## SEE ALSO
+
+Documentation &lt;https://www.zabbix.com/manuals&gt;
+
+**[zabbix\_agentd](zabbix_agentd)**(8),
+**[zabbix\_get](zabbix_get)**(8), **[zabbix\_js](zabbix_js)**(8),
+**[zabbix\_proxy](zabbix_proxy)**(8),
+**[zabbix\_sender](zabbix_sender)**(8),
+**[zabbix\_server](zabbix_server)**(8) [ ]{#lbAI}</source>
+        <target>## VEJA TAMBÉM
+
+Documentação &lt;https://www.zabbix.com/manuals&gt;
+
+**[zabbix\_agentd](zabbix_agentd)**(8),
+**[zabbix\_get](zabbix_get)**(8), **[zabbix\_js](zabbix_js)**(8),
+**[zabbix\_proxy](zabbix_proxy)**(8),
+**[zabbix\_sender](zabbix_sender)**(8),
+**[zabbix\_server](zabbix_server)**(8) [ ]{#lbAI}</target>
+      </trans-unit>
+      <trans-unit id="8d9d9852" xml:space="preserve">
+        <source>## Index
+
+[NAME](#lbAB)
+
+[SYNOPSIS](#lbAC)
+
+[DESCRIPTION](#lbAD)
+
+[OPTIONS](#lbAE)
+
+[](#lbAF)
+
+  
+
+[FILES](#lbAG)
+
+[SEE ALSO](#lbAH)
+
+[AUTHOR](#lbAI)
+
+------------------------------------------------------------------------
+
+This document was created on: 14:07:57 GMT, November 22, 2021</source>
+        <target>## Índice
+
+[NOME](#lbAB)
+
+[SINOPSE](#lbAC)
+
+[DESCRIÇÃO](#lbAD)
+
+[OPÇÕES](#lbAE)
+
+[](#lbAF)
+
+  
+
+[ARQUIVOS](#lbAG)
+
+[VEJA TAMBÉM](#lbAH)
+
+[AUTOR](#lbAI)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

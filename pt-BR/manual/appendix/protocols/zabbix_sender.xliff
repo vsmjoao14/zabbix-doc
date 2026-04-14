@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/protocols/zabbix_sender.md">
+    <body>
+      <trans-unit id="df0deee4" xml:space="preserve">
+        <source># 5 Zabbix sender protocol</source>
+        <target># 5 Protocolo do Zabbix sender</target>
+      </trans-unit>
+      <trans-unit id="ea58f0b6" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix server and Zabbix proxy use a JSON-based communication protocol for receiving data from Zabbix sender.
+Data can be received with the help of a [trapper item](/manual/config/items/itemtypes/trapper), or an [HTTP agent item](/manual/config/items/itemtypes/http) with trapping enabled.
+
+Request and response messages must begin with [header and data length](/manual/appendix/protocols/header_datalen).</source>
+        <target>#### Visão geral
+
+O Zabbix server e o Zabbix proxy usam um protocolo de comunicação baseado em JSON para receber dados do Zabbix sender.
+Os dados podem ser recebidos com a ajuda de um [item trapper](/manual/config/items/itemtypes/trapper) ou de um [item HTTP agent](/manual/config/items/itemtypes/http) com trapping habilitado.
+
+As mensagens de solicitação e resposta devem começar com [header e comprimento dos dados](/manual/appendix/protocols/header_datalen).</target>
+      </trans-unit>
+      <trans-unit id="51cd3761" xml:space="preserve">
+        <source>#### Zabbix sender request
+
+```json
+{
+    "request": "sender data",
+    "data": [
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value"
+        }
+    ]
+}
+```</source>
+        <target>#### Requisição do Zabbix sender
+
+```json
+{
+    "request": "sender data",
+    "data": [
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value"
+        }
+    ]
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c4e3e287" xml:space="preserve">
+        <source>#### Zabbix server response
+
+```json
+{
+    "response": "success",
+    "info": "processed: 1; failed: 0; total: 1; seconds spent: 0.060753"
+}
+```</source>
+        <target>#### Resposta do Zabbix server
+
+```json
+{
+    "response": "success",
+    "info": "processed: 1; failed: 0; total: 1; seconds spent: 0.060753"
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="64bfec01" xml:space="preserve">
+        <source>#### Zabbix sender request with a timestamp
+
+Alternatively, Zabbix sender can send a request with a timestamp and nanoseconds.
+
+```json
+{
+    "request": "sender data",
+    "data": [
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value",
+            "clock": 1516710794,
+            "ns": 592397170
+        },
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value",
+            "clock": 1516710795,
+            "ns": 192399456
+        }
+    ],
+    "clock": 1516712029,
+    "ns": 873386094
+}
+```</source>
+        <target>#### Requisição do Zabbix sender com timestamp
+
+Alternativamente, o Zabbix sender pode enviar uma requisição com timestamp e nanossegundos.
+
+```json
+{
+    "request": "sender data",
+    "data": [
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value",
+            "clock": 1516710794,
+            "ns": 592397170
+        },
+        {
+            "host": "&lt;hostname&gt;",
+            "key": "trap",
+            "value": "test value",
+            "clock": 1516710795,
+            "ns": 192399456
+        }
+    ],
+    "clock": 1516712029,
+    "ns": 873386094
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c71e91fd" xml:space="preserve">
+        <source>#### Zabbix server response
+
+```json
+{
+    "response": "success",
+    "info": "processed: 2; failed: 0; total: 2; seconds spent: 0.060904"
+}
+```</source>
+        <target>#### Resposta do Zabbix server
+
+```json
+{
+    "response": "success",
+    "info": "processed: 2; failed: 0; total: 2; seconds spent: 0.060904"
+}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

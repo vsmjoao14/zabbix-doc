@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/escaping.md">
+    <body>
+      <trans-unit id="5dd1c4b4" xml:space="preserve">
+        <source>
+# 16 Escaping examples</source>
+        <target># 16 Exemplos de escape</target>
+      </trans-unit>
+      <trans-unit id="b5a80d5b" xml:space="preserve">
+        <source>
+#### Overview
+
+This page provides examples of using correct escaping when using regular expressions in various contexts.
+
+:::notetip
+When using the trigger expression constructor, correct escaping in regular expressions is added automatically.
+:::</source>
+        <target>#### Visão geral
+
+Esta página fornece exemplos de uso de escape correto ao usar expressões regulares em vários contextos.
+
+:::notetip
+Ao usar o construtor de expressões de trigger, o escape correto em expressões regulares é adicionado automaticamente.
+:::</target>
+      </trans-unit>
+      <trans-unit id="51a937e8" xml:space="preserve">
+        <source>
+#### Examples
+
+**User macro with context**
+
+Regular expression: `\.+\"[a-z]+`&lt;br&gt;
+User macro with context: `{$MACRO:regex:"\.+\\"[a-z]+"}`
+
+Notice:
+
+-   backslashes are [not escaped](/manual/config/macros/user_macros_context#important-notes);
+-   quotation marks are escaped.
+
+**Macro function inside item key parameter**
+
+Regular expression: `.+:(\d+)$`&lt;br&gt;
+Item key: `net.tcp.service[tcp,,"{{$ENDPOINT}.regsub(\".+:(\d+)$\",\1)}"]`
+
+Notice:
+
+-   regular expression inside the `regsub` macro function is double-quoted (because of contains closing parenthesis);
+-   quotation marks around the regular expression are escaped (because the whole third item parameter is double-quoted);
+-   third item key parameter is double-quoted because it contains a comma.
+
+**LLD macro function**
+
+Regular expression: `\.+\"([a-z]+)`&lt;br&gt;
+LLD macro: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`
+
+Notice:
+
+-   backslashes are not escaped;
+-   quotation marks are escaped.
+
+**LLD macro function inside user macro context**
+
+Regular expression: `\.+\"([a-z]+)`&lt;br&gt;
+LLD macro: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+User macro with context: `{$MACRO:"{{#MACRO}.iregsub(\"\.+\\\"[a-z]+\", \1)}"}`
+
+Notice:
+
+-   backslash escaping for LLD does not change;
+-   upon inserting the LLD macro into user macro context, we need to put it into string:
+   1.   Quotation marks are added around the macro expression;
+   2.   Quotation marks get escaped; in total, 3 new backslashes are introduced.
+
+**String parameter of function (any)** 
+
+`concat` is used as example.
+
+String content: `\.+\"[a-z]+`&lt;br&gt;
+Expression: `concat("abc", "\\.\\\"[a-z]+")`
+
+Notice:
+
+-   String parameters require escaping both for backslashes and quotation marks.
+
+**LLD macro function inside string parameter of function**
+
+Regular expression: `\.+\"([a-z]+)`&lt;br&gt;
+LLD macro: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+Expression: `concat("abc, "{{#MACRO}.iregsub(\"\\.+\\\\\"([a-z]+)\", \\1)}")`
+
+Notice:
+
+-   String parameters require escaping both for backslashes and quotation marks;
+-   Another layer of escaping is added, because the macro will be resolved only after string is unquoted;
+
+**User macro with context inside string parameter of function**
+
+Regular expression: `\.+\"[a-z]+`&lt;br&gt;
+User macro with context: `{$MACRO:regex:"\.+\\"[a-z]+"}`&lt;br&gt;
+Expression: `concat("abc, "{$MACRO:regex:\"\\.+\\\\\"[a-z]+\"}")`
+
+Notice:
+
+-   Same as in the previous example an additional layer of escaping is needed;
+-   Backslashes and quotation marks are escaped only for the top-level escaping (by virtue of it being a string parameter).
+
+**LLD macro function inside user macro context inside function**
+
+Regular expression: `\.+\"([a-z])+`&lt;br&gt;
+LLD macro: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+User macro with context: `{$MACRO:"{{#MACRO}.iregsub(\"\.+\\\"([a-z]+)\", \1)}"}`&lt;br&gt;
+Expression: `concat("abc, "{$MACRO:\"{{#MACRO}.iregsub(\\\"\.+\\\\\\\"([a-z]+)\\\", \\1)}\"}")`
+
+Notice the three layers of escaping:
+
+   1. For LLD macro function, without escaping of backslashes;
+   2. For User macro with context, without escaping of backslashes;
+   3. For the string parameter of a function, with escaping of backslashes.
+			
+**User macro with context just inside string**
+
+Regular expression: `\.+\"[a-z]+`&lt;br&gt;
+User macro with context: `{$MACRO:regex:"\.+\\"[a-z]+"}`&lt;br&gt;
+Inside string of some expression, for example: `func(arg1, arg2, arg3)="{$MACRO:regex:\"\\.+\\\\\"[a-z]+\"}"`
+
+Notice:
+
+-   Strings also require backslash escaping;
+-   Strings also require quotation mark escaping;
+-   Again a case with 2 levels of escaping:
+	1. Escaping for user macro context without backslash escaping;
+	2. Escaping for it being a string with backslash escaping.</source>
+        <target>#### Exemplos
+
+**Macro de usuário com contexto**
+
+Expressão regular: `\.+\"[a-z]+`&lt;br&gt;
+Macro de usuário com contexto: `{$MACRO:regex:"\.+\\"[a-z]+"}`
+
+Observação:
+
+-   as barras invertidas [não são escapadas](/manual/config/macros/user_macros_context#important-notes);
+-   as aspas são escapadas.
+
+**Função de macro dentro do parâmetro da chave do item**
+
+Expressão regular: `.+:(\d+)$`&lt;br&gt;
+Chave do item: `net.tcp.service[tcp,,"{{$ENDPOINT}.regsub(\".+:(\d+)$\",\1)}"]`
+
+Observação:
+
+-   a expressão regular dentro da função de macro `regsub` está entre aspas duplas (porque contém parêntese de fechamento);
+-   as aspas ao redor da expressão regular são escapadas (porque todo o terceiro parâmetro do item está entre aspas duplas);
+-   o terceiro parâmetro da chave do item está entre aspas duplas porque contém uma vírgula.
+
+**Função de macro LLD**
+
+Expressão regular: `\.+\"([a-z]+)`&lt;br&gt;
+Macro LLD: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`
+
+Observação:
+
+-   as barras invertidas não são escapadas;
+-   as aspas são escapadas.
+
+**Função de macro LLD dentro do contexto da macro de usuário**
+
+Expressão regular: `\.+\"([a-z]+)`&lt;br&gt;
+Macro LLD: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+Macro de usuário com contexto: `{$MACRO:"{{#MACRO}.iregsub(\"\.+\\\"[a-z]+\", \1)}"}`
+
+Observação:
+
+-   o escape de barra invertida para LLD não muda;
+-   ao inserir a macro LLD no contexto da macro de usuário, precisamos colocá-la em uma string:
+   1.   Aspas são adicionadas ao redor da expressão da macro;
+   2.   As aspas são escapadas; no total, 3 novas barras invertidas são introduzidas.
+
+**Parâmetro de string de função (qualquer)**
+
+`concat` é usado como exemplo.
+
+Conteúdo da string: `\.+\"[a-z]+`&lt;br&gt;
+Expressão: `concat("abc", "\\.\\\"[a-z]+")`
+
+Observação:
+
+-   Parâmetros de string exigem escape tanto para barras invertidas quanto para aspas.
+
+**Função de macro LLD dentro do parâmetro de string da função**
+
+Expressão regular: `\.+\"([a-z]+)`&lt;br&gt;
+Macro LLD: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+Expressão: `concat("abc, "{{#MACRO}.iregsub(\"\\.+\\\\\"([a-z]+)\", \\1)}")`
+
+Observação:
+
+-   Parâmetros de string exigem escape tanto para barras invertidas quanto para aspas;
+-   Outra camada de escape é adicionada, porque a macro será resolvida apenas após a string ser desmarcada;
+
+**Macro de usuário com contexto dentro do parâmetro de string da função**
+
+Expressão regular: `\.+\"[a-z]+`&lt;br&gt;
+Macro de usuário com contexto: `{$MACRO:regex:"\.+\\"[a-z]+"}`&lt;br&gt;
+Expressão: `concat("abc, "{$MACRO:regex:\"\\.+\\\\\"[a-z]+\"}")`
+
+Observação:
+
+-   Assim como no exemplo anterior, uma camada adicional de escape é necessária;
+-   As barras invertidas e as aspas são escapadas apenas para o escape de nível superior (por ser um parâmetro de string).
+
+**Função de macro LLD dentro do contexto da macro de usuário dentro da função**
+
+Expressão regular: `\.+\"([a-z])+`&lt;br&gt;
+Macro LLD: `{{#MACRO}.iregsub("\.+\\"([a-z]+)", \1)}`&lt;br&gt;
+Macro de usuário com contexto: `{$MACRO:"{{#MACRO}.iregsub(\"\.+\\\"([a-z]+)\", \1)}"}`&lt;br&gt;
+Expressão: `concat("abc, "{$MACRO:\"{{#MACRO}.iregsub(\\\"\.+\\\\\\\"([a-z]+)\\\", \\1)}\"}")`
+
+Observe as três camadas de escape:
+
+   1. Para a função de macro LLD, sem escape de barras invertidas;
+   2. Para a macro de usuário com contexto, sem escape de barras invertidas;
+   3. Para o parâmetro de string de uma função, com escape de barras invertidas.
+			
+**Macro de usuário com contexto apenas dentro da string**
+
+Expressão regular: `\.+\"[a-z]+`&lt;br&gt;
+Macro de usuário com contexto: `{$MACRO:regex:"\.+\\"[a-z]+"}`&lt;br&gt;
+Dentro da string de alguma expressão, por exemplo: `func(arg1, arg2, arg3)="{$MACRO:regex:\"\\.+\\\\\"[a-z]+\"}"`
+
+Observação:
+
+-   Strings também exigem escape de barras invertidas;
+-   Strings também exigem escape de aspas;
+-   Novamente um caso com 2 níveis de escape:
+	1. Escape para contexto de macro de usuário sem escape de barra invertida;
+	2. Escape por ser uma string com escape de barra invertida.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/discoveryrule/copy.md">
+    <body>
+      <trans-unit id="04928fa3" xml:space="preserve">
+        <source># discoveryrule.copy</source>
+        <target># discoveryrule.copy</target>
+      </trans-unit>
+      <trans-unit id="9c0108a2" xml:space="preserve">
+        <source>
+::: noteimportant
+This method is deprecated and will be removed in the future.
+Instead, you can configure LLD rules on templates and apply these templates to other templates or hosts, effectively copying the LLD rules to the specified targets.
+:::</source>
+        <target>::: notaimportante
+Este método está obsoleto e será removido no futuro.
+Em vez disso, pode configurar regras LLD em modelos e aplicar esses modelos a outros modelos ou anfitriões, copiando efetivamente as regras LLD para os alvos especificados.
+:::</target>
+      </trans-unit>
+      <trans-unit id="8ae93b5b" xml:space="preserve">
+        <source>### Description
+
+`object discoveryrule.copy(object parameters)`
+
+This method allows to copy LLD rules with all of the prototypes to the
+given hosts.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object discoveryrule.copy(object parameters)`
+
+Este método permite copiar regras LLD com todos os protótipos para os hosts fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="47295f20" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the LLD rules to copy and the target
+hosts.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|discoveryids|array|IDs of the [LLD rules](/manual/api/reference/discoveryrule/object#lld-rule) to be copied.|
+|hostids|array|IDs of the [hosts](/manual/api/reference/host/object#host) to copy the LLD rules to.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem as regras de LLD a serem copiadas e os hosts de destino.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|discoveryids|array|IDs das [regras de LLD](/manual/api/reference/discoveryrule/object#lld-rule) a serem copiadas.|
+|hostids|array|IDs dos [hosts](/manual/api/reference/host/object#host) para os quais as regras de LLD serão copiadas.|</target>
+      </trans-unit>
+      <trans-unit id="b8760eee" xml:space="preserve">
+        <source>### Return values
+
+`(boolean)` Returns `true` if the copying was successful.</source>
+        <target>### Valores de retorno
+
+`(boolean)` Retorna `true` se a cópia foi bem sucedida.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="91be874e" xml:space="preserve">
+        <source>#### Copy an LLD rule to multiple hosts
+
+Copy an LLD rule to two hosts.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "discoveryrule.copy",
+    "params": {
+        "discoveryids": [
+            "27426"
+        ],
+        "hostids": [
+            "10196",
+            "10197"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": true,
+    "id": 1
+}
+```</source>
+        <target>#### Copiar uma regra de LLD para vários hosts
+
+Copie uma regra de LLD para dois hosts.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "discoveryrule.copy",
+    "params": {
+        "discoveryids": [
+            "27426"
+        ],
+        "hostids": [
+            "10196",
+            "10197"
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": true,
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8870f994" xml:space="preserve">
+        <source>### Source
+
+CDiscoveryRule::copy() in
+*ui/include/classes/api/services/CDiscoveryRule.php*.</source>
+        <target>### Fonte
+
+CDiscoveryRule::copy() em
+*ui/include/classes/api/services/CDiscoveryRule.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

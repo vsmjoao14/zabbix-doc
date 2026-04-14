@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/usergroup/object.md">
+    <body>
+      <trans-unit id="119c5103" xml:space="preserve">
+        <source># User group object
+
+The following objects are directly related to the `usergroup` API.</source>
+        <target># Objeto de grupo de usuários
+
+Os seguintes objetos estão diretamente relacionados à API `usergroup`.</target>
+      </trans-unit>
+      <trans-unit id="3c2622e5" xml:space="preserve">
+        <source>### User group
+
+The user group object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|usrgrpid|ID|ID of the user group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the user group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|debug\_mode|integer|Whether debug mode is enabled or disabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* disabled;&lt;br&gt;1 - enabled.|
+|gui\_access|integer|Frontend authentication method of the users in the group.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* use the system default authentication method;&lt;br&gt;1 - use internal authentication;&lt;br&gt;2 - use LDAP authentication;&lt;br&gt;3 - disable access to the frontend.|
+|mfa\_status|integer|Whether MFA is enabled or disabled for the users in the group.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - disabled (for all configured MFA methods);&lt;br&gt;1 - enabled (for all configured MFA methods).|
+|mfaid|ID|[MFA method](/manual/api/reference/mfa/object) used for the users in the group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)&lt;br&gt;- *supported* if `mfa_status` of [Authentication object](/manual/api/reference/authentication/object#authentication) is set to "Enabled"|
+|users\_status|integer|Whether the user group is enabled or disabled.&lt;br&gt;For [deprovisioned](/manual/web_interface/frontend_sections/users/authentication#configuration) users, the user group cannot be enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|userdirectoryid|ID|ID of the user directory used for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)&lt;br&gt;- *supported* if `gui_access` is set to "use the system default authentication method" or "use LDAP authentication"|</source>
+        <target>### Grupo de usuários
+
+O objeto grupo de usuários possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|usrgrpid|ID|ID do grupo de usuários.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do grupo de usuários.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|debug\_mode|integer|Se o modo de depuração está habilitado ou desabilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* desabilitado;&lt;br&gt;1 - habilitado.|
+|gui\_access|integer|Método de autenticação no frontend dos usuários do grupo.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* usar o método de autenticação padrão do sistema;&lt;br&gt;1 - usar autenticação interna;&lt;br&gt;2 - usar autenticação LDAP;&lt;br&gt;3 - desabilitar o acesso ao frontend.|
+|mfa\_status|integer|Se a MFA está habilitada ou desabilitada para os usuários do grupo.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - desabilitada (para todos os métodos de MFA configurados);&lt;br&gt;1 - habilitada (para todos os métodos de MFA configurados).|
+|mfaid|ID|[Método de MFA](/manual/api/reference/mfa/object) usado para os usuários do grupo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* para usuários do tipo *Super admin* (desde o Zabbix 7.0.9)&lt;br&gt;- *suportado* se `mfa_status` do [objeto Authentication](/manual/api/reference/authentication/object#authentication) estiver definido como "Habilitado"|
+|users\_status|integer|Se o grupo de usuários está habilitado ou desabilitado.&lt;br&gt;Para usuários [desprovisionados](/manual/web_interface/frontend_sections/users/authentication#configuration), o grupo de usuários não pode ser habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitado;&lt;br&gt;1 - desabilitado.|
+|userdirectoryid|ID|ID do diretório de usuários usado para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* para usuários do tipo *Super admin* (desde o Zabbix 7.0.9)&lt;br&gt;- *suportado* se `gui_access` estiver definido como "usar o método de autenticação padrão do sistema" ou "usar autenticação LDAP"|</target>
+      </trans-unit>
+      <trans-unit id="ba46c802" xml:space="preserve">
+        <source>### Permission
+
+The permission object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|id|ID|ID of the host group or template group to add permission to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|permission|integer|Access level to the host group or template group.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - access denied;&lt;br&gt;2 - read-only access;&lt;br&gt;3 - read-write access.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|</source>
+        <target>### Permissão
+
+O objeto de permissão possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|id|ID|ID do grupo de hosts ou grupo de templates para adicionar permissão.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|permission|integer|Nível de acesso ao grupo de hosts ou grupo de templates.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - acesso negado;&lt;br&gt;2 - acesso somente leitura;&lt;br&gt;3 - acesso leitura e escrita.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|</target>
+      </trans-unit>
+      <trans-unit id="33ad932c" xml:space="preserve">
+        <source>### Tag-based permission
+
+The tag-based permission object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupid|ID|ID of the host group to add permission to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|tag|string|Tag name.|
+|value|string|Tag value.|</source>
+        <target>### Permissão baseada em tag
+
+O objeto de permissão baseada em tag possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groupid|ID|ID do grupo de hosts ao qual adicionar permissão.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|tag|string|Nome da tag.|
+|value|string|Valor da tag.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

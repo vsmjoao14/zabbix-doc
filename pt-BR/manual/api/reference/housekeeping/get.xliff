@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/housekeeping/get.md">
+    <body>
+      <trans-unit id="8a5e44d6" xml:space="preserve">
+        <source># housekeeping.get</source>
+        <target># housekeeping.get</target>
+      </trans-unit>
+      <trans-unit id="695e57b4" xml:space="preserve">
+        <source>### Description
+
+`object housekeeping.get(object parameters)`
+
+The method allows to retrieve housekeeping object according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object housekeeping.get(object parameters)`
+
+O método permite recuperar o objeto housekeeping de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="24b20f8d" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports only one parameter.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|output|query|This parameter is described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta apenas um parâmetro.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|output|query|Este parâmetro é descrito no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|</target>
+      </trans-unit>
+      <trans-unit id="490df090" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns housekeeping object.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna o objeto de limpeza.</target>
+      </trans-unit>
+      <trans-unit id="1d4e9444" xml:space="preserve">
+        <source>### Examples
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "housekeeping.get",
+    "params": {
+        "output": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hk_events_mode": "1",
+        "hk_events_trigger": "365d",
+        "hk_events_service": "1d",
+        "hk_events_internal": "1d",
+        "hk_events_discovery": "1d",
+        "hk_events_autoreg": "1d",
+        "hk_services_mode": "1",
+        "hk_services": "365d",
+        "hk_audit_mode": "1",
+        "hk_audit": "31d",
+        "hk_sessions_mode": "1",
+        "hk_sessions": "365d",
+        "hk_history_mode": "1",
+        "hk_history_global": "0",
+        "hk_history": "31d",
+        "hk_trends_mode": "1",
+        "hk_trends_global": "0",
+        "hk_trends": "365d",
+        "db_extension": "",
+        "compression_status": "0",
+        "compress_older": "7d"
+    },
+    "id": 1
+}
+```</source>
+        <target>### Exemplos
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "housekeeping.get",
+    "params": {
+        "output": "extend"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "hk_events_mode": "1",
+        "hk_events_trigger": "365d",
+        "hk_events_service": "1d",
+        "hk_events_internal": "1d",
+        "hk_events_discovery": "1d",
+        "hk_events_autoreg": "1d",
+        "hk_services_mode": "1",
+        "hk_services": "365d",
+        "hk_audit_mode": "1",
+        "hk_audit": "31d",
+        "hk_sessions_mode": "1",
+        "hk_sessions": "365d",
+        "hk_history_mode": "1",
+        "hk_history_global": "0",
+        "hk_history": "31d",
+        "hk_trends_mode": "1",
+        "hk_trends_global": "0",
+        "hk_trends": "365d",
+        "db_extension": "",
+        "compression_status": "0",
+        "compress_older": "7d"
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="523212cf" xml:space="preserve">
+        <source>### Source
+
+CHousekeeping ::get() in
+*ui/include/classes/api/services/CHousekeeping.php*.</source>
+        <target>### Fonte
+
+CHhousekeeping ::get() in
+*ui/include/classes/api/services/CHousekeeping.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

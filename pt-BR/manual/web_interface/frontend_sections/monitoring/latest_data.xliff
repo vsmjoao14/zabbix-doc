@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/monitoring/latest_data.md">
+    <body>
+      <trans-unit id="1c52788a" xml:space="preserve">
+        <source># 3 Latest data</source>
+        <target># 3 Últimos dados</target>
+      </trans-unit>
+      <trans-unit id="a86c547b" xml:space="preserve">
+        <source>#### Overview
+
+The *Monitoring* → *Latest data* section displays the latest values gathered by items.
+
+This section contains the following elements:
+
+-   [Filter](#using-filter)
+-   [Subfilter](#using-subfilter)
+-   Item list
+
+::: noteclassic
+The subfilter and item list is displayed only if the filter is set and there are results to display.
+:::
+
+![](../../../../../assets/en/manual/web_interface/latest_data.png){width="600"}
+
+|Column|Description|
+|--|--------|
+|*Host*|Name of the host to which the item belongs.&lt;br&gt;Clicking on the name brings up the [host context menu](/manual/web_interface/menu/host_menu).&lt;br&gt;If a host is in maintenance, an orange wrench ![](../../../../../assets/en/manual/web_interface/frontend_sections/configuration/maintenance_wrench_icon.png) icon is displayed after the host's name.&lt;br&gt;If a host is disabled, the name of the host is displayed in red. Note that data of disabled hosts (including graphs and item value lists) is accessible in the *Latest data* section.
+|*Name*|Name of the item.&lt;br&gt;Clicking on the name brings up the [item menu](/manual/web_interface/menu/item_menu).&lt;br&gt;A question mark ![](../../../../../assets/en/manual/web_interface/item_description_icon.png) icon is displayed next to the item name for all items that have a description. Hover over the icon to display a tooltip with the item description.|
+|*Last check*|Time since the last item check.|
+|*Last value*|Most recent value for the item.&lt;br&gt;Values are displayed with unit conversion and value mapping applied. Hover over the value to display raw data (truncated to 8192 characters).&lt;br&gt;Binary values are displayed as a placeholder (*binary value*) instead of the actual value.&lt;br&gt;By default, only values received in the last 24 hours are displayed. This limit improves initial loading times for large pages of latest data; to extend it, update the value of the *Max history display period* parameter in *Administration* → *General* → [*GUI*](/manual/web_interface/frontend_sections/administration/general#gui).|
+|*Change*|Difference between the previous value and the most recent value.&lt;br&gt;For items with an update frequency of 1 day or more, the change amount will never be displayed (with the default setting). In this case, the last value will not be displayed at all if it was received more than 24 hours ago.|
+|*Tags*|Tags associated with the item.&lt;br&gt;Tags in the item list are clickable. Clicking a tag enables in the [subfilter](#using-subfilter), making the item list display only items containing this tag (and any other tags previously selected in the subfilter). Note that once items have been filtered this way, tags in the item list are no longer clickable. Further modification based on tags (for example, to remove tags or specify other filters) must be done in the subfilter.|
+|*Graph/History*|Link to [simple graph/history](#graphs-and-history) of item values.|
+|*Info*|Additional information about the item.&lt;br&gt;If an item has errors (for example, has become unsupported), an information ![](../../../../../assets/en/manual/web_interface/info_icon.png) icon is displayed. Hover over the icon for details.|</source>
+        <target>#### Visão geral
+
+A seção *Monitoramento* → *Últimos dados* exibe os valores mais recentes coletados pelos items.
+
+Esta seção contém os seguintes elementos:
+
+-   [Filtro](#using-filter)
+-   [Subfiltro](#using-subfilter)
+-   Lista de items
+
+::: noteclassic
+O subfiltro e a lista de items são exibidos apenas se o filtro estiver definido e houver resultados para exibir.
+:::
+
+![](../../../../../assets/en/manual/web_interface/latest_data.png){width="600"}
+
+|Coluna|Descrição|
+|--|--------|
+|*Host*|Nome do host ao qual o item pertence.&lt;br&gt;Clicar no nome exibe o [menu de contexto do host](/manual/web_interface/menu/host_menu).&lt;br&gt;Se um host estiver em manutenção, um ícone de chave inglesa laranja ![](../../../../../assets/en/manual/web_interface/frontend_sections/configuration/maintenance_wrench_icon.png) será exibido após o nome do host.&lt;br&gt;Se um host estiver desabilitado, o nome do host será exibido em vermelho. Observe que os dados de hosts desabilitados (incluindo gráficos e listas de valores de items) são acessíveis na seção *Últimos dados*.
+|*Nome*|Nome do item.&lt;br&gt;Clicar no nome exibe o [menu do item](/manual/web_interface/menu/item_menu).&lt;br&gt;Um ícone de ponto de interrogação ![](../../../../../assets/en/manual/web_interface/item_description_icon.png) é exibido ao lado do nome do item para todos os items que possuem uma descrição. Passe o mouse sobre o ícone para exibir uma dica de ferramenta com a descrição do item.|
+|*Última verificação*|Tempo desde a última verificação do item.|
+|*Último valor*|Valor mais recente do item.&lt;br&gt;Os valores são exibidos com conversão de unidade e mapeamento de valor aplicados. Passe o mouse sobre o valor para exibir os dados brutos (truncados em 8192 caracteres).&lt;br&gt;Valores binários são exibidos como um marcador (*valor binário*) em vez do valor real.&lt;br&gt;Por padrão, apenas os valores recebidos nas últimas 24 horas são exibidos. Esse limite melhora o tempo de carregamento inicial para grandes páginas de últimos dados; para estendê-lo, atualize o valor do parâmetro *Período máximo de exibição do histórico* em *Administração* → *Geral* → [*GUI*](/manual/web_interface/frontend_sections/administration/general#gui).|
+|*Alteração*|Diferença entre o valor anterior e o valor mais recente.&lt;br&gt;Para items com uma frequência de atualização de 1 dia ou mais, o valor da alteração nunca será exibido (com a configuração padrão). Nesse caso, o último valor não será exibido se tiver sido recebido há mais de 24 horas.|
+|*Tags*|Tags associadas ao item.&lt;br&gt;As tags na lista de items são clicáveis. Clicar em uma tag a habilita no [subfiltro](#using-subfilter), fazendo com que a lista de items exiba apenas os items que contêm essa tag (e quaisquer outras tags previamente selecionadas no subfiltro). Observe que, uma vez que os items tenham sido filtrados dessa forma, as tags na lista de items não são mais clicáveis. Outras modificações baseadas em tags (por exemplo, para remover tags ou especificar outros filtros) devem ser feitas no subfiltro.|
+|*Gráfico/Histórico*|Link para [gráfico simples/histórico](#graphs-and-history) dos valores do item.|
+|*Info*|Informações adicionais sobre o item.&lt;br&gt;Se um item tiver erros (por exemplo, se tornou não suportado), um ícone de informação ![](../../../../../assets/en/manual/web_interface/info_icon.png) será exibido. Passe o mouse sobre o ícone para obter detalhes.|</target>
+      </trans-unit>
+      <trans-unit id="84099469" xml:space="preserve">
+        <source>##### Buttons
+
+View mode buttons being common for all sections are described on the [Monitoring](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons) page.</source>
+        <target>##### Botões
+
+Os botões do modo de visualização, comuns a todas as seções, estão descritos na página [Monitoramento](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons).</target>
+      </trans-unit>
+      <trans-unit id="dd13c026" xml:space="preserve">
+        <source>##### Mass actions
+
+Buttons below the list offer mass actions with one or several selected items:
+
+-   *Display stacked graph* - display a stacked [ad-hoc graph](/manual/config/visualization/graphs/adhoc).
+-   *Display graph* - display a simple [ad-hoc graph](/manual/config/visualization/graphs/adhoc).
+-   *Execute now* - execute a check for new item values immediately.
+    Supported for **passive** checks only (see [more details](/manual/config/items/check_now)).
+    This option is available only for hosts with read-write access.
+    Accessing this option for hosts with read-only permissions depends on the [user role](/manual/web_interface/frontend_sections/users/user_roles) option called *Invoke "Execute now" on read-only hosts*.
+
+To use these options, mark the checkboxes before the respective items, then click on the required button.</source>
+        <target>##### Ações em massa
+
+Os botões abaixo da lista oferecem ações em massa com um ou vários items selecionados:
+
+-   *Exibir gráfico empilhado* - exibe um [gráfico ad-hoc](/manual/config/visualization/graphs/adhoc) empilhado.
+-   *Exibir gráfico* - exibe um [gráfico ad-hoc](/manual/config/visualization/graphs/adhoc) simples.
+-   *Executar agora* - executa uma verificação para novos valores de item imediatamente.
+    Suportado apenas para verificações **passivas** (veja [mais detalhes](/manual/config/items/check_now)).
+    Esta opção está disponível apenas para hosts com acesso de leitura e gravação.
+    O acesso a esta opção para hosts com permissões somente leitura depende da opção [função de usuário](/manual/web_interface/frontend_sections/users/user_roles) chamada *Invocar "Executar agora" em hosts somente leitura*.
+
+Para usar essas opções, marque as caixas de seleção antes dos respectivos items e clique no botão desejado.</target>
+      </trans-unit>
+      <trans-unit id="b6e60197" xml:space="preserve">
+        <source>#### Using filter
+
+You can use the filter to display only the items you are interested in.
+For better search performance, data is searched with macros unresolved.
+
+The filter ![](../../../../../assets/en/manual/web_interface/icon_filter_collapsed.png) icon is located above the item list and the subfilter.
+Click it to expand the filter.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/latest_data_filter.png){width="600"}
+
+The filter allows to narrow the item list by host group, host, item name, tag, state and other settings.
+Specifying a parent host group in the filter implicitly selects all nested host groups.
+See *Monitoring* → *[Problems](/manual/web_interface/frontend_sections/monitoring/problems#using-filter)* for details on filtering by tags.
+
+The *Show details* filter option allows to extend the information displayed for the items.
+Mark it to display such details as the item refresh interval, history and trends settings, item type, and item errors (fine/unsupported).</source>
+        <target>#### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os items do seu interesse.
+Para melhor desempenho na pesquisa, os dados são pesquisados com macros não resolvidas.
+
+O ícone do filtro ![](../../../../../assets/en/manual/web_interface/icon_filter_collapsed.png) está localizado acima da lista de items e do subfiltro.
+Clique nele para expandir o filtro.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/latest_data_filter.png){width="600"}
+
+O filtro permite restringir a lista de items por grupo de hosts, host, nome do item, tag, estado e outras configurações.
+Ao especificar um grupo de hosts pai no filtro, todos os grupos de hosts aninhados são implicitamente selecionados.
+Veja *Monitoramento* → *[Problemas](/manual/web_interface/frontend_sections/monitoring/problems#using-filter)* para detalhes sobre filtragem por tags.
+
+A opção de filtro *Mostrar detalhes* permite ampliar as informações exibidas para os items.
+Marque-a para exibir detalhes como o intervalo de atualização do item, configurações de histórico e tendências, tipo de item e erros do item (ok/não suportado).</target>
+      </trans-unit>
+      <trans-unit id="3f002f6d" xml:space="preserve">
+        <source>##### Saving filter
+
+Favorite filter settings can be saved as tabs and then quickly accessed by clicking on the respective tab above the filter.
+
+See more details about [saving filters](/manual/web_interface/frontend_sections/monitoring/problems#tabs_for_favorite_filters).</source>
+        <target>##### Salvando filtro
+
+As configurações de filtro favoritas podem ser salvas como abas e, em seguida, acessadas rapidamente clicando na respectiva aba acima do filtro.
+
+Veja mais detalhes sobre [salvar filtros](/manual/web_interface/frontend_sections/monitoring/problems#tabs_for_favorite_filters).</target>
+      </trans-unit>
+      <trans-unit id="29004743" xml:space="preserve">
+        <source>#### Using subfilter
+
+The subfilter allows to further modify the filtering from the main filter.
+
+It contains clickable links for a quick access to related items. Items are related by common entity - host, tag name or value, item state, or data status. When an entity is clicked, the entity is highlighted with a gray background, and items are immediately filtered (no need to click *Apply* in the main filter).
+Clicking another entity adds it to the filtered results.
+Clicking the entity again removes the filtering.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/latest_data_subfilter.png){width="600"}
+
+Subfilters are generated based on the filtered data, which is limited to 1000 records. If there are 20 hosts each having 100 items (so 2000 records in total), only half of the hosts will be visible in the subfilter. If you want to see more records in the subfilter, you need to increase the value of *Limit for search and filter results* parameter (in *Administration* -&gt; *General* -&gt; *[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*).
+
+Unlike the main filter, the subfilter is updated with each table refresh request to always have up-to-date information of available filtering options and their counter numbers.
+
+For each entity group (hosts, tags, tag values, etc.), up to 10 rows of entities are displayed.
+If there are more entities, this list can be expanded to display a maximum of 1000 entries (the value of SUBFILTER_VALUES_PER_GROUP in [frontend definitions](/manual/web_interface/definitions)) by clicking the three-dot ![](../../../../../assets/en/manual/web_interface/icon_subfilter_expand.png) icon at the end of the list.
+For *Tag values*, the list can be expanded to display a maximum of 200 tag names with their corresponding values.
+Note that once fully expanded, the list cannot be collapsed.
+
+A number next to each clickable entity indicates the number of items grouped in it (based on the results of the main filter).
+When an entity is clicked, the numbers with other available entities are displayed with a plus sign indicating how many items may be added to the current selection.
+Entities without items are not displayed unless selected in the subfilter before.</source>
+        <target>#### Usando o subfiltro
+
+O subfiltro permite modificar ainda mais o filtro principal.
+
+Ele contém links clicáveis para acesso rápido aos itens relacionados. Os itens são relacionados por uma entidade comum - host, nome ou valor da tag, estado do item ou status dos dados. Quando uma entidade é clicada, ela é destacada com um fundo cinza e os itens são filtrados imediatamente (não é necessário clicar em *Aplicar* no filtro principal).
+Clicar em outra entidade a adiciona aos resultados filtrados.
+Clicar novamente na entidade remove o filtro.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/latest_data_subfilter.png){width="600"}
+
+Os subfiltros são gerados com base nos dados filtrados, que são limitados a 1000 registros. Se houver 20 hosts, cada um com 100 itens (totalizando 2000 registros), apenas metade dos hosts será visível no subfiltro. Se você quiser ver mais registros no subfiltro, precisa aumentar o valor do parâmetro *Limite para resultados de pesquisa e filtro* (em *Administração* -&gt; *Geral* -&gt; *[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*).
+
+Ao contrário do filtro principal, o subfiltro é atualizado a cada atualização da tabela para sempre ter informações atualizadas sobre as opções de filtragem disponíveis e seus números de contagem.
+
+Para cada grupo de entidades (hosts, tags, valores de tags, etc.), até 10 linhas de entidades são exibidas.
+Se houver mais entidades, essa lista pode ser expandida para exibir no máximo 1000 entradas (o valor de SUBFILTER_VALUES_PER_GROUP em [definições do frontend](/manual/web_interface/definitions)) clicando no ícone de três pontos ![](../../../../../assets/en/manual/web_interface/icon_subfilter_expand.png) no final da lista.
+Para *Valores de tags*, a lista pode ser expandida para exibir no máximo 200 nomes de tags com seus respectivos valores.
+Observe que, uma vez totalmente expandida, a lista não pode ser recolhida.
+
+Um número ao lado de cada entidade clicável indica o número de itens agrupados nela (com base nos resultados do filtro principal).
+Quando uma entidade é clicada, os números das outras entidades disponíveis são exibidos com um sinal de mais, indicando quantos itens podem ser adicionados à seleção atual.
+Entidades sem itens não são exibidas, a menos que tenham sido selecionadas anteriormente no subfiltro.</target>
+      </trans-unit>
+      <trans-unit id="75968760" xml:space="preserve">
+        <source>#### Graphs and history
+
+The *Graph/History* column in the item list offers the following links:
+
+-   **History** - for all textual items, leading to listings (*Values/500 latest values*) displaying the history of previous item values.
+-   **Graph** - for all numeric items, leading to a [simple graph](/manual/config/visualization/graphs/simple).
+    Note that when the graph is displayed, a dropdown on the upper right offers a possibility to switch to *Values/500 latest values* as well.
+
+![](../../../../../assets/en/manual/web_interface/latest_values.png){width="600"}
+
+The values displayed in this list are raw, that is, no postprocessing is applied.
+
+::: noteclassic
+The total amount of values displayed is defined by the value of *Limit for search and filter results* parameter, set in *Administration* → *General* → [*GUI*](/manual/web_interface/frontend_sections/administration/general#gui).
+:::</source>
+        <target>#### Gráficos e histórico
+
+A coluna *Gráfico/Histórico* na lista de items oferece os seguintes links:
+
+-   **Histórico** - para todos os items textuais, levando a listagens (*Valores/500 últimos valores*) exibindo o histórico dos valores anteriores do item.
+-   **Gráfico** - para todos os items numéricos, levando a um [gráfico simples](/manual/config/visualization/graphs/simple).
+    Observe que, quando o gráfico é exibido, um menu suspenso no canto superior direito oferece a possibilidade de alternar para *Valores/500 últimos valores* também.
+
+![](../../../../../assets/en/manual/web_interface/latest_values.png){width="600"}
+
+Os valores exibidos nesta lista são brutos, ou seja, nenhum pós-processamento é aplicado.
+
+::: noteclassic
+A quantidade total de valores exibidos é definida pelo valor do parâmetro *Limite para resultados de pesquisa e filtro*, definido em *Administração* → *Geral* → [*GUI*](/manual/web_interface/frontend_sections/administration/general#gui).
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

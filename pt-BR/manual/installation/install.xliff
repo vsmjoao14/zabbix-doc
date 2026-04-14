@@ -1,0 +1,734 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/install.md">
+    <body>
+      <trans-unit id="af2eaf2f" xml:space="preserve">
+        <source># 3 Installation from sources
+
+You can get the very latest version of Zabbix by compiling it from the
+sources.
+
+A step-by-step tutorial for installing Zabbix from the sources is
+provided here.</source>
+        <target># 3 Instalação a partir do código-fonte
+
+Você pode obter a versão mais recente do Zabbix compilando a partir do código-fonte.
+
+Um tutorial passo a passo para instalar o Zabbix a partir do código-fonte é fornecido aqui.</target>
+      </trans-unit>
+      <trans-unit id="0040d992" xml:space="preserve">
+        <source>#### Installing Zabbix daemons</source>
+        <target>#### Instalando os daemons do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="8cc2c1b1" xml:space="preserve">
+        <source>##### 1 Download the source archive
+
+Go to the [Zabbix download page](http://www.zabbix.com/download_sources#70LTS)
+and download the source archive. Once downloaded, extract the sources,
+by running:
+
+    tar -zxvf zabbix-7.0.0.tar.gz
+
+::: notetip
+Enter the correct Zabbix version in the command. It must
+match the name of the downloaded archive.
+:::</source>
+        <target>##### 1 Baixe o arquivo de origem
+
+Acesse a [página de download do Zabbix](http://www.zabbix.com/download_sources#70LTS)
+e baixe o arquivo de origem. Após o download, extraia os arquivos de origem,
+executando:
+
+    tar -zxvf zabbix-7.0.0.tar.gz
+
+::: notetip
+Digite a versão correta do Zabbix no comando. Ela deve
+corresponder ao nome do arquivo baixado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="87e1101d" xml:space="preserve">
+        <source>##### 2 Create user account
+
+All Zabbix daemon processes run under unprivileged system users. 
+If a Zabbix daemon is started from an unprivileged user account, it will continue running as that user.
+
+In the default configuration, if a daemon is started as `root`, it will switch to the `zabbix` user account, which must be present.
+To create a `zabbix` system user and group, run the commands listed below.
+
+RedHat-based system:
+
+    groupadd --system zabbix
+    useradd --system -g zabbix -d /usr/lib/zabbix -s /sbin/nologin -c "Zabbix Monitoring System" zabbix
+
+Debian-based system:
+
+    addgroup --system --quiet zabbix
+    adduser --quiet --system --disabled-login --ingroup zabbix --home /var/lib/zabbix --no-create-home zabbix
+
+There is no need to create a separate user account for Zabbix frontend.
+
+###### Security recommendation
+
+If the Zabbix [server](/manual/concepts/server) and [agent](/manual/concepts/agent) run on the same machine, it is recommended to run them under **separate user accounts**.
+Running both as the same user allows the agent to access the server's configuration file, which could expose sensitive information—such as the database password—to any Admin-level user in Zabbix.
+
+::: noteimportant
+Running Zabbix as `root`, `bin`, or any other account with special rights is a security risk. 
+:::
+
+###### Home directory (optional)
+
+Zabbix processes do not require a home directory, so creating one is generally not recommended.
+However, if you need functionality that requires a home directory (for example, storing MySQL credentials in $HOME/.my.cnf), you can create it using the commands listed below. 
+
+On RedHat-based systems, run:
+
+    mkdir -m u=rwx,g=rwx,o= -p /usr/lib/zabbix
+    chown zabbix:zabbix /usr/lib/zabbix
+
+On Debian-based systems, run:
+
+    mkdir -m u=rwx,g=rwx,o= -p /var/lib/zabbix
+    chown zabbix:zabbix /var/lib/zabbix</source>
+        <target>##### 2 Criar conta de usuário
+
+Todos os processos do daemon do Zabbix são executados sob usuários de sistema sem privilégios.
+Se um daemon do Zabbix for iniciado a partir de uma conta de usuário sem privilégios, ele continuará sendo executado como esse usuário.
+
+Na configuração padrão, se um daemon for iniciado como `root`, ele mudará para a conta de usuário `zabbix`, que deve estar presente.
+Para criar um usuário e grupo de sistema `zabbix`, execute os comandos listados abaixo.
+
+Sistema baseado em RedHat:
+
+    groupadd --system zabbix
+    useradd --system -g zabbix -d /usr/lib/zabbix -s /sbin/nologin -c "Zabbix Monitoring System" zabbix
+
+Sistema baseado em Debian:
+
+    addgroup --system --quiet zabbix
+    adduser --quiet --system --disabled-login --ingroup zabbix --home /var/lib/zabbix --no-create-home zabbix
+
+Não é necessário criar uma conta de usuário separada para o frontend do Zabbix.
+
+###### Recomendação de segurança
+
+Se o [server](/manual/concepts/server) e o [agent](/manual/concepts/agent) do Zabbix forem executados na mesma máquina, recomenda-se executá-los sob **contas de usuário separadas**.
+Executar ambos como o mesmo usuário permite que o agent acesse o arquivo de configuração do server, o que pode expor informações confidenciais—como a senha do banco de dados—para qualquer usuário com nível de Admin no Zabbix.
+
+::: noteimportant
+Executar o Zabbix como `root`, `bin` ou qualquer outra conta com direitos especiais é um risco de segurança.
+:::
+
+###### Diretório home (opcional)
+
+Os processos do Zabbix não exigem um diretório home, portanto, geralmente não é recomendada a criação de um.
+No entanto, se você precisar de uma funcionalidade que exija um diretório home (por exemplo, armazenar credenciais do MySQL em $HOME/.my.cnf), você pode criá-lo usando os comandos listados abaixo.
+
+Em sistemas baseados em RedHat, execute:
+
+    mkdir -m u=rwx,g=rwx,o= -p /usr/lib/zabbix
+    chown zabbix:zabbix /usr/lib/zabbix
+
+Em sistemas baseados em Debian, execute:
+
+    mkdir -m u=rwx,g=rwx,o= -p /var/lib/zabbix
+    chown zabbix:zabbix /var/lib/zabbix</target>
+      </trans-unit>
+      <trans-unit id="06256db0" xml:space="preserve">
+        <source>##### 3 Create Zabbix database
+
+For Zabbix [server](/manual/concepts/server) and
+[proxy](/manual/concepts/proxy) daemons, as well as Zabbix frontend, a
+database is required. It is not needed to run Zabbix
+[agent](/manual/concepts/agent).
+
+SQL [scripts are provided](/manual/appendix/install/db_scripts) for
+creating database schema and inserting the dataset. Zabbix proxy
+database needs only the schema while Zabbix server database requires
+also the dataset on top of the schema.
+
+Having created a Zabbix database, proceed to the following steps of
+compiling Zabbix.</source>
+        <target>##### 3 Criar o banco de dados do Zabbix
+
+Para os daemons do Zabbix [server](/manual/concepts/server) e
+[proxy](/manual/concepts/proxy), assim como para o frontend do Zabbix, é
+necessário um banco de dados. Ele não é necessário para executar o
+[agent](/manual/concepts/agent) do Zabbix.
+
+[Scripts SQL são fornecidos](/manual/appendix/install/db_scripts) para
+criar o esquema do banco de dados e inserir o conjunto de dados. O banco
+de dados do proxy Zabbix precisa apenas do esquema, enquanto o banco de
+dados do server Zabbix requer também o conjunto de dados além do esquema.
+
+Tendo criado um banco de dados Zabbix, prossiga para as etapas seguintes
+de compilação do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="8ff1b41c" xml:space="preserve">
+        <source>##### 4 Configure the sources
+
+C99 with GNU extensions is required for building Zabbix server, Zabbix proxy or Zabbix agent.
+This version can be explicitly specified by setting CFLAGS="-std=gnu99":
+
+    export CFLAGS="-std=gnu99"
+
+::: noteclassic
+If installing from [Zabbix Git repository](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse),
+it is required to run first:
+
+`./bootstrap.sh`
+:::
+
+When configuring the sources for a Zabbix server or proxy, you must
+specify the database type to be used. Only one database type can be
+compiled with a server or proxy process at a time.
+
+To see all of the supported configuration options, inside the extracted
+Zabbix source directory run:
+
+    ./configure --help
+
+To configure the sources for a Zabbix server and agent, you may run
+something like:
+
+    ./configure --enable-server --enable-agent --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-openipmi --with-ares
+
+To configure the sources for a Zabbix server (with PostgreSQL etc.), you
+may run:
+
+    ./configure --enable-server --with-postgresql --with-net-snmp
+
+To configure the sources for a Zabbix proxy (with SQLite etc.), you may
+run:
+
+    ./configure --prefix=/usr --enable-proxy --with-net-snmp --with-sqlite3 --with-ssh2
+
+To configure the sources for a Zabbix agent, you may run:
+
+    ./configure --enable-agent
+
+or, for Zabbix agent 2:
+
+    ./configure --enable-agent2
+
+::: noteclassic
+A [supported Go version](/manual/installation/requirements#agent-2) must be installed to build Zabbix agent 2.
+:::
+
+Notes on compilation options:
+
+-   `--enable-agent` - compiles Zabbix agent, as well as [Zabbix get](/manual/concepts/get) and [Zabbix sender](/manual/concepts/sender) command-line utilities.
+-   `--with-libcurl` - required for virtual machine monitoring, SMTP authentication, and `web.page.*` [Zabbix agent items](/manual/config/items/itemtypes/zabbix_agent). See also: [Requirements](/manual/installation/requirements#serverproxy) (libcurl).
+-   `--with-libxml2` - required for virtual machine monitoring.
+-   `--with-libpcre[=DIR]` - Zabbix always compiles with the PCRE library; this option only allows to specify a custom PCRE installation path.
+-   `--with-mysql=/path/to/mysql_config` - specifies the path to a particular MySQL client library configuration. Useful when multiple versions of MySQL or MariaDB are installed.
+-   `--with-oracle` - specifies the location of the Oracle Call Interface (OCI) API.
+-   `--enable-static` - statically links libraries (not supported on [Solaris](https://docs.oracle.com/cd/E18659_01/html/821-1383/bkajp.html)). Use this if you plan to distribute compiled binaries to systems without the required libraries. Not recommended when building Zabbix server. To build the server statically, a static version of every external library is required. The configure script does not check for this automatically.
+-   `--with-stacksize=&lt;value&gt;` - sets the per-thread stack size in kilobytes (e.g., `--with-stacksize=512`). You can increase this value if Zabbix crashes or freezes due to stack overflows (e.g., during [preprocessing](/manual/config/items/preprocessing) on systems with low default thread stack limits).
+
+::: noteimportant
+If `./configure` fails due to missing libraries or other issues, please check the `config.log` file for detailed error information.
+
+For example, if `libssl` is missing, the immediate error message may be misleading:
+
+    checking for main in -lmysqlclient... no
+    configure: error: Not found mysqlclient library
+
+In this case, `config.log` reveals the actual cause:
+
+    /usr/bin/ld: cannot find -lssl
+    /usr/bin/ld: cannot find -lcrypto
+
+:::
+
+See also:
+
+-   [Compiling Zabbix with encryption support](/manual/encryption#compiling_zabbix_with_encryption_support)
+-   Known [compilation issues](/manual/installation/known_issues/compilation_issues)</source>
+        <target>##### 4 Configurar os fontes
+
+C99 com extensões GNU é necessário para compilar o Zabbix server, Zabbix proxy ou Zabbix agent.
+Esta versão pode ser explicitamente especificada definindo CFLAGS="-std=gnu99":
+
+    export CFLAGS="-std=gnu99"
+
+::: noteclassic
+Se estiver instalando a partir do [repositório Git do Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse),
+é necessário executar primeiro:
+
+`./bootstrap.sh`
+:::
+
+Ao configurar os fontes para um Zabbix server ou proxy, você deve
+especificar o tipo de banco de dados a ser usado. Apenas um tipo de banco de dados pode ser
+compilado com um processo de server ou proxy por vez.
+
+Para ver todas as opções de configuração suportadas, dentro do diretório
+de fontes extraído do Zabbix, execute:
+
+    ./configure --help
+
+Para configurar os fontes para um Zabbix server e agent, você pode executar
+algo como:
+
+    ./configure --enable-server --enable-agent --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-openipmi --with-ares
+
+Para configurar os fontes para um Zabbix server (com PostgreSQL etc.), você
+pode executar:
+
+    ./configure --enable-server --with-postgresql --with-net-snmp
+
+Para configurar os fontes para um Zabbix proxy (com SQLite etc.), você pode
+executar:
+
+    ./configure --prefix=/usr --enable-proxy --with-net-snmp --with-sqlite3 --with-ssh2
+
+Para configurar os fontes para um Zabbix agent, você pode executar:
+
+    ./configure --enable-agent
+
+ou, para o Zabbix agent 2:
+
+    ./configure --enable-agent2
+
+::: noteclassic
+Uma [versão Go suportada](/manual/installation/requirements#agent-2) deve ser instalada para compilar o Zabbix agent 2.
+:::
+
+Notas sobre as opções de compilação:
+
+-   `--enable-agent` - compila o Zabbix agent, bem como as utilitários de linha de comando [Zabbix get](/manual/concepts/get) e [Zabbix sender](/manual/concepts/sender).
+-   `--with-libcurl` - necessário para monitoramento de máquinas virtuais, autenticação SMTP e `web.page.*` [itens do Zabbix agent](/manual/config/items/itemtypes/zabbix_agent). Veja também: [Requisitos](/manual/installation/requirements#serverproxy) (libcurl).
+-   `--with-libxml2` - necessário para monitoramento de máquinas virtuais.
+-   `--with-libpcre[=DIR]` - o Zabbix sempre compila com a biblioteca PCRE; esta opção apenas permite especificar um caminho de instalação personalizado para o PCRE.
+-   `--with-mysql=/path/to/mysql_config` - especifica o caminho para uma configuração específica da biblioteca cliente MySQL. Útil quando múltiplas versões do MySQL ou MariaDB estão instaladas.
+-   `--with-oracle` - especifica a localização da API Oracle Call Interface (OCI).
+-   `--enable-static` - vincula bibliotecas estaticamente (não suportado no [Solaris](https://docs.oracle.com/cd/E18659_01/html/821-1383/bkajp.html)). Use isto se você planeja distribuir binários compilados para sistemas sem as bibliotecas necessárias. Não recomendado ao compilar o Zabbix server. Para compilar o server estaticamente, uma versão estática de cada biblioteca externa é necessária. O script configure não verifica isso automaticamente.
+-   `--with-stacksize=&lt;valor&gt;` - define o tamanho da pilha por thread em kilobytes (por exemplo, `--with-stacksize=512`). Você pode aumentar este valor se o Zabbix travar ou congelar devido a estouros de pilha (por exemplo, durante o [pré-processamento](/manual/config/items/preprocessing) em sistemas com limites de pilha de thread padrão baixos).
+
+::: noteimportant
+Se o `./configure` falhar devido à falta de bibliotecas ou outros problemas, verifique o arquivo `config.log` para obter informações detalhadas sobre o erro.
+
+Por exemplo, se o `libssl` estiver ausente, a mensagem de erro imediata pode ser enganosa:
+
+    checking for main in -lmysqlclient... no
+    configure: error: Not found mysqlclient library
+
+Neste caso, o `config.log` revela a causa real:
+
+    /usr/bin/ld: cannot find -lssl
+    /usr/bin/ld: cannot find -lcrypto
+
+:::
+
+Veja também:
+
+-   [Compilando o Zabbix com suporte a criptografia](/manual/encryption#compiling_zabbix_with_encryption_support)
+-   [Problemas conhecidos de compilação](/manual/installation/known_issues/compilation_issues)</target>
+      </trans-unit>
+      <trans-unit id="08edd3dc" xml:space="preserve">
+        <source>##### 5 Make and install everything
+
+::: noteclassic
+If installing from [Zabbix Git repository](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse),
+it is required to run first:
+
+`$ make dbschema` 
+:::
+
+    make install
+
+This step should be run as a user with sufficient permissions (commonly
+'root', or by using `sudo`).
+
+Running `make install` will by default install the daemon binaries
+(zabbix\_server, zabbix\_agentd, zabbix\_proxy) in /usr/local/sbin and
+the client binaries (zabbix\_get, zabbix\_sender) in /usr/local/bin.
+
+::: noteclassic
+To specify a different location than /usr/local, use a
+--prefix key in the previous step of configuring sources, for example
+--prefix=/home/zabbix. In this case daemon binaries will be installed
+under &lt;prefix&gt;/sbin, while utilities under &lt;prefix&gt;/bin. Man
+pages will be installed under &lt;prefix&gt;/share.
+:::</source>
+        <target>##### 5 Compile e instale tudo
+
+::: noteclassic
+Se estiver instalando a partir do [repositório Git do Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse),
+é necessário executar primeiro:
+
+`$ make dbschema` 
+:::
+
+    make install
+
+Esta etapa deve ser executada como um usuário com permissões suficientes (comumente
+'root', ou usando `sudo`).
+
+Executar `make install` irá, por padrão, instalar os binários dos daemons
+(zabbix\_server, zabbix\_agentd, zabbix\_proxy) em /usr/local/sbin e
+os binários dos clientes (zabbix\_get, zabbix\_sender) em /usr/local/bin.
+
+::: noteclassic
+Para especificar um local diferente de /usr/local, use a
+chave --prefix na etapa anterior de configuração das fontes, por exemplo
+--prefix=/home/zabbix. Neste caso, os binários dos daemons serão instalados
+em &lt;prefix&gt;/sbin, enquanto as utilidades em &lt;prefix&gt;/bin. As páginas de manual
+serão instaladas em &lt;prefix&gt;/share.
+:::</target>
+      </trans-unit>
+      <trans-unit id="112b74f7" xml:space="preserve">
+        <source>##### 6 Review and edit configuration files
+
+-   edit the Zabbix agent configuration file
+    **/usr/local/etc/zabbix\_agentd.conf**
+
+You need to configure this file for every host with zabbix\_agentd
+installed.
+
+You must specify the Zabbix server **IP address** in the file.
+Connections from other hosts will be denied.
+
+-   edit the Zabbix server configuration file
+    **/usr/local/etc/zabbix\_server.conf**
+
+You must specify the database name, user and password (if using any).
+
+The rest of the parameters will suit you with their defaults if you have
+a small installation (up to ten monitored hosts). You should change the
+default parameters if you want to maximize the performance of Zabbix
+server (or proxy) though.
+
+-   if you have installed a Zabbix proxy, edit the proxy configuration
+    file **/usr/local/etc/zabbix\_proxy.conf**
+
+You must specify the server IP address and proxy hostname (must be known
+to the server), as well as the database name, user and password (if
+using any).
+
+::: noteclassic
+With SQLite the full path to database file must be
+specified; DB user and password are not required.
+:::</source>
+        <target>##### 6 Revise e edite os arquivos de configuração
+
+-   edite o arquivo de configuração do agent Zabbix
+    **/usr/local/etc/zabbix\_agentd.conf**
+
+Você precisa configurar este arquivo para cada host com o zabbix\_agentd instalado.
+
+Você deve especificar o **endereço IP** do server Zabbix no arquivo.
+Conexões de outros hosts serão negadas.
+
+-   edite o arquivo de configuração do server Zabbix
+    **/usr/local/etc/zabbix\_server.conf**
+
+Você deve especificar o nome do banco de dados, usuário e senha (se estiver usando algum).
+
+O restante dos parâmetros será adequado para você com seus valores padrão se você tiver uma instalação pequena (até dez hosts monitorados). No entanto, você deve alterar os parâmetros padrão se quiser maximizar o desempenho do server (ou proxy) Zabbix.
+
+-   se você instalou um proxy Zabbix, edite o arquivo de configuração do proxy
+    **/usr/local/etc/zabbix\_proxy.conf**
+
+Você deve especificar o endereço IP do server e o hostname do proxy (deve ser conhecido pelo server), bem como o nome do banco de dados, usuário e senha (se estiver usando algum).
+
+::: noteclassic
+Com o SQLite, o caminho completo para o arquivo do banco de dados deve ser especificado; usuário e senha do banco de dados não são necessários.
+:::</target>
+      </trans-unit>
+      <trans-unit id="bbdd82ac" xml:space="preserve">
+        <source>##### 7 Start up the daemons
+
+Run zabbix\_server on the server side.
+
+    zabbix_server
+
+::: noteclassic
+Make sure that your system allows allocation of 36MB (or a
+bit more) of shared memory, otherwise the server may not start and you
+will see "Cannot allocate shared memory for &lt;type of cache&gt;." in
+the server log file. This may happen on FreeBSD, Solaris 8.
+:::
+
+Run zabbix\_agentd on all the monitored machines.
+
+    zabbix_agentd
+
+::: noteclassic
+Make sure that your system allows allocation of 2MB of
+shared memory, otherwise the agent may not start and you will see
+"Cannot allocate shared memory for collector." in the agent log file.
+This may happen on Solaris 8.
+:::
+
+If you have installed Zabbix proxy, run zabbix\_proxy.
+
+    zabbix_proxy</source>
+        <target>##### 7 Inicie os daemons
+
+Execute o zabbix\_server no lado do servidor.
+
+    zabbix_server
+
+::: noteclassic
+Certifique-se de que seu sistema permite a alocação de 36MB (ou um
+pouco mais) de memória compartilhada, caso contrário, o servidor pode não iniciar e você
+verá "Cannot allocate shared memory for &lt;type of cache&gt;." no
+arquivo de log do servidor. Isso pode acontecer no FreeBSD, Solaris 8.
+:::
+
+Execute o zabbix\_agentd em todas as máquinas monitoradas.
+
+    zabbix_agentd
+
+::: noteclassic
+Certifique-se de que seu sistema permite a alocação de 2MB de
+memória compartilhada, caso contrário, o agent pode não iniciar e você verá
+"Cannot allocate shared memory for collector." no arquivo de log do agent.
+Isso pode acontecer no Solaris 8.
+:::
+
+Se você instalou o Zabbix proxy, execute o zabbix\_proxy.
+
+    zabbix_proxy</target>
+      </trans-unit>
+      <trans-unit id="c9f154ca" xml:space="preserve">
+        <source>#### Installing Zabbix web interface</source>
+        <target>#### Instalando a interface web do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="ed4e56ce" xml:space="preserve">
+        <source>##### Copying PHP files
+
+Zabbix frontend is written in PHP, so to run it a PHP supported webserver is needed.
+Installation is done by simply copying the PHP files from the ui directory to the webserver HTML documents directory.
+
+Common locations of HTML documents directories for Apache web servers include:
+
+-   /usr/local/apache2/htdocs (default directory when installing Apache from source)
+-   /srv/www/htdocs (OpenSUSE, SLES)
+-   /var/www/html (Debian, Ubuntu, Fedora, RHEL)
+
+It is suggested to use a subdirectory instead of the HTML root.
+To create a subdirectory and copy Zabbix frontend files into it, execute the following commands, replacing the &lt;htdocs&gt; with actual directory:
+
+    mkdir &lt;htdocs&gt;/zabbix
+    cd ui
+    cp -a . &lt;htdocs&gt;/zabbix
+
+If planning to use any other language than English, see [Installation of additional frontend languages](/manual/appendix/install/locales) for instructions.</source>
+        <target>##### Copiando arquivos PHP
+
+O frontend do Zabbix é escrito em PHP, portanto, para executá-lo, é necessário um servidor web com suporte a PHP.
+A instalação é feita simplesmente copiando os arquivos PHP do diretório ui para o diretório de documentos HTML do servidor web.
+
+Os locais comuns dos diretórios de documentos HTML para servidores web Apache incluem:
+
+-   /usr/local/apache2/htdocs (diretório padrão ao instalar o Apache a partir do código-fonte)
+-   /srv/www/htdocs (OpenSUSE, SLES)
+-   /var/www/html (Debian, Ubuntu, Fedora, RHEL)
+
+É sugerido usar um subdiretório em vez da raiz HTML.
+Para criar um subdiretório e copiar os arquivos do frontend do Zabbix para ele, execute os seguintes comandos, substituindo &lt;htdocs&gt; pelo diretório real:
+
+    mkdir &lt;htdocs&gt;/zabbix
+    cd ui
+    cp -a . &lt;htdocs&gt;/zabbix
+
+Se planeja usar qualquer outro idioma além do inglês, consulte [Instalação de idiomas adicionais do frontend](/manual/appendix/install/locales) para obter instruções.</target>
+      </trans-unit>
+      <trans-unit id="63583cbb" xml:space="preserve">
+        <source>##### Installing frontend
+
+Please see [Web interface installation](/manual/installation/frontend) page for information about Zabbix frontend installation wizard.</source>
+        <target>##### Instalando o frontend
+
+Consulte a página [Instalação da interface web](/manual/installation/frontend) para obter informações sobre o assistente de instalação do frontend do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="5ea0c792" xml:space="preserve">
+        <source>#### Installing Zabbix agent 2 loadable plugins
+
+Installing Zabbix agent 2 loadable plugins is only required if you want to monitor targets not covered by built-in plugins (e.g., MongoDB servers or clusters, PostgreSQL and its forks, etc.).
+See the full list of [loadable plugins](/manual/extensions/plugins#loadable-plugins) and [built-in plugins](/manual/extensions/plugins#built-in-plugins).
+
+::: noteimportant
+Before installing a plugin, please check its README file.
+It may contain specific requirements and installation instructions.
+:::
+
+To install from sources, first [download](https://cdn.zabbix.com/zabbix-agent2-plugins/sources/) and extract the loadable plugin source archive.
+
+To compile the plugin, navigate to the extracted plugin directory and run `make`:
+
+    make
+
+::: noteclassic
+A [supported Go version](/manual/installation/requirements#agent-2) must be installed to build Zabbix agent 2 loadable plugins.
+:::
+
+The plugin executable may be placed anywhere as long as it is loadable by Zabbix agent 2.
+Specify the path to the plugin binary in the plugin configuration file, e.g. in postgresql.conf for the [PostgreSQL](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin) plugin:
+
+    Plugins.PostgreSQL.System.Path=/path/to/executable/zabbix-agent2-plugin-postgresql
+
+The path to the plugin configuration file must be specified in the Include parameter of the Zabbix agent 2 configuration file:
+
+    Include=/path/to/plugin/configuration/file/postgresql.conf
+
+Proceed to [setup](/manual/extensions/plugins#configuring-plugins) for more details on configuring plugins.
+
+Loadable plugins provided by Zabbix use simple makefiles with the following build targets:
+
+-   `make` - build the plugin
+-   `make clean` - delete all files that are created by building the plugin
+-   `make check` - run self-tests (requires a real monitoring target, e.g., a PostgreSQL database)
+-   `make style` - check Go code style with `golangci-lint`
+-   `make format` - format Go code with `go fmt`
+-   `make dist` - create a source archive including all dependencies</source>
+        <target>#### Instalando plugins carregáveis do agent 2 do Zabbix
+
+A instalação de plugins carregáveis do agent 2 do Zabbix só é necessária se você quiser monitorar alvos não cobertos pelos plugins nativos (por exemplo, servidores ou clusters MongoDB, PostgreSQL e seus forks, etc.).
+Veja a lista completa de [plugins carregáveis](/manual/extensions/plugins#loadable-plugins) e [plugins nativos](/manual/extensions/plugins#built-in-plugins).
+
+::: noteimportant
+Antes de instalar um plugin, verifique o arquivo README.
+Ele pode conter requisitos específicos e instruções de instalação.
+:::
+
+Para instalar a partir do código-fonte, primeiro [baixe](https://cdn.zabbix.com/zabbix-agent2-plugins/sources/) e extraia o arquivo de origem do plugin carregável.
+
+Para compilar o plugin, navegue até o diretório extraído do plugin e execute `make`:
+
+    make
+
+::: noteclassic
+Uma [versão suportada do Go](/manual/installation/requirements#agent-2) deve estar instalada para compilar plugins carregáveis do agent 2 do Zabbix.
+:::
+
+O executável do plugin pode ser colocado em qualquer lugar, desde que seja carregável pelo agent 2 do Zabbix.
+Especifique o caminho para o binário do plugin no arquivo de configuração do plugin, por exemplo, em postgresql.conf para o plugin [PostgreSQL](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin):
+
+    Plugins.PostgreSQL.System.Path=/caminho/para/executavel/zabbix-agent2-plugin-postgresql
+
+O caminho para o arquivo de configuração do plugin deve ser especificado no parâmetro Include do arquivo de configuração do agent 2 do Zabbix:
+
+    Include=/caminho/para/arquivo/de/configuracao/do/plugin/postgresql.conf
+
+Prossiga para a [configuração](/manual/extensions/plugins#configuring-plugins) para mais detalhes sobre como configurar plugins.
+
+Plugins carregáveis fornecidos pelo Zabbix usam makefiles simples com os seguintes alvos de compilação:
+
+-   `make` - compila o plugin
+-   `make clean` - exclui todos os arquivos criados pela compilação do plugin
+-   `make check` - executa autotestes (requer um alvo real de monitoramento, por exemplo, um banco de dados PostgreSQL)
+-   `make style` - verifica o estilo do código Go com `golangci-lint`
+-   `make format` - formata o código Go com `go fmt`
+-   `make dist` - cria um arquivo de origem incluindo todas as dependências</target>
+      </trans-unit>
+      <trans-unit id="1a519c06" xml:space="preserve">
+        <source>#### Installing Java gateway
+
+It is required to install Java gateway only if you want to monitor JMX
+applications. Java gateway is lightweight and does not require a
+database.
+
+To install from sources, first
+[download](/manual/installation/install#download_the_source_archive) and
+extract the source archive.
+
+To compile Java gateway, run the `./configure` script with
+`--enable-java` option. It is advisable that you specify the `--prefix`
+option to request installation path other than the default /usr/local,
+because installing Java gateway will create a whole directory tree, not
+just a single executable.
+
+    ./configure --enable-java --prefix=$PREFIX
+
+To compile and package Java gateway into a JAR file, run `make`. Note
+that for this step you will need `javac` and `jar` executables in your
+path.
+
+    make
+
+Now you have a zabbix-java-gateway-$VERSION.jar file in
+src/zabbix\_java/bin. If you are comfortable with running Java gateway
+from src/zabbix\_java in the distribution directory, then you can
+proceed to instructions for configuring and running [Java
+gateway](/manual/java/from_sources#overview-of-files).
+Otherwise, make sure you have enough privileges and run `make install`.
+
+    make install
+
+Proceed to [setup](/manual/concepts/java/from_sources) for more details
+on configuring and running Java gateway.</source>
+        <target>#### Instalando o Java gateway
+
+É necessário instalar o Java gateway apenas se você quiser monitorar aplicações JMX. O Java gateway é leve e não requer um banco de dados.
+
+Para instalar a partir do código-fonte, primeiro [baixe](/manual/installation/install#download_the_source_archive) e extraia o arquivo de origem.
+
+Para compilar o Java gateway, execute o script `./configure` com a opção `--enable-java`. É recomendável que você especifique a opção `--prefix` para solicitar um caminho de instalação diferente do padrão /usr/local, pois a instalação do Java gateway criará toda uma árvore de diretórios, não apenas um único executável.
+
+    ./configure --enable-java --prefix=$PREFIX
+
+Para compilar e empacotar o Java gateway em um arquivo JAR, execute `make`. Observe que, para esta etapa, você precisará dos executáveis `javac` e `jar` em seu caminho.
+
+    make
+
+Agora você tem um arquivo zabbix-java-gateway-$VERSION.jar em src/zabbix\_java/bin. Se você se sentir confortável em executar o Java gateway a partir de src/zabbix\_java no diretório de distribuição, então pode prosseguir para as instruções de configuração e execução do [Java gateway](/manual/java/from_sources#overview-of-files).
+Caso contrário, certifique-se de ter privilégios suficientes e execute `make install`.
+
+    make install
+
+Prossiga para a [configuração](/manual/concepts/java/from_sources) para mais detalhes sobre como configurar e executar o Java gateway.</target>
+      </trans-unit>
+      <trans-unit id="76c01064" xml:space="preserve">
+        <source>#### Installing Zabbix web service
+
+Installing Zabbix web service is only required if you want to use
+[scheduled
+reports](/manual/web_interface/frontend_sections/reports/scheduled).
+
+To install from sources, first
+[download](/manual/installation/install#download_the_source_archive) and
+extract the source archive.
+
+To compile Zabbix web service, run the `./configure` script with
+`--enable-webservice` option.
+
+::: noteclassic
+A [supported Go version](/manual/installation/requirements#agent-2) must be installed to build Zabbix web service.
+:::
+
+Run zabbix\_web\_service on the machine, where the web service is installed:
+
+    zabbix_web_service
+
+Proceed to [setup](/manual/appendix/install/web_service) for more details
+on configuring Scheduled reports generation.</source>
+        <target>#### Instalando o serviço web do Zabbix
+
+A instalação do serviço web do Zabbix só é necessária se você quiser usar
+[relatórios agendados](/manual/web_interface/frontend_sections/reports/scheduled).
+
+Para instalar a partir do código-fonte, primeiro
+[baixe](/manual/installation/install#download_the_source_archive) e
+extraia o arquivo de origem.
+
+Para compilar o serviço web do Zabbix, execute o script `./configure` com a opção
+`--enable-webservice`.
+
+::: noteclassic
+Uma [versão do Go suportada](/manual/installation/requirements#agent-2) deve ser instalada para compilar o serviço web do Zabbix.
+:::
+
+Execute o zabbix\_web\_service na máquina onde o serviço web está instalado:
+
+    zabbix_web_service
+
+Prossiga para a [configuração](/manual/appendix/install/web_service) para mais detalhes
+sobre a configuração da geração de relatórios agendados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostinterface/massremove.md">
+    <body>
+      <trans-unit id="9230837a" xml:space="preserve">
+        <source># hostinterface.massremove</source>
+        <target>## hostinterface.massremove</target>
+      </trans-unit>
+      <trans-unit id="4559aff6" xml:space="preserve">
+        <source>### Description
+
+`object hostinterface.massremove(object parameters)`
+
+This method allows to remove host interfaces from the given hosts.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostinterface.massremove(object parameters)`
+
+Este método permite remover interfaces de host dos hosts fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="8970fdbb" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the hosts to be updated and
+the interfaces to be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|interfaces|object/array|[Host interfaces](/manual/api/reference/hostinterface/object) to remove from the given hosts.&lt;br&gt;&lt;br&gt;The host interface object must have only the `ip`, `dns` and `port` properties defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|hostids|ID/array|IDs of the hosts to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos hosts a serem atualizados e
+as interfaces a serem removidas.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|interfaces|object/array|[Interfaces de host](/manual/api/reference/hostinterface/object) a serem removidas dos hosts fornecidos.&lt;br&gt;&lt;br&gt;O objeto de interface de host deve ter apenas as propriedades `ip`, `dns` e `port` definidas.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|hostids|ID/array|IDs dos hosts a serem atualizados.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="61a8b976" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted host
+interfaces under the `interfaceids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do host excluído
+interfaces sob a propriedade `interfaceids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="cceffaf2" xml:space="preserve">
+        <source>#### Removing interfaces
+
+Remove the "127.0.0.1" SNMP interface from two hosts.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.massremove",
+    "params": {
+        "hostids": [
+            "30050",
+            "30052"
+        ],
+        "interfaces": {
+            "dns": "",
+            "ip": "127.0.0.1",
+            "port": "161"
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30069",
+            "30070"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Removendo interfaces
+
+Remove a interface SNMP "127.0.0.1" de dois hosts.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.massremove",
+    "params": {
+        "hostids": [
+            "30050",
+            "30052"
+        ],
+        "interfaces": {
+            "dns": "",
+            "ip": "127.0.0.1",
+            "port": "161"
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30069",
+            "30070"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="a3245281" xml:space="preserve">
+        <source>### See also
+
+-   [hostinterface.delete](delete)
+-   [host.massremove](/manual/api/reference/host/massremove)</source>
+        <target>### Veja também
+
+- [hostinterface.delete](excluir)
+- [host.massremove](/manual/api/reference/host/massremove)</target>
+      </trans-unit>
+      <trans-unit id="6853cf7a" xml:space="preserve">
+        <source>### Source
+
+CHostInterface::massRemove() in
+*ui/include/classes/api/services/CHostInterface.php*.</source>
+        <target>### Fonte
+
+CHostInterface::massRemove() em
+*ui/include/classes/api/services/CHostInterface.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

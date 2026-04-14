@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/_templates/template.md">
+    <body>
+      <trans-unit id="3222767b" xml:space="preserve">
+        <source># 1 Configuring a template</source>
+        <target># 1 Configurando um modelo</target>
+      </trans-unit>
+      <trans-unit id="630aea00" xml:space="preserve">
+        <source>#### Overview
+
+Configuring a template requires that you first create a template by
+defining its general parameters and then you add entities (items,
+triggers, graphs, etc.) to it.</source>
+        <target>#### Visão geral
+
+A configuração de um modelo requer que você primeiro crie um modelo
+definindo seus parâmetros gerais e então você adiciona entidades (itens,
+gatilhos, gráficos, etc.)</target>
+      </trans-unit>
+      <trans-unit id="de7b2ff6" xml:space="preserve">
+        <source>#### Creating a template
+
+To create a template, do the following:
+
+1. Go to *Data collection* → *Templates*.
+2. Click on *Create template*.
+3. Edit template attributes.
+
+The **Template** tab contains general template attributes.
+
+![](../../../../assets/en/manual/config/template_a.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+Template attributes:
+
+|Parameter|Description|
+|--|--------|
+|*Template name*|Unique template name.&lt;br&gt;Alphanumerics, spaces, dots, dashes, and underscores are allowed.&lt;br&gt;Leading and trailing spaces are not allowed.|
+|*Visible name*|If you set this name, it will be the one visible in lists, maps, etc.|
+|*Templates*|Link one or more templates to this template. All entities (items, triggers, etc.) will be inherited from the linked templates.&lt;br&gt;To link a new template, type its name in the *Templates* field—this will display a drop-down list of matching templates. Alternatively, click *Select* to open the *Templates* pop-up, which initially shows no templates. To populate the list, either type a template group name in the *Template group* field (and select one from the suggested list) or press the *Select* button next to the *Template group* field to open a *Template groups* pop-up. Once you choose a template group, the *Templates* pop-up is updated to show the templates belonging to that group. The selected templates will be linked when the configuration is saved or updated. &lt;br&gt;To unlink a template, use one of the two options in the *Templates* block:&lt;br&gt;*Unlink* - unlink the template, but preserve its entities (items, triggers, etc.);&lt;br&gt;*Unlink and clear* - unlink the template and remove all of its entities (items, triggers, etc.).|
+|*Template groups*|[Template groups](/manual/config/templates/template_groups) the template belongs to.|
+|*Description*|Template description.|
+|*Vendor and version*|Template vendor and version; displayed only when updating existing templates ([out-of-the-box templates](/manual/config/templates_out_of_the_box) provided by Zabbix, [imported templates](/manual/xml_export_import/templates#importing), or templates modified through the [Template API](/manual/api/reference/template)) if the template configuration contains such information.&lt;br&gt;Cannot be modified in Zabbix frontend.&lt;br&gt;For out-of-the-box templates, version is displayed as follows: major version of Zabbix, delimiter ("-"), revision number (increased with each new version of the template, and reset with each major version of Zabbix). For example, 6.4-0, 6.4-5, 7.0-0, 7.0-3.|
+
+The **Tags** tab allows you to define template-level
+[tags](/manual/config/tagging). All problems of hosts linked to this
+template will be tagged with the values entered here.
+
+![](../../../../assets/en/manual/config/template_c.png){width="600"}
+
+User macros, {INVENTORY.\*} macros, {HOST.HOST}, {HOST.NAME},
+{HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} and {HOST.ID} macros are
+supported in tags.
+
+The **Macros** tab allows you to define template-level [user
+macros](/manual/config/macros/user_macros) as a name-value pairs. Note
+that macro values can be kept as plain text, secret text, or Vault
+secret. Adding a description is also supported.
+
+![](../../../../assets/en/manual/config/template_d1.png){width="600"}
+
+If you select the *Inherited and template macros* option, you may also view macros from linked templates and global macros that the template will inherit, as well as the values that the macros will resolve to.
+
+![](../../../../assets/en/manual/config/template_d2.png){width="600"}
+
+For convenience, links to the respective templates, as well as a link to global macro configuration is provided.
+It is also possible to edit a linked template macro or global macro on the template level, effectively creating a copy of the macro on the template.
+
+The **Value mapping** tab allows to configure human-friendly
+representation of item data in [value
+mappings](/manual/config/items/mapping).
+
+Buttons:
+
+|   |   |
+|--|--------|
+|![](../../../../assets/en/manual/config/button_add.png)|Add the template. The added template should appear in the list.|
+|![](../../../../assets/en/manual/config/button_update.png)|Update the properties of an existing template.|
+|![](../../../../assets/en/manual/config/button_clone.png)|Create another template based on the properties of the current template. This **includes** the entities (items, triggers, etc.) both inherited from linked templates and directly attached to the current template, but **excludes** the current template's vendor and version for the cloned template to be distinguishable from the original.|
+|![](../../../../assets/en/manual/config/button_delete.png)|Delete the template; entities of the template (items, triggers, etc.) remain with the linked hosts.|
+|![](../../../../assets/en/manual/config/button_clear.png)|Delete the template and all its entities from linked hosts.|
+|![](../../../../assets/en/manual/config/button_cancel.png)|Cancel the editing of template properties.|</source>
+        <target>#### Criando um template
+
+Para criar um template, faça o seguinte:
+
+1. Vá para *Coleta de dados* → *Templates*.
+2. Clique em *Criar template*.
+3. Edite os atributos do template.
+
+A aba **Template** contém os atributos gerais do template.
+
+![](../../../../assets/en/manual/config/template_a.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Atributos do template:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome do template*|Nome único do template.&lt;br&gt;Alfanuméricos, espaços, pontos, traços e sublinhados são permitidos.&lt;br&gt;Espaços à esquerda e à direita não são permitidos.|
+|*Nome visível*|Se você definir este nome, ele será o visível em listas, mapas, etc.|
+|*Templates*|Vincule um ou mais templates a este template. Todas as entidades (items, triggers, etc.) serão herdadas dos templates vinculados.&lt;br&gt;Para vincular um novo template, digite seu nome no campo *Templates* — isso exibirá uma lista suspensa de templates correspondentes. Alternativamente, clique em *Selecionar* para abrir o pop-up *Templates*, que inicialmente não mostra nenhum template. Para preencher a lista, digite o nome de um grupo de templates no campo *Grupo de templates* (e selecione um da lista sugerida) ou pressione o botão *Selecionar* ao lado do campo *Grupo de templates* para abrir um pop-up de *Grupos de templates*. Depois de escolher um grupo de templates, o pop-up *Templates* é atualizado para mostrar os templates pertencentes a esse grupo. Os templates selecionados serão vinculados quando a configuração for salva ou atualizada.&lt;br&gt;Para desvincular um template, use uma das duas opções no bloco *Templates*:&lt;br&gt;*Desvincular* - desvincula o template, mas preserva suas entidades (items, triggers, etc.);&lt;br&gt;*Desvincular e limpar* - desvincula o template e remove todas as suas entidades (items, triggers, etc.).|
+|*Grupos de templates*|[Grupos de templates](/manual/config/templates/template_groups) aos quais o template pertence.|
+|*Descrição*|Descrição do template.|
+|*Fornecedor e versão*|Fornecedor e versão do template; exibido apenas ao atualizar templates existentes ([templates prontos para uso](/manual/config/templates_out_of_the_box) fornecidos pelo Zabbix, [templates importados](/manual/xml_export_import/templates#importing) ou templates modificados através da [API de Template](/manual/api/reference/template)) se a configuração do template contiver essas informações.&lt;br&gt;Não pode ser modificado no frontend do Zabbix.&lt;br&gt;Para templates prontos para uso, a versão é exibida da seguinte forma: versão principal do Zabbix, delimitador ("-"), número de revisão (aumentado a cada nova versão do template e reiniciado a cada versão principal do Zabbix). Por exemplo, 6.4-0, 6.4-5, 7.0-0, 7.0-3.|
+
+A aba **Tags** permite definir [tags](/manual/config/tagging) em nível de template. Todos os problemas dos hosts vinculados a este template serão marcados com os valores inseridos aqui.
+
+![](../../../../assets/en/manual/config/template_c.png){width="600"}
+
+Macros de usuário, macros {INVENTORY.\*}, {HOST.HOST}, {HOST.NAME}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} e {HOST.ID} são suportadas em tags.
+
+A aba **Macros** permite definir [macros de usuário](/manual/config/macros/user_macros) em nível de template como pares nome-valor. Observe que os valores das macros podem ser mantidos como texto simples, texto secreto ou segredo do Vault. Também é possível adicionar uma descrição.
+
+![](../../../../assets/en/manual/config/template_d1.png){width="600"}
+
+Se você selecionar a opção *Macros herdadas e do template*, também poderá visualizar macros de templates vinculados e macros globais que o template herdará, bem como os valores que as macros serão resolvidas.
+
+![](../../../../assets/en/manual/config/template_d2.png){width="600"}
+
+Para maior comodidade, são fornecidos links para os respectivos templates, bem como um link para a configuração de macro global.
+Também é possível editar uma macro de template vinculada ou macro global no nível do template, criando efetivamente uma cópia da macro no template.
+
+A aba **Mapeamento de valores** permite configurar uma representação amigável dos dados do item em [mapeamentos de valores](/manual/config/items/mapping).
+
+Botões:
+
+|   |   |
+|--|--------|
+|![](../../../../assets/en/manual/config/button_add.png)|Adiciona o template. O template adicionado deve aparecer na lista.|
+|![](../../../../assets/en/manual/config/button_update.png)|Atualiza as propriedades de um template existente.|
+|![](../../../../assets/en/manual/config/button_clone.png)|Cria outro template com base nas propriedades do template atual. Isso **inclui** as entidades (items, triggers, etc.) herdadas de templates vinculados e diretamente anexadas ao template atual, mas **exclui** o fornecedor e a versão do template atual para que o template clonado seja distinguível do original.|
+|![](../../../../assets/en/manual/config/button_delete.png)|Exclui o template; as entidades do template (items, triggers, etc.) permanecem com os hosts vinculados.|
+|![](../../../../assets/en/manual/config/button_clear.png)|Exclui o template e todas as suas entidades dos hosts vinculados.|
+|![](../../../../assets/en/manual/config/button_cancel.png)|Cancela a edição das propriedades do template.|</target>
+      </trans-unit>
+      <trans-unit id="0d973911" xml:space="preserve">
+        <source>#### Adding items, triggers, graphs
+
+::: noteimportant
+Items have to be added to a template first.
+Triggers and graphs cannot be added without the corresponding
+item.
+:::
+
+There are two ways to add items to the template:
+
+1. To create new items, follow the guidelines for [Creating an item](/manual/config/items/item).
+
+2. To add existing items to the template:
+-   Go to *Data collection &gt; Hosts* (or *Templates*).
+-   Click on *Items* in the row of the required host/template.
+-   Mark the checkboxes of items you want to add to the template.
+-   Click on *Copy* below the item list.
+-   Select the template (or group of templates) the items should be copied to and click on *Copy*.&lt;br&gt;
+All the selected items should be copied to the template.
+
+Adding triggers and graphs is done in a similar fashion (from the list
+of triggers and graphs respectively), again, keeping in mind that they
+can only be added if the required items are added first.</source>
+        <target>#### Adicionando items, triggers, gráficos
+
+::: noteimportant
+Os items devem ser adicionados primeiro a um template.
+Triggers e gráficos não podem ser adicionados sem o respectivo
+item.
+:::
+
+Existem duas maneiras de adicionar items ao template:
+
+1. Para criar novos items, siga as orientações em [Criando um item](/manual/config/items/item).
+
+2. Para adicionar items existentes ao template:
+-   Vá para *Coleta de dados &gt; Hosts* (ou *Templates*).
+-   Clique em *Items* na linha do host/template desejado.
+-   Marque as caixas de seleção dos items que deseja adicionar ao template.
+-   Clique em *Copiar* abaixo da lista de items.
+-   Selecione o template (ou grupo de templates) para o qual os items devem ser copiados e clique em *Copiar*.&lt;br&gt;
+Todos os items selecionados devem ser copiados para o template.
+
+A adição de triggers e gráficos é feita de forma semelhante (a partir da lista
+de triggers e gráficos, respectivamente), lembrando novamente que eles
+só podem ser adicionados se os items necessários forem adicionados primeiro.</target>
+      </trans-unit>
+      <trans-unit id="b78a3626" xml:space="preserve">
+        <source>#### Adding dashboards
+
+To add dashboards to a template in *Data collection* → *Templates*, do the
+following:
+
+1. Click on *Dashboards* in the row of the template.
+2. Configure a dashboard following the guidelines of [configuring dashboards](/manual/web_interface/frontend_sections/dashboards).
+
+::: noteimportant
+When configuring widgets on a template dashboard (instead of a global dashboard), the host-related parameters are not available, and some parameters have a different label.
+This is because template dashboards display data only from the host that the template is linked to.
+For example, the parameters *Host groups*, *Exclude host groups* and *Hosts* in the [*Problems*](/manual/web_interface/frontend_sections/dashboards/widgets/problems) widget are not available,
+the parameter *Host groups* in the [*Host availability*](/manual/web_interface/frontend_sections/dashboards/widgets/host_availability) widget is not available, and the parameter *Show hosts in maintenance* is renamed to *Show data in maintenance*, etc.
+For more information on the availability of parameters in template dashboard widgets, see specific parameters for each [dashboard widget](/manual/web_interface/frontend_sections/dashboards/widgets).
+:::
+
+::: notetip
+For details on accessing host dashboards that are created from template dashboards,
+see the [host dashboards](/manual/web_interface/frontend_sections/monitoring/hosts/dashboards#access) section.
+:::</source>
+        <target>#### Adicionando dashboards
+
+Para adicionar dashboards a um template em *Coleta de dados* → *Templates*, faça o seguinte:
+
+1. Clique em *Dashboards* na linha do template.
+2. Configure um dashboard seguindo as diretrizes de [configuração de dashboards](/manual/web_interface/frontend_sections/dashboards).
+
+::: noteimportant
+Ao configurar widgets em um dashboard de template (em vez de um dashboard global), os parâmetros relacionados ao host não estão disponíveis e alguns parâmetros possuem um rótulo diferente.
+Isso ocorre porque os dashboards de template exibem dados apenas do host ao qual o template está vinculado.
+Por exemplo, os parâmetros *Grupos de hosts*, *Excluir grupos de hosts* e *Hosts* no widget [*Problemas*](/manual/web_interface/frontend_sections/dashboards/widgets/problems) não estão disponíveis,
+o parâmetro *Grupos de hosts* no widget [*Disponibilidade do host*](/manual/web_interface/frontend_sections/dashboards/widgets/host_availability) não está disponível, e o parâmetro *Exibir hosts em manutenção* é renomeado para *Exibir dados em manutenção*, etc.
+Para mais informações sobre a disponibilidade de parâmetros em widgets de dashboard de template, consulte os parâmetros específicos de cada [widget de dashboard](/manual/web_interface/frontend_sections/dashboards/widgets).
+:::
+
+::: notetip
+Para detalhes sobre como acessar dashboards de host que são criados a partir de dashboards de template,
+consulte a seção [dashboards de host](/manual/web_interface/frontend_sections/monitoring/hosts/dashboards#access).
+:::</target>
+      </trans-unit>
+      <trans-unit id="513e93e5" xml:space="preserve">
+        <source>#### Configuring low-level discovery rules
+
+See the [low-level discovery](/manual/discovery/low_level_discovery)
+section of the manual.</source>
+        <target>#### Configurando regras de descoberta de baixo nível
+
+Consulte a [descoberta de baixo nível](/manual/discovery/low_level_discovery)
+seção do manual.</target>
+      </trans-unit>
+      <trans-unit id="e3935a9d" xml:space="preserve">
+        <source>#### Adding web scenarios
+
+To add web scenarios to a template in *Data collection* → *Templates*, do
+the following:
+
+1. Click on *Web* in the row of the template.
+2. Configure a web scenario following the usual method of [configuring web scenarios](/manual/web_monitoring#configuring_a_web_scenario).</source>
+        <target>#### Adicionando cenários web
+
+Para adicionar cenários web a um template em *Coleta de dados* → *Templates*, faça o seguinte:
+
+1. Clique em *Web* na linha do template.
+2. Configure um cenário web seguindo o método usual de [configuração de cenários web](/manual/web_monitoring#configuring_a_web_scenario).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

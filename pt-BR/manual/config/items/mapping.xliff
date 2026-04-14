@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/mapping.md">
+    <body>
+      <trans-unit id="e8992262" xml:space="preserve">
+        <source># 8 Value mapping</source>
+        <target># 8 Mapeamento de valores</target>
+      </trans-unit>
+      <trans-unit id="2d2da55e" xml:space="preserve">
+        <source>#### Overview
+
+Value mapping allows configuring a more user-friendly representation of received values using mappings between numeric/string values and string representations.
+
+For example, when an item's value is "0" or "1," value mappings can be used to represent these values in a more user-friendly manner:
+
+-   0 → Not Available
+-   1 → Available
+
+Value mappings for data backup types could be configured as follows:
+
+-   F → Full
+-   D → Differential
+-   I → Incremental
+
+Value ranges for voltage could be configured as follows:
+
+-   \&lt;=209 → Low
+-   210-230 → OK
+-   \&gt;=231 → High
+
+Value mapping is used in Zabbix frontend and notifications sent by media types.
+
+::: noteimportant
+Substitution of the received value with the configured representation is performed both in Zabbix frontend and server;
+however, the server handles substitution only in the following cases:&lt;br&gt;&lt;br&gt;
+
+- when populating [host inventory](/manual/config/hosts/inventory#inventory-overview);
+- when expanding [supported macros](/manual/appendix/macros/supported_by_location) {ITEM.VALUE}, {ITEM.LASTVALUE}, {EVENT.OPDATA}, and {EVENT.CAUSE.OPDATA}.
+:::
+
+Value mappings are set up on templates or hosts.
+Once configured, they are available for all items within the respective template or host.
+When [configuring items](/manual/config/items/item#configuration), specify the name of a previously configured value mapping in the *Value mapping* parameter.
+
+::: noteclassic
+There is no value map inheritance - hosts and templates do not inherit value mappings from linked templates.
+Template items on a host will continue to use the value mappings configured on the template.
+:::
+
+::: noteclassic
+Value mappings can be used with items having *Numeric (unsigned)*, *Numeric (float)*, and *Character* types of information.
+:::
+
+Value mappings are exported/imported with the respective template or host.
+They can also be mass-updated using the [host](/manual/config/hosts/hostupdate) and [template](/manual/config/templates/mass) mass update forms.</source>
+        <target>#### Visão geral
+
+O mapeamento de valores permite configurar uma representação mais amigável dos valores recebidos, usando mapeamentos entre valores numéricos/strings e representações em string.
+
+Por exemplo, quando o valor de um item é "0" ou "1", os mapeamentos de valores podem ser usados para representar esses valores de uma forma mais amigável:
+
+-   0 → Não disponível
+-   1 → Disponível
+
+Mapeamentos de valores para tipos de backup de dados podem ser configurados da seguinte forma:
+
+-   F → Completo
+-   D → Diferencial
+-   I → Incremental
+
+Intervalos de valores para tensão podem ser configurados da seguinte forma:
+
+-   \&lt;=209 → Baixa
+-   210-230 → OK
+-   \&gt;=231 → Alta
+
+O mapeamento de valores é usado no frontend do Zabbix e nas notificações enviadas pelos tipos de mídia.
+
+::: noteimportant
+A substituição do valor recebido pela representação configurada é realizada tanto no frontend do Zabbix quanto no server;
+no entanto, o server realiza a substituição apenas nos seguintes casos:&lt;br&gt;&lt;br&gt;
+
+- ao preencher o [inventário do host](/manual/config/hosts/inventory#inventory-overview);
+- ao expandir as [macros suportadas](/manual/appendix/macros/supported_by_location) {ITEM.VALUE}, {ITEM.LASTVALUE}, {EVENT.OPDATA} e {EVENT.CAUSE.OPDATA}.
+:::
+
+Os mapeamentos de valores são configurados em templates ou hosts.
+Uma vez configurados, eles ficam disponíveis para todos os items dentro do respectivo template ou host.
+Ao [configurar items](/manual/config/items/item#configuration), especifique o nome de um mapeamento de valor previamente configurado no parâmetro *Mapeamento de valor*.
+
+::: noteclassic
+Não há herança de mapa de valores - hosts e templates não herdam mapeamentos de valores de templates vinculados.
+Os items de template em um host continuarão a usar os mapeamentos de valores configurados no template.
+:::
+
+::: noteclassic
+Os mapeamentos de valores podem ser usados com items que possuem os tipos de informação *Numérico (sem sinal)*, *Numérico (float)* e *Caracter*.
+:::
+
+Os mapeamentos de valores são exportados/importados com o respectivo template ou host.
+Eles também podem ser atualizados em massa usando os formulários de atualização em massa de [host](/manual/config/hosts/hostupdate) e [template](/manual/config/templates/mass).</target>
+      </trans-unit>
+      <trans-unit id="18d7ef55" xml:space="preserve">
+        <source>#### Configuration
+
+To configure a value mapping, follow these steps:
+
+1\. Open the host or template configuration form.
+
+2\. In the *Value mapping* tab, click *Add* to add a new value mapping, or click on the name of an existing mapping to edit it.
+
+![](../../../../assets/en/manual/config/items/value_mapping.png)
+
+Parameters of a value mapping:
+
+|Parameter|&lt;|Description|
+|-|----------|----------------------------------------|
+|*Name*|&lt;|Unique name for the set of value mappings.|
+|*Mappings*|&lt;|Individual rules for mapping numeric/string values to string representations.&lt;br&gt;&lt;br&gt;Mapping is applied in the order of the rules that can be reordered by dragging.|
+| |*Type*|Mapping type:&lt;br&gt;**equals** - equal values will be mapped;&lt;br&gt;**is greater than or equals** - equal or greater values will be mapped;&lt;br&gt;**is less than or equals** - equal or smaller values will be mapped;&lt;br&gt;**in range** - values in range will be mapped; the range is expressed as &lt;number1&gt;-&lt;number2&gt; or &lt;number&gt;; multiple ranges are supported (for example, 1-10,101-110,201);&lt;br&gt;**regexp** - values corresponding to the [regular expression](/manual/regular_expressions) will be mapped (global regular expressions are not supported);&lt;br&gt;**default** - all outstanding values will be mapped, other than those with specific mappings.&lt;br&gt;&lt;br&gt;For mapping ranges, only numeric value types (*is greater than or equals*, *is less than or equals*, *in range*) are supported.|
+|^|*Value*|Incoming value (may contain a range or regular expression, depending on the mapping type).|
+|^|*Mapped to*|String representation (up to 64 characters) for the incoming value.|
+
+All mandatory input fields are marked with a red asterisk.
+
+When viewing the value mapping in the list, only the first three mappings are visible, with three dots indicating that more mappings exist.
+
+![](../../../../assets/en/manual/config/items/value_map_list.png)</source>
+        <target>#### Configuração
+
+Para configurar um mapeamento de valores, siga estas etapas:
+
+1\. Abra o formulário de configuração do host ou template.
+
+2\. Na aba *Mapeamento de valores*, clique em *Adicionar* para adicionar um novo mapeamento de valores ou clique no nome de um mapeamento existente para editá-lo.
+
+![](../../../../assets/en/manual/config/items/value_mapping.png)
+
+Parâmetros de um mapeamento de valores:
+
+|Parâmetro|&lt;|Descrição|
+|-|----------|----------------------------------------|
+|*Nome*|&lt;|Nome exclusivo para o conjunto de mapeamentos de valores.|
+|*Mapeamentos*|&lt;|Regras individuais para mapear valores numéricos/string para representações em string.&lt;br&gt;&lt;br&gt;O mapeamento é aplicado na ordem das regras, que podem ser reordenadas arrastando.|
+| |*Tipo*|Tipo de mapeamento:&lt;br&gt;**equals** - valores iguais serão mapeados;&lt;br&gt;**is greater than or equals** - valores iguais ou maiores serão mapeados;&lt;br&gt;**is less than or equals** - valores iguais ou menores serão mapeados;&lt;br&gt;**in range** - valores dentro do intervalo serão mapeados; o intervalo é expresso como &lt;número1&gt;-&lt;número2&gt; ou &lt;número&gt;; múltiplos intervalos são suportados (por exemplo, 1-10,101-110,201);&lt;br&gt;**regexp** - valores correspondentes à [expressão regular](/manual/regular_expressions) serão mapeados (expressões regulares globais não são suportadas);&lt;br&gt;**default** - todos os valores restantes serão mapeados, exceto aqueles com mapeamentos específicos.&lt;br&gt;&lt;br&gt;Para mapeamento de intervalos, apenas tipos de valores numéricos (*is greater than or equals*, *is less than or equals*, *in range*) são suportados.|
+|^|*Valor*|Valor de entrada (pode conter um intervalo ou expressão regular, dependendo do tipo de mapeamento).|
+|^|*Mapeado para*|Representação em string (até 64 caracteres) para o valor de entrada.|
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Ao visualizar o mapeamento de valores na lista, apenas os três primeiros mapeamentos são visíveis, com três pontos indicando que existem mais mapeamentos.
+
+![](../../../../assets/en/manual/config/items/value_map_list.png)</target>
+      </trans-unit>
+      <trans-unit id="6241051d" xml:space="preserve">
+        <source>#### Value mapping example
+
+One of the predefined agent items *Zabbix agent ping* uses a template-level value mapping "Zabbix agent ping status" to display its values.
+
+![](../../../../assets/en/manual/config/items/value_mapping2.png)
+
+In the item [configuration form](/manual/config/items/item#configuration), you can find a reference to this value mapping in the *Value mapping* field:
+
+![](../../../../assets/en/manual/config/items/item_value_mapping.png)
+
+This mapping is used in the *Monitoring* → *Latest data* section to display "Up" (with the raw value in parentheses).
+
+![](../../../../assets/en/manual/config/items/value_display.png){width="600"}
+
+::: noteclassic
+In the *Latest data* section, displayed values are shortened to 20 symbols.
+If value mapping is used, this shortening is not applied to the mapped value but only to the raw value (displayed in parentheses).
+:::
+
+Without a predefined value mapping, you would only see "1", which might be challenging to understand.
+
+![](../../../../assets/en/manual/config/items/value_display2.png){width="600"}</source>
+        <target>#### Exemplo de mapeamento de valor
+
+Um dos itens de agent predefinidos, *Zabbix agent ping*, usa um mapeamento de valor em nível de template "Zabbix agent ping status" para exibir seus valores.
+
+![](../../../../assets/en/manual/config/items/value_mapping2.png)
+
+No [formulário de configuração](/manual/config/items/item#configuration) do item, você pode encontrar uma referência a esse mapeamento de valor no campo *Mapeamento de valor*:
+
+![](../../../../assets/en/manual/config/items/item_value_mapping.png)
+
+Esse mapeamento é usado na seção *Monitoramento* → *Últimos dados* para exibir "Up" (com o valor bruto entre parênteses).
+
+![](../../../../assets/en/manual/config/items/value_display.png){width="600"}
+
+::: noteclassic
+Na seção *Últimos dados*, os valores exibidos são reduzidos para 20 símbolos.
+Se o mapeamento de valor for usado, essa redução não é aplicada ao valor mapeado, mas apenas ao valor bruto (exibido entre parênteses).
+:::
+
+Sem um mapeamento de valor predefinido, você veria apenas "1", o que pode ser difícil de entender.
+
+![](../../../../assets/en/manual/config/items/value_display2.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

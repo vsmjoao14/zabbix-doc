@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/token/create.md">
+    <body>
+      <trans-unit id="c28978f7" xml:space="preserve">
+        <source># token.create</source>
+        <target># token.create</target>
+      </trans-unit>
+      <trans-unit id="3cdde1b6" xml:space="preserve">
+        <source>### Description
+
+`object token.create(object/array tokens)`
+
+This method allows to create new tokens.
+
+::: noteclassic
+The *Manage API tokens* [permission](/manual/web_interface/frontend_sections/users/user_roles#configuration) is required for the user role to manage tokens for other users.
+:::
+
+::: noteimportant
+A token created by this method also has
+to be [generated](generate) before it is usable.
+:::</source>
+        <target>### Descrição
+
+`object token.create(object/array tokens)`
+
+Este método permite criar novos tokens.
+
+::: noteclassic
+A permissão *Gerenciar tokens de API* [permission](/manual/web_interface/frontend_sections/users/user_roles#configuration) é necessária para a função de usuário gerenciar tokens de outros usuários.
+:::
+
+::: noteimportant
+Um token criado por este método também precisa ser [gerado](generate) antes de ser utilizável.
+:::</target>
+      </trans-unit>
+      <trans-unit id="b3691541" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Tokens to create.
+
+The method accepts tokens with the [standard token properties](object).</source>
+        <target>### Parâmetros  
+  
+`(objeto/array)` Tokens para criar.  
+  
+O método aceita tokens com as [propriedades de token padrão](object).</target>
+      </trans-unit>
+      <trans-unit id="da7805eb" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created tokens
+under the `tokenids` property. The order of the returned IDs matches the
+order of the passed tokens.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs dos tokens criados na propriedade `tokenids`. A ordem dos IDs retornados corresponde à ordem dos tokens passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="119ef871" xml:space="preserve">
+        <source>#### Create a token
+
+Create an enabled token that never expires and authenticates user of ID
+2.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.create",
+    "params": {
+        "name": "Your token",
+        "userid": "2"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "188"
+        ]
+    },
+    "id": 1
+}
+```
+
+Create a disabled token that expires at January 21st, 2021. This token
+will authenticate current user.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.create",
+    "params": {
+        "name": "Your token",
+        "status": "1",
+        "expires_at": "1611238072"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "189"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar um token
+
+Crie um token habilitado que nunca expira e autentica o usuário de ID
+2.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.create",
+    "params": {
+        "name": "Your token",
+        "userid": "2"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "188"
+        ]
+    },
+    "id": 1
+}
+```
+
+Crie um token desabilitado que expira em 21 de janeiro de 2021. Este token
+autenticará o usuário atual.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "token.create",
+    "params": {
+        "name": "Your token",
+        "status": "1",
+        "expires_at": "1611238072"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "tokenids": [
+            "189"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="5c90c156" xml:space="preserve">
+        <source>### Source
+
+CToken::create() in *ui/include/classes/api/services/CToken.php*.</source>
+        <target>### Fonte
+
+CToken::create() in *ui/include/classes/api/services/CToken.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

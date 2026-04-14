@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/d_plugin.md">
+    <body>
+      <trans-unit id="aed74d95" xml:space="preserve">
+        <source># 2 Docker plugin</source>
+        <target># 2 Plugin Docker</target>
+      </trans-unit>
+      <trans-unit id="d38e50a7" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the Docker Zabbix agent 2
+plugin configuration file (docker.conf). 
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração
+do Docker para o Zabbix Agent 2 (docker.conf). Note que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores
+    nos arquivos de configuração transportados;
+-   O Zabbix suporta apenas arquivos de configuração codificados em UTF-8
+    sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários começando com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="de9824e9" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Docker.Endpoint|no| |unix:///var/run/docker.sock|Docker daemon unix-socket location.&lt;br&gt;Must contain a scheme (only `unix://` is supported).|
+|Plugins.Docker.Timeout|no|1-30|global timeout|Request execution timeout (the duration, in seconds, to wait for a request to complete before shutting it down).|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.Docker.Endpoint|não| |unix:///var/run/docker.sock|Localização do unix-socket do daemon Docker.&lt;br&gt;Deve conter um esquema (apenas `unix://` é suportado).|
+|Plugins.Docker.Timeout|não|1-30|timeout global|Timeout de execução da requisição (a duração, em segundos, para aguardar a conclusão de uma requisição antes de encerrá-la).|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

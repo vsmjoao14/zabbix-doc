@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/concepts/java/from_rhel.md">
+    <body>
+      <trans-unit id="e7084ece" xml:space="preserve">
+        <source># 2 Setup from RHEL packages</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0ca7fa76" xml:space="preserve">
+        <source>#### Overview
+
+If [installed from packages](/manual/installation/install_from_packages), the following information will help you in setting up Zabbix [Java gateway](/manual/concepts/java).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5ba1c3a0" xml:space="preserve">
+        <source>#### Configuring and running Java gateway
+
+Configuration parameters of Zabbix Java gateway may be tuned in the
+file:
+
+    /etc/zabbix/zabbix_java_gateway.conf
+
+For more details, see Zabbix Java gateway configuration
+[parameters](/manual/appendix/config/zabbix_java).
+
+To start Zabbix Java gateway:
+
+    systemctl restart zabbix-java-gateway
+
+To automatically start Zabbix Java gateway on boot:
+
+RHEL 7 and later:
+
+    systemctl enable zabbix-java-gateway
+
+RHEL prior to 7:
+
+    chkconfig --level 12345 zabbix-java-gateway on</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="81ca4902" xml:space="preserve">
+        <source>#### Configuring server for use with Java gateway
+
+With Java gateway up and running, you have to tell Zabbix server where
+to find Zabbix Java gateway. This is done by specifying JavaGateway and
+JavaGatewayPort parameters in the [server configuration
+file](/manual/appendix/config/zabbix_server). If the host on which JMX
+application is running is monitored by Zabbix proxy, then you specify
+the connection parameters in the [proxy configuration
+file](/manual/appendix/config/zabbix_proxy) instead.
+
+    JavaGateway=192.168.3.14
+    JavaGatewayPort=10052
+
+By default, server does not start any processes related to JMX
+monitoring. If you wish to use it, however, you have to specify the
+number of pre-forked instances of Java pollers. You do this in the same
+way you specify regular pollers and trappers.
+
+    StartJavaPollers=5
+
+Do not forget to restart server or proxy, once you are done with
+configuring them.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="05f991d0" xml:space="preserve">
+        <source>#### Debugging Java gateway
+
+Zabbix Java gateway log file is:
+
+    /var/log/zabbix/zabbix_java_gateway.log
+
+If you like to increase the logging, edit the file:
+
+    /etc/zabbix/zabbix_java_gateway_logback.xml
+
+and change `level="info"` to "debug" or even "trace" (for deep
+troubleshooting):
+
+    &lt;configuration scan="true" scanPeriod="15 seconds"&gt;
+    [...]
+          &lt;root level="info"&gt;
+                  &lt;appender-ref ref="FILE" /&gt;
+          &lt;/root&gt;
+
+    &lt;/configuration&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4332cfb8" xml:space="preserve">
+        <source>#### JMX monitoring
+
+See [JMX monitoring](/manual/config/items/itemtypes/jmx_monitoring) page
+for more details.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/java/from_rhel.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

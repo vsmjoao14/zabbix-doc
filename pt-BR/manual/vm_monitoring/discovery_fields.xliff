@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/vm_monitoring/discovery_fields.md">
+    <body>
+      <trans-unit id="e6df368c" xml:space="preserve">
+        <source># 2 Virtual machine discovery key fields
+
+The following table lists fields returned by virtual machine related discovery keys.
+
+|**Item key**|&lt;|&lt;|
+|--|--|------|
+|**Description**|**Field**|**Retrieved content**|
+|**vmware.cluster.discovery**|&lt;|&lt;|
+|Performs cluster discovery.|{\#CLUSTER.ID}|Cluster identifier.|
+|^|{\#CLUSTER.NAME}|Cluster name.|
+|^|"resource_pool"|An array containing resource pool data, including resource group ID, tags array, resource pool path, number of virtual machines.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"rpid":"resource group id",`&lt;br&gt;`"tags":[{}],`&lt;br&gt;`"rpath":"resource group path",`&lt;br&gt;`"vm_count":0`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;For `"tags"` array structure, see the "tags" field.|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|**vmware.datastore.discovery**|&lt;|&lt;|
+|Performs datastore discovery.|{\#DATASTORE}|Datastore name.|
+|^|{\#DATASTORE.EXTENT}|An array containing datastore extent partition ID and instance name.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"partitionid":1,`&lt;br&gt;`"instance":"name"`&lt;br&gt;`}]`|
+|^|{\#DATASTORE.TYPE}|Datastore type.&lt;br&gt;&lt;br&gt;Value examples: `VMFS`, `NFS`, `vsan`, etc.|
+|^|{\#DATASTORE.UUID}|Datastore identifier.|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|**vmware.dc.discovery**|&lt;|&lt;|
+|Performs datacenter discovery.|{\#DATACENTER}|Datacenter name.|
+|^|{\#DATACENTERID}|Datacenter identifier.|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|**vmware.dvswitch.discovery**|&lt;|&lt;|
+|Performs vSphere distributed switches discovery.|{\#DVS.NAME}|Switch name.|
+|^|{\#DVS.UUID}|Switch identifier.|
+|**vmware.hv.discovery**|&lt;|&lt;|
+|Performs hypervisor discovery.|{\#HV.UUID}|Unique hypervisor identifier.|
+|^|{\#HV.ID}|Hypervisor identifier (HostSystem managed object name).|
+|^|{\#HV.NAME}|Hypervisor name.|
+|^|{\#HV.NETNAME}|Hypervisor network host name.|
+|^|{\#HV.IP}|Hypervisor IP address, might be empty.&lt;br&gt;&lt;br&gt;In case of an HA configuration with multiple net interfaces, the following selection priority for interface is observed:&lt;br&gt;- prefer the IP which shares the IP-subnet with the vCenter IP;&lt;br&gt;- prefer the IP from IP-subnet with default gateway;&lt;br&gt;- prefer the IP from interface with the lowest ID.|
+|^|{\#CLUSTER.NAME}|Cluster name, might be empty.|
+|^|{\#DATACENTER.NAME}|Datacenter name.|
+|^|{\#PARENT.NAME}|Name of container that stores the hypervisor.|
+|^|{\#PARENT.TYPE}|Type of container in which the hypervisor is stored. The values could be `Datacenter`, `Folder`, `ClusterComputeResource`, `VMware`, where "VMware" stands for unknown container type.|
+|^|"resource_pool"|An array containing resource pool data, including resource group ID, tags array, resource pool path, number of virtual machines.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"rpid":"resource group id",`&lt;br&gt;`"tags":[{}],`&lt;br&gt;`"rpath":"resource group path",`&lt;br&gt;`"vm_count":0`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;For `"tags"` array structure, see the "tags" field.|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|**vmware.hv.datastore.discovery**|&lt;|&lt;|
+|Performs hypervisor datastore discovery. Note that multiple hypervisors can use the same datastore.|{\#DATASTORE}|Datastore name.|
+|^|{\#DATASTORE.TYPE}|Datastore type.&lt;br&gt;&lt;br&gt;Value examples: `VMFS`, `NFS`, `vsan`, etc.|
+|^|{\#DATASTORE.UUID}|Datastore identifier.|
+|^|{\#MULTIPATH.COUNT}|Registered number of datastore paths.|
+|^|{\#MULTIPATH.PARTITION.COUNT}|Number of available disk partitions.|
+|^|"datastore_extent"|An array containing datastore extent instance name and partition ID.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"partitionid":1,`&lt;br&gt;`"instance":"name"`&lt;br&gt;`}]`|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|**vmware.hv.net.if.discovery**|&lt;|&lt;|
+|Performs hypervisor network interfaces discovery.|{\#IFNAME}|Interface name.|
+|^|{\#IFDRIVER}|Interface driver.|
+|^|{\#IFDUPLEX}|Interface duplex settings.|
+|^|{\#IFSPEED}|Interface speed.|
+|^|{\#IFMAC}|Interface mac address.|
+|**vmware.vm.discovery**|&lt;|&lt;|
+|Performs virtual machine discovery.|{\#VM.UUID}|Unique virtual machine identifier.|
+|^|{\#VM.ID}|Virtual machine identifier (VirtualMachine managed object name).|
+|^|{\#VM.NAME}|Virtual machine name.|
+|^|{\#HV.NAME}|Hypervisor name.|
+|^|{\#HV.UUID}|Unique hypervisor identifier.|
+|^|{\#HV.ID}|Hypervisor identifier (HostSystem managed object name).|
+|^|{\#CLUSTER.NAME}|Cluster name, might be empty.|
+|^|{\#DATACENTER.NAME}|Datacenter name.|
+|^|{\#DATASTORE.NAME}|Datastore name.|
+|^|{\#DATASTORE.UUID}|Datastore identifier.|
+|^|{\#VM.IP}|Virtual machine IP address, might be empty.|
+|^|{\#VM.DNS}|Virtual machine DNS name, might be empty.|
+|^|{\#VM.GUESTFAMILY}|Guest virtual machine OS family, might be empty.|
+|^|{\#VM.GUESTFULLNAME}|Full guest virtual machine OS name, might be empty.|
+|^|{\#VM.FOLDER}|The chain of virtual machine parent folders, can be used as value for nested groups; folder names are combined with "/". Might be empty.|
+|^|{\#VM.TOOLS.STATUS}|VMware virtual machine tools state.|
+|^|{\#VM.POWERSTATE}|VMware virtual machine power state (`poweredOff`, `poweredOn`, or `suspended`).|
+|^|{\#VM.RPOOL.ID}|Resource pool identifier.|
+|^|{\#VM.RPOOL.PATH}|Full resource pool path excluding the "root" name "Resources". Folder names are combined with "/".|
+|^|{\#VM.SNAPSHOT.COUNT}|Number of VM snapshots.|
+|^|"tags"|An array containing tags with tag name, description and category.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"tag":"tag name",`&lt;br&gt;`"tag_description":"tag description",`&lt;br&gt;`"category":"tag category"`&lt;br&gt;`}]`|
+|^|"vm_customattribute"|An array of virtual machine custom attributes (if defined).&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"name":"custom field name",`&lt;br&gt;`"value":"custom field value"`&lt;br&gt;`}]`|
+|^|"net_if"|An array of virtual machine network interfaces.&lt;br&gt;&lt;br&gt;Array structure:&lt;br&gt;`[{`&lt;br&gt;`"ifname": "interface name",`&lt;br&gt;`"ifdesc": "interface description",`&lt;br&gt;`"ifmac": "00:00:00:00:00:00",`&lt;br&gt;`"ifconnected": true,`&lt;br&gt;`"iftype": "interface type",`&lt;br&gt;`"ifbackingdevice": "interface backing device",`&lt;br&gt;`"ifdvswitch_uuid": "interface switch uuid",`&lt;br&gt;`"ifdvswitch_portgroup": "interface switch port group",`&lt;br&gt;`"ifdvswitch_port": "interface switch port",`&lt;br&gt;`"ifip": ["interface ip addresses"]`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;For the description of returned data, see the "vmware.vm.net.if.discovery" item key.|
+|**vmware.vm.net.if.discovery**|&lt;|&lt;|
+|Performs virtual machine network interface discovery.|{\#IFNAME}|Network interface name.|
+|^|{\#IFDESC}|Interface description.|
+|^|{\#IFMAC}|Interface mac address.|
+|^|{\#IFCONNECTED}|Interface connection status (`false` - disconnected; `true` - connected).|
+|^|{\#IFTYPE}|Interface type.|
+|^|{\#IFBACKINGDEVICE}|Name of the backing device.|
+|^|{\#IFDVSWITCH.UUID}|Unique vSphere Distributed Switch identifier.|
+|^|{\#IFDVSWITCH.PORTGROUP}|Distributed port group.|
+|^|{\#IFDVSWITCH.PORT}|vSphere Distributed Switch port.|
+|^|"ifip"|An array of interface addresses.|
+|**vmware.vm.vfs.dev.discovery**|&lt;|&lt;|
+|Performs virtual machine disk device discovery.|{\#DISKNAME}|Disk device name.|
+|**vmware.vm.vfs.fs.discovery**|&lt;|&lt;|
+|Performs virtual machine file system discovery.|{\#FSNAME}|File system name.|</source>
+        <target># 2 Campos de chave de descoberta de máquina virtual
+
+A tabela a seguir lista os campos retornados pelas chaves de descoberta relacionadas à máquina virtual.
+
+|**Chave do item**|&lt;|&lt;|
+|--|--|------|
+|**Descrição**|**Campo**|**Conteúdo recuperado**|
+|**vmware.cluster.discovery**|&lt;|&lt;|
+|Executa a descoberta de cluster.|{\#CLUSTER.ID}|Identificador do cluster.|
+|^|{\#CLUSTER.NAME}|Nome do cluster.|
+|^|"resource_pool"|Um array contendo dados do pool de recursos, incluindo ID do grupo de recursos, array de tags, caminho do pool de recursos, número de máquinas virtuais.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"rpid":"id do grupo de recursos",`&lt;br&gt;`"tags":[{}],`&lt;br&gt;`"rpath":"caminho do grupo de recursos",`&lt;br&gt;`"vm_count":0`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;Para a estrutura do array `"tags"`, consulte o campo "tags".|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|**vmware.datastore.discovery**|&lt;|&lt;|
+|Executa a descoberta de datastore.|{\#DATASTORE}|Nome do datastore.|
+|^|{\#DATASTORE.EXTENT}|Um array contendo o ID da partição de extensão do datastore e o nome da instância.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"partitionid":1,`&lt;br&gt;`"instance":"nome"`&lt;br&gt;`}]`|
+|^|{\#DATASTORE.TYPE}|Tipo de datastore.&lt;br&gt;&lt;br&gt;Exemplos de valores: `VMFS`, `NFS`, `vsan`, etc.|
+|^|{\#DATASTORE.UUID}|Identificador do datastore.|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|**vmware.dc.discovery**|&lt;|&lt;|
+|Executa a descoberta de datacenter.|{\#DATACENTER}|Nome do datacenter.|
+|^|{\#DATACENTERID}|Identificador do datacenter.|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|**vmware.dvswitch.discovery**|&lt;|&lt;|
+|Executa a descoberta de switches distribuídos do vSphere.|{\#DVS.NAME}|Nome do switch.|
+|^|{\#DVS.UUID}|Identificador do switch.|
+|**vmware.hv.discovery**|&lt;|&lt;|
+|Executa a descoberta de hipervisores.|{\#HV.UUID}|Identificador exclusivo do hipervisor.|
+|^|{\#HV.ID}|Identificador do hipervisor (nome do objeto gerenciado HostSystem).|
+|^|{\#HV.NAME}|Nome do hipervisor.|
+|^|{\#HV.NETNAME}|Nome do host de rede do hipervisor.|
+|^|{\#HV.IP}|Endereço IP do hipervisor, pode estar vazio.&lt;br&gt;&lt;br&gt;No caso de uma configuração HA com várias interfaces de rede, a seguinte prioridade de seleção para a interface é observada:&lt;br&gt;- preferir o IP que compartilha a sub-rede IP com o IP do vCenter;&lt;br&gt;- preferir o IP da sub-rede IP com gateway padrão;&lt;br&gt;- preferir o IP da interface com o menor ID.|
+|^|{\#CLUSTER.NAME}|Nome do cluster, pode estar vazio.|
+|^|{\#DATACENTER.NAME}|Nome do datacenter.|
+|^|{\#PARENT.NAME}|Nome do contêiner que armazena o hipervisor.|
+|^|{\#PARENT.TYPE}|Tipo de contêiner no qual o hipervisor está armazenado. Os valores podem ser `Datacenter`, `Folder`, `ClusterComputeResource`, `VMware`, onde "VMware" significa tipo de contêiner desconhecido.|
+|^|"resource_pool"|Um array contendo dados do pool de recursos, incluindo ID do grupo de recursos, array de tags, caminho do pool de recursos, número de máquinas virtuais.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"rpid":"id do grupo de recursos",`&lt;br&gt;`"tags":[{}],`&lt;br&gt;`"rpath":"caminho do grupo de recursos",`&lt;br&gt;`"vm_count":0`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;Para a estrutura do array `"tags"`, consulte o campo "tags".|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|**vmware.hv.datastore.discovery**|&lt;|&lt;|
+|Executa a descoberta de datastore de hipervisor. Observe que vários hipervisores podem usar o mesmo datastore.|{\#DATASTORE}|Nome do datastore.|
+|^|{\#DATASTORE.TYPE}|Tipo de datastore.&lt;br&gt;&lt;br&gt;Exemplos de valores: `VMFS`, `NFS`, `vsan`, etc.|
+|^|{\#DATASTORE.UUID}|Identificador do datastore.|
+|^|{\#MULTIPATH.COUNT}|Número registrado de caminhos do datastore.|
+|^|{\#MULTIPATH.PARTITION.COUNT}|Número de partições de disco disponíveis.|
+|^|"datastore_extent"|Um array contendo o nome da instância de extensão do datastore e o ID da partição.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"partitionid":1,`&lt;br&gt;`"instance":"nome"`&lt;br&gt;`}]`|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|**vmware.hv.net.if.discovery**|&lt;|&lt;|
+|Executa a descoberta de interfaces de rede do hipervisor.|{\#IFNAME}|Nome da interface.|
+|^|{\#IFDRIVER}|Driver da interface.|
+|^|{\#IFDUPLEX}|Configurações de duplex da interface.|
+|^|{\#IFSPEED}|Velocidade da interface.|
+|^|{\#IFMAC}|Endereço MAC da interface.|
+|**vmware.vm.discovery**|&lt;|&lt;|
+|Executa a descoberta de máquina virtual.|{\#VM.UUID}|Identificador exclusivo da máquina virtual.|
+|^|{\#VM.ID}|Identificador da máquina virtual (nome do objeto gerenciado VirtualMachine).|
+|^|{\#VM.NAME}|Nome da máquina virtual.|
+|^|{\#HV.NAME}|Nome do hipervisor.|
+|^|{\#HV.UUID}|Identificador exclusivo do hipervisor.|
+|^|{\#HV.ID}|Identificador do hipervisor (nome do objeto gerenciado HostSystem).|
+|^|{\#CLUSTER.NAME}|Nome do cluster, pode estar vazio.|
+|^|{\#DATACENTER.NAME}|Nome do datacenter.|
+|^|{\#DATASTORE.NAME}|Nome do datastore.|
+|^|{\#DATASTORE.UUID}|Identificador do datastore.|
+|^|{\#VM.IP}|Endereço IP da máquina virtual, pode estar vazio.|
+|^|{\#VM.DNS}|Nome DNS da máquina virtual, pode estar vazio.|
+|^|{\#VM.GUESTFAMILY}|Família do SO da máquina virtual guest, pode estar vazio.|
+|^|{\#VM.GUESTFULLNAME}|Nome completo do SO da máquina virtual guest, pode estar vazio.|
+|^|{\#VM.FOLDER}|A cadeia de pastas pai da máquina virtual, pode ser usada como valor para grupos aninhados; os nomes das pastas são combinados com "/". Pode estar vazio.|
+|^|{\#VM.TOOLS.STATUS}|Estado das ferramentas da máquina virtual VMware.|
+|^|{\#VM.POWERSTATE}|Estado de energia da máquina virtual VMware (`poweredOff`, `poweredOn` ou `suspended`).|
+|^|{\#VM.RPOOL.ID}|Identificador do pool de recursos.|
+|^|{\#VM.RPOOL.PATH}|Caminho completo do pool de recursos, excluindo o nome "root" "Resources". Os nomes das pastas são combinados com "/".|
+|^|{\#VM.SNAPSHOT.COUNT}|Número de snapshots da VM.|
+|^|"tags"|Um array contendo tags com nome, descrição e categoria da tag.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"tag":"nome da tag",`&lt;br&gt;`"tag_description":"descrição da tag",`&lt;br&gt;`"category":"categoria da tag"`&lt;br&gt;`}]`|
+|^|"vm_customattribute"|Um array de atributos personalizados da máquina virtual (se definidos).&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"name":"nome do campo personalizado",`&lt;br&gt;`"value":"valor do campo personalizado"`&lt;br&gt;`}]`|
+|^|"net_if"|Um array de interfaces de rede da máquina virtual.&lt;br&gt;&lt;br&gt;Estrutura do array:&lt;br&gt;`[{`&lt;br&gt;`"ifname": "nome da interface",`&lt;br&gt;`"ifdesc": "descrição da interface",`&lt;br&gt;`"ifmac": "00:00:00:00:00:00",`&lt;br&gt;`"ifconnected": true,`&lt;br&gt;`"iftype": "tipo da interface",`&lt;br&gt;`"ifbackingdevice": "dispositivo de suporte da interface",`&lt;br&gt;`"ifdvswitch_uuid": "uuid do switch da interface",`&lt;br&gt;`"ifdvswitch_portgroup": "grupo de portas do switch da interface",`&lt;br&gt;`"ifdvswitch_port": "porta do switch da interface",`&lt;br&gt;`"ifip": ["endereços IP da interface"]`&lt;br&gt;`}]`&lt;br&gt;&lt;br&gt;Para a descrição dos dados retornados, consulte a chave de item "vmware.vm.net.if.discovery".|
+|**vmware.vm.net.if.discovery**|&lt;|&lt;|
+|Executa a descoberta de interfaces de rede da máquina virtual.|{\#IFNAME}|Nome da interface de rede.|
+|^|{\#IFDESC}|Descrição da interface.|
+|^|{\#IFMAC}|Endereço MAC da interface.|
+|^|{\#IFCONNECTED}|Status de conexão da interface (`false` - desconectada; `true` - conectada).|
+|^|{\#IFTYPE}|Tipo da interface.|
+|^|{\#IFBACKINGDEVICE}|Nome do dispositivo de suporte.|
+|^|{\#IFDVSWITCH.UUID}|Identificador exclusivo do vSphere Distributed Switch.|
+|^|{\#IFDVSWITCH.PORTGROUP}|Grupo de portas distribuídas.|
+|^|{\#IFDVSWITCH.PORT}|Porta do vSphere Distributed Switch.|
+|^|"ifip"|Um array de endereços da interface.|
+|**vmware.vm.vfs.dev.discovery**|&lt;|&lt;|
+|Executa a descoberta de dispositivos de disco da máquina virtual.|{\#DISKNAME}|Nome do dispositivo de disco.|
+|**vmware.vm.vfs.fs.discovery**|&lt;|&lt;|
+|Executa a descoberta do sistema de arquivos da máquina virtual.|{\#FSNAME}|Nome do sistema de arquivos.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

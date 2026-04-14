@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/prediction.md">
+    <body>
+      <trans-unit id="2e2a1a06" xml:space="preserve">
+        <source># 8 Prediction functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[forecast](#forecast)|The future value, max, min, delta or avg of the item.|
+|[timeleft](#timeleft)|The time in seconds needed for an item to reach the specified threshold.|</source>
+        <target># 8 Funções de previsão
+
+Todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Itens calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções são listadas sem informações adicionais. Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[forecast](#forecast)|O valor futuro, max, min, delta ou avg do item.|
+|[timeleft](#timeleft)|O tempo em segundos necessário para que um item atinja o limite especificado.|</target>
+      </trans-unit>
+      <trans-unit id="4d343eb8" xml:space="preserve">
+        <source>##### Common parameters
+
+-   `/host/key` is a common mandatory first parameter for the functions
+    referencing the host item history
+-   `(sec|#num)&lt;:time shift&gt;` is a common second parameter for the
+    functions referencing the host item history, where:
+    -   **sec** - maximum [evaluation
+        period](/manual/config/triggers#evaluation-period) in seconds
+        (time [suffixes](/manual/appendix/suffixes) can be used), or
+    -   **#num** - maximum [evaluation
+        range](/manual/config/triggers#evaluation-period) in latest
+        collected values (if preceded by a hash mark)
+    -   **time shift** (optional) allows to move the evaluation point
+        back in time. See [more
+        details](/manual/config/triggers/expression#time-shift) on
+        specifying time shift.</source>
+        <target>##### Parâmetros comuns
+
+-   `/host/key` é um parâmetro obrigatório comum para as funções que fazem referência ao histórico do item do host
+-   `(sec|#num)&lt;:time shift&gt;` é um parâmetro comum para as funções que fazem referência ao histórico do item do host, onde:
+    -   **sec** - [período de avaliação](/manual/config/triggers#evaluation-period) máximo em segundos (sufixos de [tempo](/manual/appendix/suffixes) podem ser usados), ou
+    -   **#num** - [intervalo de avaliação](/manual/config/triggers#evaluation-period) máximo nos últimos valores coletados (se precedido por um sinal de hash)
+    -   **time shift** (opcional) permite mover o ponto de avaliação para trás no tempo. Veja [mais detalhes](/manual/config/triggers/expression#time-shift) sobre como especificar o deslocamento de tempo.</target>
+      </trans-unit>
+      <trans-unit id="f3b63bc1" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Optional function parameters (or parameter parts) are indicated by
+    `&lt;` `&gt;`
+-   Function-specific parameters are described with each function
+-   `/host/key` and `(sec|#num)&lt;:time shift&gt;` parameters must never be
+    quoted</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por vírgula
+-   Parâmetros opcionais da função (ou partes do parâmetro) são indicados por
+    `&lt;` `&gt;`
+-   Parâmetros específicos da função são descritos com cada função
+-   Os parâmetros `/host/key` e `(sec|#num)&lt;:deslocamento de tempo&gt;` nunca devem ser
+    colocados entre aspas</target>
+      </trans-unit>
+      <trans-unit id="e4452b37" xml:space="preserve">
+        <source>
+##### forecast(/host/key,(sec|#num)&lt;:time shift&gt;,time,&lt;fit&gt;,&lt;mode&gt;) {#forecast}
+
+The future value, max, min, delta or avg of the item.&lt;br&gt;
+Supported value types: *Float*, *Integer*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters);&lt;br&gt;
+-   **time** - the forecasting horizon in seconds (time suffixes can be used); negative values are supported;&lt;br&gt;
+-   **fit** (optional; must be double-quoted) - the function used to fit historical data. Supported fits:&lt;br&gt;*linear* - linear function (default)&lt;br&gt;*polynomialN* - polynomial of degree N (1 &lt;= N &lt;= 6)&lt;br&gt;*exponential* - exponential function&lt;br&gt;*logarithmic* - logarithmic function&lt;br&gt;*power* - power function&lt;br&gt;Note that *polynomial1* is equivalent to *linear*;
+-   **mode** (optional; must be double-quoted) - the demanded output. Supported modes:&lt;br&gt;*value* - value (default)&lt;br&gt;*max* - maximum&lt;br&gt;*min* - minimum&lt;br&gt;*delta* - *max*-*min*&lt;br&gt;*avg* - average&lt;br&gt;Note that *value* estimates the item value at the moment `now` + `time`; *max*, *min*, *delta* and *avg* investigate the item value estimate on the interval between `now` and `now` + `time`.
+
+Comments:
+
+-   If the value to return is larger than 1.7976931348623158E+308 or less than -1.7976931348623158E+308, the return value is cropped to 1.7976931348623158E+308 or -1.7976931348623158E+308 correspondingly;
+-   Becomes unsupported only if misused in the expression (wrong item type, invalid parameters), otherwise returns -1 in case of errors;
+-   See also additional information on [predictive trigger functions](/manual/config/triggers/prediction).
+
+Examples:
+
+    forecast(/host/key,#10,1h) #forecast the item value in one hour based on the last 10 values
+    forecast(/host/key,1h,30m) #forecast the item value in 30 minutes based on the last hour data
+    forecast(/host/key,1h:now-1d,12h) #forecast the item value in 12 hours based on one hour one day ago
+    forecast(/host/key,1h,10m,"exponential") #forecast the item value in 10 minutes based on the last hour data and exponential function
+    forecast(/host/key,1h,2h,"polynomial3","max") #forecast the maximum value the item can reach in the next two hours based on last hour data and cubic (third degree) polynomial
+    forecast(/host/key,#2,-20m) #estimate the item value 20 minutes ago based on the last two values (this can be more precise than using last(), especially if the item is updated rarely, say, once an hour)</source>
+        <target>##### forecast(/host/key,(sec|#num)&lt;:time shift&gt;,time,&lt;fit&gt;,&lt;mode&gt;) {#forecast}
+
+O valor futuro, máximo, mínimo, delta ou média do item.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters);&lt;br&gt;
+-   **time** - o horizonte de previsão em segundos (sufixos de tempo podem ser usados); valores negativos são suportados;&lt;br&gt;
+-   **fit** (opcional; deve ser entre aspas duplas) - a função usada para ajustar os dados históricos. Ajustes suportados:&lt;br&gt;*linear* - função linear (padrão)&lt;br&gt;*polynomialN* - polinomial de grau N (1 &lt;= N &lt;= 6)&lt;br&gt;*exponential* - função exponencial&lt;br&gt;*logarithmic* - função logarítmica&lt;br&gt;*power* - função de potência&lt;br&gt;Observe que *polynomial1* é equivalente a *linear*;
+-   **mode** (opcional; deve ser entre aspas duplas) - a saída desejada. Modos suportados:&lt;br&gt;*value* - valor (padrão)&lt;br&gt;*max* - máximo&lt;br&gt;*min* - mínimo&lt;br&gt;*delta* - *max*-*min*&lt;br&gt;*avg* - média&lt;br&gt;Observe que *value* estima o valor do item no momento `now` + `time`; *max*, *min*, *delta* e *avg* investigam a estimativa do valor do item no intervalo entre `now` e `now` + `time`.
+
+Comentários:
+
+-   Se o valor a ser retornado for maior que 1.7976931348623158E+308 ou menor que -1.7976931348623158E+308, o valor de retorno é limitado a 1.7976931348623158E+308 ou -1.7976931348623158E+308, respectivamente;
+-   Torna-se não suportado apenas se for usado incorretamente na expressão (tipo de item errado, parâmetros inválidos), caso contrário retorna -1 em caso de erros;
+-   Veja também informações adicionais sobre [funções de trigger preditivas](/manual/config/triggers/prediction).
+
+Exemplos:
+
+    forecast(/host/key,#10,1h) #prevê o valor do item em uma hora com base nos últimos 10 valores
+    forecast(/host/key,1h,30m) #prevê o valor do item em 30 minutos com base nos dados da última hora
+    forecast(/host/key,1h:now-1d,12h) #prevê o valor do item em 12 horas com base em uma hora de um dia atrás
+    forecast(/host/key,1h,10m,"exponential") #prevê o valor do item em 10 minutos com base nos dados da última hora e função exponencial
+    forecast(/host/key,1h,2h,"polynomial3","max") #prevê o valor máximo que o item pode atingir nas próximas duas horas com base nos dados da última hora e polinômio cúbico (terceiro grau)
+    forecast(/host/key,#2,-20m) #estima o valor do item 20 minutos atrás com base nos dois últimos valores (isso pode ser mais preciso do que usar last(), especialmente se o item for atualizado raramente, por exemplo, uma vez por hora)</target>
+      </trans-unit>
+      <trans-unit id="9b065620" xml:space="preserve">
+        <source>
+##### timeleft(/host/key,(sec|#num)&lt;:time shift&gt;,threshold,&lt;fit&gt;) {#timeleft}
+
+The time in seconds needed for an item to reach the specified threshold.&lt;br&gt;
+Supported value types: *Float*, *Integer*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters);&lt;br&gt;
+-   **threshold** - the value to reach ([unit suffixes](/manual/appendix/suffixes) can be used);
+-   **fit** (optional; must be double-quoted) - see [forecast()](#forecast).
+
+Comments:
+
+-   If the value to return is larger than 1.7976931348623158E+308, the return value is cropped to 1.7976931348623158E+308;
+-   Returns 1.7976931348623158E+308 if the threshold cannot be reached;
+-   Becomes unsupported only if misused in the expression (wrong item type, invalid parameters), otherwise returns -1 in case of errors;
+-   See also additional information on [predictive trigger functions](/manual/config/triggers/prediction).
+
+Examples:
+
+    timeleft(/host/key,#10,0) #the time until the item value reaches zero based on the last 10 values
+    timeleft(/host/key,1h,100) #the time until the item value reaches 100 based on the last hour data
+    timeleft(/host/key,1h:now-1d,100) #the time until the item value reaches 100 based on one hour one day ago
+    timeleft(/host/key,1h,200,"polynomial2") #the time until the item value reaches 200 based on the last hour data and assumption that the item behaves like a quadratic (second degree) polynomial</source>
+        <target>##### timeleft(/host/key,(sec|#num)&lt;:time shift&gt;,threshold,&lt;fit&gt;) {#timeleft}
+
+O tempo em segundos necessário para que um item atinja o limite especificado.&lt;br&gt;
+Tipos de valor suportados: *Float*, *Integer*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters);&lt;br&gt;
+-   **threshold** - o valor a ser atingido ([sufixos de unidade](/manual/appendix/suffixes) podem ser usados);
+-   **fit** (opcional; deve ser colocado entre aspas duplas) - veja [forecast()](#forecast).
+
+Comentários:
+
+-   Se o valor a ser retornado for maior que 1.7976931348623158E+308, o valor de retorno é limitado a 1.7976931348623158E+308;
+-   Retorna 1.7976931348623158E+308 se o limite não puder ser atingido;
+-   Torna-se não suportado apenas se for usado incorretamente na expressão (tipo de item errado, parâmetros inválidos), caso contrário retorna -1 em caso de erros;
+-   Veja também informações adicionais sobre [funções de trigger preditivas](/manual/config/triggers/prediction).
+
+Exemplos:
+
+    timeleft(/host/key,#10,0) #o tempo até que o valor do item atinja zero com base nos últimos 10 valores
+    timeleft(/host/key,1h,100) #o tempo até que o valor do item atinja 100 com base nos dados da última hora
+    timeleft(/host/key,1h:now-1d,100) #o tempo até que o valor do item atinja 100 com base em uma hora de um dia atrás
+    timeleft(/host/key,1h,200,"polynomial2") #o tempo até que o valor do item atinja 200 com base nos dados da última hora e na suposição de que o item se comporta como um polinômio quadrático (de segundo grau)</target>
+      </trans-unit>
+      <trans-unit id="9958c480" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

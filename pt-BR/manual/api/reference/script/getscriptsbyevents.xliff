@@ -1,0 +1,761 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/script/getscriptsbyevents.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># script.getscriptsbyevents</source>
+        <target># script.getscriptsbyevents</target>
+      </trans-unit>
+      <trans-unit id="cb7939c5" xml:space="preserve">
+        <source>### Description
+
+`object script.getscriptsbyevents(object parameters)`
+
+This method allows to retrieve all available scripts on the given event
+or specific script if script ID is provided. When manualinput is provided,
+it substitutes the {MANUALINPUT} macro with the specified value.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object script.getscriptsbyevents(object parameters)`
+
+Este método permite recuperar todos os scripts disponíveis no evento fornecido
+ou um script específico se o ID do script for fornecido. Quando manualinput é fornecido,
+ele substitui a macro {MANUALINPUT} pelo valor especificado.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões
+para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="9fca5465" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` The method accepts object or array of objects with the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|eventid|ID|ID of event to return scripts for.&lt;br&gt;Must be unique.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|scriptid|ID|ID of script to return.|
+|manualinput|string|Value of the user-provided {MANUALINPUT} macro value.|</source>
+        <target>### Parâmetros
+
+`(object/array)` O método aceita um objeto ou um array de objetos com os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|eventid|ID|ID do evento para retornar scripts.&lt;br&gt;Deve ser único.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|scriptid|ID|ID do script a ser retornado.|
+|manualinput|string|Valor fornecido pelo usuário para o macro {MANUALINPUT}.|</target>
+      </trans-unit>
+      <trans-unit id="cb6796f9" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object with event IDs as properties and arrays of
+available scripts as values. If script ID is provided, the associated value
+is an array containing the specific script.
+
+::: notetip
+The method will automatically expand macros in the `confirmation` text,
+`manualinput prompt` text and `url`.
+
+If the manualinput parameter is provided, the {MANUALINPUT} macro will be resolved to the specified value.
+:::</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto com os IDs dos eventos como propriedades e arrays de scripts disponíveis como valores. Se o ID do script for fornecido, o valor associado será um array contendo o script específico.
+
+::: notetip
+O método irá expandir automaticamente as macros no texto de `confirmation`, no texto de `manualinput prompt` e na `url`.
+
+Se o parâmetro manualinput for fornecido, a macro {MANUALINPUT} será resolvida para o valor especificado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="99e55c03" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="85e3003f" xml:space="preserve">
+        <source>#### Retrieve scripts by event IDs
+
+Retrieve all scripts available to events "632" and "614".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.getscriptsbyevents",
+    "params": [
+      {
+         "eventid":  "632"
+      },
+      {
+         "eventid":  "614"
+      }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "632": [
+            {
+                "scriptid": "3",
+                "name": "Detect operating system",
+                "command": "sudo /usr/bin/nmap -O {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "7",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "1",
+                "name": "Ping",
+                "command": "/bin/ping -c 3 {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "4",
+                "name": "Open Zabbix page",
+                "command": "",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "Are you sure you want to open page *UNKNOWN*?",
+                "type": "6",
+                "execute_on": "2",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "http://localhost/ui/zabbix.php?action=*UNKNOWN*",
+                "new_window": "1",
+                "manualinput": "1",
+                "manualinput_prompt": "Zabbix page to open:",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "dashboard.view,discovery.view",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "2",
+                "name": "Traceroute",
+                "command": "/usr/bin/traceroute {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            }
+        ],
+        "614": [
+            {
+                "scriptid": "3",
+                "name": "Detect operating system",
+                "command": "sudo /usr/bin/nmap -O {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "7",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "1",
+                "name": "Ping",
+                "command": "/bin/ping -c 3 {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "4",
+                "name": "Open Zabbix page",
+                "command": "",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "Are you sure you want to open page *UNKNOWN*?",
+                "type": "6",
+                "execute_on": "2",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "http://localhost/ui/zabbix.php?action=*UNKNOWN*",
+                "new_window": "1",
+                "manualinput": "1",
+                "manualinput_prompt": "Zabbix page to open:",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "dashboard.view,discovery.view",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "2",
+                "name": "Traceroute",
+                "command": "/usr/bin/traceroute {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            }
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Recuperar scripts por IDs de eventos
+
+Recupere todos os scripts disponíveis para os eventos "632" e "614".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.getscriptsbyevents",
+    "params": [
+      {
+         "eventid":  "632"
+      },
+      {
+         "eventid":  "614"
+      }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "632": [
+            {
+                "scriptid": "3",
+                "name": "Detect operating system",
+                "command": "sudo /usr/bin/nmap -O {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "7",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "1",
+                "name": "Ping",
+                "command": "/bin/ping -c 3 {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "4",
+                "name": "Open Zabbix page",
+                "command": "",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "Are you sure you want to open page *UNKNOWN*?",
+                "type": "6",
+                "execute_on": "2",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "http://localhost/ui/zabbix.php?action=*UNKNOWN*",
+                "new_window": "1",
+                "manualinput": "1",
+                "manualinput_prompt": "Zabbix page to open:",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "dashboard.view,discovery.view",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "2",
+                "name": "Traceroute",
+                "command": "/usr/bin/traceroute {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            }
+        ],
+        "614": [
+            {
+                "scriptid": "3",
+                "name": "Detect operating system",
+                "command": "sudo /usr/bin/nmap -O {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "7",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "1",
+                "name": "Ping",
+                "command": "/bin/ping -c 3 {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "4",
+                "name": "Open Zabbix page",
+                "command": "",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "Are you sure you want to open page *UNKNOWN*?",
+                "type": "6",
+                "execute_on": "2",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "http://localhost/ui/zabbix.php?action=*UNKNOWN*",
+                "new_window": "1",
+                "manualinput": "1",
+                "manualinput_prompt": "Zabbix page to open:",
+                "manualinput_validator_type": "1",
+                "manualinput_validator": "dashboard.view,discovery.view",
+                "manualinput_default_value": "",
+                "parameters": []
+            },
+            {
+                "scriptid": "2",
+                "name": "Traceroute",
+                "command": "/usr/bin/traceroute {HOST.CONN} 2&gt;&amp;1",
+                "host_access": "2",
+                "usrgrpid": "0",
+                "groupid": "0",
+                "description": "",
+                "confirmation": "",
+                "type": "0",
+                "execute_on": "1",
+                "timeout": "30s",
+                "scope": "4",
+                "port": "",
+                "authtype": "0",
+                "username": "",
+                "password": "",
+                "publickey": "",
+                "privatekey": "",
+                "menu_path": "",
+                "url": "",
+                "new_window": "1",
+                "manualinput": "0",
+                "manualinput_prompt": "",
+                "manualinput_validator_type": "0",
+                "manualinput_validator": "",
+                "manualinput_default_value": "",
+                "parameters": []
+            }
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="efde3e92" xml:space="preserve">
+        <source>#### Retrieve specific script with manualinput value.
+
+Retrieve script with ID "4" on event "632" with manualinput value "dashboard.view".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.getscriptsbyevents",
+    "params": [
+      {
+        "eventid":  "632",
+        "scriptid": "4",
+        "manualinput": "dashboard.view"
+      }
+  ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+      "632": [
+        {
+          "scriptid": "4",
+          "name": "Open Zabbix page",
+          "command": "",
+          "host_access": "2",
+          "usrgrpid": "0",
+          "groupid": "0",
+          "description": "",
+          "confirmation": "Are you sure you want to open page dashboard.view?",
+          "type": "6",
+          "execute_on": "2",
+          "timeout": "30s",
+          "scope": "4",
+          "port": "",
+          "authtype": "0",
+          "username": "",
+          "password": "",
+          "publickey": "",
+          "privatekey": "",
+          "menu_path": "",
+          "url": "http://localhost/ui/zabbix.php?action=dashboard.view",
+          "new_window": "1",
+          "manualinput": "1",
+          "manualinput_prompt": "Zabbix page to open:",
+          "manualinput_validator_type": "1",
+          "manualinput_validator": "dashboard.view,discovery.view",
+          "manualinput_default_value": "",
+          "parameters": []
+        }
+      ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Recuperar script específico com valor manualinput.
+
+Recuperar script com ID "4" no evento "632" com valor manualinput "dashboard.view".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.getscriptsbyevents",
+    "params": [
+      {
+        "eventid":  "632",
+        "scriptid": "4",
+        "manualinput": "dashboard.view"
+      }
+  ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+      "632": [
+        {
+          "scriptid": "4",
+          "name": "Open Zabbix page",
+          "command": "",
+          "host_access": "2",
+          "usrgrpid": "0",
+          "groupid": "0",
+          "description": "",
+          "confirmation": "Are you sure you want to open page dashboard.view?",
+          "type": "6",
+          "execute_on": "2",
+          "timeout": "30s",
+          "scope": "4",
+          "port": "",
+          "authtype": "0",
+          "username": "",
+          "password": "",
+          "publickey": "",
+          "privatekey": "",
+          "menu_path": "",
+          "url": "http://localhost/ui/zabbix.php?action=dashboard.view",
+          "new_window": "1",
+          "manualinput": "1",
+          "manualinput_prompt": "Zabbix page to open:",
+          "manualinput_validator_type": "1",
+          "manualinput_validator": "dashboard.view,discovery.view",
+          "manualinput_default_value": "",
+          "parameters": []
+        }
+      ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="d6be7880" xml:space="preserve">
+        <source>### Source
+
+CScript::getScriptsByEvents() in
+*ui/include/classes/api/services/CScript.php*.</source>
+        <target>### Fonte
+
+CScript::getScriptsByEvents() em
+*ui/include/classes/api/services/CScript.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

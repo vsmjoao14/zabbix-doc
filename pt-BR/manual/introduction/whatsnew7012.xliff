@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/whatsnew7012.md">
+    <body>
+      <trans-unit id="f7ba1792" xml:space="preserve">
+        <source># 17 What's new in Zabbix 7.0.12</source>
+        <target># 17 Novidades do Zabbix 7.0.12</target>
+      </trans-unit>
+      <trans-unit id="73b74a1f" xml:space="preserve">
+        <source>
+#### Preprocessing throughput internal item
+
+A new [``zabbix[preprocessing]``](/manual/config/items/itemtypes/internal#preprocessing) internal item has been added that returns a JSON containing statistics of the values received by the preprocessing manager:
+
+- *queued* - the number and size of queued values that require preprocessing (counter);
+- *direct* - the number and size of queued values that do not require preprocessing (counter);
+- *queue* - the count of values enqueued in the preprocessing queue (same as `zabbix[preprocessing_queue]`)</source>
+        <target>#### Item interno de taxa de transferência de pré-processamento
+
+Um novo [``zabbix[preprocessing]``](/manual/config/items/itemtypes/internal#preprocessing) item interno foi adicionado que retorna um JSON contendo estatísticas dos valores recebidos pelo gerenciador de pré-processamento:
+
+- *queued* - o número e o tamanho dos valores em fila que requerem pré-processamento (contador);
+- *direct* - o número e o tamanho dos valores em fila que não requerem pré-processamento (contador);
+- *queue* - a contagem de valores enfileirados na fila de pré-processamento (igual a `zabbix[preprocessing_queue]`)</target>
+      </trans-unit>
+      <trans-unit id="6d74ea5d" xml:space="preserve">
+        <source>#### Enhanced precision in net.dns.get query time
+
+The [``net.dns.get``](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#net.dns.get) item now reports the ``query_time`` attribute with microsecond precision, increasing from two to six decimal places. For more details on the return values, refer to the [Return values for net.dns.get](/manual/appendix/items/return_values_net_dns_get) page.</source>
+        <target>#### Precisão aprimorada no tempo de consulta do net.dns.get
+
+O item [``net.dns.get``](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#net.dns.get) agora relata o atributo ``query_time`` com precisão de microssegundos, aumentando de duas para seis casas decimais. Para mais detalhes sobre os valores de retorno, consulte a página [Valores de retorno para net.dns.get](/manual/appendix/items/return_values_net_dns_get).</target>
+      </trans-unit>
+      <trans-unit id="a4bce26f" xml:space="preserve">
+        <source>#### MSSQL plugin for Zabbix agent 2 updated
+
+In the [MSSQL plugin for Zabbix agent 2](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0), the item `mssql.last.backup.get` has been updated to exclude non-existing databases from the query.</source>
+        <target>#### Plugin MSSQL para o agent 2 do Zabbix atualizado
+
+No [plugin MSSQL para o agent 2 do Zabbix](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0), o item `mssql.last.backup.get` foi atualizado para excluir bancos de dados inexistentes da consulta.</target>
+      </trans-unit>
+      <trans-unit id="6218ee18" xml:space="preserve">
+        <source>#### `ListenPort` behavior in Zabbix agent 2 `/status` endpoint
+
+When passive checks are disabled in Zabbix agent 2 [configuration](/manual/appendix/config), the `ListenPort` parameter no longer has a value.</source>
+        <target>#### Comportamento de `ListenPort` no endpoint `/status` do Zabbix agent 2
+
+Quando as verificações passivas estão desabilitadas na [configuração](/manual/appendix/config) do Zabbix agent 2, o parâmetro `ListenPort` não possui mais um valor.</target>
+      </trans-unit>
+      <trans-unit id="34091eaa" xml:space="preserve">
+        <source>#### Templates
+
+For changes to existing templates and information on new templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.12).</source>
+        <target>#### Templates
+
+Para alterações em templates existentes e informações sobre novos templates, consulte [Alterações em templates](/manual/installation/template_changes#changes-in-7.0.12).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

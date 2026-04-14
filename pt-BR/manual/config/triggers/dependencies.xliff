@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/triggers/dependencies.md">
+    <body>
+      <trans-unit id="d5d0048d" xml:space="preserve">
+        <source># 3 Trigger dependencies</source>
+        <target># 3 Dependências de trigger</target>
+      </trans-unit>
+      <trans-unit id="26bda053" xml:space="preserve">
+        <source>### Overview
+
+Sometimes the availability of one host depends on another. A server that
+is behind a router will become unreachable if the router goes down.
+With triggers configured for both, you might get notifications about two
+hosts down - while only the router was the guilty party.
+
+This is where some dependency between hosts might be useful. With
+dependency set, notifications of the dependents could be withheld and
+only the notification on the root problem sent.
+
+While Zabbix does not support dependencies between hosts directly, they
+may be defined with another, more flexible method - trigger
+dependencies. A trigger may have one or more triggers it depends on.
+
+So in our simple example we open the server trigger configuration form
+and set that it depends on the respective trigger of the router. With
+such dependency, the server trigger will not change its state as long as the
+trigger it depends on is in the 'PROBLEM' state - and thus no dependent
+actions will be taken and no notifications sent.
+
+If both the server and the router are down, and a dependency between the "server down" trigger and the "router down" trigger is set, Zabbix will not execute actions for the dependent trigger.
+
+While the parent trigger is in the PROBLEM state, its dependents may report values that cannot be trusted.
+Therefore dependent triggers will not be re-evaluated until the parent trigger (the router in the example above):
+
+-   goes back from 'PROBLEM' to 'OK' state;
+-   changes its state from 'PROBLEM' to 'UNKNOWN';
+-   is closed manually, by correlation or with the help of [date and time](/manual/appendix/functions/time) and/or [nodata()](/manual/appendix/functions/history#nodata) functions;
+-   is resolved by a value of an item not involved in the dependent trigger;
+-   is disabled, has a disabled item or a disabled item host
+
+In all of the cases mentioned above, the dependent trigger (server) will be re-evaluated only when a new metric for it is received.
+This means that the dependent trigger may not be updated immediately.
+
+Also:
+
+-   Trigger dependency may be added from any host trigger to any other
+    host trigger, as long as it doesn't result in a circular
+    dependency.
+-   Trigger dependency may be added from one template to another. If some
+    trigger from template A depends on some trigger from template B,
+    template A may only be linked to a host (or another template)
+    together with template B, but template B may be linked to a host (or
+    another template) alone.
+-   Trigger dependency may be added from a template trigger to a host
+    trigger. In this case, linking such a template to a host will create
+    a host trigger that depends on the same trigger template that the trigger was
+    depending on. This allows to, for example, have a template where
+    some triggers depend on the router (host) triggers. All hosts linked to
+    this template will depend on that specific router.
+-   Trigger dependency may not be added from a host trigger to a template trigger.
+-   Trigger dependency may be added from a trigger prototype to another
+    trigger prototype (within the same low-level discovery rule) or a
+    real trigger. A trigger prototype may not depend on a trigger
+    prototype from a different LLD rule or on a trigger created from
+    trigger prototype. A host trigger prototype cannot depend on a trigger
+    from a template.</source>
+        <target>### Visão geral
+
+Às vezes, a disponibilidade de um host depende de outro. Um servidor que
+está atrás de um roteador ficará inacessível se o roteador cair.
+Com triggers configurados para ambos, você pode receber notificações sobre dois
+hosts inativos - enquanto apenas o roteador era o culpado.
+
+É aqui que alguma dependência entre hosts pode ser útil. Com
+a dependência definida, as notificações dos dependentes podem ser retidas e
+apenas a notificação do problema raiz enviada.
+
+Embora o Zabbix não suporte dependências entre hosts diretamente, elas
+podem ser definidas com outro método, mais flexível - dependências de trigger.
+Um trigger pode ter um ou mais triggers dos quais depende.
+
+Assim, em nosso exemplo simples, abrimos o formulário de configuração do trigger do servidor
+e definimos que ele depende do respectivo trigger do roteador. Com
+essa dependência, o trigger do servidor não mudará seu estado enquanto o
+trigger do qual depende estiver no estado 'PROBLEM' - e, assim, nenhuma ação dependente
+será tomada e nenhuma notificação será enviada.
+
+Se tanto o servidor quanto o roteador estiverem inativos, e uma dependência entre o trigger "servidor inativo" e o trigger "roteador inativo" for definida, o Zabbix não executará ações para o trigger dependente.
+
+Enquanto o trigger pai estiver no estado PROBLEM, seus dependentes podem relatar valores que não podem ser confiáveis.
+Portanto, os triggers dependentes não serão reavaliados até que o trigger pai (o roteador no exemplo acima):
+
+-   volte do estado 'PROBLEM' para 'OK';
+-   mude seu estado de 'PROBLEM' para 'UNKNOWN';
+-   seja fechado manualmente, por correlação ou com a ajuda das funções de [data e hora](/manual/appendix/functions/time) e/ou [nodata()](/manual/appendix/functions/history#nodata);
+-   seja resolvido por um valor de um item não envolvido no trigger dependente;
+-   seja desabilitado, tenha um item desabilitado ou um host de item desabilitado
+
+Em todos os casos mencionados acima, o trigger dependente (servidor) será reavaliado apenas quando uma nova métrica para ele for recebida.
+Isso significa que o trigger dependente pode não ser atualizado imediatamente.
+
+Além disso:
+
+-   A dependência de trigger pode ser adicionada de qualquer trigger de host para qualquer outro
+    trigger de host, desde que não resulte em uma dependência circular.
+-   A dependência de trigger pode ser adicionada de um template para outro. Se algum
+    trigger do template A depender de algum trigger do template B,
+    o template A só pode ser vinculado a um host (ou outro template)
+    junto com o template B, mas o template B pode ser vinculado a um host (ou
+    outro template) sozinho.
+-   A dependência de trigger pode ser adicionada de um trigger de template para um trigger de host.
+    Nesse caso, vincular esse template a um host criará
+    um trigger de host que depende do mesmo trigger de template do qual o trigger estava
+    dependendo. Isso permite, por exemplo, ter um template onde
+    alguns triggers dependem dos triggers do roteador (host). Todos os hosts vinculados a
+    esse template dependerão desse roteador específico.
+-   A dependência de trigger não pode ser adicionada de um trigger de host para um trigger de template.
+-   A dependência de trigger pode ser adicionada de um protótipo de trigger para outro
+    protótipo de trigger (dentro da mesma regra de descoberta de baixo nível) ou para um
+    trigger real. Um protótipo de trigger não pode depender de um protótipo de trigger de uma regra LLD diferente ou de um trigger criado a partir de um protótipo de trigger. Um protótipo de trigger de host não pode depender de um trigger
+    de um template.</target>
+      </trans-unit>
+      <trans-unit id="c4578b73" xml:space="preserve">
+        <source>### Configuration
+
+To define a dependency:
+
+1.  Open the *Dependencies* tab in the trigger [configuration form](/manual/config/triggers/trigger#configuration).
+2.  Click *Add* in the *Dependencies* section and select one or more triggers that the trigger will depend on.
+
+    ![](../../../../assets/en/manual/config/triggers/dependency.png){width="600"}
+
+3.  Click *Update*.
+
+Now the trigger has the indication of its dependency in the list.
+
+![](../../../../assets/en/manual/config/triggers/dependency_list.png)</source>
+        <target>### Configuração
+
+Para definir uma dependência:
+
+1.  Abra a aba *Dependências* no [formulário de configuração](/manual/config/triggers/trigger#configuration) do trigger.
+2.  Clique em *Adicionar* na seção *Dependências* e selecione um ou mais triggers dos quais o trigger irá depender.
+
+    ![](../../../../assets/en/manual/config/triggers/dependency.png){width="600"}
+
+3.  Clique em *Atualizar*.
+
+Agora o trigger tem a indicação de sua dependência na lista.
+
+![](../../../../assets/en/manual/config/triggers/dependency_list.png)</target>
+      </trans-unit>
+      <trans-unit id="4dc2ce6b" xml:space="preserve">
+        <source>##### Example of several dependencies
+
+For example, the Host is behind the Router2 and the Router2 is behind
+the Router1.
+
+    Zabbix - Router1 - Router2 - Host
+
+If the Router1 is down, then obviously the Host and the Router2 are also unreachable,
+yet receiving three notifications about the Host, the Router1 and
+the Router2 all being down is excessive.
+
+So in this case we define two dependencies:
+
+    the 'Host is down' trigger depends on the 'Router2 is down' trigger
+    the 'Router2 is down' trigger depends on the 'Router1 is down' trigger
+
+Before changing the status of the 'Host is down' trigger, Zabbix will
+check for the corresponding trigger dependencies. If such are found and one of those
+triggers is in the 'Problem' state, then the trigger status will not be
+changed, the actions will not be executed and no notifications will 
+be sent.
+
+Zabbix performs this check recursively. If the Router1 or the Router2 is
+unreachable, the Host trigger won't be updated.</source>
+        <target>##### Exemplo de várias dependências
+
+Por exemplo, o Host está atrás do Router2 e o Router2 está atrás
+do Router1.
+
+    Zabbix - Router1 - Router2 - Host
+
+Se o Router1 estiver inativo, então obviamente o Host e o Router2 também estarão inacessíveis,
+ainda assim, receber três notificações sobre o Host, o Router1 e
+o Router2 estarem todos inativos é excessivo.
+
+Portanto, neste caso, definimos duas dependências:
+
+    o trigger 'Host está inativo' depende do trigger 'Router2 está inativo'
+    o trigger 'Router2 está inativo' depende do trigger 'Router1 está inativo'
+
+Antes de alterar o status do trigger 'Host está inativo', o Zabbix irá
+verificar as dependências de trigger correspondentes. Se tais dependências forem encontradas e um desses
+triggers estiver no estado 'Problema', então o status do trigger não será
+alterado, as ações não serão executadas e nenhuma notificação será
+enviada.
+
+O Zabbix realiza essa verificação de forma recursiva. Se o Router1 ou o Router2 estiverem
+inacessíveis, o trigger do Host não será atualizado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

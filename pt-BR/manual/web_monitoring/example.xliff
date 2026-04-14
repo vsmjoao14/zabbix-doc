@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_monitoring/example.md">
+    <body>
+      <trans-unit id="f34132a6" xml:space="preserve">
+        <source># 2 Real-life scenario</source>
+        <target># 2 Cenário real</target>
+      </trans-unit>
+      <trans-unit id="d43d02d4" xml:space="preserve">
+        <source>#### Overview
+
+This section presents a step-by-step real-life example of how web monitoring can be used.
+
+Zabbix web monitoring will be used to monitor Zabbix frontend. The goal is to determine if it is available, provides the 
+right content, and how quickly it works. To achieve this, several steps are required, including checking the 
+availability of the first page, logging in with a username and password, verifying the login success, logging out, and 
+confirming the logout.</source>
+        <target>#### Visão geral
+
+Esta seção apresenta um exemplo passo a passo da vida real de como o monitoramento web pode ser usado.
+
+O monitoramento web do Zabbix será usado para monitorar o frontend do Zabbix. O objetivo é determinar se ele está disponível, fornece o conteúdo correto e quão rapidamente ele funciona. Para isso, são necessárias várias etapas, incluindo verificar a disponibilidade da primeira página, fazer login com um nome de usuário e senha, verificar o sucesso do login, fazer logout e confirmar o logout.</target>
+      </trans-unit>
+      <trans-unit id="51af514b" xml:space="preserve">
+        <source>#### Scenario</source>
+        <target>#### Cenário</target>
+      </trans-unit>
+      <trans-unit id="6b72dd59" xml:space="preserve">
+        <source>##### Add a new web scenario
+
+Go to *Data collection → Hosts*, pick a host and click on *Web* in the row of that host. 
+Then click on *Create web scenario*. 
+
+![](../../../assets/en/manual/web_monitoring/new_scenario.png){width="600"}
+
+
+In the new scenario form, fill out the following fields:
+
+- **Name** - Frontend check
+- **Update interval** - 1m
+- **Attempts** - 1
+- **Agent** - Zabbix
+
+In the *Variables* section, add two variables: *{password}* and *{user}*. 
+Enter your existing Zabbix user credentials as values. 
+
+For safety reasons, it is recommended to create a separate user with minimal permissions to use for monitoring purposes.
+
+Optionally, switch to the *Tags* tab and add web scenario tags.
+
+:::notetip
+Once fully configured, this web scenario will automatically add a Zabbix trapper item to the host. 
+You can use web scenario tags to quickly identify related items and triggers or search through collected data. 
+For example, suitable tags for this tutorial are `component: web-scenario` and/or `target: frontend`. 
+::: </source>
+        <target>##### Adicionar um novo cenário web
+
+Vá para *Coleta de dados → Hosts*, escolha um host e clique em *Web* na linha desse host.
+Em seguida, clique em *Criar cenário web*.
+
+![](../../../assets/en/manual/web_monitoring/new_scenario.png){width="600"}
+
+
+No formulário do novo cenário, preencha os seguintes campos:
+
+- **Nome** - Verificação do frontend
+- **Intervalo de atualização** - 1m
+- **Tentativas** - 1
+- **Agent** - Zabbix
+
+Na seção *Variáveis*, adicione duas variáveis: *{password}* e *{user}*.
+Insira as credenciais do seu usuário Zabbix existente como valores.
+
+Por motivos de segurança, recomenda-se criar um usuário separado com permissões mínimas para usar para fins de monitoramento.
+
+Opcionalmente, alterne para a guia *Tags* e adicione tags ao cenário web.
+
+:::notetip
+Uma vez totalmente configurado, este cenário web adicionará automaticamente um item Zabbix trapper ao host.
+Você pode usar as tags do cenário web para identificar rapidamente itens e triggers relacionados ou pesquisar nos dados coletados.
+Por exemplo, tags adequadas para este tutorial são `component: web-scenario` e/ou `target: frontend`.
+:::</target>
+      </trans-unit>
+      <trans-unit id="475cbb1a" xml:space="preserve">
+        <source>##### Configure web scenario steps
+
+Switch to the *Steps* tab and define steps for the scenario. Click on *Add* button to add an individual step. </source>
+        <target>##### Configurar etapas do cenário web
+
+Alterne para a guia *Etapas* e defina as etapas para o cenário. Clique no botão *Adicionar* para adicionar uma etapa individual.</target>
+      </trans-unit>
+      <trans-unit id="d4aa4f48" xml:space="preserve">
+        <source>###### Common fields
+
+For each step described below, fill out the following fields in addition to the step-specific fields:
+
+- **URL** - the URL of Zabbix frontend
+- **Timeout** - 15s 
+- **Required status codes** - 200
+ </source>
+        <target>###### Campos comuns
+
+Para cada etapa descrita abaixo, preencha os seguintes campos além dos campos específicos da etapa:
+
+- **URL** - a URL do frontend do Zabbix
+- **Timeout** - 15s 
+- **Required status codes** - 200</target>
+      </trans-unit>
+      <trans-unit id="c26001e1" xml:space="preserve">
+        <source>###### Web scenario step 1
+
+Check that the first page responds correctly, returns HTTP response code 200 and contains the text "Zabbix SIA".
+
+- In the **Name** field, enter *First page*.
+- In the **Required string** field, enter *Zabbix SIA*. 
+- Fill out the [common fields](#common-fields). 
+
+When done configuring the step, press the *Add* button.
+
+![](../../../assets/en/manual/web_monitoring/scen_step1.png){width="600"}</source>
+        <target>###### Etapa 1 do cenário web
+
+Verifique se a primeira página responde corretamente, retorna o código de resposta HTTP 200 e contém o texto "Zabbix SIA".
+
+- No campo **Nome**, insira *Primeira página*.
+- No campo **String obrigatória**, insira *Zabbix SIA*. 
+- Preencha os [campos comuns](#common-fields). 
+
+Quando terminar de configurar a etapa, pressione o botão *Adicionar*.
+
+![](../../../assets/en/manual/web_monitoring/scen_step1.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="f896c160" xml:space="preserve">
+        <source>###### Web scenario step 2
+
+Log in to the Zabbix frontend using the macros (variables) defined at the scenario level - *{user}* and *{password}*. 
+
+- In the **Name** field, enter *Login*.
+- In the **Post fields** section, add three post fields: 
+    - *name* with value *{user}*
+    -  *password* with value *{password}*
+    -  *enter* with value *Sign in*
+- In the **Variables** section, add a new variable *{csrf_token}* with value *regex:([0-9a-z]{64})*. 
+This variable will catch the value of the assigned CSRF token to reuse in [step 4](#web-scenario-step-4).
+- Fill out the [common fields](#common-fields).
+
+![](../../../assets/en/manual/web_monitoring/scen_step2.png){width="600"}
+
+::: noteimportant
+Note that Zabbix frontend uses JavaScript redirect when logging in, so login must occur first, and logged-in features can
+be checked only in further steps. Additionally, the login step must use the full URL to **index.php** file.
+:::</source>
+        <target>###### Etapa 2 do cenário web
+
+Faça login no frontend do Zabbix usando as macros (variáveis) definidas no nível do cenário - *{user}* e *{password}*.
+
+- No campo **Nome**, insira *Login*.
+- Na seção **Campos de envio**, adicione três campos de envio:
+    - *name* com valor *{user}*
+    - *password* com valor *{password}*
+    - *enter* com valor *Sign in*
+- Na seção **Variáveis**, adicione uma nova variável *{csrf_token}* com valor *regex:([0-9a-z]{64})*.
+Esta variável irá capturar o valor do token CSRF atribuído para reutilizar na [etapa 4](#web-scenario-step-4).
+- Preencha os [campos comuns](#common-fields).
+
+![](../../../assets/pt/manual/web_monitoring/scen_step2.png){width="600"}
+
+::: noteimportant
+Observe que o frontend do Zabbix usa redirecionamento JavaScript ao fazer login, portanto, o login deve ocorrer primeiro e os recursos de usuário autenticado só podem ser verificados nas etapas seguintes. Além disso, a etapa de login deve usar a URL completa para o arquivo **index.php**.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1a116229" xml:space="preserve">
+        <source>###### Web scenario step 3
+
+After logging in, verify success by checking for a string visible only when logged in - for example, *Administration*.
+
+- In the **Name** field, enter *Login check*.
+- In the **Required string** field, enter *Administration*. 
+- Fill out the [common fields](#common-fields).
+
+![](../../../assets/en/manual/web_monitoring/scen_step3.png){width="600"}</source>
+        <target>###### Etapa 3 do cenário web
+
+Após o login, verifique o sucesso procurando por uma string visível apenas quando estiver logado - por exemplo, *Administração*.
+
+- No campo **Nome**, insira *Verificação de login*.
+- No campo **String obrigatória**, insira *Administração*. 
+- Preencha os [campos comuns](#common-fields).
+
+![](../../../assets/en/manual/web_monitoring/scen_step3.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="834e4858" xml:space="preserve">
+        <source>###### Web scenario step 4
+
+Once the frontend's accessibility and login have been verified, add a logout step - otherwise the Zabbix database will 
+become cluttered with many open session records.
+
+- In the **Name** field, enter *Logout*.
+- In the **Post fields** section, add two post fields: 
+    - *reconnect* with value *1* 
+    - *\_csrf_token* with value *{csrf_token}*.
+- Fill out the [common fields](#common-fields).
+
+This step uses the variable {csrf_token} obtained in [step 2](#web-scenario-step-2)
+
+![](../../../assets/en/manual/web_monitoring/scen_step4.png){width="600"}</source>
+        <target>###### Etapa 4 do cenário web
+
+Depois que a acessibilidade do frontend e o login forem verificados, adicione uma etapa de logout - caso contrário, o banco de dados do Zabbix ficará sobrecarregado com muitos registros de sessões abertas.
+
+- No campo **Nome**, insira *Logout*.
+- Na seção **Campos de postagem**, adicione dois campos de postagem: 
+    - *reconnect* com valor *1* 
+    - *\_csrf_token* com valor *{csrf_token}*.
+- Preencha os [campos comuns](#common-fields).
+
+Esta etapa usa a variável {csrf_token} obtida na [etapa 2](#web-scenario-step-2)
+
+![](../../../assets/en/manual/web_monitoring/scen_step4.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="cff4750f" xml:space="preserve">
+        <source>###### Web scenario step 5
+
+To confirm the logout, check for the **Username** string.
+
+- In the **Name** field, enter *Logout check*.
+- In the **Required string** field, enter *Username*. 
+- Fill out the [common fields](#common-fields). 
+
+![](../../../assets/en/manual/web_monitoring/scen_step5.png){width="600"}</source>
+        <target>###### Etapa 5 do cenário web
+
+Para confirmar o logout, verifique a string **Username**.
+
+- No campo **Nome**, insira *Logout check*.
+- No campo **String obrigatória**, insira *Username*. 
+- Preencha os [campos comuns](#common-fields). 
+
+![](../../../assets/en/manual/web_monitoring/scen_step5.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="8ef2e8b2" xml:space="preserve">
+        <source>###### Full configuration of steps
+
+A complete configuration of web scenario steps should look like this:
+
+![](../../../assets/en/manual/web_monitoring/scenario_steps.png){width="600"}</source>
+        <target>###### Configuração completa dos passos
+
+Uma configuração completa dos passos do cenário web deve ser semelhante a esta:
+
+![](../../../assets/pt/manual/web_monitoring/scenario_steps.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="3e213338" xml:space="preserve">
+        <source>##### Check the results
+
+Save the finished web monitoring scenario.
+
+The scenario will be added to the host. To view web scenario information go to *Monitoring → Hosts*, locate the host in 
+the list and click on the Web hyperlink in the last column.
+
+![](../../../assets/en/manual/web_interface/web_monitoring.png){width="600"}
+
+Click on the scenario name to see more detailed statistics:
+
+![](../../../assets/en/manual/web_monitoring/scenario_details2.png){width="600"}</source>
+        <target>##### Verifique os resultados
+
+Salve o cenário de monitoramento web finalizado.
+
+O cenário será adicionado ao host. Para visualizar as informações do cenário web, vá para *Monitoramento → Hosts*, localize o host na lista e clique no hiperlink Web na última coluna.
+
+![](../../../assets/en/manual/web_interface/web_monitoring.png){width="600"}
+
+Clique no nome do cenário para ver estatísticas mais detalhadas:
+
+![](../../../assets/en/manual/web_monitoring/scenario_details2.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

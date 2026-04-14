@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/httptest/update.md">
+    <body>
+      <trans-unit id="c289fd9d" xml:space="preserve">
+        <source># httptest.update</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b09ad465" xml:space="preserve">
+        <source>### Description
+
+`object httptest.update(object/array webScenarios)`
+
+This method allows to update existing web scenarios.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="83b60d28" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Web scenario properties to be updated.
+
+The `httptestid` property must be defined for each web scenario, all
+other properties are optional. Only the passed properties will be
+updated, all others will remain unchanged.
+
+Additionally to the [standard web scenario
+properties](object#web-scenario), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|steps|array|[Scenario steps](/manual/api/reference/httptest/object#scenario-step) to replace existing steps.|
+|tags|array|[Web scenario tags](/manual/api/reference/httptest/object#web-scenario-tag).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="02282fdb" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated web
+scenarios under the `httptestid` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4c3bf00e" xml:space="preserve">
+        <source>#### Enabling a web scenario
+
+Enable a web scenario, that is, set its status to "0".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "httptest.update",
+    "params": {
+        "httptestid": "5",
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "httptestids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e8ca015f" xml:space="preserve">
+        <source>### See also
+
+-   [Scenario step](object#scenario-step)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="628fc1ff" xml:space="preserve">
+        <source>### Source
+
+CHttpTest::update() in *ui/include/classes/api/services/CHttpTest.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/httptest/update.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

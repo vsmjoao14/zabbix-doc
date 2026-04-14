@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/snmp/dynamicindex.md">
+    <body>
+      <trans-unit id="c5a81a82" xml:space="preserve">
+        <source># 1 Dynamic indexes</source>
+        <target># 1 Índices dinâmicos</target>
+      </trans-unit>
+      <trans-unit id="e95b21bb" xml:space="preserve">
+        <source>#### Overview
+
+While you may find the required index number (for example, of a network interface) among the SNMP OIDs, sometimes you may not completely rely on the index number always staying the same.
+
+Index numbers may be dynamic - they may change over time and your item may stop working as a consequence.
+
+To avoid this scenario, it is possible to define an OID which takes into account the possibility of an index number changing.
+
+For example, if you need to retrieve the index value to append to **ifInOctets** that corresponds to the **GigabitEthernet0/1** interface on a Cisco device, use the following OID:
+
+```default
+ifInOctets["index","ifDescr","GigabitEthernet0/1"]
+```</source>
+        <target>#### Visão geral
+
+Embora você possa encontrar o número de índice necessário (por exemplo, de uma interface de rede) entre os OIDs SNMP, às vezes não é possível confiar totalmente que o número de índice permanecerá sempre o mesmo.
+
+Os números de índice podem ser dinâmicos — eles podem mudar ao longo do tempo e, como consequência, seu item pode parar de funcionar.
+
+Para evitar esse cenário, é possível definir um OID que leve em consideração a possibilidade de um número de índice mudar.
+
+Por exemplo, se você precisar recuperar o valor do índice para anexar a **ifInOctets** que corresponde à interface **GigabitEthernet0/1** em um dispositivo Cisco, use o seguinte OID:
+
+```default
+ifInOctets["index","ifDescr","GigabitEthernet0/1"]
+```</target>
+      </trans-unit>
+      <trans-unit id="6a6d7709" xml:space="preserve">
+        <source>##### The syntax
+
+A special syntax for OID is used:
+
+**&lt;OID of data&gt;\["index","&lt;base OID of index&gt;","&lt;string to search for&gt;"\]**
+
+|Parameter|Description|
+|--|--------|
+|OID of data|Main OID to use for data retrieval on the item.|
+|index|Method of processing. Currently one method is supported:&lt;br&gt;**index** – search for index and append it to the data OID|
+|base OID of index|This OID will be looked up to get the index value corresponding to the string.|
+|string to search for|The string to use for an exact match with a value when doing lookup. Case sensitive.|</source>
+        <target>##### A sintaxe
+
+É usada uma sintaxe especial para OID:
+
+**&lt;OID dos dados&gt;\["index","&lt;OID base do índice&gt;","&lt;string a ser pesquisada&gt;"\]**
+
+|Parâmetro|Descrição|
+|--|--------|
+|OID dos dados|OID principal a ser usada para recuperação de dados no item.|
+|index|Método de processamento. Atualmente, há suporte para um método:&lt;br&gt;**index** – pesquisar o índice e anexá-lo ao OID dos dados|
+|OID base do índice|Este OID será consultado para obter o valor do índice correspondente à string.|
+|string a ser pesquisada|A string a ser usada para uma correspondência exata com um valor durante a consulta. Diferencia maiúsculas de minúsculas.|</target>
+      </trans-unit>
+      <trans-unit id="3da26466" xml:space="preserve">
+        <source>#### Example
+
+Getting memory usage of *apache* process.
+
+If using this OID syntax:
+
+```default
+HOST-RESOURCES-MIB::hrSWRunPerfMem["index","HOST-RESOURCES-MIB::hrSWRunPath", "/usr/sbin/apache2"]
+```
+
+the index number will be looked up here:
+
+```default
+...
+HOST-RESOURCES-MIB::hrSWRunPath.5376 = STRING: "/sbin/getty"
+HOST-RESOURCES-MIB::hrSWRunPath.5377 = STRING: "/sbin/getty"
+HOST-RESOURCES-MIB::hrSWRunPath.5388 = STRING: "/usr/sbin/apache2"
+HOST-RESOURCES-MIB::hrSWRunPath.5389 = STRING: "/sbin/sshd"
+...
+```
+
+Now we have the index, 5388.
+The index will be appended to the data OID in order to receive the value we are interested in:
+
+```default
+HOST-RESOURCES-MIB::hrSWRunPerfMem.5388 = INTEGER: 31468 KBytes
+```</source>
+        <target>#### Exemplo
+
+Obtendo o uso de memória do processo *apache*.
+
+Se estiver usando esta sintaxe de OID:
+
+```default
+HOST-RESOURCES-MIB::hrSWRunPerfMem["index","HOST-RESOURCES-MIB::hrSWRunPath", "/usr/sbin/apache2"]
+```
+
+o número do índice será procurado aqui:
+
+```default
+...
+HOST-RESOURCES-MIB::hrSWRunPath.5376 = STRING: "/sbin/getty"
+HOST-RESOURCES-MIB::hrSWRunPath.5377 = STRING: "/sbin/getty"
+HOST-RESOURCES-MIB::hrSWRunPath.5388 = STRING: "/usr/sbin/apache2"
+HOST-RESOURCES-MIB::hrSWRunPath.5389 = STRING: "/sbin/sshd"
+...
+```
+
+Agora temos o índice, 5388.
+O índice será anexado ao OID de dados para receber o valor no qual estamos interessados:
+
+```default
+HOST-RESOURCES-MIB::hrSWRunPerfMem.5388 = INTEGER: 31468 KBytes
+```</target>
+      </trans-unit>
+      <trans-unit id="beab1c6d" xml:space="preserve">
+        <source>#### Index lookup caching
+
+When a dynamic index item is requested, Zabbix retrieves and caches whole SNMP table under base OID for index, even if a match would be found sooner.
+This is done in case another item would refer to the same base OID later - Zabbix would look up index in the cache, instead of querying the monitored host again.
+Note that each poller process uses separate cache.
+
+In all subsequent value retrieval operations only the found index is verified.
+If it has not changed, value is requested.
+If it has changed, cache is rebuilt - each poller that encounters a changed index walks the index SNMP table again.</source>
+        <target>#### Cache de pesquisa de índice
+
+Quando um item de índice dinâmico é solicitado, o Zabbix recupera e armazena em cache toda a tabela SNMP sob o OID base do índice, mesmo que uma correspondência pudesse ser encontrada antes.  
+Isso é feito caso outro item venha a se referir ao mesmo OID base posteriormente — o Zabbix pesquisará o índice no cache, em vez de consultar o host monitorado novamente.  
+Observe que cada processo poller usa um cache separado.
+
+Em todas as operações subsequentes de recuperação de valor, apenas o índice encontrado é verificado.  
+Se ele não tiver mudado, o valor será solicitado.  
+Se ele tiver mudado, o cache será reconstruído — cada poller que encontrar um índice alterado percorrerá novamente a tabela SNMP de índice.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

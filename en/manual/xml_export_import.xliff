@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/xml_export_import.md">
+    <body>
+      <trans-unit id="566c4be6" xml:space="preserve">
+        <source># 14 Configuration export/import</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="265e7dfe" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix export/import functionality makes it possible to exchange various
+configuration entities between one Zabbix system and another.
+
+Typical use cases for this functionality:
+
+-   share templates or network maps - Zabbix users may share their
+    configuration parameters
+-   upload a template to [Zabbix Community templates](https://github.com/zabbix/community-templates). Then others can
+    download the template and import the file into Zabbix.
+-   integrate with third-party tools - universal YAML, XML and JSON
+    formats make integration and data import/export possible with third-party
+    tools and applications</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="19950447" xml:space="preserve">
+        <source>##### What can be exported/imported
+
+Objects that can be exported/imported are:
+
+-   [Host groups](/manual/xml_export_import/hostgroups) (*through Zabbix API only*)
+-   [Template groups](/manual/xml_export_import/templategroups) (*through Zabbix API only*) 
+-   [Templates](/manual/xml_export_import/templates)
+-   [Hosts](/manual/xml_export_import/hosts)
+-   [Network maps](/manual/xml_export_import/maps)
+-   [Media types](/manual/xml_export_import/media)
+-   Images</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="44b0f5b3" xml:space="preserve">
+        <source>##### Export format
+
+Data can be exported using the Zabbix web frontend or [Zabbix
+API](/manual/api/reference/configuration). Supported export formats are
+YAML, XML and JSON.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b87bd84d" xml:space="preserve">
+        <source>#### Details about export
+
+-   All supported elements are exported in one file.
+-   Host and template entities (items, triggers, graphs, discovery
+    rules) that are inherited from linked templates are not exported.
+    Any changes made to those entities on a host level (such as changed
+    item interval, modified regular expression or added prototypes to
+    the low-level discovery rule) will be lost when exporting; when
+    importing, all entities from linked templates are re-created as on
+    the original linked template.
+-   Entities created by low-level discovery and any entities depending
+    on them are not exported. For example, a trigger created for an
+    LLD-rule generated item will not be exported.
+-   When the exported host/template contains entities supporting timeouts, the timeout values will be exported if these entities have their own timeouts configured.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6ea18fa7" xml:space="preserve">
+        <source>#### Details about import
+
+-   Import stops at the first error.
+-   When updating existing images during image import, "imagetype" field
+    is ignored, i.e., it is impossible to change image type via import.
+-   When importing hosts/templates using the "Delete missing" option,
+    host/template macros not present in the import file will be deleted from  
+    the host/template after the import.
+-   Empty tags for items, triggers, graphs,
+    discoveryRules, itemPrototypes, triggerPrototypes, graphPrototypes
+    are meaningless, i.e., it's the same as if it was missing.
+-   If entities of the imported host/template have their own timeouts configured, they will be applied; otherwise, proxy/global timeouts will be applied.
+-   Import supports YAML, XML and JSON, the import file must have a
+    correct file extension: .yaml and .yml for YAML, .xml for XML and
+    .json for JSON. See [compatibility information](/manual/appendix/compatibility)
+    about supported XML versions.
+-   Import supports configuration files only in UTF-8 encoding (with or without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark));
+    other encodings (UTF16LE, UTF16BE, UTF32LE, UTF32BE, etc.) will result in an import conversion error.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="790544d4" xml:space="preserve">
+        <source>#### YAML base format
+
+The YAML export format contains the following nodes:
+
+-   Root node for Zabbix YAML export
+-   Export version
+
+```yaml
+zabbix_export:
+  version: '7.0'
+```
+
+Other nodes are dependent on exported objects.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8c839240" xml:space="preserve">
+        <source>#### XML format
+
+The XML export format contains the following tags:
+
+-   Default header for XML documents
+-   Root tag for Zabbix XML export
+-   Export version
+
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;zabbix_export&gt;
+    &lt;version&gt;7.0&lt;/version&gt;
+&lt;/zabbix_export&gt;
+```
+
+Other tags are dependent on exported objects.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="239421b8" xml:space="preserve">
+        <source>#### JSON format
+
+The JSON export format contains the following objects:
+
+-   Root object for Zabbix JSON export
+-   Export version
+
+```json
+{
+    "zabbix_export": {
+        "version": "7.0"
+    }
+}
+```
+
+Other objects are dependent on exported objects.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

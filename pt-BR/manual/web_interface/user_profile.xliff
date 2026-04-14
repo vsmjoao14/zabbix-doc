@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/user_profile.md">
+    <body>
+      <trans-unit id="bba949fc" xml:space="preserve">
+        <source># 3 User settings</source>
+        <target># 3 Configurações do usuário</target>
+      </trans-unit>
+      <trans-unit id="2f38d1c3" xml:space="preserve">
+        <source>#### Overview
+
+Depending on user role permissions, the *User settings* section may contain the following pages:
+
+-   *Profile* or *User profile* - for customizing certain Zabbix frontend features.
+-   *API tokens* - for managing API tokens assigned to the current user.
+
+The list of available pages appears upon clicking the ![](../../../assets/en/manual/web_interface/user_profile.png) user icon near the bottom of the Zabbix menu (not available for the *guest* user).
+It is also possible to switch between pages by using the title dropdown in the top left corner.
+
+|   |   |
+|---|---|
+|![](../../../assets/en/manual/web_interface/user_settings_menu.png){width="300"}|![](../../../assets/en/manual/web_interface/user_settings_selector.png){width="300"}|
+|Third-level menu.|Title dropdown.|</source>
+        <target>#### Visão geral
+
+Dependendo das permissões do papel do usuário, a seção *Configurações do usuário* pode conter as seguintes páginas:
+
+-   *Perfil* ou *Perfil do usuário* - para personalizar certos recursos do frontend do Zabbix.
+-   *Tokens de API* - para gerenciar tokens de API atribuídos ao usuário atual.
+
+A lista de páginas disponíveis aparece ao clicar no ícone de usuário ![](../../../assets/en/manual/web_interface/user_profile.png) próximo à parte inferior do menu do Zabbix (não disponível para o usuário *guest*).
+Também é possível alternar entre as páginas usando o menu suspenso de título no canto superior esquerdo.
+
+|   |   |
+|---|---|
+|![](../../../assets/en/manual/web_interface/user_settings_menu.png){width="300"}|![](../../../assets/en/manual/web_interface/user_settings_selector.png){width="300"}|
+|Menu de terceiro nível.|Menu suspenso de título.|</target>
+      </trans-unit>
+      <trans-unit id="8fcf9738" xml:space="preserve">
+        <source>#### User profile
+
+The *User profile* section provides options to set a custom interface language, color theme, number of rows displayed in the lists, etc.
+The changes made here will be applied to the current user only.
+
+The *User* tab allows you to set various user preferences.
+
+![profile.png](../../../assets/en/manual/web_interface/profile.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Password*|Click on the *Change password* button to open three fields: *Old password*, *New password*, *New password (once again)*.&lt;br&gt;On a successful password change, the user will be logged out of all active sessions.&lt;br&gt;Note that the password can only be changed for users using Zabbix [internal authentication](/manual/web_interface/frontend_sections/users/authentication#default-authentication).|
+|*Language*|Select the interface language of your choice or select **System default** to use default system settings.&lt;br&gt;Selecting *English (en_US)* will also enable the US time/date format in the frontend.&lt;br&gt;For more information, see [Installation of additional frontend languages](/manual/appendix/install/locales).|
+|*Time zone*|Select the time zone to override the global [time zone](/manual/web_interface/time_zone#overview) on the user level or select **System default** to use global time zone settings.|
+|*Theme*|Select a color theme specifically for your profile:&lt;br&gt;**System default** - use default system settings;&lt;br&gt;**Blue** - standard blue theme;&lt;br&gt;**Dark** - alternative dark theme;&lt;br&gt;**High-contrast light** - light theme with high contrast;&lt;br&gt;**High-contrast dark** - dark theme with high contrast.|
+|*Auto-login*|Mark this checkbox to make Zabbix remember you and log you in automatically for 30 days. &lt;br&gt;When logging in with [*Remember for 30 days*](/manual/quickstart/login#persistent-login) enabled:&lt;br&gt;- Auto-logout timer is reset (session persists until the 30-day period ends).&lt;br&gt;- Auto-login is enabled on subsequent visits within 30 days. &lt;br&gt;When logging in without *Remember for 30 days*:&lt;br&gt;- Auto-login parameter is cleared.&lt;br&gt;- Auto-logout follows the configured timeout as usual.&lt;br&gt;Browser cookies are used for this.|
+|*Auto-logout*|With this checkbox marked, you will be logged out automatically after the set amount of seconds (minimum 90 seconds, maximum 1 day).&lt;br&gt;Note, that if logging in with [*Remember for 30 days*](/manual/quickstart/login#persistent-login) enabled, the auto-logout timer is overridden, keeping your session active for the full period.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, for example: 90s, 5m, 2h, 1d.&lt;br&gt;Note that this option will not work in the following cases:&lt;br&gt;\* When the [*Monitoring*](/manual/web_interface/frontend_sections/monitoring) menu pages perform background information refreshes. In case pages that are refreshing data in a specific time interval (dashboards, graphs, latest data, etc.) are left open, the session lifetime is extended, respectively disabling the auto-logout feature.&lt;br&gt;\* If logging in with the [*Remember me for 30 days*](/manual/installation/frontend#log-in) option checked.&lt;br&gt;\* When authentication is performed via an SSO Identity Provider (IdP), auto-logout ends only the Zabbix session. The SSO session with the IdP remains active, so the user may be able to log back in without entering a password.&lt;br&gt;*Auto-logout* can also accept "0", meaning that the auto-logout feature becomes disabled after profile settings update.|
+|*Refresh*|Set how often the information on the [*Monitoring*](/manual/web_interface/frontend_sections/monitoring) menu pages will be refreshed (minimum 0 seconds, maximum 1 hour).&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, for example: 30s, 90s, 1m, 1h.|
+|*Rows per page*|Set how many rows will be displayed per page in the lists. Fewer rows (and fewer records to display) result in faster loading times.|
+|*URL (after login)*|Set a specific URL to be displayed after login. Instead of the default *Dashboards*, it can be, for example, the URL of *Monitoring* &gt; *Triggers*.|
+
+The *Media* tab allows you to specify [media details](/manual/config/notifications/media#user_media) for the user, such as media types and addresses to use and when to use them to deliver notifications.
+
+![profile\_b.png](../../../assets/en/manual/web_interface/profile_b.png){width="600"}
+
+If the media type has been disabled:
+
+-   a yellow info icon is displayed after the name;
+-   "Disabled" is displayed in the *Status* column.
+
+::: noteclassic
+Only *Admin* and *Super admin* type [users](/manual/config/users_and_usergroups/permissions#user-types) can change their own media details.
+:::
+
+Note that for provisioned users:
+
+-    provisioned user media cannot be deleted; 
+-    provisioned user media can be disabled/enabled;
+-    such provisioned user media fields as *When active*, *Use if severity* and *Enabled* can be manually edited;
+-    additional user media can be added (for example, additional email addresses) for provisioned users manually;
+-    manually added user media can be deleted.
+
+The *Frontend notifications* tab allows you to set [global notifications](/manual/web_interface/user_profile/global_notifications).</source>
+        <target>#### Perfil do usuário
+
+A seção *Perfil do usuário* fornece opções para definir um idioma de interface personalizado, tema de cor, número de linhas exibidas nas listas, etc.
+As alterações feitas aqui serão aplicadas apenas ao usuário atual.
+
+A aba *Usuário* permite definir várias preferências do usuário.
+
+![profile.png](../../../assets/en/manual/web_interface/profile.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Senha*|Clique no botão *Alterar senha* para abrir três campos: *Senha antiga*, *Nova senha*, *Nova senha (novamente)*.&lt;br&gt;Ao alterar a senha com sucesso, o usuário será desconectado de todas as sessões ativas.&lt;br&gt;Observe que a senha só pode ser alterada para usuários que utilizam a [autenticação interna](/manual/web_interface/frontend_sections/users/authentication#default-authentication) do Zabbix.|
+|*Idioma*|Selecione o idioma da interface de sua preferência ou selecione **Padrão do sistema** para usar as configurações padrão do sistema.&lt;br&gt;Selecionar *English (en_US)* também ativará o formato de data/hora dos EUA no frontend.&lt;br&gt;Para mais informações, consulte [Instalação de idiomas adicionais para o frontend](/manual/appendix/install/locales).|
+|*Fuso horário*|Selecione o fuso horário para substituir o [fuso horário](/manual/web_interface/time_zone#overview) global no nível do usuário ou selecione **Padrão do sistema** para usar as configurações globais de fuso horário.|
+|*Tema*|Selecione um tema de cor especificamente para o seu perfil:&lt;br&gt;**Padrão do sistema** - usar as configurações padrão do sistema;&lt;br&gt;**Azul** - tema azul padrão;&lt;br&gt;**Escuro** - tema escuro alternativo;&lt;br&gt;**Alto contraste claro** - tema claro com alto contraste;&lt;br&gt;**Alto contraste escuro** - tema escuro com alto contraste.|
+|*Login automático*|Marque esta caixa para que o Zabbix se lembre de você e faça o login automaticamente por 30 dias.&lt;br&gt;Ao fazer login com [*Lembrar por 30 dias*](/manual/quickstart/login#persistent-login) ativado:&lt;br&gt;- O temporizador de logout automático é redefinido (a sessão persiste até o final do período de 30 dias).&lt;br&gt;- O login automático é ativado nas visitas subsequentes dentro de 30 dias.&lt;br&gt;Ao fazer login sem *Lembrar por 30 dias*:&lt;br&gt;- O parâmetro de login automático é limpo.&lt;br&gt;- O logout automático segue o tempo limite configurado normalmente.&lt;br&gt;Cookies do navegador são usados para isso.|
+|*Logout automático*|Com esta caixa marcada, você será desconectado automaticamente após a quantidade definida de segundos (mínimo de 90 segundos, máximo de 1 dia).&lt;br&gt;Observe que, se fizer login com [*Lembrar por 30 dias*](/manual/quickstart/login#persistent-login) ativado, o temporizador de logout automático é substituído, mantendo sua sessão ativa por todo o período.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo: 90s, 5m, 2h, 1d.&lt;br&gt;Observe que esta opção não funcionará nos seguintes casos:&lt;br&gt;\* Quando as páginas do menu [*Monitoramento*](/manual/web_interface/frontend_sections/monitoring) realizam atualizações de informações em segundo plano. Caso páginas que estejam atualizando dados em um intervalo de tempo específico (dashboards, gráficos, últimos dados, etc.) sejam deixadas abertas, o tempo de vida da sessão é estendido, desabilitando, respectivamente, o recurso de logout automático.&lt;br&gt;\* Se fizer login com a opção [*Lembrar por 30 dias*](/manual/installation/frontend#log-in) marcada.&lt;br&gt;\* Quando a autenticação é realizada via um Provedor de Identidade SSO (IdP), o logout automático encerra apenas a sessão do Zabbix. A sessão SSO com o IdP permanece ativa, portanto, o usuário pode conseguir fazer login novamente sem digitar uma senha.&lt;br&gt;*Logout automático* também pode aceitar "0", o que significa que o recurso de logout automático será desabilitado após a atualização das configurações do perfil.|
+|*Atualizar*|Defina com que frequência as informações nas páginas do menu [*Monitoramento*](/manual/web_interface/frontend_sections/monitoring) serão atualizadas (mínimo de 0 segundos, máximo de 1 hora).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo: 30s, 90s, 1m, 1h.|
+|*Linhas por página*|Defina quantas linhas serão exibidas por página nas listas. Menos linhas (e menos registros para exibir) resultam em tempos de carregamento mais rápidos.|
+|*URL (após login)*|Defina uma URL específica a ser exibida após o login. Em vez do *Dashboard* padrão, pode ser, por exemplo, a URL de *Monitoramento* &gt; *Triggers*.|
+
+A aba *Mídia* permite especificar [detalhes de mídia](/manual/config/notifications/media#user_media) para o usuário, como tipos de mídia e endereços a serem usados e quando usá-los para entregar notificações.
+
+![profile\_b.png](../../../assets/en/manual/web_interface/profile_b.png){width="600"}
+
+Se o tipo de mídia foi desabilitado:
+
+-   um ícone de informação amarelo é exibido após o nome;
+-   "Desabilitado" é exibido na coluna *Status*.
+
+::: noteclassic
+Apenas usuários do tipo *Admin* e *Super admin* [usuários](/manual/config/users_and_usergroups/permissions#user-types) podem alterar seus próprios detalhes de mídia.
+:::
+
+Observe que para usuários provisionados:
+
+-    a mídia do usuário provisionado não pode ser excluída;
+-    a mídia do usuário provisionado pode ser desabilitada/habilitada;
+-    campos de mídia do usuário provisionado, como *Quando ativo*, *Usar se gravidade* e *Habilitado* podem ser editados manualmente;
+-    mídias de usuário adicionais podem ser adicionadas (por exemplo, endereços de e-mail adicionais) para usuários provisionados manualmente;
+-    mídias de usuário adicionadas manualmente podem ser excluídas.
+
+A aba *Notificações no frontend* permite definir [notificações globais](/manual/web_interface/user_profile/global_notifications).</target>
+      </trans-unit>
+      <trans-unit id="960ba61e" xml:space="preserve">
+        <source>#### API tokens
+
+The *API tokens* section allows you to view tokens assigned to the user, edit token details and [create new tokens](/manual/web_interface/frontend_sections/users/api_tokens).
+This section is available to a user only if the *Manage API tokens* action is allowed in the [user role](/manual/web_interface/frontend_sections/users/user_roles) settings.
+
+![](../../../assets/en/manual/web_interface/user_tokens.png){width="600"}
+
+You can filter API tokens by name, expiry date, or status (*Enabled/Disabled*).
+Click on the token status in the list to quickly enable/disable a token.
+You can also enable/disable multiple tokens at once by selecting them in the list and then clicking on the *Enable/Disable* buttons below the list.
+
+::: noteimportant
+Users cannot view the *Auth token* value of the tokens assigned to them in Zabbix.
+The *Auth token* value is displayed only once - immediately after creating a token.
+If the token has been lost, it has to be regenerated.
+:::</source>
+        <target>#### Tokens de API
+
+A seção *Tokens de API* permite visualizar os tokens atribuídos ao usuário, editar os detalhes do token e [criar novos tokens](/manual/web_interface/frontend_sections/users/api_tokens).
+Esta seção está disponível para um usuário apenas se a ação *Gerenciar tokens de API* estiver permitida nas configurações da [função de usuário](/manual/web_interface/frontend_sections/users/user_roles).
+
+![](../../../assets/pt/manual/web_interface/user_tokens.png){width="600"}
+
+Você pode filtrar os tokens de API por nome, data de expiração ou status (*Habilitado/Desabilitado*).
+Clique no status do token na lista para habilitar/desabilitar rapidamente um token.
+Você também pode habilitar/desabilitar vários tokens de uma vez, selecionando-os na lista e, em seguida, clicando nos botões *Habilitar/Desabilitar* abaixo da lista.
+
+::: noteimportant
+Os usuários não podem visualizar o valor do *Token de autenticação* dos tokens atribuídos a eles no Zabbix.
+O valor do *Token de autenticação* é exibido apenas uma vez - imediatamente após a criação de um token.
+Se o token for perdido, ele deverá ser gerado novamente.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

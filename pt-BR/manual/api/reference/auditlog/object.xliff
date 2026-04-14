@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/auditlog/object.md">
+    <body>
+      <trans-unit id="e0b9dd2d" xml:space="preserve">
+        <source># Audit log object
+
+The following objects are directly related to the `auditlog` API.</source>
+        <target># Objeto de log de auditoria
+
+Os seguintes objetos estão diretamente relacionados à API `auditlog`.</target>
+      </trans-unit>
+      <trans-unit id="63741e1f" xml:space="preserve">
+        <source>### Audit log
+
+The audit log object contains information about user actions.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|auditid|ID|ID of audit log entry. Generated using CUID algorithm.|
+|userid|ID|Audit log entry author userid.|
+|username|string|Audit log entry author username.|
+|clock|timestamp|Audit log entry creation timestamp.|
+|ip|string|Audit log entry author IP address.|
+|action|integer|Audit log entry action.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Add;&lt;br&gt;1 - Update;&lt;br&gt;2 - Delete;&lt;br&gt;4 - Logout;&lt;br&gt;7 - Execute;&lt;br&gt;8 - Login;&lt;br&gt;9 - Failed login;&lt;br&gt;10 - History clear;&lt;br&gt;11 - Config refresh;&lt;br&gt;12 - Push.|
+|resourcetype|integer|Audit log entry resource type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - User;&lt;br&gt;3 - Media type;&lt;br&gt;4 - Host;&lt;br&gt;5 - Action;&lt;br&gt;6 - Graph;&lt;br&gt;11 - User group;&lt;br&gt;13 - Trigger;&lt;br&gt;14 - Host group;&lt;br&gt;15 - Item;&lt;br&gt;16 - Image;&lt;br&gt;17 - Value map;&lt;br&gt;18 - Service;&lt;br&gt;19 - Map;&lt;br&gt;22 - Web scenario;&lt;br&gt;23 - Discovery rule;&lt;br&gt;25 - Script;&lt;br&gt;26 - Proxy;&lt;br&gt;27 - Maintenance;&lt;br&gt;28 - Regular expression;&lt;br&gt;29 - Macro;&lt;br&gt;30 - Template;&lt;br&gt;31 - Trigger prototype;&lt;br&gt;32 - Icon mapping;&lt;br&gt;33 - Dashboard;&lt;br&gt;34 - Event correlation;&lt;br&gt;35 - Graph prototype;&lt;br&gt;36 - Item prototype;&lt;br&gt;37 - Host prototype;&lt;br&gt;38 - Autoregistration;&lt;br&gt;39 - Module;&lt;br&gt;40 - Settings;&lt;br&gt;41 - Housekeeping;&lt;br&gt;42 - Authentication;&lt;br&gt;43 - Template dashboard;&lt;br&gt;44 - User role;&lt;br&gt;45 - API token;&lt;br&gt;46 - Scheduled report;&lt;br&gt;47 - High availability node;&lt;br&gt;48 - SLA;&lt;br&gt;49 - User directory;&lt;br&gt;50 - Template group;&lt;br&gt;51 - Connector;&lt;br&gt;52 - LLD rule;&lt;br&gt;53 - History.|
+|resourceid|ID|Audit log entry resource identifier.|
+|resource_cuid|ID|Audit log entry resource unique identifier generated using the CUID algorithm.|
+|resourcename|string|Audit log entry resource human readable name.|
+|recordsetid|ID|Audit log entry recordset ID. The audit log records created during the same operation will have the same recordset ID. Generated using CUID algorithm.|
+|details|text|Audit log entry details. The details are stored as a JSON object, where each property name is a path to the property or nested object in which the change occurred, and where each value contains the data (in array format) about the change in this property or nested object.&lt;br&gt;&lt;br&gt;Possible value formats:&lt;br&gt;\["add"\] - Nested object has been added;&lt;br&gt;\["add", "&lt;value&gt;"\] - The property of the added object equals &lt;value&gt;;&lt;br&gt;\["update"\] - Nested object has been updated;&lt;br&gt;\["update", "&lt;new value&gt;", "&lt;old value&gt;"\] - The property of the updated object was changed from &lt;old value&gt; to &lt;new value&gt;;&lt;br&gt;\["delete"\] - Nested object has been deleted.|</source>
+        <target>### Log de auditoria
+
+O objeto de log de auditoria contém informações sobre as ações do usuário.
+Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|auditid|ID|ID da entrada do log de auditoria. Gerado usando o algoritmo CUID.|
+|userid|ID|ID do usuário autor da entrada do log de auditoria.|
+|username|string|Nome de usuário do autor da entrada do log de auditoria.|
+|clock|timestamp|Timestamp de criação da entrada do log de auditoria.|
+|ip|string|Endereço IP do autor da entrada do log de auditoria.|
+|action|integer|Ação da entrada do log de auditoria.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Adicionar;&lt;br&gt;1 - Atualizar;&lt;br&gt;2 - Excluir;&lt;br&gt;4 - Logout;&lt;br&gt;7 - Executar;&lt;br&gt;8 - Login;&lt;br&gt;9 - Falha no login;&lt;br&gt;10 - Limpar histórico;&lt;br&gt;11 - Atualizar configuração;&lt;br&gt;12 - Push.|
+|resourcetype|integer|Tipo de recurso da entrada do log de auditoria.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Usuário;&lt;br&gt;3 - Tipo de mídia;&lt;br&gt;4 - Host;&lt;br&gt;5 - Ação;&lt;br&gt;6 - Gráfico;&lt;br&gt;11 - Grupo de usuários;&lt;br&gt;13 - Trigger;&lt;br&gt;14 - Grupo de hosts;&lt;br&gt;15 - Item;&lt;br&gt;16 - Imagem;&lt;br&gt;17 - Mapa de valores;&lt;br&gt;18 - Serviço;&lt;br&gt;19 - Mapa;&lt;br&gt;22 - Cenário web;&lt;br&gt;23 - Regra de descoberta;&lt;br&gt;25 - Script;&lt;br&gt;26 - Proxy;&lt;br&gt;27 - Manutenção;&lt;br&gt;28 - Expressão regular;&lt;br&gt;29 - Macro;&lt;br&gt;30 - Template;&lt;br&gt;31 - Protótipo de trigger;&lt;br&gt;32 - Mapeamento de ícone;&lt;br&gt;33 - Dashboard;&lt;br&gt;34 - Correlação de eventos;&lt;br&gt;35 - Protótipo de gráfico;&lt;br&gt;36 - Protótipo de item;&lt;br&gt;37 - Protótipo de host;&lt;br&gt;38 - Autoregistro;&lt;br&gt;39 - Módulo;&lt;br&gt;40 - Configurações;&lt;br&gt;41 - Housekeeping;&lt;br&gt;42 - Autenticação;&lt;br&gt;43 - Dashboard de template;&lt;br&gt;44 - Função de usuário;&lt;br&gt;45 - Token de API;&lt;br&gt;46 - Relatório agendado;&lt;br&gt;47 - Nó de alta disponibilidade;&lt;br&gt;48 - SLA;&lt;br&gt;49 - Diretório de usuários;&lt;br&gt;50 - Grupo de templates;&lt;br&gt;51 - Conector;&lt;br&gt;52 - Regra LLD;&lt;br&gt;53 - Histórico.|
+|resourceid|ID|Identificador do recurso da entrada do log de auditoria.|
+|resource_cuid|ID|Identificador único do recurso da entrada do log de auditoria, gerado usando o algoritmo CUID.|
+|resourcename|string|Nome legível do recurso da entrada do log de auditoria.|
+|recordsetid|ID|ID do recordset da entrada do log de auditoria. Os registros de log de auditoria criados durante a mesma operação terão o mesmo ID de recordset. Gerado usando o algoritmo CUID.|
+|details|text|Detalhes da entrada do log de auditoria. Os detalhes são armazenados como um objeto JSON, onde cada nome de propriedade é um caminho para a propriedade ou objeto aninhado em que a alteração ocorreu, e onde cada valor contém os dados (em formato de array) sobre a alteração nesta propriedade ou objeto aninhado.&lt;br&gt;&lt;br&gt;Possíveis formatos de valor:&lt;br&gt;\["add"\] - Objeto aninhado foi adicionado;&lt;br&gt;\["add", "&lt;valor&gt;"\] - A propriedade do objeto adicionado é igual a &lt;valor&gt;;&lt;br&gt;\["update"\] - Objeto aninhado foi atualizado;&lt;br&gt;\["update", "&lt;novo valor&gt;", "&lt;valor antigo&gt;"\] - A propriedade do objeto atualizado foi alterada de &lt;valor antigo&gt; para &lt;novo valor&gt;;&lt;br&gt;\["delete"\] - Objeto aninhado foi excluído.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/valuemap/update.md">
+    <body>
+      <trans-unit id="6b085503" xml:space="preserve">
+        <source># valuemap.update</source>
+        <target># valuemap.update</target>
+      </trans-unit>
+      <trans-unit id="ab463b0c" xml:space="preserve">
+        <source>### Description
+
+`object valuemap.update(object/array valuemaps)`
+
+This method allows to update existing value maps.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object valuemap.update(object/array valuemaps)`
+
+Este método permite atualizar mapas de valores existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Consulte
+[Funções de
+usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="0094db2a" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` [Value map properties](object#value-map) to be updated.
+
+The `valuemapid` property must be defined for each value map, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.</source>
+        <target>### Parâmetros
+
+`(object/array)` [Propriedades do mapa de valores](object#value-map) a serem atualizadas.
+
+A propriedade `valuemapid` deve ser definida para cada mapa de valores, todas as outras propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas.</target>
+      </trans-unit>
+      <trans-unit id="0dbe7e67" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated value
+maps under the `valuemapids` property.</source>
+        <target>### Valores de retorno
+
+`(objeto)` Retorna um objete que contém os IDs de uma atualização de valor
+mapeia sob a propriedade `valuemapids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="571fcc62" xml:space="preserve">
+        <source>#### Changing value map name
+
+Change value map name to "Device status".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.update",
+    "params": {
+        "valuemapid": "2",
+        "name": "Device status"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "valuemapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando o nome do mapa de valores
+
+Altere o nome do mapa de valores para "Device status".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.update",
+    "params": {
+        "valuemapid": "2",
+        "name": "Device status"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "valuemapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="7b3b6bc4" xml:space="preserve">
+        <source>#### Changing mappings for one value map.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.update",
+    "params": {
+        "valuemapid": "2",
+        "mappings": [
+            {
+                "type": "0",
+                "value": "0",
+                "newvalue": "Online"
+            },
+            {
+                "type": "0",
+                "value": "1",
+                "newvalue": "Offline"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "valuemapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando mapeamentos para um mapa de valores.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.update",
+    "params": {
+        "valuemapid": "2",
+        "mappings": [
+            {
+                "type": "0",
+                "value": "0",
+                "newvalue": "Online"
+            },
+            {
+                "type": "0",
+                "value": "1",
+                "newvalue": "Offline"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "valuemapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fc02e5cf" xml:space="preserve">
+        <source>### Source
+
+CValueMap::update() in *ui/include/classes/api/services/CValueMap.php*.</source>
+        <target>### Fonte
+
+CValueMap::update() in *ui/include/classes/api/services/CValueMap.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

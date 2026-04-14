@@ -1,0 +1,266 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/monitoring/maps.md">
+    <body>
+      <trans-unit id="7b37d2bb" xml:space="preserve">
+        <source># 4 Maps</source>
+        <target># 4 Mapas</target>
+      </trans-unit>
+      <trans-unit id="20a11f83" xml:space="preserve">
+        <source>#### Overview
+
+In the *Monitoring → Maps* section you can configure, manage and view
+[network maps](/manual/config/visualization/maps).
+
+When you open this section, you will either see the last map you
+accessed or a listing of all maps you have access to.
+
+All maps can be either public or private. Public maps are available to
+all users, while private maps are accessible only to their owner and the
+users the map is shared with.</source>
+        <target>#### Visão geral
+
+Na seção *Monitoramento → Mapas* você pode configurar, gerenciar e visualizar
+[mapas de rede](/manual/config/visualization/maps).
+
+Ao abrir esta seção, você verá o último mapa acessado ou uma lista de todos os mapas aos quais você tem acesso.
+
+Todos os mapas podem ser públicos ou privados. Mapas públicos estão disponíveis para todos os usuários, enquanto mapas privados são acessíveis apenas ao seu proprietário e aos usuários com quem o mapa foi compartilhado.</target>
+      </trans-unit>
+      <trans-unit id="c1cb6946" xml:space="preserve">
+        <source>#### Map listing
+
+![](../../../../../assets/en/manual/web_interface/map_list.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the map. Click on the name to [view](/manual/web_interface/frontend_sections/monitoring/maps#viewing_maps) the map.|
+|*Width*|Map width is displayed.|
+|*Height*|Map height is displayed.|
+|*Actions*|Two actions are available:&lt;br&gt;**Properties** - set general map [properties](/manual/config/visualization/maps/map#creating_a_map)&lt;br&gt;**Edit** - access the grid for adding [map elements](/manual/config/visualization/maps/map#adding_elements)|
+
+To [configure](/manual/config/visualization/maps/map#creating_a_map) a
+new map, click on the *Create map* button in the top right-hand corner.
+To import a map from a YAML, XML, or JSON file, click on the *Import*
+button in the top right-hand corner. The user who imports the map will
+be set as its owner.
+
+Two buttons below the list offer some mass-editing options:
+
+-   *Export* - export the maps to a YAML, XML, or JSON file
+-   *Delete* - delete the maps
+
+To use these options, mark the checkboxes before the respective maps,
+then click on the required button.</source>
+        <target>#### Listagem de mapas
+
+![](../../../../../assets/en/manual/web_interface/map_list.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome do mapa. Clique no nome para [visualizar](/manual/web_interface/frontend_sections/monitoring/maps#viewing_maps) o mapa.|
+|*Largura*|A largura do mapa é exibida.|
+|*Altura*|A altura do mapa é exibida.|
+|*Ações*|Duas ações estão disponíveis:&lt;br&gt;**Propriedades** - define as [propriedades](/manual/config/visualization/maps/map#creating_a_map) gerais do mapa&lt;br&gt;**Editar** - acessa a grade para adicionar [elementos ao mapa](/manual/config/visualization/maps/map#adding_elements)|
+
+Para [configurar](/manual/config/visualization/maps/map#creating_a_map) um
+novo mapa, clique no botão *Criar mapa* no canto superior direito.
+Para importar um mapa de um arquivo YAML, XML ou JSON, clique no botão
+*Importar* no canto superior direito. O usuário que importar o mapa será
+definido como seu proprietário.
+
+Dois botões abaixo da lista oferecem algumas opções de edição em massa:
+
+-   *Exportar* - exporta os mapas para um arquivo YAML, XML ou JSON
+-   *Excluir* - exclui os mapas
+
+Para usar essas opções, marque as caixas de seleção antes dos respectivos mapas
+e clique no botão necessário.</target>
+      </trans-unit>
+      <trans-unit id="1d312fad" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the maps you are interested in.
+For better search performance, data is searched with macros unresolved.</source>
+        <target>##### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os mapas de seu interesse.
+Para melhor desempenho de pesquisa, os dados são pesquisados com macros não resolvidas.</target>
+      </trans-unit>
+      <trans-unit id="a9b8dc1b" xml:space="preserve">
+        <source>#### Viewing maps
+
+To view a map, click on its name in the list of all maps.
+
+![](../../../../../assets/en/manual/web_interface/maps.png){width="600"}
+
+You can use the drop-down in the map title bar to select the lowest
+severity level of the problem triggers to display. The severity marked
+as *default* is the level set in the map configuration. If the map
+contains a sub-map, navigating to the sub-map will retain the
+higher-level map severity (except if it is *Not classified*, in this
+case, it will not be passed to the sub-map).</source>
+        <target>#### Visualizando mapas
+
+Para visualizar um mapa, clique em seu nome na lista de todos os mapas.
+
+![](../../../../../assets/en/manual/web_interface/maps.png){width="600"}
+
+Você pode usar o menu suspenso na barra de título do mapa para selecionar o menor nível de gravidade dos triggers de problema a serem exibidos. A gravidade marcada como *padrão* é o nível definido na configuração do mapa. Se o mapa contiver um submapa, navegar até o submapa manterá a gravidade do mapa de nível superior (exceto se for *Não classificado*, nesse caso, não será passada para o submapa).</target>
+      </trans-unit>
+      <trans-unit id="f6436c14" xml:space="preserve">
+        <source>##### Icon highlighting
+
+If a map element is in problem status, it is highlighted with a round
+circle. The fill color of the circle corresponds to the severity color
+of the problem. Only problems on or above the selected severity level
+will be displayed with the element. If all problems are acknowledged, a
+thick green border around the circle is displayed.
+
+Additionally:
+
+-   a host in [maintenance](/manual/maintenance) is highlighted with an
+    orange, filled square. Note that maintenance highlighting has
+    priority over the problem severity highlighting, if the map element is 
+    host.
+-   a disabled (not-monitored) host is highlighted with a gray, filled
+    square.
+
+Highlighting is displayed if the *Icon highlighting* check-box is marked
+in map
+[configuration](/manual/config/visualization/maps/map#creating_a_map).</source>
+        <target>##### Realce de ícone
+
+Se um elemento do mapa estiver em status de problema, ele será destacado com um círculo redondo. A cor de preenchimento do círculo corresponde à cor de gravidade do problema. Somente problemas no nível de gravidade selecionado ou acima dele serão exibidos com o elemento. Se todos os problemas forem reconhecidos, uma borda verde grossa ao redor do círculo será exibida.
+
+Adicionalmente:
+
+-   um host em [manutenção](/manual/maintenance) é destacado com um quadrado laranja preenchido. Observe que o destaque de manutenção tem prioridade sobre o destaque de gravidade do problema, se o elemento do mapa for um host.
+-   um host desabilitado (não monitorado) é destacado com um quadrado cinza preenchido.
+
+O destaque é exibido se a caixa de seleção *Realce de ícone* estiver marcada na [configuração](/manual/config/visualization/maps/map#creating_a_map) do mapa.</target>
+      </trans-unit>
+      <trans-unit id="89ad8a4d" xml:space="preserve">
+        <source>##### Recent change markers
+
+Inward pointing red triangles around an element indicate a recent
+trigger status change - one that's happened within the last 30 minutes.
+These triangles are shown if the *Mark elements on trigger status
+change* check-box is marked in map
+[configuration](/manual/config/visualization/maps/map#creating_a_map).</source>
+        <target>##### Marcadores de alteração recente
+
+Triângulos vermelhos apontando para dentro ao redor de um elemento indicam uma alteração recente no status do trigger - uma alteração que ocorreu nos últimos 30 minutos.
+Esses triângulos são exibidos se a caixa de seleção *Marcar elementos na alteração do status do trigger* estiver marcada na
+[configuração](/manual/config/visualization/maps/map#creating_a_map) do mapa.</target>
+      </trans-unit>
+      <trans-unit id="0e0ddb36" xml:space="preserve">
+        <source>##### Links
+
+Clicking on a map element opens a menu with some available links.
+Clicking on the host name brings up the [host menu](/manual/web_interface/menu/host_menu).</source>
+        <target>##### Links
+
+Clicar em um elemento do mapa abre um menu com alguns links disponíveis.
+Clicar no nome do host exibe o [menu do host](/manual/web_interface/menu/host_menu).</target>
+      </trans-unit>
+      <trans-unit id="8bceddc5" xml:space="preserve">
+        <source>##### Buttons
+
+Buttons to the right offer the following options:
+
+|   |   |
+|--|--------|
+|![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/edit_map.png)|Go to editing of the map content.|
+|![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/add_to_fav1.png)|Add map to the favorites widget in [Dashboards](/manual/web_interface/frontend_sections/dashboards).|
+|![](../../../../../assets/en/manual/web_interface/button_add_fav2.png)|The map is in the favorites widget in [Dashboards](/manual/web_interface/frontend_sections/dashboards). Click to remove map from the favorites widget.|
+
+View mode buttons being common for all sections are described on the
+[Monitoring](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons)
+page.</source>
+        <target>##### Botões
+
+Os botões à direita oferecem as seguintes opções:
+
+|   |   |
+|--|--------|
+|![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/edit_map.png)|Ir para a edição do conteúdo do mapa.|
+|![](../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/add_to_fav1.png)|Adicionar o mapa ao widget de favoritos em [Dashboards](/manual/web_interface/frontend_sections/dashboards).|
+|![](../../../../../assets/en/manual/web_interface/button_add_fav2.png)|O mapa está no widget de favoritos em [Dashboards](/manual/web_interface/frontend_sections/dashboards). Clique para remover o mapa do widget de favoritos.|
+
+Os botões do modo de visualização, comuns a todas as seções, estão descritos na página
+[Monitoramento](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons).</target>
+      </trans-unit>
+      <trans-unit id="15da840f" xml:space="preserve">
+        <source>##### Readable summary in maps
+
+A hidden "aria-label" property is available allowing map information to
+be read with a screen reader. Both general map description and
+individual element description is available, in the following format:
+
+-   for map description:
+    `&lt;Map name&gt;, &lt;* of * items in problem state&gt;, &lt;* problems in total&gt;.`
+-   for describing one element with one problem:
+    `&lt;Element type&gt;, Status &lt;Element status&gt;, &lt;Element name&gt;, &lt;Problem description&gt;.`
+-   for describing one element with multiple problems:
+    `&lt;Element type&gt;, Status &lt;Element status&gt;, &lt;Element name&gt;, &lt;* problems&gt;.`
+-   for describing one element without problems:
+    `&lt;Element type&gt;, Status &lt;Element status&gt;, &lt;Element name&gt;.`
+
+For example, this description is available:
+
+    'Local network, 1 of 6 elements in problem state, 1 problem in total. Host, Status problem, My host, Free disk space is less than 20% on volume \/. Host group, Status ok, Virtual servers. Host, Status ok, Server 1. Host, Status ok, Server 2. Host, Status ok, Server 3. Host, Status ok, Server 4. '
+
+for the following map:
+
+![](../../../../../assets/en/manual/web_interface/map_aria_label.png){width="600"}</source>
+        <target>##### Resumo legível em mapas
+
+Uma propriedade oculta "aria-label" está disponível permitindo que as informações do mapa sejam lidas por um leitor de tela. Tanto a descrição geral do mapa quanto a descrição individual dos elementos estão disponíveis, no seguinte formato:
+
+-   para descrição do mapa:
+    `&lt;Nome do mapa&gt;, &lt;* de * itens em estado de problema&gt;, &lt;* problemas no total&gt;.`
+-   para descrever um elemento com um problema:
+    `&lt;Tipo de elemento&gt;, Status &lt;Status do elemento&gt;, &lt;Nome do elemento&gt;, &lt;Descrição do problema&gt;.`
+-   para descrever um elemento com múltiplos problemas:
+    `&lt;Tipo de elemento&gt;, Status &lt;Status do elemento&gt;, &lt;* problemas&gt;.`
+-   para descrever um elemento sem problemas:
+    `&lt;Tipo de elemento&gt;, Status &lt;Status do elemento&gt;, &lt;Nome do elemento&gt;.`
+
+Por exemplo, esta descrição está disponível:
+
+    'Rede local, 1 de 6 elementos em estado de problema, 1 problema no total. Host, Status problema, Meu host, O espaço livre em disco é menor que 20% no volume \/. Grupo de hosts, Status ok, Servidores virtuais. Host, Status ok, Servidor 1. Host, Status ok, Servidor 2. Host, Status ok, Servidor 3. Host, Status ok, Servidor 4. '
+
+para o seguinte mapa:
+
+![](../../../../../assets/en/manual/web_interface/map_aria_label.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="c4642e16" xml:space="preserve">
+        <source>##### Referencing a network map
+
+Network maps can be referenced by both `sysmapid` and `mapname` GET
+parameters. For example,
+
+    http://zabbix/zabbix/zabbix.php?action=map.view&amp;mapname=Local%20network
+
+will open the map with that name (Local network).
+
+If both `sysmapid` (map ID) and `mapname` (map name) are specified,
+`mapname` has higher priority.</source>
+        <target>##### Referenciando um mapa de rede
+
+Os mapas de rede podem ser referenciados tanto pelos parâmetros GET `sysmapid` quanto `mapname`. Por exemplo,
+
+    http://zabbix/zabbix/zabbix.php?action=map.view&amp;mapname=Local%20network
+
+abrirá o mapa com esse nome (Local network).
+
+Se ambos `sysmapid` (ID do mapa) e `mapname` (nome do mapa) forem especificados, `mapname` terá prioridade.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

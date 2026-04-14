@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/event/acknowledge.md">
+    <body>
+      <trans-unit id="2ccfd922" xml:space="preserve">
+        <source># event.acknowledge</source>
+        <target>## event.acknowledge</target>
+      </trans-unit>
+      <trans-unit id="eed7fdda" xml:space="preserve">
+        <source>### Description
+
+`object event.acknowledge(object/array parameters)`
+
+This method allows you to update events. The following update actions can be
+performed:
+
+-   Close event. If the event is already resolved, this action will be skipped.
+-   Acknowledge event. If the event is already acknowledged, this action will be skipped.
+-   Unacknowledge event. If the event is not acknowledged, this action will be skipped.
+-   Add message.
+-   Change event severity. If the event already has the same severity, this action will be skipped.
+-   Suppress event. If the event is already suppressed, this action will be skipped.
+-   Unsuppress event. If the event is not suppressed, this action will be skipped.
+-   Change event rank to cause. If the event is already ranked as cause, this action will be skipped.
+-   Change event rank to symptom. If the event is already ranked as symptom, this action will be skipped.
+
+::: noteimportant
+Only trigger events can be updated.&lt;br&gt;
+Only problem events can be updated.&lt;br&gt;
+Read/Write rights for trigger are required to close the event or to change event's severity.&lt;br&gt;
+To close an event, manual close should be allowed in the trigger.
+:::
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object event.acknowledge(object/array parameters)`
+
+Este método permite atualizar eventos. As seguintes ações de atualização podem ser realizadas:
+
+-   Fechar evento. Se o evento já estiver resolvido, esta ação será ignorada.
+-   Reconhecer evento. Se o evento já estiver reconhecido, esta ação será ignorada.
+-   Desfazer reconhecimento do evento. Se o evento não estiver reconhecido, esta ação será ignorada.
+-   Adicionar mensagem.
+-   Alterar a severidade do evento. Se o evento já tiver a mesma severidade, esta ação será ignorada.
+-   Suprimir evento. Se o evento já estiver suprimido, esta ação será ignorada.
+-   Remover supressão do evento. Se o evento não estiver suprimido, esta ação será ignorada.
+-   Alterar a classificação do evento para causa. Se o evento já estiver classificado como causa, esta ação será ignorada.
+-   Alterar a classificação do evento para sintoma. Se o evento já estiver classificado como sintoma, esta ação será ignorada.
+
+::: noteimportant
+Apenas eventos de trigger podem ser atualizados.&lt;br&gt;
+Apenas eventos de problema podem ser atualizados.&lt;br&gt;
+Permissões de leitura/gravação para trigger são necessárias para fechar o evento ou alterar a severidade do evento.&lt;br&gt;
+Para fechar um evento, o fechamento manual deve ser permitido na trigger.
+:::
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="32560b88" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Parameters containing the IDs of the events and update
+operations that should be performed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|eventids|ID/array|IDs of the [events](/manual/api/reference/event/object#event) to acknowledge.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|action|integer|Event update action(s).&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - close problem;&lt;br&gt;2 - acknowledge event;&lt;br&gt;4 - add message;&lt;br&gt;8 - change severity;&lt;br&gt;16 - unacknowledge event;&lt;br&gt;32 - suppress event;&lt;br&gt;64 - unsuppress event;&lt;br&gt;128 - change event rank to cause;&lt;br&gt;256 - change event rank to symptom.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 34 for acknowledge and suppress event).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|cause_eventid|ID|Cause event ID.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `action` contains the "change event rank to symptom" bit|
+|message|string|Text of the message.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `action` contains the "add message" bit|
+|severity|integer|New severity for events.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not classified;&lt;br&gt;1 - information;&lt;br&gt;2 - warning;&lt;br&gt;3 - average;&lt;br&gt;4 - high;&lt;br&gt;5 - disaster.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `action` contains the "change severity" bit|
+|suppress_until|integer|Unix timestamp until which event must be suppressed.&lt;br&gt;&lt;br&gt;If set to "0", the suppression will be indefinite.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `action` contains the "suppress event" bit|</source>
+        <target>### Parâmetros
+
+`(object/array)` Parâmetros contendo os IDs dos eventos e operações de atualização que devem ser executadas.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|eventids|ID/array|IDs dos [eventos](/manual/api/reference/event/object#event) a serem reconhecidos.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|action|integer|Ação(ões) de atualização do evento.&lt;br&gt;&lt;br&gt;Valores possíveis do bitmap:&lt;br&gt;1 - fechar problema;&lt;br&gt;2 - reconhecer evento;&lt;br&gt;4 - adicionar mensagem;&lt;br&gt;8 - alterar severidade;&lt;br&gt;16 - desmarcar reconhecimento do evento;&lt;br&gt;32 - suprimir evento;&lt;br&gt;64 - dessuprimir evento;&lt;br&gt;128 - alterar classificação do evento para causa;&lt;br&gt;256 - alterar classificação do evento para sintoma.&lt;br&gt;&lt;br&gt;Este é um campo de máscara de bits; qualquer soma dos valores possíveis do bitmap é aceitável (por exemplo, 34 para reconhecer e suprimir evento).&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|cause_eventid|ID|ID do evento causa.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `action` contiver o bit "alterar classificação do evento para sintoma"|
+|message|string|Texto da mensagem.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `action` contiver o bit "adicionar mensagem"|
+|severity|integer|Nova severidade para os eventos.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não classificado;&lt;br&gt;1 - informação;&lt;br&gt;2 - aviso;&lt;br&gt;3 - médio;&lt;br&gt;4 - alto;&lt;br&gt;5 - desastre.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `action` contiver o bit "alterar severidade"|
+|suppress_until|integer|Timestamp Unix até o qual o evento deve ser suprimido.&lt;br&gt;&lt;br&gt;Se definido como "0", a supressão será indefinida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `action` contiver o bit "suprimir evento"|</target>
+      </trans-unit>
+      <trans-unit id="94f3ab84" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated events
+under the `eventids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos eventos atualizados
+sob a propriedade `eventids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="9e923e4c" xml:space="preserve">
+        <source>#### Acknowledging an event
+
+Acknowledge a single event and leave a message.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "event.acknowledge",
+    "params": {
+        "eventids": "20427",
+        "action": 6,
+        "message": "Problem resolved."
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "eventids": [
+            "20427"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Reconhecendo um evento
+
+Reconheça um único evento e deixe uma mensagem.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "event.acknowledge",
+    "params": {
+        "eventids": "20427",
+        "action": 6,
+        "message": "Problem resolved."
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "eventids": [
+            "20427"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="94e25d7e" xml:space="preserve">
+        <source>#### Changing event's severity
+
+Change severity for multiple events and leave a message.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "event.acknowledge",
+    "params": {
+        "eventids": ["20427", "20428"],
+        "action": 12,
+        "message": "Maintenance required to fix it.",
+        "severity": 4
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "eventids": [
+            "20427",
+            "20428"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando a gravidade do evento
+
+Altere a gravidade de vários eventos e deixe uma mensagem.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "event.acknowledge",
+    "params": {
+        "eventids": ["20427", "20428"],
+        "action": 12,
+        "message": "Maintenance required to fix it.",
+        "severity": 4
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "eventids": [
+            "20427",
+            "20428"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="aadd99f7" xml:space="preserve">
+        <source>### Source
+
+CEvent::acknowledge() in *ui/include/classes/api/services/CEvent.php*.</source>
+        <target>### Fonte
+
+CEvent::acknowledge() em *ui/include/classes/api/services/CEvent.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

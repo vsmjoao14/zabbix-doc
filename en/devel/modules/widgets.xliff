@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="devel/modules/widgets.md">
+    <body>
+      <trans-unit id="7d26eea5" xml:space="preserve">
+        <source># Widgets
+
+Widgets are Zabbix frontend modules used for the dashboards.
+Unless otherwise noted, all module guidelines are also applicable to widgets.
+
+However, a widget is notably different from a module. To build a widget:
+
+- specify the type "widget" in the [manifest.json file](/devel/modules/file_structure/manifest) ("type": "widget");
+- include at least two views: one for the [widget presentation mode](/devel/modules/widgets/presentation#widget-view) and one for the [widget configuration mode](/devel/modules/widgets/configuration#widget-configuration-view) (example.widget.view.php and example.widget.edit.php);
+- and a [controller](/devel/modules/widgets/presentation#widget-actions) for widget presentation (WidgetView.php);
+- use and extend default [widget classes](/devel/modules/widgets/configuration).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/modules/widgets.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

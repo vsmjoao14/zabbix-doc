@@ -1,0 +1,572 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/itemtypes/zabbix_agent/win_keys.md">
+    <body>
+      <trans-unit id="071dd107" xml:space="preserve">
+        <source># 2 Windows Zabbix agent</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bfb617f2" xml:space="preserve">
+        <source>
+### Overview
+
+The Windows Zabbix agent items are presented in two lists:
+
+-   [Shared items](#shared-items) - the item keys that are shared with the UNIX Zabbix agent;
+-   [Windows-specific items](#windows-specific-items) - the item keys that are supported **only** on Windows.
+
+Note that all item keys supported by Zabbix agent on Windows are also supported by the new generation Zabbix agent 2.
+See the [additional item keys](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2) that you can use with the agent 2 only.
+
+See also: [Minimum permissions for Windows items](/manual/appendix/items/win_permissions)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="52f3ae09" xml:space="preserve">
+        <source>
+### Shared items
+
+The table below lists Zabbix agent items that are supported on Windows and are shared with the UNIX Zabbix agent:
+
+-   The item key is a link to full details of the UNIX Zabbix agent item
+-   Windows-relevant item comments are included
+
+|Item key|Description|Item group|
+|--|-------|-|
+|[log](/manual/config/items/itemtypes/zabbix_agent#log)|The monitoring of a log file. This item is not supported for Windows Event Log.&lt;br&gt;The `persistent_dir` parameter is not supported on Windows.|[Log monitoring](/manual/config/items/itemtypes/log_items)|
+|[log.count](/manual/config/items/itemtypes/zabbix_agent#log.count)|The count of matched lines in a monitored log file. This item is not supported for Windows Event Log.&lt;br&gt;The `persistent_dir` parameter is not supported on Windows.|^|
+|[logrt](/manual/config/items/itemtypes/zabbix_agent#logrt)|The monitoring of a log file that is rotated. This item is not supported for Windows Event Log.&lt;br&gt;The `persistent_dir` parameter is not supported on Windows.|^|
+|[logrt.count](/manual/config/items/itemtypes/zabbix_agent#logrt.count)|The count of matched lines in a monitored log file that is rotated. This item is not supported for Windows Event Log.&lt;br&gt;The `persistent_dir` parameter is not supported on Windows.|^|
+|[modbus.get](/manual/config/items/itemtypes/zabbix_agent#modbus)|Reads Modbus data.|Modbus|
+|[net.dns](/manual/config/items/itemtypes/zabbix_agent#net.dns)|Checks if the DNS service is up.&lt;br&gt;The `ip`, `timeout` and `count` parameters are ignored on Windows unless using Zabbix agent 2.|Network|
+|[net.dns.perf](/manual/config/items/itemtypes/zabbix_agent#net.dns.perf)|Checks the performance of a DNS service.&lt;br&gt;The `ip`, `timeout` and `count` parameters are ignored on Windows unless using Zabbix agent 2.|^|
+|[net.dns.record](/manual/config/items/itemtypes/zabbix_agent#net.dns.record)|Performs a DNS query.&lt;br&gt;The `ip`, `timeout` and `count` parameters are ignored on Windows unless using Zabbix agent 2.|^|
+|[net.if.discovery](/manual/config/items/itemtypes/zabbix_agent#net.if.discovery)|The list of network interfaces.&lt;br&gt;Some Windows versions (for example, Server 2008) might require the latest updates installed to support non-ASCII characters in interface names.|^|
+|[net.if.in](/manual/config/items/itemtypes/zabbix_agent#net.if.in)|The incoming traffic statistics on a network interface.&lt;br&gt;On Windows, the item gets values from 64-bit counters if available. 64-bit interface statistic counters were introduced in Windows Vista and Windows Server 2008. If 64-bit counters are not available, the agent uses 32-bit counters.&lt;br&gt;Multi-byte interface names on Windows are supported.&lt;br&gt;You may obtain network interface descriptions on Windows with net.if.discovery or net.if.list items.|^|
+|[net.if.out](/manual/config/items/itemtypes/zabbix_agent#net.if.out)|The outgoing traffic statistics on a network interface.&lt;br&gt;On Windows, the item gets values from 64-bit counters if available. 64-bit interface statistic counters were introduced in Windows Vista and Windows Server 2008. If 64-bit counters are not available, the agent uses 32-bit counters.&lt;br&gt;Multi-byte interface names on Windows are supported.&lt;br&gt;You may obtain network interface descriptions on Windows with net.if.discovery or net.if.list items.|^|
+|[net.if.total](/manual/config/items/itemtypes/zabbix_agent#net.if.total)|The sum of incoming and outgoing traffic statistics on a network interface.&lt;br&gt;On Windows, the item gets values from 64-bit counters if available. 64-bit interface statistic counters were introduced in Windows Vista and Windows Server 2008. If 64-bit counters are not available, the agent uses 32-bit counters.&lt;br&gt;You may obtain network interface descriptions on Windows with net.if.discovery or net.if.list items.|^|
+|[net.tcp.listen](/manual/config/items/itemtypes/zabbix_agent#net.tcp.listen)|Checks if this TCP port is in LISTEN state.|^|
+|[net.tcp.port](/manual/config/items/itemtypes/zabbix_agent#net.tcp.port)|Checks if it is possible to make a TCP connection to the specified port.|^|
+|[net.tcp.service](/manual/config/items/itemtypes/zabbix_agent#net.tcp.service)|Checks if a service is running and accepting TCP connections.&lt;br&gt;Checking of LDAP and HTTPS on Windows is only supported by Zabbix agent 2.|^|
+|[net.tcp.service.perf](/manual/config/items/itemtypes/zabbix_agent#net.tcp.service.perf)|Checks the performance of a TCP service.&lt;br&gt;Checking of LDAP and HTTPS on Windows is only supported by Zabbix agent 2.|^|
+|[net.tcp.socket.count](/manual/config/items/itemtypes/zabbix_agent#net.tcp.socket.count)|Returns the number of TCP sockets that match parameters.&lt;br&gt;This item is supported on Linux by Zabbix agent, but on Windows it is supported only by [Zabbix agent 2](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2) on 64-bit Windows.|^|
+|[net.udp.service](/manual/config/items/itemtypes/zabbix_agent#net.udp.service)|Checks if a service is running and responding to UDP requests.|^|
+|[net.udp.service.perf](/manual/config/items/itemtypes/zabbix_agent#net.udp.service.perf)|Checks the performance of a UDP service.|^|
+|[net.udp.socket.count](/manual/config/items/itemtypes/zabbix_agent#net.udp.socket.count)|Returns the number of UDP sockets that match parameters.&lt;br&gt;This item is supported on Linux by Zabbix agent, but on Windows it is supported only by [Zabbix agent 2](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2) on 64-bit Windows.|^|
+|[proc.get](/manual/config/items/itemtypes/zabbix_agent#proc.get)|The list of OS processes and their parameters.&lt;br&gt;The `cmdline` parameter is not supported on Windows.|Processes|
+|[proc.num](/manual/config/items/itemtypes/zabbix_agent#proc.num)|The number of processes.&lt;br&gt;On Windows, only the `name` and `user` parameters are supported.|^|
+|[system.cpu.discovery](/manual/config/items/itemtypes/zabbix_agent#system.cpu.discovery)|The list of detected CPUs/CPU cores.|System|
+|[system.cpu.load](/manual/config/items/itemtypes/zabbix_agent#system.cpu.load)|The CPU load.&lt;br&gt;When a collector process is started on Zabbix agent, the following performance counters are initialized and later used for this item: `\System\Processor Queue Length`|^|
+|[system.cpu.num](/manual/config/items/itemtypes/zabbix_agent#system.cpu.num)|The number of CPUs.|^|
+|[system.cpu.util](/manual/config/items/itemtypes/zabbix_agent#system.cpu.util)|The CPU utilization percentage.&lt;br&gt;The value is acquired using the *Processor Time* performance counter. Note that since Windows 8 its Task Manager shows CPU utilization based on the *Processor Utility* performance counter, while in previous versions it was the *Processor Time* counter (see [more details](/manual/appendix/items/system_cpu_util)).&lt;br&gt;*system* is the only `type` parameter supported on Windows.|^|
+|[system.hostname](/manual/config/items/itemtypes/zabbix_agent#system.hostname)|The system host name.&lt;br&gt;The value is acquired by either GetComputerName() (for **netbios**), GetComputerNameExA() (for **fqdn**), or gethostname() (for **host**) functions on Windows.&lt;br&gt;See also a [more detailed description](/manual/appendix/install/windows_agent#configuring-agent).|^|
+|[system.localtime](/manual/config/items/itemtypes/zabbix_agent#system.localtime)|The system time.|^|
+|[system.run](/manual/config/items/itemtypes/zabbix_agent#system.run)|Run the specified command on the host.|^|
+|[system.sw.arch](/manual/config/items/itemtypes/zabbix_agent#system.sw.arch)|The software architecture information.|^|
+|[system.sw.os](/manual/config/items/itemtypes/zabbix_agent#system.sw.os)|The operating system information.|^|
+|[system.sw.os.get](/manual/config/items/itemtypes/zabbix_agent/#system.sw.os.get)|Detailed information about the operating system (version, type, distribution name, minor and major version, etc).|^|
+|[system.swap.size](/manual/config/items/itemtypes/zabbix_agent#system.swap.size)|The swap space size in bytes or in percentage from total.&lt;br&gt;The `pused` type parameter is supported on Linux by Zabbix agent, but on Windows it is supported only by [Zabbix agent 2](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2).&lt;br&gt;Note that this key might report incorrect swap space size/percentage on virtualized (VMware ESXi, VirtualBox) Windows platforms. In this case you may use the `perf_counter[\700(_Total)\702]` key to obtain correct swap space percentage.|^|
+|[system.uname](/manual/config/items/itemtypes/zabbix_agent#system.uname)|Identification of the system.&lt;br&gt;On Windows the value for this item is obtained from Win32\_OperatingSystem and Win32\_Processor WMI classes. The OS name (including edition) might be translated to the user's display language. On some versions of Windows it contains trademark symbols and extra spaces.|^|
+|[system.uptime](/manual/config/items/itemtypes/zabbix_agent#system.uptime)|The system uptime in seconds.|^|
+|[vfs.dir.count](/manual/config/items/itemtypes/zabbix_agent#vfs.dir.count)|The directory entry count.&lt;br&gt;On Windows, directory symlinks are skipped and hard links are counted only once.|Virtual file systems|
+|[vfs.dir.get](/manual/config/items/itemtypes/zabbix_agent#vfs.dir.get)|The directory entry list.&lt;br&gt;On Windows, directory symlinks are skipped and hard links are counted only once.|^|
+|[vfs.dir.size](/manual/config/items/itemtypes/zabbix_agent#vfs.dir.size)|The directory size.&lt;br&gt;On Windows any symlink is skipped and hard links are taken into account only once.|^|
+|[vfs.file.cksum](/manual/config/items/itemtypes/zabbix_agent#vfs.file.cksum)|The file checksum, calculated by the UNIX cksum algorithm.|^|
+|[vfs.file.contents](/manual/config/items/itemtypes/zabbix_agent#vfs.file.contents)|Retrieving the contents of a file.|^|
+|[vfs.file.exists](/manual/config/items/itemtypes/zabbix_agent#vfs.file.exists)|Checks if the file exists.&lt;br&gt;On Windows the double quotes have to be backslash '\\' escaped and the whole item key enclosed in double quotes when using the command line utility for calling zabbix\_get.exe or agent2.&lt;br&gt;Note that the item may turn unsupported on Windows if a directory is searched within a non-existing directory, e.g. `vfs.file.exists[C:\no\dir,dir]` (where 'no' does not exist).|^|
+|[vfs.file.get](/manual/config/items/itemtypes/zabbix_agent#vfs.file.get)|Returns information about a file.&lt;br&gt;Supported file types on Windows: regular file, directory, symbolic link|^|
+|[vfs.file.md5sum](/manual/config/items/itemtypes/zabbix_agent#vfs.file.md5sum)|The MD5 checksum of file.|^|
+|[vfs.file.owner](/manual/config/items/itemtypes/zabbix_agent#vfs.file.owner)|Retrieves the owner of a file.|^|
+|[vfs.file.regexp](/manual/config/items/itemtypes/zabbix_agent#vfs.file.regexp)|Retrieve a string in the file.|^|
+|[vfs.file.regmatch](/manual/config/items/itemtypes/zabbix_agent#vfs.file.regmatch)|Find a string in the file.|^|
+|[vfs.file.size](/manual/config/items/itemtypes/zabbix_agent#vfs.file.size)|The file size.|^|
+|[vfs.file.time](/manual/config/items/itemtypes/zabbix_agent#vfs.file.time)|The file time information.&lt;br&gt;On Windows XP `vfs.file.time[file,change]` may be equal to `vfs.file.time[file,access]`.|^|
+|[vfs.fs.discovery](/manual/config/items/itemtypes/zabbix_agent#vfs.fs.discovery)|The list of mounted filesystems with their type and mount options.&lt;br&gt;The {#FSLABEL} macro is supported on Windows.|^|
+|[vfs.fs.get](/manual/config/items/itemtypes/zabbix_agent#vfs.fs.get)|The list of mounted filesystems with their type, available disk space, inode statistics and mount options.&lt;br&gt;The {#FSLABEL} macro is supported on Windows.|^|
+|[vfs.fs.size](/manual/config/items/itemtypes/zabbix_agent#vfs.fs.size)|The disk space in bytes or in percentage from total.|^|
+|[vm.memory.size](/manual/config/items/itemtypes/zabbix_agent#vm.memory.size)|The memory size in bytes or in percentage from total.|Virtual memory|
+|[web.page.get](/manual/config/items/itemtypes/zabbix_agent#web.page.get)|Get the content of a web page.|Web monitoring|
+|[web.page.perf](/manual/config/items/itemtypes/zabbix_agent#web.page.perf)|The loading time of a full web page.|^|
+|[web.page.regexp](/manual/config/items/itemtypes/zabbix_agent#web.page.regexp)|Find a string on the web page.|^|
+|[agent.hostmetadata](/manual/config/items/itemtypes/zabbix_agent#agent.hostmetadata)|The agent host metadata.|Zabbix|
+|[agent.hostname](/manual/config/items/itemtypes/zabbix_agent#agent.hostname)|The agent host name.|^|
+|[agent.ping](/manual/config/items/itemtypes/zabbix_agent#agent.ping)|The agent availability check.|^|
+|[agent.variant](/manual/config/items/itemtypes/zabbix_agent#agent.variant)|The variant of Zabbix agent (Zabbix agent or Zabbix agent 2).|^|
+|[agent.version](/manual/config/items/itemtypes/zabbix_agent#agent.version)|The version of Zabbix agent.|^|
+|[zabbix.stats](/manual/config/items/itemtypes/zabbix_agent#zabbix.stats)|Returns a set of Zabbix server or proxy internal metrics remotely.|^| 
+|[zabbix.stats](/manual/config/items/itemtypes/zabbix_agent#zabbix.stats.two)|Returns the number of monitored items in the queue which are delayed on Zabbix server or proxy remotely.|^|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2356bb2e" xml:space="preserve">
+        <source>
+### Windows-specific items
+
+The table provides details on the item keys that are supported **only** by the Windows Zabbix agent.
+
+Windows-specific items sometimes are an approximate counterpart of a similar agent item, for example `proc_info`, supported on Windows, roughly corresponds to the `proc.mem` item, not supported on Windows.
+
+The item key is a link to full item key details.
+
+|Item key|Description|Item group|
+|--|-------|-|
+|[eventlog](#eventlog)|The Windows event log monitoring.|Log monitoring|
+|[eventlog.count](#eventlog.count)|The count of lines in the Windows event log.|^|
+|[net.if.list](#net.if.list)|The network interface list (includes interface type, status, IPv4 address, description).|Network|
+|[perf_counter](#perf.counter)|The value of any Windows performance counter.|Performance counters|
+|[perf_counter_en](#perf.counter.en)|The value of any Windows performance counter in English.|^|
+|[perf_instance.discovery](#perf.instance.discovery)|The list of object instances of Windows performance counters.|^|
+|[perf_instance_en.discovery](#perf.instance.en.discovery)|The list of object instances of Windows performance counters, discovered using the object names in English.|^|
+|[proc_info](#proc.info)|Various information about specific process(es).|Processes|
+|[registry.data](#registry.data)|Return data for the specified value name in the Windows Registry key.|Registry|
+|[registry.get](#registry.get)|The list of Windows Registry values or keys located at given key.|^|
+|[service.discovery](#service.discovery)|The list of Windows services.|Services|
+|[service.info](#service.info)|Information about a service.|^|
+|[services](#services)|The listing of services.|^|
+|[vm.vmemory.size](#vm.vmemory.size)|The virtual memory size in bytes or in percentage from the total.|Virtual memory|
+|[wmi.get](#wmi.get)|Execute a WMI query and return the first selected object.|WMI|
+|[wmi.getall](#wmi.getall)|Execute a WMI query and return the whole response.|^|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3077d649" xml:space="preserve">
+        <source>### Item key details
+
+Parameters without angle brackets are mandatory.
+Parameters marked with angle brackets **&lt;** **&gt;** are optional.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ea4d4b73" xml:space="preserve">
+        <source>
+##### eventlog[name,&lt;regexp&gt;,&lt;severity&gt;,&lt;source&gt;,&lt;eventid&gt;,&lt;maxlines&gt;,&lt;mode&gt;] {#eventlog}
+
+&lt;br&gt;
+The event log monitoring.&lt;br&gt;
+Return value: *Log*.
+
+Parameters:
+
+-   **name** - the name of the event log channel (*Log Name* in the Event Viewer GUI);&lt;br&gt;
+-   **regexp** - a regular [expression](/manual/regular_expressions#overview) describing the required pattern (case sensitive);&lt;br&gt;
+-   **severity** - a regular expression describing severity (case insensitive).
+This parameter accepts a regular expression based on the following values: "Information", "Warning", "Error", "Critical", "Verbose" (running on Windows Vista or newer).&lt;br&gt;
+-   **source** - a regular expression describing the source identifier (case insensitive);&lt;br&gt;
+-   **eventid** - a regular expression describing the event identifier(s) (case sensitive);&lt;br&gt;
+-   **maxlines** - the maximum number of new lines per second the agent will send to Zabbix server or proxy.
+This parameter overrides the value of 'MaxLinesPerSecond' in [zabbix\_agentd.conf](/manual/appendix/config/zabbix_agentd_win).&lt;br&gt;
+-   **mode** - possible values: *all* (default) or *skip* - skip the processing of older data (affects only newly created items).
+
+Comments:
+
+-   The item must be configured as an [active check](/manual/appendix/items/activepassive#active_checks);
+-   The agent is unable to send in events from the "Forwarded events" log;
+-   Windows Eventing 6.0 is supported;
+-   Selecting a non-Log [type of information](/manual/config/items/item#configuration) for this item will lead to the loss of local timestamp, as well as log severity and source information;
+-   See also additional information on [log monitoring](/manual/config/items/itemtypes/log_items).
+
+Examples:
+
+```default
+eventlog[Application]
+eventlog[Microsoft-Windows-Application-Experience/Program-Compatibility-Assistant]
+eventlog[Security,,"Failure Audit",,^(529|680)$]
+eventlog[System,,"Warning|Error"]
+eventlog[System,,,,^1$]
+eventlog[Windows PowerShell,,,,,,skip]
+eventlog[System,,,,@TWOSHORT] #here a custom regular expression named `TWOSHORT` is referenced (defined as a *Result is TRUE* type, the expression itself being `^1$|^70$`).
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6c3a66c7" xml:space="preserve">
+        <source>
+##### eventlog.count[name,&lt;regexp&gt;,&lt;severity&gt;,&lt;source&gt;,&lt;eventid&gt;,&lt;maxproclines&gt;,&lt;mode&gt;] {#eventlog.count}
+
+&lt;br&gt;
+The count of lines in the Windows event log.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **name** - the name of the event log channel (*Log Name* in the Event Viewer GUI);&lt;br&gt;
+-   **regexp** - a regular [expression](/manual/regular_expressions#overview) describing the required pattern (case sensitive);&lt;br&gt;
+-   **severity** - a regular expression describing severity (case insensitive).
+This parameter accepts a regular expression based on the following values: "Information", "Warning", "Error", "Critical", "Verbose" (running on Windows Vista or newer).&lt;br&gt;
+-   **source** - a regular expression describing the source identifier (case insensitive);&lt;br&gt;
+-   **eventid** - a regular expression describing the event identifier(s) (case sensitive);&lt;br&gt;
+-   **maxproclines** - the maximum number of new lines per second the agent will analyze (cannot exceed 10000).
+The default value is 10*'MaxLinesPerSecond' in [zabbix_agentd.conf](/manual/appendix/config/zabbix_agentd_win).&lt;br&gt;
+-   **mode** - possible values: *all* (default) or *skip* - skip the processing of older data (affects only newly created items).
+
+Comments:
+
+-   The item must be configured as an [active check](/manual/appendix/items/activepassive#active_checks);
+-   The agent is unable to send in events from the "Forwarded events" log;
+-   Windows Eventing 6.0 is supported;
+-   Selecting a non-Log [type of information](/manual/config/items/item#configuration) for this item will lead to the loss of local timestamp, as well as log severity and source information;
+-   See also additional information on [log monitoring](/manual/config/items/itemtypes/log_items).
+
+Examples:
+
+```default
+eventlog.count[System,,"Warning|Error"]
+eventlog.count[Windows PowerShell,,,,,,skip]
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2304e84f" xml:space="preserve">
+        <source>
+##### net.if.list {#net.if.list}
+
+&lt;br&gt;
+The network interface list (includes interface type, status, IPv4 address, description).&lt;br&gt;
+Return value: *Text*.
+
+Comments:
+
+-   Multi-byte interface names supported;
+-   Disabled interfaces are not listed;
+-   Enabling/disabling some components may change their ordering in the Windows interface name;
+-   Some Windows versions (for example, Server 2008) might require the latest updates installed to support non-ASCII characters in interface names.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9a990f49" xml:space="preserve">
+        <source>
+##### perf_counter[counter,&lt;interval&gt;] {#perf.counter}
+
+&lt;br&gt;
+The value of any Windows performance counter.&lt;br&gt;
+Return value: *Integer*, *float*, *string* or *text* (depending on the request).
+
+Parameters:
+
+-   **counter** - the path to the counter;&lt;br&gt;
+-   **interval** - the last N seconds for storing the average value.
+The `interval` must be between 1 and 900 seconds (included) and the default value is 1.
+
+Comments:
+
+-   This item follows UNC paths, which can be a [security risk](/manual/best_practices/security/access_control#unc-path-access-on-windows-by-zabbix-agent);
+-   `interval` is used for counters that require more than one sample (like CPU utilization), so the check returns an average value for last "interval" seconds every time;
+-   Performance Monitor can be used to obtain the list of available counters.
+-   See also: [Windows performance counters](/manual/config/items/perfcounters).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="68dc3c35" xml:space="preserve">
+        <source>
+##### perf_counter_en[counter,&lt;interval&gt;] {#perf.counter.en}
+
+&lt;br&gt;
+The value of any Windows performance counter in English.&lt;br&gt;
+Return value: *Integer*, *float*, *string* or *text* (depending on the request).
+
+Parameters:
+
+-   **counter** - the path to the counter in English;&lt;br&gt;
+-   **interval** - the last N seconds for storing the average value.
+The `interval` must be between 1 and 900 seconds (included) and the default value is 1.
+
+Comments:
+
+-   This item follows UNC paths, which can be a [security risk](/manual/best_practices/security/access_control#unc-path-access-on-windows-by-zabbix-agent);
+-   `interval` is used for counters that require more than one sample (like CPU utilization), so the check returns an average value for last "interval" seconds every time;
+-   This item is only supported on **Windows Server 2008/Vista** and above;
+-   You can find the list of English strings by viewing the following registry key: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib\009`.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f4ce8a45" xml:space="preserve">
+        <source>
+##### perf_instance.discovery[object] {#perf.instance.discovery}
+
+&lt;br&gt;
+The list of object instances of Windows performance counters.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/examples/windows_perf_instances).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameter:
+
+-   **object** - the object name (localized).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="817f7111" xml:space="preserve">
+        <source>
+##### perf_instance_en.discovery[object] {#perf.instance.en.discovery}
+
+&lt;br&gt;
+The list of object instances of Windows performance counters, discovered using the object names in English.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/examples/windows_perf_instances).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameter:
+
+-   **object** - the object name (in English).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="36e50fdd" xml:space="preserve">
+        <source>
+##### proc_info[process,&lt;attribute&gt;,&lt;type&gt;] {#proc.info}
+
+&lt;br&gt;
+Various information about specific process(es).&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **process** - the process name;&lt;br&gt;
+-   **attribute** - the requested process attribute;&lt;br&gt;
+-   **type** - the representation type (meaningful when more than one process with the same name exists)
+
+Comments:
+
+-   The following `attributes` are supported:&lt;br&gt;*vmsize* (default) - size of process virtual memory in Kbytes&lt;br&gt;*wkset* - size of process working set (amount of physical memory used by process) in Kbytes&lt;br&gt;*pf* - number of page faults&lt;br&gt;*ktime* - process kernel time in milliseconds&lt;br&gt;*utime* - process user time in milliseconds&lt;br&gt;*io\_read\_b* - number of bytes read by process during I/O operations&lt;br&gt;*io\_read\_op* - number of read operation performed by process&lt;br&gt;*io\_write\_b* - number of bytes written by process during I/O operations&lt;br&gt;*io\_write\_op* - number of write operation performed by process&lt;br&gt;*io\_other\_b* - number of bytes transferred by process during operations other than read and write operations&lt;br&gt;*io\_other\_op* - number of I/O operations performed by process, other than read and write operations&lt;br&gt;*gdiobj* - number of GDI objects used by process&lt;br&gt;*userobj* - number of USER objects used by process;&lt;br&gt;
+-   Valid `types` are:&lt;br&gt;*avg* (default) - average value for all processes named &lt;process&gt;&lt;br&gt;*min* - minimum value among all processes named &lt;process&gt;&lt;br&gt;*max* - maximum value among all processes named &lt;process&gt;&lt;br&gt;*sum* - sum of values for all processes named &lt;process&gt;;
+-   On a 64-bit system, a 64-bit Zabbix agent is required for this item to work correctly.&lt;br&gt;
+
+Examples:
+
+```default
+proc_info[iexplore.exe,wkset,sum] #retrieve the amount of physical memory taken by all Internet Explorer processes
+proc_info[iexplore.exe,pf,avg] #retrieve the average number of page faults for Internet Explorer processes
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ff3c15dc" xml:space="preserve">
+        <source>
+##### registry.data[key,&lt;value name&gt;] {#registry.data}
+
+&lt;br&gt;
+Return data for the specified value name in the Windows Registry key.&lt;br&gt;
+Return value: *Integer*, *string* or *text* (depending on the value type)
+
+Parameters:
+
+-   **key** - the registry key including the root key; root abbreviations (e.g. HKLM) are allowed;
+-   **value name** - the registry value name in the key (empty string "" by default).
+The default value is returned if the value name is not supplied.
+
+Comments:
+
+-   Supported root abbreviations:&lt;br&gt;HKCR - HKEY_CLASSES_ROOT&lt;br&gt;HKCC - HKEY_CURRENT_CONFIG&lt;br&gt;HKCU - HKEY_CURRENT_USER&lt;br&gt;HKCULS - HKEY_CURRENT_USER_LOCAL_SETTINGS&lt;br&gt;HKLM - HKEY_LOCAL_MACHINE&lt;br&gt;HKPD - HKEY_PERFORMANCE_DATA&lt;br&gt;HKPN - HKEY_PERFORMANCE_NLSTEXT&lt;br&gt;HKPT - HKEY_PERFORMANCE_TEXT&lt;br&gt;HKU - HKEY_USERS&lt;br&gt;
+-   Keys with spaces must be double-quoted.
+
+Examples:
+
+```default
+registry.data["HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting"] #return the data of the default value of this key
+registry.data["HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting","EnableZip"] #return the data of the value named "Enable Zip" in this key
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e1a87947" xml:space="preserve">
+        <source>
+##### registry.get[key,&lt;mode&gt;,&lt;name regexp&gt;] {#registry.get}
+
+&lt;br&gt;
+The list of Windows Registry values or keys located at given key.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **key** - the registry key including the root key; root abbreviations (e.g. HKLM) are allowed (see comments for registry.data\[\] to see full list of abbreviations);&lt;br&gt;
+-   **mode** - possible values:&lt;br&gt;*values* (default) or *keys*;&lt;br&gt;
+-   **name regexp** - only discover values with names that match the regexp (default - discover all values).
+Allowed only with *values* as `mode`.
+
+Keys with spaces must be double-quoted.
+
+Examples:
+
+```default
+registry.get[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall,values,"^DisplayName|DisplayVersion$"] #return the data of the values named "DisplayName" or "DisplayValue" in this key.
+The JSON will include details of the key, last subkey, value name, value type and value data.
+registry.get[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall,values] #return the data of the all values in this key.
+The JSON will include details of the key, last subkey, value name, value type and value data.
+registry.get[HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall,keys] #return all subkeys of this key.
+The JSON will include details of the key and last subkey.
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e7b67f01" xml:space="preserve">
+        <source>
+##### service.discovery {#service.discovery}
+
+&lt;br&gt;
+The list of Windows services.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/examples/windows_services).&lt;br&gt;
+Return value: *JSON object*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f01b9c46" xml:space="preserve">
+        <source>
+##### service.info[service,&lt;param&gt;] {#service.info}
+
+&lt;br&gt;
+Information about a service.&lt;br&gt;
+Return value: *Integer* - with `param` as *state*, *startup*; *String* - with `param` as *displayname*, *path*, *user*; *Text* - with `param` as *description*&lt;br&gt;Specifically for *state*: 0 - running, 1 - paused, 2 - start pending, 3 - pause pending, 4 - continue pending, 5 - stop pending, 6 - stopped, 7 - unknown, 255 - no such service&lt;br&gt;Specifically for *startup*: 0 - automatic, 1 - automatic delayed, 2 - manual, 3 - disabled, 4 - unknown, 5 - automatic trigger start, 6 - automatic delayed trigger start, 7 - manual trigger start
+
+Parameters:
+
+-   **service** - a real service name or its display name as seen in the MMC Services snap-in;
+-   **param** - *state* (default), *displayname*, *path*, *user*, *startup*, or *description*.
+
+Comments:
+
+-   Items like `service.info[service,state]` and `service.info[service]` will return the same information;
+-   Only with `param` as *state* this item returns a value for non-existing services (255).
+
+Examples:
+
+```default
+service.info[SNMPTRAP] - state of the SNMPTRAP service;
+service.info[SNMP Trap] - state of the same service, but with the display name specified;
+service.info[EventLog,startup] - the startup type of the EventLog service
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2d4eec00" xml:space="preserve">
+        <source>
+##### services[&lt;type&gt;,&lt;state&gt;,&lt;exclude&gt;] {#services}
+
+&lt;br&gt;
+The listing of services.&lt;br&gt;
+Return value: *0* - if empty; *Text* - the list of services separated by a newline.
+
+Parameters:
+
+-   **type** - *all* (default), *automatic*, *manual*, or *disabled*;
+-   **state** - *all* (default), *stopped*, *started*, *start_pending*, *stop_pending*, *running*, *continue_pending*, *pause_pending*, or *paused*;
+-   **exclude** - the services to exclude from the result.
+Excluded services should be listed in double quotes, separated by comma, without spaces.
+
+Examples:
+
+```default
+services[,started] #returns the list of started services;
+services[automatic, stopped] #returns the list of stopped services that should be running;
+services[automatic, stopped, "service1,service2,service3"] #returns the list of stopped services that should be running, excluding services named "service1", "service2" and "service3"
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ef131dd0" xml:space="preserve">
+        <source>
+##### vm.vmemory.size[&lt;type&gt;] {#vm.vmemory.size}
+
+&lt;br&gt;
+The virtual memory size in bytes or in percentage from the total.&lt;br&gt;
+Return value: *Integer* - for bytes; *float* - for percentage.
+
+Parameter:
+
+-   **type** - possible values: *available* (available virtual memory), *pavailable* (available virtual memory, in percent), *pused* (used virtual memory, in percent), *total* (total virtual memory, default), or *used* (used virtual memory)
+
+Comments:
+
+-   The monitoring of virtual memory statistics is based on:&lt;br&gt;
+    -   Total virtual memory on Windows (total physical + page file size);&lt;br&gt;
+    -   The maximum amount of memory Zabbix agent can commit;&lt;br&gt;
+    -   The current committed memory limit for the system or Zabbix agent, whichever is smaller.
+
+Example:
+
+```default
+vm.vmemory.size[pavailable] #return the available virtual memory, in percentage
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a80553ac" xml:space="preserve">
+        <source>
+##### wmi.get[&lt;namespace&gt;,&lt;query&gt;] {#wmi.get}
+
+&lt;br&gt;
+Execute a WMI query and return the first selected object.&lt;br&gt;
+Return value: *Integer*, *float*, *string* or *text* (depending on the request).
+
+Parameters:
+
+-   **namespace** - the WMI namespace;&lt;br&gt;
+-   **query** - the WMI query returning a single object.
+
+WMI queries are performed with [WQL](https://en.wikipedia.org/wiki/WQL).
+
+Example:
+
+```default
+wmi.get[root\cimv2,select status from Win32_DiskDrive where Name like '%PHYSICALDRIVE0%'] #returns the status of the first physical disk
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8c19f9d3" xml:space="preserve">
+        <source>
+##### wmi.getall[&lt;namespace&gt;,&lt;query&gt;] {#wmi.getall}
+
+&lt;br&gt;
+Execute a WMI query and return the whole response.
+Can be used for [low-level discovery](/manual/discovery/low_level_discovery/examples/wmi).&lt;br&gt;
+Return value: *JSON object*
+
+Parameters:
+
+-   **namespace** - the WMI namespace;&lt;br&gt;
+-   **query** - the WMI query.
+
+Comments:
+
+-   WMI queries are performed with [WQL](https://en.wikipedia.org/wiki/WQL).
+-   JSONPath [preprocessing](/manual/config/items/item#item_value_preprocessing) can be used to point to more specific values in the returned JSON.
+
+Example:
+
+```default
+wmi.getall[root\cimv2,select * from Win32_DiskDrive where Name like '%PHYSICALDRIVE%'] #returns status information of physical disks
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c2b4f623" xml:space="preserve">
+        <source>### Monitoring Windows services
+
+This tutorial provides step-by-step instructions for setting up the monitoring of Windows services.
+It is assumed that Zabbix server and agent are configured and operational.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="110cbb70" xml:space="preserve">
+        <source>##### Step 1
+
+Get the service name.
+
+You can get the service name by going to the MMC Services snap-in and bringing up the properties of the service.
+In the *General* tab you should see a field called "Service name".
+The value that follows is the name you will use when setting up an item for monitoring.
+For example, if you wanted to monitor the "workstation" service, then your service might be: **lanmanworkstation**.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d5dd9159" xml:space="preserve">
+        <source>##### Step 2
+
+[Configure an item](/manual/config/items/item) for monitoring the service.
+
+The item `service.info[service,&lt;param&gt;]` retrieves information about a particular service.
+Depending on the information you need, specify the `param` option which accepts the following values: *displayname*, *state*, *path*, *user*, *startup* or *description*.
+The default value is *state* if `param` is not specified (`service.info[service]`).
+
+The type of return value depends on chosen `param`: integer for *state* and *startup*; character string for *displayname*, *path* and *user*; text for *description*.
+
+Example:
+
+-   *Key:* `service.info[lanmanworkstation]`
+-   *Type of information:* Numeric (unsigned)
+
+The item `service.info[lanmanworkstation]` will retrieve information about the state of the service as a numerical value.
+To map a numerical value to a text representation in the frontend ("0" as "Running", "1" as "Paused", etc.), you can configure [value mapping](/manual/config/items/mapping#configuration) on the host on which the item is configured.
+To do this, either [link the template](/manual/config/templates/linking#linking-a-template) *Windows services by Zabbix agent* or *Windows services by Zabbix agent active* to the host, or configure on the host a new value map that is based on the *Windows service state* value map configured on the mentioned templates.
+
+Note that both of the mentioned templates have a discovery rule configured that will discover services automatically.
+If you do not want this, you can [disable the discovery rule](/manual/web_interface/frontend_sections/data_collection/hosts/discovery) on the host level once the template has been linked to the host.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bee949c4" xml:space="preserve">
+        <source>### Discovery of Windows services
+
+[Low-level discovery](/manual/discovery/low_level_discovery) provides a way to automatically create items, triggers, and graphs for different entities on a computer.
+Zabbix can automatically start monitoring Windows services on your machine, without the need to know the exact name of a service or create items for each service manually.
+A filter can be used to generate real items, triggers, and graphs only for services of interest.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/win_keys.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

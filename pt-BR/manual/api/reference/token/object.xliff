@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/token/object.md">
+    <body>
+      <trans-unit id="3683e83d" xml:space="preserve">
+        <source># Token object
+
+The following objects are directly related to the `token` API.</source>
+        <target># Objeto token
+
+Os seguintes objetos estão diretamente relacionados à API `token`.</target>
+      </trans-unit>
+      <trans-unit id="e5e50206" xml:space="preserve">
+        <source>### Token
+
+The token object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tokenid|ID|ID of the token.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the token.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the token.|
+|userid|ID|ID of the user that the token has been assigned to.&lt;br&gt;&lt;br&gt;Default: *current user*.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*|
+|lastaccess|timestamp|Most recent date and time the token was authenticated.&lt;br&gt;&lt;br&gt;"0" if the token has never been authenticated.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|status|integer|Token status.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled token;&lt;br&gt;1 - disabled token.|
+|expires\_at|timestamp|Token expiration date and time.&lt;br&gt;&lt;br&gt;"0" for never-expiring tokens.|
+|created\_at|timestamp|Token creation date and time.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|creator\_userid|ID|ID of the user that created the token.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Token
+
+O objeto token possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tokenid|ID|ID do token.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do token.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|description|text|Descrição do token.|
+|userid|ID|ID do usuário ao qual o token foi atribuído.&lt;br&gt;&lt;br&gt;Padrão: *usuário atual*.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*|
+|lastaccess|timestamp|Data e hora mais recente em que o token foi autenticado.&lt;br&gt;&lt;br&gt;"0" se o token nunca foi autenticado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|status|integer|Status do token.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* token habilitado;&lt;br&gt;1 - token desabilitado.|
+|expires\_at|timestamp|Data e hora de expiração do token.&lt;br&gt;&lt;br&gt;"0" para tokens que nunca expiram.|
+|created\_at|timestamp|Data e hora de criação do token.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|creator\_userid|ID|ID do usuário que criou o token.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

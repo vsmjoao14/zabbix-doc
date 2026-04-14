@@ -1,0 +1,1403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/internal.md">
+    <body>
+      <trans-unit id="8981e17d" xml:space="preserve">
+        <source># 8 Internal checks</source>
+        <target># 8 Verificações internas</target>
+      </trans-unit>
+      <trans-unit id="34928067" xml:space="preserve">
+        <source>#### Overview
+
+Internal checks allow to monitor the internal processes of Zabbix.
+In other words, you can monitor what goes on with Zabbix server or Zabbix proxy.
+
+Internal checks are calculated:
+
+-   on Zabbix server - if the host is monitored by server
+-   on Zabbix proxy - if the host is monitored by proxy
+
+Internal checks are processed by server or proxy regardless of the host maintenance status.
+
+To use this item, choose the **Zabbix internal** item type.
+
+::: notetip
+Internal checks are processed by Zabbix pollers.
+:::</source>
+        <target>#### Visão geral
+
+As verificações internas permitem monitorar os processos internos do Zabbix.
+Em outras palavras, você pode monitorar o que acontece com o Zabbix server ou o Zabbix proxy.
+
+As verificações internas são calculadas:
+
+-   no Zabbix server - se o host for monitorado pelo server
+-   no Zabbix proxy - se o host for monitorado pelo proxy
+
+As verificações internas são processadas pelo server ou proxy independentemente do status de manutenção do host.
+
+Para usar este item, escolha o tipo de item **Zabbix internal**.
+
+::: notetip
+As verificações internas são processadas pelos pollers do Zabbix.
+:::</target>
+      </trans-unit>
+      <trans-unit id="5d8f3b63" xml:space="preserve">
+        <source>#### Performance
+
+Using some internal items may negatively affect performance.
+These items are:
+
+-   `zabbix[host,,items]`
+-   `zabbix[host,,items_unsupported]`
+-   `zabbix[hosts]`
+-   `zabbix[items]`
+-   `zabbix[items_unsupported]`
+-   `zabbix[queue,,]`
+-   `zabbix[requiredperformance]`
+-   `zabbix[stats,,,queue,,]`
+-   `zabbix[triggers]`
+
+The [System information](/manual/web_interface/frontend_sections/reports/status_of_zabbix) and [Queue](/manual/web_interface/frontend_sections/administration/queue) 
+frontend sections are also affected.</source>
+        <target>#### Desempenho
+
+O uso de alguns itens internos pode afetar negativamente o desempenho.
+Esses itens são:
+
+-   `zabbix[host,,items]`
+-   `zabbix[host,,items_unsupported]`
+-   `zabbix[hosts]`
+-   `zabbix[items]`
+-   `zabbix[items_unsupported]`
+-   `zabbix[queue,,]`
+-   `zabbix[requiredperformance]`
+-   `zabbix[stats,,,queue,,]`
+-   `zabbix[triggers]`
+
+As seções do frontend [Informações do sistema](/manual/web_interface/frontend_sections/reports/status_of_zabbix) e [Fila](/manual/web_interface/frontend_sections/administration/queue) também são afetadas.</target>
+      </trans-unit>
+      <trans-unit id="74b446f4" xml:space="preserve">
+        <source>#### Supported checks
+
+The item keys are listed without customizable parameters and additional information.
+Click on the item key to see the full details.
+
+|Item key|Description|
+|--|--------|
+|[zabbix\[boottime\]](#boottime)|The startup time of Zabbix server or Zabbix proxy process in seconds.|
+|[zabbix\[cluster,discovery,nodes\]](#cluster.discovery)|Discovers the [high availability cluster](/manual/concepts/server/ha) nodes.|
+|[zabbix\[connector_queue\]](#connector.queue)|The count of values enqueued in the connector queue.|
+|[zabbix\[discovery_queue\]](#discovery.queue)|The count of network checks enqueued in the discovery queue.|
+|[zabbix\[host,,items\]](#host.items)|The number of enabled items (supported and not supported) on the host.|
+|[zabbix\[host,,items_unsupported\]](#host.items.unsupported)|The number of enabled unsupported items on the host.|
+|[zabbix\[host,,maintenance\]](#maintenance)|The current maintenance status of the host.|
+|[zabbix\[host,active_agent,available\]](#active.available)|The availability of active agent checks on the host.|
+|[zabbix\[host,discovery,interfaces\]](#discovery.interfaces)|The details of all configured interfaces of the host in Zabbix frontend.|
+|[zabbix\[host,,available\]](#host.available)|The availability of the main interface of a particular type of checks on the host.|
+|[zabbix\[hosts\]](#hosts)|The number of monitored hosts.|
+|[zabbix\[items\]](#items)|The number of enabled items (supported and not supported).|
+|[zabbix\[items_unsupported\]](#items.unsupported)|The number of unsupported items.|
+|[zabbix\[java,,\]](#java)|The information about Zabbix Java gateway.|
+|[zabbix\[lld_queue\]](#lld.queue)|The count of values enqueued in the low-level discovery processing queue.|
+|[zabbix\[preprocessing\]](#preprocessing)|Statistics of the values received by the preprocessing manager.|
+|[zabbix\[preprocessing_queue\]](#preprocessing.queue)|The count of values enqueued in the preprocessing queue.|
+|[zabbix\[process,,,\]](#process)|The percentage of time a particular Zabbix process or a group of processes (identified by \&lt;type\&gt; and \&lt;mode\&gt;) spent in \&lt;state\&gt;.|
+|[zabbix\[proxy,,\]](#proxy)|The information about Zabbix proxy.|
+|[zabbix\[proxy,discovery\]](#proxy.discovery)|The list of Zabbix proxies.|
+|[zabbix\[proxy group,,available\]](#proxy.group.a)|The number of online proxies in a proxy group.|
+|[zabbix\[proxy group,,pavailable\]](#proxy.group.b)|The percentage of online proxies in a proxy group.|
+|[zabbix\[proxy group,,proxies\]](#proxy.group.c)|The list of Zabbix proxies in a proxy group.|
+|[zabbix\[proxy group,,state\]](#proxy.group.d)|The state of a proxy group.|
+|[zabbix\[proxy group,discovery\]](#proxy.group.e)|Returns a list of proxy groups with configuration data and real-time data.|
+|[zabbix\[proxy_buffer,buffer,\]](#proxy.buffer.mode)|Returns the proxy memory buffer usage statistics.|
+|[zabbix\[proxy_buffer,state,changes\]](#proxy.state.changes)|Returns the number of state changes between disk/memory buffer modes since start.|
+|[zabbix\[proxy_buffer,state,current\]](#proxy.state.current)|Returns the current working state where the new data are being stored.|
+|[zabbix\[proxy_history\]](#proxy.history)|The number of values in the proxy history table waiting to be sent to the server.|
+|[zabbix\[queue,,\]](#queue)|The number of monitored items in the queue which are delayed at least by \&lt;from\&gt; seconds, but less than \&lt;to\&gt; seconds.|
+|[zabbix\[rcache,,\]](#rcache)|The availability statistics of the Zabbix configuration cache.|
+|[zabbix\[requiredperformance\]](#required.performance)|The required performance of Zabbix server or Zabbix proxy, in new values per second expected.|
+|[zabbix\[stats,,\]](#stats)|Returns the internal metrics of a Zabbix server or proxy. If \&lt;ip\&gt; and \&lt;port\&gt; are specified, metrics are retrieved from the remote instance; otherwise, from the local instance.|
+|[zabbix\[stats,,,queue,,\]](#stats.queue)|Returns the internal queue metrics of a Zabbix server or proxy. If \&lt;ip\&gt; and \&lt;port\&gt; are specified, metrics are retrieved from the remote instance; otherwise, from the local instance.|
+|[zabbix\[tcache,,\]](#tcache)|The effectiveness statistics of the Zabbix trend function cache.|
+|[zabbix\[triggers\]](#triggers)|The number of enabled triggers in Zabbix database, with all items enabled on enabled hosts.|
+|[zabbix\[uptime\]](#uptime)|The uptime of the Zabbix server or proxy process in seconds.|
+|[zabbix\[vcache,buffer,\]](#vcache)|The availability statistics of the Zabbix value cache.|
+|[zabbix\[vcache,cache,\]](#vcache.parameter)|The effectiveness statistics of the Zabbix value cache.|
+|[zabbix\[version\]](#version)|The version of Zabbix server or proxy.|
+|[zabbix\[vmware,buffer,\]](#vmware)|The availability statistics of the Zabbix vmware cache.|
+|[zabbix\[vps,written\]](#vps)|The total number of history values written to database.|
+|[zabbix\[wcache,,\]](#wcache)|The statistics and availability of the Zabbix write cache.|</source>
+        <target>#### Checagens suportadas
+
+As chaves de item são listadas sem parâmetros personalizáveis e informações adicionais.
+Clique na chave do item para ver os detalhes completos.
+
+|Chave do item|Descrição|
+|--|--------|
+|[zabbix\[boottime\]](#boottime)|O tempo de inicialização do processo do Zabbix server ou Zabbix proxy em segundos.|
+|[zabbix\[cluster,discovery,nodes\]](#cluster.discovery)|Descobre os [nós do cluster de alta disponibilidade](/manual/concepts/server/ha).|
+|[zabbix\[connector_queue\]](#connector.queue)|A contagem de valores enfileirados na fila do conector.|
+|[zabbix\[discovery_queue\]](#discovery.queue)|A contagem de checagens de rede enfileiradas na fila de descoberta.|
+|[zabbix\[host,,items\]](#host.items)|O número de items habilitados (suportados e não suportados) no host.|
+|[zabbix\[host,,items_unsupported\]](#host.items.unsupported)|O número de items habilitados e não suportados no host.|
+|[zabbix\[host,,maintenance\]](#maintenance)|O status de manutenção atual do host.|
+|[zabbix\[host,active_agent,available\]](#active.available)|A disponibilidade das checagens de agent ativo no host.|
+|[zabbix\[host,discovery,interfaces\]](#discovery.interfaces)|Os detalhes de todas as interfaces configuradas do host no frontend do Zabbix.|
+|[zabbix\[host,,available\]](#host.available)|A disponibilidade da interface principal de um tipo específico de checagem no host.|
+|[zabbix\[hosts\]](#hosts)|O número de hosts monitorados.|
+|[zabbix\[items\]](#items)|O número de items habilitados (suportados e não suportados).|
+|[zabbix\[items_unsupported\]](#items.unsupported)|O número de items não suportados.|
+|[zabbix\[java,,\]](#java)|As informações sobre o Zabbix Java gateway.|
+|[zabbix\[lld_queue\]](#lld.queue)|A contagem de valores enfileirados na fila de processamento de descoberta de baixo nível.|
+|[zabbix\[preprocessing\]](#preprocessing)|Estatísticas dos valores recebidos pelo gerenciador de pré-processamento.|
+|[zabbix\[preprocessing_queue\]](#preprocessing.queue)|A contagem de valores enfileirados na fila de pré-processamento.|
+|[zabbix\[process,,,\]](#process)|A porcentagem de tempo que um processo específico do Zabbix ou um grupo de processos (identificados por \&lt;type\&gt; e \&lt;mode\&gt;) passou em \&lt;state\&gt;.|
+|[zabbix\[proxy,,\]](#proxy)|As informações sobre o Zabbix proxy.|
+|[zabbix\[proxy,discovery\]](#proxy.discovery)|A lista de proxies do Zabbix.|
+|[zabbix\[proxy group,,available\]](#proxy.group.a)|O número de proxies online em um grupo de proxy.|
+|[zabbix\[proxy group,,pavailable\]](#proxy.group.b)|A porcentagem de proxies online em um grupo de proxy.|
+|[zabbix\[proxy group,,proxies\]](#proxy.group.c)|A lista de proxies do Zabbix em um grupo de proxy.|
+|[zabbix\[proxy group,,state\]](#proxy.group.d)|O estado de um grupo de proxy.|
+|[zabbix\[proxy group,discovery\]](#proxy.group.e)|Retorna uma lista de grupos de proxy com dados de configuração e dados em tempo real.|
+|[zabbix\[proxy_buffer,buffer,\]](#proxy.buffer.mode)|Retorna as estatísticas de uso do buffer de memória do proxy.|
+|[zabbix\[proxy_buffer,state,changes\]](#proxy.state.changes)|Retorna o número de mudanças de estado entre os modos de buffer disco/memória desde o início.|
+|[zabbix\[proxy_buffer,state,current\]](#proxy.state.current)|Retorna o estado de trabalho atual onde os novos dados estão sendo armazenados.|
+|[zabbix\[proxy_history\]](#proxy.history)|O número de valores na tabela de histórico do proxy aguardando para serem enviados ao server.|
+|[zabbix\[queue,,\]](#queue)|O número de items monitorados na fila que estão atrasados pelo menos \&lt;from\&gt; segundos, mas menos de \&lt;to\&gt; segundos.|
+|[zabbix\[rcache,,\]](#rcache)|As estatísticas de disponibilidade do cache de configuração do Zabbix.|
+|[zabbix\[requiredperformance\]](#required.performance)|O desempenho necessário do Zabbix server ou Zabbix proxy, em novos valores por segundo esperados.|
+|[zabbix\[stats,,\]](#stats)|Retorna as métricas internas de um Zabbix server ou proxy. Se \&lt;ip\&gt; e \&lt;port\&gt; forem especificados, as métricas são recuperadas da instância remota; caso contrário, da instância local.|
+|[zabbix\[stats,,,queue,,\]](#stats.queue)|Retorna as métricas internas da fila de um Zabbix server ou proxy. Se \&lt;ip\&gt; e \&lt;port\&gt; forem especificados, as métricas são recuperadas da instância remota; caso contrário, da instância local.|
+|[zabbix\[tcache,,\]](#tcache)|As estatísticas de efetividade do cache de função de tendência do Zabbix.|
+|[zabbix\[triggers\]](#triggers)|O número de triggers habilitados no banco de dados do Zabbix, com todos os items habilitados em hosts habilitados.|
+|[zabbix\[uptime\]](#uptime)|O tempo de atividade do processo do Zabbix server ou proxy em segundos.|
+|[zabbix\[vcache,buffer,\]](#vcache)|As estatísticas de disponibilidade do cache de valores do Zabbix.|
+|[zabbix\[vcache,cache,\]](#vcache.parameter)|As estatísticas de efetividade do cache de valores do Zabbix.|
+|[zabbix\[version\]](#version)|A versão do Zabbix server ou proxy.|
+|[zabbix\[vmware,buffer,\]](#vmware)|As estatísticas de disponibilidade do cache vmware do Zabbix.|
+|[zabbix\[vps,written\]](#vps)|O número total de valores de histórico gravados no banco de dados.|
+|[zabbix\[wcache,,\]](#wcache)|As estatísticas e disponibilidade do cache de escrita do Zabbix.|</target>
+      </trans-unit>
+      <trans-unit id="0f6066ab" xml:space="preserve">
+        <source>#### Item key details
+
+-   Parameters without angle brackets are mandatory and must be used *as is* (for example, "host" and "available" in `zabbix[host,&lt;type&gt;,available]`).
+-   Parameters with angle brackets **&lt;** **&gt;** must be replaced with a valid value.
+If a parameter has a default value, it can be omitted.
+-   Values for items and item parameters labeled "not supported on proxy" can only be retrieved if the host is monitored by server.
+Conversely, values "not supported on server" can only be retrieved if the host is monitored by proxy.</source>
+        <target>#### Detalhes da chave do item
+
+-   Parâmetros sem colchetes angulares são obrigatórios e devem ser usados *como estão* (por exemplo, "host" e "available" em `zabbix[host,&lt;type&gt;,available]`).
+-   Parâmetros com colchetes angulares **&lt;** **&gt;** devem ser substituídos por um valor válido.
+Se um parâmetro tiver um valor padrão, ele pode ser omitido.
+-   Valores para itens e parâmetros de item rotulados como "não suportado em proxy" só podem ser recuperados se o host for monitorado pelo server.
+Da mesma forma, valores "não suportados em server" só podem ser recuperados se o host for monitorado por proxy.</target>
+      </trans-unit>
+      <trans-unit id="e52bbd1a" xml:space="preserve">
+        <source>
+##### zabbix[boottime] {#boottime}
+
+&lt;br&gt;
+The startup time of Zabbix server or Zabbix proxy process in seconds.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[boottime] {#boottime}
+
+&lt;br&gt;
+O tempo de inicialização do processo do Zabbix server ou Zabbix proxy em segundos.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="d1cde038" xml:space="preserve">
+        <source>
+##### zabbix[cluster,discovery,nodes] {#cluster.discovery}
+
+&lt;br&gt;
+Discovers the [high availability cluster](/manual/concepts/server/ha) nodes.&lt;br&gt;
+Return value: *JSON object*.
+
+Comments:
+
+-   This item can be used in low-level discovery.
+-   Returned fields mostly match properties of the [High availability node object](/manual/api/reference/hanode/object).
+-   Additional fields:
+    -   `db_timestamp` — current server time (Unix timestamp) included in the response
+    -   `lastaccess_age` — seconds since the last node heartbeat (db_timestamp - lastaccess)
+    -   `status` — node state:
+        -   0 — standby
+        -   1 — stopped manually
+        -   2 — unavailable
+        -   3 — active
+
+Example of return values:
+
+```json
+[
+  {
+    "id": "ckvupihk70001z8mkpw5cg0u3",
+    "name": "zabbix-prod-01",
+    "status": 3,
+    "address": "10.0.4.12:10051",
+    "port": 10051,
+    "lastaccess": 1756115995,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 5
+  },
+  {
+    "id": "ckvx2a9k70004b1nq2hz9d7f",
+    "name": "zabbix-standby-02",
+    "status": 0,
+    "address": "10.0.4.13:10051",
+    "port": 10051,
+    "lastaccess": 1756115550,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 450
+  },
+  {
+    "id": "ckw0bq3l70007y4r1a0m5kz8",
+    "name": "zabbix-backup-eu1",
+    "status": 1,
+    "address": "backup.example.com:10051",
+    "port": 10051,
+    "lastaccess": 1756105080,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 10920
+  }
+]
+```</source>
+        <target>##### zabbix[cluster,discovery,nodes] {#cluster.discovery}
+
+&lt;br&gt;
+Descobre os [nós do cluster de alta disponibilidade](/manual/concepts/server/ha).&lt;br&gt;
+Valor de retorno: *objeto JSON*.
+
+Comentários:
+
+-   Este item pode ser usado em descoberta de baixo nível.
+-   Os campos retornados correspondem principalmente às propriedades do [objeto de nó de alta disponibilidade](/manual/api/reference/hanode/object).
+-   Campos adicionais:
+    -   `db_timestamp` — hora atual do server (timestamp Unix) incluída na resposta
+    -   `lastaccess_age` — segundos desde o último heartbeat do nó (db_timestamp - lastaccess)
+    -   `status` — estado do nó:
+        -   0 — standby
+        -   1 — parado manualmente
+        -   2 — indisponível
+        -   3 — ativo
+
+Exemplo de valores de retorno:
+
+```json
+[
+  {
+    "id": "ckvupihk70001z8mkpw5cg0u3",
+    "name": "zabbix-prod-01",
+    "status": 3,
+    "address": "10.0.4.12:10051",
+    "port": 10051,
+    "lastaccess": 1756115995,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 5
+  },
+  {
+    "id": "ckvx2a9k70004b1nq2hz9d7f",
+    "name": "zabbix-standby-02",
+    "status": 0,
+    "address": "10.0.4.13:10051",
+    "port": 10051,
+    "lastaccess": 1756115550,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 450
+  },
+  {
+    "id": "ckw0bq3l70007y4r1a0m5kz8",
+    "name": "zabbix-backup-eu1",
+    "status": 1,
+    "address": "backup.example.com:10051",
+    "port": 10051,
+    "lastaccess": 1756105080,
+    "db_timestamp": 1756116000,
+    "lastaccess_age": 10920
+  }
+]
+```</target>
+      </trans-unit>
+      <trans-unit id="09c4f0cf" xml:space="preserve">
+        <source>
+##### zabbix[connector_queue] {#connector.queue}
+
+&lt;br&gt;
+The count of values enqueued in the connector queue.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[connector_queue] {#connector.queue}
+
+&lt;br&gt;
+A contagem de valores enfileirados na fila do conector.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="fcd989ee" xml:space="preserve">
+        <source>
+##### zabbix[discovery_queue] {#discovery.queue}
+
+&lt;br&gt;
+The count of network checks enqueued in the discovery queue.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[discovery_queue] {#discovery.queue}
+
+&lt;br&gt;
+A contagem de verificações de rede enfileiradas na fila de descoberta.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="f065c85f" xml:space="preserve">
+        <source>
+##### zabbix[host,,items] {#host.items}
+
+&lt;br&gt;
+The number of enabled items (supported and not supported) on the host.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[host,,items] {#host.items}
+
+&lt;br&gt;
+O número de items habilitados (suportados e não suportados) no host.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="31a0bdcc" xml:space="preserve">
+        <source>
+##### zabbix[host,,items_unsupported] {#host.items.unsupported}
+
+&lt;br&gt;
+The number of enabled unsupported items on the host.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[host,,items_unsupported] {#host.items.unsupported}
+
+&lt;br&gt;
+O número de items habilitados e não suportados no host.&lt;br&gt;
+Valor de retorno: *Integer*.</target>
+      </trans-unit>
+      <trans-unit id="6220db31" xml:space="preserve">
+        <source>
+##### zabbix[host,,maintenance] {#maintenance}
+
+&lt;br&gt;
+The current maintenance status of the host.&lt;br&gt;
+Return values: *0* - normal state; *1* - maintenance with data collection; *2* - maintenance without data collection.
+
+Comments:
+
+-   This item is always processed by Zabbix server regardless of the host location (on server or proxy).
+The proxy will not receive this item with configuration data.
+-   The second parameter must be empty and is reserved for future use.</source>
+        <target>##### zabbix[host,,maintenance] {#maintenance}
+
+&lt;br&gt;
+O status de manutenção atual do host.&lt;br&gt;
+Valores de retorno: *0* - estado normal; *1* - manutenção com coleta de dados; *2* - manutenção sem coleta de dados.
+
+Comentários:
+
+-   Este item é sempre processado pelo Zabbix server, independentemente da localização do host (no server ou proxy).
+O proxy não receberá este item com os dados de configuração.
+-   O segundo parâmetro deve estar vazio e é reservado para uso futuro.</target>
+      </trans-unit>
+      <trans-unit id="ec7187d4" xml:space="preserve">
+        <source>
+##### zabbix[host,active_agent,available] {#active.available}
+
+&lt;br&gt;
+The availability of active agent checks on the host.&lt;br&gt;
+Return values: *0* - unknown; *1* - available; *2* - not available.</source>
+        <target>##### zabbix[host,active_agent,available] {#active.available}
+
+&lt;br&gt;
+A disponibilidade de verificações de agent ativo no host.&lt;br&gt;
+Valores de retorno: *0* - desconhecido; *1* - disponível; *2* - não disponível.</target>
+      </trans-unit>
+      <trans-unit id="48ad1e26" xml:space="preserve">
+        <source>
+##### zabbix[host,discovery,interfaces] {#discovery.interfaces}
+
+&lt;br&gt;
+The details of all configured interfaces of the host in Zabbix frontend.&lt;br&gt;
+Return value: *JSON object*.
+
+Comments:
+
+-   This item can be used in [low-level discovery](/manual/discovery/low_level_discovery/examples/host_interfaces).
+-   This item is not supported on Zabbix proxy.</source>
+        <target>##### zabbix[host,discovery,interfaces] {#discovery.interfaces}
+
+&lt;br&gt;
+Os detalhes de todas as interfaces configuradas do host no frontend do Zabbix.&lt;br&gt;
+Valor de retorno: *objeto JSON*.
+
+Comentários:
+
+-   Este item pode ser usado na [descoberta de baixo nível](/manual/discovery/low_level_discovery/examples/host_interfaces).
+-   Este item não é suportado no proxy Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="9752a684" xml:space="preserve">
+        <source>
+##### zabbix[host,&lt;type&gt;,available] {#host.available}
+
+&lt;br&gt;
+The availability of the main interface of a particular type of checks on the host.&lt;br&gt;
+Return values: *0* - unknown; *1* - available; *2* - not available.
+
+Parameters:
+
+-   **type** - *agent*, *snmp*, *ipmi*, or *jmx*.
+
+Comments:
+
+-   The item value is calculated according to the configuration parameters regarding host [unreachability/unavailability](/manual/appendix/items/unreachability).</source>
+        <target>##### zabbix[host,&lt;type&gt;,available] {#host.available}
+
+&lt;br&gt;
+A disponibilidade da interface principal de um determinado tipo de checagem no host.&lt;br&gt;
+Valores de retorno: *0* - desconhecido; *1* - disponível; *2* - não disponível.
+
+Parâmetros:
+
+-   **type** - *agent*, *snmp*, *ipmi* ou *jmx*.
+
+Comentários:
+
+-   O valor do item é calculado de acordo com os parâmetros de configuração relacionados à [inacessibilidade/indisponibilidade](/manual/appendix/items/unreachability) do host.</target>
+      </trans-unit>
+      <trans-unit id="a65ef5bf" xml:space="preserve">
+        <source>
+##### zabbix[hosts] {#hosts}
+
+&lt;br&gt;
+The number of monitored hosts.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[hosts] {#hosts}
+
+&lt;br&gt;
+O número de hosts monitorados.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="f291ac50" xml:space="preserve">
+        <source>
+##### zabbix[items] {#items}
+
+&lt;br&gt;
+The number of enabled items (supported and not supported).&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[items] {#items}
+
+&lt;br&gt;
+O número de items habilitados (suportados e não suportados).&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="53295b6d" xml:space="preserve">
+        <source>
+##### zabbix[items_unsupported] {#items.unsupported}
+
+&lt;br&gt;
+The number of unsupported items.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[items_unsupported] {#items.unsupported}
+
+&lt;br&gt;
+O número de items não suportados.&lt;br&gt;
+Valor de retorno: *Integer*.</target>
+      </trans-unit>
+      <trans-unit id="ba37fff4" xml:space="preserve">
+        <source>
+##### zabbix[java,,&lt;param&gt;] {#java}
+
+&lt;br&gt;
+The information about Zabbix Java gateway.&lt;br&gt;
+Return values: *1* - if &lt;param&gt; is *ping*; *Java gateway version* -  if &lt;param&gt; is *version* (for example: "7.0.0").
+
+Parameters:
+
+-   **param** - *ping* or *version*.
+
+Comments:
+
+-   This item can be used to check Java gateway availability using the `nodata()` trigger function.
+-   The second parameter must be empty and is reserved for future use.</source>
+        <target>##### zabbix[java,,&lt;param&gt;] {#java}
+
+&lt;br&gt;
+A informação sobre o Zabbix Java gateway.&lt;br&gt;
+Valores de retorno: *1* - se &lt;param&gt; for *ping*; *versão do Java gateway* - se &lt;param&gt; for *version* (por exemplo: "7.0.0").
+
+Parâmetros:
+
+-   **param** - *ping* ou *version*.
+
+Comentários:
+
+-   Este item pode ser usado para verificar a disponibilidade do Java gateway usando a função de trigger `nodata()`.
+-   O segundo parâmetro deve estar vazio e é reservado para uso futuro.</target>
+      </trans-unit>
+      <trans-unit id="8f8235d6" xml:space="preserve">
+        <source>
+##### zabbix[lld_queue] {#lld.queue}
+
+&lt;br&gt;
+The count of values enqueued in the low-level discovery processing queue.&lt;br&gt;
+Return value: *Integer*.
+
+Comments:
+
+-   This item can be used to monitor the low-level discovery processing queue length.</source>
+        <target>##### zabbix[lld_queue] {#lld.queue}
+
+&lt;br&gt;
+A contagem de valores enfileirados na fila de processamento de descoberta de baixo nível.&lt;br&gt;
+Valor de retorno: *Integer*.
+
+Comentários:
+
+-   Este item pode ser usado para monitorar o comprimento da fila de processamento de descoberta de baixo nível.</target>
+      </trans-unit>
+      <trans-unit id="b01e6c31" xml:space="preserve">
+        <source>
+##### zabbix[preprocessing] {#preprocessing}
+
+&lt;br&gt;
+Statistics of the values received by the preprocessing manager:
+
+- *queued* - the number and size of queued values that require preprocessing (counter)
+- *direct* - the number and size of queued values that do not require preprocessing (counter)
+- *queue* - the count of values enqueued in the preprocessing queue (same as `zabbix[preprocessing_queue]`)
+
+Return value: *JSON*.
+
+This item is supported since Zabbix 7.0.12.
+
+Example of return values:
+
+```json
+{"data":
+    {
+    "queued": {
+        "count": 106,
+        "size": 58620
+    },
+    "direct": {
+        "count": 395,
+        "size": 33843
+    },
+    "queue": 0
+    }
+}
+```</source>
+        <target>##### zabbix[preprocessing] {#preprocessing}
+
+&lt;br&gt;
+Estatísticas dos valores recebidos pelo gerenciador de pré-processamento:
+
+- *queued* - o número e o tamanho dos valores em fila que requerem pré-processamento (contador)
+- *direct* - o número e o tamanho dos valores em fila que não requerem pré-processamento (contador)
+- *queue* - a contagem de valores enfileirados na fila de pré-processamento (igual a `zabbix[preprocessing_queue]`)
+
+Valor de retorno: *JSON*.
+
+Este item é suportado desde o Zabbix 7.0.12.
+
+Exemplo de valores de retorno:
+
+```json
+{"data":
+    {
+    "queued": {
+        "count": 106,
+        "size": 58620
+    },
+    "direct": {
+        "count": 395,
+        "size": 33843
+    },
+    "queue": 0
+    }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3e07a93d" xml:space="preserve">
+        <source>
+##### zabbix[preprocessing_queue] {#preprocessing.queue}
+
+&lt;br&gt;
+The count of values enqueued in the preprocessing queue.&lt;br&gt;
+Return value: *Integer*.
+
+Comments:
+
+-   This item can be used to monitor the preprocessing queue length.</source>
+        <target>##### zabbix[preprocessing_queue] {#preprocessing.queue}
+
+&lt;br&gt;
+A contagem de valores enfileirados na fila de pré-processamento.&lt;br&gt;
+Valor de retorno: *Integer*.
+
+Comentários:
+
+-   Este item pode ser usado para monitorar o comprimento da fila de pré-processamento.</target>
+      </trans-unit>
+      <trans-unit id="b74b9537" xml:space="preserve">
+        <source>
+##### zabbix[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;] {#process}
+
+&lt;br&gt;
+The percentage of time a particular Zabbix process or a group of processes (identified by \&lt;type\&gt; and \&lt;mode\&gt;) spent in \&lt;state\&gt;.
+It is calculated for the last minute only.&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **type** - for [server processes](/manual/concepts/server#server_process_types_and_threads): *agent poller*, *alert manager*, *alert syncer*, *alerter*, *availability manager*, *browser poller*, *configuration syncer*, *configuration syncer worker*, *connector manager*, *connector worker*, *discovery manager*, *discovery worker*, *escalator*, *ha manager* (*since Zabbix 7.0.5*), *history poller*, *history syncer*, *housekeeper*, *http agent poller*, *http poller*, *icmp pinger*, *internal poller*, *ipmi manager*, *ipmi poller*, *java poller*, *lld manager*, *lld worker*, *odbc poller*, *poller*, *preprocessing manager*, *preprocessing worker*, *proxy group manager*, *proxy poller*, *self-monitoring*, *service manager*, *snmp poller*, *snmp trapper*, *task manager*, *timer*, *trapper*, *trigger housekeeper*, *unreachable poller*, *vmware collector*;&lt;br&gt;for [proxy processes](/manual/concepts/proxy#proxy_process_types_and_threads): *agent poller*, *availability manager*, *browser poller*, *configuration syncer*, *data sender*, *discovery manager*, *discovery worker*, *history syncer*, *housekeeper*, *http agent poller*, *http poller*, *icmp pinger*, *internal poller*, *ipmi manager*, *ipmi poller*, *java poller*, *odbc poller*, *poller*, *preprocessing manager*, *preprocessing worker*, *self-monitoring*, *snmp poller*, *snmp trapper*, *task manager*, *trapper*, *unreachable poller*, *vmware collector*;
+-   **mode** - *avg* - average value for all processes of a given type (default);&lt;br&gt;*count* - returns number of forks for a given process type, &lt;state&gt; should not be specified;&lt;br&gt;*max* - maximum value;&lt;br&gt;*min* - minimum value;&lt;br&gt;*&lt;process number&gt;* - process number (between 1 and the number of pre-forked instances; for example, if 4 trappers are running, the value is between 1 and 4);
+-   **state** - *busy* - process is in busy state, for example, the processing request (default);&lt;br&gt;*idle* - process is in idle state doing nothing.
+
+Comments:
+
+-   If \&lt;mode\&gt; is a Zabbix process number that is not running (for example, with 5 pollers running the \&lt;mode\&gt; is specified to be 6), such an item will turn unsupported.
+-   Minimum and maximum refers to the usage percentage for a single process.
+So if in a group of 3 pollers usage percentages per process were 2, 18 and 66, min would return 2 and max would return 66.
+-   Processes report what they are doing in shared memory and the self-monitoring process summarizes that data each second.
+State changes (busy/idle) are registered upon change - thus a process that becomes busy registers as such and doesn't change or update the state until it becomes idle.
+This ensures that even fully hung processes will be correctly registered as 100% busy.
+-   Currently, "busy" means "not sleeping", but in the future additional states might be introduced - waiting for locks, performing database queries, etc.
+Note that, since Zabbix 7.0.6, asynchronous pollers are considered busy if they have reached the limit set by the MaxConcurrentChecksPerPoller [server](/manual/appendix/config/zabbix_server#maxconcurrentchecksperpoller)/[proxy](/manual/appendix/config/zabbix_proxy#maxconcurrentchecksperpoller) configuration parameter.
+-   On Linux and most other systems, resolution is 1/100 of a second.
+
+Examples:
+
+```default
+zabbix[process,poller,avg,busy] #the average time of poller processes spent doing something during the last minute
+zabbix[process,"icmp pinger",max,busy] #the maximum time spent doing something by any ICMP pinger process during the last minute
+zabbix[process,"history syncer",2,busy] #the time spent doing something by history syncer number 2 during the last minute
+zabbix[process,trapper,count] #the amount of currently running trapper processes
+```</source>
+        <target>##### zabbix[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;] {#process}
+
+&lt;br&gt;
+A porcentagem de tempo que um processo Zabbix específico ou um grupo de processos (identificados por \&lt;type\&gt; e \&lt;mode\&gt;) passou em \&lt;state\&gt;.
+É calculado apenas para o último minuto.&lt;br&gt;
+Valor de retorno: *Float*.
+
+Parâmetros:
+
+-   **type** - para [processos do server](/manual/concepts/server#server_process_types_and_threads): *agent poller*, *alert manager*, *alert syncer*, *alerter*, *availability manager*, *browser poller*, *configuration syncer*, *configuration syncer worker*, *connector manager*, *connector worker*, *discovery manager*, *discovery worker*, *escalator*, *ha manager* (*desde o Zabbix 7.0.5*), *history poller*, *history syncer*, *housekeeper*, *http agent poller*, *http poller*, *icmp pinger*, *internal poller*, *ipmi manager*, *ipmi poller*, *java poller*, *lld manager*, *lld worker*, *odbc poller*, *poller*, *preprocessing manager*, *preprocessing worker*, *proxy group manager*, *proxy poller*, *self-monitoring*, *service manager*, *snmp poller*, *snmp trapper*, *task manager*, *timer*, *trapper*, *trigger housekeeper*, *unreachable poller*, *vmware collector*;&lt;br&gt;para [processos do proxy](/manual/concepts/proxy#proxy_process_types_and_threads): *agent poller*, *availability manager*, *browser poller*, *configuration syncer*, *data sender*, *discovery manager*, *discovery worker*, *history syncer*, *housekeeper*, *http agent poller*, *http poller*, *icmp pinger*, *internal poller*, *ipmi manager*, *ipmi poller*, *java poller*, *odbc poller*, *poller*, *preprocessing manager*, *preprocessing worker*, *self-monitoring*, *snmp poller*, *snmp trapper*, *task manager*, *trapper*, *unreachable poller*, *vmware collector*;
+-   **mode** - *avg* - valor médio para todos os processos de um determinado tipo (padrão);&lt;br&gt;*count* - retorna o número de forks para um determinado tipo de processo, &lt;state&gt; não deve ser especificado;&lt;br&gt;*max* - valor máximo;&lt;br&gt;*min* - valor mínimo;&lt;br&gt;*&lt;process number&gt;* - número do processo (entre 1 e o número de instâncias pré-forked; por exemplo, se 4 trappers estiverem em execução, o valor estará entre 1 e 4);
+-   **state** - *busy* - o processo está em estado ocupado, por exemplo, processando uma solicitação (padrão);&lt;br&gt;*idle* - o processo está em estado ocioso, sem fazer nada.
+
+Comentários:
+
+-   Se \&lt;mode\&gt; for um número de processo Zabbix que não está em execução (por exemplo, com 5 pollers em execução, \&lt;mode\&gt; é especificado como 6), tal item se tornará não suportado.
+-   Mínimo e máximo referem-se à porcentagem de uso para um único processo.
+Portanto, se em um grupo de 3 pollers as porcentagens de uso por processo forem 2, 18 e 66, min retornará 2 e max retornará 66.
+-   Os processos relatam o que estão fazendo na memória compartilhada e o processo de auto-monitoramento resume esses dados a cada segundo.
+Mudanças de estado (busy/idle) são registradas na mudança - assim, um processo que se torna ocupado é registrado como tal e não muda ou atualiza o estado até que se torne ocioso.
+Isso garante que mesmo processos totalmente travados sejam corretamente registrados como 100% ocupados.
+-   Atualmente, "busy" significa "não dormindo", mas no futuro estados adicionais podem ser introduzidos - aguardando locks, realizando consultas ao banco de dados, etc.
+Observe que, desde o Zabbix 7.0.6, os pollers assíncronos são considerados ocupados se atingirem o limite definido pelo parâmetro de configuração MaxConcurrentChecksPerPoller do [server](/manual/appendix/config/zabbix_server#maxconcurrentchecksperpoller)/[proxy](/manual/appendix/config/zabbix_proxy#maxconcurrentchecksperpoller).
+-   No Linux e na maioria dos outros sistemas, a resolução é de 1/100 de segundo.
+
+Exemplos:
+
+```default
+zabbix[process,poller,avg,busy] #tempo médio dos processos poller fazendo algo durante o último minuto
+zabbix[process,"icmp pinger",max,busy] #tempo máximo gasto fazendo algo por qualquer processo ICMP pinger durante o último minuto
+zabbix[process,"history syncer",2,busy] #tempo gasto fazendo algo pelo history syncer número 2 durante o último minuto
+zabbix[process,trapper,count] #quantidade de processos trapper atualmente em execução
+```</target>
+      </trans-unit>
+      <trans-unit id="d90bc125" xml:space="preserve">
+        <source>
+##### zabbix[proxy,&lt;name&gt;,&lt;param&gt;] {#proxy}
+
+&lt;br&gt;
+The information about Zabbix proxy.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **name** - the proxy name;
+-   **param** - *lastaccess* - the timestamp of the last heartbeat message received from proxy;&lt;br&gt;*delay* - how long the collected values are unsent; calculated as "proxy delay" + ("current server time" - "proxy lastaccess"), where "proxy delay" is the difference between the current proxy time and the timestamp of the oldest unsent value on proxy.
+
+Comments:
+
+-   This item is always processed by Zabbix server regardless of host location (on server or proxy).
+-   The [`fuzzytime()`](/manual/appendix/functions/history#fuzzytime) function can be used to check the availability of proxy.
+
+Example:
+
+```default
+zabbix[proxy,"Germany",lastaccess] #the timestamp of the last heartbeat message received from "Germany" proxy
+```</source>
+        <target>##### zabbix[proxy,&lt;name&gt;,&lt;param&gt;] {#proxy}
+
+&lt;br&gt;
+Informação sobre o proxy Zabbix.&lt;br&gt;
+Valor de retorno: *Integer*.
+
+Parâmetros:
+
+-   **name** - o nome do proxy;
+-   **param** - *lastaccess* - o timestamp da última mensagem de heartbeat recebida do proxy;&lt;br&gt;*delay* - quanto tempo os valores coletados não foram enviados; calculado como "proxy delay" + ("current server time" - "proxy lastaccess"), onde "proxy delay" é a diferença entre o tempo atual do proxy e o timestamp do valor não enviado mais antigo no proxy.
+
+Comentários:
+
+-   Este item é sempre processado pelo Zabbix server, independentemente da localização do host (no server ou proxy).
+-   A função [`fuzzytime()`](/manual/appendix/functions/history#fuzzytime) pode ser usada para verificar a disponibilidade do proxy.
+
+Exemplo:
+
+```default
+zabbix[proxy,"Germany",lastaccess] #o timestamp da última mensagem de heartbeat recebida do proxy "Germany"
+```</target>
+      </trans-unit>
+      <trans-unit id="fd9ea3f4" xml:space="preserve">
+        <source>
+##### zabbix[proxy,discovery] {#proxy.discovery}
+
+&lt;br&gt;
+The list of Zabbix proxies with name, mode, encryption, compression, version, last seen, host count, item count, required values per second (vps), version status (current/outdated/unsupported), timeouts by item type, proxy group name (if proxy belongs to group), state (unknown/offline/online).&lt;br&gt;
+Return value: *JSON object*.</source>
+        <target>##### zabbix[proxy,discovery] {#proxy.discovery}
+
+&lt;br&gt;
+A lista de proxies Zabbix com nome, modo, criptografia, compressão, versão, última vez visto, contagem de hosts, contagem de items, valores necessários por segundo (vps), status da versão (atual/desatualizado/não suportado), timeouts por tipo de item, nome do grupo do proxy (se o proxy pertence a um grupo), estado (desconhecido/offline/online).&lt;br&gt;
+Valor de retorno: *objeto JSON*.</target>
+      </trans-unit>
+      <trans-unit id="128da6e4" xml:space="preserve">
+        <source>
+##### zabbix[proxy group,&lt;name&gt;,available] {#proxy.group.a}
+
+&lt;br&gt;
+The number of online proxies in a proxy group.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **name** - the proxy group name.</source>
+        <target>##### zabbix[proxy group,&lt;name&gt;,available] {#proxy.group.a}
+
+&lt;br&gt;
+O número de proxies online em um grupo de proxies.&lt;br&gt;
+Valor de retorno: *Integer*.
+
+Parâmetros:
+
+-   **name** - o nome do grupo de proxies.</target>
+      </trans-unit>
+      <trans-unit id="f6409765" xml:space="preserve">
+        <source>
+##### zabbix[proxy group,&lt;name&gt;,pavailable] {#proxy.group.b}
+
+&lt;br&gt;
+The percentage of online proxies in a proxy group.&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **name** - the proxy group name.</source>
+        <target>##### zabbix[proxy group,&lt;name&gt;,pavailable] {#proxy.group.b}
+
+&lt;br&gt;
+A porcentagem de proxies online em um grupo de proxies.&lt;br&gt;
+Valor de retorno: *Float*.
+
+Parâmetros:
+
+-   **name** - o nome do grupo de proxies.</target>
+      </trans-unit>
+      <trans-unit id="eb80ae15" xml:space="preserve">
+        <source>
+##### zabbix[proxy group,&lt;name&gt;,proxies] {#proxy.group.c}
+
+&lt;br&gt;
+The list of Zabbix proxies in a proxy group with name, mode, encryption, compression, version, last seen, host count, item count, required values per second (vps), version status (current/outdated/unsupported), timeouts, proxy group name, state (unknown/offline/online).&lt;br&gt;
+Return value: *JSON*.
+
+Parameters:
+
+-   **name** - the proxy group name.</source>
+        <target>##### zabbix[proxy group,&lt;name&gt;,proxies] {#proxy.group.c}
+
+&lt;br&gt;
+A lista de proxies Zabbix em um grupo de proxies com nome, modo, criptografia, compactação, versão, última visualização, contagem de hosts, contagem de items, valores necessários por segundo (vps), status da versão (atual/desatualizada/não suportada), timeouts, nome do grupo de proxies, estado (desconhecido/offline/online).&lt;br&gt;
+Valor de retorno: *JSON*.
+
+Parâmetros:
+
+-   **name** - o nome do grupo de proxies.</target>
+      </trans-unit>
+      <trans-unit id="5e626558" xml:space="preserve">
+        <source>
+##### zabbix[proxy group,&lt;name&gt;,state] {#proxy.group.d}
+
+&lt;br&gt;
+The state of a proxy group.&lt;br&gt;
+Return value: *0* - unknown; *1* - offline; *2* - recovering; *3* - online; *4* - degrading.
+
+Parameters:
+
+-   **name** - the proxy group name.</source>
+        <target>##### zabbix[proxy group,&lt;name&gt;,state] {#proxy.group.d}
+
+&lt;br&gt;
+O estado de um grupo de proxy.&lt;br&gt;
+Valor de retorno: *0* - desconhecido; *1* - offline; *2* - recuperando; *3* - online; *4* - degradando.
+
+Parâmetros:
+
+-   **name** - o nome do grupo de proxy.</target>
+      </trans-unit>
+      <trans-unit id="74a77de1" xml:space="preserve">
+        <source>
+##### zabbix[proxy group,discovery] {#proxy.group.e}
+
+&lt;br&gt;
+Returns a list of proxy groups with configuration data and real-time data.
+Configuration data include the proxy group name, failover delay, and the minimum number of online proxies required.
+Real-time data include the proxy group state (see comments for details), the number of online proxies, and the percentage of online proxies.&lt;br&gt;
+Return value: *JSON*.
+
+Comments:
+
+-    This item does not return groupless proxies.
+-    If there is an invalid value for "failover_delay" or "min_online", then a special value *-1* is reported to indicate that.
+Invalid values might occur if macros are used for configuration and the macros cannot be expanded to a valid value.
+-    The proxy group state is reported as an integer: *0* - unknown; *1* - offline; *2* - recovering; *3* - online; *4* - degrading.
+
+Example of return values:
+
+```json
+{
+    "groups": [
+       { "name": "Riga", "failover_delay": 60, "min_online": 1 },
+       { "name": "Tokyo", "failover_delay": 60, "min_online": 2 },
+       { "name": "Porto Alegre", "failover_delay": 60, "min_online": 3 }
+    ],
+    "details": {
+        "Riga": { "state": 3, "available": 10, "pavailable": 20 },
+        "Tokyo": { "state": 3, "available": 10, "pavailable": 20 },
+        "Porto Alegre": { "state": 1, "available": 0, "pavailable": 0 }
+    }
+}
+```</source>
+        <target>##### zabbix[proxy group,discovery] {#proxy.group.e}
+
+&lt;br&gt;
+Retorna uma lista de grupos de proxy com dados de configuração e dados em tempo real.
+Os dados de configuração incluem o nome do grupo de proxy, o atraso de failover e o número mínimo de proxies online necessários.
+Os dados em tempo real incluem o estado do grupo de proxy (veja os comentários para detalhes), o número de proxies online e a porcentagem de proxies online.&lt;br&gt;
+Valor de retorno: *JSON*.
+
+Comentários:
+
+-    Este item não retorna proxies sem grupo.
+-    Se houver um valor inválido para "failover_delay" ou "min_online", então um valor especial *-1* é relatado para indicar isso.
+Valores inválidos podem ocorrer se macros forem usadas para configuração e as macros não puderem ser expandidas para um valor válido.
+-    O estado do grupo de proxy é relatado como um inteiro: *0* - desconhecido; *1* - offline; *2* - recuperando; *3* - online; *4* - degradando.
+
+Exemplo de valores de retorno:
+
+```json
+{
+    "groups": [
+       { "name": "Riga", "failover_delay": 60, "min_online": 1 },
+       { "name": "Tokyo", "failover_delay": 60, "min_online": 2 },
+       { "name": "Porto Alegre", "failover_delay": 60, "min_online": 3 }
+    ],
+    "details": {
+        "Riga": { "state": 3, "available": 10, "pavailable": 20 },
+        "Tokyo": { "state": 3, "available": 10, "pavailable": 20 },
+        "Porto Alegre": { "state": 1, "available": 0, "pavailable": 0 }
+    }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3cbda156" xml:space="preserve">
+        <source>
+##### zabbix[proxy_buffer,buffer,&lt;mode&gt;] {#proxy.buffer.mode}
+
+&lt;br&gt;
+The proxy memory buffer usage statistics.&lt;br&gt;
+Return values: *Integer* (for size); *Float* (for percentage).
+
+Parameters:
+
+-   **mode**: *total* - the total size of buffer (can be used to check if memory buffer is enabled);&lt;br&gt;*free* - the size of free buffer;&lt;br&gt;*pfree* - the percentage of free buffer;&lt;br&gt;*used* - the size of used buffer;&lt;br&gt;*pused* - the percentage of used buffer.
+
+Comments:
+
+-   Returns a 'Proxy memory buffer is disabled' error when the memory buffer is disabled;&lt;br&gt;
+-   This item is not supported on Zabbix server.</source>
+        <target>##### zabbix[proxy_buffer,buffer,&lt;mode&gt;] {#proxy.buffer.mode}
+
+&lt;br&gt;
+As estatísticas de uso do buffer de memória do proxy.&lt;br&gt;
+Valores de retorno: *Integer* (para tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **mode**: *total* - o tamanho total do buffer (pode ser usado para verificar se o buffer de memória está habilitado);&lt;br&gt;*free* - o tamanho do buffer livre;&lt;br&gt;*pfree* - a porcentagem do buffer livre;&lt;br&gt;*used* - o tamanho do buffer usado;&lt;br&gt;*pused* - a porcentagem do buffer usado.
+
+Comentários:
+
+-   Retorna um erro 'Proxy memory buffer is disabled' quando o buffer de memória está desabilitado;&lt;br&gt;
+-   Este item não é suportado no Zabbix server.</target>
+      </trans-unit>
+      <trans-unit id="2cf98704" xml:space="preserve">
+        <source>
+##### zabbix[proxy_buffer,state,changes] {#proxy.state.changes}
+
+&lt;br&gt;
+Returns the number of state changes between disk/memory buffer modes since start.&lt;br&gt;
+Return values: *Integer*; *0* - the memory buffer is disabled.
+
+Comments:
+
+-   Frequent state changes indicate that either the memory buffer size or age must be increased.
+-   If the memory buffer state is monitored infrequently (for example, once a minute) then the buffer might flip its state without it being registered.</source>
+        <target>##### zabbix[proxy_buffer,state,changes] {#proxy.state.changes}
+
+&lt;br&gt;
+Retorna o número de mudanças de estado entre os modos de buffer de disco/memória desde o início.&lt;br&gt;
+Valores de retorno: *Inteiro*; *0* - o buffer de memória está desabilitado.
+
+Comentários:
+
+-   Mudanças frequentes de estado indicam que o tamanho ou a idade do buffer de memória devem ser aumentados.
+-   Se o estado do buffer de memória for monitorado com pouca frequência (por exemplo, uma vez por minuto), o buffer pode alternar seu estado sem que isso seja registrado.</target>
+      </trans-unit>
+      <trans-unit id="c72fc132" xml:space="preserve">
+        <source>
+##### zabbix[proxy_buffer,state,current] {#proxy.state.current}
+
+&lt;br&gt;
+Returns the current working state where the new data are being stored.&lt;br&gt;
+Return values: *0* - disk; *1* - memory.
+
+Comments:
+
+-   "0" is also returned when the memory buffer is disabled.</source>
+        <target>##### zabbix[proxy_buffer,state,current] {#proxy.state.current}
+
+&lt;br&gt;
+Retorna o estado de trabalho atual onde os novos dados estão sendo armazenados.&lt;br&gt;
+Valores de retorno: *0* - disco; *1* - memória.
+
+Comentários:
+
+-   "0" também é retornado quando o buffer de memória está desabilitado.</target>
+      </trans-unit>
+      <trans-unit id="5b463b30" xml:space="preserve">
+        <source>
+##### zabbix[proxy_history] {#proxy.history}
+
+&lt;br&gt;
+The number of values in the proxy history table waiting to be sent to the server.&lt;br&gt;
+Return values: *Integer*.
+
+Comments:
+
+-   This item is not supported on Zabbix server.</source>
+        <target>##### zabbix[proxy_history] {#proxy.history}
+
+&lt;br&gt;
+O número de valores na tabela de histórico do proxy aguardando para serem enviados ao server.&lt;br&gt;
+Valores de retorno: *Inteiro*.
+
+Comentários:
+
+-   Este item não é suportado no Zabbix server.</target>
+      </trans-unit>
+      <trans-unit id="ebe20dec" xml:space="preserve">
+        <source>
+##### zabbix[queue,&lt;from&gt;,&lt;to&gt;] {#queue}
+
+&lt;br&gt;
+The number of monitored items in the queue which are delayed at least by \&lt;from\&gt; seconds, but less than \&lt;to\&gt; seconds.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **from** - delayed by at least (default is 6 seconds);
+-   **to** - delayed by at most (default is infinity).
+
+Comments:
+
+-   [Time suffixes](/manual/appendix/suffixes) (s,m,h,d,w) are supported in the parameters.
+
+::: noteimportant
+The Zabbix proxy is not aware of maintenance periods; see [Calculation of queues during maintenance](/manual/maintenance#calculation-of-queues-during-maintenance) for details.
+:::</source>
+        <target>##### zabbix[queue,&lt;from&gt;,&lt;to&gt;] {#queue}
+
+&lt;br&gt;
+O número de items monitorados na fila que estão atrasados pelo menos \&lt;from\&gt; segundos, mas menos de \&lt;to\&gt; segundos.&lt;br&gt;
+Valor de retorno: *Integer*.
+
+Parâmetros:
+
+-   **from** - atrasado por pelo menos (o padrão é 6 segundos);
+-   **to** - atrasado por no máximo (o padrão é infinito).
+
+Comentários:
+
+-   [Sufixos de tempo](/manual/appendix/suffixes) (s,m,h,d,w) são suportados nos parâmetros.
+
+::: noteimportant
+O Zabbix proxy não tem conhecimento dos períodos de manutenção; veja [Cálculo de filas durante a manutenção](/manual/maintenance#calculation-of-queues-during-maintenance) para detalhes.
+:::</target>
+      </trans-unit>
+      <trans-unit id="04aafd0c" xml:space="preserve">
+        <source>
+##### zabbix[rcache,&lt;cache&gt;,&lt;mode&gt;] {#rcache}
+
+&lt;br&gt;
+The availability statistics of the Zabbix configuration cache.&lt;br&gt;
+Return values: *Integer* (for size); *Float* (for percentage).
+
+Parameters:
+
+-   **cache** - *buffer*;
+-   **mode** - *total* - the total size of buffer;&lt;br&gt;*free* - the size of free buffer;&lt;br&gt;*pfree* - the percentage of free buffer;&lt;br&gt;*used* - the size of used buffer;&lt;br&gt;*pused* - the percentage of used buffer.</source>
+        <target>##### zabbix[rcache,&lt;cache&gt;,&lt;mode&gt;] {#rcache}
+
+&lt;br&gt;
+As estatísticas de disponibilidade do cache de configuração do Zabbix.&lt;br&gt;
+Valores de retorno: *Integer* (para tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **cache** - *buffer*;
+-   **mode** - *total* - o tamanho total do buffer;&lt;br&gt;*free* - o tamanho do buffer livre;&lt;br&gt;*pfree* - a porcentagem do buffer livre;&lt;br&gt;*used* - o tamanho do buffer usado;&lt;br&gt;*pused* - a porcentagem do buffer usado.</target>
+      </trans-unit>
+      <trans-unit id="f2b37a90" xml:space="preserve">
+        <source>
+##### zabbix[requiredperformance] {#required.performance}
+
+&lt;br&gt;
+The required performance of Zabbix server or Zabbix proxy, in new values per second expected.&lt;br&gt;
+Return value: *Float*.
+
+Comments:
+
+-   Approximately correlates with "Required server performance, new values per second" in *Reports &gt; [System information](/manual/web_interface/frontend_sections/reports/status_of_zabbix)*.</source>
+        <target>##### zabbix[requiredperformance] {#required.performance}
+
+&lt;br&gt;
+O desempenho necessário do Zabbix server ou Zabbix proxy, em novos valores por segundo esperados.&lt;br&gt;
+Valor de retorno: *Float*.
+
+Comentários:
+
+-   Correlaciona-se aproximadamente com "Desempenho necessário do server, novos valores por segundo" em *Relatórios &gt; [Informações do sistema](/manual/web_interface/frontend_sections/reports/status_of_zabbix)*.</target>
+      </trans-unit>
+      <trans-unit id="8054c8ab" xml:space="preserve">
+        <source>
+##### zabbix[stats,&lt;ip&gt;,&lt;port&gt;] {#stats}
+
+&lt;br&gt;
+Returns the internal metrics of a Zabbix server or proxy. If \&lt;ip\&gt; and \&lt;port\&gt; are specified, metrics are retrieved from the remote instance; otherwise, from the local instance.&lt;br&gt;
+Return values: *JSON object*.
+
+Parameters:
+
+-   **ip** - the IP/DNS/network mask list of servers/proxies to be remotely queried (default is 127.0.0.1);
+-   **port** - the port of server/proxy to be remotely queried (default is 10051).
+
+Comments:
+
+-   The stats request will only be accepted from the addresses listed in the 'StatsAllowedIP' [server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy) parameter on the target instance.
+-   A selected set of internal metrics is returned by this item.
+For details, see [Remote monitoring of Zabbix stats](/manual/appendix/items/remote_stats#exposed_metrics).</source>
+        <target>##### zabbix[stats,&lt;ip&gt;,&lt;port&gt;] {#stats}
+
+&lt;br&gt;
+Retorna as métricas internas de um Zabbix server ou proxy. Se \&lt;ip\&gt; e \&lt;port\&gt; forem especificados, as métricas são recuperadas da instância remota; caso contrário, da instância local.&lt;br&gt;
+Valores de retorno: *objeto JSON*.
+
+Parâmetros:
+
+-   **ip** - a lista de IP/DNS/máscara de rede dos servers/proxies a serem consultados remotamente (o padrão é 127.0.0.1);
+-   **port** - a porta do server/proxy a ser consultado remotamente (o padrão é 10051).
+
+Comentários:
+
+-   A solicitação de stats só será aceita dos endereços listados no parâmetro 'StatsAllowedIP' do [server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy) na instância de destino.
+-   Um conjunto selecionado de métricas internas é retornado por este item.
+Para detalhes, consulte [Monitoramento remoto de estatísticas do Zabbix](/manual/appendix/items/remote_stats#exposed_metrics).</target>
+      </trans-unit>
+      <trans-unit id="d7c2c9be" xml:space="preserve">
+        <source>
+##### zabbix[stats,&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;] {#stats.queue}
+
+&lt;br&gt;
+Returns the internal queue metrics (see `zabbix[queue,&lt;from&gt;,&lt;to&gt;]`) of a Zabbix server or proxy. If \&lt;ip\&gt; and \&lt;port\&gt; are specified, metrics are retrieved from the remote instance; otherwise, from the local instance.&lt;br&gt;
+Return values: *JSON object*.
+
+Parameters:
+
+-   **ip** - the IP/DNS/network mask list of servers/proxies to be remotely queried (default is 127.0.0.1);
+-   **port** - the port of server/proxy to be remotely queried (default is 10051);
+-   **from** - delayed by at least (default is 6 seconds);
+-   **to** - delayed by at most (default is infinity).
+
+Comments:
+
+-   The stats request will only be accepted from the addresses listed in the 'StatsAllowedIP' [server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy) parameter on the target instance.
+-   A selected set of internal metrics is returned by this item.
+For details, see [Remote monitoring of Zabbix stats](/manual/appendix/items/remote_stats#exposed_metrics).
+
+::: noteimportant
+The Zabbix proxy is not aware of maintenance periods; see [Calculation of queues during maintenance](/manual/maintenance#calculation-of-queues-during-maintenance) for details.
+:::</source>
+        <target>##### zabbix[stats,&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;] {#stats.queue}
+
+&lt;br&gt;
+Retorna as métricas internas da fila (veja `zabbix[queue,&lt;from&gt;,&lt;to&gt;]`) de um Zabbix server ou proxy. Se \&lt;ip\&gt; e \&lt;port\&gt; forem especificados, as métricas são obtidas da instância remota; caso contrário, da instância local.&lt;br&gt;
+Valores de retorno: *objeto JSON*.
+
+Parâmetros:
+
+-   **ip** - a lista de IP/DNS/máscara de rede dos servers/proxies a serem consultados remotamente (o padrão é 127.0.0.1);
+-   **port** - a porta do server/proxy a ser consultado remotamente (o padrão é 10051);
+-   **from** - atrasado por pelo menos (o padrão é 6 segundos);
+-   **to** - atrasado por no máximo (o padrão é infinito).
+
+Comentários:
+
+-   A solicitação de estatísticas só será aceita dos endereços listados no parâmetro 'StatsAllowedIP' do [server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy) na instância de destino.
+-   Um conjunto selecionado de métricas internas é retornado por este item.
+Para detalhes, veja [Monitoramento remoto das estatísticas do Zabbix](/manual/appendix/items/remote_stats#exposed_metrics).
+
+::: noteimportant
+O Zabbix proxy não tem conhecimento dos períodos de manutenção; veja [Cálculo das filas durante a manutenção](/manual/maintenance#calculation-of-queues-during-maintenance) para detalhes.
+:::</target>
+      </trans-unit>
+      <trans-unit id="c688d590" xml:space="preserve">
+        <source>
+##### zabbix[tcache,cache,&lt;parameter&gt;] {#tcache}
+
+&lt;br&gt;
+The effectiveness statistics of the Zabbix trend function cache.&lt;br&gt;
+Return values: *Integer* (for size); *Float* (for percentage).
+
+Parameters:
+
+-   **parameter** - *all* - total cache requests (default);&lt;br&gt;*hits* - cache hits;&lt;br&gt;*phits* - percentage of cache hits;&lt;br&gt;*misses* - cache misses;&lt;br&gt;*pmisses* - percentage of cache misses;&lt;br&gt;*items* - the number of cached items;&lt;br&gt;*requests* - the number of cached requests;&lt;br&gt;*pitems* - percentage of cached items from cached items + requests.
+Low percentage most likely means that the cache size can be reduced.
+
+Comments:
+
+-   This item is not supported on Zabbix proxy.</source>
+        <target>##### zabbix[tcache,cache,&lt;parameter&gt;] {#tcache}
+
+&lt;br&gt;
+As estatísticas de eficácia do cache de função de tendência do Zabbix.&lt;br&gt;
+Valores de retorno: *Integer* (para tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **parameter** - *all* - solicitações totais de cache (padrão);&lt;br&gt;*hits* - acertos de cache;&lt;br&gt;*phits* - porcentagem de acertos de cache;&lt;br&gt;*misses* - falhas de cache;&lt;br&gt;*pmisses* - porcentagem de falhas de cache;&lt;br&gt;*items* - o número de items em cache;&lt;br&gt;*requests* - o número de solicitações em cache;&lt;br&gt;*pitems* - porcentagem de items em cache de items em cache + solicitações.
+Uma porcentagem baixa provavelmente significa que o tamanho do cache pode ser reduzido.
+
+Comentários:
+
+-   Este item não é suportado no proxy Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="9699e4ca" xml:space="preserve">
+        <source>
+##### zabbix[triggers] {#triggers}
+
+&lt;br&gt;
+The number of enabled triggers in Zabbix database, with all items enabled on enabled hosts.&lt;br&gt;
+Return value: *Integer*.
+
+Comments:
+
+-   This item is not supported on Zabbix proxy.</source>
+        <target>##### zabbix[triggers] {#triggers}
+
+&lt;br&gt;
+O número de triggers habilitados no banco de dados do Zabbix, com todos os items habilitados em hosts habilitados.&lt;br&gt;
+Valor de retorno: *Inteiro*.
+
+Comentários:
+
+-   Este item não é suportado no proxy Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="a5c8cdec" xml:space="preserve">
+        <source>
+##### zabbix[uptime] {#uptime}
+
+&lt;br&gt;
+The uptime of the Zabbix server or proxy process in seconds.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[uptime] {#uptime}
+
+&lt;br&gt;
+O tempo de atividade do processo do Zabbix server ou proxy em segundos.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="304cb09c" xml:space="preserve">
+        <source>
+##### zabbix[vcache,buffer,&lt;mode&gt;] {#vcache}
+
+&lt;br&gt;
+The availability statistics of the Zabbix value cache.&lt;br&gt;
+Return values: *Integer* (for size); *Float* (for percentage).
+
+Parameters:
+
+-   **mode** - *total* - the total size of buffer;&lt;br&gt;*free* - the size of free buffer;&lt;br&gt;*pfree* - the percentage of free buffer;&lt;br&gt;*used* - the size of used buffer;&lt;br&gt;*pused* - the percentage of used buffer.
+
+Comments:
+
+-   This item is not supported on Zabbix proxy.</source>
+        <target>##### zabbix[vcache,buffer,&lt;mode&gt;] {#vcache}
+
+&lt;br&gt;
+As estatísticas de disponibilidade do cache de valores do Zabbix.&lt;br&gt;
+Valores de retorno: *Integer* (para tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **mode** - *total* - o tamanho total do buffer;&lt;br&gt;*free* - o tamanho do buffer livre;&lt;br&gt;*pfree* - a porcentagem do buffer livre;&lt;br&gt;*used* - o tamanho do buffer usado;&lt;br&gt;*pused* - a porcentagem do buffer usado.
+
+Comentários:
+
+-   Este item não é suportado no proxy Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="1454b994" xml:space="preserve">
+        <source>
+##### zabbix[vcache,cache,&lt;parameter&gt;] {#vcache.parameter}
+
+&lt;br&gt;
+The effectiveness statistics of the Zabbix value cache.&lt;br&gt;
+Return value: *Integer*.
+If &lt;parameter&gt; is set to *mode*, the return value is: *0* - normal mode; *1* - low memory mode.
+
+Parameters:
+
+-   **parameter** - *requests* - the total number of requests;&lt;br&gt;*hits* - the number of cache hits (history values taken from the cache);&lt;br&gt;*misses* - the number of cache misses (history values taken from the database);&lt;br&gt;*mode* - the value cache operating mode.
+
+Comments:
+
+-   Once the low-memory mode has been switched on, the value cache will remain in this state for 24 hours, even if the problem that triggered this mode is resolved sooner.
+-   You may use this key with the *Change per second* preprocessing step in order to get values-per-second statistics.
+-   This item is not supported on Zabbix proxy.</source>
+        <target>##### zabbix[vcache,cache,&lt;parameter&gt;] {#vcache.parameter}
+
+&lt;br&gt;
+As estatísticas de eficácia do cache de valores do Zabbix.&lt;br&gt;
+Valor de retorno: *Integer*.
+Se &lt;parameter&gt; for definido como *mode*, o valor de retorno será: *0* - modo normal; *1* - modo de pouca memória.
+
+Parâmetros:
+
+-   **parameter** - *requests* - o número total de solicitações;&lt;br&gt;*hits* - o número de acertos no cache (valores históricos obtidos do cache);&lt;br&gt;*misses* - o número de falhas no cache (valores históricos obtidos do banco de dados);&lt;br&gt;*mode* - o modo de operação do cache de valores.
+
+Comentários:
+
+-   Uma vez que o modo de pouca memória tenha sido ativado, o cache de valores permanecerá nesse estado por 24 horas, mesmo que o problema que acionou esse modo seja resolvido antes.
+-   Você pode usar essa chave com a etapa de pré-processamento *Change per second* para obter estatísticas de valores por segundo.
+-   Este item não é suportado no Zabbix proxy.</target>
+      </trans-unit>
+      <trans-unit id="ddde46a0" xml:space="preserve">
+        <source>
+##### zabbix[version] {#version}
+
+&lt;br&gt;
+The version of Zabbix server or proxy.&lt;br&gt;
+Return value: *String*.
+For example: `7.0.0`.</source>
+        <target>##### zabbix[version] {#version}
+
+&lt;br&gt;
+A versão do Zabbix server ou proxy.&lt;br&gt;
+Valor de retorno: *String*.
+Por exemplo: `7.0.0`.</target>
+      </trans-unit>
+      <trans-unit id="dda0c008" xml:space="preserve">
+        <source>
+##### zabbix[vmware,buffer,&lt;mode&gt;] {#vmware}
+
+&lt;br&gt;
+The availability statistics of the Zabbix vmware cache.&lt;br&gt;
+Return values: *Integer* (for size); *Float* (for percentage).
+
+Parameters:
+
+-   **mode** - *total* - the total size of buffer;&lt;br&gt;*free* - the size of free buffer;&lt;br&gt;*pfree* - the percentage of free buffer;&lt;br&gt;*used* - the size of used buffer;&lt;br&gt;*pused* - the percentage of used buffer.</source>
+        <target>##### zabbix[vmware,buffer,&lt;mode&gt;] {#vmware}
+
+&lt;br&gt;
+As estatísticas de disponibilidade do cache vmware do Zabbix.&lt;br&gt;
+Valores de retorno: *Integer* (para tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **mode** - *total* - o tamanho total do buffer;&lt;br&gt;*free* - o tamanho do buffer livre;&lt;br&gt;*pfree* - a porcentagem do buffer livre;&lt;br&gt;*used* - o tamanho do buffer usado;&lt;br&gt;*pused* - a porcentagem do buffer usado.</target>
+      </trans-unit>
+      <trans-unit id="39aec89e" xml:space="preserve">
+        <source>
+##### zabbix[vps,written] {#vps}
+
+&lt;br&gt;
+The total number of history values written to database.&lt;br&gt;
+Return value: *Integer*.</source>
+        <target>##### zabbix[vps,written] {#vps}
+
+&lt;br&gt;
+O número total de valores históricos gravados no banco de dados.&lt;br&gt;
+Valor de retorno: *Inteiro*.</target>
+      </trans-unit>
+      <trans-unit id="9fa76fcd" xml:space="preserve">
+        <source>
+##### zabbix[wcache,&lt;cache&gt;,&lt;mode&gt;] {#wcache}
+
+&lt;br&gt;
+The statistics and availability of the Zabbix write cache.&lt;br&gt;
+Return values: *Integer* (for number/size); *Float* (for percentage).
+
+Parameters:
+
+-   **cache** - *values*, *history*, *index*, or *trend*;
+-   **mode** - (with *values*) *all* (default) - the total number of values processed by Zabbix server/proxy, except unsupported items (counter);&lt;br&gt;*float* - the number of processed float values (counter);&lt;br&gt;*uint* - the number of processed unsigned integer values (counter);&lt;br&gt;*str* - the number of processed character/string values (counter);&lt;br&gt;*log* - the number of processed log values (counter);&lt;br&gt;*text* - the number of processed text values (counter);&lt;br&gt;*bin* - the number of processed binary values (counter);&lt;br&gt;*not supported* - the number of times item processing resulted in item becoming unsupported or keeping that state (counter);&lt;br&gt;(with *history*, *index*, *trend* cache) *pfree* (default) - the percentage of free buffer;&lt;br&gt;*total* - the total size of buffer;&lt;br&gt;*free* - the size of free buffer;&lt;br&gt;*used* - the size of used buffer;&lt;br&gt;*pused* - the percentage of used buffer.
+
+Comments:
+
+-   The `trend` cache parameter is not supported with Zabbix proxy.
+-   The history cache is used to store item values.
+A low number indicates performance problems on the database side.
+-   The history index cache is used to index the values stored in the history cache.
+-   After the history cache is filled and then cleared, the history index cache will still keep some data.
+This behavior is expected and helps the system run more efficiently by avoiding the extra processing required to constantly resize the memory.
+-   The trend cache stores the aggregate for the current hour for all items that receive data.
+-   You may use the zabbix[wcache,values] key with the *Change per second* preprocessing step in order to get values-per-second statistics.</source>
+        <target>##### zabbix[wcache,&lt;cache&gt;,&lt;mode&gt;] {#wcache}
+
+&lt;br&gt;
+As estatísticas e disponibilidade do cache de gravação do Zabbix.&lt;br&gt;
+Valores de retorno: *Integer* (para número/tamanho); *Float* (para porcentagem).
+
+Parâmetros:
+
+-   **cache** - *values*, *history*, *index* ou *trend*;
+-   **mode** - (com *values*) *all* (padrão) - o número total de valores processados pelo Zabbix server/proxy, exceto itens não suportados (contador);&lt;br&gt;*float* - o número de valores float processados (contador);&lt;br&gt;*uint* - o número de valores inteiros sem sinal processados (contador);&lt;br&gt;*str* - o número de valores de caracteres/string processados (contador);&lt;br&gt;*log* - o número de valores de log processados (contador);&lt;br&gt;*text* - o número de valores de texto processados (contador);&lt;br&gt;*bin* - o número de valores binários processados (contador);&lt;br&gt;*not supported* - o número de vezes que o processamento do item resultou em item tornando-se não suportado ou permanecendo nesse estado (contador);&lt;br&gt;(com *history*, *index*, *trend* cache) *pfree* (padrão) - a porcentagem de buffer livre;&lt;br&gt;*total* - o tamanho total do buffer;&lt;br&gt;*free* - o tamanho do buffer livre;&lt;br&gt;*used* - o tamanho do buffer usado;&lt;br&gt;*pused* - a porcentagem do buffer usado.
+
+Comentários:
+
+-   O parâmetro de cache `trend` não é suportado com o Zabbix proxy.
+-   O cache de histórico é usado para armazenar valores de item.
+Um número baixo indica problemas de desempenho no lado do banco de dados.
+-   O cache de índice de histórico é usado para indexar os valores armazenados no cache de histórico.
+-   Após o cache de histórico ser preenchido e então limpo, o cache de índice de histórico ainda manterá alguns dados.
+Esse comportamento é esperado e ajuda o sistema a funcionar de forma mais eficiente, evitando o processamento extra necessário para redimensionar constantemente a memória.
+-   O cache de tendência armazena o agregado para a hora atual para todos os itens que recebem dados.
+-   Você pode usar a chave zabbix[wcache,values] com a etapa de pré-processamento *Change per second* para obter estatísticas de valores por segundo.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

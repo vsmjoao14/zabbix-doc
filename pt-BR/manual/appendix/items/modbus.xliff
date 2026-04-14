@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/items/modbus.md">
+    <body>
+      <trans-unit id="7f7de2a1" xml:space="preserve">
+        <source># 14 modbus.get parameters</source>
+        <target># 14 parâmetros modbus.get</target>
+      </trans-unit>
+      <trans-unit id="e6f6ba81" xml:space="preserve">
+        <source>#### Overview
+
+The table below presents details of the `modbus.get` [item](/manual/config/items/itemtypes/zabbix_agent#modbus) parameters.</source>
+        <target>#### Visão geral
+
+A tabela abaixo apresenta detalhes dos parâmetros do [item](/manual/config/items/itemtypes/zabbix_agent#modbus) `modbus.get`.</target>
+      </trans-unit>
+      <trans-unit id="6dc501ad" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Description|Defaults|Example|
+|--|------|--|---|
+|*endpoint*|Protocol and address of the endpoint, defined as `protocol://connection_string`&lt;br&gt;&lt;br&gt;Possible protocol values: *rtu*, *ascii* (Agent 2 only), *tcp*&lt;br&gt;&lt;br&gt;Connection string format:&lt;br&gt;&lt;br&gt;with *tcp* - `address:port`&lt;br&gt;with serial line: *rtu*, *ascii* - `port_name:speed:params`&lt;br&gt;where&lt;br&gt;'speed' - 1200, 9600 etc&lt;br&gt;'params' - data bits (5,6,7 or 8), parity (n,e or o for none/even/odd), stop bits (1 or 2)|protocol: none&lt;br&gt;&lt;br&gt;*rtu/ascii* protocol:&lt;br&gt;port\_name: none&lt;br&gt;speed: 115200&lt;br&gt;params: 8n1&lt;br&gt;&lt;br&gt;*tcp* protocol:&lt;br&gt;address: none&lt;br&gt;port: 502|tcp://192.168.6.1:511&lt;br&gt;tcp://192.168.6.2&lt;br&gt;tcp://\[::1\]:511&lt;br&gt;tcp://::1&lt;br&gt;tcp://localhost:511&lt;br&gt;tcp://localhost&lt;br&gt;rtu://COM1:9600:8n&lt;br&gt;ascii://COM2:1200:7o2&lt;br&gt;rtu://ttyS0:9600&lt;br&gt;ascii://ttyS1|
+|*slave id*|Modbus address of the device it is intended for (1 to 247), see [MODBUS Messaging Implementation Guide](https://modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf) (page 23)&lt;br&gt;&lt;br&gt;tcp device (not GW) will ignore the field|serial: 1&lt;br&gt;&lt;br&gt;tcp: 255 (0xFF)|2|
+|*function*|Empty or value of a supported function:&lt;br&gt;&lt;br&gt;1 - Read Coil,&lt;br&gt;2 - Read Discrete Input,&lt;br&gt;3 - Read Holding Registers,&lt;br&gt;4 - Read Input Registers|empty|3|
+|*address*|Address of the first registry, coil or input.&lt;br&gt;&lt;br&gt;If 'function' is empty, then 'address' should be in range for:&lt;br&gt;Coil - 00001 - 09999&lt;br&gt;Discrete input - 10001 - 19999&lt;br&gt;Input register - 30001 - 39999&lt;br&gt;Holding register - 40001 - 49999&lt;br&gt;&lt;br&gt;If 'function' is not empty, the 'address' field will be from 0 till 65535 and used without modification (PDU)|empty function: 00001&lt;br&gt;&lt;br&gt;non-empty function: 0|9999|
+|*count*|Count of sequenced 'type' which will be read from device, where:&lt;br&gt;&lt;br&gt;for Coil or Discrete input the 'type' = 1 bit&lt;br&gt;for other cases: (count\*sizeof(type))/2 = real count of registers for reading&lt;br&gt;If 'offset' is not 0, the value will be added to 'real count'&lt;br&gt;Acceptable range for 'real count' is 1:65535|1|2|
+|*type*|Data type:&lt;br&gt;&lt;br&gt;for Read Coil and Read Discrete Input - *bit*&lt;br&gt;&lt;br&gt;for Read Holding Registers and Read Input Registers:&lt;br&gt;*int8* - 8bit&lt;br&gt;*uint8* - 8bit (unsigned)&lt;br&gt;*int16* - 16bit&lt;br&gt;*uint16* - 16bit (unsigned)&lt;br&gt;*int32* - 32bit&lt;br&gt;*uint32* - 32bit (unsigned)&lt;br&gt;*float* - 32bit&lt;br&gt;*uint64* - 64bit (unsigned)&lt;br&gt;*double* - 64bit|bit&lt;br&gt;uint16|uint64|
+|*endianness*|Endianness type:&lt;br&gt;*be* - Big Endian&lt;br&gt;*le* - Little Endian&lt;br&gt;*mbe* - Mid-Big Endian&lt;br&gt;*mle* - Mid-Little Endian&lt;br&gt;&lt;br&gt;Limitations:&lt;br&gt;for 1 bit - be&lt;br&gt;for 8 bits - be,le&lt;br&gt;for 16 bits - be,le|be|le|
+|*offset*|Number of registers, starting from 'address', the result of which will be discarded.&lt;br&gt;&lt;br&gt;The size of each register is 16bit (needed to support equipment that does not support random read access).|0|4|</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Descrição|Padrão|Exemplo|
+|--|------|--|---|
+|*endpoint*|Protocolo e endereço do endpoint, definido como `protocol://connection_string`&lt;br&gt;&lt;br&gt;Valores possíveis para o protocolo: *rtu*, *ascii* (apenas Agent 2), *tcp*&lt;br&gt;&lt;br&gt;Formato da string de conexão:&lt;br&gt;&lt;br&gt;com *tcp* - `address:port`&lt;br&gt;com linha serial: *rtu*, *ascii* - `port_name:speed:params`&lt;br&gt;onde&lt;br&gt;'speed' - 1200, 9600 etc&lt;br&gt;'params' - bits de dados (5,6,7 ou 8), paridade (n,e ou o para nenhuma/par/e/ou ímpar), bits de parada (1 ou 2)|protocol: nenhum&lt;br&gt;&lt;br&gt;protocolo *rtu/ascii*:&lt;br&gt;port\_name: nenhum&lt;br&gt;speed: 115200&lt;br&gt;params: 8n1&lt;br&gt;&lt;br&gt;protocolo *tcp*:&lt;br&gt;address: nenhum&lt;br&gt;port: 502|tcp://192.168.6.1:511&lt;br&gt;tcp://192.168.6.2&lt;br&gt;tcp://\[::1\]:511&lt;br&gt;tcp://::1&lt;br&gt;tcp://localhost:511&lt;br&gt;tcp://localhost&lt;br&gt;rtu://COM1:9600:8n&lt;br&gt;ascii://COM2:1200:7o2&lt;br&gt;rtu://ttyS0:9600&lt;br&gt;ascii://ttyS1|
+|*slave id*|Endereço Modbus do dispositivo para o qual se destina (1 a 247), veja [MODBUS Messaging Implementation Guide](https://modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf) (página 23)&lt;br&gt;&lt;br&gt;dispositivo tcp (não GW) irá ignorar o campo|serial: 1&lt;br&gt;&lt;br&gt;tcp: 255 (0xFF)|2|
+|*function*|Vazio ou valor de uma função suportada:&lt;br&gt;&lt;br&gt;1 - Read Coil,&lt;br&gt;2 - Read Discrete Input,&lt;br&gt;3 - Read Holding Registers,&lt;br&gt;4 - Read Input Registers|vazio|3|
+|*address*|Endereço do primeiro registrador, bobina ou entrada.&lt;br&gt;&lt;br&gt;Se 'function' estiver vazio, então 'address' deve estar no intervalo para:&lt;br&gt;Coil - 00001 - 09999&lt;br&gt;Discrete input - 10001 - 19999&lt;br&gt;Input register - 30001 - 39999&lt;br&gt;Holding register - 40001 - 49999&lt;br&gt;&lt;br&gt;Se 'function' não estiver vazio, o campo 'address' será de 0 até 65535 e usado sem modificação (PDU)|função vazia: 00001&lt;br&gt;&lt;br&gt;função não vazia: 0|9999|
+|*count*|Quantidade sequencial de 'type' que será lida do dispositivo, onde:&lt;br&gt;&lt;br&gt;para Coil ou Discrete input o 'type' = 1 bit&lt;br&gt;para outros casos: (count\*sizeof(type))/2 = quantidade real de registradores para leitura&lt;br&gt;Se 'offset' não for 0, o valor será adicionado à 'quantidade real'&lt;br&gt;O intervalo aceitável para 'quantidade real' é 1:65535|1|2|
+|*type*|Tipo de dado:&lt;br&gt;&lt;br&gt;para Read Coil e Read Discrete Input - *bit*&lt;br&gt;&lt;br&gt;para Read Holding Registers e Read Input Registers:&lt;br&gt;*int8* - 8bit&lt;br&gt;*uint8* - 8bit (sem sinal)&lt;br&gt;*int16* - 16bit&lt;br&gt;*uint16* - 16bit (sem sinal)&lt;br&gt;*int32* - 32bit&lt;br&gt;*uint32* - 32bit (sem sinal)&lt;br&gt;*float* - 32bit&lt;br&gt;*uint64* - 64bit (sem sinal)&lt;br&gt;*double* - 64bit|bit&lt;br&gt;uint16|uint64|
+|*endianness*|Tipo de endianness:&lt;br&gt;*be* - Big Endian&lt;br&gt;*le* - Little Endian&lt;br&gt;*mbe* - Mid-Big Endian&lt;br&gt;*mle* - Mid-Little Endian&lt;br&gt;&lt;br&gt;Limitações:&lt;br&gt;para 1 bit - be&lt;br&gt;para 8 bits - be,le&lt;br&gt;para 16 bits - be,le|be|le|
+|*offset*|Número de registradores, a partir de 'address', cujo resultado será descartado.&lt;br&gt;&lt;br&gt;O tamanho de cada registrador é 16bit (necessário para suportar equipamentos que não suportam acesso de leitura aleatória).|0|4|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

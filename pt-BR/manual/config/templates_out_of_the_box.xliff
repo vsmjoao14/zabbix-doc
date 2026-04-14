@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/templates_out_of_the_box.md">
+    <body>
+      <trans-unit id="f733158d" xml:space="preserve">
+        <source># 9 Templates out of the box</source>
+        <target># 9 Modelos prontos para uso</target>
+      </trans-unit>
+      <trans-unit id="0cc95643" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix provides a growing set of pre-configured [templates](/manual/config/templates) to simplify and speed up the setup of monitoring targets.
+
+All out-of-the-box templates are available in *Data collection* → [*Templates*](/manual/web_interface/frontend_sections/data_collection/templates).
+
+When upgrading Zabbix, existing templates are not updated automatically to avoid overwriting custom modifications.
+To upgrade existing templates or add new ones, see [Template upgrade](#template-upgrade).
+
+Please use the sidebar to access information about specific template types and operation requirements.
+
+See also:
+
+-   [Linking a template](/manual/config/templates/linking#linking_a_template)
+-   [Known issues for templates](/manual/installation/known_issues#templates)</source>
+        <target>#### Visão geral
+
+O Zabbix fornece um conjunto crescente de [templates](/manual/config/templates) pré-configurados para simplificar e agilizar a configuração dos alvos de monitoramento.
+
+Todos os templates prontos para uso estão disponíveis em *Coleta de dados* → [*Templates*](/manual/web_interface/frontend_sections/data_collection/templates).
+
+Ao atualizar o Zabbix, os templates existentes não são atualizados automaticamente para evitar a sobrescrição de modificações personalizadas.
+Para atualizar os templates existentes ou adicionar novos, consulte [Atualização de template](#template-upgrade).
+
+Use a barra lateral para acessar informações sobre tipos específicos de templates e requisitos de operação.
+
+Veja também:
+
+-   [Vinculando um template](/manual/config/templates/linking#linking_a_template)
+-   [Problemas conhecidos para templates](/manual/installation/known_issues#templates)</target>
+      </trans-unit>
+      <trans-unit id="b2639351" xml:space="preserve">
+        <source>#### Template upgrade
+
+To upgrade existing templates or add new ones after a Zabbix upgrade:
+
+1. Go to the [Zabbix Git repository](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates?at=refs%2Fheads%2Frelease%2F7.0).
+2. In the branch selector (under the *Source* label), choose the branch that matches your Zabbix version (e.g., *release/7.0* for Zabbix 7.0).
+3. Open the template you want to add or upgrade (e.g., [MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent?at=refs%2Fheads%2Frelease%2F7.0)).
+4. Copy the contents of the template file (e.g., `template_db_mysql_agent.yaml`) and save them to a local file.
+5. In Zabbix frontend, go to *Data collection* &gt; *Templates* and [import](/manual/xml_export_import/templates#importing) the local file.</source>
+        <target>#### Atualização de template
+
+Para atualizar templates existentes ou adicionar novos após uma atualização do Zabbix:
+
+1. Acesse o [repositório Git do Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates?at=refs%2Fheads%2Frelease%2F7.0).
+2. No seletor de branch (sob o rótulo *Source*), escolha o branch que corresponde à sua versão do Zabbix (por exemplo, *release/7.0* para o Zabbix 7.0).
+3. Abra o template que deseja adicionar ou atualizar (por exemplo, [MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent?at=refs%2Fheads%2Frelease%2F7.0)).
+4. Copie o conteúdo do arquivo do template (por exemplo, `template_db_mysql_agent.yaml`) e salve em um arquivo local.
+5. No frontend do Zabbix, acesse *Coleta de dados* &gt; *Templates* e [importe](/manual/xml_export_import/templates#importing) o arquivo local.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/triggers/prediction.md">
+    <body>
+      <trans-unit id="f445d963" xml:space="preserve">
+        <source># 7 Predictive trigger functions</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9dac6d6d" xml:space="preserve">
+        <source>#### Overview
+
+Sometimes there are signs of the upcoming problem. These signs can be
+spotted so that actions may be taken in advance to prevent or at least
+minimize the impact of the problem.
+
+Zabbix has tools to predict the future behavior of the monitored system
+based on historic data. These tools are realized through predictive
+trigger functions.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="24b155a7" xml:space="preserve">
+        <source>#### Functions
+
+Before setting a trigger, it is necessary to define what a problem state is and how
+much time is needed to take action. Then there are two ways to set up a
+trigger signaling about a potential unwanted situation. First: the
+trigger must fire when the system is expected to be
+in a problem state after "time to act". Second: the trigger must fire when the system is
+going to reach the problem state in less than "time to act".
+Corresponding trigger functions to use are **forecast** and
+**timeleft**. Note that underlying statistical analysis is basically
+identical for both functions. You may set up a trigger whichever way you
+prefer with similar results.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c80922f6" xml:space="preserve">
+        <source>#### Parameters
+
+Both functions use almost the same set of parameters. Use the list of
+[supported functions](/manual/appendix/functions) for reference.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a93b071e" xml:space="preserve">
+        <source>##### Time interval
+
+First of all, you should specify the historic period Zabbix should
+analyze to come up with the prediction. You do it in a familiar way by
+means of the `time period` parameter and optional time shift like you do
+it with **avg**, **count**, **delta**, **max**, **min** and **sum**
+functions.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b922d0f2" xml:space="preserve">
+        <source>##### Forecasting horizon
+
+(**forecast** only)&lt;br&gt;
+Parameter `time` specifies how far in the future Zabbix should
+extrapolate dependencies it finds in historic data. No matter if you use
+`time_shift` or not, `time` is always counted starting from the current
+moment.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="625c0c85" xml:space="preserve">
+        <source>##### Threshold to reach
+
+(**timeleft** only)&lt;br&gt;
+Parameter `threshold` specifies a value the analyzed item has to reach,
+no difference if from above or from below. Once we have determined f(t)
+(see below), we should solve equation f(t) = `threshold` and return the
+root which is closer to now and to the right from now or
+1.7976931348623158E+308 if there is no such root.
+
+::: notetip
+When item values approach the threshold and then cross
+it, **timeleft** assumes that intersection is already in the past and
+therefore switches to the next intersection with `threshold` level, if
+any. Best practice should be to use predictions as a complement to
+ordinary problem diagnostics, not as a substitution.^[1](#footnotes)^
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="976bd98e" xml:space="preserve">
+        <source>##### Fit functions
+
+Default `fit` is the *linear* function. But if your monitored system is
+more complicated you have more options to choose from.
+
+|`fit`|x = f(t)|
+|-----|--------|
+|*linear*|x = a + b\*t|
+|*polynomialN*^[2](#footnotes)^|x = a~0~ + a~1~\*t + a~2~\*t^2^ + ... + a~n~\*t^n^|
+|*exponential*|x = a\*exp(b\*t)|
+|*logarithmic*|x = a + b\*log(t)|
+|*power*|x = a\*t^b^|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="add67840" xml:space="preserve">
+        <source>##### Modes
+
+(**forecast** only)&lt;br&gt;
+Every time a trigger function is evaluated, it gets data from the
+specified history period and fits a specified function to the data. So,
+if the data is slightly different, the fitted function will be slightly
+different. If we simply calculate the value of the fitted function at a
+specified time in the future, you will know nothing about how the
+analyzed item is expected to behave between now and that moment in the
+future. For some `fit` options (like *polynomial*) a simple value from
+the future may be misleading.
+
+|`mode`|**forecast** result|
+|------|-------------------|
+|*value*|f(now + `time`)|
+|*max*|max~now\ &lt;=\ t\ &lt;=\ now\ +\ `time`~ f(t)|
+|*min*|min~now\ &lt;=\ t\ &lt;=\ now\ +\ `time`~ f(t)|
+|*delta*|*max* - *min*|
+|*avg*|average of f(t) (now &lt;= t &lt;= now + `time`) according to [definition](https://en.wikipedia.org/wiki/Mean_of_a_function)|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5ff2285e" xml:space="preserve">
+        <source>#### Details
+
+To avoid calculations with huge numbers, we consider the timestamp of the
+first value in specified period plus 1 ns as a new zero-time (current
+epoch time is of order 10^9^, epoch squared is 10^18^, double precision
+is about 10^-16^). 1 ns is added to provide all positive time values for
+*logarithmic* and *power* fits which involve calculating log(t). Time
+shift does not affect *linear*, *polynomial*, *exponential* (apart from
+easier and more precise calculations) but changes the shape of
+*logarithmic* and *power* functions.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="660cda6b" xml:space="preserve">
+        <source>#### Potential errors
+
+Functions return -1 in such situations:
+
+-   specified evaluation period contains no data;
+-   result of mathematical operation is not defined^[3](#footnotes)^;
+-   numerical complications (unfortunately, for some sets of input data
+    range and precision of double-precision floating-point format become
+    insufficient)^[4](#footnotes)^.
+
+::: notetip
+No warnings or errors are flagged if chosen fit poorly
+describes provided data or there is just too few data for accurate
+prediction.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="06e0a230" xml:space="preserve">
+        <source>#### Examples and dealing with errors
+
+To get a warning when you are about to run out of free disk space on
+your host, you may use a trigger expression like this:
+
+    timeleft(/host/vfs.fs.size[/,free],1h,0)}&lt;1h
+
+However, error code -1 may come into play and put your trigger in a
+problem state. Generally it's good because you get a warning that your
+predictions don't work correctly and you should look at them more
+thoroughly to find out why. But sometimes it's bad because -1 can simply
+mean that there was no data about the host free disk space obtained in
+the last hour. If you are getting too many false positive alerts,
+consider using more complicated trigger expression ^[5](#footnotes)^:
+
+    timeleft(/host/vfs.fs.size[/,free],1h,0)&lt;1h and timeleft(/host/vfs.fs.size[/,free],1h,0)&lt;&gt;-1
+
+The situation is a bit more difficult with **forecast**. First of all,
+-1 may or may not put the trigger in a problem state depending on
+whether you have expression like `forecast(/host/item,(...))&lt;...` or
+like `forecast(/host/item,(...))&gt;...`
+
+Furthermore, -1 may be a valid forecast if it's normal for the item
+value to be negative. But probability of this situation in the real
+world situation is negligible (see
+[how](/manual/config/triggers/expression) the operator **=** works). So
+add `... or forecast(/host/item,(...))=-1` or
+`... and forecast(/host/item,(...))&lt;&gt;-1` if you want or don't want to
+treat -1 as a problem respectively.
+
+#### Footnotes
+
+^**1**^ For example, a simple trigger like
+    `timeleft(/host/item,1h,X) &lt; 1h` may go into problem state when the
+    item value approaches X and then suddenly recover once value X is
+    reached. If the problem is item value being below X, use:
+    `last(/host/item) &lt; X or timeleft(/host/item,1h,X) &lt; 1h` If the
+    problem is item value being above X use:
+    `last(/host/item) &gt; X or timeleft(/host/item,1h,X) &lt; 1h`
+
+^**2**^ Polynomial degree can be from 1 to 6, *polynomial1* is equivalent
+    to *linear*. However, use higher degree polynomials [with
+    caution](https://en.wikipedia.org/wiki/Runge's_phenomenon). If the
+    evaluation period contains less points than needed to determine
+    polynomial coefficients, polynomial degree will be lowered (e.g.,
+    *polynomial5* is requested, but there are only 4 points, therefore
+    *polynomial3* will be fitted).
+
+^**3**^ For example, fitting *exponential* or *power* functions involves
+    calculating log() of item values. If data contains zeros or negative
+    numbers, you will get an error since log() is defined for positive
+    values only.
+
+^**4**^ For *linear*, *exponential*, *logarithmic* and *power* fits all
+    necessary calculations can be written explicitly. For *polynomial*
+    only *value* can be calculated without any additional steps.
+    Calculating *avg* involves computing polynomial antiderivative
+    (analytically). Computing *max*, *min* and *delta* involves
+    computing polynomial derivative (analytically) and finding its roots
+    (numerically). Solving f(t) = 0 involves finding polynomial roots
+    (numerically).
+
+^**5**^ But in this case -1 can cause your trigger to recover from the
+    problem state. To be fully protected use:
+    `timeleft(/host/vfs.fs.size[/,free],1h,0)&lt;1h and ({TRIGGER.VALUE}=0 and timeleft(/host/vfs.fs.size[/,free],1h,0)&lt;&gt;-1 or {TRIGGER.VALUE}=1)`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/triggers/prediction.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

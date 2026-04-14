@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/map_tree.md">
+    <body>
+      <trans-unit id="0f95e7b7" xml:space="preserve">
+        <source># 19 Map navigation tree</source>
+        <target># 19 Árvore de navegação do mapa</target>
+      </trans-unit>
+      <trans-unit id="e61997b9" xml:space="preserve">
+        <source>#### Overview
+
+This widget allows building a hierarchy of existing maps while also
+displaying problem statistics with each included map and map group.
+
+It becomes even more powerful if you link the *Map* widget to the
+navigation tree. In this case, clicking on a map name in the navigation
+tree displays the map in full in the *Map* widget.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_to_display.png){width="600"}
+
+Statistics with the top-level map in the hierarchy display a sum of
+problems of all submaps and their own problems.</source>
+        <target>#### Visão geral
+
+Este widget permite construir uma hierarquia de mapas existentes enquanto também exibe estatísticas de problemas com cada mapa e grupo de mapas incluídos.
+
+Ele se torna ainda mais poderoso se você vincular o widget *Mapa* à árvore de navegação. Nesse caso, clicar no nome de um mapa na árvore de navegação exibe o mapa completo no widget *Mapa*.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_to_display.png){width="600"}
+
+As estatísticas com o mapa de nível superior na hierarquia exibem uma soma dos problemas de todos os submapas e seus próprios problemas.</target>
+      </trans-unit>
+      <trans-unit id="80a3a493" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Map navigation tree* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree.png)
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Show unavailable maps*|Mark this checkbox to display maps that the user does not have read permission to.&lt;br&gt;Unavailable maps in the navigation tree will be displayed with a grayed-out icon.&lt;br&gt;Note that if this checkbox is marked, available [submaps](/manual/config/visualization/maps/map#adding-elements) are displayed even if the parent level map is unavailable. If unmarked, available submaps to an unavailable parent map will not be displayed at all.&lt;br&gt;Problem count is calculated based on available maps and available map elements.|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Árvore de navegação de mapas* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree.png)
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Mostrar mapas indisponíveis*|Marque esta caixa de seleção para exibir mapas para os quais o usuário não tem permissão de leitura.&lt;br&gt;Mapas indisponíveis na árvore de navegação serão exibidos com um ícone acinzentado.&lt;br&gt;Observe que, se esta caixa de seleção estiver marcada, [submapas](/manual/config/visualization/maps/map#adding-elements) disponíveis serão exibidos mesmo que o mapa de nível superior esteja indisponível. Se desmarcada, submapas disponíveis para um mapa pai indisponível não serão exibidos.&lt;br&gt;A contagem de problemas é calculada com base nos mapas disponíveis e nos elementos de mapa disponíveis.|</target>
+      </trans-unit>
+      <trans-unit id="947854a0" xml:space="preserve">
+        <source>
+Navigation tree elements are displayed in a list. You can:
+
+-   drag an element (including its child elements) to a new place in the list;
+-   expand or collapse an element to display or hide its child elements;
+-   add a child element (with or without a linked map) to an element;
+-   add multiple child elements (with linked maps) to an element;
+-   edit an element;
+-   remove an element (including its child elements).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree_element.png)</source>
+        <target>Os elementos da árvore de navegação são exibidos em uma lista. Você pode:
+
+-   arrastar um elemento (incluindo seus elementos filhos) para um novo lugar na lista;
+-   expandir ou recolher um elemento para exibir ou ocultar seus elementos filhos;
+-   adicionar um elemento filho (com ou sem um mapa vinculado) a um elemento;
+-   adicionar vários elementos filhos (com mapas vinculados) a um elemento;
+-   editar um elemento;
+-   remover um elemento (incluindo seus elementos filhos).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree_element.png)</target>
+      </trans-unit>
+      <trans-unit id="b55502b3" xml:space="preserve">
+        <source>##### Element configuration</source>
+        <target>##### Configuração do elemento</target>
+      </trans-unit>
+      <trans-unit id="bcccd25d" xml:space="preserve">
+        <source>
+To configure a navigation tree element, either add a new element or edit an existing element.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree_element_configuration.png)
+
+The following navigation tree element configuration parameters are available:
+
+|   |   |
+|--|--------|
+|*Name*|Enter the navigation tree element name.|
+|*Linked map*|Select the map to link to the navigation tree element.&lt;br&gt;This field is auto-complete, so starting to type the name of a map will offer a dropdown of matching maps.|
+|*Add submaps*|Mark this checkbox to add the [submaps](/manual/config/visualization/maps/map#adding-elements) of the linked map as child elements to the navigation tree element.|</source>
+        <target>Para configurar um elemento da árvore de navegação, adicione um novo elemento ou edite um elemento existente.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/map_tree_element_configuration.png)
+
+Os seguintes parâmetros de configuração do elemento da árvore de navegação estão disponíveis:
+
+|   |   |
+|--|--------|
+|*Nome*|Insira o nome do elemento da árvore de navegação.|
+|*Mapa vinculado*|Selecione o mapa para vincular ao elemento da árvore de navegação.&lt;br&gt;Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um mapa, será exibida uma lista suspensa de mapas correspondentes.|
+|*Adicionar submapas*|Marque esta caixa de seleção para adicionar os [submapas](/manual/config/visualization/maps/map#adding-elements) do mapa vinculado como elementos filhos ao elemento da árvore de navegação.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

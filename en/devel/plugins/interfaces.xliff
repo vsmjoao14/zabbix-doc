@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="devel/plugins/interfaces.md">
+    <body>
+      <trans-unit id="3e219327" xml:space="preserve">
+        <source># Plugin interfaces
+
+This section describes available plugin interfaces.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/plugins/interfaces.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bd74c36c" xml:space="preserve">
+        <source>
+### plugin.Exporter
+
+*Exporter* is the simplest interface that performs a poll and returns a value (values), nothing, or error.
+It accepts a preparsed item key, parameters, and context.
+Access to all other plugin interfaces is exclusive and no method can be called if a plugin is already performing a task.
+Also, there is a limit of 100 maximum concurrent *Export()* calls per plugin, which can be reduced according to the requirements for each plugin.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/plugins/interfaces.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a9e7836a" xml:space="preserve">
+        <source>
+### plugin.Configurator
+
+*Configurator* interface provides plugin configuration parameters from Zabbix agent 2 configuration files.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/plugins/interfaces.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d6cfe5ec" xml:space="preserve">
+        <source>
+### plugin.Runner
+
+*Runner* interface provides the means for performing initialization when a plugin is started (activated) and deinitialization when a plugin is stopped (deactivated).
+For example, a plugin can start/stop some background *goroutine* by implementing the Runner interface.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/plugins/interfaces.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/maintenance.md">
+    <body>
+      <trans-unit id="c86bb2b9" xml:space="preserve">
+        <source># 11 Maintenance</source>
+        <target># 11. Manutenção</target>
+      </trans-unit>
+      <trans-unit id="e70ea305" xml:space="preserve">
+        <source>#### Overview
+
+You can define maintenance periods for hosts and host groups in Zabbix.
+
+Furthermore, it is possible to define maintenance only for a single trigger (or subset of triggers) by specifying trigger tags.
+In this case maintenance will be activated only for those triggers; all other triggers of the host or host group will not be in maintenance.
+
+There are two maintenance types - with data collection and with no data collection.
+
+During a maintenance "with data collection" triggers are processed as usual and events are created when required.
+However, problem escalations are paused for hosts/triggers in maintenance, if the *Pause operations for suppressed problems* option is checked in action configuration.
+In this case, escalation steps that may include sending notifications or remote commands will be ignored for as long as the maintenance period lasts.
+Note that problem recovery and update operations are not suppressed during maintenance, only escalations.
+
+For example, if escalation steps are scheduled at 0, 30 and 60 minutes after a problem start, and there is a half-hour long maintenance lasting from 10 minutes to 40 minutes after a real problem arises, steps two and three will be executed a half-hour later, or at 60 minutes and 90 minutes (providing the problem still exists).
+Similarly, if a problem arises during the maintenance, the escalation will start after the
+maintenance.
+
+To receive problem notifications during the maintenance normally (without delay), you have to uncheck the *Pause operations for suppressed problems* option in action configuration.
+
+::: noteclassic
+If at least one host (used in the trigger expression) is not in maintenance mode, Zabbix will send a problem notification.
+:::
+
+Zabbix server must be running during maintenance.
+Maintenances are recalculated every minute or as soon as the configuration cache is reloaded if there are changes to the maintenance period.
+
+Timer processes check if host status must be changed to/from maintenance at 0 seconds of every minute.
+Additionally, every second the timer process checks if any maintenances must be started/stopped based on whether there are changes to the [maintenance periods] after the configuration update.
+Thus the speed of starting/stopping maintenance periods depends on the configuration [update interval](/manual/appendix/config/zabbix_server#cacheupdatefrequency) (10 seconds by default).
+Note that maintenance period changes do not include *Active since/Active till* settings.
+Also, if a host/host group is added to an existing active maintenance period, the changes will only be activated by the timer process at the start of next minute.
+
+Note that when a host enters maintenance, Zabbix server timer processes will read all open problems to check if it is required to suppress those.
+This may have a performance impact if there are many open problems.
+Zabbix server will also read all open problems upon startup, even if there are no maintenances configured at the time.
+
+Note that the Zabbix server (or proxy) always collects data regardless of the maintenance type (including "no data" maintenance).
+The data is later ignored by the server if 'no data collection' is set.
+
+When "no data" maintenance ends, triggers using nodata() function will not fire before the next check during the period they are checking.
+
+If a log item is added while a host is in maintenance and the maintenance ends, only new logfile entries since the end of the maintenance will be gathered.
+
+If a timestamped value is sent for a host that is in a “no data” maintenance type (e.g. using [Zabbix sender](/manpages/zabbix_sender)) then this value will be dropped however it is possible to send a timestamped value in for an expired maintenance period and it will be
+accepted.
+
+If maintenance period, hosts, groups or tags are changed by the user, the changes will only take effect after configuration cache synchronization.</source>
+        <target>#### Visão geral
+
+Você pode definir períodos de manutenção para hosts e grupos de hosts no Zabbix.
+
+Além disso, é possível definir manutenção apenas para um único trigger (ou subconjunto de triggers) especificando tags de trigger.
+Neste caso, a manutenção será ativada apenas para esses triggers; todos os outros triggers do host ou grupo de hosts não estarão em manutenção.
+
+Existem dois tipos de manutenção - com coleta de dados e sem coleta de dados.
+
+Durante uma manutenção "com coleta de dados", os triggers são processados normalmente e eventos são criados quando necessário.
+No entanto, as escalonamentos de problemas são pausados para hosts/triggers em manutenção, se a opção *Pausar operações para problemas suprimidos* estiver marcada na configuração da ação.
+Neste caso, as etapas de escalonamento que podem incluir o envio de notificações ou comandos remotos serão ignoradas enquanto durar o período de manutenção.
+Observe que as operações de recuperação e atualização de problemas não são suprimidas durante a manutenção, apenas os escalonamentos.
+
+Por exemplo, se as etapas de escalonamento estiverem agendadas para 0, 30 e 60 minutos após o início de um problema, e houver uma manutenção de meia hora durando de 10 minutos a 40 minutos após o surgimento de um problema real, as etapas dois e três serão executadas meia hora depois, ou em 60 minutos e 90 minutos (desde que o problema ainda exista).
+Da mesma forma, se um problema surgir durante a manutenção, o escalonamento começará após a manutenção.
+
+Para receber notificações de problemas durante a manutenção normalmente (sem atraso), você deve desmarcar a opção *Pausar operações para problemas suprimidos* na configuração da ação.
+
+::: noteclassic
+Se pelo menos um host (usado na expressão do trigger) não estiver em modo de manutenção, o Zabbix enviará uma notificação de problema.
+:::
+
+O servidor Zabbix deve estar em execução durante a manutenção.
+As manutenções são recalculadas a cada minuto ou assim que o cache de configuração é recarregado se houver alterações no período de manutenção.
+
+Os processos de temporizador verificam se o status do host deve ser alterado para/de manutenção a 0 segundos de cada minuto.
+Além disso, a cada segundo o processo de temporizador verifica se alguma manutenção deve ser iniciada/parada com base em alterações nos [períodos de manutenção] após a atualização da configuração.
+Assim, a velocidade de início/parada dos períodos de manutenção depende do [intervalo de atualização](/manual/appendix/config/zabbix_server#cacheupdatefrequency) da configuração (10 segundos por padrão).
+Observe que as alterações no período de manutenção não incluem as configurações *Ativo de/Ativo até*.
+Além disso, se um host/grupo de hosts for adicionado a um período de manutenção ativo existente, as alterações só serão ativadas pelo processo de temporizador no início do próximo minuto.
+
+Observe que quando um host entra em manutenção, os processos de temporizador do servidor Zabbix lerão todos os problemas abertos para verificar se é necessário suprimir esses problemas.
+Isso pode ter impacto no desempenho se houver muitos problemas abertos.
+O servidor Zabbix também lerá todos os problemas abertos na inicialização, mesmo que não haja manutenções configuradas no momento.
+
+Observe que o servidor Zabbix (ou proxy) sempre coleta dados independentemente do tipo de manutenção (incluindo manutenção "sem dados").
+Os dados são posteriormente ignorados pelo servidor se 'sem coleta de dados' estiver definido.
+
+Quando a manutenção "sem dados" termina, triggers que usam a função nodata() não serão disparados antes da próxima verificação durante o período que estão verificando.
+
+Se um item de log for adicionado enquanto um host está em manutenção e a manutenção terminar, apenas novas entradas do arquivo de log desde o final da manutenção serão coletadas.
+
+Se um valor com carimbo de data/hora for enviado para um host que está em um tipo de manutenção “sem dados” (por exemplo, usando o [Zabbix sender](/manpages/zabbix_sender)), esse valor será descartado, no entanto, é possível enviar um valor com carimbo de data/hora para um período de manutenção expirado e ele será aceito.
+
+Se o período de manutenção, hosts, grupos ou tags forem alterados pelo usuário, as alterações só terão efeito após a sincronização do cache de configuração.</target>
+      </trans-unit>
+      <trans-unit id="6ef20399" xml:space="preserve">
+        <source>#### Configuration
+
+To configure a maintenance period:
+
+1. Go to: *Data collection &gt; Maintenance*.
+2. Click on *Create maintenance period* (or on the name of an existing maintenance period).
+3. Enter maintenance parameters in the form.
+
+![](../../assets/en/manual/maintenance/maintenance.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Name of the maintenance period.|
+|*Maintenance type*|Two types of maintenance can be set:&lt;br&gt;**With data collection** - data will be collected by the server during maintenance, triggers will be processed;&lt;br&gt;**No data collection** - data will not be collected by the server during maintenance.&lt;br&gt;See [Effect of maintenance periods](/manual/web_interface/frontend_sections/reports/availability#effect-of-maintenance-periods) for how each type affects the availability report.|
+|*Active since*|The date and time when executing maintenance periods becomes active.&lt;br&gt;*Note:* Setting this time alone does not activate a maintenance period; maintenance periods must be configured in *Periods* (see below).|
+|*Active till*|The date and time when executing maintenance periods stops being active.|
+|*Periods*|This block allows you to define the exact days and hours when the maintenance takes place. Clicking on ![](../../assets/en/manual/maintenance/add_link.png) opens a popup window with a flexible *Maintenance period* form where you can define maintenance schedule. See [Maintenance periods](#maintenance_periods) for a detailed description.|
+|*Host groups*|Select host groups that the maintenance will be activated for. The maintenance will be activated for all hosts from the specified host group(s). This field is auto-complete, so starting to type in it will display a dropdown of all available host groups.&lt;br&gt;Specifying a parent host group implicitly selects all nested host groups. Thus the maintenance will also be activated on hosts from nested groups.|
+|*Hosts*|Select hosts that the maintenance will be activated for. This field is auto-complete, so starting to type in it will display a dropdown of all available hosts.&lt;br&gt;|
+|*Tags*|Specify tags to [suppress problems](/manual/acknowledgment/suppression) with matching tags on hosts in maintenance.&lt;br&gt;Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are two operators available for each condition:&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-sensitive);&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.&lt;br&gt;&lt;br&gt;Tags can be specified only if *With data collection* mode is selected.|
+|*Description*|Description of maintenance period.|</source>
+        <target>#### Configuração
+
+Para configurar um período de manutenção:
+
+1. Vá para: *Coleta de dados &gt; Manutenção*.
+2. Clique em *Criar período de manutenção* (ou no nome de um período de manutenção existente).
+3. Insira os parâmetros de manutenção no formulário.
+
+![](../../assets/en/manual/maintenance/maintenance.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome do período de manutenção.|
+|*Tipo de manutenção*|Dois tipos de manutenção podem ser definidos:&lt;br&gt;**Com coleta de dados** - os dados serão coletados pelo server durante a manutenção, triggers serão processados;&lt;br&gt;**Sem coleta de dados** - os dados não serão coletados pelo server durante a manutenção.&lt;br&gt;Veja [Efeito dos períodos de manutenção](/manual/web_interface/frontend_sections/reports/availability#effect-of-maintenance-periods) para saber como cada tipo afeta o relatório de disponibilidade.|
+|*Ativo desde*|A data e hora em que a execução dos períodos de manutenção se torna ativa.&lt;br&gt;*Nota:* Definir apenas este horário não ativa um período de manutenção; os períodos de manutenção devem ser configurados em *Períodos* (veja abaixo).|
+|*Ativo até*|A data e hora em que a execução dos períodos de manutenção deixa de estar ativa.|
+|*Períodos*|Este bloco permite definir os dias e horários exatos em que a manutenção ocorrerá. Clicar em ![](../../assets/en/manual/maintenance/add_link.png) abre uma janela pop-up com um formulário flexível de *Período de manutenção* onde você pode definir o agendamento da manutenção. Veja [Períodos de manutenção](#maintenance_periods) para uma descrição detalhada.|
+|*Grupos de hosts*|Selecione os grupos de hosts para os quais a manutenção será ativada. A manutenção será ativada para todos os hosts do(s) grupo(s) de hosts especificado(s). Este campo é de preenchimento automático, portanto, ao começar a digitar, será exibida uma lista suspensa de todos os grupos de hosts disponíveis.&lt;br&gt;Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados. Assim, a manutenção também será ativada nos hosts dos grupos aninhados.|
+|*Hosts*|Selecione os hosts para os quais a manutenção será ativada. Este campo é de preenchimento automático, portanto, ao começar a digitar, será exibida uma lista suspensa de todos os hosts disponíveis.&lt;br&gt;|
+|*Tags*|Especifique tags para [suprimir problemas](/manual/acknowledgment/suppression) com tags correspondentes em hosts em manutenção.&lt;br&gt;Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;&lt;br&gt;Existem dois operadores disponíveis para cada condição:&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, diferencia maiúsculas de minúsculas);&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou;&lt;br&gt;**Ou** - basta que uma condição seja atendida.&lt;br&gt;&lt;br&gt;As tags só podem ser especificadas se o modo *Com coleta de dados* estiver selecionado.|
+|*Descrição*|Descrição do período de manutenção.|</target>
+      </trans-unit>
+      <trans-unit id="4dc2aa1c" xml:space="preserve">
+        <source>##### Maintenance periods
+
+The maintenance period window is for scheduling time for a recurring or a one-time maintenance.
+The form is dynamic with available fields changing based on the *Period type* selected.
+
+![](../../assets/en/manual/maintenance/maintenance_period.png){width="600"}
+
+|Period type|Description|
+|--|--------|
+|*One time only*|Configure a one time only maintenance period:&lt;br&gt;*Date* - date and time of the maintenance period;&lt;br&gt;*Maintenance period length* - for how long the maintenance will be active.|
+|*Daily*|Configure a daily maintenance period:&lt;br&gt;*Every day(s)* - maintenance frequency (1 - *(default)* every day, 2 - every two days, etc.);&lt;br&gt;*At (hour:minute)* - time of the day when maintenance starts;&lt;br&gt;*Maintenance period length* - for how long the maintenance will be active.&lt;br&gt;&lt;br&gt;When *Every day(s)* parameter is greater than "1", the starting day is the day that the *Active since* time falls on. Examples:&lt;br&gt;- if *Active since* is set to "2021-01-01 12:00", *Every day(s)* is set to "2", and *At (hour:minute)* is set to "23:00", then the first maintenance period will start on January 1 at 23:00, while the second maintenance period will start on January 3 at 23:00;&lt;br&gt;- if *Active since* is set to "2021-01-01 12:00", *Every day(s)* is set to "2", and *At (hour:minute)* is set to "01:00", then the first maintenance period will start on January 3 at 01:00, while the second maintenance period will start on January 5 at 01:00.|
+|*Weekly*|Configure a weekly maintenance period:&lt;br&gt;*Every week(s)* - maintenance frequency (1 - *(default)* every week, 2 - every two weeks, etc.);&lt;br&gt;*Day of week* - on which day the maintenance should take place;&lt;br&gt;*At (hour:minute)* - time of the day when maintenance starts;&lt;br&gt;*Maintenance period length* - for how long the maintenance will be active.&lt;br&gt;&lt;br&gt;When *Every week(s)* parameter is greater than "1", the starting week is the week that the *Active since* time falls on. For examples, see parameter *Daily* description above.|
+|*Monthly*|Configure a monthly maintenance period:&lt;br&gt;*Month* - select all months during which the regular maintenance is carried out;&lt;br&gt;*Date: **Day of month*** - select this option if the maintenance should take place on the same date each month (for example, every 1st day of the month), and then select the required day in the field *Day of month* that appears;&lt;br&gt;*Date: **Day of week*** - select this option if the maintenance should take place only on certain days (for example, every first Monday of the month), then select (in the drop-down) the required week of the month (first, second, third, fourth, or last), and then mark the checkboxes for maintenance day(s);&lt;br&gt;*At (hour:minute)* - time of the day when maintenance starts;&lt;br&gt;*Maintenance period length* - for how long the maintenance will be active.|</source>
+        <target>##### Períodos de manutenção
+
+A janela de período de manutenção serve para agendar um horário para uma manutenção recorrente ou única.
+O formulário é dinâmico, com os campos disponíveis mudando com base no *Tipo de período* selecionado.
+
+![](../../assets/en/manual/maintenance/maintenance_period.png){width="600"}
+
+|Tipo de período|Descrição|
+|--|--------|
+|*Apenas uma vez*|Configurar um período de manutenção único:&lt;br&gt;*Data* - data e hora do período de manutenção;&lt;br&gt;*Duração do período de manutenção* - por quanto tempo a manutenção estará ativa.|
+|*Diariamente*|Configurar um período de manutenção diário:&lt;br&gt;*A cada dia(s)* - frequência da manutenção (1 - *(padrão)* todos os dias, 2 - a cada dois dias, etc.);&lt;br&gt;*Às (hora:minuto)* - horário do dia em que a manutenção começa;&lt;br&gt;*Duração do período de manutenção* - por quanto tempo a manutenção estará ativa.&lt;br&gt;&lt;br&gt;Quando o parâmetro *A cada dia(s)* for maior que "1", o dia de início será o dia em que o horário *Ativo desde* cair. Exemplos:&lt;br&gt;- se *Ativo desde* estiver definido como "2021-01-01 12:00", *A cada dia(s)* estiver definido como "2" e *Às (hora:minuto)* estiver definido como "23:00", então o primeiro período de manutenção começará em 1º de janeiro às 23:00, enquanto o segundo período de manutenção começará em 3 de janeiro às 23:00;&lt;br&gt;- se *Ativo desde* estiver definido como "2021-01-01 12:00", *A cada dia(s)* estiver definido como "2" e *Às (hora:minuto)* estiver definido como "01:00", então o primeiro período de manutenção começará em 3 de janeiro às 01:00, enquanto o segundo período de manutenção começará em 5 de janeiro às 01:00.|
+|*Semanalmente*|Configurar um período de manutenção semanal:&lt;br&gt;*A cada semana(s)* - frequência da manutenção (1 - *(padrão)* toda semana, 2 - a cada duas semanas, etc.);&lt;br&gt;*Dia da semana* - em qual dia a manutenção deve ocorrer;&lt;br&gt;*Às (hora:minuto)* - horário do dia em que a manutenção começa;&lt;br&gt;*Duração do período de manutenção* - por quanto tempo a manutenção estará ativa.&lt;br&gt;&lt;br&gt;Quando o parâmetro *A cada semana(s)* for maior que "1", a semana de início será a semana em que o horário *Ativo desde* cair. Para exemplos, veja a descrição do parâmetro *Diariamente* acima.|
+|*Mensalmente*|Configurar um período de manutenção mensal:&lt;br&gt;*Mês* - selecione todos os meses durante os quais a manutenção regular será realizada;&lt;br&gt;*Data: **Dia do mês*** - selecione esta opção se a manutenção deve ocorrer na mesma data de cada mês (por exemplo, todo dia 1º do mês) e, em seguida, selecione o dia necessário no campo *Dia do mês* que aparece;&lt;br&gt;*Data: **Dia da semana*** - selecione esta opção se a manutenção deve ocorrer apenas em determinados dias (por exemplo, toda primeira segunda-feira do mês), depois selecione (no menu suspenso) a semana necessária do mês (primeira, segunda, terceira, quarta ou última) e, em seguida, marque as caixas de seleção para o(s) dia(s) de manutenção;&lt;br&gt;*Às (hora:minuto)* - horário do dia em que a manutenção começa;&lt;br&gt;*Duração do período de manutenção* - por quanto tempo a manutenção estará ativa.|</target>
+      </trans-unit>
+      <trans-unit id="6aeb0a4c" xml:space="preserve">
+        <source>
+::: noteimportant
+When creating a maintenance period, the [time zone](/manual/web_interface/time_zone) of the user who creates it is used.
+However, when recurring maintenance periods (*Daily*, *Weekly*, *Monthly*) are scheduled, the time zone of the Zabbix server is used.
+To ensure predictable behavior of recurring maintenance periods, it is required to use a common time zone for all parts of Zabbix.
+:::</source>
+        <target>::: noteimportant
+Ao criar um período de manutenção, o [fuso horário](/manual/web_interface/time_zone) do usuário que o cria é utilizado.
+No entanto, quando períodos de manutenção recorrentes (*Diário*, *Semanal*, *Mensal*) são agendados, o fuso horário do Zabbix server é utilizado.
+Para garantir um comportamento previsível dos períodos de manutenção recorrentes, é necessário usar um fuso horário comum para todas as partes do Zabbix.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3b17f2f3" xml:space="preserve">
+        <source>
+When done, press *Add* to add the maintenance period to the *Periods* block.
+
+Note that Daylight Saving Time (DST) changes do not affect how long the maintenance will be.
+For example, let's say that we have a two-hour maintenance configured that usually starts at 01:00 and finishes at 03:00:
+
+-   if after one hour of maintenance (at 02:00) a DST change happens and current time changes from 02:00 to 03:00, the maintenance will continue for one more hour (till 04:00);
+-   if after two hours of maintenance (at 03:00) a DST change happens and current time changes from 03:00 to 02:00, the maintenance will stop, because two hours have passed;
+-   if a maintenance period starts during the hour that is skipped by a DST change, then the maintenance will not start.
+
+If a maintenance period is set to "1 day" (the actual period of the maintenance is 24 hours, since Zabbix calculates days in hours), starts at 00:00 and finishes at 00:00 the next day:
+
+-   the maintenance will stop at 01:00 the next day if current time changes forward one hour;
+-   the maintenance will stop at 23:00 that day if current time changes back one hour.</source>
+        <target>Quando terminar, pressione *Adicionar* para adicionar o período de manutenção ao bloco *Períodos*.
+
+Observe que as mudanças de Horário de Verão (DST) não afetam a duração da manutenção.
+Por exemplo, suponha que temos uma manutenção de duas horas configurada que normalmente começa às 01:00 e termina às 03:00:
+
+-   se após uma hora de manutenção (às 02:00) ocorrer uma mudança de DST e o horário atual mudar de 02:00 para 03:00, a manutenção continuará por mais uma hora (até às 04:00);
+-   se após duas horas de manutenção (às 03:00) ocorrer uma mudança de DST e o horário atual mudar de 03:00 para 02:00, a manutenção será encerrada, pois já se passaram duas horas;
+-   se um período de manutenção começar durante a hora que é pulada por uma mudança de DST, então a manutenção não será iniciada.
+
+Se um período de manutenção for definido como "1 dia" (o período real da manutenção é de 24 horas, já que o Zabbix calcula dias em horas), começa às 00:00 e termina às 00:00 do dia seguinte:
+
+-   a manutenção terminará às 01:00 do dia seguinte se o horário atual avançar uma hora;
+-   a manutenção terminará às 23:00 do mesmo dia se o horário atual retroceder uma hora.</target>
+      </trans-unit>
+      <trans-unit id="924e8c68" xml:space="preserve">
+        <source>#### Display</source>
+        <target>#### Exibição</target>
+      </trans-unit>
+      <trans-unit id="0e33672d" xml:space="preserve">
+        <source>##### Displaying hosts in maintenance
+
+An orange wrench icon ![](../../assets/en/manual/web_interface/frontend_sections/configuration/maintenance_wrench_icon.png) next to the host name indicates that this host is in maintenance in:
+
+-   *Dashboards*
+-   *Monitoring &gt; Problems*
+-   *Inventory &gt; Hosts &gt; Host inventory details*
+-   *Data collection &gt; Hosts* (See 'Status' column)
+
+![](../../assets/en/manual/maintenance/maintenance_icon.png)
+
+Maintenance details are displayed when the mouse pointer is positioned
+over the icon.
+
+Additionally, hosts in maintenance get an orange background in
+*Monitoring &gt; Maps*.</source>
+        <target>##### Exibindo hosts em manutenção
+
+Um ícone de chave inglesa laranja ![](../../assets/en/manual/web_interface/frontend_sections/configuration/maintenance_wrench_icon.png) ao lado do nome do host indica que este host está em manutenção em:
+
+-   *Dashboards*
+-   *Monitoramento &gt; Problemas*
+-   *Inventário &gt; Hosts &gt; Detalhes do inventário do host*
+-   *Coleta de dados &gt; Hosts* (Veja a coluna 'Status')
+
+![](../../assets/en/manual/maintenance/maintenance_icon.png)
+
+Os detalhes da manutenção são exibidos quando o ponteiro do mouse é posicionado sobre o ícone.
+
+Além disso, hosts em manutenção recebem um fundo laranja em *Monitoramento &gt; Mapas*.</target>
+      </trans-unit>
+      <trans-unit id="a923614c" xml:space="preserve">
+        <source>##### Displaying suppressed problems
+
+Normally problems for hosts in maintenance are suppressed, i.e. not displayed in the frontend.
+However, it is also possible to configure that suppressed problems are shown, by selecting the *Show suppressed problems* option in these locations:
+
+-   *Dashboards* (in *Problem hosts*, *Problems*,
+    *Problems by severity*, *Trigger overview* widget configuration)
+-   *Monitoring* &gt; *Problems* (in the filter)
+-   *Monitoring* &gt; *Maps* (in map configuration)
+-   Global
+    [notifications](/manual/web_interface/user_profile/global_notifications)
+    (in user profile configuration)
+
+When suppressed problems are displayed, the following icon is displayed: ![](../../assets/en/manual/web_interface/icon_suppressed.png).
+Rolling a mouse over the icon displays more details.
+
+![](../../assets/en/manual/web_interface/info_suppressed2.png)</source>
+        <target>##### Exibindo problemas suprimidos
+
+Normalmente, problemas para hosts em manutenção são suprimidos, ou seja, não são exibidos no frontend.
+No entanto, também é possível configurar para que problemas suprimidos sejam exibidos, selecionando a opção *Exibir problemas suprimidos* nestes locais:
+
+-   *Dashboards* (na configuração dos widgets *Hosts com problemas*, *Problemas*,
+    *Problemas por severidade*, *Visão geral de triggers*)
+-   *Monitoramento* &gt; *Problemas* (no filtro)
+-   *Monitoramento* &gt; *Mapas* (na configuração do mapa)
+-   [Notificações globais](/manual/web_interface/user_profile/global_notifications)
+    (na configuração do perfil do usuário)
+
+Quando problemas suprimidos são exibidos, o seguinte ícone é exibido: ![](../../assets/en/manual/web_interface/icon_suppressed.png).
+Ao passar o mouse sobre o ícone, mais detalhes são exibidos.
+
+![](../../assets/en/manual/web_interface/info_suppressed2.png)</target>
+      </trans-unit>
+      <trans-unit id="3ef59bae" xml:space="preserve">
+        <source>#### Calculation of queues during maintenance
+
+Queues displayed in the Zabbix frontend ([Administration &gt; Queue](/manual/web_interface/frontend_sections/administration/queue)) are calculated by the Zabbix server.
+They do not include items under maintenance with no data collection—queue length is always zero for these items even when their values are delayed.
+Delayed items in maintenance with data collection are still counted in the queue.
+
+The Zabbix [proxy](/manual/concepts/proxy) is not aware of maintenance periods because there is no synchronization of maintenance configuration between the Zabbix server and proxy.
+Internal checks calculated on Zabbix proxies (for example, [`zabbix[queue,,]`](/manual/config/items/itemtypes/internal#queue) and [`zabbix[stats,,,queue,,]`](/manual/config/items/itemtypes/internal#stats.queue)) report delayed items regardless of the maintenance status on the Zabbix server.
+
+As a result, different queue lengths may be reported for the same items in maintenance with no data collection by the Zabbix frontend and by internal checks on Zabbix proxies.</source>
+        <target>#### Cálculo de filas durante a manutenção
+
+As filas exibidas no frontend do Zabbix ([Administração &gt; Fila](/manual/web_interface/frontend_sections/administration/queue)) são calculadas pelo server Zabbix.
+Elas não incluem items em manutenção sem coleta de dados—a extensão da fila é sempre zero para esses items, mesmo quando seus valores estão atrasados.
+Items atrasados em manutenção com coleta de dados ainda são contabilizados na fila.
+
+O [proxy](/manual/concepts/proxy) Zabbix não tem conhecimento dos períodos de manutenção porque não há sincronização da configuração de manutenção entre o server Zabbix e o proxy.
+Verificações internas calculadas em proxies Zabbix (por exemplo, [`zabbix[queue,,]`](/manual/config/items/itemtypes/internal#queue) e [`zabbix[stats,,,queue,,]`](/manual/config/items/itemtypes/internal#stats.queue)) relatam items atrasados independentemente do status de manutenção no server Zabbix.
+
+Como resultado, diferentes extensões de fila podem ser relatadas para os mesmos items em manutenção sem coleta de dados pelo frontend do Zabbix e por verificações internas em proxies Zabbix.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

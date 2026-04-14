@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/alerts/scripts.md">
+    <body>
+      <trans-unit id="542796d3" xml:space="preserve">
+        <source>
+# 3 Scripts</source>
+        <target># 3 Scripts</target>
+      </trans-unit>
+      <trans-unit id="58923c7d" xml:space="preserve">
+        <source>#### Overview
+
+In the *Alerts &gt; Scripts* section user-defined global scripts can be configured and maintained.
+
+Global scripts, depending on the configured scope and also user permissions, are available for execution:
+
+-   from the [host menu](/manual/web_interface/menu/host_menu) in various frontend locations (*Dashboard*, *Problems*, *Latest data*, *Maps*, etc.)
+-   from the [event menu](/manual/web_interface/menu/event_menu)
+-   can be run as an action operation
+
+The scripts are executed on Zabbix agent, Zabbix server (proxy) or Zabbix server only
+See also [Command execution](/manual/appendix/command_execution).
+
+Both on Zabbix agent and Zabbix proxy remote scripts are disabled by default.
+They can be enabled by:
+
+-   For remote commands executed on Zabbix agent:
+    - adding an AllowKey=system.run[&lt;command&gt;,\*] parameter for each allowed command in agent configuration, \* stands for wait and nowait mode;
+-   For remote commands executed on Zabbix proxy:
+    - **Warning: It is not required to enable remote commands on Zabbix proxy if remote commands are executed on Zabbix agent that is monitored by Zabbix proxy.** If, however, it is required to execute remote commands on Zabbix proxy, set *EnableRemoteCommands* parameter to '1' in the proxy configuration.
+
+Global script execution on Zabbix server can be disabled by setting `EnableGlobalScripts=0` in [server configuration](/manual/appendix/config/zabbix_server).
+For new installations, since Zabbix 7.0, global script execution on Zabbix server is disabled by default.
+
+A listing of existing scripts with their details is displayed.
+
+![](../../../../../assets/en/manual/web_interface/scripts.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the script. Clicking on the script name opens the script [configuration form](scripts#configuring_a_global_script).|
+|*Scope*|Scope of the script - action operation, manual host action or manual event action. This setting determines where the script is available.|
+|*Used in actions*|All actions where the script is used are displayed, (since Zabbix 7.0.4) preceded by the total number of these actions.&lt;br&gt;Clicking on the action name opens the action configuration form. If the user has no permissions to the action, the name is not clickable.|
+|*Type*|Script type is displayed - *URL*, *Webhook*, *Script*, *SSH*, *Telnet* or *IPMI* command.|
+|*Execute on*|It is displayed whether the script will be executed on Zabbix agent, Zabbix proxy or server, or Zabbix server only.|
+|*Commands*|All commands to be executed within the script are displayed.&lt;br&gt;Nothing is displayed here for webhooks.|
+|*User group*|The user group that the script is available to is displayed (or *All* for all user groups).|
+|*Host group*|The host group that the script is available for is displayed (or *All* for all host groups).|
+|*Host access*|The permission level for the host group is displayed - *Read* or *Write*. Only users with the required permission level will have access to executing the script.|
+
+To configure a new script, click on the *Create script* button in the top right-hand corner.</source>
+        <target>#### Visão geral
+
+Na seção *Alertas &gt; Scripts*, scripts globais definidos pelo usuário podem ser configurados e mantidos.
+
+Os scripts globais, dependendo do escopo configurado e também das permissões do usuário, estão disponíveis para execução:
+
+-   a partir do [menu do host](/manual/web_interface/menu/host_menu) em vários locais do frontend (*Dashboard*, *Problemas*, *Últimos dados*, *Mapas*, etc.)
+-   a partir do [menu de eventos](/manual/web_interface/menu/event_menu)
+-   podem ser executados como uma operação de ação
+
+Os scripts são executados no Zabbix agent, Zabbix server (proxy) ou apenas no Zabbix server.
+Veja também [Execução de comandos](/manual/appendix/command_execution).
+
+Tanto no Zabbix agent quanto no Zabbix proxy, os scripts remotos estão desabilitados por padrão.
+Eles podem ser habilitados por:
+
+-   Para comandos remotos executados no Zabbix agent:
+    - adicionando um parâmetro AllowKey=system.run[&lt;comando&gt;,\*] para cada comando permitido na configuração do agent, \* representa o modo wait e nowait;
+-   Para comandos remotos executados no Zabbix proxy:
+    - **Atenção: Não é necessário habilitar comandos remotos no Zabbix proxy se os comandos remotos forem executados no Zabbix agent que é monitorado pelo Zabbix proxy.** Se, no entanto, for necessário executar comandos remotos no Zabbix proxy, defina o parâmetro *EnableRemoteCommands* como '1' na configuração do proxy.
+
+A execução de scripts globais no Zabbix server pode ser desabilitada definindo `EnableGlobalScripts=0` na [configuração do server](/manual/appendix/config/zabbix_server).
+Para novas instalações, desde o Zabbix 7.0, a execução de scripts globais no Zabbix server está desabilitada por padrão.
+
+Uma listagem dos scripts existentes com seus detalhes é exibida.
+
+![](../../../../../assets/en/manual/web_interface/scripts.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome do script. Clicar no nome do script abre o [formulário de configuração](scripts#configuring_a_global_script) do script.|
+|*Escopo*|Escopo do script - operação de ação, ação manual de host ou ação manual de evento. Esta configuração determina onde o script está disponível.|
+|*Usado em ações*|Todas as ações onde o script é usado são exibidas, (desde o Zabbix 7.0.4) precedidas pelo número total dessas ações.&lt;br&gt;Clicar no nome da ação abre o formulário de configuração da ação. Se o usuário não tiver permissões para a ação, o nome não será clicável.|
+|*Tipo*|O tipo de script é exibido - comando *URL*, *Webhook*, *Script*, *SSH*, *Telnet* ou *IPMI*.|
+|*Executar em*|É exibido se o script será executado no Zabbix agent, Zabbix proxy ou server, ou apenas no Zabbix server.|
+|*Comandos*|Todos os comandos a serem executados dentro do script são exibidos.&lt;br&gt;Nada é exibido aqui para webhooks.|
+|*Grupo de usuários*|O grupo de usuários para o qual o script está disponível é exibido (ou *Todos* para todos os grupos de usuários).|
+|*Grupo de hosts*|O grupo de hosts para o qual o script está disponível é exibido (ou *Todos* para todos os grupos de hosts).|
+|*Acesso ao host*|O nível de permissão para o grupo de hosts é exibido - *Leitura* ou *Escrita*. Apenas usuários com o nível de permissão necessário terão acesso à execução do script.|
+
+Para configurar um novo script, clique no botão *Criar script* no canto superior direito.</target>
+      </trans-unit>
+      <trans-unit id="44c45ea0" xml:space="preserve">
+        <source>##### Mass editing options
+
+A button below the list offers one mass-editing option:
+
+-   *Delete* - delete the scripts
+
+To use this option, mark the checkboxes before the respective scripts and click on *Delete*.</source>
+        <target>##### Opções de edição em massa
+
+Um botão abaixo da lista oferece uma opção de edição em massa:
+
+-   *Excluir* - exclui os scripts
+
+Para usar esta opção, marque as caixas de seleção antes dos scripts respectivos e clique em *Excluir*.</target>
+      </trans-unit>
+      <trans-unit id="1c5dd978" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the scripts you are interested in.
+For better search performance, data is searched with macros unresolved.
+
+The *Filter* link is available above the list of scripts.
+If you click on it, a filter becomes available where you can filter scripts by name and scope.
+
+![](../../../../../assets/en/manual/web_interface/script_filter.png){width="600"}</source>
+        <target>##### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os scripts do seu interesse.
+Para melhor desempenho de pesquisa, os dados são pesquisados com macros não resolvidas.
+
+O link *Filtro* está disponível acima da lista de scripts.
+Se você clicar nele, um filtro ficará disponível onde você pode filtrar scripts por nome e escopo.
+
+![](../../../../../assets/pt/manual/web_interface/script_filter.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="201a0633" xml:space="preserve">
+        <source>#### Configuring a global script
+
+![](../../../../../assets/en/manual/web_interface/script.png){width="600"}
+
+::: noteclassic
+It is recommended to use [macro functions](/manual/config/macros/macro_functions) instead of plain macros in global scripts to enhance security, as macros are not automatically escaped.
+:::
+
+Script attributes:
+
+|Parameter|&lt;|Description|
+|-|----------|----------------------------------------|
+|*Name*|&lt;|Unique name of the script.&lt;br&gt;E.g. `Clear /tmp filesystem`|
+|*Scope*|&lt;|Scope of the script - action operation, manual host action or manual event action. This setting determines where the script can be used - in remote commands of action operations, from the [host menu](/manual/web_interface/menu/host_menu) or from the [event menu](/manual/web_interface/menu/event_menu) respectively.&lt;br&gt;Setting the scope to 'Action operation' makes the script available for all users with access to *Alerts* &gt; *Actions*.&lt;br&gt;If a script is actually used in an action, its scope cannot be changed away from 'action operation'.&lt;br&gt;**Macro support**&lt;br&gt;The scope affects the range of available macros. For example, user-related macros ({USER.\*}) are supported in scripts to allow passing information about the user that launched the script. However, they are not supported if the script scope is action operation, as action operations are executed automatically.&lt;br&gt;A {MANUALINPUT} macro allows to specify manual input at script execution time. It is supported for manual host action and manual event action scripts.&lt;br&gt;To find out which other macros are supported, do a search for 'Trigger-based notifications and commands/Trigger-based commands', 'Manual host action scripts' and 'Manual event action scripts' in the [supported macro](/manual/appendix/macros/supported_by_location) table. Note that if a macro may resolve to a value with spaces (for example, host name), don't forget to quote as needed.|
+|*Menu path*|&lt;|The desired menu path to the script. For example, `Default` or `Default/`, will display the script in the respective directory. Menus can be nested, e.g. `Main menu/Sub menu1/Sub menu2`. When accessing scripts through the host/event menu in monitoring sections, they will be organized according to the given directories.&lt;br&gt;This field is displayed only if 'Manual host action' or 'Manual event action' is selected as *Scope*.|
+|*Type*|&lt;|Click the respective button to select script type:&lt;br&gt;**URL**, **Webhook**, **Script**, **SSH**, **Telnet** or **[IPMI](/manual/config/notifications/action/operation/remote_command#ipmi_remote_commands)** command.&lt;br&gt; The type **URL** is available only when 'Manual host action' or 'Manual event action' is selected as *Scope*. |
+| |Script type: **URL**|&lt;|
+|^|*URL*|Specify the URL for quick access from the [host menu](/manual/web_interface/menu/host_menu) or [event menu](/manual/web_interface/menu/event_menu).&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) and custom [user macros](/manual/config/macros/user_macros) are supported. Macro support depends on the scope of the script (see *Scope* above).&lt;br&gt;Use the {MANUALINPUT} macro in this field to be able to specify manual input at script execution time, for example:&lt;br&gt;`http://{MANUALINPUT}/zabbix/zabbix.php?action=dashboard.view`&lt;br&gt;Macro values must not be URL-encoded. |
+|^|*Open in new window*|Determines whether the URL should be opened in a new or the same browser tab.|
+| |Script type: **Webhook**|&lt;|
+|^|*Parameters*|Specify the webhook variables as attribute-value pairs.&lt;br&gt;See also: [Webhook](/manual/config/notifications/media/webhook) media configuration.&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) and custom [user macros](/manual/config/macros/user_macros) are supported in parameter values. Macro support depends on the scope of the script (see *Scope* above).|
+|^|*Script*|Enter the JavaScript code in the modal editor that opens when clicking in the parameter field or on the pencil icon next to it.&lt;br&gt;Macro support depends on the scope of the script (see *Scope* above).&lt;br&gt;See also: [Webhook](/manual/config/notifications/media/webhook) media configuration, [Additional Javascript objects](/manual/config/items/preprocessing/javascript/javascript_objects).|
+|^|*Timeout*|JavaScript execution timeout (1-60s, default 30s).&lt;br&gt;Time suffixes are supported, e.g. 30s, 1m.|
+| |Script type: **Script**|&lt;|
+|^|*Execute on*|Click the respective button to execute the shell script on:&lt;br&gt;**Zabbix agent** - the script will be executed by Zabbix agent (if the system.run item is [allowed](/manual/config/items/restrict_checks)) on the host&lt;br&gt;**Zabbix proxy or server** - the script will be executed by Zabbix proxy or server - depending on whether the host is monitored by proxy or server.&lt;br&gt;It will be executed on the proxy if enabled by [EnableRemoteCommands](/manual/appendix/config/zabbix_proxy#enableremotecommands).&lt;br&gt;It will be executed on the server if global scripts are enabled by the [EnableGlobalScripts](/manual/appendix/config/zabbix_server#enableglobalscripts) server parameter.&lt;br&gt;**Zabbix server** - the script will be executed by Zabbix server only.&lt;br&gt;This option will not be available if global scripts are disabled by the [EnableGlobalScripts](/manual/appendix/config/zabbix_server#enableglobalscripts) server parameter.|
+|^|*Commands*|Enter full path to the commands to be executed within the script.&lt;br&gt;Macro support depends on the scope of the script (see *Scope* above). Custom [user macros](/manual/config/macros/user_macros) are supported.|
+| |Script type: **SSH**|&lt;|
+|^|*Authentication method*|Select authentication method - password or public key.|
+|^|*Username*|Enter the username.|
+|^|*Password*|Enter the password.&lt;br&gt;This field is available if 'Password' is selected as the authentication method.|
+|^|*Public key file*|Enter the path to the public key file.&lt;br&gt;This field is available if 'Public key' is selected as the authentication method.|
+|^|*Private key file*|Enter the path to the private key file.&lt;br&gt;This field is available if 'Public key' is selected as the authentication method.|
+|^|*Passphrase*|Enter the passphrase.&lt;br&gt;This field is available if 'Public key' is selected as the authentication method.|
+|^|*Port*|Enter the remote SSH service port on the target host that Zabbix will connect to.|
+|^|*Commands*|Enter the commands.&lt;br&gt;Macro support depends on the scope of the script (see *Scope* above). Custom [user macros](/manual/config/macros/user_macros) are supported.|
+| |Script type: **Telnet**|&lt;|
+|^|*Username*|Enter the username.|
+|^|*Password*|Enter the password.|
+|^|*Port*|Enter the remote Telnet service port on the target host that Zabbix will connect to.|
+|^|*Commands*|Enter the commands.&lt;br&gt;Macro support depends on the scope of the script (see *Scope* above). Custom [user macros](/manual/config/macros/user_macros) are supported.|
+| |Script type: **IPMI**|&lt;|
+|^|*Command*|Enter the IPMI command.&lt;br&gt;Macro support depends on the scope of the script (see *Scope* above). Custom [user macros](/manual/config/macros/user_macros) are supported.|
+|*Description*|&lt;|Enter a description for the script.|
+|*Host group*|&lt;|Select the host group that the script will be available for (or *All* for all host groups).|
+|*User group*|&lt;|Select the user group that the script will be available to (or *All* for all user groups).&lt;br&gt;This field is displayed only if 'Manual host action' or 'Manual event action' is selected as *Scope*.|
+|*Required host permissions*|&lt;|Select the permission level for the host group - *Read* or *Write*. Only users with the required permission level will have access to executing the script.&lt;br&gt;This field is displayed only if 'Manual host action' or 'Manual event action' is selected as *Scope*.|
+|*Advanced configuration*|&lt;|Click on the *Advanced configuration* label to display [advanced configuration](#advanced-configuration) options.&lt;br&gt;This field is displayed only if 'Manual host action' or 'Manual event action' is selected as *Scope*.|</source>
+        <target>#### Configurando um script global
+
+![](../../../../../assets/en/manual/web_interface/script.png){width="600"}
+
+::: noteclassic
+Recomenda-se usar [funções de macro](/manual/config/macros/macro_functions) em vez de macros simples em scripts globais para aumentar a segurança, pois as macros não são automaticamente escapadas.
+:::
+
+Atributos do script:
+
+|Parâmetro|&lt;|Descrição|
+|-|----------|----------------------------------------|
+|*Nome*|&lt;|Nome exclusivo do script.&lt;br&gt;Ex.: `Limpar sistema de arquivos /tmp`|
+|*Escopo*|&lt;|Escopo do script - operação de ação, ação manual de host ou ação manual de evento. Esta configuração determina onde o script pode ser usado - em comandos remotos de operações de ação, a partir do [menu de host](/manual/web_interface/menu/host_menu) ou do [menu de evento](/manual/web_interface/menu/event_menu), respectivamente.&lt;br&gt;Definir o escopo como 'Operação de ação' torna o script disponível para todos os usuários com acesso a *Alertas* &gt; *Ações*.&lt;br&gt;Se um script estiver realmente sendo usado em uma ação, seu escopo não pode ser alterado de 'operação de ação'.&lt;br&gt;**Suporte a macros**&lt;br&gt;O escopo afeta o alcance das macros disponíveis. Por exemplo, macros relacionadas ao usuário ({USER.\*}) são suportadas em scripts para permitir o envio de informações sobre o usuário que iniciou o script. No entanto, elas não são suportadas se o escopo do script for operação de ação, pois as operações de ação são executadas automaticamente.&lt;br&gt;A macro {MANUALINPUT} permite especificar uma entrada manual no momento da execução do script. Ela é suportada para scripts de ação manual de host e de ação manual de evento.&lt;br&gt;Para saber quais outras macros são suportadas, faça uma busca por 'Notificações e comandos baseados em trigger/Comandos baseados em trigger', 'Scripts de ação manual de host' e 'Scripts de ação manual de evento' na tabela de [macros suportadas](/manual/appendix/macros/supported_by_location). Observe que, se uma macro puder ser resolvida para um valor com espaços (por exemplo, nome do host), não se esqueça de colocar aspas conforme necessário.|
+|*Caminho do menu*|&lt;|O caminho de menu desejado para o script. Por exemplo, `Padrão` ou `Padrão/`, exibirá o script no respectivo diretório. Os menus podem ser aninhados, por exemplo, `Menu principal/Submenu1/Submenu2`. Ao acessar scripts pelo menu de host/evento nas seções de monitoramento, eles serão organizados de acordo com os diretórios fornecidos.&lt;br&gt;Este campo é exibido apenas se 'Ação manual de host' ou 'Ação manual de evento' for selecionado como *Escopo*.|
+|*Tipo*|&lt;|Clique no botão respectivo para selecionar o tipo de script:&lt;br&gt;**URL**, **Webhook**, **Script**, **SSH**, **Telnet** ou comando **[IPMI](/manual/config/notifications/action/operation/remote_command#ipmi_remote_commands)**.&lt;br&gt; O tipo **URL** está disponível apenas quando 'Ação manual de host' ou 'Ação manual de evento' é selecionado como *Escopo*. |
+| |Tipo de script: **URL**|&lt;|
+|^|*URL*|Especifique a URL para acesso rápido a partir do [menu de host](/manual/web_interface/menu/host_menu) ou [menu de evento](/manual/web_interface/menu/event_menu).&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) e [macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas. O suporte a macros depende do escopo do script (veja *Escopo* acima).&lt;br&gt;Use a macro {MANUALINPUT} neste campo para poder especificar uma entrada manual no momento da execução do script, por exemplo:&lt;br&gt;`http://{MANUALINPUT}/zabbix/zabbix.php?action=dashboard.view`&lt;br&gt;Os valores das macros não devem ser codificados em URL. |
+|^|*Abrir em nova janela*|Determina se a URL deve ser aberta em uma nova guia do navegador ou na mesma.|
+| |Tipo de script: **Webhook**|&lt;|
+|^|*Parâmetros*|Especifique as variáveis do webhook como pares atributo-valor.&lt;br&gt;Veja também: configuração de mídia [Webhook](/manual/config/notifications/media/webhook).&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) e [macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas nos valores dos parâmetros. O suporte a macros depende do escopo do script (veja *Escopo* acima).|
+|^|*Script*|Digite o código JavaScript no editor modal que é aberto ao clicar no campo de parâmetro ou no ícone de lápis ao lado dele.&lt;br&gt;O suporte a macros depende do escopo do script (veja *Escopo* acima).&lt;br&gt;Veja também: configuração de mídia [Webhook](/manual/config/notifications/media/webhook), [Objetos Javascript adicionais](/manual/config/items/preprocessing/javascript/javascript_objects).|
+|^|*Timeout*|Tempo limite de execução do JavaScript (1-60s, padrão 30s).&lt;br&gt;Sufixos de tempo são suportados, por exemplo, 30s, 1m.|
+| |Tipo de script: **Script**|&lt;|
+|^|*Executar em*|Clique no botão respectivo para executar o script shell em:&lt;br&gt;**Zabbix agent** - o script será executado pelo Zabbix agent (se o item system.run estiver [permitido](/manual/config/items/restrict_checks)) no host&lt;br&gt;**Zabbix proxy ou server** - o script será executado pelo Zabbix proxy ou server - dependendo se o host é monitorado por proxy ou server.&lt;br&gt;Será executado no proxy se ativado por [EnableRemoteCommands](/manual/appendix/config/zabbix_proxy#enableremotecommands).&lt;br&gt;Será executado no server se scripts globais estiverem ativados pelo parâmetro [EnableGlobalScripts](/manual/appendix/config/zabbix_server#enableglobalscripts) do server.&lt;br&gt;**Zabbix server** - o script será executado apenas pelo Zabbix server.&lt;br&gt;Esta opção não estará disponível se scripts globais estiverem desativados pelo parâmetro [EnableGlobalScripts](/manual/appendix/config/zabbix_server#enableglobalscripts) do server.|
+|^|*Comandos*|Digite o caminho completo para os comandos a serem executados dentro do script.&lt;br&gt;O suporte a macros depende do escopo do script (veja *Escopo* acima). [Macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas.|
+| |Tipo de script: **SSH**|&lt;|
+|^|*Método de autenticação*|Selecione o método de autenticação - senha ou chave pública.|
+|^|*Nome de usuário*|Digite o nome de usuário.|
+|^|*Senha*|Digite a senha.&lt;br&gt;Este campo está disponível se 'Senha' for selecionado como método de autenticação.|
+|^|*Arquivo de chave pública*|Digite o caminho para o arquivo de chave pública.&lt;br&gt;Este campo está disponível se 'Chave pública' for selecionado como método de autenticação.|
+|^|*Arquivo de chave privada*|Digite o caminho para o arquivo de chave privada.&lt;br&gt;Este campo está disponível se 'Chave pública' for selecionado como método de autenticação.|
+|^|*Frase secreta*|Digite a frase secreta.&lt;br&gt;Este campo está disponível se 'Chave pública' for selecionado como método de autenticação.|
+|^|*Porta*|Digite a porta do serviço SSH remoto no host de destino ao qual o Zabbix irá se conectar.|
+|^|*Comandos*|Digite os comandos.&lt;br&gt;O suporte a macros depende do escopo do script (veja *Escopo* acima). [Macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas.|
+| |Tipo de script: **Telnet**|&lt;|
+|^|*Nome de usuário*|Digite o nome de usuário.|
+|^|*Senha*|Digite a senha.|
+|^|*Porta*|Digite a porta do serviço Telnet remoto no host de destino ao qual o Zabbix irá se conectar.|
+|^|*Comandos*|Digite os comandos.&lt;br&gt;O suporte a macros depende do escopo do script (veja *Escopo* acima). [Macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas.|
+| |Tipo de script: **IPMI**|&lt;|
+|^|*Comando*|Digite o comando IPMI.&lt;br&gt;O suporte a macros depende do escopo do script (veja *Escopo* acima). [Macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas.|
+|*Descrição*|&lt;|Digite uma descrição para o script.|
+|*Grupo de hosts*|&lt;|Selecione o grupo de hosts para o qual o script estará disponível (ou *Todos* para todos os grupos de hosts).|
+|*Grupo de usuários*|&lt;|Selecione o grupo de usuários para o qual o script estará disponível (ou *Todos* para todos os grupos de usuários).&lt;br&gt;Este campo é exibido apenas se 'Ação manual de host' ou 'Ação manual de evento' for selecionado como *Escopo*.|
+|*Permissões de host necessárias*|&lt;|Selecione o nível de permissão para o grupo de hosts - *Leitura* ou *Escrita*. Apenas usuários com o nível de permissão necessário terão acesso à execução do script.&lt;br&gt;Este campo é exibido apenas se 'Ação manual de host' ou 'Ação manual de evento' for selecionado como *Escopo*.|
+|*Configuração avançada*|&lt;|Clique no rótulo *Configuração avançada* para exibir as opções de [configuração avançada](#advanced-configuration).&lt;br&gt;Este campo é exibido apenas se 'Ação manual de host' ou 'Ação manual de evento' for selecionado como *Escopo*.|</target>
+      </trans-unit>
+      <trans-unit id="71b76cf1" xml:space="preserve">
+        <source>#### Advanced configuration
+
+Advanced configuration options are available in a collapsible *Advanced configuration* section:
+
+![](../../../../../assets/en/manual/web_interface/script_advanced.png){width="600"}
+
+|Parameter|Description|
+|----------|----------------------------------------|
+|*Enable user input*|Mark the checkbox to enable manual user input before executing the script.&lt;br&gt;Manual user input will replace the {MANUALINPUT} macro value in the script.&lt;br&gt;See also: [Manual user input](#manual-user-input).|
+|*Input prompt*|Enter custom text prompting for custom user input. This text will be displayed above the input field in the *Manual input* popup.&lt;br&gt;To see a preview of the *Manual input* popup, click on *Test user input*. The preview also allows to test if the input string complies with the input validation rule (see parameters below).&lt;br&gt;Macro and user macro support depends on the scope of the script (see *Scope* in general script configuration parameters).|
+|*Input type*|Select the manual input type:&lt;br&gt;**String** - single string;&lt;br&gt;**Dropdown** - value is selected from multiple dropdown options.|
+|*Dropdown options*|Enter unique values for the user input dropdown in a comma-delimited list.&lt;br&gt;To include an empty option in the dropdown, add an extra comma at the beginning, middle, or end of the list.&lt;br&gt;This field is displayed only if 'Dropdown' is selected as *Input type*.|
+|*Default input string*|Enter the default string for user input (or none).&lt;br&gt;This field will be validated against the regular expression provided in the *Input validation rule* field.&lt;br&gt;The value entered here will be displayed by default in the *Manual input* popup.&lt;br&gt;This field is displayed only if 'String' is selected as *Input type*.|
+|*Input validation rule*|Enter a regular expression to validate the user input string.&lt;br&gt;Global regular expressions are supported.&lt;br&gt;This field is displayed only if 'String' is selected as *Input type*.|
+|*Enable confirmation*|Mark the checkbox to display a confirmation message before executing the script. This feature might be especially useful with potentially dangerous operations (like a reboot script) or ones that might take a long time.|
+|*Confirmation text*|Enter custom confirmation text for the confirmation popup enabled with the checkbox above (for example, *Remote system will be rebooted. Are you sure?*). To see how the text will look like, click on *Test confirmation* next to the field.&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) and custom [user macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;*Note:* the macros will not be expanded when testing the confirmation message.|
+
+If both manual user input and a confirmation message are configured, they will be displayed in consecutive popup windows.</source>
+        <target>#### Configuração avançada
+
+Opções de configuração avançada estão disponíveis em uma seção recolhível *Configuração avançada*:
+
+![](../../../../../assets/en/manual/web_interface/script_advanced.png){width="600"}
+
+|Parâmetro|Descrição|
+|----------|----------------------------------------|
+|*Habilitar entrada do usuário*|Marque a caixa de seleção para habilitar a entrada manual do usuário antes de executar o script.&lt;br&gt;A entrada manual do usuário substituirá o valor da macro {MANUALINPUT} no script.&lt;br&gt;Veja também: [Entrada manual do usuário](#manual-user-input).|
+|*Mensagem de entrada*|Insira um texto personalizado solicitando a entrada personalizada do usuário. Este texto será exibido acima do campo de entrada no popup *Entrada manual*.&lt;br&gt;Para ver uma prévia do popup *Entrada manual*, clique em *Testar entrada do usuário*. A prévia também permite testar se a string de entrada está em conformidade com a regra de validação de entrada (veja os parâmetros abaixo).&lt;br&gt;O suporte a macro e macro de usuário depende do escopo do script (veja *Escopo* nos parâmetros gerais de configuração do script).|
+|*Tipo de entrada*|Selecione o tipo de entrada manual:&lt;br&gt;**String** - string única;&lt;br&gt;**Dropdown** - o valor é selecionado entre várias opções do menu suspenso.|
+|*Opções do menu suspenso*|Insira valores exclusivos para o menu suspenso de entrada do usuário em uma lista separada por vírgulas.&lt;br&gt;Para incluir uma opção vazia no menu suspenso, adicione uma vírgula extra no início, meio ou final da lista.&lt;br&gt;Este campo é exibido apenas se 'Dropdown' for selecionado como *Tipo de entrada*.|
+|*String de entrada padrão*|Insira a string padrão para a entrada do usuário (ou nenhuma).&lt;br&gt;Este campo será validado em relação à expressão regular fornecida no campo *Regra de validação de entrada*.&lt;br&gt;O valor inserido aqui será exibido por padrão no popup *Entrada manual*.&lt;br&gt;Este campo é exibido apenas se 'String' for selecionado como *Tipo de entrada*.|
+|*Regra de validação de entrada*|Insira uma expressão regular para validar a string de entrada do usuário.&lt;br&gt;Expressões regulares globais são suportadas.&lt;br&gt;Este campo é exibido apenas se 'String' for selecionado como *Tipo de entrada*.|
+|*Habilitar confirmação*|Marque a caixa de seleção para exibir uma mensagem de confirmação antes de executar o script. Este recurso pode ser especialmente útil com operações potencialmente perigosas (como um script de reinicialização) ou aquelas que podem levar muito tempo.|
+|*Texto de confirmação*|Insira um texto de confirmação personalizado para o popup de confirmação habilitado com a caixa de seleção acima (por exemplo, *O sistema remoto será reiniciado. Tem certeza?*). Para ver como o texto ficará, clique em *Testar confirmação* ao lado do campo.&lt;br&gt;[Macros](/manual/appendix/macros/supported_by_location) e [macros de usuário](/manual/config/macros/user_macros) personalizadas são suportadas.&lt;br&gt;*Nota:* as macros não serão expandidas ao testar a mensagem de confirmação.|
+
+Se tanto a entrada manual do usuário quanto uma mensagem de confirmação forem configuradas, elas serão exibidas em janelas popup consecutivas.</target>
+      </trans-unit>
+      <trans-unit id="346cf40f" xml:space="preserve">
+        <source>#### Manual user input
+
+Manual user input allows to supply a custom parameter on each execution of the script.
+This saves the necessity to create multiple similar user scripts with only a single parameter difference.
+
+For example, you may want to supply a different integer or a different URL address to the script during execution.
+
+To enable manual user input:
+
+-   use the {MANUALINPUT} macro in the script (commands, script, script parameter) where required; or in the URL field of URL scripts;
+-   in [advanced script configuration](#advanced-configuration), enable manual user input and configure input options.
+
+With user input enabled, before script execution, a *Manual input* popup will appear to the user asking to supply a custom value.
+The supplied value will replace {MANUALINPUT} in the script.
+
+Depending on the configuration, the user will be asked to enter a string value:
+
+![](../../../../../assets/en/manual/web_interface/manual_input_field.png)
+
+Or select the value from a dropdown of pre-determined options:
+
+![](../../../../../assets/en/manual/web_interface/manual_input_field2.png)
+
+Manual user input is available only for scripts where the scope is 'Manual host action' or 'Manual event action'.</source>
+        <target>#### Entrada manual do usuário
+
+A entrada manual do usuário permite fornecer um parâmetro personalizado em cada execução do script.
+Isso elimina a necessidade de criar vários scripts de usuário semelhantes com apenas uma diferença de parâmetro.
+
+Por exemplo, você pode querer fornecer um número inteiro diferente ou um endereço de URL diferente para o script durante a execução.
+
+Para habilitar a entrada manual do usuário:
+
+-   use a macro {MANUALINPUT} no script (comandos, script, parâmetro do script) onde necessário; ou no campo URL de scripts de URL;
+-   na [configuração avançada do script](#advanced-configuration), habilite a entrada manual do usuário e configure as opções de entrada.
+
+Com a entrada do usuário habilitada, antes da execução do script, um popup *Entrada manual* aparecerá para o usuário solicitando o fornecimento de um valor personalizado.
+O valor fornecido substituirá {MANUALINPUT} no script.
+
+Dependendo da configuração, o usuário será solicitado a inserir um valor de string:
+
+![](../../../../../assets/en/manual/web_interface/manual_input_field.png)
+
+Ou selecionar o valor em uma lista suspensa de opções predefinidas:
+
+![](../../../../../assets/en/manual/web_interface/manual_input_field2.png)
+
+A entrada manual do usuário está disponível apenas para scripts cujo escopo seja 'Ação manual do host' ou 'Ação manual do evento'.</target>
+      </trans-unit>
+      <trans-unit id="ca68e16a" xml:space="preserve">
+        <source>#### Script execution and result
+
+Scripts run by Zabbix server are executed in the order described in the [command execution page](/manual/appendix/command_execution).
+
+The script result is displayed in a pop-up window that appears after the script is run.
+The return value of the script is a standard output:
+
+-   If the script finishes successfully ([exit code](/manual/appendix/command_execution#exit-code-checking) `0`), the return value is limited to 16MB (including trailing whitespace that is truncated).
+-   If the script exits with an error (non-zero exit code), the return value is a standard error limited to 2KB.
+
+Zabbix does not store extended script output by default.
+To preserve full output details, you can implement logging within the script itself (e.g., redirect output to a local log file).
+
+Note that for scripts executed either on Zabbix server or Zabbix proxy, [database limits](/manual/config/items/item#text-data-limits) also apply.
+
+Below is an example of a script and the result window:
+
+```bash
+uname -v
+/tmp/non_existing_script.sh
+echo "This script was started by {USER.USERNAME}"
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_result.png)
+
+The script result does not display the script itself.</source>
+        <target>#### Execução do script e resultado
+
+Os scripts executados pelo Zabbix server são executados na ordem descrita na [página de execução de comandos](/manual/appendix/command_execution).
+
+O resultado do script é exibido em uma janela pop-up que aparece após a execução do script.
+O valor de retorno do script é uma saída padrão:
+
+-   Se o script for finalizado com sucesso ([código de saída](/manual/appendix/command_execution#exit-code-checking) `0`), o valor de retorno é limitado a 16MB (incluindo espaços em branco à direita, que são truncados).
+-   Se o script for finalizado com erro (código de saída diferente de zero), o valor de retorno é um erro padrão limitado a 2KB.
+
+O Zabbix não armazena a saída estendida do script por padrão.
+Para preservar todos os detalhes da saída, você pode implementar o registro de logs dentro do próprio script (por exemplo, redirecionando a saída para um arquivo de log local).
+
+Observe que, para scripts executados no Zabbix server ou Zabbix proxy, os [limites do banco de dados](/manual/config/items/item#text-data-limits) também se aplicam.
+
+Abaixo está um exemplo de script e a janela de resultado:
+
+```bash
+uname -v
+/tmp/non_existing_script.sh
+echo "This script was started by {USER.USERNAME}"
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_result.png)
+
+O resultado do script não exibe o próprio script.</target>
+      </trans-unit>
+      <trans-unit id="5b600786" xml:space="preserve">
+        <source>#### Script timeout on Zabbix agent
+
+You may encounter a situation when a timeout occurs while executing a script.
+
+See an example of a script running on Zabbix agent and the result window below:
+
+```bash
+sleep 5
+df -h
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_timeout_1.png)
+
+The error message, in this case, is the following:
+
+```default
+Timeout while executing a shell script.
+```
+
+To avoid such situations, it is advised to optimize the script itself (in the example above, "5") instead of adjusting the `Timeout` parameter in [Zabbix agent configuration](/manual/appendix/config/zabbix_agentd#timeout) and [Zabbix server configuration](/manual/appendix/config/zabbix_server#timeout).
+
+In case the `Timeout` parameter has been changed in [Zabbix agent configuration](/manual/appendix/config/zabbix_agentd), the following error message will appear:
+
+```default
+Get value from agent failed: ZBX_TCP_READ() timed out.
+```
+
+It means that the modification has been made in [Zabbix agent configuration](/manual/appendix/config/zabbix_agentd), but it is required to modify the `Timeout` parameter in [Zabbix server configuration](/manual/appendix/config/zabbix_server) as well.</source>
+        <target>#### Tempo limite do script no agent Zabbix
+
+Você pode se deparar com uma situação em que ocorre um tempo limite ao executar um script.
+
+Veja um exemplo de script rodando no agent Zabbix e a janela de resultado abaixo:
+
+```bash
+sleep 5
+df -h
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_timeout_1.png)
+
+A mensagem de erro, neste caso, é a seguinte:
+
+```default
+Timeout while executing a shell script.
+```
+
+Para evitar tais situações, recomenda-se otimizar o próprio script (no exemplo acima, "5") ao invés de ajustar o parâmetro `Timeout` na [configuração do agent Zabbix](/manual/appendix/config/zabbix_agentd#timeout) e na [configuração do server Zabbix](/manual/appendix/config/zabbix_server#timeout).
+
+Caso o parâmetro `Timeout` tenha sido alterado na [configuração do agent Zabbix](/manual/appendix/config/zabbix_agentd), a seguinte mensagem de erro aparecerá:
+
+```default
+Get value from agent failed: ZBX_TCP_READ() timed out.
+```
+
+Isso significa que a modificação foi feita na [configuração do agent Zabbix](/manual/appendix/config/zabbix_agentd), mas é necessário modificar o parâmetro `Timeout` também na [configuração do server Zabbix](/manual/appendix/config/zabbix_server).</target>
+      </trans-unit>
+      <trans-unit id="f4f6f7e1" xml:space="preserve">
+        <source>
+#### Script timeout on active agents
+
+It is possible to execute [scripts](/manual/web_interface/frontend_sections/alerts/scripts) on agents operating in active mode only (since Zabbix 7.0).
+Once the script execution is triggered by action [operation](/manual/config/notifications/action/operation) or manual script execution, the command is included in active check configuration and executed once the active agent receives it. 
+
+Manual scripts are sent to the active agent along with the server/proxy timeout for script execution. Please increase the default [server](/manual/appendix/config/zabbix_server#timeout)/[proxy](/manual/appendix/config/zabbix_proxy#timeout) timeout for script execution. 
+The timeout must be higher than the active check refresh frequency, otherwise the timeout is exceeded before the active agent receives the script and is able to return the result.</source>
+        <target>#### Tempo limite de script em agents ativos
+
+É possível executar [scripts](/manual/web_interface/frontend_sections/alerts/scripts) em agents operando apenas no modo ativo (desde o Zabbix 7.0).
+Uma vez que a execução do script é acionada por uma [operação](/manual/config/notifications/action/operation) de ação ou execução manual de script, o comando é incluído na configuração de verificação ativa e executado assim que o agent ativo o recebe.
+
+Scripts manuais são enviados para o agent ativo juntamente com o tempo limite do server/proxy para execução do script. Por favor, aumente o tempo limite padrão do [server](/manual/appendix/config/zabbix_server#timeout)/[proxy](/manual/appendix/config/zabbix_proxy#timeout) para execução do script.
+O tempo limite deve ser maior que a frequência de atualização da verificação ativa, caso contrário, o tempo limite será excedido antes que o agent ativo receba o script e seja capaz de retornar o resultado.</target>
+      </trans-unit>
+      <trans-unit id="0b38e381" xml:space="preserve">
+        <source>#### Script timeout on Zabbix server/proxy
+
+See an example of a script running on Zabbix server and the result window below:
+
+```bash
+sleep 11
+df -h
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_timeout_3.png)
+
+It is also advised to optimize the script itself (instead of adjusting `TrapperTimeout` parameter to a corresponding value (in our case, &gt; `11`) by modifying the [Zabbix server configuration](/manual/appendix/config/zabbix_server)).</source>
+        <target>#### Tempo limite do script no Zabbix server/proxy
+
+Veja abaixo um exemplo de um script rodando no Zabbix server e a janela de resultado:
+
+```bash
+sleep 11
+df -h
+```
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/script_timeout_3.png)
+
+Também é aconselhável otimizar o próprio script (em vez de ajustar o parâmetro `TrapperTimeout` para um valor correspondente (no nosso caso, &gt; `11`) modificando a [configuração do Zabbix server](/manual/appendix/config/zabbix_server)).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

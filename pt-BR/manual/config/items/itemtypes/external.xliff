@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/external.md">
+    <body>
+      <trans-unit id="0ee06d3b" xml:space="preserve">
+        <source># 11 External checks</source>
+        <target># 11 Verificações externas</target>
+      </trans-unit>
+      <trans-unit id="cd36d798" xml:space="preserve">
+        <source>#### Overview
+
+External check is a check executed by Zabbix server by [running a shell
+script](/manual/appendix/command_execution) or a binary. However, when
+hosts are monitored by a Zabbix proxy, the external checks are executed
+by the proxy.
+
+External checks do not require any agent running on a host being
+monitored.
+
+The syntax of the item key is:
+
+    script[&lt;parameter1&gt;,&lt;parameter2&gt;,...]
+
+Where:
+
+|ARGUMENT|DEFINITION|
+|--------|----------|
+|**script**|Name of a shell script or a binary.|
+|**parameter(s)**|Optional command line parameters.|
+
+If you don't want to pass any parameters to the script you may use:
+
+    script[] or
+    script
+
+Zabbix server or proxy will search the directory specified for external scripts and execute the command (see `ExternalScripts` parameter in Zabbix [server](/manual/appendix/config/zabbix_server#externalscripts)/[proxy](/manual/appendix/config/zabbix_proxy#externalscripts) configuration file).
+The command will be executed under the same user as Zabbix server/proxy, so any access permissions or environment variables should be handled in a wrapper script, if necessary.
+Permissions on the command should also allow that user to execute it.
+Only commands in the specified directory are available for execution.
+
+::: notewarning
+Do not overuse external checks, as each script requires starting a fork process by Zabbix server/proxy, and running many scripts can significantly decrease Zabbix performance.
+:::</source>
+        <target>#### Visão geral
+
+A verificação externa é uma verificação executada pelo Zabbix server por [meio da execução de um script shell](/manual/appendix/command_execution) ou de um binário. No entanto, quando os hosts são monitorados por um Zabbix proxy, as verificações externas são executadas pelo proxy.
+
+As verificações externas não exigem que nenhum agent esteja em execução no host monitorado.
+
+A sintaxe da chave do item é:
+
+    script[&lt;parâmetro1&gt;,&lt;parâmetro2&gt;,...]
+
+Onde:
+
+|ARGUMENTO|DEFINIÇÃO|
+|---------|---------|
+|**script**|Nome de um script shell ou de um binário.|
+|**parâmetro(s)**|Parâmetros de linha de comando opcionais.|
+
+Se você não quiser passar nenhum parâmetro para o script, poderá usar:
+
+    script[] ou
+    script
+
+O Zabbix server ou proxy pesquisará o diretório especificado para scripts externos e executará o comando (consulte o parâmetro `ExternalScripts` no arquivo de configuração do Zabbix [server](/manual/appendix/config/zabbix_server#externalscripts)/[proxy](/manual/appendix/config/zabbix_proxy#externalscripts)).
+O comando será executado com o mesmo usuário do Zabbix server/proxy, portanto, quaisquer permissões de acesso ou variáveis de ambiente devem ser tratadas em um script wrapper, se necessário.
+As permissões no comando também devem permitir que esse usuário o execute.
+Somente comandos no diretório especificado estão disponíveis para execução.
+
+::: notewarning
+Não use excessivamente as verificações externas, pois cada script exige o início de um processo fork pelo Zabbix server/proxy, e a execução de muitos scripts pode diminuir significativamente o desempenho do Zabbix.
+:::</target>
+      </trans-unit>
+      <trans-unit id="55e878ce" xml:space="preserve">
+        <source>#### Usage example
+
+Executing the script **check\_oracle.sh** with the first parameters
+'-h'. The second parameter will be replaced by IP address or DNS name,
+depending on the selection in the host properties.
+
+    check_oracle.sh["-h","{HOST.CONN}"]
+
+Assuming host is configured to use IP address, Zabbix server/proxy will execute:
+
+    check_oracle.sh '-h' '192.168.1.4'</source>
+        <target>#### Exemplo de uso
+
+Executando o script **check\_oracle.sh** com o primeiro parâmetro
+'-h'. O segundo parâmetro será substituído pelo endereço IP ou nome DNS,
+dependendo da seleção nas propriedades do host.
+
+    check_oracle.sh["-h","{HOST.CONN}"]
+
+Assumindo que o host está configurado para usar o endereço IP, o Zabbix server/proxy executará:
+
+    check_oracle.sh '-h' '192.168.1.4'</target>
+      </trans-unit>
+      <trans-unit id="011b7534" xml:space="preserve">
+        <source>#### External check result
+
+The return value of an external check is a standard output together with a standard error produced by the check.
+
+::: noteimportant
+An item that returns text (character, log, or text type of information) will not become unsupported in case of a standard error output.
+:::
+
+The return value is limited to 16MB (including trailing whitespace that is truncated); [database limits](/manual/config/items/item#text-data-limits) also apply.
+
+If the requested script is not found or Zabbix server/proxy has no permissions to execute it, the item will become unsupported and a corresponding error message will be displayed.
+
+In case of a timeout, the item will become unsupported, a corresponding error message will be displayed, and the process forked for the script will be terminated.</source>
+        <target>#### Resultado da verificação externa
+
+O valor de retorno de uma verificação externa é uma saída padrão juntamente com um erro padrão produzido pela verificação.
+
+::: noteimportant
+Um item que retorna texto (caractere, log ou tipo de informação de texto) não ficará não suportado em caso de saída de erro padrão.
+:::
+
+O valor de retorno é limitado a 16MB (incluindo espaços em branco à direita que são truncados); [limites do banco de dados](/manual/config/items/item#text-data-limits) também se aplicam.
+
+Se o script solicitado não for encontrado ou o Zabbix server/proxy não tiver permissões para executá-lo, o item ficará não suportado e uma mensagem de erro correspondente será exibida.
+
+Em caso de timeout, o item ficará não suportado, uma mensagem de erro correspondente será exibida e o processo bifurcado para o script será encerrado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

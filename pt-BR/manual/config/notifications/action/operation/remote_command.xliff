@@ -1,0 +1,398 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/operation/remote_command.md">
+    <body>
+      <trans-unit id="0cdc5e2e" xml:space="preserve">
+        <source># 2 Remote commands</source>
+        <target># 2 Comandos remotos</target>
+      </trans-unit>
+      <trans-unit id="36945095" xml:space="preserve">
+        <source>#### Overview
+
+With remote commands you can define that a certain pre-defined command
+is automatically executed on the monitored host upon some condition.
+
+Thus remote commands are a powerful mechanism for smart pro-active
+monitoring.
+
+In the most obvious uses of the feature you can try to:
+
+-   Automatically restart some application (web server, middleware, CRM)
+    if it does not respond
+-   Use IPMI 'reboot' command to reboot some remote server if it does
+    not answer requests
+-   Automatically free disk space (removing older files, cleaning /tmp)
+    if running out of disk space
+-   Migrate a VM from one physical box to another depending on the CPU
+    load
+-   Add new nodes to a cloud environment upon insufficient CPU (disk,
+    memory, whatever) resources
+
+Configuring an action for remote commands is similar to that for sending
+a message, the only difference being that Zabbix will execute a command
+instead of sending a message.
+
+Remote commands can be executed by Zabbix server, proxy or agent. Remote
+commands on Zabbix agent can be executed directly by Zabbix server or
+through Zabbix proxy. Both on Zabbix agent and Zabbix proxy remote
+commands are disabled by default. They can be enabled by:
+
+-   adding an `AllowKey=system.run[*]` parameter in agent configuration;
+-   setting the EnableRemoteCommands parameter to '1' in proxy
+    configuration.
+
+Remote commands executed by Zabbix server are run as described in
+[Command execution](/manual/appendix/command_execution) including exit
+code checking.
+
+Remote commands are executed even if the target host is in maintenance.</source>
+        <target>#### Visão geral
+
+Com comandos remotos você pode definir que um determinado comando pré-definido
+é executado automaticamente no host monitorado sob alguma condição.
+
+Assim, os comandos remotos são um mecanismo poderoso para inteligência proativa
+monitoramento.
+
+Nos usos mais óbvios do recurso, você pode tentar:
+
+- Reinicie automaticamente algum aplicativo (servidor web, middleware, CRM)
+    se não responder
+- Use o comando IPMI 'reboot' para reinicializar algum servidor remoto se isso acontecer
+    não atende pedidos
+- Liberar automaticamente o espaço em disco (removendo arquivos antigos, limpando /tmp)
+    se ficar sem espaço em disco
+- Migrar uma VM de uma caixa física para outra dependendo da CPU
+    carga
+- Adicione novos nós a um ambiente de nuvem em caso de CPU insuficiente (disco,
+    memória, o que for) recursos
+
+A configuração de uma ação para comandos remotos é semelhante à de envio
+uma mensagem, a única diferença é que o Zabbix irá executar um comando
+em vez de enviar uma mensagem.
+
+Comandos remotos podem ser executados pelo servidor Zabbix, proxy ou agente. Controlo remoto
+comandos no agente Zabbix podem ser executados diretamente pelo servidor Zabbix ou
+através do proxy Zabbix. Tanto no Zabbix Agent quanto no Zabbix proxy remote
+comandos são desabilitados por padrão. Eles podem ser habilitados por:
+
+- adicionar um parâmetro `AllowKey=system.run[*]` na configuração do agente;
+- definindo o parâmetro EnableRemoteCommands para '1' no proxy
+    configuração.
+
+Os comandos remotos executados pelo servidor Zabbix são executados conforme descrito em
+[Execução do comando](/manual/appendix/command_execution) incluindo saída
+verificação de código.
+
+Os comandos remotos são executados mesmo se o host de destino estiver em manutenção.</target>
+      </trans-unit>
+      <trans-unit id="7ca4c9c3" xml:space="preserve">
+        <source>##### Remote command limit
+
+Remote command limit after resolving all macros depends on the type of
+database and character set (non-ASCII characters require more than one
+byte to be stored):
+
+|Database|Limit in characters|Limit in bytes|
+|---|---|---|
+|MySQL|65535|65535|
+|Oracle Database|2048|4000|
+|PostgreSQL|65535|not limited|
+|SQLite (only Zabbix proxy)|65535|not limited|
+
+Remote command execution output (return value) is limited to 16MB (including trailing whitespace that is truncated).
+[IPMI remote command](#ipmi-remote-commands) limit is based on the installed IPMI library.
+Note that [database limits](/manual/config/items/item#text-data-limits) apply to all remote commands.</source>
+        <target>##### Limite de comando remoto
+
+O limite de comando remoto após resolver todas as macros depende do tipo de
+banco de dados e do conjunto de caracteres (caracteres não ASCII requerem mais de um
+byte para serem armazenados):
+
+|Banco de dados|Limite em caracteres|Limite em bytes|
+|---|---|---|
+|MySQL|65535|65535|
+|Oracle Database|2048|4000|
+|PostgreSQL|65535|sem limite|
+|SQLite (apenas Zabbix proxy)|65535|sem limite|
+
+A saída da execução do comando remoto (valor de retorno) é limitada a 16MB (incluindo espaços em branco à direita que são truncados).
+O limite do [comando remoto IPMI](#ipmi-remote-commands) é baseado na biblioteca IPMI instalada.
+Observe que os [limites do banco de dados](/manual/config/items/item#text-data-limits) se aplicam a todos os comandos remotos.</target>
+      </trans-unit>
+      <trans-unit id="349859a6" xml:space="preserve">
+        <source>#### Configuration
+
+Those remote commands that are executed on Zabbix agent (custom scripts)
+must be first enabled in the agent
+[configuration](/manual/appendix/config/zabbix_agentd).
+
+Make sure that the AllowKey=system.run[&lt;command&gt;,\*] parameter is added for each allowed command in agent configuration to allow specific command with nowait mode. Restart agent daemon if changing this parameter.
+
+Then, when configuring a new action in *Alerts → Actions → Trigger actions*:
+
+1.  Define the appropriate conditions,
+    for example, set that the action is activated upon any disaster problems with one of Apache applications.
+
+![](../../../../../../assets/en/manual/config/notifications/action/conditions_restart.png){width="600"}
+
+2.  In the [*Operations*](/manual/config/notifications/action/operation#configuring_an_operation) tab,
+    click on *Add* in the *Operations*, *Recovery operations*, or *Update operations* block.
+
+![](../../../../../../assets/en/manual/config/notifications/action/operations.png){width="600"}
+
+3.  Select one of the predefined scripts from the *Operation* dropdown list and set the *Target list* for the script.
+
+![](../../../../../../assets/en/manual/config/notifications/action/operation_restart_webserver.png){width="600"}</source>
+        <target>#### Configuração
+
+Aqueles comandos remotos que são executados no agent Zabbix (scripts personalizados)
+devem ser primeiro habilitados na
+[configuração](/manual/appendix/config/zabbix_agentd) do agent.
+
+Certifique-se de que o parâmetro AllowKey=system.run[&lt;command&gt;,\*] seja adicionado para cada comando permitido na configuração do agent para permitir comandos específicos com o modo nowait. Reinicie o daemon do agent se alterar este parâmetro.
+
+Então, ao configurar uma nova ação em *Alertas → Ações → Ações de trigger*:
+
+1.  Defina as condições apropriadas,
+    por exemplo, defina que a ação será ativada para qualquer problema de desastre com uma das aplicações Apache.
+
+![](../../../../../../assets/en/manual/config/notifications/action/conditions_restart.png){width="600"}
+
+2.  Na aba [*Operações*](/manual/config/notifications/action/operation#configuring_an_operation),
+    clique em *Adicionar* no bloco *Operações*, *Operações de recuperação* ou *Operações de atualização*.
+
+![](../../../../../../assets/en/manual/config/notifications/action/operations.png){width="600"}
+
+3.  Selecione um dos scripts predefinidos na lista suspensa *Operação* e defina a *Lista de destinos* para o script.
+
+![](../../../../../../assets/en/manual/config/notifications/action/operation_restart_webserver.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="c5296379" xml:space="preserve">
+        <source>#### Predefined scripts
+
+Scripts that are available for action operations (webhook, script, SSH, Telnet, IPMI) are defined in 
+[global scripts](/manual/web_interface/frontend_sections/alerts/scripts).
+
+For example:
+
+    sudo /etc/init.d/apache restart 
+
+In this case, Zabbix will try to restart an Apache process. With this
+command, make sure that the command is executed on Zabbix agent (click
+the *Zabbix agent* button against *Execute on*).
+
+::: noteimportant
+Note the use of **sudo** - Zabbix user does not
+have permissions to restart system services by default. See below for
+hints on how to configure **sudo**.
+:::
+
+::: noteclassic
+Starting with Zabbix agent 7.0, remote commands can also be executed on an agent that is operating in active mode.
+Zabbix agent - whether active or passive - should run on the remote host, and executes the commands in background.
+:::
+
+Remote commands on Zabbix agent are executed without timeout by the system.run\[,nowait\] key and are not checked for execution results. 
+On Zabbix server and Zabbix proxy, remote commands are executed with timeout as set in the [TrapperTimeout](/manual/appendix/config/zabbix_server#trappertimeout) parameter of zabbix\_server.conf or zabbix\_proxy.conf file and are [checked](/manual/appendix/command_execution#exit_code_checking) for execution results. 
+For additional information, see [*Script timeout*](/manual/web_interface/frontend_sections/alerts/scripts#script-timeout).</source>
+        <target>#### Scripts predefinidos
+
+Os scripts disponíveis para operações de ação (webhook, script, SSH, Telnet, IPMI) são definidos em 
+[scripts globais](/manual/web_interface/frontend_sections/alerts/scripts).
+
+Por exemplo:
+
+    sudo /etc/init.d/apache restart 
+
+Neste caso, o Zabbix tentará reiniciar um processo do Apache. Com este
+comando, certifique-se de que o comando seja executado no agent do Zabbix (clique
+no botão *Zabbix agent* em *Executar em*).
+
+::: noteimportant
+Observe o uso de **sudo** - o usuário do Zabbix não
+tem permissões para reiniciar serviços do sistema por padrão. Veja abaixo
+dicas de como configurar o **sudo**.
+:::
+
+::: noteclassic
+A partir do agent Zabbix 7.0, comandos remotos também podem ser executados em um agent que está operando no modo ativo.
+O agent Zabbix - seja ativo ou passivo - deve ser executado no host remoto e executa os comandos em segundo plano.
+:::
+
+Comandos remotos no agent Zabbix são executados sem timeout pela chave system.run\[,nowait\] e não são verificados quanto aos resultados da execução.
+No server Zabbix e no proxy Zabbix, comandos remotos são executados com timeout conforme definido no parâmetro [TrapperTimeout](/manual/appendix/config/zabbix_server#trappertimeout) do arquivo zabbix\_server.conf ou zabbix\_proxy.conf e são [verificados](/manual/appendix/command_execution#exit_code_checking) quanto aos resultados da execução.
+Para informações adicionais, consulte [*Timeout do script*](/manual/web_interface/frontend_sections/alerts/scripts#script-timeout).</target>
+      </trans-unit>
+      <trans-unit id="a1b1e7ea" xml:space="preserve">
+        <source>#### Access permissions
+
+Make sure that the 'zabbix' user has execute permissions for configured
+commands. One may be interested in using **sudo** to give access to
+privileged commands. To configure access, execute as root:
+
+    visudo
+
+Example lines that could be used in *sudoers* file:
+
+    # allows 'zabbix' user to run all commands without password.
+    zabbix ALL=NOPASSWD: ALL
+
+    # allows 'zabbix' user to restart apache without password.
+    zabbix ALL=NOPASSWD: /etc/init.d/apache restart
+
+::: notetip
+On some systems *sudoers* file will prevent non-local
+users from executing commands. To change this, comment out
+**requiretty** option in */etc/sudoers*.
+:::</source>
+        <target>#### Permissões de acesso
+
+Certifique-se de que o usuário 'zabbix' tenha permissões de execução para os comandos configurados.
+Pode ser interessante usar o **sudo** para dar acesso a comandos privilegiados. Para configurar o acesso, execute como root:
+
+    visudo
+
+Exemplos de linhas que podem ser usadas no arquivo *sudoers*:
+
+    # permite que o usuário 'zabbix' execute todos os comandos sem senha.
+    zabbix ALL=NOPASSWD: ALL
+
+    # permite que o usuário 'zabbix' reinicie o apache sem senha.
+    zabbix ALL=NOPASSWD: /etc/init.d/apache restart
+
+::: notetip
+Em alguns sistemas, o arquivo *sudoers* impedirá que usuários não locais executem comandos. Para alterar isso, comente a opção **requiretty** em */etc/sudoers*.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1f3becef" xml:space="preserve">
+        <source>#### Remote commands with multiple interfaces
+
+If the target system has multiple interfaces of the selected type
+(Zabbix agent or IPMI), remote commands will be executed on the default
+interface.
+
+It is possible to execute remote commands via SSH and Telnet using
+another interface than the Zabbix agent one. The available interface to
+use is selected in the following order:
+
+* Zabbix agent default interface
+* SNMP default interface
+* JMX default interface
+* IPMI default interface</source>
+        <target>#### Comandos remotos com múltiplas interfaces
+
+Se o sistema de destino tiver várias interfaces do tipo selecionado
+(agent Zabbix ou IPMI), os comandos remotos serão executados na interface padrão.
+
+É possível executar comandos remotos via SSH e Telnet usando
+uma interface diferente da do agent Zabbix. A interface disponível para
+uso é selecionada na seguinte ordem:
+
+* Interface padrão do agent Zabbix
+* Interface padrão SNMP
+* Interface padrão JMX
+* Interface padrão IPMI</target>
+      </trans-unit>
+      <trans-unit id="26b199db" xml:space="preserve">
+        <source>#### IPMI remote commands
+
+For IPMI remote commands the following syntax should be used:
+
+    &lt;command&gt; [&lt;value&gt;]
+
+where
+
+-   &lt;command&gt; - one of IPMI commands without spaces
+-   &lt;value&gt; - 'on', 'off' or any unsigned integer. &lt;value&gt;
+    is an optional parameter.</source>
+        <target>#### Comandos remotos IPMI
+
+Para comandos remotos IPMI, a seguinte sintaxe deve ser usada:
+
+    &lt;comando&gt; [&lt;valor&gt;]
+
+Onde
+
+- &lt;command&gt; - um dos comandos IPMI sem espaços
+- &lt;valor&gt; - 'on', 'off' ou qualquer inteiro sem sinal. &lt;valor&gt;
+    é um parâmetro opcional.</target>
+      </trans-unit>
+      <trans-unit id="c230845b" xml:space="preserve">
+        <source>#### Examples
+
+Examples of [global
+scripts](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script)
+that may be used as remote commands in action operations.</source>
+        <target>#### Exemplos
+
+Exemplos de [scripts globais](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) que podem ser usados como comandos remotos em operações de ação.</target>
+      </trans-unit>
+      <trans-unit id="1d68d18d" xml:space="preserve">
+        <source>**Example 1**
+
+Restart of Windows on certain condition.
+
+In order to automatically restart Windows upon a problem detected by
+Zabbix, define the following script:
+
+|Script parameter|Value|
+|--|--------|
+|*Scope*|'Action operation'|
+|*Type*|'Script'|
+|*Command*|c:\\windows\\system32\\shutdown.exe -r -f|</source>
+        <target>**Exemplo 1**
+
+Reinício do Windows em determinada condição.
+
+Para reiniciar automaticamente o Windows ao detectar um problema pelo Zabbix, defina o seguinte script:
+
+|Parâmetro do script|Valor|
+|--|--------|
+|*Escopo*|'Operação de ação'|
+|*Tipo*|'Script'|
+|*Comando*|c:\\windows\\system32\\shutdown.exe -r -f|</target>
+      </trans-unit>
+      <trans-unit id="8e3d9a17" xml:space="preserve">
+        <source>**Example 2**
+
+Restart the host by using IPMI control.
+
+|Script parameter|Value|
+|--|--------|
+|*Scope*|'Action operation'|
+|*Type*|'IPMI'|
+|*Command*|reset|</source>
+        <target>**Exemplo 2**
+
+Reinicie o host usando o controle IPMI.
+
+|Parâmetro do script|Valor|
+|--|--------|
+|*Escopo*|'Operação de ação'|
+|*Tipo*|'IPMI'|
+|*Comando*|reset|</target>
+      </trans-unit>
+      <trans-unit id="c9d4e7c6" xml:space="preserve">
+        <source>**Example 3**
+
+Power off the host by using IPMI control.
+
+|Script parameter|Value|
+|--|--------|
+|*Scope*|'Action operation'|
+|*Type*|'IPMI'|
+|*Command*|power off|</source>
+        <target>**Exemplo 3**
+
+Desligue o host usando o controle IPMI.
+
+|Parâmetro do script|Valor|
+|--|--------|
+|*Escopo*|'Operação de ação'|
+|*Tipo*|'IPMI'|
+|*Comando*|desligar|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

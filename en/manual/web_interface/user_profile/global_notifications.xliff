@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/user_profile/global_notifications.md">
+    <body>
+      <trans-unit id="4cdbbfea" xml:space="preserve">
+        <source># 1 Global notifications</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/user_profile/global_notifications.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5c281f24" xml:space="preserve">
+        <source>#### Overview
+
+Global notifications provide a way to display real-time issues directly on your current screen within Zabbix frontend.
+
+Without global notifications, when working outside the *Problems* or *Dashboard* sections, you would not receive any information about current issues.
+Global notifications ensure that this information is displayed, regardless of your current location within the Zabbix frontend.
+
+Global notifications include both [displaying a message](#global-messages-displayed) and [playing a sound](sound).
+
+::: noteimportant
+The autoplay of sounds might be disabled (by default) in recent browser versions.
+In such cases, you need to enable this setting manually.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/user_profile/global_notifications.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="35c1ef59" xml:space="preserve">
+        <source>#### Configuration
+
+Global notifications can be enabled per user in the **Frontend notifications** tab of [profile configuration](/manual/web_interface/user_profile).
+
+![profile\_c.png](../../../../assets/en/manual/web_interface/profile_c.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Frontend notifications*|Mark the checkbox to enable global notifications.|
+|*Message timeout*|Set the duration for which the message will be displayed. By default, messages remain on the screen for 60 seconds.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, for example: 30s, 5m, 2h, 1d.|
+|*Play sound*|Set the duration for which the sound will be played.&lt;br&gt;**Once** - sound is played once and fully;&lt;br&gt;**10 seconds** - sound is repeated for 10 seconds;&lt;br&gt;**Message timeout** - sound is repeated while the message is visible.|
+|*Trigger severity*|Set the trigger severities for which global notifications and sounds will be activated. You can also select sounds appropriate for various severities.&lt;br&gt;If no severity is marked, no messages will be displayed.&lt;br&gt;Additionally, recovery messages will only be displayed for marked severities. For instance, if *Recovery* and *Disaster* are marked, global notifications will be displayed for problems and recoveries of *Disaster* severity triggers.|
+|*Show suppressed problems*|Mark the checkbox to display notifications for problems that would otherwise be suppressed (not shown) due to host maintenance.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/user_profile/global_notifications.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="933467f7" xml:space="preserve">
+        <source>##### Global messages displayed
+
+As messages arrive, they are displayed in a floating section on the right-hand side.
+You can freely reposition this section by dragging the section header.
+
+![global\_messages.png](../../../../assets/en/manual/web_interface/global_messages.png)
+
+For this section, several controls are available:
+
+-   ![](../../../../assets/en/manual/about/message_button_snooze.png) **Snooze** button silences the currently active alarm sound;
+-   ![](../../../../assets/en/manual/about/message_button_mute.png) **Mute/Unmute** button switches between playing and not playing the alarm sounds at all.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/user_profile/global_notifications.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

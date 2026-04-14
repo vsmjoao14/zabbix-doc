@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/history/push.md">
+    <body>
+      <trans-unit id="389b3928" xml:space="preserve">
+        <source># history.push</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a90ea165" xml:space="preserve">
+        <source>#### Description
+
+`object history.push(object/array itemHistoryData)`
+
+This method allows sending item history data to Zabbix server.
+
+::: noteclassic
+This method is available to users of any type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e0163c70" xml:space="preserve">
+        <source>#### Parameters
+
+`(object/array)` Item history data to send.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemid|ID|ID of the related item.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `host` and `key` are not set|
+|host|string|Technical name of the host.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `itemid` is not set|
+|key|string|Item key.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `itemid` is not set|
+|value|mixed|Item value.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|clock|timestamp|Time when the value was received.|
+|ns|integer|Nanoseconds when the value was received.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d10d10b9" xml:space="preserve">
+        <source>#### Return values
+
+`(object)` Returns the result of the data sending operation.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6892d8c2" xml:space="preserve">
+        <source>#### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c6721628" xml:space="preserve">
+        <source>##### Send item history data
+
+Send item history data to Zabbix server for items "10600", "10601", and "999999".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "history.push",
+    "params": [
+        {
+            "itemid": 10600,
+            "value": 0.5,
+            "clock": 1690891294,
+            "ns": 45440940
+        },
+        {
+            "itemid": 10600,
+            "value": 0.6,
+            "clock": 1690891295,
+            "ns": 312431
+        },
+        {
+            "itemid": 10601,
+            "value": "[Tue Aug 01 15:01:35 2023] [error] [client 1.2.3.4] File does not exist: /var/www/html/robots.txt"
+        },
+        {
+            "itemid": 999999,
+            "value": 123
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "data": [
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10601",
+                "error": "Item is disabled."
+            },
+            {
+                "error": "No permissions to referred object or it does not exist."
+            }
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f4799610" xml:space="preserve">
+        <source>#### See also
+
+- [Trapper items](/manual/config/items/itemtypes/trapper#sending-data)
+- [HTTP agent](/manual/config/items/itemtypes/http) items
+- [Host](/manual/api/reference/host/object#host)
+- [Item](/manual/api/reference/item/object#item)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b99de764" xml:space="preserve">
+        <source>#### Source
+
+CHistory::push() in *ui/include/classes/api/services/CHistory.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/history/push.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,601 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery.md">
+    <body>
+      <trans-unit id="a14b62f1" xml:space="preserve">
+        <source># 3 Low-level discovery</source>
+        <target># 3 Descoberta de baixo nível</target>
+      </trans-unit>
+      <trans-unit id="4fc0f22c" xml:space="preserve">
+        <source>### Overview
+
+Low-level discovery (LLD) provides a way to automatically create items, triggers, and graphs for different entities on a host.
+For instance, Zabbix can automatically start monitoring file systems or network interfaces on your machine, without the need to create items for each file system or network interface manually.
+LLD can also create hosts, for example, to [populate virtual machines](/manual/vm_monitoring) discovered on a hypervisor.
+Additionally, it is possible to configure Zabbix to remove unneeded entities automatically based on the actual results of periodically performed discovery.
+
+A user can define their own types of discovery, provided they follow a particular JSON protocol.
+
+The general architecture of the discovery process is as follows.
+
+First, a user creates a discovery rule in *Data collection &gt; Templates*, in the *Discovery* column.
+A discovery rule consists of (1) an item that discovers the necessary entities (for instance, file systems or network interfaces) and (2) prototypes of items, triggers, and graphs that should be created based on the value of that item.
+
+An item that discovers the necessary entities is like a regular item seen elsewhere: the server asks a Zabbix agent (or whatever the type of the item is set to) for a value of that item, the agent responds with a textual value.
+The difference is that the value the agent responds with should contain a list of discovered entities in a JSON format.
+While the details of this format are only important for implementers of custom discovery checks, it is necessary to know that the returned value contains a list of macro → value pairs.
+For instance, item "net.if.discovery" might return two pairs: "{\#IFNAME}" → "lo" and "{\#IFNAME}" → "eth0".
+
+These macros are used in names, keys and other prototype fields where they are then substituted with the received values for creating real items, triggers, graphs or even hosts for each discovered entity.
+See the full list of [options](/manual/config/macros/lld_macros) for using LLD macros.
+
+When the server receives a value for a discovery item, it looks at the macro → value pairs and for each pair generates real items, triggers, and graphs, based on their prototypes.
+In the example with "net.if.discovery" above, the server would generate one set of items, triggers, and graphs for the loopback interface "lo", and another set for interface "eth0".
+
+Note that since **Zabbix 4.2**, the format of the JSON returned by low-level discovery rules has been changed.
+It is no longer expected that the JSON will contain the "data" object.
+Low-level discovery will now accept a normal JSON containing an array, in order to support new features such as the item value preprocessing and custom paths to low-level discovery macro values in a JSON document.
+
+Built-in discovery keys have been updated to return an array of LLD rows at the root of JSON document.
+Zabbix will automatically extract a macro and value if an array field uses the {\#MACRO} syntax as a key.
+Any new native discovery checks will use the new syntax without the "data" elements.
+When processing a low-level discovery value first the root is located (array at `$.` or `$.data`).
+
+While the "data" element has been removed from all native items related to discovery, for backward compatibility Zabbix will still accept the JSON notation with a "data" element, though its use is discouraged.
+If the JSON contains an object with only one "data" array element, then it will automatically extract the content of the element using JSONPath `$.data`.
+Low-level discovery now accepts optional user-defined LLD macros with a custom path specified in JSONPath syntax.
+
+::: notewarning
+As a result of the changes above, newer agents no longer will be able to work with an older Zabbix server.
+:::
+
+See also: [Discovered entities](#discovered_entities)</source>
+        <target>### Visão geral
+
+A descoberta de baixo nível (LLD) fornece uma maneira de criar automaticamente items, triggers e gráficos para diferentes entidades em um host.
+Por exemplo, o Zabbix pode começar a monitorar automaticamente sistemas de arquivos ou interfaces de rede em sua máquina, sem a necessidade de criar items para cada sistema de arquivos ou interface de rede manualmente.
+A LLD também pode criar hosts, por exemplo, para [preencher máquinas virtuais](/manual/vm_monitoring) descobertas em um hipervisor.
+Além disso, é possível configurar o Zabbix para remover automaticamente entidades desnecessárias com base nos resultados reais da descoberta realizada periodicamente.
+
+Um usuário pode definir seus próprios tipos de descoberta, desde que siga um protocolo JSON específico.
+
+A arquitetura geral do processo de descoberta é a seguinte.
+
+Primeiro, um usuário cria uma regra de descoberta em *Coleta de dados &gt; Templates*, na coluna *Descoberta*.
+Uma regra de descoberta consiste em (1) um item que descobre as entidades necessárias (por exemplo, sistemas de arquivos ou interfaces de rede) e (2) protótipos de items, triggers e gráficos que devem ser criados com base no valor desse item.
+
+Um item que descobre as entidades necessárias é como um item regular visto em outros lugares: o server solicita a um agent Zabbix (ou qualquer que seja o tipo do item definido) um valor para esse item, o agent responde com um valor textual.
+A diferença é que o valor que o agent responde deve conter uma lista de entidades descobertas em formato JSON.
+Embora os detalhes desse formato sejam importantes apenas para implementadores de verificações de descoberta personalizadas, é necessário saber que o valor retornado contém uma lista de pares macro → valor.
+Por exemplo, o item "net.if.discovery" pode retornar dois pares: "{\#IFNAME}" → "lo" e "{\#IFNAME}" → "eth0".
+
+Essas macros são usadas em nomes, chaves e outros campos de protótipo, onde são então substituídas pelos valores recebidos para criar items, triggers, gráficos ou até mesmo hosts reais para cada entidade descoberta.
+Veja a lista completa de [opções](/manual/config/macros/lld_macros) para usar macros LLD.
+
+Quando o server recebe um valor para um item de descoberta, ele analisa os pares macro → valor e, para cada par, gera items, triggers e gráficos reais, com base em seus protótipos.
+No exemplo com "net.if.discovery" acima, o server geraria um conjunto de items, triggers e gráficos para a interface de loopback "lo" e outro conjunto para a interface "eth0".
+
+Observe que desde o **Zabbix 4.2**, o formato do JSON retornado pelas regras de descoberta de baixo nível foi alterado.
+Não é mais esperado que o JSON contenha o objeto "data".
+A descoberta de baixo nível agora aceitará um JSON normal contendo um array, para suportar novos recursos, como o pré-processamento do valor do item e caminhos personalizados para valores de macros de descoberta de baixo nível em um documento JSON.
+
+As chaves de descoberta integradas foram atualizadas para retornar um array de linhas LLD na raiz do documento JSON.
+O Zabbix extrairá automaticamente uma macro e um valor se um campo de array usar a sintaxe {\#MACRO} como chave.
+Quaisquer novas verificações de descoberta nativas usarão a nova sintaxe sem os elementos "data".
+Ao processar um valor de descoberta de baixo nível, primeiro a raiz é localizada (array em `$.` ou `$.data`).
+
+Embora o elemento "data" tenha sido removido de todos os items nativos relacionados à descoberta, para compatibilidade com versões anteriores, o Zabbix ainda aceitará a notação JSON com um elemento "data", embora seu uso seja desencorajado.
+Se o JSON contiver um objeto com apenas um elemento de array "data", então ele extrairá automaticamente o conteúdo do elemento usando JSONPath `$.data`.
+A descoberta de baixo nível agora aceita macros LLD opcionais definidas pelo usuário com um caminho personalizado especificado na sintaxe JSONPath.
+
+::: notewarning
+Como resultado das alterações acima, agents mais recentes não poderão mais trabalhar com um server Zabbix mais antigo.
+:::
+
+Veja também: [Entidades descobertas](#discovered_entities)</target>
+      </trans-unit>
+      <trans-unit id="61b5f21c" xml:space="preserve">
+        <source>### Configuring low-level discovery
+
+We will illustrate low-level discovery based on an example of file system discovery.
+
+To configure the discovery, do the following:
+
+-   Go to: *Data collection* &gt; *Templates* or *Hosts*.
+-   Click on *Discovery* in the row of an appropriate template/host.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/fs_templates.png){width="600"}
+
+-   Click on *Create discovery rule* in the upper right corner of the screen.
+-   Fill in the discovery rule form with the required details.</source>
+        <target>### Configurando a descoberta de baixo nível
+
+Vamos ilustrar a descoberta de baixo nível com base em um exemplo de descoberta de sistema de arquivos.
+
+Para configurar a descoberta, faça o seguinte:
+
+-   Vá para: *Coleta de dados* &gt; *Templates* ou *Hosts*.
+-   Clique em *Descoberta* na linha do template/host apropriado.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/fs_templates.png){width="600"}
+
+-   Clique em *Criar regra de descoberta* no canto superior direito da tela.
+-   Preencha o formulário da regra de descoberta com os detalhes necessários.</target>
+      </trans-unit>
+      <trans-unit id="ae1c521e" xml:space="preserve">
+        <source>#### Discovery rule
+
+The discovery rule form contains five tabs, representing, from left to right, the data flow during discovery:
+
+-   *Discovery rule* - specifies, most importantly, the built-in item or custom script to retrieve discovery data.
+-   *Preprocessing* - applies some preprocessing to the discovered data.
+-   *LLD macros* - allows to extract some macro values to use in discovered items, triggers, etc.
+-   *Filters* - allows to filter the discovered values.
+-   *Overrides* - allows to modify items, triggers, graphs or host prototypes when applying to specific discovered objects.
+
+The **Discovery rule** tab contains the item key to use for discovery (as well as some general discovery rule attributes):
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_rule_fs.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Name of discovery rule.|
+|*Type*|The type of check to perform discovery.&lt;br&gt;In this example we are using a *Zabbix agent* item type.&lt;br&gt;The discovery rule can also be a [dependent item](/manual/config/items/itemtypes/dependent_items), depending on a regular item. It cannot depend on another discovery rule. For a dependent item, select the respective type (*Dependent item*) and specify the master item in the 'Master item' field. The master item must exist.|
+|*Key*|Enter the discovery item key (up to 2048 characters).&lt;br&gt;For example, you may use the built-in "vfs.fs.discovery" item key to return a JSON string with the list of file systems present on the computer, their types and mount options.&lt;br&gt;Note that another option for filesystem discovery is using discovery results by the "vfs.fs.get" agent key (see [example](/manual/discovery/low_level_discovery/examples/mounted_filesystems)).|
+|*Update interval*|This field specifies how often Zabbix performs discovery. In the beginning, when you are just setting up file system discovery, you might wish to set it to a small interval, but once you know it works you can set it to 30 minutes or more, because file systems usually do not change very often.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 30s, 1m, 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;*Note*: The update interval can only be set to '0' if custom intervals exist with a non-zero value. If set to '0', and a custom interval (flexible or scheduled) exists with a non-zero value, the item will be polled during the custom interval duration.&lt;br&gt;New discovery rules will be checked within 60 seconds of their creation, unless they have Scheduling or Flexible update interval and the *Update interval* is set to 0.&lt;br&gt;*Note* that for an existing discovery rule the discovery can be performed immediately by pushing the *Execute now* [button](#form_buttons).|
+|*Custom intervals*|You can create custom rules for checking the item:&lt;br&gt;**Flexible** - create an exception to the *Update interval* (interval with different frequency)&lt;br&gt;**Scheduling** - create a custom polling schedule.&lt;br&gt;For detailed information see [Custom intervals](/manual/config/items/item/custom_intervals).|
+|*Timeout*|Set the discovery check timeout. Select the timeout option:&lt;br&gt;**Global** - proxy/global timeout is used (displayed in the grayed out *Timeout* field);&lt;br&gt;**Override** - custom timeout is used (set in the *Timeout* field; allowed range: 1 - 600s). [Time suffixes](/manual/appendix/suffixes#time-suffixes), e.g. 30s, 1m, and [user macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;Clicking the *Timeouts* link allows you to configure [proxy](/manual/distributed_monitoring/proxies#configuration) timeouts or [global](/manual/web_interface/frontend_sections/administration/general#timeouts) timeouts (if a proxy is not used). Note that the *Timeouts* link is visible only to users of *Super admin* type with permissions to *Administration* &gt; [*General*](/manual/web_interface/frontend_sections/administration/general) or *Administration* &gt; [*Proxies*](/manual/web_interface/frontend_sections/administration/proxies) frontend sections.|
+|*Delete lost resources*|Specify how soon the discovered entity will be deleted once its discovery status becomes "Not discovered anymore":&lt;br&gt;*Never* - it will not be deleted;&lt;br&gt;*Immediately* - it will be deleted immediately;&lt;br&gt;*After* - it will be deleted after the specified time period. The value must be greater than *Disable lost resources* value.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;*Note*: Using "Immediately" is not recommended, since just wrongly editing the filter may end up in the entity being deleted with all the historical data.&lt;br&gt;Note that manually disabled resources will not be deleted by low-level discovery.|
+|*Disable lost resources*|Specify how soon the discovered entity will be disabled once its discovery status becomes "Not discovered anymore":&lt;br&gt;*Never* - it will not be disabled;&lt;br&gt;*Immediately* - it will be disabled immediately;&lt;br&gt;*After* - it will be disabled after the specified time period. The value should be greater than the discovery rule update interval.&lt;br&gt;Note that automatically disabled resources will become enabled again, if re-discovered by low-level discovery. Manually disabled resources will not become enabled again if re-discovered.&lt;br&gt;This field is not displayed if *Delete lost resources* is set to "Immediately".&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.|
+|*Description*|Enter a description.|
+|*Enabled*|If checked, the rule will be processed.|
+
+::: noteclassic
+Discovery rule history is not preserved.
+:::</source>
+        <target>#### Regra de descoberta
+
+O formulário de regra de descoberta contém cinco abas, representando, da esquerda para a direita, o fluxo de dados durante a descoberta:
+
+-   *Regra de descoberta* - especifica, principalmente, o item interno ou script personalizado para obter os dados de descoberta.
+-   *Pré-processamento* - aplica algum pré-processamento aos dados descobertos.
+-   *Macros LLD* - permite extrair alguns valores de macro para usar em items, triggers, etc. descobertos.
+-   *Filtros* - permite filtrar os valores descobertos.
+-   *Substituições* - permite modificar items, triggers, gráficos ou protótipos de host ao aplicar a objetos descobertos específicos.
+
+A aba **Regra de descoberta** contém a chave do item a ser usada para descoberta (bem como alguns atributos gerais da regra de descoberta):
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_rule_fs.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome da regra de descoberta.|
+|*Tipo*|O tipo de verificação para realizar a descoberta.&lt;br&gt;Neste exemplo estamos usando um tipo de item *Zabbix agent*.&lt;br&gt;A regra de descoberta também pode ser um [item dependente](/manual/config/items/itemtypes/dependent_items), dependendo de um item regular. Não pode depender de outra regra de descoberta. Para um item dependente, selecione o respectivo tipo (*Item dependente*) e especifique o item mestre no campo 'Item mestre'. O item mestre deve existir.|
+|*Chave*|Insira a chave do item de descoberta (até 2048 caracteres).&lt;br&gt;Por exemplo, você pode usar a chave de item interna "vfs.fs.discovery" para retornar uma string JSON com a lista de sistemas de arquivos presentes no computador, seus tipos e opções de montagem.&lt;br&gt;Observe que outra opção para descoberta de sistemas de arquivos é usar os resultados de descoberta pela chave de agent "vfs.fs.get" (veja [exemplo](/manual/discovery/low_level_discovery/examples/mounted_filesystems)).|
+|*Intervalo de atualização*|Este campo especifica com que frequência o Zabbix realiza a descoberta. No início, quando você está apenas configurando a descoberta de sistemas de arquivos, pode desejar definir um intervalo pequeno, mas, uma vez que saiba que está funcionando, pode definir para 30 minutos ou mais, pois os sistemas de arquivos geralmente não mudam com frequência.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 30s, 1m, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.&lt;br&gt;*Nota*: O intervalo de atualização só pode ser definido como '0' se existirem intervalos personalizados com valor diferente de zero. Se definido como '0', e existir um intervalo personalizado (flexível ou agendado) com valor diferente de zero, o item será coletado durante a duração do intervalo personalizado.&lt;br&gt;Novas regras de descoberta serão verificadas em até 60 segundos após sua criação, a menos que tenham Agendamento ou Intervalo de atualização flexível e o *Intervalo de atualização* esteja definido como 0.&lt;br&gt;*Nota* que para uma regra de descoberta existente, a descoberta pode ser realizada imediatamente pressionando o [botão](#form_buttons) *Executar agora*.|
+|*Intervalos personalizados*|Você pode criar regras personalizadas para checar o item:&lt;br&gt;**Flexível** - cria uma exceção ao *Intervalo de atualização* (intervalo com frequência diferente)&lt;br&gt;**Agendamento** - cria um agendamento de coleta personalizado.&lt;br&gt;Para informações detalhadas, veja [Intervalos personalizados](/manual/config/items/item/custom_intervals).|
+|*Timeout*|Defina o timeout da verificação de descoberta. Selecione a opção de timeout:&lt;br&gt;**Global** - o timeout do proxy/global é usado (exibido no campo *Timeout* desabilitado);&lt;br&gt;**Substituir** - um timeout personalizado é usado (definido no campo *Timeout*; intervalo permitido: 1 - 600s). [Sufixos de tempo](/manual/appendix/suffixes#time-suffixes), por exemplo, 30s, 1m, e [macros de usuário](/manual/config/macros/user_macros) são suportados.&lt;br&gt;Clicar no link *Timeouts* permite configurar os timeouts do [proxy](/manual/distributed_monitoring/proxies#configuration) ou [globais](/manual/web_interface/frontend_sections/administration/general#timeouts) (se um proxy não for usado). Observe que o link *Timeouts* é visível apenas para usuários do tipo *Super admin* com permissões para as seções do frontend *Administração* &gt; [*Geral*](/manual/web_interface/frontend_sections/administration/general) ou *Administração* &gt; [*Proxies*](/manual/web_interface/frontend_sections/administration/proxies).|
+|*Excluir recursos perdidos*|Especifique em quanto tempo a entidade descoberta será excluída assim que seu status de descoberta se tornar "Não descoberto mais":&lt;br&gt;*Nunca* - não será excluída;&lt;br&gt;*Imediatamente* - será excluída imediatamente;&lt;br&gt;*Após* - será excluída após o período de tempo especificado. O valor deve ser maior que o valor de *Desabilitar recursos perdidos*.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.&lt;br&gt;*Nota*: Usar "Imediatamente" não é recomendado, pois apenas editar o filtro incorretamente pode acabar excluindo a entidade com todos os dados históricos.&lt;br&gt;Observe que recursos desabilitados manualmente não serão excluídos pela descoberta de baixo nível.|
+|*Desabilitar recursos perdidos*|Especifique em quanto tempo a entidade descoberta será desabilitada assim que seu status de descoberta se tornar "Não descoberto mais":&lt;br&gt;*Nunca* - não será desabilitada;&lt;br&gt;*Imediatamente* - será desabilitada imediatamente;&lt;br&gt;*Após* - será desabilitada após o período de tempo especificado. O valor deve ser maior que o intervalo de atualização da regra de descoberta.&lt;br&gt;Observe que recursos desabilitados automaticamente serão habilitados novamente, se redescobertos pela descoberta de baixo nível. Recursos desabilitados manualmente não serão habilitados novamente se redescobertos.&lt;br&gt;Este campo não é exibido se *Excluir recursos perdidos* estiver definido como "Imediatamente".&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.|
+|*Descrição*|Insira uma descrição.|
+|*Habilitado*|Se marcado, a regra será processada.|
+
+::: noteclassic
+O histórico da regra de descoberta não é preservado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="0e438e85" xml:space="preserve">
+        <source>#### Preprocessing
+
+The **Preprocessing** tab allows to define transformation rules to apply to the result of discovery.
+One or several transformations are possible in this step.
+Transformations are executed in the order in which they are defined.
+All preprocessing is done by Zabbix server.
+
+See also:
+
+-   [Preprocessing details](/manual/config/items/preprocessing/preprocessing_details)
+-   [Preprocessing testing](/manual/config/items/preprocessing#testing)
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_b.png)
+
+
+|Type|&lt;|&lt;|
+|-|----------|----------------------------------------|
+| |*Transformation*|Description|
+|Text|&lt;|&lt;|
+|&lt;|*Regular expression*|Match the received value to the &lt;pattern&gt; regular expression and replace value with the extracted &lt;output&gt;. The regular expression supports extraction of maximum 10 captured groups with the \\N sequence.&lt;br&gt;Parameters:&lt;br&gt;**pattern** - regular expression&lt;br&gt;**output** - output formatting template. An \\N (where N=1…9) escape sequence is replaced with the Nth matched group. A \\0 escape sequence is replaced with the matched text.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|^|*Replace*|Find the search string and replace it with another (or nothing). All occurrences of the search string will be replaced.&lt;br&gt;Parameters:&lt;br&gt;**search string** - the string to find and replace, case-sensitive (required)&lt;br&gt;**replacement** - the string to replace the search string with. The replacement string may also be empty effectively allowing to delete the search string when found.&lt;br&gt;It is possible to use escape sequences to search for or replace line breaks, carriage return, tabs and spaces "\\n \\r \\t \\s"; backslash can be escaped as "\\\\" and escape sequences can be escaped as "\\\\n". Escaping of line breaks, carriage return, tabs is automatically done during low-level discovery.|
+|Structured data|&lt;|&lt;|
+|&lt;|*JSONPath*|Extract value or fragment from JSON data using [JSONPath functionality](/manual/config/items/preprocessing/jsonpath_functionality).&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|&lt;|*XML XPath*|Extract value or fragment from XML data using XPath functionality.&lt;br&gt;For this option to work, Zabbix server must be compiled with libxml support.&lt;br&gt;Examples:&lt;br&gt;`number(/document/item/value)` will extract `10` from `&lt;document&gt;&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;`number(/document/item/@attribute)` will extract `10` from `&lt;document&gt;&lt;item attribute="10"&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;`/document/item` will extract `&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;` from `&lt;document&gt;&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;Note that namespaces are not supported.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|&lt;|*CSV to JSON*|Convert CSV file data into JSON format.&lt;br&gt;For more information, see: [CSV to JSON preprocessing](/manual/config/items/preprocessing/csv_to_json#csv_header_processing).|
+|^|*XML to JSON*|Convert data in XML format to JSON.&lt;br&gt;For more information, see: [Serialization rules](/manual/config/items/preprocessing/javascript/javascript_objects#serialization_rules).&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|SNMP|&lt;|&lt;|
+| |*SNMP walk value*|Extract value by the specified OID/MIB name and apply formatting options:&lt;br&gt;**Unchanged** - return Hex-STRING as unescaped hex string (*note* that display hints are still applied);&lt;br&gt;**UTF-8 from Hex-STRING** - convert Hex-STRING to UTF-8 string;&lt;br&gt;**MAC from Hex-STRING** - convert Hex-STRING to MAC address string (which will have  `' '` replaced by `':'`);&lt;br&gt;**Integer from BITS** - convert the first 8 bytes of a bit string expressed as a sequence of hex characters (e.g. "1A 2B 3C 4D") into a 64-bit unsigned integer. In bit strings longer than 8 bytes, consequent bytes will be ignored.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+| |*SNMP walk to JSON*|Convert SNMP values to JSON. Specify a field name in the JSON and the corresponding SNMP OID path. Field values will be populated by values in the specified SNMP OID path.&lt;br&gt;You may use this preprocessing step for [SNMP OID discovery](/manual/discovery/low_level_discovery/examples/snmp_oids_walk).&lt;br&gt;Similar value formatting options as in the *SNMP walk value* step are available.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+| |*SNMP get value*|Apply formatting options to the SNMP get value:&lt;br&gt;**UTF-8 from Hex-STRING** - convert Hex-STRING to UTF-8 string;&lt;br&gt;**MAC from Hex-STRING** - convert Hex-STRING to MAC address string (which will have `' '` replaced by `':'`);&lt;br&gt;**Integer from BITS** - convert the first 8 bytes of a bit string expressed as a sequence of hex characters (e.g. "1A 2B 3C 4D") into a 64-bit unsigned integer. In bit strings longer than 8 bytes, consequent bytes will be ignored.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|Custom scripts|&lt;|&lt;|
+|&lt;|*JavaScript*|Enter JavaScript code in the modal editor that opens when clicking in the parameter field or on the pencil icon next to it.&lt;br&gt;Note that available JavaScript length depends on the [database used](/manual/config/items/item#custom_script_limit).&lt;br&gt;For more information, see: [Javascript preprocessing](/manual/config/items/preprocessing/javascript)|
+|Validation|&lt;|&lt;|
+|&lt;|*Does not match regular expression*|Specify a regular expression that a value must not match.&lt;br&gt;E.g. `Error:(.*?)\.`&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|^|*Check for error in JSON*|Check for an application-level error message located at JSONPath. Stop processing if succeeded and message is not empty; otherwise continue processing with the value that was before this preprocessing step. Note that these external service errors are reported to user as is, without adding preprocessing step information.&lt;br&gt;E.g. `$.errors`. If a JSON like `{"errors":"e1"}` is received, the next preprocessing step will not be executed.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|^|*Check for error in XML*|Check for an application-level error message located at Xpath. Stop processing if succeeded and message is not empty; otherwise continue processing with the value that was before this preprocessing step. Note that these external service errors are reported to user as is, without adding preprocessing step information.&lt;br&gt;No error will be reported in case of failing to parse invalid XML.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|&lt;|*Matches regular expression*|Specify a regular expression that a value must match.&lt;br&gt;If you mark the *Custom on fail* checkbox, it is possible to specify custom error-handling options: either to discard the value, set a specified value or set a specified error message.|
+|Throttling|&lt;|&lt;|
+|&lt;|*Discard unchanged with heartbeat*|Discard a value if it has not changed within the defined time period (in seconds).&lt;br&gt;Positive integer values are supported to specify the seconds (minimum - 1 second). Time suffixes can be used in this field (e.g. 30s, 1m, 2h, 1d). User macros and low-level discovery macros can be used in this field.&lt;br&gt;Only one throttling option can be specified for a discovery item.&lt;br&gt;E.g. `1m`. If identical text is passed into this rule twice within 60 seconds, it will be discarded.&lt;br&gt;*Note*: Changing item prototypes does not reset throttling. Throttling is reset only when preprocessing steps are changed.|
+|Prometheus|&lt;|&lt;|
+|&lt;|*Prometheus to JSON*|Convert required Prometheus metrics to JSON.&lt;br&gt;See [Prometheus checks](/manual/config/items/itemtypes/prometheus) for more details.|
+
+Note that if the discovery rule has been applied to the host via template then the content of this tab is read-only.</source>
+        <target>#### Pré-processamento
+
+A aba **Pré-processamento** permite definir regras de transformação a serem aplicadas ao resultado da descoberta.
+Uma ou várias transformações são possíveis nesta etapa.
+As transformações são executadas na ordem em que são definidas.
+Todo o pré-processamento é feito pelo Zabbix server.
+
+Veja também:
+
+-   [Detalhes do pré-processamento](/manual/config/items/preprocessing/preprocessing_details)
+-   [Testando o pré-processamento](/manual/config/items/preprocessing#testing)
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_b.png)
+
+
+|Tipo|&lt;|&lt;|
+|-|----------|----------------------------------------|
+| |*Transformação*|Descrição|
+|Texto|&lt;|&lt;|
+|&lt;|*Expressão regular*|Corresponde o valor recebido à expressão regular &lt;pattern&gt; e substitui o valor pelo &lt;output&gt; extraído. A expressão regular suporta a extração de no máximo 10 grupos capturados com a sequência \\N.&lt;br&gt;Parâmetros:&lt;br&gt;**pattern** - expressão regular&lt;br&gt;**output** - modelo de formatação de saída. Uma sequência de escape \\N (onde N=1…9) é substituída pelo N-ésimo grupo correspondente. Uma sequência de escape \\0 é substituída pelo texto correspondente.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|^|*Substituir*|Encontra a string de pesquisa e a substitui por outra (ou nada). Todas as ocorrências da string de pesquisa serão substituídas.&lt;br&gt;Parâmetros:&lt;br&gt;**string de pesquisa** - a string a ser encontrada e substituída, diferencia maiúsculas de minúsculas (obrigatório)&lt;br&gt;**substituição** - a string para substituir a string de pesquisa. A string de substituição também pode estar vazia, permitindo efetivamente excluir a string de pesquisa quando encontrada.&lt;br&gt;É possível usar sequências de escape para pesquisar ou substituir quebras de linha, retorno de carro, tabulações e espaços "\\n \\r \\t \\s"; a barra invertida pode ser escapada como "\\\\" e as sequências de escape podem ser escapadas como "\\\\n". O escape de quebras de linha, retorno de carro e tabulações é feito automaticamente durante a descoberta de baixo nível.|
+|Dados estruturados|&lt;|&lt;|
+|&lt;|*JSONPath*|Extrai valor ou fragmento de dados JSON usando a [funcionalidade JSONPath](/manual/config/items/preprocessing/jsonpath_functionality).&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|&lt;|*XML XPath*|Extrai valor ou fragmento de dados XML usando a funcionalidade XPath.&lt;br&gt;Para que esta opção funcione, o Zabbix server deve ser compilado com suporte a libxml.&lt;br&gt;Exemplos:&lt;br&gt;`number(/document/item/value)` extrairá `10` de `&lt;document&gt;&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;`number(/document/item/@attribute)` extrairá `10` de `&lt;document&gt;&lt;item attribute="10"&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;`/document/item` extrairá `&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;` de `&lt;document&gt;&lt;item&gt;&lt;value&gt;10&lt;/value&gt;&lt;/item&gt;&lt;/document&gt;`&lt;br&gt;Observe que namespaces não são suportados.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|&lt;|*CSV para JSON*|Converte dados de arquivo CSV para o formato JSON.&lt;br&gt;Para mais informações, veja: [Pré-processamento CSV para JSON](/manual/config/items/preprocessing/csv_to_json#csv_header_processing).|
+|^|*XML para JSON*|Converte dados em formato XML para JSON.&lt;br&gt;Para mais informações, veja: [Regras de serialização](/manual/config/items/preprocessing/javascript/javascript_objects#serialization_rules).&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|SNMP|&lt;|&lt;|
+| |*Valor SNMP walk*|Extrai o valor pelo OID/nome MIB especificado e aplica opções de formatação:&lt;br&gt;**Inalterado** - retorna Hex-STRING como string hexadecimal não escapada (*observe* que dicas de exibição ainda são aplicadas);&lt;br&gt;**UTF-8 de Hex-STRING** - converte Hex-STRING para string UTF-8;&lt;br&gt;**MAC de Hex-STRING** - converte Hex-STRING para string de endereço MAC (que terá `' '` substituído por `':'`);&lt;br&gt;**Inteiro de BITS** - converte os primeiros 8 bytes de uma string de bits expressa como uma sequência de caracteres hexadecimais (por exemplo, "1A 2B 3C 4D") em um inteiro sem sinal de 64 bits. Em strings de bits com mais de 8 bytes, os bytes subsequentes serão ignorados.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+| |*SNMP walk para JSON*|Converte valores SNMP para JSON. Especifique um nome de campo no JSON e o caminho OID SNMP correspondente. Os valores dos campos serão preenchidos pelos valores no caminho OID SNMP especificado.&lt;br&gt;Você pode usar esta etapa de pré-processamento para [descoberta de OIDs SNMP](/manual/discovery/low_level_discovery/examples/snmp_oids_walk).&lt;br&gt;Opções de formatação de valor semelhantes às da etapa *Valor SNMP walk* estão disponíveis.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+| |*Valor SNMP get*|Aplica opções de formatação ao valor SNMP get:&lt;br&gt;**UTF-8 de Hex-STRING** - converte Hex-STRING para string UTF-8;&lt;br&gt;**MAC de Hex-STRING** - converte Hex-STRING para string de endereço MAC (que terá `' '` substituído por `':'`);&lt;br&gt;**Inteiro de BITS** - converte os primeiros 8 bytes de uma string de bits expressa como uma sequência de caracteres hexadecimais (por exemplo, "1A 2B 3C 4D") em um inteiro sem sinal de 64 bits. Em strings de bits com mais de 8 bytes, os bytes subsequentes serão ignorados.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|Scripts personalizados|&lt;|&lt;|
+|&lt;|*JavaScript*|Digite o código JavaScript no editor modal que é aberto ao clicar no campo de parâmetro ou no ícone de lápis ao lado dele.&lt;br&gt;Observe que o comprimento do JavaScript disponível depende do [banco de dados usado](/manual/config/items/item#custom_script_limit).&lt;br&gt;Para mais informações, veja: [Pré-processamento Javascript](/manual/config/items/preprocessing/javascript)|
+|Validação|&lt;|&lt;|
+|&lt;|*Não corresponde à expressão regular*|Especifique uma expressão regular à qual um valor não deve corresponder.&lt;br&gt;Ex.: `Error:(.*?)\.`&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|^|*Verificar erro em JSON*|Verifica uma mensagem de erro em nível de aplicação localizada em JSONPath. Interrompe o processamento se for bem-sucedido e a mensagem não estiver vazia; caso contrário, continua o processamento com o valor que estava antes desta etapa de pré-processamento. Observe que esses erros de serviço externo são relatados ao usuário como estão, sem adicionar informações da etapa de pré-processamento.&lt;br&gt;Ex.: `$.errors`. Se um JSON como `{"errors":"e1"}` for recebido, a próxima etapa de pré-processamento não será executada.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|^|*Verificar erro em XML*|Verifica uma mensagem de erro em nível de aplicação localizada em Xpath. Interrompe o processamento se for bem-sucedido e a mensagem não estiver vazia; caso contrário, continua o processamento com o valor que estava antes desta etapa de pré-processamento. Observe que esses erros de serviço externo são relatados ao usuário como estão, sem adicionar informações da etapa de pré-processamento.&lt;br&gt;Nenhum erro será relatado em caso de falha ao analisar XML inválido.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|&lt;|*Corresponde à expressão regular*|Especifique uma expressão regular à qual um valor deve corresponder.&lt;br&gt;Se você marcar a caixa *Personalizar em caso de falha*, é possível especificar opções personalizadas de tratamento de erro: descartar o valor, definir um valor especificado ou definir uma mensagem de erro especificada.|
+|Limitação|&lt;|&lt;|
+|&lt;|*Descartar inalterado com heartbeat*|Descarta um valor se ele não tiver mudado dentro do período de tempo definido (em segundos).&lt;br&gt;Valores inteiros positivos são suportados para especificar os segundos (mínimo - 1 segundo). Sufixos de tempo podem ser usados neste campo (por exemplo, 30s, 1m, 2h, 1d). Macros de usuário e macros de descoberta de baixo nível podem ser usadas neste campo.&lt;br&gt;Apenas uma opção de limitação pode ser especificada para um item de descoberta.&lt;br&gt;Ex.: `1m`. Se um texto idêntico for passado para esta regra duas vezes em 60 segundos, ele será descartado.&lt;br&gt;*Nota*: Alterar protótipos de item não redefine a limitação. A limitação é redefinida apenas quando as etapas de pré-processamento são alteradas.|
+|Prometheus|&lt;|&lt;|
+|&lt;|*Prometheus para JSON*|Converte as métricas Prometheus necessárias para JSON.&lt;br&gt;Veja [Verificações Prometheus](/manual/config/items/itemtypes/prometheus) para mais detalhes.|
+
+Observe que se a regra de descoberta foi aplicada ao host via template, o conteúdo desta aba é somente leitura.</target>
+      </trans-unit>
+      <trans-unit id="c5db0ca2" xml:space="preserve">
+        <source>#### Custom macros
+
+The **LLD macros** tab allows to specify custom low-level discovery macros.
+
+Custom macros are useful in cases when the returned JSON does not have the required macros already defined.
+So, for example:
+
+-   The native `vfs.fs.discovery` key for filesystem discovery returns a JSON with some pre-defined LLD macros such as {\#FSNAME}, {\#FSTYPE}.
+These macros can be used in item, trigger prototypes (see subsequent sections of the page) directly; defining custom macros is not needed;
+-   The `vfs.fs.get` agent item also returns a JSON with [filesystem data](/manual/discovery/low_level_discovery/examples/mounted_filesystems), but without any pre-defined LLD macros.
+In this case you may define the macros yourself, and map them to the values in the JSON using JSONPath:
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_c.png)
+
+The extracted values can be used in discovered items, triggers, etc.
+Note that values will be extracted from the result of discovery and any preprocessing steps so far.
+
+|Parameter|Description|
+|--|--------|
+|*LLD macro*|Name of the low-level discovery macro, using the following syntax: {\#MACRO}.|
+|*JSONPath*|Path that is used to extract LLD macro value from an LLD row, using JSONPath syntax.&lt;br&gt;The values extracted from the returned JSON are used to replace the LLD macros in item, trigger, etc. prototype fields.&lt;br&gt;JSONPath can be specified using the dot notation or the bracket notation. Bracket notation should be used in case of any special characters and Unicode, like `$['unicode + special chars #1']['unicode + special chars #2']`.&lt;br&gt;&lt;br&gt;For example, `$.foo` will extract "bar" and "baz" from this JSON: `[{"foo":"bar"}, {"foo":"baz"}]`&lt;br&gt;Note that `$.foo` will extract "bar" and "baz" also from this JSON: `{"data":[{"foo":"bar"}, {"foo":"baz"}]}` because a single "data" object is processed automatically (for [backwards compatibility](#overview) with the low-level discovery implementation in Zabbix versions before 4.2).|</source>
+        <target>#### Macros personalizadas
+
+A aba **Macros LLD** permite especificar macros de descoberta de baixo nível personalizadas.
+
+Macros personalizadas são úteis em casos em que o JSON retornado não possui as macros necessárias já definidas.
+Então, por exemplo:
+
+-   A chave nativa `vfs.fs.discovery` para descoberta de sistemas de arquivos retorna um JSON com algumas macros LLD predefinidas, como {\#FSNAME}, {\#FSTYPE}.
+Essas macros podem ser usadas diretamente em protótipos de item, trigger (veja as seções subsequentes da página); não é necessário definir macros personalizadas;
+-   O item agent `vfs.fs.get` também retorna um JSON com [dados do sistema de arquivos](/manual/discovery/low_level_discovery/examples/mounted_filesystems), mas sem nenhuma macro LLD predefinida.
+Neste caso, você pode definir as macros manualmente e mapeá-las para os valores no JSON usando JSONPath:
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_c.png)
+
+Os valores extraídos podem ser usados em items, triggers, etc. descobertos.
+Observe que os valores serão extraídos do resultado da descoberta e de quaisquer etapas de pré-processamento até o momento.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Macro LLD*|Nome da macro de descoberta de baixo nível, usando a seguinte sintaxe: {\#MACRO}.|
+|*JSONPath*|Caminho usado para extrair o valor da macro LLD de uma linha LLD, usando a sintaxe JSONPath.&lt;br&gt;Os valores extraídos do JSON retornado são usados para substituir as macros LLD nos campos dos protótipos de item, trigger, etc.&lt;br&gt;O JSONPath pode ser especificado usando a notação de ponto ou a notação de colchetes. A notação de colchetes deve ser usada em caso de caracteres especiais e Unicode, como `$['unicode + special chars #1']['unicode + special chars #2']`.&lt;br&gt;&lt;br&gt;Por exemplo, `$.foo` irá extrair "bar" e "baz" deste JSON: `[{"foo":"bar"}, {"foo":"baz"}]`&lt;br&gt;Observe que `$.foo` também irá extrair "bar" e "baz" deste JSON: `{"data":[{"foo":"bar"}, {"foo":"baz"}]}` porque um único objeto "data" é processado automaticamente (para [compatibilidade com versões anteriores](#overview) com a implementação de descoberta de baixo nível nas versões do Zabbix anteriores à 4.2).|</target>
+      </trans-unit>
+      <trans-unit id="db0f5889" xml:space="preserve">
+        <source>#### Filter
+
+A filter can be used to generate real items, triggers, and graphs only for entities that match the criteria.
+The **Filters** tab contains discovery rule filter definitions allowing to filter discovery values:
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_d.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Type of calculation*|The following options for calculating filters are available:&lt;br&gt;**And** - all filters must be passed;&lt;br&gt;**Or** - enough if one filter is passed;&lt;br&gt;**And/Or** - uses *And* with different macro names and *Or* with the same macro name;&lt;br&gt;**Custom expression** - offers the possibility to define a custom calculation of filters. The formula must include all filters in the list. Limited to 255 symbols.|
+|*Filters*|The following filter condition operators are available: *matches*, *does not match*, *exists*, *does not exist*.&lt;br&gt;*Matches* and *does not match* operators expect a [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE). For instance, if you are only interested in C:, D:, and E: file systems, you could put {\#FSNAME} into "Macro" and "\^C\|\^D\|\^E" regular expression into "Regular expression" text fields. Filtering is also possible by file system types using {\#FSTYPE} macro (e.g. "\^ext\|\^reiserfs") and by drive types (supported only by Windows agent) using {\#FSDRIVETYPE} macro (e.g., "fixed").&lt;br&gt;You can enter a regular expression or reference a global [regular expression](/manual/regular_expressions) in "Regular expression" field.&lt;br&gt;In order to test a regular expression you can use "grep -E", for example: ````for f in ext2 nfs reiserfs smbfs; do echo $f | grep -E '^ext|^reiserfs' || echo "SKIP: $f"; done```` &lt;br&gt;&lt;br&gt;*Exists* and *does not exist* operators allow to filter entities based on the presence or absence of the specified LLD macro in the response.&lt;br&gt;Note that if a macro from the filter is missing in the response, the found entity will be ignored, unless a "does not exist" condition is specified for this macro.&lt;br&gt;&lt;br&gt;A warning will be displayed, if the absence of a macro affects the expression result. For example, if {#B} is missing in:&lt;br&gt;{#A} matches 1 and {#B} matches 2 - will give a warning&lt;br&gt;{#A} matches 1 or {#B} matches 2 - no warning|
+
+::: notewarning
+A mistake or a typo in the regular expression used in the LLD rule (for example, an incorrect "File systems for discovery" regular expression) may cause deletion of thousands of configuration elements, historical values, and events for many hosts.
+:::
+
+::: noteimportant
+Zabbix database in MySQL must be created as case-sensitive if file system names that differ only by case are to be discovered correctly.
+:::</source>
+        <target>#### Filtro
+
+Um filtro pode ser usado para gerar itens, triggers e gráficos reais apenas para entidades que correspondam aos critérios.
+A aba **Filtros** contém definições de filtro de regra de descoberta, permitindo filtrar valores de descoberta:
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_d.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Tipo de cálculo*|As seguintes opções para calcular filtros estão disponíveis:&lt;br&gt;**E** - todos os filtros devem ser aprovados;&lt;br&gt;**Ou** - basta que um filtro seja aprovado;&lt;br&gt;**E/Ou** - usa *E* com nomes de macro diferentes e *Ou* com o mesmo nome de macro;&lt;br&gt;**Expressão personalizada** - oferece a possibilidade de definir um cálculo personalizado de filtros. A fórmula deve incluir todos os filtros da lista. Limitado a 255 símbolos.|
+|*Filtros*|Os seguintes operadores de condição de filtro estão disponíveis: *corresponde*, *não corresponde*, *existe*, *não existe*.&lt;br&gt;Os operadores *corresponde* e *não corresponde* esperam uma [Expressão Regular Compatível com Perl](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE). Por exemplo, se você estiver interessado apenas nos sistemas de arquivos C:, D: e E:, você pode colocar {\#FSNAME} em "Macro" e a expressão regular "\^C\|\^D\|\^E" no campo de texto "Expressão regular". A filtragem também é possível por tipos de sistema de arquivos usando a macro {\#FSTYPE} (por exemplo, "\^ext\|\^reiserfs") e por tipos de unidade (suportado apenas pelo agent do Windows) usando a macro {\#FSDRIVETYPE} (por exemplo, "fixed").&lt;br&gt;Você pode inserir uma expressão regular ou referenciar uma [expressão regular](/manual/regular_expressions) global no campo "Expressão regular".&lt;br&gt;Para testar uma expressão regular, você pode usar "grep -E", por exemplo: ````for f in ext2 nfs reiserfs smbfs; do echo $f | grep -E '^ext|^reiserfs' || echo "SKIP: $f"; done```` &lt;br&gt;&lt;br&gt;Os operadores *existe* e *não existe* permitem filtrar entidades com base na presença ou ausência da macro LLD especificada na resposta.&lt;br&gt;Observe que se uma macro do filtro estiver ausente na resposta, a entidade encontrada será ignorada, a menos que uma condição "não existe" seja especificada para essa macro.&lt;br&gt;&lt;br&gt;Um aviso será exibido se a ausência de uma macro afetar o resultado da expressão. Por exemplo, se {#B} estiver ausente em:&lt;br&gt;{#A} corresponde a 1 e {#B} corresponde a 2 - exibirá um aviso&lt;br&gt;{#A} corresponde a 1 ou {#B} corresponde a 2 - sem aviso|
+
+::: notewarning
+Um erro ou um erro de digitação na expressão regular usada na regra LLD (por exemplo, uma expressão regular incorreta em "Sistemas de arquivos para descoberta") pode causar a exclusão de milhares de elementos de configuração, valores históricos e eventos para muitos hosts.
+:::
+
+::: noteimportant
+O banco de dados Zabbix no MySQL deve ser criado como case-sensitive se nomes de sistemas de arquivos que diferem apenas por maiúsculas/minúsculas precisarem ser descobertos corretamente.
+:::</target>
+      </trans-unit>
+      <trans-unit id="8d616544" xml:space="preserve">
+        <source>#### Override
+
+The **Overrides** tab allows setting rules to modify the list of item, trigger, graph, and host prototypes or their attributes for discovered objects that meet given criteria.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_e.png)
+
+Overrides (if any) are displayed in a reorderable drag-and-drop list and executed in the order in which they are defined.  To configure details of a new override, click on ![](../../../assets/en/manual/config/add_link.png) in the *Overrides* block.
+To edit an existing override, click on the override name.
+A popup window will open allowing to edit the override rule details.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_override.png)
+
+All mandatory parameters are marked with red asterisks.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|A unique (per LLD rule) override name.|
+|*If filter matches*|Defines whether next overrides should be processed when filter conditions are met:&lt;br&gt;**Continue overrides** - subsequent overrides will be processed.&lt;br&gt;**Stop processing** - operations from preceding (if any) and this override will be executed, subsequent overrides will be ignored for matched LLD rows.|
+|*Filters*|Determines to which discovered entities the override should be applied. Override filters are processed after discovery rule [filters](low_level_discovery#filter) and have the same functionality.|
+|*Operations*|Override operations are displayed with these details:&lt;br&gt;**Condition** - an object type and a condition to be met for the object name; for example: Trigger prototype does not equal *Disk space is low (used &gt; 50%)*.&lt;br&gt;**Action** - links for editing and removing an operation are displayed.|
+
+**Configuring an operation**
+
+To configure details of a new operation, click on ![](../../../assets/en/manual/config/add_link.png) in the Operations block.
+To edit an existing operation, click on ![](../../../assets/en/manual/config/edit_link.png) next to the operation.
+A popup window where you can edit the operation details will open.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_override_op.png)
+
+|Parameter|&lt;|&lt;|Description|
+|-|-|----------|----------------------------------------|
+|*Object*|&lt;|&lt;|Four types of objects are available:&lt;br&gt;Item prototype&lt;br&gt;Trigger prototype&lt;br&gt;Graph prototype&lt;br&gt;Host prototype|
+|*Condition*|&lt;|&lt;|Allows filtering entities to which the operation should be applied.|
+| |Operator|&lt;|Supported operators:&lt;br&gt;**equals** - apply to this prototype&lt;br&gt;**does not equal** - apply to all prototypes, except this&lt;br&gt;**contains** - apply, if prototype name contains this string&lt;br&gt;**does not contain** - apply, if prototype name does not contain this string&lt;br&gt;**matches** - apply, if prototype name matches regular expression&lt;br&gt;**does not match** - apply, if prototype name does not match regular expression&lt;br&gt;|
+|^|Pattern|&lt;|A [regular expression](/manual/regular_expressions) or a string to search for.|
+|^|Object: *Item prototype*|&lt;|&lt;|
+|^| |*Create enabled*|When the checkbox is marked, the buttons will appear, allowing to override original item prototype settings:&lt;br&gt;*Yes* - the item will be added in an enabled state.&lt;br&gt;*No* - the item will be added to a discovered entity but in a disabled state.|
+|^|^|*Discover*|When the checkbox is marked, the buttons will appear, allowing to override original item prototype settings:&lt;br&gt;*Yes* - the item will be added.&lt;br&gt;*No* - the item will not be added.|
+|^|^|*Update interval*|When the checkbox is marked, two options will appear, allowing to set different interval for the item:&lt;br&gt;*Delay* - Item update interval. [User macros](/manual/config/macros/user_macros) and [time suffixes](/manual/appendix/suffixes) (e.g. 30s, 1m, 2h, 1d) are supported. Should be set to 0 if *Custom interval* is used.&lt;br&gt;*Custom interval* - click ![](../../../assets/en/manual/config/add_link.png) to specify flexible/scheduling intervals. For detailed information see [Custom intervals](/manual/config/items/item/custom_intervals).|
+|^|^|*History*|When the checkbox is marked, the buttons will appear, allowing different history storage period to be set for the item:&lt;br&gt;*Do not store* - if selected, the history will not be stored.&lt;br&gt;*Store up to* - if selected, an input field for specifying storage period will appear to the right. [User macros](/manual/config/macros/user_macros) and [LLD macros](/manual/config/macros/lld_macros) are supported.|
+|^|^|*Trends*|When the checkbox is marked, the buttons will appear, allowing different trend storage period to be set for the item:&lt;br&gt;*Do not store* - if selected, the trends will not be stored.&lt;br&gt;*Store up to* - if selected, an input field for specifying storage period will appear to the right. [User macros](/manual/config/macros/user_macros) and [LLD macros](/manual/config/macros/lld_macros) are supported.|
+|^|^|*Tags*|When the checkbox is marked, a new block will appear, allowing to specify tag-value pairs.&lt;br&gt;These tags will be appended to the tags specified in the item prototype, even if the tag names match.|
+|^|Object: *Trigger prototype*|&lt;|&lt;|
+|^| |*Create enabled*|When the checkbox is marked, the buttons will appear, allowing to override original trigger prototype settings:&lt;br&gt;*Yes* - the trigger will be added in an enabled state.&lt;br&gt;*No* - the trigger will be added to a discovered entity, but in a disabled state.|
+|^|^|*Discover*|When the checkbox is marked, the buttons will appear, allowing to override original trigger prototype settings:&lt;br&gt;*Yes* - the trigger will be added.&lt;br&gt;*No* - the trigger will not be added.|
+|^|^|*Severity*|When the checkbox is marked, trigger severity buttons will appear, allowing to modify trigger severity.|
+|^|^|*Tags*|When the checkbox is marked, a new block will appear, allowing to specify tag-value pairs.&lt;br&gt;These tags will be appended to the tags specified in the trigger prototype, even if the tag names match.|
+|^|Object: *Graph prototype*|&lt;|&lt;|
+|^| |*Discover*|When the checkbox is marked, the buttons will appear, allowing to override original graph prototype settings:&lt;br&gt;*Yes* - the graph will be added.&lt;br&gt;*No* - the graph will not be added.|
+|^|Object: *Host prototype*|&lt;|&lt;|
+|^| |*Create enabled*|When the checkbox is marked, the buttons will appear, allowing to override original host prototype settings:&lt;br&gt;*Yes* - the host will be created in an enabled state.&lt;br&gt;*No* - the host will be created in a disabled state.|
+|^|^|*Discover*|When the checkbox is marked, the buttons will appear, allowing to override original host prototype settings:&lt;br&gt;*Yes* - the host will be discovered.&lt;br&gt;*No* - the host will not be discovered.|
+|^|^|*Link templates*|When the checkbox is marked, an input field for specifying templates will appear. Start typing the template name or click on *Select* next to the field and select templates from the list in a popup window.&lt;br&gt;Templates from this override are added to all templates already linked to the host prototype.|
+|^|^|*Tags*|When the checkbox is marked, a new block will appear, allowing to specify tag-value pairs.&lt;br&gt;These tags will be appended to the tags specified in the host prototype, even if the tag names match.|
+|^|^|*Host inventory*|When the checkbox is marked, the buttons will appear, allowing to select different inventory [mode](/manual/config/hosts/inventory) for the host prototype:&lt;br&gt;*Disabled* - do not populate host inventory&lt;br&gt;*Manual* - provide details manually&lt;br&gt;*Automated* - auto-fill host inventory data based on collected metrics.|</source>
+        <target>#### Substituição
+
+A aba **Substituições** permite definir regras para modificar a lista de protótipos de item, trigger, gráfico e host ou seus atributos para objetos descobertos que atendam a determinados critérios.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_fs_e.png)
+
+As substituições (se houver) são exibidas em uma lista reordenável por arrastar e soltar e executadas na ordem em que são definidas. Para configurar os detalhes de uma nova substituição, clique em ![](../../../assets/en/manual/config/add_link.png) no bloco *Substituições*.
+Para editar uma substituição existente, clique no nome da substituição.
+Uma janela pop-up será aberta permitindo editar os detalhes da regra de substituição.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_override.png)
+
+Todos os parâmetros obrigatórios são marcados com asteriscos vermelhos.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Um nome de substituição exclusivo (por regra LLD).|
+|*Se o filtro corresponder*|Define se as próximas substituições devem ser processadas quando as condições do filtro forem atendidas:&lt;br&gt;**Continuar substituições** - as substituições subsequentes serão processadas.&lt;br&gt;**Parar processamento** - as operações das substituições anteriores (se houver) e desta substituição serão executadas, as substituições subsequentes serão ignoradas para as linhas LLD correspondentes.|
+|*Filtros*|Determina a quais entidades descobertas a substituição deve ser aplicada. Os filtros de substituição são processados após os [filtros](low_level_discovery#filter) da regra de descoberta e têm a mesma funcionalidade.|
+|*Operações*|As operações de substituição são exibidas com estes detalhes:&lt;br&gt;**Condição** - um tipo de objeto e uma condição a ser atendida para o nome do objeto; por exemplo: O protótipo de trigger não é igual a *Disk space is low (used &gt; 50%)*.&lt;br&gt;**Ação** - são exibidos links para editar e remover uma operação.|
+
+**Configurando uma operação**
+
+Para configurar os detalhes de uma nova operação, clique em ![](../../../assets/en/manual/config/add_link.png) no bloco Operações.
+Para editar uma operação existente, clique em ![](../../../assets/en/manual/config/edit_link.png) ao lado da operação.
+Uma janela pop-up será aberta onde você pode editar os detalhes da operação.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/lld_override_op.png)
+
+|Parâmetro|&lt;|&lt;|Descrição|
+|-|-|----------|----------------------------------------|
+|*Objeto*|&lt;|&lt;|Quatro tipos de objetos estão disponíveis:&lt;br&gt;Protótipo de item&lt;br&gt;Protótipo de trigger&lt;br&gt;Protótipo de gráfico&lt;br&gt;Protótipo de host|
+|*Condição*|&lt;|&lt;|Permite filtrar as entidades às quais a operação deve ser aplicada.|
+| |Operador|&lt;|Operadores suportados:&lt;br&gt;**igual** - aplicar a este protótipo&lt;br&gt;**diferente** - aplicar a todos os protótipos, exceto este&lt;br&gt;**contém** - aplicar se o nome do protótipo contiver esta string&lt;br&gt;**não contém** - aplicar se o nome do protótipo não contiver esta string&lt;br&gt;**corresponde** - aplicar se o nome do protótipo corresponder à expressão regular&lt;br&gt;**não corresponde** - aplicar se o nome do protótipo não corresponder à expressão regular&lt;br&gt;|
+|^|Padrão|&lt;|Uma [expressão regular](/manual/regular_expressions) ou uma string para pesquisar.|
+|^|Objeto: *Protótipo de item*|&lt;|&lt;|
+|^| |*Criar habilitado*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de item:&lt;br&gt;*Sim* - o item será adicionado em estado habilitado.&lt;br&gt;*Não* - o item será adicionado a uma entidade descoberta, mas em estado desabilitado.|
+|^|^|*Descobrir*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de item:&lt;br&gt;*Sim* - o item será adicionado.&lt;br&gt;*Não* - o item não será adicionado.|
+|^|^|*Intervalo de atualização*|Quando a caixa de seleção estiver marcada, duas opções aparecerão, permitindo definir um intervalo diferente para o item:&lt;br&gt;*Atraso* - Intervalo de atualização do item. [Macros de usuário](/manual/config/macros/user_macros) e [sufixos de tempo](/manual/appendix/suffixes) (por exemplo, 30s, 1m, 2h, 1d) são suportados. Deve ser definido como 0 se *Intervalo personalizado* for usado.&lt;br&gt;*Intervalo personalizado* - clique em ![](../../../assets/en/manual/config/add_link.png) para especificar intervalos flexíveis/agendados. Para informações detalhadas, consulte [Intervalos personalizados](/manual/config/items/item/custom_intervals).|
+|^|^|*Histórico*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo definir um período de armazenamento de histórico diferente para o item:&lt;br&gt;*Não armazenar* - se selecionado, o histórico não será armazenado.&lt;br&gt;*Armazenar até* - se selecionado, um campo de entrada para especificar o período de armazenamento aparecerá à direita. [Macros de usuário](/manual/config/macros/user_macros) e [macros LLD](/manual/config/macros/lld_macros) são suportados.|
+|^|^|*Tendências*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo definir um período de armazenamento de tendências diferente para o item:&lt;br&gt;*Não armazenar* - se selecionado, as tendências não serão armazenadas.&lt;br&gt;*Armazenar até* - se selecionado, um campo de entrada para especificar o período de armazenamento aparecerá à direita. [Macros de usuário](/manual/config/macros/user_macros) e [macros LLD](/manual/config/macros/lld_macros) são suportados.|
+|^|^|*Tags*|Quando a caixa de seleção estiver marcada, um novo bloco aparecerá, permitindo especificar pares tag-valor.&lt;br&gt;Essas tags serão adicionadas às tags especificadas no protótipo de item, mesmo que os nomes das tags coincidam.|
+|^|Objeto: *Protótipo de trigger*|&lt;|&lt;|
+|^| |*Criar habilitado*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de trigger:&lt;br&gt;*Sim* - o trigger será adicionado em estado habilitado.&lt;br&gt;*Não* - o trigger será adicionado a uma entidade descoberta, mas em estado desabilitado.|
+|^|^|*Descobrir*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de trigger:&lt;br&gt;*Sim* - o trigger será adicionado.&lt;br&gt;*Não* - o trigger não será adicionado.|
+|^|^|*Gravidade*|Quando a caixa de seleção estiver marcada, os botões de gravidade do trigger aparecerão, permitindo modificar a gravidade do trigger.|
+|^|^|*Tags*|Quando a caixa de seleção estiver marcada, um novo bloco aparecerá, permitindo especificar pares tag-valor.&lt;br&gt;Essas tags serão adicionadas às tags especificadas no protótipo de trigger, mesmo que os nomes das tags coincidam.|
+|^|Objeto: *Protótipo de gráfico*|&lt;|&lt;|
+|^| |*Descobrir*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de gráfico:&lt;br&gt;*Sim* - o gráfico será adicionado.&lt;br&gt;*Não* - o gráfico não será adicionado.|
+|^|Objeto: *Protótipo de host*|&lt;|&lt;|
+|^| |*Criar habilitado*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de host:&lt;br&gt;*Sim* - o host será criado em estado habilitado.&lt;br&gt;*Não* - o host será criado em estado desabilitado.|
+|^|^|*Descobrir*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo substituir as configurações originais do protótipo de host:&lt;br&gt;*Sim* - o host será descoberto.&lt;br&gt;*Não* - o host não será descoberto.|
+|^|^|*Vincular templates*|Quando a caixa de seleção estiver marcada, um campo de entrada para especificar templates aparecerá. Comece a digitar o nome do template ou clique em *Selecionar* ao lado do campo e selecione os templates da lista em uma janela pop-up.&lt;br&gt;Os templates desta substituição são adicionados a todos os templates já vinculados ao protótipo de host.|
+|^|^|*Tags*|Quando a caixa de seleção estiver marcada, um novo bloco aparecerá, permitindo especificar pares tag-valor.&lt;br&gt;Essas tags serão adicionadas às tags especificadas no protótipo de host, mesmo que os nomes das tags coincidam.|
+|^|^|*Inventário do host*|Quando a caixa de seleção estiver marcada, os botões aparecerão, permitindo selecionar um [modo](/manual/config/hosts/inventory) de inventário diferente para o protótipo de host:&lt;br&gt;*Desabilitado* - não preencher o inventário do host&lt;br&gt;*Manual* - fornecer detalhes manualmente&lt;br&gt;*Automático* - preencher automaticamente os dados do inventário do host com base nas métricas coletadas.|</target>
+      </trans-unit>
+      <trans-unit id="50cefaf6" xml:space="preserve">
+        <source>#### Form buttons
+
+Buttons at the bottom of the form allow to perform several operations.
+
+|   |   |
+|--|--------|
+|![](../../../assets/en/manual/config/button_add.png)|Add a discovery rule. This button is only available for new discovery rules.|
+|![](../../../assets/en/manual/config/button_update.png)|Update the properties of a discovery rule. This button is only available for existing discovery rules.|
+|![](../../../assets/en/manual/config/button_clone.png)|Create another discovery rule based on the properties of the current discovery rule.|
+|![](../../../assets/en/manual/config/button_execute.png)|Perform discovery based on the discovery rule immediately. The discovery rule must already exist. See [more details](/manual/config/items/check_now).&lt;br&gt;*Note* that when performing discovery immediately, configuration cache is not updated, thus the result will not reflect very recent changes to discovery rule configuration.|
+|![](../../../assets/en/manual/config/button_test.png)|Test the discovery rule configuration. Use this button to verify the configuration settings (such as connectivity and parameter correctness) without permanently applying any changes.|
+|![](../../../assets/en/manual/config/button_delete.png)|Delete the discovery rule.|
+|![](../../../assets/en/manual/config/button_cancel.png)|Cancel the editing of discovery rule properties.|</source>
+        <target>#### Botões do formulário
+
+Os botões na parte inferior do formulário permitem realizar várias operações.
+
+|   |   |
+|--|--------|
+|![](../../../assets/en/manual/config/button_add.png)|Adiciona uma regra de descoberta. Este botão está disponível apenas para novas regras de descoberta.|
+|![](../../../assets/en/manual/config/button_update.png)|Atualiza as propriedades de uma regra de descoberta. Este botão está disponível apenas para regras de descoberta já existentes.|
+|![](../../../assets/en/manual/config/button_clone.png)|Cria outra regra de descoberta com base nas propriedades da regra de descoberta atual.|
+|![](../../../assets/en/manual/config/button_execute.png)|Executa a descoberta com base na regra de descoberta imediatamente. A regra de descoberta já deve existir. Veja [mais detalhes](/manual/config/items/check_now).&lt;br&gt;*Observe* que ao executar a descoberta imediatamente, o cache de configuração não é atualizado, portanto, o resultado não refletirá alterações muito recentes na configuração da regra de descoberta.|
+|![](../../../assets/en/manual/config/button_test.png)|Testa a configuração da regra de descoberta. Use este botão para verificar as configurações (como conectividade e correção de parâmetros) sem aplicar permanentemente nenhuma alteração.|
+|![](../../../assets/en/manual/config/button_delete.png)|Exclui a regra de descoberta.|
+|![](../../../assets/en/manual/config/button_cancel.png)|Cancela a edição das propriedades da regra de descoberta.|</target>
+      </trans-unit>
+      <trans-unit id="0dea10fa" xml:space="preserve">
+        <source>### Discovered entities
+
+The screenshots below illustrate how discovered items, triggers, and graphs look like in the host's configuration.
+Discovered entities are prefixed with an orange link to a discovery rule they come from.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_items1.png){width="600"}
+
+Note that discovered entities will not be created in case there are already existing entities with the same uniqueness criteria, for example, an item with the same key or graph with the same name.
+An error message is displayed in this case in the frontend that the low-level discovery rule could not create certain entities.
+The discovery rule itself, however, will not turn unsupported because some entity could not be created and had to be skipped.
+The discovery rule will go on creating/updating other entities.
+
+If a discovered entity (host, file system, interface, etc) stops being discovered (or does not pass the filter anymore) the entities that were created based on it may be automatically disabled and eventually deleted.
+
+Lost resources may be automatically disabled based on the value of the *Disable lost resources* parameter.
+This affects lost hosts, items and triggers.
+
+Lost resources may be automatically deleted based on the value of the *Delete lost resources* parameter.
+This affects lost hosts, host groups, items, triggers, and graphs.
+
+When discovered entities become 'Not discovered anymore', a lifetime indicator is displayed in the entity list.
+Move your mouse pointer over it and a message will be displayed indicating its status details.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/not_discovered_message.png)
+
+If entities were marked for deletion, but were not deleted at the expected time (disabled discovery rule or item host), they will be deleted the next time the discovery rule is processed.
+
+Entities containing other entities, which are marked for deletion, will not update if changed on the discovery rule level.
+For example, LLD-based triggers will not update if they contain items that are marked for deletion.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_triggers1.png)
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_graphs1.png){width="600"}</source>
+        <target>### Entidades descobertas
+
+As capturas de tela abaixo ilustram como os items, triggers e gráficos descobertos aparecem na configuração do host.
+As entidades descobertas são prefixadas com um link laranja para a regra de descoberta de onde vieram.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_items1.png){width="600"}
+
+Observe que as entidades descobertas não serão criadas caso já existam entidades com os mesmos critérios de exclusividade, por exemplo, um item com a mesma chave ou um gráfico com o mesmo nome.
+Uma mensagem de erro é exibida neste caso no frontend informando que a regra de descoberta de baixo nível não pôde criar determinadas entidades.
+A própria regra de descoberta, no entanto, não ficará como não suportada porque alguma entidade não pôde ser criada e teve que ser ignorada.
+A regra de descoberta continuará criando/atualizando outras entidades.
+
+Se uma entidade descoberta (host, sistema de arquivos, interface, etc) parar de ser descoberta (ou não passar mais no filtro), as entidades que foram criadas com base nela podem ser automaticamente desativadas e eventualmente excluídas.
+
+Recursos perdidos podem ser automaticamente desativados com base no valor do parâmetro *Desativar recursos perdidos*.
+Isso afeta hosts, items e triggers perdidos.
+
+Recursos perdidos podem ser automaticamente excluídos com base no valor do parâmetro *Excluir recursos perdidos*.
+Isso afeta hosts, grupos de hosts, items, triggers e gráficos perdidos.
+
+Quando entidades descobertas se tornam 'Não descobertas mais', um indicador de tempo de vida é exibido na lista de entidades.
+Mova o ponteiro do mouse sobre ele e uma mensagem será exibida indicando os detalhes do status.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/not_discovered_message.png)
+
+Se as entidades foram marcadas para exclusão, mas não foram excluídas no momento esperado (regra de descoberta ou host do item desativado), elas serão excluídas na próxima vez que a regra de descoberta for processada.
+
+Entidades que contêm outras entidades, que estão marcadas para exclusão, não serão atualizadas se forem alteradas no nível da regra de descoberta.
+Por exemplo, triggers baseados em LLD não serão atualizados se contiverem items que estão marcados para exclusão.
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_triggers1.png)
+
+![](../../../assets/en/manual/discovery/low_level_discovery/discovered_graphs1.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="ab744aed" xml:space="preserve">
+        <source>### Other types of discovery
+
+More detail and how-tos on other types of out-of-the-box discovery is available in the following sections:
+
+-   discovery of [network interfaces](/manual/discovery/low_level_discovery/examples/network_interfaces)
+-   discovery of [CPUs and CPU cores](/manual/discovery/low_level_discovery/examples/cpu)
+-   discovery of [SNMP OIDs](/manual/discovery/low_level_discovery/examples/snmp_oids)
+-   discovery of [JMX objects](/manual/discovery/low_level_discovery/examples/jmx);
+-   discovery using [ODBC SQL queries](/manual/discovery/low_level_discovery/examples/sql_queries)
+-   discovery of [Windows services](/manual/discovery/low_level_discovery/examples/windows_services)
+-   discovery of [host interfaces](/manual/discovery/low_level_discovery/examples/host_interfaces) in Zabbix
+
+For more detail on the JSON format for discovery items and an example of how to implement your own file system discoverer as a Perl script, see [creating custom LLD rules](/manual/discovery/low_level_discovery/custom_rules).</source>
+        <target>### Outros tipos de descoberta
+
+Mais detalhes e tutoriais sobre outros tipos de descoberta prontos para uso estão disponíveis nas seguintes seções:
+
+-   descoberta de [interfaces de rede](/manual/discovery/low_level_discovery/examples/network_interfaces)
+-   descoberta de [CPUs e núcleos de CPU](/manual/discovery/low_level_discovery/examples/cpu)
+-   descoberta de [OIDs SNMP](/manual/discovery/low_level_discovery/examples/snmp_oids)
+-   descoberta de [objetos JMX](/manual/discovery/low_level_discovery/examples/jmx);
+-   descoberta usando [consultas SQL ODBC](/manual/discovery/low_level_discovery/examples/sql_queries)
+-   descoberta de [serviços do Windows](/manual/discovery/low_level_discovery/examples/windows_services)
+-   descoberta de [interfaces de host](/manual/discovery/low_level_discovery/examples/host_interfaces) no Zabbix
+
+Para mais detalhes sobre o formato JSON para items de descoberta e um exemplo de como implementar seu próprio descobridor de sistema de arquivos como um script Perl, veja [criando regras LLD personalizadas](/manual/discovery/low_level_discovery/custom_rules).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

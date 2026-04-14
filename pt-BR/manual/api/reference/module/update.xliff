@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/module/update.md">
+    <body>
+      <trans-unit id="05e9a4a1" xml:space="preserve">
+        <source># module.update</source>
+        <target># module.update</target>
+      </trans-unit>
+      <trans-unit id="779d6c90" xml:space="preserve">
+        <source>### Description
+
+`object module.update(object/array modules)`
+
+This method allows to update existing modules.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object module.update(object/array modules)`
+
+Este método permite atualizar módulos existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ad356045" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Module properties to be updated.
+
+The `moduleid` property must be defined for each module, all other properties are optional.
+Only the specified properties will be updated.
+
+The method accepts modules with the [standard module properties](object#module).</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do módulo a serem atualizadas.
+
+A propriedade `moduleid` deve ser definida para cada módulo, todas as outras propriedades são opcionais.
+Apenas as propriedades especificadas serão atualizadas.
+
+O método aceita módulos com as [propriedades padrão do módulo](object#module).</target>
+      </trans-unit>
+      <trans-unit id="cc12ced5" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated modules under the `moduleids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos módulos atualizados na propriedade `moduleids`.</target>
+      </trans-unit>
+      <trans-unit id="161c7484" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="ee634823" xml:space="preserve">
+        <source>#### Disabling a module
+
+Disable module "25".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "module.update",
+    "params": {
+        "moduleid": "25",
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "moduleids": [
+            "25"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Desabilitando um módulo
+
+Desabilite o módulo "25".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "module.update",
+    "params": {
+        "moduleid": "25",
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "moduleids": [
+            "25"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="28606e62" xml:space="preserve">
+        <source>### See also
+
+-   [Module](object#module)
+-   [Frontend modules](/manual/extensions/frontendmodules)</source>
+        <target>### Veja também
+
+-   [Módulo](object#module)
+-   [Módulos do frontend](/manual/extensions/frontendmodules)</target>
+      </trans-unit>
+      <trans-unit id="9dc6573c" xml:space="preserve">
+        <source>### Source
+
+CModule::update() in *ui/include/classes/api/services/CModule.php*.</source>
+        <target>### Fonte
+
+CModule::update() em *ui/include/classes/api/services/CModule.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/operation.md">
+    <body>
+      <trans-unit id="531c9a02" xml:space="preserve">
+        <source># 2 Operations</source>
+        <target># 2 Operações</target>
+      </trans-unit>
+      <trans-unit id="49564975" xml:space="preserve">
+        <source>#### Overview
+
+You can define the following operations for all events:
+
+-   Send a message
+-   Execute a remote command
+
+::: noteimportant
+Zabbix server does not create alerts if access to
+the host is explicitly "denied" for the user defined as action operation
+recipient or if the user has no rights defined to the host at
+all.
+:::
+
+For discovery and autoregistration events, additional operations are available:
+
+-   [Add host](/manual/config/notifications/action/operation/other#adding_host)
+-   Remove host
+-   Enable host
+-   Disable host
+-   Add to host group
+-   Remove from host group
+-   Add host tags
+-   Remove host tags
+-   Link template
+-   Unlink template
+-   Set host inventory mode</source>
+        <target>#### Visão geral
+
+Você pode definir as seguintes operações para todos os eventos:
+
+-   Enviar uma mensagem
+-   Executar um comando remoto
+
+::: noteimportant
+O Zabbix server não cria alertas se o acesso ao
+host for explicitamente "negado" para o usuário definido como destinatário da operação da ação
+ou se o usuário não tiver direitos definidos para o host.
+:::
+
+Para eventos de descoberta e autorregistro, operações adicionais estão disponíveis:
+
+-   [Adicionar host](/manual/config/notifications/action/operation/other#adding_host)
+-   Remover host
+-   Habilitar host
+-   Desabilitar host
+-   Adicionar ao grupo de hosts
+-   Remover do grupo de hosts
+-   Adicionar tags ao host
+-   Remover tags do host
+-   Vincular template
+-   Desvincular template
+-   Definir modo de inventário do host</target>
+      </trans-unit>
+      <trans-unit id="4b8a4b65" xml:space="preserve">
+        <source>#### Configuring an operation
+
+To configure an operation, go to the *Operations* tab in
+[action](/manual/config/notifications/action) configuration.
+
+![](../../../../../assets/en/manual/config/notifications/action_operation2.png){width="600"}
+
+General operation attributes:
+
+|Parameter|Description|
+|--|-----------|
+|*Default operation step duration*|Duration of one operation step by default (60 seconds to 1 week).&lt;br&gt;For example, an hour-long step duration means that if an operation is carried out, an hour will pass before the next step.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 60s, 1m, 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.|
+|*Operations*|Action operations (if any) are displayed, with these details:&lt;br&gt;**Steps** - escalation step(s) to which the operation is assigned.&lt;br&gt;**Details** - type of operation and its recipient/target.&lt;br&gt;The operation list also displays the media type (email, SMS or script) used as well as the name and surname (in parentheses after the username) of a notification recipient.&lt;br&gt;**Start in** - how long after an event the operation is performed.&lt;br&gt;**Duration (sec)** - step duration is displayed. *Default* is displayed if the step uses default duration, and a time is displayed if custom duration is used.&lt;br&gt;**Action** - links for editing and removing an operation are displayed.|
+|*Recovery operations*|Action operations (if any) are displayed, with these details:&lt;br&gt;**Details** - type of operation and its recipient/target.&lt;br&gt;The operation list also displays the media type (email, SMS or script) used as well as the name and surname (in parentheses after the username) of a notification recipient.&lt;br&gt;**Action** - links for editing and removing an operation are displayed.|
+|*Update operations*|Action operations (if any) are displayed, with these details:&lt;br&gt;**Details** - type of operation and its recipient/target.&lt;br&gt;The operation list also displays the media type (email, SMS or script) used as well as the name and surname (in parentheses after the username) of a notification recipient.&lt;br&gt;**Action** - links for editing and removing an operation are displayed.|
+|*Pause operations for symptom problems*|Mark this checkbox to pause operations (after the first operation) for symptom problems.&lt;br&gt;Note that this setting affects only problem escalations; recovery and update operations will not be affected.&lt;br&gt;This option is available for *Trigger actions* only.|
+|*Pause operations for suppressed problems*|Mark this checkbox to delay the start of operations for the duration of a maintenance period. When operations are started, after the maintenance, all operations are performed including those for the events during the maintenance.&lt;br&gt;Note that this setting affects only problem escalations; recovery and update operations will not be affected.&lt;br&gt;If you unmark this checkbox, operations will be executed without delay even during a maintenance period.&lt;br&gt;This option is not available for *Service actions*.|
+|*Notify about canceled escalations*|Unmark this checkbox to disable notifications about canceled escalations (when host, item, trigger or action is disabled).|
+
+All mandatory input fields are marked with a red asterisk.
+
+To configure details of a new operation, click on
+![](../../../../../assets/en/manual/config/add_link.png) in the
+*Operations* block. To edit an existing operation, click on
+![](../../../../../assets/en/manual/config/edit_link.png) next to the operation.
+A pop-up window will open where you can edit the operation step details.</source>
+        <target>#### Configurando uma operação
+
+Para configurar uma operação, vá até a aba *Operações* na configuração da
+[ação](/manual/config/notifications/action).
+
+![](../../../../../assets/en/manual/config/notifications/action_operation2.png){width="600"}
+
+Atributos gerais da operação:
+
+|Parâmetro|Descrição|
+|--|-----------|
+|*Duração padrão do passo da operação*|Duração de um passo da operação por padrão (60 segundos a 1 semana).&lt;br&gt;Por exemplo, uma duração de passo de uma hora significa que, se uma operação for realizada, uma hora se passará antes do próximo passo.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 60s, 1m, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.|
+|*Operações*|As operações da ação (se houver) são exibidas, com os seguintes detalhes:&lt;br&gt;**Passos** - passo(s) de escalonamento ao qual a operação está atribuída.&lt;br&gt;**Detalhes** - tipo de operação e seu destinatário/alvo.&lt;br&gt;A lista de operações também exibe o tipo de mídia (e-mail, SMS ou script) usado, bem como o nome e sobrenome (entre parênteses após o nome de usuário) de um destinatário da notificação.&lt;br&gt;**Iniciar em** - quanto tempo após um evento a operação é realizada.&lt;br&gt;**Duração (seg)** - a duração do passo é exibida. *Padrão* é exibido se o passo usar a duração padrão, e um tempo é exibido se uma duração personalizada for usada.&lt;br&gt;**Ação** - links para editar e remover uma operação são exibidos.|
+|*Operações de recuperação*|As operações da ação (se houver) são exibidas, com os seguintes detalhes:&lt;br&gt;**Detalhes** - tipo de operação e seu destinatário/alvo.&lt;br&gt;A lista de operações também exibe o tipo de mídia (e-mail, SMS ou script) usado, bem como o nome e sobrenome (entre parênteses após o nome de usuário) de um destinatário da notificação.&lt;br&gt;**Ação** - links para editar e remover uma operação são exibidos.|
+|*Operações de atualização*|As operações da ação (se houver) são exibidas, com os seguintes detalhes:&lt;br&gt;**Detalhes** - tipo de operação e seu destinatário/alvo.&lt;br&gt;A lista de operações também exibe o tipo de mídia (e-mail, SMS ou script) usado, bem como o nome e sobrenome (entre parênteses após o nome de usuário) de um destinatário da notificação.&lt;br&gt;**Ação** - links para editar e remover uma operação são exibidos.|
+|*Pausar operações para problemas sintomáticos*|Marque esta caixa de seleção para pausar as operações (após a primeira operação) para problemas sintomáticos.&lt;br&gt;Observe que esta configuração afeta apenas escalonamentos de problemas; operações de recuperação e atualização não serão afetadas.&lt;br&gt;Esta opção está disponível apenas para *Ações de trigger*.|
+|*Pausar operações para problemas suprimidos*|Marque esta caixa de seleção para atrasar o início das operações durante o período de manutenção. Quando as operações forem iniciadas, após a manutenção, todas as operações serão realizadas, incluindo aquelas para os eventos ocorridos durante a manutenção.&lt;br&gt;Observe que esta configuração afeta apenas escalonamentos de problemas; operações de recuperação e atualização não serão afetadas.&lt;br&gt;Se você desmarcar esta caixa de seleção, as operações serão executadas sem atraso, mesmo durante um período de manutenção.&lt;br&gt;Esta opção não está disponível para *Ações de serviço*.|
+|*Notificar sobre escalonamentos cancelados*|Desmarque esta caixa de seleção para desabilitar notificações sobre escalonamentos cancelados (quando host, item, trigger ou ação for desabilitado).|
+
+Todos os campos obrigatórios são marcados com um asterisco vermelho.
+
+Para configurar os detalhes de uma nova operação, clique em
+![](../../../../../assets/en/manual/config/add_link.png) no bloco
+*Operações*. Para editar uma operação existente, clique em
+![](../../../../../assets/en/manual/config/edit_link.png) ao lado da operação.
+Uma janela pop-up será aberta onde você poderá editar os detalhes do passo da operação.</target>
+      </trans-unit>
+      <trans-unit id="4a37f720" xml:space="preserve">
+        <source>#### Operation details
+
+![](../../../../../assets/en/manual/config/operation_details.png){width="600"}
+
+|Parameter|&lt;|&lt;|Description|
+|-|-|----------|--------------------------------------|
+|*Operation*|&lt;|&lt;|Select the operation:&lt;br&gt;**Send message** - send message to user.&lt;br&gt;**&lt;remote command name&gt;** - execute a remote command. Commands are available for execution if previously defined in [global scripts](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) with *Action operation* selected as its scope.&lt;br&gt;More operations are available for discovery and autoregistration based events (see above).|
+|*Steps*|&lt;|&lt;|Select the step(s) to assign the operation to in an [escalation](escalations) schedule:&lt;br&gt;**From** - execute starting with this step.&lt;br&gt;**To** - execute until this step (0=infinity, execution will not be limited).|
+|*Step duration*|&lt;|&lt;|Custom duration for these steps (0=use default step duration).&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 60s, 1m, 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;Several operations can be assigned to the same step. If these operations have different step duration defined, the shortest one is taken into account and applied to the step.|
+|Operation type: [send message](/manual/config/notifications/action/operation/message)|&lt;|&lt;|&lt;|
+| |*Send to user groups*|&lt;|Select user groups to send the message to.&lt;br&gt;The user group must have at least "read" [permissions](/manual/config/users_and_usergroups/permissions) to the host in order to be notified.|
+|^|*Send to users*|&lt;|Select users to send the message to.&lt;br&gt;The user must have at least "read" [permissions](/manual/config/users_and_usergroups/permissions) to the host in order to be notified.|
+|^|*Send to media type*|&lt;|Send message to all available (configured and enabled) media types or a specific one only.&lt;br&gt;Since Zabbix 7.0.7, this parameter has been renamed from *Send only to* to *Send to media type*.|
+|^|*Custom message*|&lt;|If selected, the custom message can be configured.&lt;br&gt;For notifications about internal events via [webhooks](/manual/config/notifications/media/webhook), custom message is mandatory.|
+|^| |*Subject*|Subject of the custom message. The subject may contain macros. It is limited to 255 characters.|
+|^|^|*Message*|The custom message. The message may contain macros. It is limited to certain amount of characters depending on the type of database (see [Sending message](/manual/config/notifications/action/operation/message) for more information).|
+|Operation type: [remote command](/manual/config/notifications/action/operation/remote_command)|&lt;|&lt;|&lt;|
+| |*Target list*|&lt;|Select targets to execute the command on:&lt;br&gt;**Current host** - command is executed on the host of the trigger that caused the problem event. This option will not work if there are multiple hosts in the trigger.&lt;br&gt;**Host** - select host(s) to execute the command on.&lt;br&gt;**Host group** - select host group(s) to execute the command on. Specifying a parent host group implicitly selects all nested host groups. Thus the remote command will also be executed on hosts from nested groups.&lt;br&gt;A command on a host is executed only once, even if the host matches more than once (e.g. from several host groups; individually and from a host group).&lt;br&gt;The target list is meaningless if a custom script is executed on Zabbix server. Selecting more targets in this case only results in the script being executed on the server more times.&lt;br&gt;Note that for global scripts, the target selection also depends on the *Host group* setting in global script [configuration](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script).&lt;br&gt;*Target list* option is not available for *Service actions* because in this case remote commands are always executed on Zabbix server.|
+|*Conditions*|&lt;|&lt;|Condition for performing the operation:&lt;br&gt;**Event is not acknowledged** - only when the event is unacknowledged.&lt;br&gt;**Event is acknowledged** - only when the event is acknowledged.&lt;br&gt;*Conditions* option is only available for *Trigger actions*.|
+
+When done, click *Add* to add the operation to the list of *Operations*.</source>
+        <target>#### Detalhes da operação
+
+![](../../../../../assets/en/manual/config/operation_details.png){width="600"}
+
+|Parâmetro|&lt;|&lt;|Descrição|
+|-|-|----------|--------------------------------------|
+|*Operação*|&lt;|&lt;|Selecione a operação:&lt;br&gt;**Enviar mensagem** - enviar mensagem para o usuário.&lt;br&gt;**&lt;nome do comando remoto&gt;** - executar um comando remoto. Os comandos estão disponíveis para execução se previamente definidos em [scripts globais](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) com *Operação de ação* selecionada como seu escopo.&lt;br&gt;Mais operações estão disponíveis para eventos baseados em descoberta e auto-registro (veja acima).|
+|*Etapas*|&lt;|&lt;|Selecione a(s) etapa(s) para atribuir a operação em uma programação de [escalação](escalations):&lt;br&gt;**De** - executar a partir desta etapa.&lt;br&gt;**Até** - executar até esta etapa (0=infinito, a execução não será limitada).|
+|*Duração da etapa*|&lt;|&lt;|Duração personalizada para estas etapas (0=usar a duração padrão da etapa).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 60s, 1m, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.&lt;br&gt;Várias operações podem ser atribuídas à mesma etapa. Se essas operações tiverem diferentes durações de etapa definidas, a menor será considerada e aplicada à etapa.|
+|Tipo de operação: [enviar mensagem](/manual/config/notifications/action/operation/message)|&lt;|&lt;|&lt;|
+| |*Enviar para grupos de usuários*|&lt;|Selecione os grupos de usuários para enviar a mensagem.&lt;br&gt;O grupo de usuários deve ter pelo menos permissão de "leitura" [permissões](/manual/config/users_and_usergroups/permissions) ao host para ser notificado.|
+|^|*Enviar para usuários*|&lt;|Selecione os usuários para enviar a mensagem.&lt;br&gt;O usuário deve ter pelo menos permissão de "leitura" [permissões](/manual/config/users_and_usergroups/permissions) ao host para ser notificado.|
+|^|*Enviar para tipo de mídia*|&lt;|Enviar mensagem para todos os tipos de mídia disponíveis (configurados e habilitados) ou apenas para um específico.&lt;br&gt;Desde o Zabbix 7.0.7, este parâmetro foi renomeado de *Enviar apenas para* para *Enviar para tipo de mídia*.|
+|^|*Mensagem personalizada*|&lt;|Se selecionado, a mensagem personalizada pode ser configurada.&lt;br&gt;Para notificações sobre eventos internos via [webhooks](/manual/config/notifications/media/webhook), a mensagem personalizada é obrigatória.|
+|^| |*Assunto*|Assunto da mensagem personalizada. O assunto pode conter macros. É limitado a 255 caracteres.|
+|^|^|*Mensagem*|A mensagem personalizada. A mensagem pode conter macros. É limitada a uma certa quantidade de caracteres dependendo do tipo de banco de dados (veja [Enviando mensagem](/manual/config/notifications/action/operation/message) para mais informações).|
+|Tipo de operação: [comando remoto](/manual/config/notifications/action/operation/remote_command)|&lt;|&lt;|&lt;|
+| |*Lista de destinos*|&lt;|Selecione os destinos para executar o comando:&lt;br&gt;**Host atual** - o comando é executado no host do trigger que causou o evento de problema. Esta opção não funcionará se houver vários hosts no trigger.&lt;br&gt;**Host** - selecione o(s) host(s) para executar o comando.&lt;br&gt;**Grupo de hosts** - selecione o(s) grupo(s) de hosts para executar o comando. Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados. Assim, o comando remoto também será executado em hosts de grupos aninhados.&lt;br&gt;Um comando em um host é executado apenas uma vez, mesmo que o host corresponda mais de uma vez (por exemplo, de vários grupos de hosts; individualmente e de um grupo de hosts).&lt;br&gt;A lista de destinos é irrelevante se um script personalizado for executado no Zabbix server. Selecionar mais destinos neste caso apenas resulta na execução do script no server mais vezes.&lt;br&gt;Observe que, para scripts globais, a seleção de destino também depende da configuração *Grupo de hosts* no [script global](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script).&lt;br&gt;A opção *Lista de destinos* não está disponível para *Ações de serviço* porque, neste caso, comandos remotos são sempre executados no Zabbix server.|
+|*Condições*|&lt;|&lt;|Condição para realizar a operação:&lt;br&gt;**Evento não reconhecido** - apenas quando o evento não for reconhecido.&lt;br&gt;**Evento reconhecido** - apenas quando o evento for reconhecido.&lt;br&gt;A opção *Condições* está disponível apenas para *Ações de trigger*.|
+
+Quando terminar, clique em *Adicionar* para adicionar a operação à lista de *Operações*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

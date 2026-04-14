@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/items/sensor.md">
+    <body>
+      <trans-unit id="b33b8329" xml:space="preserve">
+        <source># 6 Sensor</source>
+        <target># 6 Sensor</target>
+      </trans-unit>
+      <trans-unit id="eaab320d" xml:space="preserve">
+        <source>#### Overview
+
+Each sensor chip gets its own directory in the sysfs `/sys/devices` tree.
+To find all sensor chips, it is easier to follow the device symlinks from `/sys/class/hwmon/hwmon*`, where `*` is a real number (0,1,2,...).
+
+The sensor readings are located either in `/sys/class/hwmon/hwmon*/` directory for virtual devices, or in `/sys/class/hwmon/hwmon*/device` directory for non-virtual devices.
+A file, named `name`, located inside `hwmon*` or `hwmon*/device` directories contains the name of the chip, which corresponds to the name of the kernel driver used by the sensor chip.
+
+There is only one sensor reading value per file.
+The common scheme for naming the files that contain sensor readings inside any of the directories mentioned above is: `&lt;type&gt;&lt;number&gt;_&lt;item&gt;`, where
+
+-   **type** - for sensor chips is "in" (voltage), "temp" (temperature), "fan" (fan), etc.
+-   **item** - "input" (measured value), "max" (high threshold), "min" (low threshold), etc.
+-   **number** - always used for elements that can be present more than once (usually starts from 1, except for voltages which start from 0).
+If files do not refer to a specific element they have a simple name with no number.
+
+The information regarding sensors available on the host can be acquired using **sensors-detect** and **sensors** tools ([lm-sensors package](https://docs.kernel.org/hwmon/sysfs-interface.html)).
+**Sensors-detect** helps to determine which modules are necessary for available sensors.
+When modules are loaded the **sensors** program can be used to show the readings of all sensor chips.
+The labeling of sensor readings, used by this program, can be different from the common naming scheme (`&lt;type&gt;&lt;number&gt;_&lt;item&gt;` ):
+
+-   if there is a file called `&lt;type&gt;&lt;number&gt;_label`, then the label inside this file will be used instead of `&lt;type&gt;&lt;number&gt;&lt;item&gt;` name;
+-   if there is no `&lt;type&gt;&lt;number&gt;_label` file, then the program searches inside the `/etc/sensors.conf` (could be also `/etc/sensors3.conf`, or different) for the name substitution.
+
+This labeling allows user to determine what kind of hardware is used.
+If there is neither `&lt;type&gt;&lt;number&gt;_label` file nor label inside the configuration file the type of hardware can be determined by the name attribute (`hwmon*/device/name`).
+The actual names of sensors, which `zabbix_agent` accepts, can be obtained by running **sensors** program with `-u` parameter (`sensors -u`).
+
+In the **sensors** program the available sensors are separated by the bus type (ISA adapter, PCI adapter, SPI adapter, Virtual device, ACPI interface, HID adapter).</source>
+        <target>#### Visão geral
+
+Cada chip de sensor recebe seu próprio diretório na árvore sysfs `/sys/devices`.
+Para encontrar todos os chips de sensores, é mais fácil seguir os links simbólicos de dispositivos a partir de `/sys/class/hwmon/hwmon*`, onde `*` é um número real (0,1,2,...).
+
+As leituras dos sensores estão localizadas no diretório `/sys/class/hwmon/hwmon*/` para dispositivos virtuais, ou no diretório `/sys/class/hwmon/hwmon*/device` para dispositivos não virtuais.
+Um arquivo chamado `name`, localizado dentro dos diretórios `hwmon*` ou `hwmon*/device`, contém o nome do chip, que corresponde ao nome do driver do kernel usado pelo chip do sensor.
+
+Há apenas um valor de leitura de sensor por arquivo.
+O esquema comum para nomear os arquivos que contêm leituras de sensores dentro de qualquer um dos diretórios mencionados acima é: `&lt;type&gt;&lt;number&gt;_&lt;item&gt;`, onde
+
+-   **type** - para chips de sensores é "in" (voltagem), "temp" (temperatura), "fan" (ventilador), etc.
+-   **item** - "input" (valor medido), "max" (limite superior), "min" (limite inferior), etc.
+-   **number** - sempre usado para elementos que podem estar presentes mais de uma vez (geralmente começa em 1, exceto para voltagens que começam em 0).
+Se os arquivos não se referem a um elemento específico, eles têm um nome simples sem número.
+
+As informações sobre sensores disponíveis no host podem ser adquiridas usando as ferramentas **sensors-detect** e **sensors** ([pacote lm-sensors](https://docs.kernel.org/hwmon/sysfs-interface.html)).
+**Sensors-detect** ajuda a determinar quais módulos são necessários para os sensores disponíveis.
+Quando os módulos são carregados, o programa **sensors** pode ser usado para mostrar as leituras de todos os chips de sensores.
+A rotulagem das leituras dos sensores, usada por este programa, pode ser diferente do esquema de nomenclatura comum (`&lt;type&gt;&lt;number&gt;_&lt;item&gt;`):
+
+-   se houver um arquivo chamado `&lt;type&gt;&lt;number&gt;_label`, então o rótulo dentro deste arquivo será usado em vez do nome `&lt;type&gt;&lt;number&gt;&lt;item&gt;`;
+-   se não houver arquivo `&lt;type&gt;&lt;number&gt;_label`, então o programa procura dentro do `/etc/sensors.conf` (pode ser também `/etc/sensors3.conf`, ou diferente) pela substituição do nome.
+
+Essa rotulagem permite ao usuário determinar que tipo de hardware está sendo usado.
+Se não houver arquivo `&lt;type&gt;&lt;number&gt;_label` nem rótulo dentro do arquivo de configuração, o tipo de hardware pode ser determinado pelo atributo name (`hwmon*/device/name`).
+Os nomes reais dos sensores, que o `zabbix_agent` aceita, podem ser obtidos executando o programa **sensors** com o parâmetro `-u` (`sensors -u`).
+
+No programa **sensors**, os sensores disponíveis são separados pelo tipo de barramento (adaptador ISA, adaptador PCI, adaptador SPI, dispositivo virtual, interface ACPI, adaptador HID).</target>
+      </trans-unit>
+      <trans-unit id="0cb28aa9" xml:space="preserve">
+        <source>#### Obtaining sensor identifiers
+
+Sensor labels, as printed by the `sensors` command, cannot always be used directly because labeling varies between chip vendors.
+For example, `sensors` output might contain the following lines:
+
+```bash
+sensors
+in0:         +2.24 V  (min =  +0.00 V, max =  +3.32 V)   
+Vcore:       +1.15 V  (min =  +0.00 V, max =  +2.99 V)   
++3.3V:       +3.30 V  (min =  +2.97 V, max =  +3.63 V)   
++12V:       +13.00 V  (min =  +0.00 V, max = +15.94 V)
+M/B Temp:    +30.0°C  (low  = -127.0°C, high = +127.0°C)
+```
+
+Out of these, only one display name corresponds directly to an internal identifier:
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,in0]
+2.240000
+```
+
+Attempting to use other display labels (like `Vcore` or `+12V`) will not work:
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,Vcore]
+ZBX_NOTSUPPORTED
+```
+
+To find the internal sensor identifier that Zabbix accepts, run `sensors -u`.
+In the output, the following may be observed:
+
+```bash
+sensors -u
+...
+Vcore:
+  in1_input: 1.15
+  in1_min: 0.00
+  in1_max: 2.99
+  in1_alarm: 0.00
+...
++12V:
+  in4_input: 13.00
+  in4_min: 0.00
+  in4_max: 15.94
+  in4_alarm: 0.00
+...
+```
+
+So the `Vcore` label corresponds to identifier `in1`, and `+12V` corresponds to `in4`.
+According to the kernel hwmon sysfs [specification](https://docs.kernel.org/hwmon/sysfs-interface.html), these are voltages on chip pins and generally speaking may need scaling.
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,in1]
+1.301000
+```
+
+Not only voltage (`in`), but also current (`curr`), temperature (`temp`) and fan speed (`fan`) readings can be retrieved by Zabbix.</source>
+        <target>#### Obtendo identificadores de sensores
+
+Os rótulos dos sensores, conforme impressos pelo comando `sensors`, nem sempre podem ser usados diretamente porque a rotulagem varia entre os fornecedores de chips.
+Por exemplo, a saída do `sensors` pode conter as seguintes linhas:
+
+```bash
+sensors
+in0:         +2.24 V  (min =  +0.00 V, max =  +3.32 V)   
+Vcore:       +1.15 V  (min =  +0.00 V, max =  +2.99 V)   
++3.3V:       +3.30 V  (min =  +2.97 V, max =  +3.63 V)   
++12V:       +13.00 V  (min =  +0.00 V, max = +15.94 V)
+M/B Temp:    +30.0°C  (low  = -127.0°C, high = +127.0°C)
+```
+
+Desses, apenas um nome de exibição corresponde diretamente a um identificador interno:
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,in0]
+2.240000
+```
+
+Tentar usar outros rótulos de exibição (como `Vcore` ou `+12V`) não funcionará:
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,Vcore]
+ZBX_NOTSUPPORTED
+```
+
+Para encontrar o identificador interno do sensor que o Zabbix aceita, execute `sensors -u`.
+Na saída, o seguinte pode ser observado:
+
+```bash
+sensors -u
+...
+Vcore:
+  in1_input: 1.15
+  in1_min: 0.00
+  in1_max: 2.99
+  in1_alarm: 0.00
+...
++12V:
+  in4_input: 13.00
+  in4_min: 0.00
+  in4_max: 15.94
+  in4_alarm: 0.00
+...
+```
+
+Assim, o rótulo `Vcore` corresponde ao identificador `in1` e `+12V` corresponde a `in4`.
+De acordo com a [especificação](https://docs.kernel.org/hwmon/sysfs-interface.html) do kernel hwmon sysfs, essas são tensões nos pinos do chip e, de modo geral, podem precisar de escala.
+
+```bash
+zabbix_get -s 127.0.0.1 -k sensor[lm85-i2c-0-2e,in1]
+1.301000
+```
+
+Não apenas leituras de tensão (`in`), mas também de corrente (`curr`), temperatura (`temp`) e velocidade do ventilador (`fan`) podem ser recuperadas pelo Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="8c111a00" xml:space="preserve">
+        <source>#### Compatibility</source>
+        <target>#### Compatibilidade</target>
+      </trans-unit>
+      <trans-unit id="61bf6279" xml:space="preserve">
+        <source>##### Legacy distributions
+
+Sensor readings are obtained from `/proc/sys/dev/sensors` directory:
+
+-   **device** - device name (if &lt;mode&gt; is used, it is a regular expression)
+-   **sensor** - sensor name (if &lt;mode&gt; is used, it is a regular expression)
+-   **mode** - possible values: `avg`, `max`, `min` (if this parameter is omitted, device and sensor are treated verbatim)
+
+Example key: `sensor[w83781d-i2c-0-2d,temp1]`.</source>
+        <target>##### Distribuições legadas
+
+As leituras dos sensores são obtidas do diretório `/proc/sys/dev/sensors`:
+
+-   **device** - nome do dispositivo (se &lt;mode&gt; for usado, é uma expressão regular)
+-   **sensor** - nome do sensor (se &lt;mode&gt; for usado, é uma expressão regular)
+-   **mode** - valores possíveis: `avg`, `max`, `min` (se este parâmetro for omitido, device e sensor são tratados literalmente)
+
+Exemplo de chave: `sensor[w83781d-i2c-0-2d,temp1]`.</target>
+      </trans-unit>
+      <trans-unit id="2e1edda6" xml:space="preserve">
+        <source>##### Current distributions
+
+Sensor readings are obtained from `/sys/class/hwmon` directory:
+
+-   **device** - device name (non-regular expression).
+The device name could be the actual name of the device (e.g `0000:00:18.3`) or the name acquired using sensors program (e.g. `k8temp-pci-00c3`).
+It is up to the user to choose which name to use.
+-   **sensor** - sensor name (non-regular expression).
+-   **mode** - possible values: `avg`, `max`, `min` (if this parameter is omitted, device and sensor are treated verbatim).
+
+Example keys:
+
+`sensor[k8temp-pci-00c3,temp,max]` or `sensor[0000:00:18.3,temp1]`.
+
+`sensor[smsc47b397-isa-0880,in,avg]` or `sensor[smsc47b397.2176,in1]`.</source>
+        <target>##### Distribuições atuais
+
+As leituras dos sensores são obtidas do diretório `/sys/class/hwmon`:
+
+-   **device** - nome do dispositivo (não é uma expressão regular).
+O nome do dispositivo pode ser o nome real do dispositivo (por exemplo, `0000:00:18.3`) ou o nome adquirido usando o programa sensors (por exemplo, `k8temp-pci-00c3`).
+Cabe ao usuário escolher qual nome usar.
+-   **sensor** - nome do sensor (não é uma expressão regular).
+-   **mode** - valores possíveis: `avg`, `max`, `min` (se este parâmetro for omitido, o dispositivo e o sensor são tratados literalmente).
+
+Exemplos de chaves:
+
+`sensor[k8temp-pci-00c3,temp,max]` ou `sensor[0000:00:18.3,temp1]`.
+
+`sensor[smsc47b397-isa-0880,in,avg]` ou `sensor[smsc47b397.2176,in1]`.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

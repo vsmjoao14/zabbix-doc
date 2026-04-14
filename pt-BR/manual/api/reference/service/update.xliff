@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/service/update.md">
+    <body>
+      <trans-unit id="cd4a930c" xml:space="preserve">
+        <source># service.update</source>
+        <target># service.update</target>
+      </trans-unit>
+      <trans-unit id="79afe9b7" xml:space="preserve">
+        <source>### Description
+
+`object service.update(object/array services)`
+
+This method allows to update existing services.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object service.update(object/array services)`
+
+Este método permite atualizar serviços existentes.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para obter mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="5fb5ebb3" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` service properties to be updated.
+
+The `serviceid` property must be defined for each service, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+Additionally to the [standard service properties](object#service), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)| Description|
+|--|--|------|
+|children|array|Child [services](/manual/api/reference/service/object#service) to replace the current child services.&lt;br&gt;&lt;br&gt;The child services must have only the `serviceid` property defined.|
+|parents|array|Parent [services](/manual/api/reference/service/object#service) to replace the current parent services.&lt;br&gt;&lt;br&gt;The parent services must have only the `serviceid` property defined.|
+|tags|array|[Service tags](/manual/api/reference/service/object#service-tag) to replace the current service tags.|
+|problem\_tags|array|[Problem tags](/manual/api/reference/service/object#problem-tag) to replace the current problem tags.|
+|status\_rules|array|[Status rules](/manual/api/reference/service/object#status-rule) to replace the current status rules.|</source>
+        <target>### Parâmetros
+
+`(object/array)` propriedades do serviço a serem atualizadas.
+
+A propriedade `serviceid` deve ser definida para cada serviço, todas as outras
+propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas
+as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do serviço](object#service), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|children|array|[Serviços](/manual/api/reference/service/object#service) filhos para substituir os serviços filhos atuais.&lt;br&gt;&lt;br&gt;Os serviços filhos devem ter apenas a propriedade `serviceid` definida.|
+|parents|array|[Serviços](/manual/api/reference/service/object#service) pais para substituir os serviços pais atuais.&lt;br&gt;&lt;br&gt;Os serviços pais devem ter apenas a propriedade `serviceid` definida.|
+|tags|array|[Tags de serviço](/manual/api/reference/service/object#service-tag) para substituir as tags de serviço atuais.|
+|problem\_tags|array|[Tags de problema](/manual/api/reference/service/object#problem-tag) para substituir as tags de problema atuais.|
+|status\_rules|array|[Regras de status](/manual/api/reference/service/object#status-rule) para substituir as regras de status atuais.|</target>
+      </trans-unit>
+      <trans-unit id="9465ee4d" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated services
+under the `serviceids` property.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs dos serviços atualizados na propriedade `serviceids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b9918036" xml:space="preserve">
+        <source>#### Setting the parent for a service
+
+Make service with ID "3" to be the parent for service with ID "5".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.update",
+    "params": {
+        "serviceid": "5",
+        "parents": [
+            {
+                "serviceid": "3"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Definindo o pai para um serviço
+
+Torne o serviço com ID "3" o pai do serviço com ID "5".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.update",
+    "params": {
+        "serviceid": "5",
+        "parents": [
+            {
+                "serviceid": "3"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="263b1baa" xml:space="preserve">
+        <source>#### Adding a scheduled downtime
+
+Add a downtime for service with ID "4" scheduled weekly from Monday
+22:00 till Tuesday 10:00.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.update",
+    "params": {
+        "serviceid": "4",
+        "times": [
+            {
+                "type": "1",
+                "ts_from": "165600",
+                "ts_to": "201600"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "4"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Adicionando um downtime agendado
+
+Adicione um downtime para o serviço com ID "4" agendado semanalmente de segunda-feira
+22:00 até terça-feira 10:00.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.update",
+    "params": {
+        "serviceid": "4",
+        "times": [
+            {
+                "type": "1",
+                "ts_from": "165600",
+                "ts_to": "201600"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "4"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fd1b6894" xml:space="preserve">
+        <source>### Source
+
+CService::update() in *ui/include/classes/api/services/CService.php*.</source>
+        <target>### Fonte
+
+CService::update() in *ui/include/classes/api/services/CService.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

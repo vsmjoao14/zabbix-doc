@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/iconmap/create.md">
+    <body>
+      <trans-unit id="94ac227e" xml:space="preserve">
+        <source># iconmap.create</source>
+        <target># iconmap.create</target>
+      </trans-unit>
+      <trans-unit id="ac3800fa" xml:space="preserve">
+        <source>### Description
+
+`object iconmap.create(object/array iconMaps)`
+
+This method allows to create new icon maps.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object iconmap.create(object/array iconMaps)`
+
+Este método permite criar novos mapas de ícones.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja
+[Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ca8671b9" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Icon maps to create.
+
+Additionally to the [standard icon map properties](object#icon-map), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mappings|array|[Icon mappings](/manual/api/reference/iconmap/object#icon-mapping) to be created for the icon map.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object/array)` Mapas de ícones a serem criados.
+
+Além das [propriedades padrão do mapa de ícones](object#icon-map), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|mappings|array|[Mapeamentos de ícones](/manual/api/reference/iconmap/object#icon-mapping) a serem criados para o mapa de ícones.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="9dbb2dc6" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created icon maps
+under the `iconmapids` property. The order of the returned IDs matches
+the order of the passed icon maps.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos mapas de ícones criados
+sob a propriedade `iconmapids`. A ordem dos IDs retornados corresponde
+a ordem dos mapas de ícones passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="39a9c07f" xml:space="preserve">
+        <source>#### Create an icon map
+
+Create an icon map to display hosts of different types.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.create",
+    "params": {
+        "name": "Type icons",
+        "default_iconid": "2",
+        "mappings": [
+            {
+                "inventory_link": 1,
+                "expression": "server",
+                "iconid": "3"
+            },
+            {
+                "inventory_link": 1,
+                "expression": "switch",
+                "iconid": "4"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "iconmapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar um mapa de ícones
+
+Crie um mapa de ícones para exibir hosts de diferentes tipos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "iconmap.create",
+    "params": {
+        "name": "Type icons",
+        "default_iconid": "2",
+        "mappings": [
+            {
+                "inventory_link": 1,
+                "expression": "server",
+                "iconid": "3"
+            },
+            {
+                "inventory_link": 1,
+                "expression": "switch",
+                "iconid": "4"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "iconmapids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8df05cf6" xml:space="preserve">
+        <source>### See also
+
+-   [Icon mapping](object#icon-mapping)</source>
+        <target>### Veja também
+
+-   [Mapeamento de ícones](object#icon-mapping)</target>
+      </trans-unit>
+      <trans-unit id="25aae98d" xml:space="preserve">
+        <source>### Source
+
+CIconMap::create() in *ui/include/classes/api/services/CIconMap.php*.</source>
+        <target>### Fonte
+
+CIconMap::create() em *ui/include/classes/api/services/CIconMap.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

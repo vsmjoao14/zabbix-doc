@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/network_discovery/rule.md">
+    <body>
+      <trans-unit id="bd6224b0" xml:space="preserve">
+        <source># 1 Configuring a network discovery rule</source>
+        <target># 1 Configurando uma regra de descoberta de rede</target>
+      </trans-unit>
+      <trans-unit id="466f5982" xml:space="preserve">
+        <source>#### Overview
+
+To configure a network discovery rule used by Zabbix to discover hosts
+and services:
+
+-   Go to *Data collection → Discovery*
+-   Click on *Create discovery rule* (or on the rule name to edit an existing one)
+-   Edit the discovery rule attributes</source>
+        <target>#### Visão geral
+
+Para configurar uma regra de descoberta de rede usada pelo Zabbix para descobrir hosts
+e serviços:
+
+-   Vá para *Coleta de dados → Descoberta*
+-   Clique em *Criar regra de descoberta* (ou no nome da regra para editar uma existente)
+-   Edite os atributos da regra de descoberta</target>
+      </trans-unit>
+      <trans-unit id="f020a6f3" xml:space="preserve">
+        <source>#### Rule attributes
+
+![](../../../../assets/en/manual/discovery/network_discovery/d_rule.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Unique name of the rule. For example, "Local network".|
+|*Discovery by*|Discovery is performed by:&lt;br&gt;**Server** - by Zabbix server&lt;br&gt;**Proxy** - by Zabbix proxy (selected in the proxy name field)|
+|*IP range*|The range of IP addresses for discovery. It may have the following formats:&lt;br&gt;Single IP: 192.168.1.33&lt;br&gt;Range of IP addresses: 192.168.1-10.1-255. The range is limited by the total number of covered addresses (less than 64K).&lt;br&gt;IP mask: 192.168.4.0/24&lt;br&gt;supported IP masks:&lt;br&gt;/16 - /30 for IPv4 addresses&lt;br&gt;/112 - /128 for IPv6 addresses&lt;br&gt;List: 192.168.1.1-255, 192.168.2.1-100, 192.168.2.200, 192.168.4.0/24&lt;br&gt;This field supports spaces, tabulation and multiple lines.|
+|*Update interval*|This parameter defines how often Zabbix will execute the rule.&lt;br&gt;The interval is measured after the execution of previous discovery instance ends so there is no overlap.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 30s, 1m, 2h, 1d.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;*Note* that if a user macro is used and its value is changed (e.g. 1w → 1h), the next check will be executed according to the previous value (far in the future with the example values).|
+|*Maximum concurrent checks per type*|Set the maximum number of discovery threads (workers) per service check for parallel processing of discovery checks:&lt;br&gt;**One** - one thread&lt;br&gt;**Unlimited** - unlimited number of threads (but no more than in the [StartDiscoverers](/manual/appendix/config/zabbix_server#startdiscoverers) parameter)&lt;br&gt;**Custom** - set a custom number of threads (0-999)&lt;br&gt;Note that all discovery rules with SNMPv3 asynchronous service checks are processed by one worker due to the peculiarities of libsnmp implementation, i.e. increasing the number of workers will not increase the discovery speed.|
+|*Checks*|Zabbix will use this list of checks for discovery. Click on ![](../../../../assets/en/manual/discovery/network_discovery/add_link.png) to configure a new check in a popup window.&lt;br&gt;Supported checks: SSH, LDAP, SMTP, FTP, HTTP, HTTPS, POP, NNTP, IMAP, TCP, Telnet, Zabbix agent, SNMPv1 agent, SNMPv2 agent, SNMPv3 agent, ICMP ping.&lt;br&gt;A protocol-based discovery uses the **net.tcp.service\[\]** functionality to test each host, except for SNMP which queries an SNMP OID. Zabbix agent is tested by querying an item in unencrypted mode. Please see [agent items](/manual/config/items/itemtypes/zabbix_agent) for more details.&lt;br&gt;The 'Ports' parameter may be one of following:&lt;br&gt;Single port: 22&lt;br&gt;Range of ports: 22-45&lt;br&gt;List: 22-45,55,60-70&lt;br&gt;Since Zabbix 7.0. all service checks are performed asynchronously, except for LDAP checks.&lt;br&gt;Since Zabbix 7.0 HTTP/HTTPs checking is done via libcurl. If Zabbix server/proxy is compiled without libcurl, then HTTP checks will work like in previous versions (i.e. as TCP checks), but HTTPS checks will not work.|
+|*Device uniqueness criteria*|Uniqueness criteria may be:&lt;br&gt;**IP address** - do not process multiple single-IP devices. If a device with the same IP already exists it will be considered already discovered and a new host will not be added.&lt;br&gt;**&lt;discovery check&gt;** - either Zabbix agent or SNMP agent check.&lt;br&gt;Note that uniqueness criteria used during discovery is not the same as host identification in the system when performing actions. Uniqueness criteria during discovery define whether two or more discovered devices are the same (or different), whereas only the IP address is the criterion for host identification in Zabbix (see [Host creation](/manual/discovery/network_discovery#host-creation)).|
+|*Host name*|Set the technical host name of a created host using:&lt;br&gt;**DNS name** - DNS name (default)&lt;br&gt;**IP address** - IP address&lt;br&gt;**&lt;discovery check&gt;** - received string value of the discovery check (e.g. Zabbix agent, SNMP agent check)&lt;br&gt;See also: [Host naming](/manual/discovery/network_discovery#host_naming).|
+|*Visible name*|Set the visible host name of a created host using:&lt;br&gt;**Host name** - technical host name (default)&lt;br&gt;**DNS name** - DNS name&lt;br&gt;**IP address** - IP address&lt;br&gt;**&lt;discovery check&gt;** - received string value of the discovery check (e.g. Zabbix agent, SNMP agent check)&lt;br&gt;See also: [Host naming](/manual/discovery/network_discovery#host_naming).|
+|*Enabled*|With the check-box marked the rule is active and will be executed by Zabbix server.&lt;br&gt;If unmarked, the rule is not active. It won't be executed.|</source>
+        <target>#### Atributos da regra
+
+![](../../../../assets/en/manual/discovery/network_discovery/d_rule.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome exclusivo da regra. Por exemplo, "Rede local".|
+|*Descoberta por*|A descoberta é realizada por:&lt;br&gt;**Servidor** - pelo Zabbix server&lt;br&gt;**Proxy** - pelo Zabbix proxy (selecionado no campo de nome do proxy)|
+|*Intervalo de IP*|O intervalo de endereços IP para descoberta. Pode ter os seguintes formatos:&lt;br&gt;IP único: 192.168.1.33&lt;br&gt;Intervalo de endereços IP: 192.168.1-10.1-255. O intervalo é limitado pelo número total de endereços cobertos (menos de 64K).&lt;br&gt;Máscara de IP: 192.168.4.0/24&lt;br&gt;máscaras de IP suportadas:&lt;br&gt;/16 - /30 para endereços IPv4&lt;br&gt;/112 - /128 para endereços IPv6&lt;br&gt;Lista: 192.168.1.1-255, 192.168.2.1-100, 192.168.2.200, 192.168.4.0/24&lt;br&gt;Este campo suporta espaços, tabulação e múltiplas linhas.|
+|*Intervalo de atualização*|Este parâmetro define com que frequência o Zabbix executará a regra.&lt;br&gt;O intervalo é medido após a execução da instância de descoberta anterior terminar, para que não haja sobreposição.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 30s, 1m, 2h, 1d.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.&lt;br&gt;*Observe* que se uma macro de usuário for usada e seu valor for alterado (por exemplo, 1w → 1h), a próxima verificação será executada de acordo com o valor anterior (muito no futuro com os valores de exemplo).|
+|*Máximo de verificações simultâneas por tipo*|Defina o número máximo de threads de descoberta (workers) por verificação de serviço para processamento paralelo das verificações de descoberta:&lt;br&gt;**Um** - um thread&lt;br&gt;**Ilimitado** - número ilimitado de threads (mas não mais do que no parâmetro [StartDiscoverers](/manual/appendix/config/zabbix_server#startdiscoverers))&lt;br&gt;**Personalizado** - defina um número personalizado de threads (0-999)&lt;br&gt;Observe que todas as regras de descoberta com verificações de serviço SNMPv3 assíncronas são processadas por um worker devido às peculiaridades da implementação do libsnmp, ou seja, aumentar o número de workers não aumentará a velocidade da descoberta.|
+|*Verificações*|O Zabbix usará esta lista de verificações para descoberta. Clique em ![](../../../../assets/en/manual/discovery/network_discovery/add_link.png) para configurar uma nova verificação em uma janela pop-up.&lt;br&gt;Verificações suportadas: SSH, LDAP, SMTP, FTP, HTTP, HTTPS, POP, NNTP, IMAP, TCP, Telnet, Zabbix agent, SNMPv1 agent, SNMPv2 agent, SNMPv3 agent, ICMP ping.&lt;br&gt;Uma descoberta baseada em protocolo usa a funcionalidade **net.tcp.service\[\]** para testar cada host, exceto para SNMP, que consulta um OID SNMP. O Zabbix agent é testado consultando um item em modo não criptografado. Consulte [itens de agent](/manual/config/items/itemtypes/zabbix_agent) para mais detalhes.&lt;br&gt;O parâmetro 'Portas' pode ser um dos seguintes:&lt;br&gt;Porta única: 22&lt;br&gt;Intervalo de portas: 22-45&lt;br&gt;Lista: 22-45,55,60-70&lt;br&gt;Desde o Zabbix 7.0, todas as verificações de serviço são realizadas de forma assíncrona, exceto as verificações LDAP.&lt;br&gt;Desde o Zabbix 7.0, a verificação HTTP/HTTPs é feita via libcurl. Se o Zabbix server/proxy for compilado sem libcurl, as verificações HTTP funcionarão como nas versões anteriores (ou seja, como verificações TCP), mas as verificações HTTPS não funcionarão.|
+|*Critérios de exclusividade do dispositivo*|Os critérios de exclusividade podem ser:&lt;br&gt;**Endereço IP** - não processe vários dispositivos de IP único. Se um dispositivo com o mesmo IP já existir, ele será considerado já descoberto e um novo host não será adicionado.&lt;br&gt;**&lt;verificação de descoberta&gt;** - verificação do Zabbix agent ou do SNMP agent.&lt;br&gt;Observe que os critérios de exclusividade usados durante a descoberta não são os mesmos que a identificação do host no sistema ao executar ações. Os critérios de exclusividade durante a descoberta definem se dois ou mais dispositivos descobertos são iguais (ou diferentes), enquanto apenas o endereço IP é o critério para identificação do host no Zabbix (consulte [Criação de host](/manual/discovery/network_discovery#host-creation)).|
+|*Nome do host*|Defina o nome técnico do host criado usando:&lt;br&gt;**Nome DNS** - nome DNS (padrão)&lt;br&gt;**Endereço IP** - endereço IP&lt;br&gt;**&lt;verificação de descoberta&gt;** - valor de string recebido da verificação de descoberta (por exemplo, Zabbix agent, verificação do SNMP agent)&lt;br&gt;Veja também: [Nomeação de host](/manual/discovery/network_discovery#host_naming).|
+|*Nome visível*|Defina o nome visível do host criado usando:&lt;br&gt;**Nome do host** - nome técnico do host (padrão)&lt;br&gt;**Nome DNS** - nome DNS&lt;br&gt;**Endereço IP** - endereço IP&lt;br&gt;**&lt;verificação de descoberta&gt;** - valor de string recebido da verificação de descoberta (por exemplo, Zabbix agent, verificação do SNMP agent)&lt;br&gt;Veja também: [Nomeação de host](/manual/discovery/network_discovery#host_naming).|
+|*Habilitado*|Com a caixa de seleção marcada, a regra está ativa e será executada pelo Zabbix server.&lt;br&gt;Se desmarcada, a regra não está ativa. Não será executada.|</target>
+      </trans-unit>
+      <trans-unit id="67a97e37" xml:space="preserve">
+        <source>##### Exceeding file descriptor limit
+
+In case of large number of concurrent checks, it is possible to exhaust the file descriptor limit for the [discovery manager](/manual/concepts/server#server-process-types-and-threads).
+
+The number of file descriptors required for detection equates to the number of discovery workers * 1000.
+By default, there are 5 [discovery workers](/manual/appendix/config/zabbix_server#startdiscoverers), while the soft limit of the system is approximately 1024.
+
+If this limit is approached, Zabbix will reduce the default number of concurrent checks per type for each worker and write a warning to the log file.
+But, if the user has set a higher value for *Maximum concurrent checks per type* than the value calculated by Zabbix, Zabbix will use the user-defined value for one worker.</source>
+        <target>##### Excedendo o limite de descritores de arquivos
+
+No caso de um grande número de verificações simultâneas, é possível esgotar o limite de descritores de arquivos para o [gerenciador de descoberta](/manual/concepts/server#server-process-types-and-threads).
+
+O número de descritores de arquivos necessários para a detecção equivale ao número de discovery workers * 1000.
+Por padrão, existem 5 [discovery workers](/manual/appendix/config/zabbix_server#startdiscoverers), enquanto o limite soft do sistema é de aproximadamente 1024.
+
+Se esse limite for atingido, o Zabbix reduzirá o número padrão de verificações simultâneas por tipo para cada worker e escreverá um aviso no arquivo de log.
+Mas, se o usuário definiu um valor maior para *Verificações simultâneas máximas por tipo* do que o valor calculado pelo Zabbix, o Zabbix usará o valor definido pelo usuário para um worker.</target>
+      </trans-unit>
+      <trans-unit id="cd84714a" xml:space="preserve">
+        <source>#### A real life scenario
+
+In this example, we would like to set up network discovery for the local
+network having an IP range of 192.168.1.1-192.168.1.254.
+
+In our scenario we want to:
+
+-   discover those hosts that have Zabbix agent running
+-   run discovery every 10 minutes
+-   add a host to monitoring if the host uptime is more than 1 hour
+-   remove hosts if the host downtime is more than 24 hours
+-   add Linux hosts to the "Linux servers" group
+-   add Windows hosts to the "Windows servers" group
+-   use the template *Linux* for Linux hosts
+-   use the template *Windows* for Windows hosts</source>
+        <target>#### Um cenário da vida real
+
+Neste exemplo, gostaríamos de configurar a descoberta de rede para o local
+rede com um intervalo de IP de 192.168.1.1-192.168.1.254.
+
+Em nosso cenário queremos:
+
+- descubra os hosts que possuem o agente Zabbix em execução
+- execute a descoberta a cada 10 minutos
+- adicionar um host ao monitoramento se o tempo de atividade do host for superior a 1 hora
+- remover hosts se o tempo de inatividade do host for superior a 24 horas
+- adicionar hosts Linux ao grupo "servidores Linux"
+- adicionar hosts Windows ao grupo "servidores Windows"
+- use o modelo *Linux* para hosts Linux
+- use o modelo *Windows* para hosts Windows</target>
+      </trans-unit>
+      <trans-unit id="78f4f491" xml:space="preserve">
+        <source>##### Step 1
+
+Defining a network discovery rule for our IP range.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discovery.png){width="600"}
+
+Zabbix will try to discover hosts in the IP range of
+192.168.1.1-192.168.1.254 by connecting to Zabbix agents and getting the
+value from the **system.uname** key. The value received from the agent
+can be used to name the hosts and also to apply different actions for
+different operating systems. For example, link Windows servers to the
+template *Windows*, Linux servers to the template *Linux*.
+
+The rule will be executed every 10 minutes.
+
+When this rule is added, Zabbix will automatically start the discovery
+and generation of the discovery-based events for further processing.</source>
+        <target>##### Passo 1
+
+Definindo uma regra de descoberta de rede para nosso intervalo de IPs.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discovery.png){width="600"}
+
+O Zabbix tentará descobrir hosts no intervalo de IPs
+192.168.1.1-192.168.1.254 conectando-se aos agents do Zabbix e obtendo o
+valor da chave **system.uname**. O valor recebido do agent
+pode ser usado para nomear os hosts e também para aplicar diferentes ações para
+diferentes sistemas operacionais. Por exemplo, vincular servidores Windows ao
+template *Windows*, servidores Linux ao template *Linux*.
+
+A regra será executada a cada 10 minutos.
+
+Quando esta regra for adicionada, o Zabbix iniciará automaticamente a descoberta
+e a geração de eventos baseados em descoberta para processamento posterior.</target>
+      </trans-unit>
+      <trans-unit id="b8e28285" xml:space="preserve">
+        <source>##### Step 2
+
+Defining a discovery [action](/manual/config/notifications/action) for
+adding the discovered Linux servers to the respective group/template.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action.png)
+
+The action will be activated if:
+
+-   the "Zabbix agent" service is "up"
+-   the value of system.uname (the Zabbix agent key we used in rule
+    definition) contains "Linux"
+-   Uptime is 1 hour (3600 seconds) or more
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_b.png)
+
+The action will execute the following operations:
+
+-   add the discovered host to the "Linux servers" group (and also add
+    host if it wasn't added previously)
+-   link host to the *Linux* template. Zabbix will automatically start
+    monitoring the host using items and triggers from the "Linux"
+    template.</source>
+        <target>##### Passo 2
+
+Definindo uma [ação](/manual/config/notifications/action) de descoberta para
+adicionando os servidores Linux descobertos ao respectivo grupo/modelo.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action.png)
+
+A ação será ativada se:
+
+- o serviço "agente Zabbix" está "ativo"
+- o valor de system.uname (a chave do agente Zabbix que usamos na regra
+    definição) contém "Linux"
+- O tempo de atividade é de 1 hora (3600 segundos) ou mais
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_b.png)
+
+A ação executará as seguintes operações:
+
+- adicione o host descoberto ao grupo "servidores Linux" (e também adicione
+    host se não foi adicionado anteriormente)
+- vincule o host ao modelo *Linux*. Zabbix irá iniciar automaticamente
+    monitorando o host usando itens e gatilhos do "Linux"
+    modelo.</target>
+      </trans-unit>
+      <trans-unit id="b1d8800e" xml:space="preserve">
+        <source>##### Step 3
+
+Defining a discovery action for adding the discovered Windows servers to
+the respective group/template.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_win.png)
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_win_b.png)</source>
+        <target>##### Etapa 3
+
+Definir uma ação de descoberta para adicionar os servidores Windows descobertos a
+o respectivo grupo/modelo.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_win.png)
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_win_b.png)</target>
+      </trans-unit>
+      <trans-unit id="79eefb1b" xml:space="preserve">
+        <source>##### Step 4
+
+Defining a discovery action for removing lost servers.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_remove.png)
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_remove_b.png)
+
+A server will be removed if "Zabbix agent" service is 'down' for more
+than 24 hours (86400 seconds).</source>
+        <target>##### Passo 4
+
+Definindo uma ação de descoberta para remover servidores perdidos.
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_remove.png)
+
+![](../../../../assets/en/manual/discovery/network_discovery/discov_action_remove_b.png)
+
+Um servidor será removido se o serviço "agente Zabbix" estiver 'inativo' por mais
+mais de 24 horas (86400 segundos).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

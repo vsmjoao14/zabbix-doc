@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/event/object.md">
+    <body>
+      <trans-unit id="bef38847" xml:space="preserve">
+        <source># Event object
+
+The following objects are directly related to the `event` API.</source>
+        <target># Objeto event
+
+Os seguintes objetos estão diretamente relacionados à API `event`.</target>
+      </trans-unit>
+      <trans-unit id="355941f0" xml:space="preserve">
+        <source>### Event
+
+::: noteclassic
+Events are created by the Zabbix server and cannot be
+modified via the API.
+:::
+
+The event object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|eventid|ID|ID of the event.|
+|source|integer|Type of the event.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - event created by a trigger;&lt;br&gt;1 - event created by a discovery rule;&lt;br&gt;2 - event created by active agent autoregistration;&lt;br&gt;3 - internal event;&lt;br&gt;4 - event created on service status update.|
+|object|integer|Type of object that is related to the event.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created by a trigger":&lt;br&gt;0 - trigger.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created by a discovery rule":&lt;br&gt;1 - discovered host;&lt;br&gt;2 - discovered service.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created by active agent autoregistration":&lt;br&gt;3 - auto-registered host.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "internal event":&lt;br&gt;0 - trigger;&lt;br&gt;4 - item;&lt;br&gt;5 - LLD rule.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created on service status update":&lt;br&gt;6 - service.|
+|objectid|ID|ID of the related object.|
+|acknowledged|integer|Whether the event has been acknowledged.|
+|clock|timestamp|Time when the event was created.|
+|ns|integer|Nanoseconds when the event was created.|
+|name|string|Resolved event name.|
+|value|integer|State of the related object.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created by a trigger" or "event created on service status update":&lt;br&gt;0 - OK;&lt;br&gt;1 - problem.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "event created by a discovery rule":&lt;br&gt;0 - host or service up;&lt;br&gt;1 - host or service down;&lt;br&gt;2 - host or service discovered;&lt;br&gt;3 - host or service lost.&lt;br&gt;&lt;br&gt;Possible values if `source` is set to "internal event":&lt;br&gt;0 - "normal" state;&lt;br&gt;1 - "unknown" or "not supported" state.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `source` is set to "event created by a trigger", "event created by a discovery rule", "internal event", or "event created on service status update"|
+|severity|integer|Event current severity.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not classified;&lt;br&gt;1 - information;&lt;br&gt;2 - warning;&lt;br&gt;3 - average;&lt;br&gt;4 - high;&lt;br&gt;5 - disaster.|
+|r\_eventid|ID|ID of the recovery event.|
+|c\_eventid|ID|ID of the event that was used to override (close) current event under global correlation rule. See `correlationid` to identify exact correlation rule.&lt;br&gt;This parameter is only defined when the event is closed by global correlation rule.|
+|cause_eventid|ID|ID of the cause event.|
+|correlationid|ID|ID of the correlation rule that generated closing of the problem.&lt;br&gt;This parameter is only defined when the event is closed by global correlation rule.|
+|userid|ID|ID of the user that closed the event (if the event was closed manually).|
+|suppressed|integer|Whether the event is suppressed.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - event is in normal state;&lt;br&gt;1 - event is suppressed.|
+|opdata|string|Operational data with expanded macros.|
+|urls|array|Active [media type URLs](/manual/api/reference/problem/object#media-type-url).|</source>
+        <target>### Evento
+
+::: noteclassic
+Os eventos são criados pelo Zabbix server e não podem ser
+modificados via API.
+:::
+
+O objeto evento possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|eventid|ID|ID do evento.|
+|source|integer|Tipo do evento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - evento criado por um trigger;&lt;br&gt;1 - evento criado por uma regra de descoberta;&lt;br&gt;2 - evento criado por autoregistro de agent ativo;&lt;br&gt;3 - evento interno;&lt;br&gt;4 - evento criado na atualização do status do serviço.|
+|object|integer|Tipo de objeto relacionado ao evento.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado por um trigger":&lt;br&gt;0 - trigger.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado por uma regra de descoberta":&lt;br&gt;1 - host descoberto;&lt;br&gt;2 - serviço descoberto.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado por autoregistro de agent ativo":&lt;br&gt;3 - host autoregistrado.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento interno":&lt;br&gt;0 - trigger;&lt;br&gt;4 - item;&lt;br&gt;5 - regra LLD.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado na atualização do status do serviço":&lt;br&gt;6 - serviço.|
+|objectid|ID|ID do objeto relacionado.|
+|acknowledged|integer|Se o evento foi reconhecido.|
+|clock|timestamp|Hora em que o evento foi criado.|
+|ns|integer|Nanosegundos em que o evento foi criado.|
+|name|string|Nome do evento resolvido.|
+|value|integer|Estado do objeto relacionado.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado por um trigger" ou "evento criado na atualização do status do serviço":&lt;br&gt;0 - OK;&lt;br&gt;1 - problema.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento criado por uma regra de descoberta":&lt;br&gt;0 - host ou serviço ativo;&lt;br&gt;1 - host ou serviço inativo;&lt;br&gt;2 - host ou serviço descoberto;&lt;br&gt;3 - host ou serviço perdido.&lt;br&gt;&lt;br&gt;Valores possíveis se `source` estiver definido como "evento interno":&lt;br&gt;0 - estado "normal";&lt;br&gt;1 - estado "desconhecido" ou "não suportado".&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `source` estiver definido como "evento criado por um trigger", "evento criado por uma regra de descoberta", "evento interno" ou "evento criado na atualização do status do serviço"|
+|severity|integer|Gravidade atual do evento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não classificado;&lt;br&gt;1 - informação;&lt;br&gt;2 - aviso;&lt;br&gt;3 - média;&lt;br&gt;4 - alta;&lt;br&gt;5 - desastre.|
+|r\_eventid|ID|ID do evento de recuperação.|
+|c\_eventid|ID|ID do evento que foi usado para sobrescrever (fechar) o evento atual sob a regra de correlação global. Veja `correlationid` para identificar a regra de correlação exata.&lt;br&gt;Este parâmetro só é definido quando o evento é fechado por regra de correlação global.|
+|cause_eventid|ID|ID do evento de causa.|
+|correlationid|ID|ID da regra de correlação que gerou o fechamento do problema.&lt;br&gt;Este parâmetro só é definido quando o evento é fechado por regra de correlação global.|
+|userid|ID|ID do usuário que fechou o evento (se o evento foi fechado manualmente).|
+|suppressed|integer|Se o evento está suprimido.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - evento está em estado normal;&lt;br&gt;1 - evento está suprimido.|
+|opdata|string|Dados operacionais com macros expandidas.|
+|urls|array|[URLs de tipo de mídia](/manual/api/reference/problem/object#media-type-url) ativas.|</target>
+      </trans-unit>
+      <trans-unit id="b89991b4" xml:space="preserve">
+        <source>### Event tag
+
+The event tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Event tag name.|
+|value|string|Event tag value.|</source>
+        <target>### Tag de evento
+
+O objeto de tag de evento possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag de evento.|
+|value|string|Valor da tag de evento.|</target>
+      </trans-unit>
+      <trans-unit id="52ff7df7" xml:space="preserve">
+        <source>### Media type URL
+
+The media type URL object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Media type defined URL name.|
+|url|string|Media type defined URL value.|
+
+Results will contain entries only for active media types with enabled event menu entry.
+Macro used in properties will be expanded, but if one of the properties contains an unexpanded macro, both properties will be excluded from results.
+For supported macros, see [*Supported macros*](/manual/appendix/macros/supported_by_location).</source>
+        <target>### URL do tipo de mídia
+
+O objeto de URL do tipo de mídia possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome da URL definida pelo tipo de mídia.|
+|url|string|Valor da URL definida pelo tipo de mídia.|
+
+Os resultados conterão entradas apenas para tipos de mídia ativos com entrada de menu de evento habilitada.
+Macros usadas nas propriedades serão expandidas, mas se uma das propriedades contiver uma macro não expandida, ambas as propriedades serão excluídas dos resultados.
+Para macros suportadas, consulte [*Macros suportadas*](/manual/appendix/macros/supported_by_location).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

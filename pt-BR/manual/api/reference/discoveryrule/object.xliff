@@ -1,0 +1,603 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/discoveryrule/object.md">
+    <body>
+      <trans-unit id="c5a9e121" xml:space="preserve">
+        <source># LLD rule object
+
+The following objects are directly related to the `discoveryrule` API.</source>
+        <target># Objeto de regra de LLD
+
+Os seguintes objetos estão diretamente relacionados à API `discoveryrule`.</target>
+      </trans-unit>
+      <trans-unit id="c17fa830" xml:space="preserve">
+        <source>### LLD rule
+
+The low-level discovery rule object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemid|ID|ID of the LLD rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|delay|string|Update interval of the LLD rule.&lt;br&gt;&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m, 2h, 1d) and, optionally, one or more [custom intervals](/manual/config/items/item/custom_intervals), all separated by semicolons. Custom intervals can be a mix of flexible and scheduling intervals.&lt;br&gt;&lt;br&gt;Accepts user macros. If used, the value must be a single macro. Multiple macros or macros mixed with text are not supported. Flexible intervals may be written as two macros separated by a forward slash (e.g., `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Example:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Zabbix agent" (0), "Simple check" (3), "Zabbix internal" (5), "External check" (10), "Database monitor" (11), "IPMI agent" (12), "SSH agent" (13), "TELNET agent" (14), "JMX agent" (16), "HTTP agent" (19), "SNMP agent" (20), "Script" (21), "Browser" (22), or if `type` is set to "Zabbix agent (active)" (7) and `key_` does not contain "mqtt.get"|
+|hostid|ID|ID of the host that the LLD rule belongs to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*&lt;br&gt;- *required* for create operations|
+|interfaceid|ID|ID of the LLD rule's host interface.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if LLD rule belongs to host and `type` is set to "Zabbix agent", "IPMI agent", "JMX agent", or "SNMP agent"&lt;br&gt;- *supported* if LLD rule belongs to host and `type` is set to "Simple check", "External check", "SSH agent", "TELNET agent", or "HTTP agent"|
+|key\_|string|LLD rule key.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|name|string|Name of the LLD rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|type|integer|Type of the LLD rule.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Zabbix agent;&lt;br&gt;2 - Zabbix trapper;&lt;br&gt;3 - Simple check;&lt;br&gt;5 - Zabbix internal;&lt;br&gt;7 - Zabbix agent (active);&lt;br&gt;10 - External check;&lt;br&gt;11 - Database monitor;&lt;br&gt;12 - IPMI agent;&lt;br&gt;13 - SSH agent;&lt;br&gt;14 - TELNET agent;&lt;br&gt;16 - JMX agent;&lt;br&gt;18 - Dependent item;&lt;br&gt;19 - HTTP agent;&lt;br&gt;20 - SNMP agent;&lt;br&gt;21 - Script;&lt;br&gt;22 - Browser.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|url|string|URL string.&lt;br&gt;Supports user macros, {HOST.IP}, {HOST.CONN}, {HOST.DNS}, {HOST.HOST}, {HOST.NAME}, {ITEM.ID}, {ITEM.KEY}.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|allow\_traps|integer|Allow to populate value similarly to the trapper item.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not allow to accept incoming data;&lt;br&gt;1 - Allow to accept incoming data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"|
+|authtype|integer|Authentication method.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "SSH agent":&lt;br&gt;0 - *(default)* password;&lt;br&gt;1 - public key.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "HTTP agent":&lt;br&gt;0 - *(default)* none;&lt;br&gt;1 - basic;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "SSH agent" or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|description|string|Description of the LLD rule.|
+|error|string|Error text if there are problems updating the LLD rule value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|follow\_redirects|integer|Follow response redirects while polling data.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not follow redirects;&lt;br&gt;1 - *(default)* Follow redirects.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|headers|array|Array of [headers](#http-header) that will be sent when performing an HTTP request.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|http\_proxy|string|HTTP(S) proxy connection string.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ipmi\_sensor|string|IPMI sensor.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "IPMI agent" and `key_` is not set to "ipmi.get"&lt;br&gt;- *supported* if `type` is set to "IPMI agent"&lt;br&gt;- *read-only* for inherited objects|
+|jmx\_endpoint|string|JMX agent custom connection string.&lt;br&gt;&lt;br&gt;Default: service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "JMX agent"|
+|lifetime|string|Time period after which items that are no longer discovered will be deleted. Accepts seconds, time unit with suffix, or a user macro.&lt;br&gt;&lt;br&gt;Default: `7d`.|
+|lifetime\_type|integer|Scenario to delete lost LLD resources.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Delete after lifetime threshold is reached;&lt;br&gt;1 - Do not delete;&lt;br&gt;2 - Delete immediately.|
+|enabled\_lifetime|string|Time period after which items that are no longer discovered will be disabled. Accepts seconds, time unit with suffix, or a user macro.&lt;br&gt;&lt;br&gt;Default: `0`.|
+|enabled\_lifetime\_type|integer|Scenario to disable lost LLD resources.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable after lifetime threshold is reached;&lt;br&gt;1 - Do not disable;&lt;br&gt;2 - *(default)* Disable immediately.|
+|master\_itemid|ID|ID of the master item.&lt;br&gt;Recursion up to 3 dependent items and maximum count of dependent items equal to 999 are allowed.&lt;br&gt;Discovery rule cannot be master item for another discovery rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Dependent item"&lt;br&gt;- *read-only* for inherited objects|
+|output\_format|integer|Should the response be converted to JSON.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Store raw;&lt;br&gt;1 - Convert to JSON.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|params|string|Additional parameters depending on the type of the LLD rule:&lt;br&gt;- executed script for SSH and Telnet LLD rules;&lt;br&gt;- SQL query for database monitor LLD rules;&lt;br&gt;- formula for calculated LLD rules;&lt;br&gt;- the script for script and browser LLD rules.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Database monitor", "SSH agent", "TELNET agent", "Script" or "Browser"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "Script" or "Browser")|
+|parameters|object/array|Additional parameters if `type` is set to "Script" or "Browser".&lt;br&gt;Array of objects with `name` and `value` properties, where `name` must be unique.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Script" or "Browser"&lt;br&gt;- *read-only* for inherited objects|
+|password|string|Password for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "JMX agent" and `username` is set&lt;br&gt;- *supported* if `type` is set to "Simple check", "Database monitor", "SSH agent", "TELNET agent", or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|post\_type|integer|Type of post data body stored in `posts` property.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Raw data;&lt;br&gt;2 - JSON data;&lt;br&gt;3 - XML data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|posts|string|HTTP(S) request body data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "HTTP agent" and `post_type` is set to "JSON data" or "XML data"&lt;br&gt;- *supported* if `type` is set to "HTTP agent" and `post_type` is set to "Raw data"&lt;br&gt;- *read-only* for inherited objects|
+|privatekey|string|Name of the private key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent" and `authtype` is set to "public key"|
+|publickey|string|Name of the public key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent" and `authtype` is set to "public key"|
+|query\_fields|array|Array of [query fields](#http-query-field) that will be sent when performing an HTTP request.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|request\_method|integer|Type of request method.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* GET;&lt;br&gt;1 - POST;&lt;br&gt;2 - PUT;&lt;br&gt;3 - HEAD.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|retrieve\_mode|integer|What part of response should be stored.&lt;br&gt;&lt;br&gt;Possible values if `request_method` is set to "GET", "POST", or "PUT":&lt;br&gt;0 - *(default)* Body;&lt;br&gt;1 - Headers;&lt;br&gt;2 - Both body and headers will be stored.&lt;br&gt;&lt;br&gt;Possible values if `request_method` is set to "HEAD":&lt;br&gt;1 - Headers.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|snmp\_oid|string|SNMP OID.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SNMP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_cert\_file|string|Public SSL Key file path.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_key\_file|string|Private SSL Key file path.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_key\_password|string|Password for SSL Key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|state|integer|State of the LLD rule.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* normal;&lt;br&gt;1 - not supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|status|integer|Status of the LLD rule.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled LLD rule;&lt;br&gt;1 - disabled LLD rule.|
+|status\_codes|string|Ranges of required HTTP status codes, separated by commas. Also supports user macros as part of comma separated list.&lt;br&gt;&lt;br&gt;Example: 200,200-{$M},{$M},200-400&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|templateid|ID|ID of the parent template LLD rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|timeout|string|Item data polling request timeout.&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m). Also accepts user macros.&lt;br&gt;&lt;br&gt;Possible values range: 1-600s.&lt;br&gt;&lt;br&gt;Default: "" - use proxy/global settings.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Zabbix agent" (0), "Simple check" (3) and `key_` does not start with "`vmware.`" and "`icmpping`", "Zabbix agent (active)" (7), "External check" (10), "Database monitor" (11), "SSH agent" (13), "TELNET agent" (14), "HTTP agent" (19), "SNMP agent" (20) and `snmp_oid` starts with "`walk[`" or "`get[`", "Script" (21), "Browser" (22)&lt;br&gt;- *read-only* for inherited objects|
+|trapper\_hosts|string|Allowed hosts.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Zabbix trapper", or if `type` is set to "HTTP agent" and `allow_traps` is set to "Allow to accept incoming data"|
+|username|string|Username for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent", "TELNET agent", or if `type` is set to "JMX agent" and `password` is set&lt;br&gt;- *supported* if `type` is set to "Simple check", "Database monitor", or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|uuid|string|Universal unique identifier, used for linking imported LLD rules to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the LLD rule belongs to a template|
+|verify\_host|integer|Whether to validate that the host name for the connection matches the one in the host's certificate.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not validate;&lt;br&gt;1 - Validate.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|verify\_peer|integer|Whether to validate that the host's certificate is authentic.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not validate;&lt;br&gt;1 - Validate.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|</source>
+        <target>### Regra de LLD
+
+O objeto de regra de descoberta de baixo nível possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|itemid|ID|ID da regra de LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|delay|string|Intervalo de atualização da regra de LLD.&lt;br&gt;&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m, 2h, 1d) e, opcionalmente, um ou mais [intervalos personalizados](/manual/config/items/item/custom_intervals), todos separados por ponto e vírgula. Os intervalos personalizados podem ser uma mistura de intervalos flexíveis e de agendamento.&lt;br&gt;&lt;br&gt;Aceita macros de usuário. Se usado, o valor deve ser uma única macro. Múltiplas macros ou macros misturadas com texto não são suportadas. Intervalos flexíveis podem ser escritos como duas macros separadas por uma barra (por exemplo, `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Exemplo:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Zabbix agent" (0), "Simple check" (3), "Zabbix internal" (5), "External check" (10), "Database monitor" (11), "IPMI agent" (12), "SSH agent" (13), "TELNET agent" (14), "JMX agent" (16), "HTTP agent" (19), "SNMP agent" (20), "Script" (21), "Browser" (22), ou se `type` for definido como "Zabbix agent (active)" (7) e `key_` não contiver "mqtt.get"|
+|hostid|ID|ID do host ao qual a regra de LLD pertence.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*&lt;br&gt;- *obrigatório* para operações de criação|
+|interfaceid|ID|ID da interface do host da regra de LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se a regra de LLD pertencer ao host e `type` for definido como "Zabbix agent", "IPMI agent", "JMX agent" ou "SNMP agent"&lt;br&gt;- *suportado* se a regra de LLD pertencer ao host e `type` for definido como "Simple check", "External check", "SSH agent", "TELNET agent" ou "HTTP agent"|
+|key\_|string|Chave da regra de LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|name|string|Nome da regra de LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|type|integer|Tipo da regra de LLD.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Zabbix agent;&lt;br&gt;2 - Zabbix trapper;&lt;br&gt;3 - Simple check;&lt;br&gt;5 - Zabbix internal;&lt;br&gt;7 - Zabbix agent (active);&lt;br&gt;10 - External check;&lt;br&gt;11 - Database monitor;&lt;br&gt;12 - IPMI agent;&lt;br&gt;13 - SSH agent;&lt;br&gt;14 - TELNET agent;&lt;br&gt;16 - JMX agent;&lt;br&gt;18 - Dependent item;&lt;br&gt;19 - HTTP agent;&lt;br&gt;20 - SNMP agent;&lt;br&gt;21 - Script;&lt;br&gt;22 - Browser.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|url|string|String de URL.&lt;br&gt;Suporta macros de usuário, {HOST.IP}, {HOST.CONN}, {HOST.DNS}, {HOST.HOST}, {HOST.NAME}, {ITEM.ID}, {ITEM.KEY}.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|allow\_traps|integer|Permitir popular valor de forma semelhante ao item trapper.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não permitir aceitar dados recebidos;&lt;br&gt;1 - Permitir aceitar dados recebidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"|
+|authtype|integer|Método de autenticação.&lt;br&gt;&lt;br&gt;Valores possíveis se `type` for definido como "SSH agent":&lt;br&gt;0 - *(padrão)* senha;&lt;br&gt;1 - chave pública.&lt;br&gt;&lt;br&gt;Valores possíveis se `type` for definido como "HTTP agent":&lt;br&gt;0 - *(padrão)* nenhum;&lt;br&gt;1 - básico;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "SSH agent" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|description|string|Descrição da regra de LLD.|
+|error|string|Texto de erro se houver problemas ao atualizar o valor da regra de LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|follow\_redirects|integer|Seguir redirecionamentos de resposta ao coletar dados.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não seguir redirecionamentos;&lt;br&gt;1 - *(padrão)* Seguir redirecionamentos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|headers|array|Array de [cabeçalhos](#http-header) que serão enviados ao executar uma requisição HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|http\_proxy|string|String de conexão do proxy HTTP(S).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ipmi\_sensor|string|Sensor IPMI.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "IPMI agent" e `key_` não for definido como "ipmi.get"&lt;br&gt;- *suportado* se `type` for definido como "IPMI agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|jmx\_endpoint|string|String de conexão personalizada do JMX agent.&lt;br&gt;&lt;br&gt;Padrão: service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "JMX agent"|
+|lifetime|string|Período de tempo após o qual os itens que não são mais descobertos serão excluídos. Aceita segundos, unidade de tempo com sufixo ou uma macro de usuário.&lt;br&gt;&lt;br&gt;Padrão: `7d`.|
+|lifetime\_type|integer|Cenário para excluir recursos de LLD perdidos.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Excluir após atingir o limite de tempo de vida;&lt;br&gt;1 - Não excluir;&lt;br&gt;2 - Excluir imediatamente.|
+|enabled\_lifetime|string|Período de tempo após o qual os itens que não são mais descobertos serão desabilitados. Aceita segundos, unidade de tempo com sufixo ou uma macro de usuário.&lt;br&gt;&lt;br&gt;Padrão: `0`.|
+|enabled\_lifetime\_type|integer|Cenário para desabilitar recursos de LLD perdidos.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar após atingir o limite de tempo de vida;&lt;br&gt;1 - Não desabilitar;&lt;br&gt;2 - *(padrão)* Desabilitar imediatamente.|
+|master\_itemid|ID|ID do item mestre.&lt;br&gt;É permitida recursão de até 3 itens dependentes e o número máximo de itens dependentes igual a 999.&lt;br&gt;A regra de descoberta não pode ser item mestre para outra regra de descoberta.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Dependent item"&lt;br&gt;- *somente leitura* para objetos herdados|
+|output\_format|integer|Se a resposta deve ser convertida para JSON.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Armazenar bruto;&lt;br&gt;1 - Converter para JSON.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|params|string|Parâmetros adicionais dependendo do tipo da regra de LLD:&lt;br&gt;- script executado para regras de LLD SSH e Telnet;&lt;br&gt;- consulta SQL para regras de LLD de monitoramento de banco de dados;&lt;br&gt;- fórmula para regras de LLD calculadas;&lt;br&gt;- o script para regras de LLD de script e browser.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Database monitor", "SSH agent", "TELNET agent", "Script" ou "Browser"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "Script" ou "Browser")|
+|parameters|object/array|Parâmetros adicionais se `type` for definido como "Script" ou "Browser".&lt;br&gt;Array de objetos com propriedades `name` e `value`, onde `name` deve ser único.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Script" ou "Browser"&lt;br&gt;- *somente leitura* para objetos herdados|
+|password|string|Senha para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "JMX agent" e `username` for definido&lt;br&gt;- *suportado* se `type` for definido como "Simple check", "Database monitor", "SSH agent", "TELNET agent" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|post\_type|integer|Tipo de corpo de dados postados armazenados na propriedade `posts`.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Dados brutos;&lt;br&gt;2 - Dados JSON;&lt;br&gt;3 - Dados XML.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|posts|string|Dados do corpo da requisição HTTP(S).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "HTTP agent" e `post_type` for definido como "JSON data" ou "XML data"&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent" e `post_type` for definido como "Raw data"&lt;br&gt;- *somente leitura* para objetos herdados|
+|privatekey|string|Nome do arquivo de chave privada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent" e `authtype` for definido como "public key"|
+|publickey|string|Nome do arquivo de chave pública.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent" e `authtype` for definido como "public key"|
+|query\_fields|array|Array de [campos de consulta](#http-query-field) que serão enviados ao executar uma requisição HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|request\_method|integer|Tipo de método de requisição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* GET;&lt;br&gt;1 - POST;&lt;br&gt;2 - PUT;&lt;br&gt;3 - HEAD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|retrieve\_mode|integer|Qual parte da resposta deve ser armazenada.&lt;br&gt;&lt;br&gt;Valores possíveis se `request_method` for definido como "GET", "POST" ou "PUT":&lt;br&gt;0 - *(padrão)* Corpo;&lt;br&gt;1 - Cabeçalhos;&lt;br&gt;2 - Corpo e cabeçalhos serão armazenados.&lt;br&gt;&lt;br&gt;Valores possíveis se `request_method` for definido como "HEAD":&lt;br&gt;1 - Cabeçalhos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|snmp\_oid|string|SNMP OID.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SNMP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_cert\_file|string|Caminho do arquivo de chave pública SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_key\_file|string|Caminho do arquivo de chave privada SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_key\_password|string|Senha para o arquivo de chave SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|state|integer|Estado da regra de LLD.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* normal;&lt;br&gt;1 - não suportado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|status|integer|Status da regra de LLD.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* regra de LLD habilitada;&lt;br&gt;1 - regra de LLD desabilitada.|
+|status\_codes|string|Intervalos de códigos de status HTTP necessários, separados por vírgulas. Também suporta macros de usuário como parte da lista separada por vírgulas.&lt;br&gt;&lt;br&gt;Exemplo: 200,200-{$M},{$M},200-400&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|templateid|ID|ID da regra de LLD da template pai.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|timeout|string|Tempo limite da requisição de coleta de dados do item.&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m). Também aceita macros de usuário.&lt;br&gt;&lt;br&gt;Faixa de valores possíveis: 1-600s.&lt;br&gt;&lt;br&gt;Padrão: "" - usar configurações do proxy/globais.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Zabbix agent" (0), "Simple check" (3) e `key_` não começar com "`vmware.`" e "`icmpping`", "Zabbix agent (active)" (7), "External check" (10), "Database monitor" (11), "SSH agent" (13), "TELNET agent" (14), "HTTP agent" (19), "SNMP agent" (20) e `snmp_oid` começar com "`walk[`" ou "`get[`", "Script" (21), "Browser" (22)&lt;br&gt;- *somente leitura* para objetos herdados|
+|trapper\_hosts|string|Hosts permitidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Zabbix trapper", ou se `type` for definido como "HTTP agent" e `allow_traps` for definido como "Allow to accept incoming data"|
+|username|string|Nome de usuário para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent", "TELNET agent", ou se `type` for definido como "JMX agent" e `password` for definido&lt;br&gt;- *suportado* se `type` for definido como "Simple check", "Database monitor" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|uuid|string|Identificador único universal, usado para vincular regras de LLD importadas às já existentes. Gerado automaticamente, se não fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se a regra de LLD pertencer a uma template|
+|verify\_host|integer|Se deve validar que o nome do host para a conexão corresponde ao do certificado do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não validar;&lt;br&gt;1 - Validar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|verify\_peer|integer|Se deve validar que o certificado do host é autêntico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não validar;&lt;br&gt;1 - Validar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|</target>
+      </trans-unit>
+      <trans-unit id="b531b70b" xml:space="preserve">
+        <source>#### HTTP header
+
+The header object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--------|---------------------------------------------------|-----------|
+|name|string|HTTP header name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Header value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Cabeçalho HTTP
+
+O objeto header possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--------|---------------------------------------------------|-----------|
+|name|string|Nome do cabeçalho HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do cabeçalho.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="ab8034d8" xml:space="preserve">
+        <source>#### HTTP query field
+
+The query field object defines a name and value that is used to specify a URL parameter.
+It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--------|---------------------------------------------------|-----------|
+|name|string|Name of the parameter.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Parameter value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Campo de consulta HTTP
+
+O objeto de campo de consulta define um nome e valor que é usado para especificar um parâmetro de URL.
+Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--------|---------------------------------------------------|-----------|
+|name|string|Nome do parâmetro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do parâmetro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="b0412737" xml:space="preserve">
+        <source>### LLD rule filter
+
+The LLD rule filter object defines a set of conditions that can be used
+to filter discovered objects. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditions|object/array|Set of [filter conditions](#lld-rule-filter-condition) to use for filtering results. The conditions will be sorted in the order of their placement in the formula.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|evaltype|integer|Filter condition [evaluation method](/manual/discovery/low_level_discovery#filter).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - And/Or;&lt;br&gt;1 - And;&lt;br&gt;2 - Or;&lt;br&gt;3 - Custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|eval\_formula|string|Generated expression that will be used for evaluating filter conditions. The expression contains IDs that reference specific filter conditions by its `formulaid`. The value of `eval_formula` is equal to the value of `formula` for filters with a custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|formula|string|User-defined expression to be used for evaluating conditions of filters with a custom expression. The expression must contain IDs that reference specific filter conditions by its `formulaid`. The IDs used in the expression must exactly match the ones defined in the filter conditions: no condition can remain unused or omitted.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` is set to "custom expression"|</source>
+        <target>### Filtro de regra LLD
+
+O objeto de filtro de regra LLD define um conjunto de condições que podem ser usadas
+para filtrar objetos descobertos. Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditions|object/array|Conjunto de [condições de filtro](#lld-rule-filter-condition) a serem usadas para filtrar resultados. As condições serão classificadas na ordem de sua colocação na fórmula.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|evaltype|integer|[Método de avaliação](/manual/discovery/low_level_discovery#filter) da condição de filtro.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - E/OU;&lt;br&gt;1 - E;&lt;br&gt;2 - OU;&lt;br&gt;3 - Expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|eval\_formula|string|Expressão gerada que será usada para avaliar as condições do filtro. A expressão contém IDs que referenciam condições de filtro específicas pelo seu `formulaid`. O valor de `eval_formula` é igual ao valor de `formula` para filtros com uma expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|formula|string|Expressão definida pelo usuário a ser usada para avaliar as condições de filtros com uma expressão personalizada. A expressão deve conter IDs que referenciem condições de filtro específicas pelo seu `formulaid`. Os IDs usados na expressão devem corresponder exatamente aos definidos nas condições do filtro: nenhuma condição pode permanecer não utilizada ou omitida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` estiver definido como "expressão personalizada"|</target>
+      </trans-unit>
+      <trans-unit id="be83ef5c" xml:space="preserve">
+        <source>#### LLD rule filter condition
+
+The LLD rule filter condition object defines a separate check to perform
+on the value of an LLD macro. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|macro|string|LLD macro to perform the check on.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Value to compare with.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operator` is set to "matches regular expression" or "does not match regular expression"|
+|formulaid|string|Arbitrary unique ID that is used to reference the condition from a custom expression. Can only contain capital-case letters. The ID must be defined by the user when modifying filter conditions, but will be generated anew when requesting them afterward.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` of [LLD rule filter object](#lld-rule-filter) is set to "custom expression"|
+|operator|integer|Condition operator.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;8 - *(default)* matches regular expression;&lt;br&gt;9 - does not match regular expression;&lt;br&gt;12 - exists;&lt;br&gt;13 - does not exist.|
+
+::: notetip
+To better understand how to use filters with various
+types of expressions, see examples on the
+[discoveryrule.get](get#retrieving-filter-conditions) and
+[discoveryrule.create](create#using-a-custom-expression-filter) method
+pages.
+:::</source>
+        <target>#### Condição de filtro da regra LLD
+
+O objeto de condição de filtro da regra LLD define uma verificação separada a ser realizada no valor de uma macro LLD. Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|macro|string|Macro LLD para realizar a verificação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor a ser comparado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operator` estiver definido como "corresponde à expressão regular" ou "não corresponde à expressão regular"|
+|formulaid|string|ID exclusivo arbitrário usado para referenciar a condição a partir de uma expressão personalizada. Só pode conter letras maiúsculas. O ID deve ser definido pelo usuário ao modificar as condições do filtro, mas será gerado novamente ao solicitá-las posteriormente.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` do [objeto de filtro da regra LLD](#lld-rule-filter) estiver definido como "expressão personalizada"|
+|operator|integer|Operador da condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;8 - *(padrão)* corresponde à expressão regular;&lt;br&gt;9 - não corresponde à expressão regular;&lt;br&gt;12 - existe;&lt;br&gt;13 - não existe.|
+
+::: notetip
+Para entender melhor como usar filtros com vários
+tipos de expressões, consulte exemplos nas páginas dos métodos
+[discoveryrule.get](get#retrieving-filter-conditions) e
+[discoveryrule.create](create#using-a-custom-expression-filter).
+:::</target>
+      </trans-unit>
+      <trans-unit id="4a2b52b9" xml:space="preserve">
+        <source>### LLD macro path
+
+The LLD macro path has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|lld\_macro|string|LLD macro.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|path|string|Selector for value which will be assigned to corresponding macro.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Caminho da macro LLD
+
+O caminho da macro LLD possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|lld\_macro|string|Macro LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|path|string|Seletor para o valor que será atribuído à macro correspondente.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="14dc55c1" xml:space="preserve">
+        <source>### LLD rule preprocessing
+
+The LLD rule preprocessing object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|The preprocessing option type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;5 - Regular expression;&lt;br&gt;11 - XML XPath;&lt;br&gt;12 - JSONPath;&lt;br&gt;14 - Matches regular expression;&lt;br&gt;15 - Does not match regular expression;&lt;br&gt;16 - Check for error in JSON;&lt;br&gt;17 - Check for error in XML;&lt;br&gt;20 - Discard unchanged with heartbeat;&lt;br&gt;21 - JavaScript;&lt;br&gt;23 - Prometheus to JSON;&lt;br&gt;24 - CSV to JSON;&lt;br&gt;25 - Replace;&lt;br&gt;27 - XML to JSON;&lt;br&gt;28 - SNMP walk value;&lt;br&gt;29 - SNMP walk to JSON;&lt;br&gt;30 - SNMP get value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|params|string|Additional parameters used by preprocessing option. Multiple parameters are separated by the newline (\\n) character.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Regular expression" (5), "XML XPath" (11), "JSONPath" (12), "Matches regular expression" (14), "Does not match regular expression" (15), "Check for error in JSON" (16), "Check for error in XML" (17), "Discard unchanged with heartbeat" (20), "JavaScript" (21), "Prometheus to JSON" (23), "CSV to JSON" (24), "Replace" (25), "SNMP walk value" (28), "SNMP walk to JSON" (29), or "SNMP get value" (30)|
+|error\_handler|integer|Action type used in case of preprocessing step failure.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Error message is set by Zabbix server;&lt;br&gt;1 - Discard value;&lt;br&gt;2 - Set custom value;&lt;br&gt;3 - Set custom error message.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Regular expression" (5), "XML XPath" (11), "JSONPath" (12), "Matches regular expression" (14), "Does not match regular expression" (15), "Check for error in JSON" (16), "Check for error in XML" (17), "Prometheus to JSON" (23), "CSV to JSON" (24), "XML to JSON" (27), "SNMP walk value" (28), "SNMP walk to JSON" (29), or "SNMP get value" (30)|
+|error\_handler\_params|string|Error handler parameters.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `error_handler` is set to "Set custom value" or "Set custom error message"|
+
+The following parameters and error handlers are supported for each preprocessing type.
+
+|Preprocessing type|Name|Parameter 1|Parameter 2|Parameter 3|Supported error handlers|
+|------------------|----|-----------|-----------|-----------|------------------------|
+|5|Regular expression|pattern^1^|output^2^|&lt;|0, 1, 2, 3|
+|11|XML XPath|path^3^|&lt;|&lt;|0, 1, 2, 3|
+|12|JSONPath|path^3^|&lt;|&lt;|0, 1, 2, 3|
+|14|Matches regular expression|pattern^1^|&lt;|&lt;|0, 1, 2, 3|
+|15|Does not match regular expression|pattern^1^|&lt;|&lt;|0, 1, 2, 3|
+|16|Check for error in JSON|path^3^|&lt;|&lt;|0, 1, 2, 3|
+|17|Check for error in XML|path^3^|&lt;|&lt;|0, 1, 2, 3|
+|20|Discard unchanged with heartbeat|seconds^4, 5^|&lt;|&lt;|&lt;|
+|21|JavaScript|script^2^|&lt;|&lt;|&lt;|
+|23|Prometheus to JSON|pattern^5, 6^|&lt;|&lt;|0, 1, 2, 3|
+|24|CSV to JSON|character^2^|character^2^|0,1|0, 1, 2, 3|
+|25|Replace|search string^2^|replacement^2^|&lt;|&lt;|
+|27|XML to JSON|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|28|SNMP walk value|OID^2^|Format:&lt;br&gt;0 - Unchanged&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|&lt;|0, 1, 2, 3|
+|29|SNMP walk to JSON^7^|Field name^2^|OID prefix^2^|Format:&lt;br&gt;0 - Unchanged&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|0, 1, 2, 3|
+|30|SNMP get value|Format:&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|&lt;|&lt;|0, 1, 2, 3|
+
+^1^ regular expression&lt;br&gt;
+^2^ string&lt;br&gt;
+^3^ JSONPath or XML XPath&lt;br&gt;
+^4^ positive integer (with support of time suffixes, e.g. 30s, 1m, 2h,
+1d)&lt;br&gt;
+^5^ user macro&lt;br&gt;
+^6^ Prometheus pattern following the syntax:
+`&lt;metric name&gt;{&lt;label name&gt;="&lt;label value&gt;", ...} == &lt;value&gt;`. Each
+Prometheus pattern component (metric, label name, label value and metric
+value) can be user macro.&lt;br&gt;
+^7^ Supports multiple "Field name,OID prefix,Format records" records delimited by a new line character.</source>
+        <target>### Pré-processamento de regra LLD
+
+O objeto de pré-processamento de regra LLD possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|O tipo de opção de pré-processamento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;5 - Expressão regular;&lt;br&gt;11 - XML XPath;&lt;br&gt;12 - JSONPath;&lt;br&gt;14 - Corresponde à expressão regular;&lt;br&gt;15 - Não corresponde à expressão regular;&lt;br&gt;16 - Verificar erro em JSON;&lt;br&gt;17 - Verificar erro em XML;&lt;br&gt;20 - Descartar inalterado com heartbeat;&lt;br&gt;21 - JavaScript;&lt;br&gt;23 - Prometheus para JSON;&lt;br&gt;24 - CSV para JSON;&lt;br&gt;25 - Substituir;&lt;br&gt;27 - XML para JSON;&lt;br&gt;28 - Valor SNMP walk;&lt;br&gt;29 - SNMP walk para JSON;&lt;br&gt;30 - Valor SNMP get.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|params|string|Parâmetros adicionais usados pela opção de pré-processamento. Vários parâmetros são separados pelo caractere de nova linha (\\n).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Expressão regular" (5), "XML XPath" (11), "JSONPath" (12), "Corresponde à expressão regular" (14), "Não corresponde à expressão regular" (15), "Verificar erro em JSON" (16), "Verificar erro em XML" (17), "Descartar inalterado com heartbeat" (20), "JavaScript" (21), "Prometheus para JSON" (23), "CSV para JSON" (24), "Substituir" (25), "Valor SNMP walk" (28), "SNMP walk para JSON" (29) ou "Valor SNMP get" (30)|
+|error\_handler|integer|Tipo de ação usada em caso de falha na etapa de pré-processamento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Mensagem de erro definida pelo Zabbix server;&lt;br&gt;1 - Descartar valor;&lt;br&gt;2 - Definir valor personalizado;&lt;br&gt;3 - Definir mensagem de erro personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Expressão regular" (5), "XML XPath" (11), "JSONPath" (12), "Corresponde à expressão regular" (14), "Não corresponde à expressão regular" (15), "Verificar erro em JSON" (16), "Verificar erro em XML" (17), "Prometheus para JSON" (23), "CSV para JSON" (24), "XML para JSON" (27), "Valor SNMP walk" (28), "SNMP walk para JSON" (29) ou "Valor SNMP get" (30)|
+|error\_handler\_params|string|Parâmetros do manipulador de erro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `error_handler` for definido como "Definir valor personalizado" ou "Definir mensagem de erro personalizada"|
+
+Os seguintes parâmetros e manipuladores de erro são suportados para cada tipo de pré-processamento.
+
+|Tipo de pré-processamento|Nome|Parâmetro 1|Parâmetro 2|Parâmetro 3|Manipuladores de erro suportados|
+|------------------|----|-----------|-----------|-----------|------------------------|
+|5|Expressão regular|padrão^1^|saída^2^|&lt;|0, 1, 2, 3|
+|11|XML XPath|caminho^3^|&lt;|&lt;|0, 1, 2, 3|
+|12|JSONPath|caminho^3^|&lt;|&lt;|0, 1, 2, 3|
+|14|Corresponde à expressão regular|padrão^1^|&lt;|&lt;|0, 1, 2, 3|
+|15|Não corresponde à expressão regular|padrão^1^|&lt;|&lt;|0, 1, 2, 3|
+|16|Verificar erro em JSON|caminho^3^|&lt;|&lt;|0, 1, 2, 3|
+|17|Verificar erro em XML|caminho^3^|&lt;|&lt;|0, 1, 2, 3|
+|20|Descartar inalterado com heartbeat|segundos^4, 5^|&lt;|&lt;|&lt;|
+|21|JavaScript|script^2^|&lt;|&lt;|&lt;|
+|23|Prometheus para JSON|padrão^5, 6^|&lt;|&lt;|0, 1, 2, 3|
+|24|CSV para JSON|caractere^2^|caractere^2^|0,1|0, 1, 2, 3|
+|25|Substituir|string de busca^2^|substituição^2^|&lt;|&lt;|
+|27|XML para JSON|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|28|Valor SNMP walk|OID^2^|Formato:&lt;br&gt;0 - Inalterado&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|&lt;|0, 1, 2, 3|
+|29|SNMP walk para JSON^7^|Nome do campo^2^|Prefixo OID^2^|Formato:&lt;br&gt;0 - Inalterado&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|0, 1, 2, 3|
+|30|Valor SNMP get|Formato:&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|&lt;|&lt;|0, 1, 2, 3|
+
+^1^ expressão regular&lt;br&gt;
+^2^ string&lt;br&gt;
+^3^ JSONPath ou XML XPath&lt;br&gt;
+^4^ inteiro positivo (com suporte a sufixos de tempo, por exemplo, 30s, 1m, 2h, 1d)&lt;br&gt;
+^5^ macro de usuário&lt;br&gt;
+^6^ padrão Prometheus seguindo a sintaxe:
+`&lt;nome da métrica&gt;{&lt;nome do rótulo&gt;="&lt;valor do rótulo&gt;", ...} == &lt;valor&gt;`. Cada componente do padrão Prometheus (métrica, nome do rótulo, valor do rótulo e valor da métrica) pode ser macro de usuário.&lt;br&gt;
+^7^ Suporta vários registros "Nome do campo,Prefixo OID,Formato" delimitados por um caractere de nova linha.</target>
+      </trans-unit>
+      <trans-unit id="2f32e5f0" xml:space="preserve">
+        <source>### LLD rule overrides
+
+The LLD rule overrides object defines a set of rules (filters,
+conditions and operations) that are used to override properties of
+different prototype objects. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Unique override name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|step|integer|Unique order number of the override.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|stop|integer|Stop processing next overrides if matches.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* don't stop processing overrides;&lt;br&gt;1 - stop processing overrides if filter matches.|
+|filter|object|Override filter.|
+|operations|object/array|Override operations.|</source>
+        <target>### Substituições de regras de LLD
+
+O objeto de substituições de regras de LLD define um conjunto de regras (filtros,
+condições e operações) que são usadas para substituir propriedades de
+diferentes objetos de protótipo. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome único da substituição.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|step|integer|Número de ordem único da substituição.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|stop|integer|Parar o processamento das próximas substituições se corresponder.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* não para o processamento das substituições;&lt;br&gt;1 - para o processamento das substituições se o filtro corresponder.|
+|filter|object|Filtro de substituição.|
+|operations|object/array|Operações de substituição.|</target>
+      </trans-unit>
+      <trans-unit id="573b52c4" xml:space="preserve">
+        <source>#### LLD rule override filter
+
+The LLD rule override filter object defines a set of conditions that if
+they match the discovered object the override is applied. It has the
+following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditions|object/array|Set of [override filter conditions](#lld-rule-override-filter-condition) to use for matching the discovered objects. The conditions will be sorted in the order of their placement in the formula.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|evaltype|integer|Override filter condition [evaluation method](/manual/discovery/low_level_discovery#override).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - And/Or;&lt;br&gt;1 - And;&lt;br&gt;2 - Or;&lt;br&gt;3 - Custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|eval\_formula|string|Generated expression that will be used for evaluating override filter conditions. The expression contains IDs that reference specific override filter conditions by its `formulaid`. The value of `eval_formula` is equal to the value of `formula` for filters with a custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|formula|string|User-defined expression to be used for evaluating conditions of override filters with a custom expression. The expression must contain IDs that reference specific override filter conditions by its `formulaid`. The IDs used in the expression must exactly match the ones defined in the override filter conditions: no condition can remain unused or omitted.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` is set to "custom expression"|</source>
+        <target>#### Filtro de substituição da regra LLD
+
+O objeto de filtro de substituição da regra LLD define um conjunto de condições que, se corresponderem ao objeto descoberto, a substituição é aplicada. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditions|object/array|Conjunto de [condições de filtro de substituição](#lld-rule-override-filter-condition) a serem usadas para corresponder aos objetos descobertos. As condições serão classificadas na ordem de sua colocação na fórmula.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|evaltype|integer|Método de [avaliação da condição do filtro de substituição](/manual/discovery/low_level_discovery#override).&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - E/Ou;&lt;br&gt;1 - E;&lt;br&gt;2 - Ou;&lt;br&gt;3 - Expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|eval\_formula|string|Expressão gerada que será usada para avaliar as condições do filtro de substituição. A expressão contém IDs que referenciam condições específicas do filtro de substituição pelo seu `formulaid`. O valor de `eval_formula` é igual ao valor de `formula` para filtros com uma expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|formula|string|Expressão definida pelo usuário a ser usada para avaliar as condições dos filtros de substituição com uma expressão personalizada. A expressão deve conter IDs que referenciem condições específicas do filtro de substituição pelo seu `formulaid`. Os IDs usados na expressão devem corresponder exatamente aos definidos nas condições do filtro de substituição: nenhuma condição pode permanecer não utilizada ou omitida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` estiver definido como "expressão personalizada"|</target>
+      </trans-unit>
+      <trans-unit id="e47f6c6a" xml:space="preserve">
+        <source>##### LLD rule override filter condition
+
+The LLD rule override filter condition object defines a separate check
+to perform on the value of an LLD macro. It has the following
+properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|macro|string|LLD macro to perform the check on.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Value to compare with.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operator` is set to "matches regular expression" or "does not match regular expression"|
+|formulaid|string|Arbitrary unique ID that is used to reference the condition from a custom expression. Can only contain capital-case letters. The ID must be defined by the user when modifying filter conditions, but will be generated anew when requesting them afterward.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` of [LLD rule override filter object](#lld-rule-override-filter) is set to "custom expression"|
+|operator|integer|Condition operator.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;8 - *(default)* matches regular expression;&lt;br&gt;9 - does not match regular expression;&lt;br&gt;12 - exists;&lt;br&gt;13 - does not exist.|</source>
+        <target>##### Condição de filtro de substituição de regra LLD
+
+O objeto de condição de filtro de substituição de regra LLD define uma verificação separada
+a ser realizada no valor de uma macro LLD. Possui as seguintes
+propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|macro|string|Macro LLD para realizar a verificação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor para comparar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operator` estiver definido como "corresponde à expressão regular" ou "não corresponde à expressão regular"|
+|formulaid|string|ID exclusivo arbitrário usado para referenciar a condição a partir de uma expressão personalizada. Só pode conter letras maiúsculas. O ID deve ser definido pelo usuário ao modificar as condições do filtro, mas será gerado novamente ao solicitá-las posteriormente.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` do [objeto de filtro de substituição de regra LLD](#lld-rule-override-filter) estiver definido como "expressão personalizada"|
+|operator|integer|Operador de condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;8 - *(padrão)* corresponde à expressão regular;&lt;br&gt;9 - não corresponde à expressão regular;&lt;br&gt;12 - existe;&lt;br&gt;13 - não existe.|</target>
+      </trans-unit>
+      <trans-unit id="e7b08f3c" xml:space="preserve">
+        <source>#### LLD rule override operation
+
+The LLD rule override operation is combination of conditions and actions
+to perform on the prototype object. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|operationobject|integer|Type of discovered object to perform the action.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Item prototype;&lt;br&gt;1 - Trigger prototype;&lt;br&gt;2 - Graph prototype;&lt;br&gt;3 - Host prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|operator|integer|Override condition [operator](/manual/discovery/low_level_discovery#override).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* equals;&lt;br&gt;1 - does not equal;&lt;br&gt;2 - contains;&lt;br&gt;3 - does not contain;&lt;br&gt;8 - matches;&lt;br&gt;9 - does not match.|
+|value|string|Pattern to match item, trigger, graph or host prototype name depending on selected object.|
+|opstatus|object|Override operation status object for item, trigger and host prototype objects.|
+|opdiscover|object|Override operation discover status object (all object types).|
+|opperiod|object|Override operation period (update interval) object for item prototype object.|
+|ophistory|object|Override operation history object for item prototype object.|
+|optrends|object|Override operation trends object for item prototype object.|
+|opseverity|object|Override operation severity object for trigger prototype object.|
+|optag|object/array|Override operation tag object for trigger and host prototype objects.|
+|optemplate|object/array|Override operation template object for host prototype object.|
+|opinventory|object|Override operation inventory object for host prototype object.|</source>
+        <target>#### Operação de substituição de regra LLD
+
+A operação de substituição de regra LLD é uma combinação de condições e ações
+a serem realizadas no objeto protótipo. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|operationobject|integer|Tipo de objeto descoberto para realizar a ação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Protótipo de item;&lt;br&gt;1 - Protótipo de trigger;&lt;br&gt;2 - Protótipo de gráfico;&lt;br&gt;3 - Protótipo de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|operator|integer|[Operador](/manual/discovery/low_level_discovery#override) da condição de substituição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* igual;&lt;br&gt;1 - diferente;&lt;br&gt;2 - contém;&lt;br&gt;3 - não contém;&lt;br&gt;8 - corresponde;&lt;br&gt;9 - não corresponde.|
+|value|string|Padrão para corresponder ao nome do protótipo de item, trigger, gráfico ou host, dependendo do objeto selecionado.|
+|opstatus|object|Objeto de status da operação de substituição para objetos protótipo de item, trigger e host.|
+|opdiscover|object|Objeto de status de descoberta da operação de substituição (todos os tipos de objeto).|
+|opperiod|object|Objeto de período da operação de substituição (intervalo de atualização) para objeto protótipo de item.|
+|ophistory|object|Objeto de histórico da operação de substituição para objeto protótipo de item.|
+|optrends|object|Objeto de tendências da operação de substituição para objeto protótipo de item.|
+|opseverity|object|Objeto de severidade da operação de substituição para objeto protótipo de trigger.|
+|optag|object/array|Objeto de tag da operação de substituição para objetos protótipo de trigger e host.|
+|optemplate|object/array|Objeto de template da operação de substituição para objeto protótipo de host.|
+|opinventory|object|Objeto de inventário da operação de substituição para objeto protótipo de host.|</target>
+      </trans-unit>
+      <trans-unit id="52d3b579" xml:space="preserve">
+        <source>##### LLD rule override operation status
+
+LLD rule override operation status that is set to discovered object. It
+has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|status|integer|Override the status for selected object.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Create enabled;&lt;br&gt;1 - Create disabled.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Status da operação de substituição da regra LLD
+
+Status da operação de substituição da regra LLD que é definida para o objeto descoberto. Ele
+possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|status|integer|Substitui o status para o objeto selecionado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Criar habilitado;&lt;br&gt;1 - Criar desabilitado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="ff620350" xml:space="preserve">
+        <source>##### LLD rule override operation discover
+
+LLD rule override operation discover status that is set to discovered
+object. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|discover|integer|Override the discover status for selected object.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Yes, continue discovering the objects;&lt;br&gt;1 - No, new objects will not be discovered and existing ones will be marked as lost.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Operação de descoberta de substituição de regra LLD
+
+Status de descoberta da operação de substituição de regra LLD que é definido para o objeto descoberto. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|discover|integer|Substitui o status de descoberta para o objeto selecionado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Sim, continue descobrindo os objetos;&lt;br&gt;1 - Não, novos objetos não serão descobertos e os existentes serão marcados como perdidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="6e469c1b" xml:space="preserve">
+        <source>##### LLD rule override operation period
+
+LLD rule override operation period is an update interval value that is set to discovered item.
+It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|delay|string|Override the update interval of the item prototype.&lt;br&gt;&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m, 2h, 1d) and, optionally, one or more [custom intervals](/manual/config/items/item/custom_intervals), all separated by semicolons. Custom intervals can be a mix of flexible and scheduling intervals.&lt;br&gt;&lt;br&gt;Accepts user macros or LLD macros. If used, the value must be a single macro. Multiple macros or macros mixed with text are not supported. Flexible intervals may be written as two macros separated by a forward slash (e.g., `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Example:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Período de operação de substituição da regra LLD
+
+O período de operação de substituição da regra LLD é um valor de intervalo de atualização que é definido para o item descoberto.
+Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|delay|string|Substitui o intervalo de atualização do protótipo de item.&lt;br&gt;&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m, 2h, 1d) e, opcionalmente, um ou mais [intervalos personalizados](/manual/config/items/item/custom_intervals), todos separados por ponto e vírgula. Os intervalos personalizados podem ser uma mistura de intervalos flexíveis e de agendamento.&lt;br&gt;&lt;br&gt;Aceita macros de usuário ou macros LLD. Se usadas, o valor deve ser uma única macro. Múltiplas macros ou macros misturadas com texto não são suportadas. Intervalos flexíveis podem ser escritos como duas macros separadas por uma barra (por exemplo, `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Exemplo:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="ff97489f" xml:space="preserve">
+        <source>##### LLD rule override operation history
+
+LLD rule override operation history value that is set to discovered
+item. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|history|string|Override the history of item prototype which is a time unit of how long the history data should be stored. Also accepts user macro and LLD macro.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Histórico de operação de substituição de regra LLD
+
+Valor do histórico de operação de substituição de regra LLD que é definido para o item descoberto.
+Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|history|string|Substitui o histórico do protótipo de item, que é uma unidade de tempo de quanto tempo os dados do histórico devem ser armazenados. Também aceita macro de usuário e macro LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="10b52601" xml:space="preserve">
+        <source>##### LLD rule override operation trends
+
+LLD rule override operation trends value that is set to discovered item.
+It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|trends|string|Override the trends of item prototype which is a time unit of how long the trends data should be stored. Also accepts user macro and LLD macro.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Tendências de operação de substituição de regra LLD
+
+Valor de tendências de operação de substituição de regra LLD que é definido para o item descoberto.
+Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|trends|string|Substitui as tendências do protótipo de item, que é uma unidade de tempo de quanto tempo os dados de tendências devem ser armazenados. Também aceita macro de usuário e macro LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="991f3bdc" xml:space="preserve">
+        <source>##### LLD rule override operation severity
+
+LLD rule override operation severity value that is set to discovered
+trigger. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|severity|integer|Override the severity of trigger prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* not classified;&lt;br&gt;1 - information;&lt;br&gt;2 - warning;&lt;br&gt;3 - average;&lt;br&gt;4 - high;&lt;br&gt;5 - disaster.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Gravidade da operação de substituição da regra LLD
+
+Valor de gravidade da operação de substituição da regra LLD que é definido para o trigger descoberto. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|severity|integer|Substitui a gravidade do protótipo de trigger.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* não classificado;&lt;br&gt;1 - informação;&lt;br&gt;2 - aviso;&lt;br&gt;3 - média;&lt;br&gt;4 - alta;&lt;br&gt;5 - desastre.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="0693b8f3" xml:space="preserve">
+        <source>##### LLD rule override operation tag
+
+LLD rule override operation tag object contains tag name and value that
+are set to discovered object. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|New tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|New tag value.|</source>
+        <target>##### Tag de operação de substituição de regra de LLD
+
+O objeto de tag de operação de substituição de regra de LLD contém o nome e o valor da tag que são definidos para o objeto descoberto. Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Novo nome da tag.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Novo valor da tag.|</target>
+      </trans-unit>
+      <trans-unit id="5eebc05a" xml:space="preserve">
+        <source>##### LLD rule override operation template
+
+LLD rule override operation template object that is linked to discovered
+host. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|templateid|ID|Override the template of host prototype linked templates.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Template de operação de sobrescrição de regra LLD
+
+Objeto de template de operação de sobrescrição de regra LLD que está vinculado ao host descoberto. Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|templateid|ID|Substitui o template dos templates vinculados ao protótipo de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="9c5cc3d1" xml:space="preserve">
+        <source>##### LLD rule override operation inventory
+
+LLD rule override operation inventory mode value that is set to
+discovered host. It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|inventory\_mode|integer|Override the host prototype inventory mode.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;-1 - disabled;&lt;br&gt;0 - *(default)* manual;&lt;br&gt;1 - automatic.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Inventário de operação de substituição de regra LLD
+
+Valor do modo de inventário da operação de substituição da regra LLD que é definido para o host descoberto. Possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|inventory\_mode|integer|Substitui o modo de inventário do protótipo de host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;-1 - desabilitado;&lt;br&gt;0 - *(padrão)* manual;&lt;br&gt;1 - automático.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

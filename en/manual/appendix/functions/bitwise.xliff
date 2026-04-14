@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/functions/bitwise.md">
+    <body>
+      <trans-unit id="ca911365" xml:space="preserve">
+        <source># 2 Bitwise functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[bitand](#bitand)|The value of "bitwise AND" of an item value and mask.|
+|[bitlshift](#bitlshift)|The bitwise shift left of an item value.|
+|[bitnot](#bitnot)|The value of "bitwise NOT" of an item value.|
+|[bitor](#bitor)|The value of "bitwise OR" of an item value and mask.|
+|[bitrshift](#bitrshift)|The bitwise shift right of an item value.|
+|[bitxor](#bitxor)|The value of "bitwise exclusive OR" of an item value and mask.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6803853f" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Expressions are accepted as parameters
+-   Optional function parameters (or parameter parts) are indicated by
+    `&lt;` `&gt;`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7ffd1e30" xml:space="preserve">
+        <source>
+##### bitand(value,mask) {#bitand}
+
+The value of "bitwise AND" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.
+
+Examples:
+
+    bitand(last(/host/key),12)=8 or bitand(last(/host/key),12)=4 #3rd or 4th bit set, but not both at the same time
+    bitand(last(/host/key),20)=16 #3rd bit not set and 5th bit set</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="31f09935" xml:space="preserve">
+        <source>
+##### bitlshift(value,bits to shift) {#bitlshift}
+
+The bitwise shift left of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **bits to shift** (mandatory) - the number of bits to shift.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d3633e68" xml:space="preserve">
+        <source>
+##### bitnot(value) {#bitnot}
+
+The value of "bitwise NOT" of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameter: 
+
+-   **value** - the value to check.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="781b9d08" xml:space="preserve">
+        <source>
+##### bitor(value,mask) {#bitor}
+
+The value of "bitwise OR" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ade72509" xml:space="preserve">
+        <source>
+##### bitrshift(value,bits to shift) {#bitrshift}
+
+The bitwise shift right of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **bits to shift** (mandatory) - the number of bits to shift.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="51a714f0" xml:space="preserve">
+        <source>
+##### bitxor(value,mask) {#bitxor}
+
+The value of "bitwise exclusive OR" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e800d07b" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/functions/bitwise.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

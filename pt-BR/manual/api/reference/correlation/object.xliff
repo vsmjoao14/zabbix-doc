@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/correlation/object.md">
+    <body>
+      <trans-unit id="e205e572" xml:space="preserve">
+        <source># Correlation object
+
+The following objects are directly related to the `correlation` API.</source>
+        <target># Objeto de correlação
+
+Os objetos a seguir estão diretamente relacionados à API `correlation`.</target>
+      </trans-unit>
+      <trans-unit id="935ba6ef" xml:space="preserve">
+        <source>### Correlation
+
+The correlation object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|correlationid|ID|ID of the correlation.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the correlation.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|string|Description of the correlation.|
+|status|integer|Whether the correlation is enabled or disabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|</source>
+        <target>### Correlação
+
+O objeto de correlação possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|correlationid|ID|ID da correlação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome da correlação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|description|string|Descrição da correlação.|
+|status|integer|Se a correlação está habilitada ou desabilitada.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitada;&lt;br&gt;1 - desabilitada.|</target>
+      </trans-unit>
+      <trans-unit id="d12c2169" xml:space="preserve">
+        <source>### Correlation operation
+
+The correlation operation object defines an operation that will be
+performed when a correlation is executed. It has the following
+properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|Type of operation.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - close old events;&lt;br&gt;1 - close new event.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Operação de correlação
+
+O objeto de operação de correlação define uma operação que será
+executada quando uma correlação for executada. Ele possui as seguintes
+propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|Tipo de operação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - fechar eventos antigos;&lt;br&gt;1 - fechar novo evento.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="d0662dba" xml:space="preserve">
+        <source>### Correlation filter
+
+The correlation filter object defines a set of conditions that must be met to perform the configured correlation operations.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditions|array|Set of [filter conditions](#correlation-filter-condition) to use for filtering results. The conditions will be sorted in the order of their placement in the formula.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|evaltype|integer|Filter condition [evaluation method](/manual/config/event_correlation/global#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - And/Or;&lt;br&gt;1 - And;&lt;br&gt;2 - Or;&lt;br&gt;3 - Custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|eval\_formula|string|Generated expression that will be used for evaluating filter conditions. The expression contains IDs that reference specific filter conditions by its `formulaid`. The value of `eval_formula` is equal to the value of `formula` for filters with a custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|formula|string|User-defined expression to be used for evaluating conditions of filters with a custom expression. The expression must contain IDs that reference specific filter conditions by its `formulaid`. The IDs used in the expression must exactly match the ones defined in the filter conditions: no condition can remain unused or omitted.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` is set to "custom expression"|</source>
+        <target>### Filtro de correlação
+
+O objeto de filtro de correlação define um conjunto de condições que devem ser atendidas para executar as operações de correlação configuradas.
+Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditions|array|Conjunto de [condições de filtro](#correlation-filter-condition) a serem usadas para filtrar resultados. As condições serão classificadas na ordem de sua colocação na fórmula.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|evaltype|integer|[Método de avaliação](/manual/config/event_correlation/global#configuration) da condição do filtro.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - E/Ou;&lt;br&gt;1 - E;&lt;br&gt;2 - Ou;&lt;br&gt;3 - Expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|eval\_formula|string|Expressão gerada que será usada para avaliar as condições do filtro. A expressão contém IDs que referenciam condições de filtro específicas por seu `formulaid`. O valor de `eval_formula` é igual ao valor de `formula` para filtros com uma expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|formula|string|Expressão definida pelo usuário a ser usada para avaliar as condições de filtros com uma expressão personalizada. A expressão deve conter IDs que referenciem condições de filtro específicas por seu `formulaid`. Os IDs usados na expressão devem corresponder exatamente aos definidos nas condições do filtro: nenhuma condição pode permanecer não utilizada ou omitida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` estiver definido como "expressão personalizada"|</target>
+      </trans-unit>
+      <trans-unit id="72ee5420" xml:space="preserve">
+        <source>#### Correlation filter condition
+
+The correlation filter condition object defines a specific condition
+that must be checked before running the correlation operations.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|Type of condition.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - old event tag;&lt;br&gt;1 - new event tag;&lt;br&gt;2 - new event host group;&lt;br&gt;3 - event tag pair;&lt;br&gt;4 - old event tag value;&lt;br&gt;5 - new event tag value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|tag|string|Event tag (old or new).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "old event tag", "new event tag", "old event tag value", or "new event tag value"|
+|groupid|ID|ID of the host group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "new event host group"|
+|oldtag|string|Old event tag.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "event tag pair"|
+|newtag|string|Old event tag.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "event tag pair"|
+|value|string|Event tag (old or new) value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "old event tag value" or "new event tag value"|
+|formulaid|string|Arbitrary unique ID that is used to reference the condition from a custom expression. Can only contain capital-case letters. The ID must be defined by the user when modifying filter conditions, but will be generated anew when requesting them afterward.|
+|operator|integer|Condition operator.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "new event host group", "old event tag value", or "new event tag value"|
+
+::: notetip
+To better understand how to use filters with various
+types of expressions, see examples on the
+[correlation.get](get#retrieve-correlations) and
+[correlation.create](create#using-a-custom-expression-filter) method
+pages.
+:::
+
+The following operators and values are supported for each condition
+type.
+
+|Condition|Condition name|Supported operators|Expected value|
+|---------|--------------|-------------------|--------------|
+|2|Host group|=, &lt;&gt;|Host group ID.|
+|4|Old event tag value|=, &lt;&gt;, like, not like|string|
+|5|New event tag value|=, &lt;&gt;, like, not like|string|</source>
+        <target>#### Condição do filtro de correlação
+
+O objeto de condição do filtro de correlação define uma condição específica
+que deve ser verificada antes de executar as operações de correlação.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|Tipo de condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - tag de evento antigo;&lt;br&gt;1 - tag de evento novo;&lt;br&gt;2 - grupo de hosts do novo evento;&lt;br&gt;3 - par de tags de evento;&lt;br&gt;4 - valor da tag de evento antigo;&lt;br&gt;5 - valor da tag de evento novo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|tag|string|Tag do evento (antigo ou novo).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "tag de evento antigo", "tag de evento novo", "valor da tag de evento antigo" ou "valor da tag de evento novo"|
+|groupid|ID|ID do grupo de hosts.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "grupo de hosts do novo evento"|
+|oldtag|string|Tag do evento antigo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "par de tags de evento"|
+|newtag|string|Tag do evento antigo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "par de tags de evento"|
+|value|string|Valor da tag do evento (antigo ou novo).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "valor da tag de evento antigo" ou "valor da tag de evento novo"|
+|formulaid|string|ID único arbitrário que é usado para referenciar a condição a partir de uma expressão personalizada. Só pode conter letras maiúsculas. O ID deve ser definido pelo usuário ao modificar as condições do filtro, mas será gerado novamente ao solicitá-las posteriormente.|
+|operator|integer|Operador da condição.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "grupo de hosts do novo evento", "valor da tag de evento antigo" ou "valor da tag de evento novo"|
+
+::: notetip
+Para entender melhor como usar filtros com vários
+tipos de expressões, consulte exemplos nas páginas dos métodos
+[correlation.get](get#retrieve-correlations) e
+[correlation.create](create#using-a-custom-expression-filter).
+:::
+
+Os seguintes operadores e valores são suportados para cada tipo de condição.
+
+|Condição|Nome da condição|Operadores suportados|Valor esperado|
+|---------|--------------|-------------------|--------------|
+|2|Grupo de hosts|=, &lt;&gt;|ID do grupo de hosts.|
+|4|Valor da tag de evento antigo|=, &lt;&gt;, like, not like|string|
+|5|Valor da tag de evento novo|=, &lt;&gt;, like, not like|string|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

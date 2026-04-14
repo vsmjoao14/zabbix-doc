@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/report/delete.md">
+    <body>
+      <trans-unit id="7cbac97f" xml:space="preserve">
+        <source># report.delete</source>
+        <target># report.delete</target>
+      </trans-unit>
+      <trans-unit id="c6ffcbad" xml:space="preserve">
+        <source>### Description
+
+`object report.delete(array reportids)`
+
+This method allows to delete scheduled reports.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user type. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object report.delete(array reportids)`
+
+Este método permite excluir relatórios agendados.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="d8777019" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the scheduled reports to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos relatórios programados a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="ee60543b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted scheduled
+reports under the `reportids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos relatórios programados excluídos na propriedade `reportids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="71c35868" xml:space="preserve">
+        <source>#### Deleting multiple scheduled reports
+
+Delete two scheduled reports.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "report.delete",
+    "params": [
+        "1",
+        "2"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "reportids": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo vários relatórios agendados
+
+Exclua dois relatórios agendados.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "report.delete",
+    "params": [
+        "1",
+        "2"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "reportids": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="3c3c511e" xml:space="preserve">
+        <source>### Source
+
+CReport::delete() in *ui/include/classes/api/services/CReport.php*.</source>
+        <target>### Fonte
+
+CReport::delete() in *ui/include/classes/api/services/CReport.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade_notes_7022.md">
+    <body>
+      <trans-unit id="ab6df1ee" xml:space="preserve">
+        <source># 33 Upgrade notes for 7.0.22</source>
+        <target># 33 Notas de atualização para 7.0.22</target>
+      </trans-unit>
+      <trans-unit id="684ec05b" xml:space="preserve">
+        <source>
+## Breaking changes</source>
+        <target>## Mudanças incompatíveis</target>
+      </trans-unit>
+      <trans-unit id="f9b2cce3" xml:space="preserve">
+        <source>#### Restricted permissions for log files
+
+Zabbix component log files are now created with read-write permissions for the file owner only.
+Additionally the files are readable by the owner group.
+All other permissions are denied.
+
+On Linux, this change is from 0666 to 0640 permissions.
+The change affects Zabbix server, proxy and agent log files.
+Permissions for Zabbix agent 2 log files were updated from 0644 to 0640 (by removing read permission for others).
+
+In addition, several **other files** are now created with 0640 permissions:
+
+-   UNIX pid files for Zabbix processes
+-   [data export](/manual/appendix/install/real_time_export) files
+-   [temporary files](/manual/config/items/itemtypes/simple_checks) for `icmpping*` checks
+-   [log persistent](/manual/config/items/itemtypes/log_items#notes-on-persistent-files-for-log-items) files</source>
+        <target>#### Permissões restritas para arquivos de log
+
+Os arquivos de log dos componentes do Zabbix agora são criados com permissões de leitura e gravação apenas para o proprietário do arquivo.
+Além disso, os arquivos são legíveis pelo grupo do proprietário.
+Todas as outras permissões são negadas.
+
+No Linux, essa alteração é de permissões 0666 para 0640.
+A alteração afeta os arquivos de log do server, proxy e agent do Zabbix.
+As permissões para os arquivos de log do agent 2 do Zabbix foram atualizadas de 0644 para 0640 (removendo a permissão de leitura para outros).
+
+Além disso, vários **outros arquivos** agora são criados com permissões 0640:
+
+-   Arquivos pid UNIX para processos do Zabbix
+-   Arquivos de [exportação de dados](/manual/appendix/install/real_time_export)
+-   [Arquivos temporários](/manual/config/items/itemtypes/simple_checks) para verificações `icmpping*`
+-   Arquivos [log persistent](/manual/config/items/itemtypes/log_items#notes-on-persistent-files-for-log-items)</target>
+      </trans-unit>
+      <trans-unit id="d9c132ec" xml:space="preserve">
+        <source>## Other</source>
+        <target>## Outros</target>
+      </trans-unit>
+      <trans-unit id="e0a0f8af" xml:space="preserve">
+        <source>#### MySQL replication status queries handled by Zabbix agent 2
+
+Zabbix agent 2 [MySQL plugin](/manual/appendix/config/zabbix_agent2_plugins/mysql_plugin) now supports both `SHOW SLAVE STATUS` and `SHOW REPLICA STATUS`.
+The plugin automatically selects and executes the appropriate statement depending on the server version and returns the result in the usual JSON format.
+
+Agent 2 items such as [`mysql.replication.discovery`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#mysql.replication.discovery) and [`mysql.replication.get_slave_status`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#mysql.replication.get.slave.status) work with servers that use either `SHOW SLAVE STATUS` or `SHOW REPLICA STATUS`.
+No changes to existing agent 2 items or agent 2 templates are required.</source>
+        <target>#### Consultas de status de replicação do MySQL tratadas pelo Zabbix agent 2
+
+O [plugin MySQL do Zabbix agent 2](/manual/appendix/config/zabbix_agent2_plugins/mysql_plugin) agora suporta tanto `SHOW SLAVE STATUS` quanto `SHOW REPLICA STATUS`.
+O plugin seleciona e executa automaticamente a instrução apropriada dependendo da versão do servidor e retorna o resultado no formato JSON usual.
+
+Itens do agent 2 como [`mysql.replication.discovery`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#mysql.replication.discovery) e [`mysql.replication.get_slave_status`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#mysql.replication.get.slave.status) funcionam com servidores que usam `SHOW SLAVE STATUS` ou `SHOW REPLICA STATUS`.
+Não são necessárias alterações nos itens existentes do agent 2 ou nos templates do agent 2.</target>
+      </trans-unit>
+      <trans-unit id="810428c6" xml:space="preserve">
+        <source>#### Minimum supported Go version
+
+The minimum supported Go version has been raised from 1.23 to 1.24.10.
+
+If you previously built Zabbix [agent 2](/manual/concepts/agent2), agent 2 [loadable plugins](/manual/extensions/plugins#loadable-plugins), or [web service](/manual/concepts/web_service) from source using a Go version older than 1.24.10, it is recommended to rebuild these components using a [supported Go version](/manual/installation/requirements#agent-2) to receive the latest security updates and bug fixes.
+Components built with an older Go version will continue to work, but [upgrading](/manual/installation/upgrade/sources#agent-upgrade-process) them will require a newer Go environment.</source>
+        <target>#### Versão mínima do Go suportada
+
+A versão mínima do Go suportada foi elevada de 1.23 para 1.24.10.
+
+Se você compilou anteriormente o [agent 2](/manual/concepts/agent2) do Zabbix, [plugins carregáveis](/manual/extensions/plugins#loadable-plugins) do agent 2 ou o [serviço web](/manual/concepts/web_service) a partir do código-fonte usando uma versão do Go anterior à 1.24.10, é recomendável recompilar esses componentes usando uma [versão do Go suportada](/manual/installation/requirements#agent-2) para receber as últimas atualizações de segurança e correções de bugs.
+Os componentes compilados com uma versão mais antiga do Go continuarão funcionando, mas [atualizá-los](/manual/installation/upgrade/sources#agent-upgrade-process) exigirá um ambiente Go mais recente.</target>
+      </trans-unit>
+      <trans-unit id="fe999d7e" xml:space="preserve">
+        <source>#### Include files or folders in web service configuration
+
+The [Include](/manual/appendix/config/zabbix_web_service#include) parameter has been added to the Zabbix web service configuration file. This parameter allows you to include individual files or all files in a directory in the configuration.</source>
+        <target>#### Incluir arquivos ou pastas na configuração do serviço web
+
+O parâmetro [Include](/manual/appendix/config/zabbix_web_service#include) foi adicionado ao arquivo de configuração do serviço web do Zabbix. Este parâmetro permite incluir arquivos individuais ou todos os arquivos em um diretório na configuração.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

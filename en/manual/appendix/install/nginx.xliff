@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/install/nginx.md">
+    <body>
+      <trans-unit id="840eea1a" xml:space="preserve">
+        <source># 8 Distribution-specific notes on setting up Nginx for Zabbix</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/install/nginx.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4b966990" xml:space="preserve">
+        <source>#### RHEL
+
+On RHEL 8, 9, and 10, Nginx is included in AppStream—no extra repos needed.
+Simply enable and install with:
+
+```bash
+dnf module list nginx
+dnf -y install nginx
+```
+
+On RHEL 7, Nginx can be installed from the CentOS 7 Extras repository (if using CentOS) via:
+
+```bash
+yum -y install nginx
+```
+
+If you prefer the very latest upstream builds, configure the official NGINX repository at `/etc/yum.repos.d/nginx.repo`:
+
+```bash
+cat &gt; /etc/yum.repos.d/nginx.repo &lt;&lt; 'EOF'
+[nginx-stable]
+name=nginx stable repo
+baseurl=https://nginx.org/packages/rhel/$releasever/$basearch/
+gpgcheck=1
+enabled=1
+gpgkey=https://nginx.org/keys/nginx_signing.key
+EOF
+dnf -y install nginx
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/install/nginx.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="31bd54eb" xml:space="preserve">
+        <source>#### SLES 15
+
+In SUSE Linux Enterprise Server 15 you need to configure `php-fpm` (the path to configuration file may vary slightly depending on the service pack):
+
+```bash
+cp /etc/php8/fpm/php-fpm.conf{.default,}
+cp /etc/php8/fpm/php-fpm.d/www.conf{.default,}
+sed -i 's/user = nobody/user = wwwrun/; s/group = nobody/group = www/' /etc/php8/fpm/php-fpm.d/www.conf
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/install/nginx.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

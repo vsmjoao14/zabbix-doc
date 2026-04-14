@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/notifications/action/update_operations.md">
+    <body>
+      <trans-unit id="6eb0119d" xml:space="preserve">
+        <source># 4 Update operations</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/notifications/action/update_operations.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="68ae5c34" xml:space="preserve">
+        <source>#### Overview
+
+Update operations are available in actions with the following event
+sources:
+
+-   *Triggers* - when problems are
+    [updated](/manual/acknowledgment#updating_problems) by other users,
+    i.e. commented upon, acknowledged, severity has been changed, closed
+    (manually);
+-   *Services* - when the severity of a service has changed but the
+    service is still not recovered.
+
+Please note that users do not receive notifications about their own updates.
+
+Both messages and remote commands are supported in update operations.
+While several operations can be added, escalation is not supported - all
+operations are assigned to a single step and therefore will be performed
+simultaneously.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/notifications/action/update_operations.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1379ee27" xml:space="preserve">
+        <source>#### Configuring an update operation
+
+To configure an update operation, follow these steps:
+
+1.  Go to the *Operations* tab in the [action configuration](/manual/config/notifications/action#configuring-an-action) form.
+
+2.  To configure a new update operation, click *Add* in the *Update operations* section.
+To edit an existing operation, click *Edit* next to the operation.
+
+3.  Configure the [operation details](/manual/config/notifications/action/update_operations#update-operation-details).
+
+![](../../../../../assets/en/manual/config/notifications/action_operation.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/notifications/action/update_operations.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="175ae116" xml:space="preserve">
+        <source>#### Update operation details
+
+![](../../../../../assets/en/manual/config/update_operation_details.png)
+
+Update operations offer the same set of parameters as [Recovery operations](/manual/config/notifications/action/recovery_operations#recovery-operation-details).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/notifications/action/update_operations.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

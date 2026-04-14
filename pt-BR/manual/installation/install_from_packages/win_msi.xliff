@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/install_from_packages/win_msi.md">
+    <body>
+      <trans-unit id="7050624a" xml:space="preserve">
+        <source># 1 Windows agent installation from MSI</source>
+        <target># 1 Instalação do agent do Windows a partir do MSI</target>
+      </trans-unit>
+      <trans-unit id="04777b60" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix agent can be installed on Windows using 32-bit or 64-bit MSI installer packages, available for [download](https://www.zabbix.com/download_agents?os=Windows).
+
+Minimum OS requirements for MSI installation are:
+
+-   **For Zabbix agent:** Windows XP (64-bit) or Windows Server 2003
+-   **For Zabbix agent 2:** Windows 10 (32-bit) or Windows Server 2016
+
+32-bit packages cannot be installed on 64-bit systems.
+
+Packages include:
+
+-   TLS support (TLS configuration is optional)
+-   [Zabbix get](/manual/concepts/get) and [Zabbix sender](/manual/concepts/sender) utilities (can be installed alongside Zabbix agent/agent 2 or separately)
+
+::: noteimportant
+Zabbix agent 2 packages do not include loadable plugins (MongoDB, PostgreSQL, MSSQL), which need to be [downloaded and installed](#zabbix-agent-2-loadable-plugins) separately.
+:::
+
+Installation can be done using the [Setup Wizard](#installation-from-setup-wizard) or the [command line](#installation-from-command-line).
+
+Although installation using MSI packages is fully supported, installing at least [Microsoft .NET Framework 2](https://dotnet.microsoft.com/en-us/download/dotnet-framework) is recommended for proper error handling.
+
+::: noteimportant
+It is recommended to use the default installation location provided by the installer.
+Using a custom location without the necessary permissions may compromise the security of the installation.
+:::</source>
+        <target>#### Visão geral
+
+O agent do Zabbix pode ser instalado no Windows usando pacotes de instalação MSI de 32 ou 64 bits, disponíveis para [download](https://www.zabbix.com/download_agents?os=Windows).
+
+Os requisitos mínimos do sistema operacional para instalação via MSI são:
+
+-   **Para o agent do Zabbix:** Windows XP (64 bits) ou Windows Server 2003
+-   **Para o agent 2 do Zabbix:** Windows 10 (32 bits) ou Windows Server 2016
+
+Pacotes de 32 bits não podem ser instalados em sistemas de 64 bits.
+
+Os pacotes incluem:
+
+-   Suporte a TLS (a configuração de TLS é opcional)
+-   Utilitários [Zabbix get](/manual/concepts/get) e [Zabbix sender](/manual/concepts/sender) (podem ser instalados junto com o agent/agent 2 do Zabbix ou separadamente)
+
+::: noteimportant
+Os pacotes do agent 2 do Zabbix não incluem plugins carregáveis (MongoDB, PostgreSQL, MSSQL), que precisam ser [baixados e instalados](#zabbix-agent-2-loadable-plugins) separadamente.
+:::
+
+A instalação pode ser feita usando o [Assistente de Instalação](#installation-from-setup-wizard) ou a [linha de comando](#installation-from-command-line).
+
+Embora a instalação usando pacotes MSI seja totalmente suportada, recomenda-se instalar pelo menos o [Microsoft .NET Framework 2](https://dotnet.microsoft.com/en-us/download/dotnet-framework) para um tratamento adequado de erros.
+
+::: noteimportant
+Recomenda-se usar o local de instalação padrão fornecido pelo instalador.
+Usar um local personalizado sem as permissões necessárias pode comprometer a segurança da instalação.
+:::</target>
+      </trans-unit>
+      <trans-unit id="0fc3b21c" xml:space="preserve">
+        <source>#### Installation from Setup Wizard
+
+The following installation steps apply to both Zabbix agent and Zabbix agent 2.
+
+1\. Double-click the downloaded MSI file to start the installation:
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_b.png){width="600"}
+
+2\. Accept the End-User License Agreement:
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_c.png){width="600"}
+
+3\. Select the Zabbix components ([Agent daemon](/manual/concepts/agent), [Zabbix sender](/manual/concepts/sender), [Zabbix get](/manual/concepts/get)) to be installed:
+
+::: noteimportant
+It is recommended to use the default installation location provided by the installer.
+Using a custom location without the necessary permissions may compromise the security of the installation.
+:::
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_f.png){width="600"}
+
+4\. Configure the following parameters.
+Their values will be set in the Zabbix agent configuration file:
+
+|Parameter|Description|
+|--|--------|
+|*Host name*|The host name of the machine where Zabbix agent is being installed. Sets the [Hostname](/manual/appendix/config/zabbix_agentd_win#hostname) parameter.|
+|*Zabbix server IP/DNS*|A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers or Zabbix proxies. This parameter is **mandatory**. Sets the [Server](/manual/appendix/config/zabbix_agentd_win#server) parameter.|
+|*Agent listen port*|The agent will listen on this port for connections from the server. Sets the [ListenPort](/manual/appendix/config/zabbix_agentd_win#listenport) parameter.|
+|*Server or Proxy for active checks*|The Zabbix server/proxy address or cluster configuration to get [active checks](/manual/appendix/items/activepassive) from. The server/proxy address is an IP address or DNS name and optional port separated by colon. Sets the [ServerActive](/manual/appendix/config/zabbix_agentd_win#serveractive) parameter.|
+|*Enable PSK*|Mark the checkbox to enable TLS support [using pre-shared keys](/manual/encryption/using_pre_shared_keys). Sets the [TLSConnect](/manual/appendix/config/zabbix_agentd_win#tlsconnect) and [TLSAccept](/manual/appendix/config/zabbix_agentd_win#tlsaccept) parameters to `psk`.|
+|*Add agent location to the PATH*|Mark the checkbox to add Zabbix agent location to the system PATH variable.|
+
+::: noteclassic
+If an existing Zabbix agent is detected, the parameter values from its configuration file will be displayed.
+Additionally the existing configuration file will be renamed during installation, and a new configuration file will be created.
+:::
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_d.png){width="600"}
+
+5\. Configure PSK parameters if you marked the *Enable PSK* checkbox in the previous step.
+These parameters will also be set in the Zabbix agent configuration file:
+
+|Parameter|Description|
+|--|--------|
+|*Pre-shared key identity*|The pre-shared key identity string. Sets the [TLSPSKIdentity](/manual/appendix/config/zabbix_agentd_win#tlspskidentity) parameter.|
+|*Pre-shared key value*|The pre-shared key string value. Creates the psk.key file containing the key and sets the [TLSPSKFile](/manual/appendix/config/zabbix_agentd_win#tlspskfile) parameter to the key location (default: `C:\Program Files\Zabbix Agent\psk.key`). It is **recommended** to restrict access to the pre-shared key file by adjusting the file's security settings so that only Zabbix agent (or the user running the agent) can read it.|
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_e.png){width="600"}
+
+6\. Click *Install* to begin the installation.
+
+All selected Zabbix components and the Zabbix agent configuration file will be installed in your specified location (default: `C:\Program Files\Zabbix Agent`).
+The same applies to Zabbix agent 2, except additional configuration files for its [built-in plugins](/manual/extensions/plugins#built-in-plugins) will be installed in the `zabbix_agent2.d\plugins.d` subfolder.
+
+Additionally, zabbix\_agentd.exe (or zabbix\_agent2.exe) will be set up as a Windows service with delayed automatic startup (or automatic startup on Windows versions before Windows Vista/Server 2008).
+
+If a different version of Zabbix agent is running during installation, you will be prompted to choose either to close the application and try restarting it or leave it open, in which case a reboot will be required.
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_g.png){width="600"}
+
+7\. Click the *Finish* button to exit the Setup Wizard.
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_h.png){width="600"}</source>
+        <target>#### Instalação pelo Assistente de Configuração
+
+As etapas de instalação a seguir se aplicam tanto ao Zabbix agent quanto ao Zabbix agent 2.
+
+1\. Clique duas vezes no arquivo MSI baixado para iniciar a instalação:
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_b.png){width="600"}
+
+2\. Aceite o Contrato de Licença do Usuário Final:
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_c.png){width="600"}
+
+3\. Selecione os componentes do Zabbix ([Agent daemon](/manual/concepts/agent), [Zabbix sender](/manual/concepts/sender), [Zabbix get](/manual/concepts/get)) a serem instalados:
+
+::: noteimportant
+Recomenda-se usar o local de instalação padrão fornecido pelo instalador.
+Usar um local personalizado sem as permissões necessárias pode comprometer a segurança da instalação.
+:::
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_f.png){width="600"}
+
+4\. Configure os seguintes parâmetros.
+Seus valores serão definidos no arquivo de configuração do Zabbix agent:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Host name*|O nome do host da máquina onde o Zabbix agent está sendo instalado. Define o parâmetro [Hostname](/manual/appendix/config/zabbix_agentd_win#hostname).|
+|*Zabbix server IP/DNS*|Uma lista de endereços IP separados por vírgula, opcionalmente na notação CIDR, ou nomes DNS dos Zabbix servers ou Zabbix proxies. Este parâmetro é **obrigatório**. Define o parâmetro [Server](/manual/appendix/config/zabbix_agentd_win#server).|
+|*Agent listen port*|O agent irá escutar neste porto por conexões do server. Define o parâmetro [ListenPort](/manual/appendix/config/zabbix_agentd_win#listenport).|
+|*Server or Proxy for active checks*|O endereço do Zabbix server/proxy ou configuração de cluster para obter [verificações ativas](/manual/appendix/items/activepassive). O endereço do server/proxy é um endereço IP ou nome DNS e porta opcional separada por dois pontos. Define o parâmetro [ServerActive](/manual/appendix/config/zabbix_agentd_win#serveractive).|
+|*Enable PSK*|Marque a caixa de seleção para habilitar o suporte a TLS [usando chaves pré-compartilhadas](/manual/encryption/using_pre_shared_keys). Define os parâmetros [TLSConnect](/manual/appendix/config/zabbix_agentd_win#tlsconnect) e [TLSAccept](/manual/appendix/config/zabbix_agentd_win#tlsaccept) como `psk`.|
+|*Add agent location to the PATH*|Marque a caixa de seleção para adicionar o local do Zabbix agent à variável PATH do sistema.|
+
+::: noteclassic
+Se um Zabbix agent existente for detectado, os valores dos parâmetros de seu arquivo de configuração serão exibidos.
+Além disso, o arquivo de configuração existente será renomeado durante a instalação e um novo arquivo de configuração será criado.
+:::
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_d.png){width="600"}
+
+5\. Configure os parâmetros PSK se você marcou a caixa *Enable PSK* na etapa anterior.
+Esses parâmetros também serão definidos no arquivo de configuração do Zabbix agent:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Pre-shared key identity*|A string de identidade da chave pré-compartilhada. Define o parâmetro [TLSPSKIdentity](/manual/appendix/config/zabbix_agentd_win#tlspskidentity).|
+|*Pre-shared key value*|O valor da string da chave pré-compartilhada. Cria o arquivo psk.key contendo a chave e define o parâmetro [TLSPSKFile](/manual/appendix/config/zabbix_agentd_win#tlspskfile) para o local da chave (padrão: `C:\Program Files\Zabbix Agent\psk.key`). É **recomendado** restringir o acesso ao arquivo da chave pré-compartilhada ajustando as configurações de segurança do arquivo para que apenas o Zabbix agent (ou o usuário que executa o agent) possa lê-lo.|
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_e.png){width="600"}
+
+6\. Clique em *Install* para iniciar a instalação.
+
+Todos os componentes Zabbix selecionados e o arquivo de configuração do Zabbix agent serão instalados no local especificado (padrão: `C:\Program Files\Zabbix Agent`).
+O mesmo se aplica ao Zabbix agent 2, exceto que arquivos de configuração adicionais para seus [plugins integrados](/manual/extensions/plugins#built-in-plugins) serão instalados na subpasta `zabbix_agent2.d\plugins.d`.
+
+Além disso, o zabbix\_agentd.exe (ou zabbix\_agent2.exe) será configurado como um serviço do Windows com inicialização automática atrasada (ou inicialização automática em versões do Windows anteriores ao Windows Vista/Server 2008).
+
+Se uma versão diferente do Zabbix agent estiver em execução durante a instalação, será solicitado que você escolha entre fechar o aplicativo e tentar reiniciá-lo ou deixá-lo aberto, caso em que será necessário reiniciar o computador.
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_g.png){width="600"}
+
+7\. Clique no botão *Finish* para sair do Assistente de Configuração.
+
+![](../../../../assets/en/manual/installation/install_from_packages/msi0_h.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="1ca3dd90" xml:space="preserve">
+        <source>#### Installation from command line
+
+Zabbix agent can be installed from the command line by running the MSI installer with [msiexec](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec). For example:
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.0-windows-amd64-openssl.msi" /qn+ SERVER=192.0.2.0
+```
+
+This method allows for unattended installations and custom configurations using parameters.</source>
+        <target>#### Instalação pela linha de comando
+
+O agent do Zabbix pode ser instalado pela linha de comando executando o instalador MSI com o [msiexec](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec). Por exemplo:
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.0-windows-amd64-openssl.msi" /qn+ SERVER=192.0.2.0
+```
+
+Este método permite instalações não assistidas e configurações personalizadas usando parâmetros.</target>
+      </trans-unit>
+      <trans-unit id="89028c66" xml:space="preserve">
+        <source>##### Supported parameters
+
+Zabbix agent MSI installer packages support the following parameters for both Zabbix agent and Zabbix agent 2.
+
+::: noteclassic
+Zabbix agent/agent2 parameters are set in the configuration file during installation.
+Click a parameter name to view its detailed description and configuration examples on the [Zabbix agent (Windows)](/manual/appendix/config/zabbix_agentd_win) page.
+For Zabbix agent 2, refer to the [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win) page.
+:::
+
+|Parameter|Description|
+|--|--------|
+|ADDDEFAULT|A list of comma-delimited components to install in their default configuration. For more information, see [ADDDEFAULT property](https://learn.microsoft.com/en-us/windows/win32/msi/adddefault).&lt;br&gt;Possible values: `AgentProgram`, `GetProgram`, `SenderProgram`, `ALL`&lt;br&gt;Example: `ADDDEFAULT=AgentProgram,GetProgram`|
+|ADDLOCAL|A list of comma-delimited components to install locally. For more information, see [ADDLOCAL property](https://learn.microsoft.com/en-us/windows/win32/msi/addlocal).&lt;br&gt;Possible values: `AgentProgram`, `GetProgram`, `SenderProgram`, `ALL`&lt;br&gt;Example: `ADDLOCAL=AgentProgram,SenderProgram`|
+|ALLOWDENYKEY|A list of semicolon-delimited AllowKey or DenyKey parameters to [restrict Zabbix agent checks](/manual/config/items/restrict_checks). If necessary, use a backslash to escape the delimiter (`\;`). Sets the [AllowKey](/manual/appendix/config/zabbix_agentd#allowkey) and [DenyKey](/manual/appendix/config/zabbix_agentd#denykey) parameters in the agent configuration file.&lt;br&gt;Example: `ALLOWDENYKEY="AllowKey=system.run[more C:\Windows\System32\drivers\etc\hosts\\; echo 'File read complete'];DenyKey=system.run[*]"`|
+|CONF|The full pathname to a [template configuration file](#examples) for Zabbix agent. During installation, this file will become the agent configuration file. The file must contain at least the [Server](/manual/appendix/config/zabbix_agentd#server) and [LogFile](/manual/appendix/config/zabbix_agentd#logfile) parameters.&lt;br&gt;Example: `CONF="C:\full\path\to\example.conf"`|
+|DONOTSTART|Use `DONOTSTART=1` to prevent the MSI installer from starting the Zabbix agent service.&lt;br&gt;Supported in MSI installer packages since Zabbix 7.0.22.|
+|ENABLEPATH|Use `ENABLEPATH=1` to add Zabbix agent location to the system PATH variable.|
+|[ENABLEPERSISTENTBUFFER](/manual/appendix/config/zabbix_agent2_win#enablepersistentbuffer)|Zabbix agent 2 only. Enable the usage of local persistent storage for active items.|
+|[HOSTINTERFACE](/manual/appendix/config/zabbix_agentd_win#hostinterface)|An optional parameter that defines the host interface.|
+|[HOSTMETADATA](/manual/appendix/config/zabbix_agentd_win#hostmetadata)|An optional parameter that defines the host metadata.|
+|[HOSTMETADATAITEM](/manual/appendix/config/zabbix_agentd_win#hostmetadataitem)|An optional parameter that defines an item used for getting the host metadata.|
+|[HOSTNAME](/manual/appendix/config/zabbix_agentd_win#hostname)|An optional parameter that defines the hostname.|
+|[HOSTNAMEITEM](/manual/appendix/config/zabbix_agentd_win#hostnameitem)|An optional parameter that defines an item used for getting the host name.&lt;br&gt;Supported in MSI installer packages since Zabbix 7.0.22.|
+|[INCLUDE](/manual/appendix/config/zabbix_agentd_win#include)|A list of semicolon-delimited individual files or all files in a directory to include in the Zabbix agent configuration file.|
+|INSTALLFOLDER|The full pathname to a folder where Zabbix components and the Zabbix agent configuration file will be installed. For Zabbix agent 2, additional configuration files for [built-in plugins](/manual/extensions/plugins#built-in-plugins) will be installed in the `zabbix_agent2.d\plugins.d` subfolder.&lt;br&gt;Example: `INSTALLFOLDER="C:\Program Files\Zabbix Agent"`|
+|[LISTENIP](/manual/appendix/config/zabbix_agentd_win#listenip)|A list of comma-delimited IP addresses that the agent should listen on.|
+|[LISTENPORT](/manual/appendix/config/zabbix_agentd_win#listenport)|The agent will listen on this port for connections from the server.|
+|[LOGFILE](/manual/appendix/config/zabbix_agentd_win#logfile)|The name of the Zabbix agent log file.|
+|[LOGTYPE](/manual/appendix/config/zabbix_agentd_win#logtype)|The type of the log output.|
+|NONMSICONFNAME|The full pathname to a [custom configuration file](#examples) for Zabbix agent. During installation, any valid agent configuration parameters present in this file (limited to those listed in this table) will be written in the newly created agent configuration file. The file must contain at least the [Server](/manual/appendix/config/zabbix_agentd#server) parameter.&lt;br&gt;Example: `NONMSICONFNAME="C:\full\path\to\example.conf"`|
+|[PERSISTENTBUFFERFILE](/manual/appendix/config/zabbix_agent2_win#persistentbufferfile)|Zabbix agent 2 only. The file where Zabbix agent 2 should keep the SQLite database.|
+|[PERSISTENTBUFFERPERIOD](/manual/appendix/config/zabbix_agent2_win#persistentbufferperiod)|Zabbix agent 2 only. The time period for which data should be stored when there is no connection to the server or proxy.|
+|[SERVER](/manual/appendix/config/zabbix_agentd_win#server)|A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers or Zabbix proxies. This parameter is **mandatory**, except when STARTAGENTS is set to 0.|
+|[SERVERACTIVE](/manual/appendix/config/zabbix_agentd_win#serveractive)|The Zabbix server/proxy address or cluster configuration to get active checks from.|
+|SKIP|Use `SKIP=fw` to prevent the MSI installer from adding a Windows Firewall exception rule for Zabbix agent.|
+|[SOURCEIP](/manual/appendix/config/zabbix_agentd_win#sourceip)|The source IP address for outgoing connections to Zabbix server or Zabbix proxy, or for making connections while executing some items (web.page.get, net.tcp.port, etc.).&lt;br&gt;Supported in MSI installer packages since Zabbix 7.0.22.|
+|[STARTAGENTS](/manual/appendix/config/zabbix_agentd_win#startagents)|The number of pre-forked instances of zabbix_agentd that process passive checks.&lt;br&gt;If set to 0, passive checks are disabled and the agent will not listen on any TCP port.&lt;br&gt;Supported in MSI installer packages since Zabbix 7.0.22.|
+|STARTUPTYPE|Startup type of the Zabbix agent service. Possible values:&lt;br&gt;**automatic** - start the service automatically at Windows startup;&lt;br&gt;**delayed** - *(default)* delay starting the service after the automatically started services have completed startup (available on Windows Vista/Server 2008 and later versions);&lt;br&gt;**manual** - start the service manually (by a user or application);&lt;br&gt;**disabled** - disable the service so that it cannot be started by a user or application.&lt;br&gt;Example: `STARTUPTYPE=disabled`|
+|[STATUSPORT](/manual/appendix/config/zabbix_agent2_win#statusport)|Zabbix agent 2 only. If set, the agent will listen on this port for HTTP status requests (http://localhost:&lt;port&gt;/status).|
+|[TIMEOUT](/manual/appendix/config/zabbix_agentd_win#timeout)|Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix proxy or server.|
+|[TLSACCEPT](/manual/appendix/config/zabbix_agentd_win#tlsaccept)|The incoming connections to accept (used for passive checks). If set to `psk`, then TLSCONNECT will also be set to `psk` (unless specified otherwise).|
+|[TLSCAFILE](/manual/appendix/config/zabbix_agentd_win#tlscafile)|The full pathname of a file containing the top-level CA(s) certificates for peer certificate verification.|
+|[TLSCERTFILE](/manual/appendix/config/zabbix_agentd_win#tlscertfile)|The full pathname of a file containing the agent certificate or certificate chain.|
+|[TLSCONNECT](/manual/appendix/config/zabbix_agentd_win#tlsconnect)|How the agent should connect to Zabbix server or proxy (used for active checks). If set to `psk`, then TLSACCEPT will also be set to `psk` (unless specified otherwise).|
+|[TLSCRLFILE](/manual/appendix/config/zabbix_agentd_win#tlscrlfile)|The full pathname of a file containing revoked certificates.|
+|[TLSKEYFILE](/manual/appendix/config/zabbix_agentd_win#tlskeyfile)|The full pathname of a file containing the Zabbix agent private key.|
+|[TLSPSKFILE](/manual/appendix/config/zabbix_agentd_win#tlspskfile)|The full pathname of a file containing the Zabbix agent pre-shared key. If both TLSPSKFILE and TLSPSKVALUE are set, the value of TLSPSKVALUE will be written into the file specified in TLSPSKFILE. It is **recommended** to restrict access to the pre-shared key file by adjusting the file's security settings so that only Zabbix agent (or the user running the agent) can read it.|
+|[TLSPSKIDENTITY](/manual/appendix/config/zabbix_agentd_win#tlspskidentity)|The pre-shared key identity string.|
+|TLSPSKVALUE|The pre-shared key string value. If both TLSPSKFILE and TLSPSKVALUE are set, the value of TLSPSKVALUE will be written into the file specified in TLSPSKFILE.&lt;br&gt;Example: `TLSPSKVALUE=1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952`|
+|[TLSSERVERCERTISSUER](/manual/appendix/config/zabbix_agentd_win#tlsservercertissuer)|The allowed server (proxy) certificate issuer.|
+|[TLSSERVERCERTSUBJECT](/manual/appendix/config/zabbix_agentd_win#tlsservercertsubject)|The allowed server (proxy) certificate subject.|
+|[UNSAFEUSERPARAMETERS](/manual/appendix/config/zabbix_agentd_win#unsafeuserparameters)|Allow all characters to be passed in arguments to user-defined parameters.&lt;br&gt;Supported in MSI installer packages since Zabbix 7.0.22.|</source>
+        <target>##### Parâmetros suportados
+
+Os pacotes de instalação MSI do Zabbix agent suportam os seguintes parâmetros tanto para o Zabbix agent quanto para o Zabbix agent 2.
+
+::: noteclassic
+Os parâmetros do Zabbix agent/agent2 são definidos no arquivo de configuração durante a instalação.
+Clique no nome do parâmetro para ver sua descrição detalhada e exemplos de configuração na página [Zabbix agent (Windows)](/manual/appendix/config/zabbix_agentd_win).
+Para o Zabbix agent 2, consulte a página [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win).
+:::
+
+|Parâmetro|Descrição|
+|--|--------|
+|ADDDEFAULT|Uma lista de componentes separados por vírgula para instalar em sua configuração padrão. Para mais informações, consulte [propriedade ADDDEFAULT](https://learn.microsoft.com/en-us/windows/win32/msi/adddefault).&lt;br&gt;Valores possíveis: `AgentProgram`, `GetProgram`, `SenderProgram`, `ALL`&lt;br&gt;Exemplo: `ADDDEFAULT=AgentProgram,GetProgram`|
+|ADDLOCAL|Uma lista de componentes separados por vírgula para instalar localmente. Para mais informações, consulte [propriedade ADDLOCAL](https://learn.microsoft.com/en-us/windows/win32/msi/addlocal).&lt;br&gt;Valores possíveis: `AgentProgram`, `GetProgram`, `SenderProgram`, `ALL`&lt;br&gt;Exemplo: `ADDLOCAL=AgentProgram,SenderProgram`|
+|ALLOWDENYKEY|Uma lista de parâmetros AllowKey ou DenyKey separados por ponto e vírgula para [restringir verificações do Zabbix agent](/manual/config/items/restrict_checks). Se necessário, use uma barra invertida para escapar o delimitador (`\;`). Define os parâmetros [AllowKey](/manual/appendix/config/zabbix_agentd#allowkey) e [DenyKey](/manual/appendix/config/zabbix_agentd#denykey) no arquivo de configuração do agent.&lt;br&gt;Exemplo: `ALLOWDENYKEY="AllowKey=system.run[more C:\Windows\System32\drivers\etc\hosts\\; echo 'File read complete'];DenyKey=system.run[*]"`|
+|CONF|O caminho completo para um [arquivo de configuração de template](#examples) para o Zabbix agent. Durante a instalação, este arquivo se tornará o arquivo de configuração do agent. O arquivo deve conter pelo menos os parâmetros [Server](/manual/appendix/config/zabbix_agentd#server) e [LogFile](/manual/appendix/config/zabbix_agentd#logfile).&lt;br&gt;Exemplo: `CONF="C:\full\path\to\example.conf"`|
+|DONOTSTART|Use `DONOTSTART=1` para impedir que o instalador MSI inicie o serviço do Zabbix agent.&lt;br&gt;Suportado em pacotes de instalação MSI desde o Zabbix 7.0.22.|
+|ENABLEPATH|Use `ENABLEPATH=1` para adicionar a localização do Zabbix agent à variável PATH do sistema.|
+|[ENABLEPERSISTENTBUFFER](/manual/appendix/config/zabbix_agent2_win#enablepersistentbuffer)|Somente Zabbix agent 2. Habilita o uso de armazenamento persistente local para itens ativos.|
+|[HOSTINTERFACE](/manual/appendix/config/zabbix_agentd_win#hostinterface)|Um parâmetro opcional que define a interface do host.|
+|[HOSTMETADATA](/manual/appendix/config/zabbix_agentd_win#hostmetadata)|Um parâmetro opcional que define os metadados do host.|
+|[HOSTMETADATAITEM](/manual/appendix/config/zabbix_agentd_win#hostmetadataitem)|Um parâmetro opcional que define um item usado para obter os metadados do host.|
+|[HOSTNAME](/manual/appendix/config/zabbix_agentd_win#hostname)|Um parâmetro opcional que define o nome do host.|
+|[HOSTNAMEITEM](/manual/appendix/config/zabbix_agentd_win#hostnameitem)|Um parâmetro opcional que define um item usado para obter o nome do host.&lt;br&gt;Suportado em pacotes de instalação MSI desde o Zabbix 7.0.22.|
+|[INCLUDE](/manual/appendix/config/zabbix_agentd_win#include)|Uma lista de arquivos individuais separados por ponto e vírgula ou todos os arquivos em um diretório para incluir no arquivo de configuração do Zabbix agent.|
+|INSTALLFOLDER|O caminho completo para uma pasta onde os componentes do Zabbix e o arquivo de configuração do Zabbix agent serão instalados. Para o Zabbix agent 2, arquivos de configuração adicionais para [plugins embutidos](/manual/extensions/plugins#built-in-plugins) serão instalados na subpasta `zabbix_agent2.d\plugins.d`.&lt;br&gt;Exemplo: `INSTALLFOLDER="C:\Program Files\Zabbix Agent"`|
+|[LISTENIP](/manual/appendix/config/zabbix_agentd_win#listenip)|Uma lista de endereços IP separados por vírgula nos quais o agent deve escutar.|
+|[LISTENPORT](/manual/appendix/config/zabbix_agentd_win#listenport)|O agent irá escutar nesta porta por conexões do server.|
+|[LOGFILE](/manual/appendix/config/zabbix_agentd_win#logfile)|O nome do arquivo de log do Zabbix agent.|
+|[LOGTYPE](/manual/appendix/config/zabbix_agentd_win#logtype)|O tipo de saída do log.|
+|NONMSICONFNAME|O caminho completo para um [arquivo de configuração personalizado](#examples) para o Zabbix agent. Durante a instalação, quaisquer parâmetros de configuração válidos do agent presentes neste arquivo (limitados aos listados nesta tabela) serão gravados no novo arquivo de configuração do agent. O arquivo deve conter pelo menos o parâmetro [Server](/manual/appendix/config/zabbix_agentd#server).&lt;br&gt;Exemplo: `NONMSICONFNAME="C:\full\path\to\example.conf"`|
+|[PERSISTENTBUFFERFILE](/manual/appendix/config/zabbix_agent2_win#persistentbufferfile)|Somente Zabbix agent 2. O arquivo onde o Zabbix agent 2 deve manter o banco de dados SQLite.|
+|[PERSISTENTBUFFERPERIOD](/manual/appendix/config/zabbix_agent2_win#persistentbufferperiod)|Somente Zabbix agent 2. O período de tempo pelo qual os dados devem ser armazenados quando não houver conexão com o server ou proxy.|
+|[SERVER](/manual/appendix/config/zabbix_agentd_win#server)|Uma lista de endereços IP separados por vírgula, opcionalmente em notação CIDR, ou nomes DNS de Zabbix servers ou Zabbix proxies. Este parâmetro é **obrigatório**, exceto quando STARTAGENTS está definido como 0.|
+|[SERVERACTIVE](/manual/appendix/config/zabbix_agentd_win#serveractive)|O endereço do Zabbix server/proxy ou configuração de cluster para obter verificações ativas.|
+|SKIP|Use `SKIP=fw` para impedir que o instalador MSI adicione uma regra de exceção do Firewall do Windows para o Zabbix agent.|
+|[SOURCEIP](/manual/appendix/config/zabbix_agentd_win#sourceip)|O endereço IP de origem para conexões de saída para o Zabbix server ou Zabbix proxy, ou para fazer conexões ao executar alguns itens (web.page.get, net.tcp.port, etc.).&lt;br&gt;Suportado em pacotes de instalação MSI desde o Zabbix 7.0.22.|
+|[STARTAGENTS](/manual/appendix/config/zabbix_agentd_win#startagents)|O número de instâncias pré-forked do zabbix_agentd que processam verificações passivas.&lt;br&gt;Se definido como 0, as verificações passivas são desabilitadas e o agent não escutará em nenhuma porta TCP.&lt;br&gt;Suportado em pacotes de instalação MSI desde o Zabbix 7.0.22.|
+|STARTUPTYPE|Tipo de inicialização do serviço do Zabbix agent. Valores possíveis:&lt;br&gt;**automatic** - inicia o serviço automaticamente na inicialização do Windows;&lt;br&gt;**delayed** - *(padrão)* atrasa o início do serviço após a conclusão da inicialização dos serviços iniciados automaticamente (disponível no Windows Vista/Server 2008 e versões posteriores);&lt;br&gt;**manual** - inicia o serviço manualmente (por um usuário ou aplicativo);&lt;br&gt;**disabled** - desabilita o serviço para que ele não possa ser iniciado por um usuário ou aplicativo.&lt;br&gt;Exemplo: `STARTUPTYPE=disabled`|
+|[STATUSPORT](/manual/appendix/config/zabbix_agent2_win#statusport)|Somente Zabbix agent 2. Se definido, o agent irá escutar nesta porta por solicitações de status HTTP (http://localhost:&lt;port&gt;/status).|
+|[TIMEOUT](/manual/appendix/config/zabbix_agentd_win#timeout)|Especifica quanto tempo esperar (em segundos) para estabelecer conexão e trocar dados com o Zabbix proxy ou server.|
+|[TLSACCEPT](/manual/appendix/config/zabbix_agentd_win#tlsaccept)|As conexões de entrada a serem aceitas (usado para verificações passivas). Se definido como `psk`, então TLSCONNECT também será definido como `psk` (a menos que especificado de outra forma).|
+|[TLSCAFILE](/manual/appendix/config/zabbix_agentd_win#tlscafile)|O caminho completo de um arquivo contendo os certificados CA(s) de nível superior para verificação do certificado do peer.|
+|[TLSCERTFILE](/manual/appendix/config/zabbix_agentd_win#tlscertfile)|O caminho completo de um arquivo contendo o certificado do agent ou cadeia de certificados.|
+|[TLSCONNECT](/manual/appendix/config/zabbix_agentd_win#tlsconnect)|Como o agent deve se conectar ao Zabbix server ou proxy (usado para verificações ativas). Se definido como `psk`, então TLSACCEPT também será definido como `psk` (a menos que especificado de outra forma).|
+|[TLSCRLFILE](/manual/appendix/config/zabbix_agentd_win#tlscrlfile)|O caminho completo de um arquivo contendo certificados revogados.|
+|[TLSKEYFILE](/manual/appendix/config/zabbix_agentd_win#tlskeyfile)|O caminho completo de um arquivo contendo a chave privada do Zabbix agent.|
+|[TLSPSKFILE](/manual/appendix/config/zabbix_agentd_win#tlspskfile)|O caminho completo de um arquivo contendo a chave pré-compartilhada do Zabbix agent. Se ambos TLSPSKFILE e TLSPSKVALUE estiverem definidos, o valor de TLSPSKVALUE será gravado no arquivo especificado em TLSPSKFILE. É **recomendado** restringir o acesso ao arquivo da chave pré-compartilhada ajustando as configurações de segurança do arquivo para que apenas o Zabbix agent (ou o usuário que executa o agent) possa lê-lo.|
+|[TLSPSKIDENTITY](/manual/appendix/config/zabbix_agentd_win#tlspskidentity)|A string de identidade da chave pré-compartilhada.|
+|TLSPSKVALUE|O valor da string da chave pré-compartilhada. Se ambos TLSPSKFILE e TLSPSKVALUE estiverem definidos, o valor de TLSPSKVALUE será gravado no arquivo especificado em TLSPSKFILE.&lt;br&gt;Exemplo: `TLSPSKVALUE=1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952`|
+|[TLSSERVERCERTISSUER](/manual/appendix/config/zabbix_agentd_win#tlsservercertissuer)|O emissor do certificado do server (proxy) permitido.|
+|[TLSSERVERCERTSUBJECT](/manual/appendix/config/zabbix_agentd_win#tlsservercertsubject)|O assunto do certificado do server (proxy) permitido.|
+|[UNSAFEUSERPARAMETERS](/manual/appendix/config/zabbix_agentd_win#unsafeuserparameters)|Permite que todos os caracteres sejam passados como argumentos para parâmetros definidos pelo usuário.&lt;br&gt;Suportado em pacotes de instalação MSI desde o Zabbix 7.0.22.|</target>
+      </trans-unit>
+      <trans-unit id="bfabef9c" xml:space="preserve">
+        <source>##### Examples
+
+The following example installs Zabbix agent with custom configuration.
+It also enables TLS support [using pre-shared keys](/manual/encryption/using_pre_shared_keys).
+
+```bash
+mkdir "C:\Program Files\Zabbix Agent" 2&gt;nul
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.0-windows-amd64-openssl.msi" /qn+^
+ SERVER=192.0.2.0^
+ INSTALLFOLDER="C:\Program Files\Zabbix Agent"^
+ HOSTNAME=LAPTOP-IKP7S51S^
+ TLSACCEPT=psk^
+ TLSCONNECT=psk^
+ TLSPSKIDENTITY="PSK 001"^
+ TLSPSKFILE="C:\Program Files\Zabbix Agent\psk.key"^
+ TLSPSKVALUE=1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952^
+ ENABLEPATH=1^
+ ALLOWDENYKEY="AllowKey=system.run[type C:\Windows\System32\drivers\etc\hosts];DenyKey=system.run[*]"
+```
+
+The next example installs a newer version of Zabbix agent and uses a **template configuration file** (`CONF="C:\agent-template.conf"`).
+During installation, this file will become the agent configuration file.
+To inherit parameters from the old configuration file, use parameter placeholders (e.g., `[AllowDenyKey]`).
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.1-windows-amd64-openssl.msi" /qn+ CONF="C:\agent-template.conf"
+
+# agent-template.conf example:
+LogFile=[LogFile]
+[AllowDenyKey]
+Server=192.0.2.8
+Hostname=DESKTOP-X9F4A2B
+[Include]
+[TLSConnect]
+[TLSAccept]
+[TLSPSKIdentity]
+[TLSPSKFile]
+```
+
+Alternatively, you can use a **custom configuration file** (`NONMSICONFNAME="C:\agent-custom.conf"`).
+During installation, any valid agent configuration parameters present in this file (limited to those listed in the table above) will be written in the newly created agent configuration file.
+To keep existing agent configuration, define parameters to be preserved.
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.1-windows-amd64-openssl.msi" /qn+ NONMSICONFNAME="C:\agent-custom.conf"
+
+# agent-custom.conf example:
+Server=192.0.2.8
+Hostname=DESKTOP-X9F4A2B
+```</source>
+        <target>##### Exemplos
+
+O exemplo a seguir instala o agent Zabbix com configuração personalizada.
+Também habilita o suporte a TLS [usando chaves pré-compartilhadas](/manual/encryption/using_pre_shared_keys).
+
+```bash
+mkdir "C:\Program Files\Zabbix Agent" 2&gt;nul
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.0-windows-amd64-openssl.msi" /qn+^
+ SERVER=192.0.2.0^
+ INSTALLFOLDER="C:\Program Files\Zabbix Agent"^
+ HOSTNAME=LAPTOP-IKP7S51S^
+ TLSACCEPT=psk^
+ TLSCONNECT=psk^
+ TLSPSKIDENTITY="PSK 001"^
+ TLSPSKFILE="C:\Program Files\Zabbix Agent\psk.key"^
+ TLSPSKVALUE=1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952^
+ ENABLEPATH=1^
+ ALLOWDENYKEY="AllowKey=system.run[type C:\Windows\System32\drivers\etc\hosts];DenyKey=system.run[*]"
+```
+
+O próximo exemplo instala uma versão mais recente do agent Zabbix e usa um **arquivo de configuração de template** (`CONF="C:\agent-template.conf"`).
+Durante a instalação, este arquivo se tornará o arquivo de configuração do agent.
+Para herdar parâmetros do arquivo de configuração antigo, use marcadores de parâmetro (por exemplo, `[AllowDenyKey]`).
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.1-windows-amd64-openssl.msi" /qn+ CONF="C:\agent-template.conf"
+
+# Exemplo de agent-template.conf:
+LogFile=[LogFile]
+[AllowDenyKey]
+Server=192.0.2.8
+Hostname=DESKTOP-X9F4A2B
+[Include]
+[TLSConnect]
+[TLSAccept]
+[TLSPSKIdentity]
+[TLSPSKFile]
+```
+
+Alternativamente, você pode usar um **arquivo de configuração personalizado** (`NONMSICONFNAME="C:\agent-custom.conf"`).
+Durante a instalação, quaisquer parâmetros de configuração válidos do agent presentes neste arquivo (limitados aos listados na tabela acima) serão gravados no novo arquivo de configuração do agent criado.
+Para manter a configuração existente do agent, defina os parâmetros a serem preservados.
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent-7.0.1-windows-amd64-openssl.msi" /qn+ NONMSICONFNAME="C:\agent-custom.conf"
+
+# Exemplo de agent-custom.conf:
+Server=192.0.2.8
+Hostname=DESKTOP-X9F4A2B
+```</target>
+      </trans-unit>
+      <trans-unit id="9b130c01" xml:space="preserve">
+        <source>#### Zabbix agent 2 loadable plugins
+
+Zabbix agent 2 [loadable plugins](/manual/extensions/plugins#loadable-plugins) can be installed on Windows using 64-bit MSI installer packages, available for [download](https://www.zabbix.com/download_agents?version=7.0+LTS&amp;os=Windows&amp;encryption=No+encryption).
+The Ember+ plugin is included in these packages since Zabbix 7.0.10.
+
+Minimum OS requirements for MSI installation are Windows 10 (64-bit) or Windows Server 2016.
+
+Similarly to Zabbix agent/agent2, loadable plugins can be installed using the Setup Wizard or the command line.
+
+::: noteimportant
+Before installing a plugin, please check its README file.
+It may contain specific requirements and installation instructions.
+:::</source>
+        <target>#### Plugins carregáveis do Zabbix agent 2
+
+Plugins [carregáveis](/manual/extensions/plugins#loadable-plugins) do Zabbix agent 2 podem ser instalados no Windows usando pacotes de instalação MSI de 64 bits, disponíveis para [download](https://www.zabbix.com/download_agents?version=7.0+LTS&amp;os=Windows&amp;encryption=No+encryption).
+O plugin Ember+ está incluído nesses pacotes desde o Zabbix 7.0.10.
+
+Os requisitos mínimos de SO para instalação via MSI são Windows 10 (64 bits) ou Windows Server 2016.
+
+Assim como o Zabbix agent/agent2, os plugins carregáveis podem ser instalados usando o Assistente de Instalação ou a linha de comando.
+
+::: noteimportant
+Antes de instalar um plugin, verifique o arquivo README do mesmo.
+Ele pode conter requisitos específicos e instruções de instalação.
+:::</target>
+      </trans-unit>
+      <trans-unit id="a26895d4" xml:space="preserve">
+        <source>##### Installation from Setup Wizard
+
+1\. Double-click the downloaded MSI file to start the installation.
+
+2\. Accept the End-User License Agreement.
+
+3\. Select the Zabbix agent 2 loadable plugins to be installed.
+
+::: noteimportant
+It is recommended to use the default installation location provided by the installer.
+Using a custom location without the necessary permissions may compromise the security of the installation.
+:::
+
+4\. Click *Install* to begin the installation.
+
+All selected Zabbix agent 2 loadable plugins will be installed in your specified location (default: `C:\Program Files\Zabbix Agent 2`), with their configuration files installed in the `zabbix_agent2.d` subfolder.
+
+5\. Click the *Finish* button to exit the Setup Wizard.</source>
+        <target>##### Instalação pelo Assistente de Configuração
+
+1\. Clique duas vezes no arquivo MSI baixado para iniciar a instalação.
+
+2\. Aceite o Contrato de Licença do Usuário Final.
+
+3\. Selecione os plugins carregáveis do Zabbix agent 2 a serem instalados.
+
+::: noteimportant
+Recomenda-se usar o local de instalação padrão fornecido pelo instalador.
+Usar um local personalizado sem as permissões necessárias pode comprometer a segurança da instalação.
+:::
+
+4\. Clique em *Instalar* para iniciar a instalação.
+
+Todos os plugins carregáveis do Zabbix agent 2 selecionados serão instalados no local especificado (padrão: `C:\Program Files\Zabbix Agent 2`), com seus arquivos de configuração instalados na subpasta `zabbix_agent2.d`.
+
+5\. Clique no botão *Concluir* para sair do Assistente de Configuração.</target>
+      </trans-unit>
+      <trans-unit id="66e05c49" xml:space="preserve">
+        <source>##### Installation from command line
+
+Zabbix agent 2 loadable plugins can be installed from the command line by running the MSI installer with [msiexec](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec). For example:
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent2_plugins-7.0.0-windows-amd64.msi" /qn+
+```
+
+Zabbix agent 2 loadable plugin MSI installer packages support the following parameters.
+
+|Parameter|Description|
+|--|--------|
+|ADDDEFAULT|A list of comma-delimited components to install in their default configuration. For more information, see [ADDDEFAULT property](https://learn.microsoft.com/en-us/windows/win32/msi/adddefault).&lt;br&gt;Possible values: `ALL`, `EmberplusPlugin`, `MongodbPlugin`, `MssqlPlugin`, `PostgresqlPlugin`&lt;br&gt;Example: `ADDDEFAULT=MongodbPlugin,PostgresqlPlugin`|
+|ADDLOCAL|A list of comma-delimited components to install locally. For more information, see [ADDLOCAL property](https://learn.microsoft.com/en-us/windows/win32/msi/addlocal).&lt;br&gt;Possible values: `ALL`, `EmberplusPlugin`, `MongodbPlugin`, `MssqlPlugin`, `PostgresqlPlugin`&lt;br&gt;Example: `ADDLOCAL=MongodbPlugin,MssqlPlugin`|
+|INSTALLFOLDER|The full pathname to a folder where Zabbix components will be installed, with their configuration files installed in the `zabbix_agent2.d` subfolder.&lt;br&gt;Example: `INSTALLFOLDER="C:\Program Files\Zabbix Agent 2"`|</source>
+        <target>##### Instalação pela linha de comando
+
+Os plugins carregáveis do agent 2 do Zabbix podem ser instalados pela linha de comando executando o instalador MSI com o [msiexec](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec). Por exemplo:
+
+```bash
+msiexec.exe /l*v "C:\package.log" /i "C:\zabbix_agent2_plugins-7.0.0-windows-amd64.msi" /qn+
+```
+
+Os pacotes do instalador MSI dos plugins carregáveis do agent 2 do Zabbix suportam os seguintes parâmetros.
+
+|Parâmetro|Descrição|
+|--|--------|
+|ADDDEFAULT|Uma lista de componentes separados por vírgula para instalar em sua configuração padrão. Para mais informações, veja [propriedade ADDDEFAULT](https://learn.microsoft.com/en-us/windows/win32/msi/adddefault).&lt;br&gt;Valores possíveis: `ALL`, `EmberplusPlugin`, `MongodbPlugin`, `MssqlPlugin`, `PostgresqlPlugin`&lt;br&gt;Exemplo: `ADDDEFAULT=MongodbPlugin,PostgresqlPlugin`|
+|ADDLOCAL|Uma lista de componentes separados por vírgula para instalar localmente. Para mais informações, veja [propriedade ADDLOCAL](https://learn.microsoft.com/en-us/windows/win32/msi/addlocal).&lt;br&gt;Valores possíveis: `ALL`, `EmberplusPlugin`, `MongodbPlugin`, `MssqlPlugin`, `PostgresqlPlugin`&lt;br&gt;Exemplo: `ADDLOCAL=MongodbPlugin,MssqlPlugin`|
+|INSTALLFOLDER|O caminho completo para uma pasta onde os componentes do Zabbix serão instalados, com seus arquivos de configuração instalados na subpasta `zabbix_agent2.d`.&lt;br&gt;Exemplo: `INSTALLFOLDER="C:\Program Files\Zabbix Agent 2"`|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

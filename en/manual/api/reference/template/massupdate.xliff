@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/template/massupdate.md">
+    <body>
+      <trans-unit id="e42e8a0a" xml:space="preserve">
+        <source># template.massupdate</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cf27d8f8" xml:space="preserve">
+        <source>### Description
+
+`object template.massupdate(object parameters)`
+
+This method allows to simultaneously replace or remove related objects
+and update properties on multiple templates.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1f7d5759" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the templates to update and the objects to replace for the templates.
+
+The method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|templates|object/array|[Templates](/manual/api/reference/template/object) to be updated.&lt;br&gt;&lt;br&gt;The templates must have only the `templateid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|groups|object/array|[Template groups](/manual/api/reference/templategroup/object) to replace the current template groups the templates belong to.&lt;br&gt;&lt;br&gt;The template groups must have only the `groupid` property defined.|
+|macros|object/array|[User macros](/manual/api/reference/usermacro/object) to replace all of the current user macros on the given templates.|
+|templates\_clear|object/array|[Templates](/manual/api/reference/template/object) to unlink and clear from the given templates.&lt;br&gt;&lt;br&gt;The templates must have only the `templateid` property defined.|
+|templates\_link|object/array|[Templates](/manual/api/reference/template/object) to replace the currently linked templates.&lt;br&gt;&lt;br&gt;The templates must have only the `templateid` property defined.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dcba01c8" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated templates
+under the `templateids` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d18b091c" xml:space="preserve">
+        <source>#### Unlinking a template
+
+Unlink and clear template "10091" from the given templates.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.massupdate",
+    "params": {
+        "templates": [
+            {
+                "templateid": "10085"
+            },
+            {
+                "templateid": "10086"
+            }
+        ],
+        "templates_clear": [
+            {
+                "templateid": "10091"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "10085",
+            "10086"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0ecefb75" xml:space="preserve">
+        <source>#### Replacing user macros
+
+Replace all user macros with the given user macro on multiple templates.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.massupdate",
+    "params": {
+        "templates": [
+            {
+                "templateid": "10074"
+            },
+            {
+                "templateid": "10075"
+            },
+            {
+                "templateid": "10076"
+            },
+            {
+                "templateid": "10077"
+            }
+        ],
+        "macros": [
+            {
+                "macro": "{$AGENT.TIMEOUT}",
+                "value": "5m",
+                "description": "Timeout after which agent is considered unavailable. Works only for agents reachable from Zabbix server/proxy (passive mode)."
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "10074",
+            "10075",
+            "10076",
+            "10077"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5d283e35" xml:space="preserve">
+        <source>### See also
+
+-   [template.update](update)
+-   [template.massadd](massadd)
+-   [Template group](/manual/api/reference/templategroup/object#template-group)
+-   [User macro](/manual/api/reference/usermacro/object#hosttemplate-level-macro)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b5f8dcd9" xml:space="preserve">
+        <source>### Source
+
+CTemplate::massUpdate() in
+*ui/include/classes/api/services/CTemplate.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massupdate.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/template/delete.md">
+    <body>
+      <trans-unit id="a7242998" xml:space="preserve">
+        <source># template.delete</source>
+        <target># template.delete</target>
+      </trans-unit>
+      <trans-unit id="484b4ad2" xml:space="preserve">
+        <source>### Description
+
+`object template.delete(array templateIds)`
+
+This method allows to delete templates.
+
+Deleting a template will cause deletion of all template entities (items,
+triggers, graphs, etc.). To leave template entities with the hosts, but
+delete the template itself, first unlink the template from required
+hosts using one of these methods:
+[template.update](/manual/api/reference/template/update),
+[template.massupdate](/manual/api/reference/template/massupdate),
+[host.update](/manual/api/reference/host/update),
+[host.massupdate](/manual/api/reference/host/massupdate).
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object template.delete(array templateIds)`
+
+Este método permite excluir templates.
+
+Excluir um template causará a exclusão de todas as entidades do template (items,
+triggers, gráficos, etc.). Para deixar as entidades do template nos hosts, mas
+excluir o template em si, primeiro desvincule o template dos hosts necessários usando um destes métodos:
+[template.update](/manual/api/reference/template/update),
+[template.massupdate](/manual/api/reference/template/massupdate),
+[host.update](/manual/api/reference/host/update),
+[host.massupdate](/manual/api/reference/host/massupdate).
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1fbebaa3" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the templates to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos templates a serem deletados.</target>
+      </trans-unit>
+      <trans-unit id="fdd33aa6" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted templates
+under the `templateids` property.</source>
+        <target>### Retorno de valores
+
+`(object)` Retorna um objeto contendo os IDs dos templates deletados na propriedade 
+`templateids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="3c8960bb" xml:space="preserve">
+        <source>#### Deleting multiple templates
+
+Delete two templates.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.delete",
+    "params": [
+        "13",
+        "32"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "13",
+            "32"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo múltiplos templates
+
+Exclua dois templates.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.delete",
+    "params": [
+        "13",
+        "32"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "13",
+            "32"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="bfde186e" xml:space="preserve">
+        <source>### Source
+
+CTemplate::delete() in *ui/include/classes/api/services/CTemplate.php*.</source>
+        <target>### Fonte
+
+CTemplate::delete() in *ui/include/classes/api/services/CTemplate.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

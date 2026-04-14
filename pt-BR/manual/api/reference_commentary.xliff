@@ -1,0 +1,665 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference_commentary.md">
+    <body>
+      <trans-unit id="6d056871" xml:space="preserve">
+        <source># Appendix 1. Reference commentary</source>
+        <target># Apêndice 1. Comentário de referência</target>
+      </trans-unit>
+      <trans-unit id="6594bdc4" xml:space="preserve">
+        <source>### Notation</source>
+        <target>### Notação</target>
+      </trans-unit>
+      <trans-unit id="2df08058" xml:space="preserve">
+        <source>#### Data types
+
+The Zabbix API supports the following data types as input:
+
+|Type|Description|
+|--|--------|
+|ID|A unique identifier used to reference an entity.|
+|boolean|A boolean value (either `true` or `false`).|
+|flag|A value that is considered to be `true` if passed and not equal to `null`; otherwise, the value is considered to be `false`.|
+|integer|A whole number.|
+|float|A floating point number.|
+|string|A text string.|
+|text|A longer text string.|
+|timestamp|A Unix timestamp.|
+|array|An ordered sequence of values (a plain array).|
+|object|An associative array.|
+|query|A value that defines the data to be returned. The value can be defined as an array of property names (to return only specific properties), or as one of the predefined values:&lt;br&gt;`extend` - returns all object properties;&lt;br&gt;`count` - returns the number of retrieved records, supported only by certain subselects.|
+
+::: noteimportant
+Zabbix API always returns values as strings or
+arrays only.
+:::</source>
+        <target>#### Tipos de dados
+
+A API do Zabbix suporta os seguintes tipos de dados como entrada:
+
+|Tipo|Descrição|
+|--|--------|
+|ID|Um identificador exclusivo usado para referenciar uma entidade.|
+|boolean|Um valor booleano (`true` ou `false`).|
+|flag|Um valor que é considerado como `true` se passado e não for igual a `null`; caso contrário, o valor é considerado como `false`.|
+|integer|Um número inteiro.|
+|float|Um número de ponto flutuante.|
+|string|Uma string de texto.|
+|text|Uma string de texto mais longa.|
+|timestamp|Um timestamp Unix.|
+|array|Uma sequência ordenada de valores (um array simples).|
+|object|Um array associativo.|
+|query|Um valor que define os dados a serem retornados. O valor pode ser definido como um array de nomes de propriedades (para retornar apenas propriedades específicas) ou como um dos valores predefinidos:&lt;br&gt;`extend` - retorna todas as propriedades do objeto;&lt;br&gt;`count` - retorna o número de registros recuperados, suportado apenas por alguns subselects.|
+
+::: noteimportant
+A API do Zabbix sempre retorna valores apenas como strings ou arrays.
+:::</target>
+      </trans-unit>
+      <trans-unit id="a2c16a18" xml:space="preserve">
+        <source>#### Property behavior
+
+Some of the object properties are marked with short labels to describe their behavior. The following labels are used:
+
+-   ***read-only*** - the value of the property is set automatically and cannot be defined or changed by the user, even in some specific conditions (e.g., *read-only* for inherited objects or discovered objects);
+-   ***write-only*** - the value of the property can be set, but cannot be accessed after;
+-   ***constant*** - the value of the property can be set when creating an object, but cannot be changed after;
+-   ***supported*** - the value of the property is not required to be set, but is allowed to be set in some specific conditions (e.g., *supported* if `type` is set to "Simple check", "External check", "SSH agent", "TELNET agent", or "HTTP agent"); note, however, that *supported* properties may still be set to their default values regardless of conditions;
+-   ***required*** - the value of the property is required to be set for all operations (except get operations) or in some specific conditions (e.g., *required* for create operations; *required* if `operationtype` is set to "global script" and `opcommand_hst` is not set).
+
+::: noteclassic
+For update operations, a property is considered as "set" when setting it during the update operation.
+:::
+
+Properties that are not marked with labels are optional.</source>
+        <target>#### Comportamento da propriedade
+
+Algumas das propriedades do objeto são marcadas com rótulos curtos para descrever seu comportamento. Os seguintes rótulos são usados:
+
+-   ***somente leitura*** - o valor da propriedade é definido automaticamente e não pode ser definido ou alterado pelo usuário, mesmo em algumas condições específicas (por exemplo, *somente leitura* para objetos herdados ou objetos descobertos);
+-   ***somente gravação*** - o valor da propriedade pode ser definido, mas não pode ser acessado posteriormente;
+-   ***constante*** - o valor da propriedade pode ser definido ao criar um objeto, mas não pode ser alterado posteriormente;
+-   ***suportado*** - o valor da propriedade não é obrigatório, mas pode ser definido em algumas condições específicas (por exemplo, *suportado* se `type` for definido como "Verificação simples", "Verificação externa", "Agente SSH", "Agente TELNET" ou "Agente HTTP"); observe, no entanto, que as propriedades *suportadas* ainda podem ser definidas para seus valores padrão, independentemente das condições;
+-   ***obrigatório*** - o valor da propriedade é obrigatório para todas as operações (exceto operações de obtenção) ou em algumas condições específicas (por exemplo, *obrigatório* para operações de criação; *obrigatório* se `operationtype` for definido como "script global" e `opcommand_hst` não estiver definido).
+
+::: noteclassic
+Para operações de atualização, uma propriedade é considerada como "definida" ao defini-la durante a operação de atualização.
+:::
+
+As propriedades que não são marcadas com rótulos são opcionais.</target>
+      </trans-unit>
+      <trans-unit id="f255da9d" xml:space="preserve">
+        <source>#### Parameter behavior
+
+Some of the operation parameters are marked with short labels to describe their behavior for the operation. The following labels are used:
+
+-   ***read-only*** - the value of the parameter is set automatically and cannot be defined or changed by the user, even in some specific conditions (e.g., *read-only* for inherited objects or discovered objects);
+-   ***write-only*** - the value of the parameter can be set, but cannot be accessed after;
+-   ***supported*** - the value of the parameter is not required to be set, but is allowed to be set in some specific conditions (e.g., *supported* if `operating_mode` of Proxy object is set to "passive proxy"); note, however, that *supported* parameters may still be set to their default values regardless of conditions;
+-   ***required*** - the value of the parameter is required to be set.
+
+Parameters that are not marked with labels are optional.</source>
+        <target>#### Comportamento do parâmetro
+
+Alguns dos parâmetros de operação são marcados com rótulos curtos para descrever seu comportamento para a operação. Os seguintes rótulos são usados:
+
+-   ***somente leitura*** - o valor do parâmetro é definido automaticamente e não pode ser definido ou alterado pelo usuário, mesmo em algumas condições específicas (por exemplo, *somente leitura* para objetos herdados ou objetos descobertos);
+-   ***somente gravação*** - o valor do parâmetro pode ser definido, mas não pode ser acessado depois;
+-   ***suportado*** - o valor do parâmetro não precisa ser definido, mas pode ser definido em algumas condições específicas (por exemplo, *suportado* se `operating_mode` do objeto Proxy estiver definido como "proxy passivo"); observe, no entanto, que os parâmetros *suportados* ainda podem ser definidos para seus valores padrão, independentemente das condições;
+-   ***obrigatório*** - o valor do parâmetro deve ser definido.
+
+Os parâmetros que não estão marcados com rótulos são opcionais.</target>
+      </trans-unit>
+      <trans-unit id="5e99748d" xml:space="preserve">
+        <source>### Reserved ID value "0"
+
+Reserved ID value "0" can be used to filter elements and to remove
+referenced objects. For example, to remove a referenced proxy from a
+host, proxyid should be set to 0 ("proxyid": "0") or to
+filter hosts monitored by server option proxyids should be set to 0
+("proxyids": "0").</source>
+        <target>### Valor de ID reservado "0"
+
+O valor de ID reservado "0" pode ser usado para filtrar elementos e remover
+objetos referenciados. Por exemplo, para remover um proxy referenciado de um
+host, proxyid deve ser definido como 0 ("proxyid": "0") ou para
+filtrar hosts monitorados pela opção server, proxyids deve ser definido como 0
+("proxyids": "0").</target>
+      </trans-unit>
+      <trans-unit id="b4e0f5ab" xml:space="preserve">
+        <source>### Common "get" method parameters
+
+The following parameters are supported by all `get` methods:
+
+|Parameter|[Type](#data-types)|Description|
+|-|-|--------|
+|countOutput|boolean|Return the number of records in the result instead of the actual data.|
+|editable|boolean|If set to `true`, return only objects that the user has write permissions to.&lt;br&gt;&lt;br&gt;Default: `false`.|
+|excludeSearch|boolean|Return results that do not match the criteria given in the `search` parameter.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names (e.g., Host object properties in `host.get`, Item object properties in `item.get`, etc.), and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Does not support properties of `text` [data type](#data-types).&lt;br&gt;&lt;br&gt;Note that some methods have specific functionality for this parameter, which is described on the method page (e.g., the `filter` parameter in [host.get](/manual/api/reference/host/get) also supports Host interface properties).|
+|limit|integer|Limit the number of records returned.|
+|output|query|Object properties to be returned.&lt;br&gt;&lt;br&gt;Note that the object ID (i.e., `hostid`, `itemid`, etc.) is always included in the response, even if it is not specified in the `output` parameter.&lt;br&gt;&lt;br&gt;Default: `extend`.|
+|preservekeys|boolean|Use IDs as keys in the resulting array.|
+|search|object|Return results that match the given pattern (case-insensitive).&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names (e.g., Host object properties in `host.get`, Item object properties in `item.get`, etc.), and the values are strings to search for. If no additional options are given, this will perform a `LIKE "%…%"` search.&lt;br&gt;&lt;br&gt;Supports only properties of `string` and `text` [data type](#data-types).&lt;br&gt;&lt;br&gt;Note that some methods have specific functionality for this parameter, which is described on the method page (e.g., the `search` parameter in [host.get](/manual/api/reference/host/get) also supports Host interface properties).|
+|searchByAny|boolean|If set to `true`, return results that match any of the criteria given in the `filter` or `search` parameter instead of all of them.&lt;br&gt;&lt;br&gt;Default: `false`.|
+|searchWildcardsEnabled|boolean|If set to `true`, enables the use of "\*" as a wildcard character in the `search` parameter.&lt;br&gt;&lt;br&gt;Default: `false`.|
+|sortfield|string/array|Sort the result by the given properties. Refer to a specific API get method description for a list of properties that can be used for sorting. Macros are not expanded before sorting.&lt;br&gt;&lt;br&gt;If no value is specified, data will be returned unsorted.|
+|sortorder|string/array|Order of sorting. If an array is passed, each value will be matched to the corresponding property given in the `sortfield` parameter.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;`ASC` - *(default)* ascending;&lt;br&gt;`DESC` - descending.|
+|startSearch|boolean|The `search` parameter will compare the beginning of fields, that is, perform a `LIKE "…%"` search instead.&lt;br&gt;&lt;br&gt;Ignored if `searchWildcardsEnabled` is set to `true`.|</source>
+        <target>### Parâmetros comuns do método "get"
+
+Os seguintes parâmetros são suportados por todos os métodos `get`:
+
+|Parâmetro|[Tipo](#data-types)|Descrição|
+|-|-|--------|
+|countOutput|boolean|Retorna o número de registros no resultado em vez dos dados reais.|
+|editable|boolean|Se definido como `true`, retorna apenas objetos para os quais o usuário tem permissões de escrita.&lt;br&gt;&lt;br&gt;Padrão: `false`.|
+|excludeSearch|boolean|Retorna resultados que não correspondem aos critérios fornecidos no parâmetro `search`.|
+|filter|object|Retorna apenas os resultados que correspondem exatamente ao filtro fornecido.&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades (por exemplo, propriedades do objeto Host em `host.get`, propriedades do objeto Item em `item.get`, etc.), e os valores são um único valor ou um array de valores para comparar.&lt;br&gt;&lt;br&gt;Não suporta propriedades do tipo de dado `text` [data type](#data-types).&lt;br&gt;&lt;br&gt;Observe que alguns métodos têm funcionalidades específicas para este parâmetro, que são descritas na página do método (por exemplo, o parâmetro `filter` em [host.get](/manual/api/reference/host/get) também suporta propriedades da interface do Host).|
+|limit|integer|Limita o número de registros retornados.|
+|output|query|Propriedades do objeto a serem retornadas.&lt;br&gt;&lt;br&gt;Observe que o ID do objeto (ou seja, `hostid`, `itemid`, etc.) é sempre incluído na resposta, mesmo que não seja especificado no parâmetro `output`.&lt;br&gt;&lt;br&gt;Padrão: `extend`.|
+|preservekeys|boolean|Usa os IDs como chaves no array resultante.|
+|search|object|Retorna resultados que correspondem ao padrão fornecido (case-insensitive).&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades (por exemplo, propriedades do objeto Host em `host.get`, propriedades do objeto Item em `item.get`, etc.), e os valores são strings a serem pesquisadas. Se nenhuma opção adicional for fornecida, será realizada uma pesquisa `LIKE "%…%"`.&lt;br&gt;&lt;br&gt;Suporta apenas propriedades dos tipos de dado `string` e `text` [data type](#data-types).&lt;br&gt;&lt;br&gt;Observe que alguns métodos têm funcionalidades específicas para este parâmetro, que são descritas na página do método (por exemplo, o parâmetro `search` em [host.get](/manual/api/reference/host/get) também suporta propriedades da interface do Host).|
+|searchByAny|boolean|Se definido como `true`, retorna resultados que correspondem a qualquer um dos critérios fornecidos nos parâmetros `filter` ou `search` em vez de todos eles.&lt;br&gt;&lt;br&gt;Padrão: `false`.|
+|searchWildcardsEnabled|boolean|Se definido como `true`, habilita o uso de "\*" como caractere curinga no parâmetro `search`.&lt;br&gt;&lt;br&gt;Padrão: `false`.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas. Consulte a descrição do método get da API específica para uma lista de propriedades que podem ser usadas para ordenação. Macros não são expandidas antes da ordenação.&lt;br&gt;&lt;br&gt;Se nenhum valor for especificado, os dados serão retornados sem ordenação.|
+|sortorder|string/array|Ordem da ordenação. Se um array for passado, cada valor será associado à propriedade correspondente fornecida no parâmetro `sortfield`.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;`ASC` - *(padrão)* ascendente;&lt;br&gt;`DESC` - descendente.|
+|startSearch|boolean|O parâmetro `search` irá comparar o início dos campos, ou seja, realizará uma pesquisa `LIKE "…%"`.&lt;br&gt;&lt;br&gt;Ignorado se `searchWildcardsEnabled` estiver definido como `true`.|</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="7a121fac" xml:space="preserve">
+        <source>#### User permission check
+
+Does the user have permission to write to hosts whose names begin with
+"MySQL" or "Linux" ?
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "countOutput": true,
+        "search": {
+            "host": ["MySQL", "Linux"]
+        },
+        "editable": true,
+        "startSearch": true,
+        "searchByAny": true
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "0",
+    "id": 1
+}
+```
+
+::: noteclassic
+Zero result means no hosts with read/write
+permissions.
+:::</source>
+        <target>#### Verificação de permissão do usuário
+
+O usuário tem permissão para gravar em hosts cujos nomes começam com
+"MySQL" ou "Linux"?
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "countOutput": true,
+        "search": {
+            "host": ["MySQL", "Linux"]
+        },
+        "editable": true,
+        "startSearch": true,
+        "searchByAny": true
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "0",
+    "id": 1
+}
+```
+
+::: noteclassic
+Resultado zero significa que não há hosts com permissões de leitura/gravação.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ea3cccd8" xml:space="preserve">
+        <source>#### Mismatch counting
+
+Count the number of hosts whose names do not contain the substring
+"ubuntu"
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "countOutput": true,
+        "search": {
+            "host": "ubuntu"
+        },
+        "excludeSearch": true
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "44",
+    "id": 1
+}
+```</source>
+        <target>#### Contagem de não correspondências
+
+Conte o número de hosts cujos nomes não contêm a substring
+"ubuntu"
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "countOutput": true,
+        "search": {
+            "host": "ubuntu"
+        },
+        "excludeSearch": true
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "44",
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e911c08b" xml:space="preserve">
+        <source>#### Searching for hosts using wildcards
+
+Find hosts whose name contains word "server" and have interface ports
+"10050" or "10071". Sort the result by host name in descending order and
+limit it to 5 hosts.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "output": ["hostid", "host"],
+        "selectInterfaces": ["port"],
+        "filter": {
+            "port": ["10050", "10071"]
+        },
+        "search": {
+            "host": "*server*"
+        },
+        "searchWildcardsEnabled": true,
+        "searchByAny": true,
+        "sortfield": "host",
+        "sortorder": "DESC",
+        "limit": 5
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "hostid": "50003",
+            "host": "WebServer-Tomcat02",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "50005",
+            "host": "WebServer-Tomcat01",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "50004",
+            "host": "WebServer-Nginx",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "99032",
+            "host": "MySQL server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        },
+        {
+            "hostid": "99061",
+            "host": "Linux server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Pesquisando hosts usando curingas
+
+Encontre hosts cujo nome contenha a palavra "server" e que tenham portas de interface
+"10050" ou "10071". Classifique o resultado pelo nome do host em ordem decrescente e
+limite a 5 hosts.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "output": ["hostid", "host"],
+        "selectInterfaces": ["port"],
+        "filter": {
+            "port": ["10050", "10071"]
+        },
+        "search": {
+            "host": "*server*"
+        },
+        "searchWildcardsEnabled": true,
+        "searchByAny": true,
+        "sortfield": "host",
+        "sortorder": "DESC",
+        "limit": 5
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "hostid": "50003",
+            "host": "WebServer-Tomcat02",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "50005",
+            "host": "WebServer-Tomcat01",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "50004",
+            "host": "WebServer-Nginx",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        {
+            "hostid": "99032",
+            "host": "MySQL server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        },
+        {
+            "hostid": "99061",
+            "host": "Linux server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="8ce6f554" xml:space="preserve">
+        <source>#### Searching for hosts using wildcards with "preservekeys"
+
+If you add the parameter "preservekeys" to the previous request, the
+result is returned as an associative array, where the keys are the id of
+the objects.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "output": ["hostid", "host"],
+        "selectInterfaces": ["port"],
+        "filter": {
+            "port": ["10050", "10071"]
+        },
+        "search": {
+            "host": "*server*"
+        },
+        "searchWildcardsEnabled": true,
+        "searchByAny": true,
+        "sortfield": "host",
+        "sortorder": "DESC",
+        "limit": 5,
+        "preservekeys": true
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "50003": {
+            "hostid": "50003",
+            "host": "WebServer-Tomcat02",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "50005": {
+            "hostid": "50005",
+            "host": "WebServer-Tomcat01",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "50004": {
+            "hostid": "50004",
+            "host": "WebServer-Nginx",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "99032": {
+            "hostid": "99032",
+            "host": "MySQL server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        },
+        "99061": {
+            "hostid": "99061",
+            "host": "Linux server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        }
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Pesquisando hosts usando curingas com "preservekeys"
+
+Se você adicionar o parâmetro "preservekeys" à solicitação anterior, o
+resultado será retornado como um array associativo, onde as chaves são os IDs
+dos objetos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "host.get",
+    "params": {
+        "output": ["hostid", "host"],
+        "selectInterfaces": ["port"],
+        "filter": {
+            "port": ["10050", "10071"]
+        },
+        "search": {
+            "host": "*server*"
+        },
+        "searchWildcardsEnabled": true,
+        "searchByAny": true,
+        "sortfield": "host",
+        "sortorder": "DESC",
+        "limit": 5,
+        "preservekeys": true
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "50003": {
+            "hostid": "50003",
+            "host": "WebServer-Tomcat02",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "50005": {
+            "hostid": "50005",
+            "host": "WebServer-Tomcat01",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "50004": {
+            "hostid": "50004",
+            "host": "WebServer-Nginx",
+            "interfaces": [
+                {
+                    "port": "10071"
+                }
+            ]
+        },
+        "99032": {
+            "hostid": "99032",
+            "host": "MySQL server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        },
+        "99061": {
+            "hostid": "99061",
+            "host": "Linux server 01",
+            "interfaces": [
+                {
+                    "port": "10050"
+                }
+            ]
+        }
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

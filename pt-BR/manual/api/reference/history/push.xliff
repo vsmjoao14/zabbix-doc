@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/history/push.md">
+    <body>
+      <trans-unit id="389b3928" xml:space="preserve">
+        <source># history.push</source>
+        <target># history.push</target>
+      </trans-unit>
+      <trans-unit id="a90ea165" xml:space="preserve">
+        <source>#### Description
+
+`object history.push(object/array itemHistoryData)`
+
+This method allows sending item history data to Zabbix server.
+
+::: noteclassic
+This method is available to users of any type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>#### Descrição
+
+`object history.push(object/array itemHistoryData)`
+
+Este método permite enviar dados do histórico de item para o Zabbix server.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e0163c70" xml:space="preserve">
+        <source>#### Parameters
+
+`(object/array)` Item history data to send.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemid|ID|ID of the related item.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `host` and `key` are not set|
+|host|string|Technical name of the host.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `itemid` is not set|
+|key|string|Item key.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if `itemid` is not set|
+|value|mixed|Item value.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|clock|timestamp|Time when the value was received.|
+|ns|integer|Nanoseconds when the value was received.|</source>
+        <target>#### Parâmetros
+
+`(object/array)` Dados do histórico do item a serem enviados.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|itemid|ID|ID do item relacionado.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `host` e `key` não estiverem definidos|
+|host|string|Nome técnico do host.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `itemid` não estiver definido|
+|key|string|Chave do item.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se `itemid` não estiver definido|
+|value|mixed|Valor do item.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|clock|timestamp|Hora em que o valor foi recebido.|
+|ns|integer|Nanosegundos em que o valor foi recebido.|</target>
+      </trans-unit>
+      <trans-unit id="d10d10b9" xml:space="preserve">
+        <source>#### Return values
+
+`(object)` Returns the result of the data sending operation.</source>
+        <target>#### Valores de retorno
+
+`(object)` Retorna o resultado da operação de envio de dados.</target>
+      </trans-unit>
+      <trans-unit id="6892d8c2" xml:space="preserve">
+        <source>#### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="c6721628" xml:space="preserve">
+        <source>##### Send item history data
+
+Send item history data to Zabbix server for items "10600", "10601", and "999999".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "history.push",
+    "params": [
+        {
+            "itemid": 10600,
+            "value": 0.5,
+            "clock": 1690891294,
+            "ns": 45440940
+        },
+        {
+            "itemid": 10600,
+            "value": 0.6,
+            "clock": 1690891295,
+            "ns": 312431
+        },
+        {
+            "itemid": 10601,
+            "value": "[Tue Aug 01 15:01:35 2023] [error] [client 1.2.3.4] File does not exist: /var/www/html/robots.txt"
+        },
+        {
+            "itemid": 999999,
+            "value": 123
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "data": [
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10601",
+                "error": "Item is disabled."
+            },
+            {
+                "error": "No permissions to referred object or it does not exist."
+            }
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>##### Enviar dados de histórico de item
+
+Enviar dados de histórico de item para os items "10600", "10601" e "999999".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "history.push",
+    "params": [
+        {
+            "itemid": 10600,
+            "value": 0.5,
+            "clock": 1690891294,
+            "ns": 45440940
+        },
+        {
+            "itemid": 10600,
+            "value": 0.6,
+            "clock": 1690891295,
+            "ns": 312431
+        },
+        {
+            "itemid": 10601,
+            "value": "[Tue Aug 01 15:01:35 2023] [error] [client 1.2.3.4] File does not exist: /var/www/html/robots.txt"
+        },
+        {
+            "itemid": 999999,
+            "value": 123
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "response": "success",
+        "data": [
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10600"
+            },
+            {
+                "itemid": "10601",
+                "error": "Item is disabled."
+            },
+            {
+                "error": "No permissions to referred object or it does not exist."
+            }
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="f4799610" xml:space="preserve">
+        <source>#### See also
+
+- [Trapper items](/manual/config/items/itemtypes/trapper#sending-data)
+- [HTTP agent](/manual/config/items/itemtypes/http) items
+- [Host](/manual/api/reference/host/object#host)
+- [Item](/manual/api/reference/item/object#item)</source>
+        <target>#### Veja também
+
+- [Itens trapper](/manual/config/items/itemtypes/trapper#sending-data)
+- Itens [HTTP agent](/manual/config/items/itemtypes/http)
+- [Host](/manual/api/reference/host/object#host)
+- [Item](/manual/api/reference/item/object#item)</target>
+      </trans-unit>
+      <trans-unit id="b99de764" xml:space="preserve">
+        <source>#### Source
+
+CHistory::push() in *ui/include/classes/api/services/CHistory.php*.</source>
+        <target>#### Origem
+
+CHistory::push() em *ui/include/classes/api/services/CHistory.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

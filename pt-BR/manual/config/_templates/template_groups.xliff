@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/_templates/template_groups.md">
+    <body>
+      <trans-unit id="cb03a7a6" xml:space="preserve">
+        <source># 2 Configuring a template group</source>
+        <target># 2 Configurando um grupo de templates</target>
+      </trans-unit>
+      <trans-unit id="ef479027" xml:space="preserve">
+        <source>#### Overview
+
+Template groups are used for the logical grouping of templates and assigning user permissions to them.
+
+Each template must have at least one template group assigned. A template may belong to multiple template groups, and each template group may contain multiple templates.
+
+Note that in Zabbix, all permissions are based on groups: [user groups](/manual/config/users_and_usergroups), [host groups](/manual/config/hosts/host_groups), and template groups. So, even if a single user needs access to a single template, it is granted by adding the user to a user group that has permission to access the template group containing that template.</source>
+        <target>#### Visão geral
+
+Os grupos de templates são usados para o agrupamento lógico de templates e para atribuir permissões de usuário a eles.
+
+Cada template deve ter pelo menos um grupo de template atribuído. Um template pode pertencer a vários grupos de templates, e cada grupo de templates pode conter vários templates.
+
+Observe que no Zabbix todas as permissões são baseadas em grupos: [grupos de usuários](/manual/config/users_and_usergroups), [grupos de hosts](/manual/config/hosts/host_groups) e grupos de templates. Portanto, mesmo que um único usuário precise de acesso a um único template, isso é concedido adicionando o usuário a um grupo de usuários que tenha permissão para acessar o grupo de templates que contém esse template.</target>
+      </trans-unit>
+      <trans-unit id="8ee48ad1" xml:space="preserve">
+        <source>#### Configuration
+
+::: noteimportant
+Only Super admin users can create template groups.
+:::
+
+There are two options of creating a template group in Zabbix frontend.
+
+**Option one**:
+
+-   Go to: *Data collection → Template groups*
+-   Click on *Create template group* in the upper right corner of the screen
+-   Enter the group name in the form
+
+![](../../../../assets/en/manual/config/template_group.png)
+
+**Option two**: when [configuring a template](/manual/config/templates/template#creating-a-template), enter a non-existing group name in the *Template groups* input field.
+
+Once the template group is created, you can click on the template name in the list under *Data collection* → *Template groups* to edit the group name, clone the group, or delete the group.
+
+Deleting a template group only deletes the logical group, not the templates in the group. It is not possible to delete a template group that is the only group for any existing template.</source>
+        <target>#### Configuração
+
+::: noteimportant
+Apenas usuários Super admin podem criar grupos de template.
+:::
+
+Existem duas opções para criar um grupo de template no frontend do Zabbix.
+
+**Opção um**:
+
+-   Vá para: *Coleta de dados → Grupos de template*
+-   Clique em *Criar grupo de template* no canto superior direito da tela
+-   Insira o nome do grupo no formulário
+
+![](../../../../assets/en/manual/config/template_group.png)
+
+**Opção dois**: ao [configurar um template](/manual/config/templates/template#creating-a-template), insira um nome de grupo inexistente no campo de entrada *Grupos de template*.
+
+Depois que o grupo de template for criado, você pode clicar no nome do template na lista em *Coleta de dados* → *Grupos de template* para editar o nome do grupo, clonar o grupo ou excluir o grupo.
+
+Excluir um grupo de template exclui apenas o grupo lógico, não os templates do grupo. Não é possível excluir um grupo de template que seja o único grupo de qualquer template existente.</target>
+      </trans-unit>
+      <trans-unit id="cd4e378d" xml:space="preserve">
+        <source>#### Creating template subgroups
+
+A template subgroup (or nested template group) is a child of the parent template group that contains it.
+
+A subgroup is created by using the forward slash '/' in the group name input field to denote its relation to the parent group(s). For example:
+
+-   inputting `Linux servers/Databases` creates the `Linux servers/Databases` subgroup of the parent group `Linux servers`.
+-   inputting `Linux servers/Databases/MySQL/Tokyo` creates the respective subgroup within the nested parent groups `Linux servers`, `Linux servers/Databases`, `Linux servers/Databases/MySQL`.
+
+When creating a subgroup, using leading or trailing slashes, or several slashes in a row is not allowed. Escaping of '/' is not supported.
+
+It is not required to create any parent template group(s) before creating a subgroup. You can choose whether to start by creating a subgroup (for example, `Linux servers/Databases`) or any parent template group(s) (in our example, `Linux servers`). If you start by creating a subgroup, parent template group(s) will **not** be created automatically.</source>
+        <target>#### Criando subgrupos de template
+
+Um subgrupo de template (ou grupo de template aninhado) é um filho do grupo de template pai que o contém.
+
+Um subgrupo é criado usando a barra '/' no campo de entrada do nome do grupo para denotar sua relação com o(s) grupo(s) pai(s). Por exemplo:
+
+-   inserir `Servidores Linux/Bancos de dados` cria o subgrupo `Servidores Linux/Bancos de dados` do grupo pai `Servidores Linux`.
+-   inserir `Servidores Linux/Bancos de dados/MySQL/Tokyo` cria o respectivo subgrupo dentro dos grupos pais aninhados `Servidores Linux`, `Servidores Linux/Bancos de dados`, `Servidores Linux/Bancos de dados/MySQL`.
+
+Ao criar um subgrupo, não é permitido usar barras no início ou no final, nem várias barras seguidas. Não há suporte para escape de '/'.
+
+Não é necessário criar nenhum grupo de template pai antes de criar um subgrupo. Você pode escolher se deseja começar criando um subgrupo (por exemplo, `Servidores Linux/Bancos de dados`) ou qualquer grupo de template pai (em nosso exemplo, `Servidores Linux`). Se você começar criando um subgrupo, o(s) grupo(s) de template pai **não** será(ão) criado(s) automaticamente.</target>
+      </trans-unit>
+      <trans-unit id="deba6570" xml:space="preserve">
+        <source>##### Permissions to template groups
+
+-   When creating a subgroup to an existing parent template group (for example, creating `Linux servers/Databases` when `Linux servers` already exists), [user group](/manual/config/users_and_usergroups/usergroup) permissions to the subgroup are inherited from the parent.
+-   When creating a parent template group to an existing subgroup (for example, creating `Linux servers` when `Linux servers/Databases` already exists), no permissions to the parent are set.
+
+When editing any template group, you can also set an additional option, *Apply permissions to all subgroups*.
+
+![](../../../../assets/en/manual/config/template_group2.png)
+
+Marking this checkbox and clicking on *Update* will apply the same level of permissions to all current and future subgroups of the template group being edited.
+
+So, if any user groups have been given varying [permissions](/manual/config/users_and_usergroups/usergroup#configuration) to the subgroups of the template group being edited, marking the checkbox will grant all current and future subgroups the same user permissions as the group being edited.
+
+Note that this option is not saved in the database and will override existing permissions. Any changes made through this option can be reverted only manually.</source>
+        <target>##### Permissões para grupos de templates
+
+-   Ao criar um subgrupo para um grupo de template pai existente (por exemplo, criar `Linux servers/Databases` quando `Linux servers` já existe), as permissões do [grupo de usuários](/manual/config/users_and_usergroups/usergroup) para o subgrupo são herdadas do pai.
+-   Ao criar um grupo de template pai para um subgrupo existente (por exemplo, criar `Linux servers` quando `Linux servers/Databases` já existe), nenhuma permissão para o pai é definida.
+
+Ao editar qualquer grupo de template, você também pode definir uma opção adicional, *Aplicar permissões a todos os subgrupos*.
+
+![](../../../../assets/en/manual/config/template_group2.png)
+
+Marcar esta caixa de seleção e clicar em *Atualizar* aplicará o mesmo nível de permissões a todos os subgrupos atuais e futuros do grupo de template que está sendo editado.
+
+Portanto, se algum grupo de usuários recebeu diferentes [permissões](/manual/config/users_and_usergroups/usergroup#configuration) para os subgrupos do grupo de template que está sendo editado, marcar a caixa de seleção concederá a todos os subgrupos atuais e futuros as mesmas permissões de usuário que o grupo que está sendo editado.
+
+Observe que esta opção não é salva no banco de dados e substituirá as permissões existentes. Quaisquer alterações feitas por meio desta opção só podem ser revertidas manualmente.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

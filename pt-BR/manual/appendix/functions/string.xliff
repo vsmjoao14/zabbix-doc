@@ -1,0 +1,642 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/string.md">
+    <body>
+      <trans-unit id="b12f316b" xml:space="preserve">
+        <source>
+# 9 String functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[ascii](#ascii)|The ASCII code of the leftmost character of the value.|
+|[bitlength](#bitlength)|The length of value in bits.|
+|[bytelength](#bytelength)|The length of value in bytes.|
+|[char](#char)|Return the character by interpreting the value as ASCII code.|
+|[concat](#concat)|The string resulting from concatenating the referenced item values or constant values.|
+|[insert](#insert)|Insert specified characters or spaces into the character string beginning at the specified position in the string.|
+|[jsonpath](#jsonpath)|Return the JSONPath result.|
+|[left](#left)|Return the leftmost characters of the value.|
+|[length](#length)|The length of value in characters.|
+|[ltrim](#ltrim)|Remove specified characters from the beginning of string.|
+|[mid](#mid)|Return a substring of N characters beginning at the character position specified by 'start'.|
+|[repeat](#repeat)|Repeat a string.|
+|[replace](#replace)|Find the pattern in the value and replace with replacement.|
+|[right](#right)|Return the rightmost characters of the value.|
+|[rtrim](#rtrim)|Remove specified characters from the end of string.|
+|[trim](#trim)|Remove specified characters from the beginning and end of string.|
+|[xmlxpath](#xmlxpath)|Return the XML XPath result.|</source>
+        <target># 9 Funções de string
+
+Todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Itens calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções são listadas sem informações adicionais. Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[ascii](#ascii)|O código ASCII do caractere mais à esquerda do valor.|
+|[bitlength](#bitlength)|O comprimento do valor em bits.|
+|[bytelength](#bytelength)|O comprimento do valor em bytes.|
+|[char](#char)|Retorna o caractere interpretando o valor como código ASCII.|
+|[concat](#concat)|A string resultante da concatenação dos valores dos itens referenciados ou valores constantes.|
+|[insert](#insert)|Insere caracteres ou espaços especificados na string de caracteres começando na posição especificada na string.|
+|[jsonpath](#jsonpath)|Retorna o resultado do JSONPath.|
+|[left](#left)|Retorna os caracteres mais à esquerda do valor.|
+|[length](#length)|O comprimento do valor em caracteres.|
+|[ltrim](#ltrim)|Remove caracteres especificados do início da string.|
+|[mid](#mid)|Retorna uma substring de N caracteres começando na posição de caractere especificada por 'start'.|
+|[repeat](#repeat)|Repete uma string.|
+|[replace](#replace)|Encontra o padrão no valor e substitui pela substituição.|
+|[right](#right)|Retorna os caracteres mais à direita do valor.|
+|[rtrim](#rtrim)|Remove caracteres especificados do final da string.|
+|[trim](#trim)|Remove caracteres especificados do início e do final da string.|
+|[xmlxpath](#xmlxpath)|Retorna o resultado do XML XPath.|</target>
+      </trans-unit>
+      <trans-unit id="e91f4bca" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Expressions are accepted as parameters
+-   String parameters must be double-quoted; otherwise they might get
+    misinterpreted
+-   Optional function parameters (or parameter parts) are indicated by
+    `&lt;` `&gt;`</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por vírgula
+-   Expressões são aceitas como parâmetros
+-   Parâmetros de string devem estar entre aspas duplas; caso contrário, podem ser interpretados incorretamente
+-   Parâmetros de função opcionais (ou partes de parâmetros) são indicados por `&lt;` `&gt;`</target>
+      </trans-unit>
+      <trans-unit id="6bdf63a4" xml:space="preserve">
+        <source>
+##### ascii(value) {#ascii}
+
+The ASCII code of the leftmost character of the value.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameter: 
+
+-   **value** - the value to check
+
+For example, a value like 'Abc' will return '65' (ASCII code for 'A').
+
+Example:
+
+    ascii(last(/host/key))</source>
+        <target>##### ascii(value) {#ascii}
+
+O código ASCII do caractere mais à esquerda do valor.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado
+
+Por exemplo, um valor como 'Abc' retornará '65' (código ASCII para 'A').
+
+Exemplo:
+
+    ascii(last(/host/key))</target>
+      </trans-unit>
+      <trans-unit id="30f96a52" xml:space="preserve">
+        <source>
+##### bitlength(value) {#bitlength}
+
+The length of value in bits.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*, *Integer*.
+
+Parameter: 
+
+-   **value** - the value to check
+
+Example:
+
+    bitlength(last(/host/key))</source>
+        <target>##### bitlength(value) {#bitlength}
+
+O comprimento do valor em bits.&lt;br&gt;
+Tipos de valores suportados: *String*, *Text*, *Log*, *Integer*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado
+
+Exemplo:
+
+    bitlength(last(/host/key))</target>
+      </trans-unit>
+      <trans-unit id="d58806ed" xml:space="preserve">
+        <source>
+##### bytelength(value) {#bytelength}
+
+The length of value in bytes.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*, *Integer*.
+
+Parameter: 
+
+-   **value** - the value to check
+
+Example:
+
+    bytelength(last(/host/key))</source>
+        <target>##### bytelength(value) {#bytelength}
+
+O comprimento do valor em bytes.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*, *Integer*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado
+
+Exemplo:
+
+    bytelength(last(/host/key))</target>
+      </trans-unit>
+      <trans-unit id="e35a326a" xml:space="preserve">
+        <source>
+##### char(value) {#char}
+
+Return the character by interpreting the value as ASCII code.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameter: 
+
+-   **value** - the value to check
+
+The value must be in the 0-255 range. For example, a value like '65' (interpreted as ASCII code) will return 'A'.
+
+Example:
+
+    char(last(/host/key))</source>
+        <target>##### char(value) {#char}
+
+Retorna o caractere interpretando o valor como código ASCII.&lt;br&gt;
+Tipos de valor suportados: *Integer*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado
+
+O valor deve estar no intervalo de 0-255. Por exemplo, um valor como '65' (interpretado como código ASCII) retornará 'A'.
+
+Exemplo:
+
+    char(last(/host/key))</target>
+      </trans-unit>
+      <trans-unit id="5e2f76e5" xml:space="preserve">
+        <source>
+##### concat(&lt;value1&gt;,&lt;value2&gt;,...) {#concat}
+
+The string resulting from concatenating the referenced item values or constant values.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*, *Float*, *Integer*.
+
+Parameter: 
+
+-   **valueX** - the value returned by one of the history functions or a constant value (string, integer, or float number). Must contain at least two parameters.
+
+For example, a value like 'Zab' concatenated to 'bix' (the constant string) will return 'Zabbix'.
+
+Examples:
+
+    concat(last(/host/key),"bix")
+    concat("1 min: ",last(/host/system.cpu.load[all,avg1]),", 15 min: ",last(/host/system.cpu.load[all,avg15]))</source>
+        <target>##### concat(&lt;valor1&gt;,&lt;valor2&gt;,...) {#concat}
+
+A string resultante da concatenação dos valores dos items referenciados ou valores constantes.&lt;br&gt;
+Tipos de valores suportados: *String*, *Text*, *Log*, *Float*, *Integer*.
+
+Parâmetro:
+
+-   **valorX** - o valor retornado por uma das funções de histórico ou um valor constante (string, inteiro ou número de ponto flutuante). Deve conter pelo menos dois parâmetros.
+
+Por exemplo, um valor como 'Zab' concatenado com 'bix' (a string constante) retornará 'Zabbix'.
+
+Exemplos:
+
+    concat(last(/host/key),"bix")
+    concat("1 min: ",last(/host/system.cpu.load[all,avg1]),", 15 min: ",last(/host/system.cpu.load[all,avg15]))</target>
+      </trans-unit>
+      <trans-unit id="06698de3" xml:space="preserve">
+        <source>
+##### insert(value,start,length,replacement) {#insert}
+
+Insert specified characters or spaces into the character string beginning at the specified position in the string.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **start** - start position;&lt;br&gt;
+-   **length** - positions to replace;&lt;br&gt;
+-   **replacement** - replacement string.
+
+For example, a value like 'Zabbbix' will be replaced by 'Zabbix' if 'bb' (starting position 3, positions to replace 2) is replaced by 'b'.
+
+Example:
+
+    insert(last(/host/key),3,2,"b")</source>
+        <target>##### insert(value,start,length,replacement) {#insert}
+
+Insere caracteres ou espaços especificados na string de caracteres começando na posição especificada na string.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **start** - posição inicial;&lt;br&gt;
+-   **length** - posições a serem substituídas;&lt;br&gt;
+-   **replacement** - string de substituição.
+
+Por exemplo, um valor como 'Zabbbix' será substituído por 'Zabbix' se 'bb' (posição inicial 3, posições a serem substituídas 2) for substituído por 'b'.
+
+Exemplo:
+
+    insert(last(/host/key),3,2,"b")</target>
+      </trans-unit>
+      <trans-unit id="2791e6b1" xml:space="preserve">
+        <source>
+##### jsonpath(value,path,&lt;default&gt;) {#jsonpath}
+
+Return the JSONPath result.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **path** - the path (must be quoted);&lt;br&gt;
+-   **default** - the optional fallback value if the JSONPath query returns no data. Note that on other errors failure is returned (e.g. "unsupported construct").
+
+Example:
+
+    jsonpath(last(/host/proc.get[zabbix_agentd,,,summary]),"$..size")</source>
+        <target>##### jsonpath(value,path,&lt;default&gt;) {#jsonpath}
+
+Retorna o resultado do JSONPath.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **path** - o caminho (deve estar entre aspas);&lt;br&gt;
+-   **default** - o valor opcional de fallback se a consulta JSONPath não retornar dados. Note que em outros erros será retornada falha (por exemplo, "unsupported construct").
+
+Exemplo:
+
+    jsonpath(last(/host/proc.get[zabbix_agentd,,,summary]),"$..size")</target>
+      </trans-unit>
+      <trans-unit id="16f928ed" xml:space="preserve">
+        <source>
+##### left(value,count) {#left}
+
+Return the leftmost characters of the value.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **count** - the number of characters to return.
+
+For example, you may return 'Zab' from 'Zabbix' by specifying 3 leftmost characters to return. See also [right()](#right).
+
+Example:
+
+    left(last(/host/key),3) #return three leftmost characters</source>
+        <target>##### left(value,count) {#left}
+
+Retorna os caracteres mais à esquerda do valor.&lt;br&gt;
+Tipos de valores suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **count** - o número de caracteres a serem retornados.
+
+Por exemplo, você pode retornar 'Zab' de 'Zabbix' especificando 3 caracteres mais à esquerda para retornar. Veja também [right()](#right).
+
+Exemplo:
+
+    left(last(/host/key),3) #retorna três caracteres mais à esquerda</target>
+      </trans-unit>
+      <trans-unit id="b8f86065" xml:space="preserve">
+        <source>
+##### length(value) {#length}
+
+The length of value in characters.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameter: 
+
+-   **value** - the value to check.
+
+Examples:
+
+    length(last(/host/key)) #the length of the latest value
+    length(last(/host/key,#3)) #the length of the third most recent value
+    length(last(/host/key,#1:now-1d)) #the length of the most recent value one day ago</source>
+        <target>##### length(value) {#length}
+
+O comprimento do valor em caracteres.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado.
+
+Exemplos:
+
+    length(last(/host/key)) #o comprimento do valor mais recente
+    length(last(/host/key,#3)) #o comprimento do terceiro valor mais recente
+    length(last(/host/key,#1:now-1d)) #o comprimento do valor mais recente há um dia atrás</target>
+      </trans-unit>
+      <trans-unit id="01a5023c" xml:space="preserve">
+        <source>
+##### ltrim(value,&lt;chars&gt;) {#ltrim}
+
+Remove specified characters from the beginning of string.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **chars** (optional) - specify the characters to remove.
+
+Whitespace is left-trimmed by default (if no optional characters are specified). See also: [rtrim()](#rtrim), [trim()](#trim).
+
+Examples:
+
+    ltrim(last(/host/key)) #remove whitespace from the beginning of string
+    ltrim(last(/host/key),"Z") #remove any 'Z' from the beginning of string
+    ltrim(last(/host/key)," Z") #remove any space and 'Z' from the beginning of string</source>
+        <target>##### ltrim(value,&lt;chars&gt;) {#ltrim}
+
+Remove os caracteres especificados do início da string.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **chars** (opcional) - especifica os caracteres a serem removidos.
+
+Espaços em branco são removidos do início por padrão (se nenhum caractere opcional for especificado). Veja também: [rtrim()](#rtrim), [trim()](#trim).
+
+Exemplos:
+
+    ltrim(last(/host/key)) #remove espaços em branco do início da string
+    ltrim(last(/host/key),"Z") #remove qualquer 'Z' do início da string
+    ltrim(last(/host/key)," Z") #remove qualquer espaço e 'Z' do início da string</target>
+      </trans-unit>
+      <trans-unit id="de3605ed" xml:space="preserve">
+        <source>
+##### mid(value,start,length) {#mid}
+
+Return a substring of N characters beginning at the character position specified by 'start'.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **start** - start position of the substring;&lt;br&gt;
+-   **length** - positions to return in substring.
+
+For example, it is possible return 'abbi' from a value like 'Zabbix' if starting position is 2, and positions to return is 4.
+
+Example:
+
+    mid(last(/host/key),2,4)="abbi"</source>
+        <target>##### mid(value,start,length) {#mid}
+
+Retorna uma substring de N caracteres começando na posição de caractere especificada por 'start'.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **start** - posição inicial da substring;&lt;br&gt;
+-   **length** - posições a serem retornadas na substring.
+
+Por exemplo, é possível retornar 'abbi' de um valor como 'Zabbix' se a posição inicial for 2 e as posições a serem retornadas forem 4.
+
+Exemplo:
+
+    mid(last(/host/key),2,4)="abbi"</target>
+      </trans-unit>
+      <trans-unit id="9e3e42f7" xml:space="preserve">
+        <source>
+##### repeat(value,count) {#repeat}
+
+Repeat a string.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **count** - the number of times to repeat.
+
+Example:
+
+    repeat(last(/host/key),2) #repeat the value two times</source>
+        <target>##### repeat(value,count) {#repeat}
+
+Repete uma string.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **count** - o número de vezes a repetir.
+
+Exemplo:
+
+    repeat(last(/host/key),2) #repete o valor duas vezes</target>
+      </trans-unit>
+      <trans-unit id="6aa607aa" xml:space="preserve">
+        <source>
+##### replace(value,pattern,replacement) {#replace}
+
+Find the pattern in the value and replace with replacement. All occurrences of the pattern will be replaced.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **pattern** - the pattern to find;&lt;br&gt;
+-   **replacement** - the string to replace the pattern with.
+
+Example:
+
+    replace(last(/host/key),"ibb","abb") #replace all 'ibb' with 'abb'</source>
+        <target>##### replace(value,pattern,replacement) {#replace}
+
+Procura o padrão no valor e substitui pelo valor de substituição. Todas as ocorrências do padrão serão substituídas.&lt;br&gt;
+Tipos de valores suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **pattern** - o padrão a ser encontrado;&lt;br&gt;
+-   **replacement** - a string para substituir o padrão.
+
+Exemplo:
+
+    replace(last(/host/key),"ibb","abb") #substitui todos os 'ibb' por 'abb'</target>
+      </trans-unit>
+      <trans-unit id="ccefcd9e" xml:space="preserve">
+        <source>
+##### right(value,count) {#right}
+
+Return the rightmost characters of the value.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **count** - the number of characters to return.
+
+For example, you may return 'bix' from 'Zabbix' by specifying 3 rightmost characters to return. See also [left()](#left).
+
+Example:
+
+    right(last(/host/key),3) #return three rightmost characters</source>
+        <target>##### right(value,count) {#right}
+
+Retorna os caracteres mais à direita do valor.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **count** - o número de caracteres a serem retornados.
+
+Por exemplo, você pode retornar 'bix' de 'Zabbix' especificando 3 caracteres mais à direita para retornar. Veja também [left()](#left).
+
+Exemplo:
+
+    right(last(/host/key),3) #retorna três caracteres mais à direita</target>
+      </trans-unit>
+      <trans-unit id="6e9972ef" xml:space="preserve">
+        <source>
+##### rtrim(value,&lt;chars&gt;) {#rtrim}
+
+Remove specified characters from the end of string.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **chars** (optional) - specify the characters to remove.
+
+Whitespace is right-trimmed by default (if no optional characters are specified). See also: [ltrim()](#ltrim), [trim()](#trim).
+
+Examples:
+
+    rtrim(last(/host/key)) #remove whitespace from the end of string
+    rtrim(last(/host/key),"x") #remove any 'x' from the end of string
+    rtrim(last(/host/key),"x ") #remove any 'x' and space from the end of string</source>
+        <target>##### rtrim(value,&lt;chars&gt;) {#rtrim}
+
+Remove os caracteres especificados do final da string.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **chars** (opcional) - especifica os caracteres a serem removidos.
+
+Espaços em branco são removidos à direita por padrão (se nenhum caractere opcional for especificado). Veja também: [ltrim()](#ltrim), [trim()](#trim).
+
+Exemplos:
+
+    rtrim(last(/host/key)) #remove espaços em branco do final da string
+    rtrim(last(/host/key),"x") #remove qualquer 'x' do final da string
+    rtrim(last(/host/key),"x ") #remove qualquer 'x' e espaço do final da string</target>
+      </trans-unit>
+      <trans-unit id="97fb4186" xml:space="preserve">
+        <source>
+##### trim(value,&lt;chars&gt;) {#trim}
+
+Remove specified characters from the beginning and end of string.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **chars** (optional) - specify the characters to remove.
+
+Whitespace is trimmed from both sides by default (if no optional characters are specified). See also: [ltrim()](#ltrim), [rtrim()](#rtrim).
+
+Examples:
+
+    trim(last(/host/key)) #remove whitespace from the beginning and end of string
+    trim(last(/host/key),"_") #remove '_' from the beginning and end of string</source>
+        <target>##### trim(value,&lt;chars&gt;) {#trim}
+
+Remove os caracteres especificados do início e do final da string.&lt;br&gt;
+Tipos de valor suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **chars** (opcional) - especifica os caracteres a serem removidos.
+
+Espaços em branco são removidos de ambos os lados por padrão (se nenhum caractere opcional for especificado). Veja também: [ltrim()](#ltrim), [rtrim()](#rtrim).
+
+Exemplos:
+
+    trim(last(/host/key)) #remove espaços em branco do início e do final da string
+    trim(last(/host/key),"_") #remove '_' do início e do final da string</target>
+      </trans-unit>
+      <trans-unit id="b7fde6b3" xml:space="preserve">
+        <source>
+##### xmlxpath(value,path,&lt;default&gt;) {#xmlxpath}
+
+Return the XML XPath result.&lt;br&gt;
+Supported value types: *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   **value** - the value to check;&lt;br&gt;
+-   **path** - the path (must be quoted);&lt;br&gt;
+-   **default** - the optional fallback value if the XML XPath query returns an empty nodeset. It will not be returned if the empty result is not a nodeset (i.e., empty string). On other errors failure is returned (e.g. "invalid expression").
+
+Example:
+
+    xmlxpath(last(/host/xml_result),"/response/error/status")</source>
+        <target>##### xmlxpath(value,path,&lt;default&gt;) {#xmlxpath}
+
+Retorna o resultado do XML XPath.&lt;br&gt;
+Tipos de valores suportados: *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;&lt;br&gt;
+-   **path** - o caminho (deve estar entre aspas);&lt;br&gt;
+-   **default** - o valor opcional de fallback se a consulta XML XPath retornar um conjunto de nós vazio. Não será retornado se o resultado vazio não for um conjunto de nós (ou seja, string vazia). Em outros erros, será retornada uma falha (por exemplo, "invalid expression").
+
+Exemplo:
+
+    xmlxpath(last(/host/xml_result),"/response/error/status")</target>
+      </trans-unit>
+      <trans-unit id="b8eeecec" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

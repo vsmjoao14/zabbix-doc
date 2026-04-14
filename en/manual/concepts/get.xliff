@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/concepts/get.md">
+    <body>
+      <trans-unit id="14379c17" xml:space="preserve">
+        <source># 7 Get</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f50cbd4e" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix get is a command-line utility, which can be used to communicate with Zabbix agent and retrieve required information from the agent.
+
+The utility is usually used for the troubleshooting of Zabbix agents.
+
+See also the [Python library for Zabbix](/devel/python) that has built-in functionality to act like Zabbix get.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c625ea25" xml:space="preserve">
+        <source>#### Running Zabbix get
+
+An example of running Zabbix get under UNIX to get the processor load value from the agent:
+
+```bash
+cd bin
+./zabbix_get -s 127.0.0.1 -p 10050 -k system.cpu.load[all,avg1]
+```
+
+Another example of running Zabbix get for capturing a string from a website:
+
+```bash
+cd bin
+./zabbix_get -s 192.168.1.1 -p 10050 -k "web.page.regexp[www.example.com,,,\"USA: ([a-zA-Z0-9.-]+)\",,\1]"
+```
+
+Note that the item key here contains a space so quotes are used to mark the item key to the shell.
+The quotes are not part of the item key; they will be trimmed by the shell and will not be passed to Zabbix agent.
+
+If an item key is unsupported Zabbix get will return the exit code `1`.
+
+Zabbix get accepts the following command line parameters:
+
+```ini
+-s --host &lt;host name or IP&gt;             Specify host name or IP address of a host
+-p --port &lt;port number&gt;                 Specify port number of agent running on the host (default: 10050)
+-I --source-address &lt;IP address&gt;        Specify source IP address
+-t --timeout &lt;seconds&gt;                  Specify timeout. Valid range: 1-600 seconds (default: 30 seconds)
+-k --key &lt;item key&gt;                     Specify key of item to retrieve value for
+-P --protocol &lt;value&gt;                   Protocol used to communicate with agent. Values:
+                                            auto - connect using JSON protocol, fallback and retry with plaintext protocol (default)
+                                            json - connect using JSON protocol
+                                            plaintext - connect using plaintext protocol where just item key is sent (6.4.x and older releases)
+-h --help                               Display this help message
+-V --version                            Display version number
+
+--tls-connect &lt;value&gt;                   How to connect to agent. Values:
+                                            unencrypted - connect without encryption (default)
+                                            psk - connect using TLS and a pre-shared key
+                                            cert - connect using TLS and a certificate
+--tls-ca-file &lt;CA file&gt;                 Full pathname of a file containing the top-level CA(s) certificates for peer certificate verification
+--tls-crl-file &lt;CRL file&gt;               Full pathname of a file containing revoked certificates
+--tls-agent-cert-issuer &lt;cert issuer&gt;   Allowed agent certificate issuer
+--tls-agent-cert-subject &lt;cert subject&gt; Allowed agent certificate subject
+--tls-cert-file &lt;cert file&gt;             Full pathname of a file containing the certificate or certificate chain
+--tls-key-file &lt;key file&gt;               Full pathname of a file containing the private key
+--tls-psk-identity &lt;PSK-identity&gt;       Unique, case sensitive string used to identify the pre-shared key
+--tls-psk-file &lt;PSK-file&gt;               Full pathname of a file containing the pre-shared key
+--tls-cipher13 &lt;cipher-string&gt;          Cipher string for OpenSSL 1.1.1 or newer for TLS 1.3. Override the default ciphersuite selection criteria. This option is not available if OpenSSL version is less than 1.1.1
+--tls-cipher &lt;cipher-string&gt;            GnuTLS priority string (for TLS 1.2 and up) or OpenSSL cipher string (only for TLS 1.2). Override the default ciphersuite selection criteria
+```
+
+
+See also [Zabbix get manpage](/manpages/zabbix_get) for more information.
+
+Zabbix get on Windows can be run similarly:
+
+```bash
+zabbix_get.exe [options]
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/concepts/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

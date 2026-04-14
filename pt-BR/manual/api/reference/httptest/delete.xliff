@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/httptest/delete.md">
+    <body>
+      <trans-unit id="629f1e7c" xml:space="preserve">
+        <source># httptest.delete</source>
+        <target># httptest.delete</target>
+      </trans-unit>
+      <trans-unit id="67a29a65" xml:space="preserve">
+        <source>### Description
+
+`object httptest.delete(array webScenarioIds)`
+
+This method allows to delete web scenarios.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object httptest.delete(array webScenarioIds)`
+
+Este método permite excluir cenários web.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="16d66a94" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the web scenarios to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos cenários Web a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="fd0832d6" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted web
+scenarios under the `httptestids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos cenários da web 
+excluídos na propriedade `httptestids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4924488e" xml:space="preserve">
+        <source>#### Deleting multiple web scenarios
+
+Delete two web scenarios.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "httptest.delete",
+    "params": [
+        "2",
+        "3"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "httptestids": [
+            "2",
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo vários cenários web
+
+Exclua dois cenários web.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "httptest.delete",
+    "params": [
+        "2",
+        "3"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "httptestids": [
+            "2",
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="0ba69a51" xml:space="preserve">
+        <source>### Source
+
+CHttpTest::delete() in *ui/include/classes/api/services/CHttpTest.php*.</source>
+        <target>### Fonte
+
+CHttpTest::delete() in *ui/include/classes/api/services/CHttpTest.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

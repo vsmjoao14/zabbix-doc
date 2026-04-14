@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/it_services/service_tree.md">
+    <body>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source># 1 Service tree
+
+The service tree is configured in the *Services -&gt; Services* menu section. In the upper right corner, switch from 
+[View](/manual/web_interface/frontend_sections/services/service#viewing-services) to the Edit mode. 
+
+![](../../../assets/en/manual/config/service_config.png){width=600}
+
+To [configure](#service_configuration) a new service, click on the
+*Create service* button in the top right-hand corner.
+
+To quickly add a child service, you can alternatively press a plus icon next to the parent service. 
+This will open the same service configuration form, but the *Parent services* parameter will be pre-filled. </source>
+        <target># 1 Árvore de serviços
+
+A árvore de serviços é configurada na seção de menu *Serviços -&gt; Serviços*. No canto superior direito, alterne de 
+[Visualizar](/manual/web_interface/frontend_sections/services/service#viewing-services) para o modo de Edição.
+
+![](../../../assets/en/manual/config/service_config.png){width=600}
+
+Para [configurar](#service_configuration) um novo serviço, clique no botão
+*Criar serviço* no canto superior direito.
+
+Para adicionar rapidamente um serviço filho, você pode, alternativamente, pressionar o ícone de mais ao lado do serviço pai.
+Isso abrirá o mesmo formulário de configuração de serviço, mas o parâmetro *Serviços pai* será preenchido automaticamente.</target>
+      </trans-unit>
+      <trans-unit id="6faf3b84" xml:space="preserve">
+        <source>### Service configuration
+
+In the **Service** tab, specify required service parameters:
+
+![](../../../assets/en/manual/web_interface/service.png){width=600}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|_**Name**_|Service name.|
+|_**Parent services**_|Parent services the service belongs to.&lt;br&gt; Leave this field empty if you are adding the service of highest level.&lt;br&gt; One service may have multiple parent services. In this case, it will be displayed in the service tree under each of the parent services.  |
+|_**Problem tags**_|Specify tags to map problem data to the service.&lt;br&gt;Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;There are two operators available for each condition:&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive)&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-sensitive)|
+|_**Sort order**_|Sort order for display, lowest comes first.|
+|_**Status calculation rule**_|Rule for calculating service status:&lt;br&gt;**Most critical if all children have problems** - the most critical problem in the child services is used to color the service status, if all children have problems&lt;br&gt;**Most critical of child services** - the most critical problem in the child services is used to color the service status&lt;br&gt;**Set status to OK** - do not calculate service status&lt;br&gt;Additional status calculation rules can be configured in the [advanced configuration](#advanced-configuration) options.|
+|_**Description**_|Service description.|
+|_**Created at**_|The time when the service was created; displayed when editing an existing service.|
+|_**Advanced configuration**_|Click on the *Advanced configuration* label to display [advanced configuration](#advanced-configuration) options.|</source>
+        <target>### Configuração do serviço
+
+Na aba **Serviço**, especifique os parâmetros necessários do serviço:
+
+![](../../../assets/en/manual/web_interface/service.png){width=600}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|_**Nome**_|Nome do serviço.|
+|_**Serviços pai**_|Serviços pai aos quais o serviço pertence.&lt;br&gt; Deixe este campo vazio se você estiver adicionando o serviço de nível mais alto.&lt;br&gt; Um serviço pode ter vários serviços pai. Neste caso, ele será exibido na árvore de serviços sob cada um dos serviços pai.  |
+|_**Tags de problema**_|Especifique tags para mapear os dados do problema ao serviço.&lt;br&gt;Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;Existem dois operadores disponíveis para cada condição:&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas)&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, diferencia maiúsculas de minúsculas)|
+|_**Ordem de classificação**_|Ordem de classificação para exibição, o menor vem primeiro.|
+|_**Regra de cálculo de status**_|Regra para calcular o status do serviço:&lt;br&gt;**Mais crítico se todos os filhos tiverem problemas** - o problema mais crítico nos serviços filhos é usado para colorir o status do serviço, se todos os filhos tiverem problemas&lt;br&gt;**Mais crítico dos serviços filhos** - o problema mais crítico nos serviços filhos é usado para colorir o status do serviço&lt;br&gt;**Definir status como OK** - não calcula o status do serviço&lt;br&gt;Regras adicionais de cálculo de status podem ser configuradas nas opções de [configuração avançada](#advanced-configuration).|
+|_**Descrição**_|Descrição do serviço.|
+|_**Criado em**_|A hora em que o serviço foi criado; exibido ao editar um serviço existente.|
+|_**Configuração avançada**_|Clique no rótulo *Configuração avançada* para exibir as opções de [configuração avançada](#advanced-configuration).|</target>
+      </trans-unit>
+      <trans-unit id="23bc31ba" xml:space="preserve">
+        <source>
+#### Advanced configuration
+
+![](../../../assets/en/manual/web_interface/service_a.png){width=600}
+
+|Parameter|Description|
+|--|--------|
+|_**Additional rules**_|Click on *Add* to configure additional status calculation rules.|
+|*Set status to*|Set service status to either *OK* (default), *Not classified*, *Information*, *Warning*, *Average*, *High* or *Disaster* in case of a condition match.|
+|*Condition*|Select the condition for direct child services:&lt;br&gt;**if at least (N) child services have (Status) status or above**&lt;br&gt;**if at least (N%) of child services have (Status) status or above**&lt;br&gt;**if less than (N) child services have (Status) status or below**&lt;br&gt;**if less than (N%) of child services have (Status) status or below**&lt;br&gt;**if weight of child services with (Status) status or above is at least (W)**&lt;br&gt;**if weight of child services with (Status) status or above is at least (N%)**&lt;br&gt;**if weight of child services with (Status) status or below is less than (W)**&lt;br&gt;**if weight of child services with (Status) status or below is less than (N%)** &lt;br&gt;&lt;br&gt; If several conditions are specified and the situation matches more than one condition, the highest severity will be set.|
+|*N (W)*|Set the value of N or W (1-100000), or N% (1-100) in the condition.|
+|*Status*|Select the value of *Status* in the condition: *OK* (default), *Not classified*, *Information*, *Warning*, *Average*, *High* or *Disaster*.|
+|_**Status propagation rule**_|Rule for propagating the service status to the parent service:&lt;br&gt;**As is** - the status is propagated without change&lt;br&gt;**Increase by** - you may increase the propagated status by 1 to 5 severities&lt;br&gt;**Decrease by** - you may decrease the propagated status by 1 to 5 severities&lt;br&gt;**Ignore this service** - the status is not propagated to the parent service at all&lt;br&gt;**Fixed status** - the status is propagated statically, i.e. as always the same|
+|_**Weight**_|Weight of the service (integer in the range from 0 (default) to 1000000).|
+
+:::noteclassic
+Additional status calculation rules can only be used to increase severity level over the level calculated according to the main *Status calculation rule* parameter. If according to additional rules the status should be Warning, but according to the *Status calculation rule* the status is Disaster - the service will have status Disaster. 
+:::</source>
+        <target>#### Configuração avançada
+
+![](../../../assets/en/manual/web_interface/service_a.png){width=600}
+
+|Parâmetro|Descrição|
+|--|--------|
+|_**Regras adicionais**_|Clique em *Adicionar* para configurar regras adicionais de cálculo de status.|
+|*Definir status como*|Defina o status do serviço como *OK* (padrão), *Não classificado*, *Informação*, *Aviso*, *Média*, *Alta* ou *Desastre* em caso de correspondência de condição.|
+|*Condição*|Selecione a condição para serviços filhos diretos:&lt;br&gt;**se pelo menos (N) serviços filhos tiverem status (Status) ou superior**&lt;br&gt;**se pelo menos (N%) dos serviços filhos tiverem status (Status) ou superior**&lt;br&gt;**se menos de (N) serviços filhos tiverem status (Status) ou inferior**&lt;br&gt;**se menos de (N%) dos serviços filhos tiverem status (Status) ou inferior**&lt;br&gt;**se o peso dos serviços filhos com status (Status) ou superior for pelo menos (W)**&lt;br&gt;**se o peso dos serviços filhos com status (Status) ou superior for pelo menos (N%)**&lt;br&gt;**se o peso dos serviços filhos com status (Status) ou inferior for menor que (W)**&lt;br&gt;**se o peso dos serviços filhos com status (Status) ou inferior for menor que (N%)** &lt;br&gt;&lt;br&gt; Se várias condições forem especificadas e a situação corresponder a mais de uma condição, a maior gravidade será definida.|
+|*N (W)*|Defina o valor de N ou W (1-100000), ou N% (1-100) na condição.|
+|*Status*|Selecione o valor de *Status* na condição: *OK* (padrão), *Não classificado*, *Informação*, *Aviso*, *Média*, *Alta* ou *Desastre*.|
+|_**Regra de propagação de status**_|Regra para propagar o status do serviço para o serviço pai:&lt;br&gt;**Como está** - o status é propagado sem alteração&lt;br&gt;**Aumentar em** - você pode aumentar o status propagado em 1 a 5 níveis de gravidade&lt;br&gt;**Diminuir em** - você pode diminuir o status propagado em 1 a 5 níveis de gravidade&lt;br&gt;**Ignorar este serviço** - o status não é propagado para o serviço pai&lt;br&gt;**Status fixo** - o status é propagado estaticamente, ou seja, sempre o mesmo|
+|_**Peso**_|Peso do serviço (inteiro no intervalo de 0 (padrão) a 1000000).|
+
+:::noteclassic
+Regras adicionais de cálculo de status só podem ser usadas para aumentar o nível de gravidade em relação ao nível calculado de acordo com o parâmetro principal *Regra de cálculo de status*. Se, de acordo com as regras adicionais, o status deve ser Aviso, mas de acordo com a *Regra de cálculo de status* o status é Desastre - o serviço terá status Desastre.
+:::</target>
+      </trans-unit>
+      <trans-unit id="eb22558f" xml:space="preserve">
+        <source>
+The **Tags** tab contains [service-level tags](#service-tags). Service-level tags are 
+used to identify a service. Tags of this type are not used to map 
+problems to the service (for that, use *[Problem tags](#problem-tags)* from the first tab).
+
+The **Child services** tab allows to specify dependant services.
+Click on *Add* to add a service from the list of existing services. If you want to add a new child service, save this service first, then click on a plus icon next to the service that you have just created. </source>
+        <target>A aba **Tags** contém [tags de nível de serviço](#service-tags). As tags de nível de serviço são usadas para identificar um serviço. As tags desse tipo não são usadas para mapear problemas para o serviço (para isso, use as *[Tags de problema](#problem-tags)* da primeira aba).
+
+A aba **Serviços filhos** permite especificar serviços dependentes.
+Clique em *Adicionar* para adicionar um serviço da lista de serviços existentes. Se você quiser adicionar um novo serviço filho, salve este serviço primeiro, depois clique no ícone de mais ao lado do serviço que você acabou de criar.</target>
+      </trans-unit>
+      <trans-unit id="cbeb5931" xml:space="preserve">
+        <source>
+### Tags
+There are two different types of tags in services:
+
+ - Service tags
+ - Problem tags
+
+#### Service tags
+
+Service tags are used to match services with [service actions](/manual/config/notifications/action) and [SLAs](/manual/it_services/sla). These tags are specified at the *Tags* service configuration tab. 
+For mapping SLAs, *OR* logic is used: a service will be mapped to an SLA if it has at least one matching tag.
+In service actions, mapping rules are configurable and can use either *AND*, *OR*, or *AND/OR* logic. 
+
+![](../../../assets/en/manual/config/service_tags.png)</source>
+        <target>### Tags
+Existem dois tipos diferentes de tags em serviços:
+
+ - Tags de serviço
+ - Tags de problema
+
+#### Tags de serviço
+
+As tags de serviço são usadas para associar serviços a [ações de serviço](/manual/config/notifications/action) e [SLAs](/manual/it_services/sla). Essas tags são especificadas na aba *Tags* da configuração do serviço.
+Para o mapeamento de SLAs, é usada a lógica *OU*: um serviço será mapeado para um SLA se tiver pelo menos uma tag correspondente.
+Nas ações de serviço, as regras de mapeamento são configuráveis e podem usar lógica *E*, *OU* ou *E/OU*.
+
+![](../../../assets/en/manual/config/service_tags.png)</target>
+      </trans-unit>
+      <trans-unit id="b5d55da8" xml:space="preserve">
+        <source>
+#### Problem tags
+
+Problem tags are used to match problems and services. These tags are specified at the primary service configuration tab. 
+
+Only child services of the lowest hierarchy level may have problem tags defined and be directly correlated to problems. If problem tags match, 
+the service status will change to the same status as the problem has. In case of several problems, a service will have the status of the most severe one. Status of a 
+parent service is then calculated based on child services statuses according to Status calculation rules. 
+
+If several tags are specified, *AND* logic is used: a problem must have all tags 
+specified in the service configuration to be mapped to the service. 
+
+![](../../../assets/en/manual/config/problem_tags.png)
+
+:::noteclassic
+A problem in Zabbix inherits tags from the whole chain of templates, hosts, items, web scenarios, and triggers. Any of these tags can be used for matching problems to services.
+::: </source>
+        <target>#### Tags de problema
+
+As tags de problema são usadas para correlacionar problemas e serviços. Essas tags são especificadas na aba principal de configuração do serviço.
+
+Apenas serviços filhos do nível mais baixo da hierarquia podem ter tags de problema definidas e serem correlacionados diretamente a problemas. Se as tags de problema corresponderem,
+o status do serviço mudará para o mesmo status do problema. No caso de vários problemas, um serviço terá o status do mais severo. O status de um
+serviço pai é então calculado com base nos status dos serviços filhos de acordo com as regras de cálculo de status.
+
+Se várias tags forem especificadas, a lógica *E* é usada: um problema deve ter todas as tags
+especificadas na configuração do serviço para ser mapeado para o serviço.
+
+![](../../../assets/en/manual/config/problem_tags.png)
+
+:::noteclassic
+Um problema no Zabbix herda tags de toda a cadeia de templates, hosts, items, cenários web e triggers. Qualquer uma dessas tags pode ser usada para correlacionar problemas a serviços.
+:::</target>
+      </trans-unit>
+      <trans-unit id="637a1377" xml:space="preserve">
+        <source>
+*Example:*
+
+Problem *Web camera 3 is down* has tags `type:video-surveillance`, `floor:1` and `name:webcam-3` and status *Warning*
+
+The service **Web camera 3** has the only problem tag specified: `name:webcam-3`  
+
+   ![](../../../assets/en/manual/config/services_example_tags.png)
+   
+Service status will change from *OK* to *Warning* when this problem is detected. 
+
+If the service **Web camera 3** had problem tags `name:webcam-3` and `floor:2`, its status would not be changed, when the problem is detected, because the conditions are only partially met. </source>
+        <target>*Exemplo:*
+
+O problema *Web camera 3 is down* possui as tags `type:video-surveillance`, `floor:1` e `name:webcam-3` e status *Warning*
+
+O serviço **Web camera 3** possui apenas a tag de problema especificada: `name:webcam-3`  
+
+   ![](../../../assets/en/manual/config/services_example_tags.png)
+   
+O status do serviço mudará de *OK* para *Warning* quando este problema for detectado.
+
+Se o serviço **Web camera 3** tivesse as tags de problema `name:webcam-3` e `floor:2`, seu status não seria alterado quando o problema fosse detectado, porque as condições seriam atendidas apenas parcialmente.</target>
+      </trans-unit>
+      <trans-unit id="95d1a0ea" xml:space="preserve">
+        <source>
+### Modifying existing services
+
+:::noteclassic
+The buttons described below are visible only when *Services* section is in the Edit mode.
+:::
+
+To edit an existing service, press the pencil icon next to the service. 
+
+To clone an existing service, press the pencil icon to open its configuration and then press Clone button. When a service is cloned, its parent links are preserved, while the child links are not.
+
+To delete a service, press on the `x` icon next to it. When you delete a parent service, its child services will not be deleted and will move one level higher in the service tree (1st level children will get the same level as the deleted parent service). 
+
+Two buttons below the list of services offer some mass-editing options:
+
+-   *Mass update* - mass update service properties
+-   *Delete* - delete the services
+
+To use these options, mark the checkboxes before the respective
+services, then click on the required button.</source>
+        <target>### Modificando serviços existentes
+
+:::noteclassic
+Os botões descritos abaixo são visíveis apenas quando a seção *Serviços* está no modo de Edição.
+:::
+
+Para editar um serviço existente, pressione o ícone de lápis ao lado do serviço.
+
+Para clonar um serviço existente, pressione o ícone de lápis para abrir sua configuração e, em seguida, pressione o botão Clonar. Quando um serviço é clonado, seus links de pai são preservados, enquanto os links de filho não.
+
+Para excluir um serviço, pressione o ícone `x` ao lado dele. Ao excluir um serviço pai, seus serviços filhos não serão excluídos e passarão para um nível acima na árvore de serviços (os filhos de 1º nível terão o mesmo nível do serviço pai excluído).
+
+Dois botões abaixo da lista de serviços oferecem algumas opções de edição em massa:
+
+-   *Atualização em massa* - atualiza em massa as propriedades do serviço
+-   *Excluir* - exclui os serviços
+
+Para usar essas opções, marque as caixas de seleção antes dos respectivos serviços e clique no botão desejado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

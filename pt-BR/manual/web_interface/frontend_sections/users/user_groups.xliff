@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/users/user_groups.md">
+    <body>
+      <trans-unit id="0948f764" xml:space="preserve">
+        <source># 1 User groups</source>
+        <target># 1 Grupos de usuários</target>
+      </trans-unit>
+      <trans-unit id="670f12ed" xml:space="preserve">
+        <source>#### Overview
+
+In the *Users → User groups* section user groups of the system
+are maintained.</source>
+        <target>#### Visão geral
+
+Na seção *Usuários → Grupos de usuários*, os grupos de usuários do sistema são mantidos.</target>
+      </trans-unit>
+      <trans-unit id="563be9f1" xml:space="preserve">
+        <source>#### User groups
+
+A listing of existing user groups with their details is displayed.
+
+![](../../../../../assets/en/manual/web_interface/user_groups0.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the user group. Clicking on the user group name opens the user group [configuration form](/manual/config/users_and_usergroups/usergroup#configuration).|
+|*\#*|The number of users in the group. Clicking on *Users* will display the respective users filtered out in the user list.|
+|*Members*|Usernames of individual users in the user group (with name and surname in parentheses). Clicking on the username will open the user configuration form. Users from disabled groups are displayed in red.|
+|*Frontend access*|Frontend access level is displayed:&lt;br&gt;**System default** - users are authenticated by Zabbix, LDAP or HTTP (depending on the [authentication](authentication) method set globally);&lt;br&gt;**Internal** - users are authenticated by Zabbix; ignored if HTTP authentication is the global default;&lt;br&gt;**LDAP** - users are authenticated by LDAP; ignored if HTTP authentication is the global default;&lt;br&gt;**Disabled** - access to Zabbix frontend is forbidden for this group.&lt;br&gt;By clicking on the current level, you can change it.|
+|*Debug mode*|[Debug mode](/manual/web_interface/debug_mode) status is displayed - *Enabled* or *Disabled*. By clicking on the status you can change it.|
+|*Status*|User group status is displayed - *Enabled* or *Disabled*. By clicking on the status you can change it.|
+
+To configure a new user group, click on the *Create user group* button
+in the top right-hand corner.</source>
+        <target>#### Grupos de usuários
+
+Uma lista dos grupos de usuários existentes com seus detalhes é exibida.
+
+![](../../../../../assets/en/manual/web_interface/user_groups0.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome do grupo de usuários. Clicar no nome do grupo de usuários abre o [formulário de configuração](/manual/config/users_and_usergroups/usergroup#configuration) do grupo.|
+|*\#*|O número de usuários no grupo. Clicar em *Usuários* exibirá os respectivos usuários filtrados na lista de usuários.|
+|*Membros*|Nomes de usuário dos usuários individuais no grupo (com nome e sobrenome entre parênteses). Clicar no nome de usuário abrirá o formulário de configuração do usuário. Usuários de grupos desabilitados são exibidos em vermelho.|
+|*Acesso ao frontend*|O nível de acesso ao frontend é exibido:&lt;br&gt;**Padrão do sistema** - os usuários são autenticados pelo Zabbix, LDAP ou HTTP (dependendo do método de [autenticação](authentication) definido globalmente);&lt;br&gt;**Interno** - os usuários são autenticados pelo Zabbix; ignorado se a autenticação HTTP for o padrão global;&lt;br&gt;**LDAP** - os usuários são autenticados pelo LDAP; ignorado se a autenticação HTTP for o padrão global;&lt;br&gt;**Desabilitado** - o acesso ao frontend do Zabbix é proibido para este grupo.&lt;br&gt;Clicando no nível atual, você pode alterá-lo.|
+|*Modo de depuração*|O status do [modo de depuração](/manual/web_interface/debug_mode) é exibido - *Habilitado* ou *Desabilitado*. Clicando no status, você pode alterá-lo.|
+|*Status*|O status do grupo de usuários é exibido - *Habilitado* ou *Desabilitado*. Clicando no status, você pode alterá-lo.|
+
+Para configurar um novo grupo de usuários, clique no botão *Criar grupo de usuários*
+no canto superior direito.</target>
+      </trans-unit>
+      <trans-unit id="5cf9e877" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Enable* - change the user group status to *Enabled*
+-   *Disable* - change the user group status to *Disabled*
+-   *Enable debug mode* - enable debug mode for the user groups
+-   *Disable debug mode* - disable debug mode for the user groups
+-   *Delete* - delete the user groups
+
+To use these options, mark the checkboxes before the respective user
+groups, then click on the required button.</source>
+        <target>##### Opções de edição em massa
+
+Os botões abaixo da lista oferecem algumas opções de edição em massa:
+
+- *Ativar* - altera o status do grupo de usuários para *Ativado*
+- *Desativar* - altera o status do grupo de usuários para *Desativado*
+- *Ativar modo de depuração* - ativar o modo de depuração para os grupos de usuários
+- *Desabilitar o modo de depuração* - desabilite o modo de depuração para os grupos de usuários
+- *Excluir* - exclui os grupos de usuários
+
+Para usar essas opções, marque as caixas de seleção antes do respectivo usuário
+grupos e, em seguida, clique no botão necessário.</target>
+      </trans-unit>
+      <trans-unit id="17694202" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the user groups you are
+interested in. For better search performance, data is searched with
+macros unresolved.
+
+The *Filter* link is available above the list of user groups. If you
+click on it, a filter becomes available where you can filter user groups
+by name and status.
+
+![](../../../../../assets/en/manual/web_interface/user_groups_filter1.png){width="600"}</source>
+        <target>##### Usando filtro
+
+Você pode usar o filtro para exibir apenas os grupos de usuários que você está
+interesse. Para um melhor desempenho de pesquisa, os dados são pesquisados com
+macros não resolvidas.
+
+O link *Filtro* está disponível acima da lista de grupos de usuários. Se você
+clique nele, um filtro fica disponível onde você pode filtrar grupos de usuários
+por nome e status.
+
+![](../../../../../assets/en/manual/web_interface/user_groups_filter1.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

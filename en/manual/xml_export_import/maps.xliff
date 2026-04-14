@@ -1,0 +1,311 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/xml_export_import/maps.md">
+    <body>
+      <trans-unit id="c7c352d1" xml:space="preserve">
+        <source># 5 Network maps</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f69156a2" xml:space="preserve">
+        <source>#### Overview
+
+Network map [export](/manual/xml_export_import) contains:
+
+-   All related images
+-   Map structure (all map settings, all contained elements with their settings, map links and map link status indicators)
+
+::: notewarning
+Any host groups, hosts, triggers, other maps or other elements that may be related to the exported map are not exported.
+Thus, if at least one of the elements the map refers to is missing, importing it will fail.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bc82aec8" xml:space="preserve">
+        <source>#### Exporting
+
+To export network maps, do the following:
+
+1. Go to *Monitoring* → *Maps*.
+2. Mark the checkboxes of the network maps to export.
+3. Click *Export* below the list.
+
+![](../../../assets/en/manual/xml_export_import/export_maps.png)
+
+Depending on the selected format, maps are exported to a local file with a default name:
+
+-   `zabbix_export_maps.yaml` - in YAML export (default option for export);
+-   `zabbix_export_maps.xml` - in XML export;
+-   `zabbix_export_maps.json` - in JSON export.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cc31311c" xml:space="preserve">
+        <source>#### Importing
+
+To import network maps, do the following:
+
+1. Go to *Monitoring* → *Maps*.
+2. Click *Import* in the top right corner.
+3. Select the import file.
+4. Mark the required options in import rules.
+5. Click *Import* in the bottom right corner of the configuration form.
+
+![](../../../assets/en/manual/xml_export_import/import_maps.png){width="600"}
+
+Import rules:
+
+|Rule|Description|
+|----|-----------|
+|*Update existing*|Existing maps will be updated using data from the import file. Otherwise, they will not be updated.|
+|*Create new*|New maps will be created using data from the import file. Otherwise, they will not be created.|
+
+If you uncheck both map options and check the respective options for images, images only will be imported.
+Image importing is only available to *Super admin* users.
+
+A success or failure message of the import will be displayed in the frontend.
+
+::: notewarning
+If replacing an existing image, it will affect all maps that are using this image.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="53418cf1" xml:space="preserve">
+        <source>#### Export format
+
+Export to YAML:
+
+```yaml
+zabbix_export:
+  version: '7.0'
+  images:
+    - name: Zabbix_server_3D_(128)
+      imagetype: '1'
+      encodedImage: iVBOR...5CYII=
+  maps:
+    - name: 'Local network'
+      width: '680'
+      height: '200'
+      label_type: '0'
+      label_location: '0'
+      highlight: '1'
+      expandproblem: '1'
+      markelements: '1'
+      show_unack: '0'
+      severity_min: '0'
+      show_suppressed: '0'
+      grid_size: '50'
+      grid_show: '1'
+      grid_align: '1'
+      label_format: '0'
+      label_type_host: '2'
+      label_type_hostgroup: '2'
+      label_type_trigger: '2'
+      label_type_map: '2'
+      label_type_image: '2'
+      label_string_host: ''
+      label_string_hostgroup: ''
+      label_string_trigger: ''
+      label_string_map: ''
+      label_string_image: ''
+      expand_macros: '1'
+      background: {  }
+      iconmap: {  }
+      urls: {  }
+      selements:
+        - elementtype: '0'
+          elements:
+            - host: 'Zabbix server'
+          label: |
+            {HOST.NAME}
+            {HOST.CONN}
+          label_location: '0'
+          x: '111'
+          'y': '61'
+          elementsubtype: '0'
+          areatype: '0'
+          width: '200'
+          height: '200'
+          viewtype: '0'
+          use_iconmap: '0'
+          selementid: '1'
+          icon_off:
+            name: Zabbix_server_3D_(128)
+          icon_on: {  }
+          icon_disabled: {  }
+          icon_maintenance: {  }
+          urls: {  }
+          evaltype: '0'
+      shapes:
+        - type: '0'
+          x: '0'
+          'y': '0'
+          width: '680'
+          height: '15'
+          text: '{MAP.NAME}'
+          font: '9'
+          font_size: '11'
+          font_color: '000000'
+          text_halign: '0'
+          text_valign: '0'
+          border_type: '0'
+          border_width: '0'
+          border_color: '000000'
+          background_color: ''
+          zindex: '0'
+      lines: {  }
+      links: {  }
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="efe541b5" xml:space="preserve">
+        <source>### Exported elements
+
+Exported elements are explained in the table below.
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|images|&lt;| |Root element for images.|
+|&lt;|name|string|Unique image name.|
+|^|imagetype|integer|Image type.&lt;br&gt;Possible values:&lt;br&gt;1 - Image;&lt;br&gt;2 - Background.|
+|^|encodedImage|string|Base64 encoded image.|
+|maps|&lt;| |Root element for [maps](#maps).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9a766d06" xml:space="preserve">
+        <source>#### Maps
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|name|&lt;|string|Unique map name.|
+|width|&lt;|integer|Map width, in pixels.|
+|height|&lt;|integer|Map height, in pixels.|
+|label\_type|&lt;|integer|Map element label type.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;1 - Host IP address;&lt;br&gt;2 - Element name;&lt;br&gt;3 - Status only;&lt;br&gt;4 - Nothing.|
+|label\_location|&lt;|integer|Map element label location by default.&lt;br&gt;Possible values:&lt;br&gt;0 - Bottom;&lt;br&gt;1 - Left;&lt;br&gt;2 - Right;&lt;br&gt;3 - Top.|
+|highlight|&lt;|integer|Enable icon highlighting for active triggers and host statuses.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|expandproblem|&lt;|integer|Display problem trigger for elements with a single problem.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|markelements|&lt;|integer|Highlight map elements that have recently changed their status.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|show\_unack|&lt;|integer|Problem display.&lt;br&gt;Possible values:&lt;br&gt;0 - Count of all problems;&lt;br&gt;1 - Count of unacknowledged problems;&lt;br&gt;2 - Count of acknowledged and unacknowledged problems separately.|
+|severity\_min|&lt;|integer|Minimum trigger severity to show on the map by default.&lt;br&gt;Possible values:&lt;br&gt;0 - Not classified;&lt;br&gt;1 - Information;&lt;br&gt;2 - Warning;&lt;br&gt;3 - Average;&lt;br&gt;4 - High;&lt;br&gt;5 - Disaster.|
+|show\_suppressed|&lt;|integer|Display problems, which would otherwise be suppressed (not shown) because of host maintenance.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|grid\_size|&lt;|integer|Cell size of a map grid in pixels.&lt;br&gt;Supported if `grid_show` is set to `0`.&lt;br&gt;Possible values: 20, 40, 50, 75 or 100.|
+|grid\_show|&lt;|integer|Display a grid in map configuration.&lt;br&gt;Possible values:&lt;br&gt;0 - Yes;&lt;br&gt;1 - No.|
+|grid\_align|&lt;|integer|Automatically align icons in map configuration.&lt;br&gt;Possible values:&lt;br&gt;0 - Yes;&lt;br&gt;1 - No.|
+|label\_format|&lt;|integer|Use advanced label configuration.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|label\_type\_host|&lt;|integer|Display label as host label.&lt;br&gt;Supported if `label_format` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;1 - Host IP address;&lt;br&gt;2 - Element name;&lt;br&gt;3 - Status only;&lt;br&gt;4 - Nothing;&lt;br&gt;5 - Custom label.|
+|label\_type\_hostgroup|&lt;|integer|Display label as host group label.&lt;br&gt;Supported if `label_format` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;2 - Element name;&lt;br&gt;3 - Status only;&lt;br&gt;4 - Nothing;&lt;br&gt;5 - Custom label.|
+|label\_type\_trigger|&lt;|integer|Display label as trigger label.&lt;br&gt;Supported if `label_format` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;2 - Element name;&lt;br&gt;3 - Status only;&lt;br&gt;4 - Nothing;&lt;br&gt;5 - Custom label.|
+|label\_type\_map|&lt;|integer|Display label as map label.&lt;br&gt;Supported if `label_format` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;2 - Element name;&lt;br&gt;3 - Status only;&lt;br&gt;4 - Nothing;&lt;br&gt;5 - Custom label.|
+|label\_type\_image|&lt;|integer|Display label as image label.&lt;br&gt;Supported if `label_format` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Label;&lt;br&gt;2 - Element name;&lt;br&gt;4 - Nothing;&lt;br&gt;5 - Custom label.|
+|label\_string\_host|&lt;|string|Custom label for host elements.&lt;br&gt;Supported if `label_type_host` is set to `5`.|
+|label\_string\_hostgroup|&lt;|string|Custom label for host group elements.&lt;br&gt;Supported if `label_type_hostgroup` is set to `5`.|
+|label\_string\_trigger|&lt;|string|Custom label for trigger elements.&lt;br&gt;Supported if `label_type_trigger` is set to `5`.|
+|label\_string\_map|&lt;|string|Custom label for map elements.&lt;br&gt;Supported if `label_type_map` is set to `5`.|
+|label\_string\_image|&lt;|string|Custom label for image elements.&lt;br&gt;Supported if `label_type_image` is set to `5`.|
+|expand\_macros|&lt;|integer|Expand macros in labels in map configuration.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|background|&lt;| |Root element for background image (if any).&lt;br&gt;Supported if `imagetype` is set to `2`.|
+| |name|string|Background image name.|
+|iconmap|&lt;| |Root element for icon mapping (if any).|
+| |name|string|Icon mapping name.|
+|urls|&lt;| |Root element for URLs used by maps or each map element.|
+|&lt;|name|string|Link name.|
+|^|url|string|Link URL.|
+|^|elementtype|integer|Map item type the link belongs to.&lt;br&gt;Possible values:&lt;br&gt;0 - Host;&lt;br&gt;1 - Map;&lt;br&gt;2 - Trigger;&lt;br&gt;3 - Host group;&lt;br&gt;4 - Image.|
+|selements|&lt;| |Root element for [map selements](#map-selements).|
+|shapes|&lt;| |Root element for map shapes.|
+|&lt;|type|integer|Shape type.&lt;br&gt;Possible values:&lt;br&gt;0 - Rectangle;&lt;br&gt;1 - Ellipse.|
+|^|x|integer|X coordinates of the shape in pixels.|
+|^|y|integer|Y coordinates of the shape in pixels.|
+|^|width|integer|Shape width.|
+|^|height|integer|Shape height.|
+|^|text|string|Text inside of shape.|
+|^|font|integer|Text font style.&lt;br&gt;Possible values:&lt;br&gt;0 - Georgia, serif;&lt;br&gt;1 - "Palatino Linotype", "Book Antiqua", Palatino, serif;&lt;br&gt;2 - "Times New Roman", Times, serif;&lt;br&gt;3 - Arial, Helvetica, sans-serif;&lt;br&gt;4 - "Arial Black", Gadget, sans-serif;&lt;br&gt;5 - "Comic Sans MS", cursive, sans-serif;&lt;br&gt;6 - Impact, Charcoal, sans-serif;&lt;br&gt;7 - "Lucida Sans Unicode", "Lucida Grande", sans-serif;&lt;br&gt;8 - Tahoma, Geneva, sans-serif;&lt;br&gt;9 - "Trebuchet MS", Helvetica, sans-serif;&lt;br&gt;10 - Verdana, Geneva, sans-serif;&lt;br&gt;11 - "Courier New", Courier, monospace;&lt;br&gt;12 - "Lucida Console", Monaco, monospace.|
+|^|font\_size|integer|Font size in pixels.|
+|^|font\_color|string|Font color represented in hexadecimal code.|
+|^|text\_halign|integer|Horizontal alignment of text.&lt;br&gt;Possible values:&lt;br&gt;0 - Center;&lt;br&gt;1 - Left;&lt;br&gt;2 - Right.|
+|^|text\_valign|integer|Vertical alignment of text.&lt;br&gt;Possible values:&lt;br&gt;0 - Middle;&lt;br&gt;1 - Top;&lt;br&gt;2 - Bottom.|
+|^|border\_type|integer|Type of the border for the shape.&lt;br&gt;Possible values:&lt;br&gt;0 - None;&lt;br&gt;1 - Bold line;&lt;br&gt;2 - Dotted line;&lt;br&gt;3 - Dashed line.|
+|^|border\_width|integer|Width of the border in pixels.|
+|^|border\_color|string|Border color represented in hexadecimal code.|
+|^|background\_color|string|Background (fill) color represented in hexadecimal code.|
+|^|zindex|integer|Value for ordering all shapes and lines (z-index).|
+|lines|&lt;| |Root element for map lines.|
+|&lt;|x1|integer|X coordinates of the line point 1 in pixels.|
+|^|y1|integer|Y coordinates of the line point 1 in pixels.|
+|^|x2|integer|X coordinates of the line point 2 in pixels.|
+|^|y2|integer|Y coordinates of the line point 2 in pixels.|
+|^|line\_type|integer|Line type.&lt;br&gt;Possible values:&lt;br&gt;0 - None;&lt;br&gt;1 - Bold line;&lt;br&gt;2 - Dotted line;&lt;br&gt;3 - Dashed line.|
+|^|line\_width|integer|Line width in pixels.|
+|^|line\_color|string|Line color represented in hexadecimal code.|
+|^|zindex|integer|Value for ordering all shapes and lines (z-index).|
+|links|&lt;| |Root element for links between map elements.|
+|&lt;|drawtype|integer|Link style.&lt;br&gt;Possible values:&lt;br&gt;0 - Line;&lt;br&gt;2 - Bold line;&lt;br&gt;3 - Dotted line;&lt;br&gt;4 - Dashed line.|
+|^|color|string|Link color (6 symbols, hex).|
+|^|label|string|Link label.|
+|^|selementid1|id|ID of one element to connect.|
+|^|selementid2|id|ID of the other element to connect.|
+|linktriggers|&lt;| |Root element for [link status indicators](#map-link-status-indicators).|
+
+::: noteclassic
+See also: [Map object](/manual/api/reference/map/object) (refer to the relevant property with a matching name).
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="40b8b222" xml:space="preserve">
+        <source>##### Map selements
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|elementtype|&lt;|integer|Map element type.&lt;br&gt;Possible values:&lt;br&gt;0 - Host;&lt;br&gt;1 - Map;&lt;br&gt;2 - Trigger;&lt;br&gt;3 - Host group;&lt;br&gt;4 - Image.|
+|elements|&lt;| |Root element for Zabbix entities (host, host group, map, etc.) that are represented on the map.&lt;br&gt;All entities have their respective element (`host`, etc.; see, for example, [Export format](#export-format)).|
+|label|&lt;|string|Icon label.|
+|label\_location|&lt;|integer|Label location.&lt;br&gt;Possible values:&lt;br&gt;-1 - Use map default;&lt;br&gt;0 - Bottom;&lt;br&gt;1 - Left;&lt;br&gt;2 - Right;&lt;br&gt;3 - Top.|
+|x|&lt;|integer|Location on the X axis.|
+|y|&lt;|integer|Location on the Y axis.|
+|elementsubtype|&lt;|integer|Element subtype.&lt;br&gt;Supported if `elementtype` is set to `3`.&lt;br&gt;Possible values:&lt;br&gt;0 - Single host group;&lt;br&gt;1 - All host groups.|
+|areatype|&lt;|integer|Area size.&lt;br&gt;Supported if `elementtype` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Same as whole map;&lt;br&gt;1 - Custom size.|
+|width|&lt;|integer|Width of area.&lt;br&gt;Supported if `areatype` is set to `1`.|
+|height|&lt;|integer|Height of area.&lt;br&gt;Supported if `areatype` is set to `1`.|
+|viewtype|&lt;|integer|Area placement algorithm.&lt;br&gt;Supported if `elementsubtype` is set to `1`.&lt;br&gt;Possible values:&lt;br&gt;0 - Place evenly in the area.|
+|use\_iconmap|&lt;|integer|Use icon mapping for this element. Relevant only if icon mapping is activated on map level.&lt;br&gt;Possible values:&lt;br&gt;0 - No;&lt;br&gt;1 - Yes.|
+|selementid|&lt;|id|Unique element record ID.|
+|icon\_off|&lt;| |Root element for image to use when element is in 'OK' status.|
+| |name|string|Unique image name.|
+|icon\_on|&lt;| |Root element for image to use when element is in 'Problem' status.|
+| |name|string|Unique image name.|
+|icon\_disabled|&lt;| |Root element for image to use when element is disabled.|
+| |name|string|Unique image name.|
+|icon\_maintenance|&lt;| |Root element for image to use when element is in maintenance.|
+| |name|string|Unique image name.|
+|urls|&lt;| |Root element for URLs used by maps or each map element.|
+|&lt;|name|string|Link name.|
+|^|url|string|Link URL.|
+|evaltype|&lt;|integer|Evaluation type for tags.|
+|tags|&lt;| |Root element for problem tags (for host and host group elements).&lt;br&gt;If tags are given, only problems with these tags will be displayed on the map.|
+|&lt;|tag|string|Tag name.|
+|^|value|string|Tag value.|
+|^|operator|integer|Operator.|
+
+::: noteclassic
+See also: [Map element object](/manual/api/reference/map/object#map-element) (refer to the relevant property with a matching name).
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d0768fc5" xml:space="preserve">
+        <source>##### Map link status indicators
+
+|Element|&lt;|Type|Description|
+|-|---|---|-----------------------|
+|drawtype|&lt;|integer|Link style when trigger is in the 'Problem' state.&lt;br&gt;Possible values:&lt;br&gt;0 - Line;&lt;br&gt;2 - Bold line;&lt;br&gt;3 - Dotted line;&lt;br&gt;4 - Dashed line.|
+|color|&lt;|string|Link color (6 symbols, hex) when trigger is in the 'Problem' state.|
+|trigger|&lt;| |Root element for trigger used to indicate link status.|
+|&lt;|description|string|Trigger name.|
+|^|expression|string|Trigger expression.|
+|^|recovery\_expression|string|Trigger recovery expression.|
+
+::: noteclassic
+See also: [Map link trigger object](/manual/api/reference/map/object#map-link-trigger) (refer to the relevant property with a matching name).
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/xml_export_import/maps.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

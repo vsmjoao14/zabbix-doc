@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/sla/create.md">
+    <body>
+      <trans-unit id="f5d7e62f" xml:space="preserve">
+        <source># sla.create</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c44d5a50" xml:space="preserve">
+        <source>### Description
+
+`object sla.create(object/array SLAs)`
+
+This method allows to create new SLA objects.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="69be5e01" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` SLA objects to create.
+
+Additionally to the [standard SLA properties](object#sla), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|service_tags|array|[SLA service tags](/manual/api/reference/sla/object#sla-service-tag) to be created for the SLA.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|schedule|array|[SLA schedule](/manual/api/reference/sla/object#sla-schedule) to be created for the SLA.&lt;br&gt;Specifying an empty parameter will be interpreted as a 24x7 schedule.&lt;br&gt;Default: 24x7 schedule.|
+|excluded_downtimes|array|[SLA excluded downtimes](/manual/api/reference/sla/object#sla-excluded-downtime) to be created for the SLA.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f5eb6cfd" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created SLAs
+under the `slaids` property. The order of the returned IDs matches
+the order of the passed SLAs.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fc6bed3c" xml:space="preserve">
+        <source>#### Creating an SLA
+
+Instruct to create an SLA entry for:
+* tracking uptime for SQL-engine related services;
+* custom schedule of all weekdays excluding last hour on Saturday;
+* an effective date of the last day of the year 2022;
+* with 1 hour and 15 minutes long planned downtime starting at midnight on the 4th of July;
+* SLA weekly report calculation will be on;
+* the minimum acceptable SLO will be 99.9995%.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="18749288" xml:space="preserve">
+        <source>
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.create",
+    "params": [
+        {
+            "name": "Database Uptime",
+            "slo": "99.9995",
+            "period": "1",
+            "timezone": "America/Toronto",
+            "description": "Provide excellent uptime for main database engines.",
+            "effective_date": 1672444800,
+            "status": 1,
+            "schedule": [
+                {
+                    "period_from": 0,
+                    "period_to": 601200
+                }
+            ],
+            "service_tags": [
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "mysql"
+                },
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "postgresql"
+                }
+            ],
+            "excluded_downtimes": [
+                {
+                    "name": "Software version upgrade rollout",
+                    "period_from": "1648760400",
+                    "period_to": "1648764900"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "slaids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fda6729e" xml:space="preserve">
+        <source>### Source
+
+CSla::create() in *ui/include/classes/api/services/CSla.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/sla/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

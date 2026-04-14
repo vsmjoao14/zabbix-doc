@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/db_float_range.md">
+    <body>
+      <trans-unit id="af4f2bd3" xml:space="preserve">
+        <source># 15 Upgrading to numeric values of extended range</source>
+        <target># 15 Atualizando para valores numéricos de faixa estendida</target>
+      </trans-unit>
+      <trans-unit id="5b80659b" xml:space="preserve">
+        <source>#### Overview
+
+Since Zabbix 5.0, numeric (float) data type supports precision of approximately 15 digits and range from approximately -1.79E+308 to 1.79E+308.
+The old numeric type was disabled but still supported. As of Zabbix 6.4, it was deprecated, and starting with Zabbix 7.0, it has been fully removed.
+
+If your installation has not been upgraded to use numeric values of extended range, the following warning is displayed in *Reports* → [*System information*](/manual/web_interface/frontend_sections/reports/status_of_zabbix):
+"Database history tables upgraded: No. Support for the old numeric type is deprecated. Please upgrade to numeric values of extended range".
+
+When upgrading to Zabbix 7.0, the following databases are upgraded **automatically**:
+
+-   MySQL
+-   PostgreSQL/TimescaleDB (without compression)
+-   Oracle
+
+However, for Oracle, older MySQL versions, and large installations, it is recommended to upgrade the data type manually before upgrading to Zabbix 7.0.
+For instructions, see [MySQL, PostgreSQL/TimescaleDB (without compression), Oracle](#mysql-postgresqltimescaledb-without-compression-oracle).
+
+If using TimescaleDB with compression, the database must be upgraded **manually** before upgrading to Zabbix 7.0.
+For instructions, see [TimescaleDB (with compression)](#timescaledb-with-compression).
+
+::: noteimportant
+Since Zabbix 7.0, manually upgrading tables to primary keys also upgrades the tables to use double precision data types.
+For instructions on upgrading to primary keys, see [Database upgrade to primary keys](/manual/appendix/install/db_primary_keys).
+:::</source>
+        <target>#### Visão geral
+
+Desde o Zabbix 5.0, o tipo de dado numérico (float) suporta precisão de aproximadamente 15 dígitos e intervalo de aproximadamente -1.79E+308 a 1.79E+308.
+O antigo tipo numérico foi desabilitado, mas ainda suportado. A partir do Zabbix 6.4, ele foi depreciado e, a partir do Zabbix 7.0, foi totalmente removido.
+
+Se sua instalação não foi atualizada para usar valores numéricos de intervalo estendido, o seguinte aviso é exibido em *Relatórios* → [*Informações do sistema*](/manual/web_interface/frontend_sections/reports/status_of_zabbix):
+"Tabelas de histórico do banco de dados atualizadas: Não. O suporte ao antigo tipo numérico está depreciado. Por favor, atualize para valores numéricos de intervalo estendido".
+
+Ao atualizar para o Zabbix 7.0, os seguintes bancos de dados são atualizados **automaticamente**:
+
+-   MySQL
+-   PostgreSQL/TimescaleDB (sem compressão)
+-   Oracle
+
+No entanto, para Oracle, versões antigas do MySQL e instalações grandes, recomenda-se atualizar o tipo de dado manualmente antes de atualizar para o Zabbix 7.0.
+Para instruções, consulte [MySQL, PostgreSQL/TimescaleDB (sem compressão), Oracle](#mysql-postgresqltimescaledb-without-compression-oracle).
+
+Se estiver usando TimescaleDB com compressão, o banco de dados deve ser atualizado **manualmente** antes de atualizar para o Zabbix 7.0.
+Para instruções, consulte [TimescaleDB (com compressão)](#timescaledb-with-compression).
+
+::: noteimportant
+A partir do Zabbix 7.0, a atualização manual das tabelas para chaves primárias também atualiza as tabelas para usar tipos de dados de dupla precisão.
+Para instruções sobre como atualizar para chaves primárias, consulte [Atualização do banco de dados para chaves primárias](/manual/appendix/install/db_primary_keys).
+:::</target>
+      </trans-unit>
+      <trans-unit id="b38f7275" xml:space="preserve">
+        <source>#### MySQL, PostgreSQL/TimescaleDB (without compression), Oracle
+
+The upgrade patch alters data columns of history and trends tables, which usually contain lots of data; for this reason, the upgrade may take some time to complete.
+The exact estimate cannot be predicted and depends on server performance, database management system configuration and version.
+Therefore, it is recommended to first test the patch outside the production environment.
+For example, with MySQL 8.0 and MariaDB 10.5 (default configuration), the patch is known to be executed instantly for large tables due to efficient algorithm and the fact that previously the same double type was used but with limited precision, meaning that data itself does not need to be modified.
+
+To upgrade MySQL, PostgreSQL/TimescaleDB (without compression), or Oracle before upgrading to Zabbix 7.0:
+
+1\. Stop Zabbix server.
+
+2\. Back up your database.
+
+3\. Run the appropriate patch (SQL file) for your Zabbix 6.4 database:
+
+::: notewarning
+Run the scripts for the server database only. The proxy will not benefit from this upgrade.
+:::
+
+-   `/usr/share/zabbix-sql-scripts/mysql/double.sql`
+-   `/usr/share/zabbix-sql-scripts/postgresql/double.sql` (for PostgreSQL/TimescaleDB)
+-   `/usr/share/zabbix-sql-scripts/oracle/double.sql`
+
+If using sources, see the [MySQL](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/mysql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4),
+[PostgreSQL/TimescaleDB](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/postgresql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4),
+or [Oracle](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/oracle/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4) patch for Zabbix 6.4 in Zabbix GIT repository.
+
+4\. Start Zabbix server.
+
+5\. Update or set the `$DB['DOUBLE_IEEE754']` parameter value to `true` in `/ui/conf/zabbix.conf.php`.</source>
+        <target>#### MySQL, PostgreSQL/TimescaleDB (sem compressão), Oracle
+
+O patch de atualização altera as colunas de dados das tabelas de histórico e tendências, que geralmente contêm muitos dados; por esse motivo, a atualização pode levar algum tempo para ser concluída.
+A estimativa exata não pode ser prevista e depende do desempenho do servidor, da configuração e da versão do sistema de gerenciamento de banco de dados.
+Portanto, recomenda-se primeiro testar o patch fora do ambiente de produção.
+Por exemplo, com MySQL 8.0 e MariaDB 10.5 (configuração padrão), sabe-se que o patch é executado instantaneamente para tabelas grandes devido ao algoritmo eficiente e ao fato de que anteriormente o mesmo tipo double era usado, mas com precisão limitada, o que significa que os próprios dados não precisam ser modificados.
+
+Para atualizar o MySQL, PostgreSQL/TimescaleDB (sem compressão) ou Oracle antes de atualizar para o Zabbix 7.0:
+
+1\. Pare o Zabbix server.
+
+2\. Faça backup do seu banco de dados.
+
+3\. Execute o patch apropriado (arquivo SQL) para o seu banco de dados Zabbix 6.4:
+
+::: notewarning
+Execute os scripts apenas para o banco de dados do server. O proxy não se beneficiará desta atualização.
+:::
+
+-   `/usr/share/zabbix-sql-scripts/mysql/double.sql`
+-   `/usr/share/zabbix-sql-scripts/postgresql/double.sql` (para PostgreSQL/TimescaleDB)
+-   `/usr/share/zabbix-sql-scripts/oracle/double.sql`
+
+Se estiver usando fontes, consulte o patch do [MySQL](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/mysql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4),
+[PostgreSQL/TimescaleDB](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/postgresql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4)
+ou [Oracle](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/oracle/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4) para o Zabbix 6.4 no repositório GIT do Zabbix.
+
+4\. Inicie o Zabbix server.
+
+5\. Atualize ou defina o valor do parâmetro `$DB['DOUBLE_IEEE754']` como `true` em `/ui/conf/zabbix.conf.php`.</target>
+      </trans-unit>
+      <trans-unit id="d656bdeb" xml:space="preserve">
+        <source>#### TimescaleDB (with compression)
+
+To upgrade TimescaleDB (with compression) before upgrading to Zabbix 7.0:
+
+1\. Disable [TimescaleDB compression](/manual/appendix/install/timescaledb#timescaledb-compression) in Zabbix frontend.
+
+2\. Reload Zabbix server configuration cache using [runtime control](/manual/concepts/server#runtime-control): `zabbix_server -R config_cache_reload`
+
+3\. Stop Zabbix server.
+
+4\. Back up your database.
+
+5\. Run the appropriate patch (SQL file) for TimescaleDB:
+
+-   `/usr/share/zabbix-sql-scripts/postgresql/double.sql`
+
+If using sources, see the [PostgreSQL/TimescaleDB](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/postgresql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4) patch for Zabbix 6.4 in Zabbix GIT repository.
+
+6\. Start Zabbix server.
+
+7\. Update or set the `$DB['DOUBLE_IEEE754']` parameter value to `true` in `/ui/conf/zabbix.conf.php`.</source>
+        <target>#### TimescaleDB (com compressão)
+
+Para atualizar o TimescaleDB (com compressão) antes de atualizar para o Zabbix 7.0:
+
+1\. Desabilite a [compressão do TimescaleDB](/manual/appendix/install/timescaledb#timescaledb-compression) no frontend do Zabbix.
+
+2\. Recarregue o cache de configuração do Zabbix server usando o [controle em tempo de execução](/manual/concepts/server#runtime-control): `zabbix_server -R config_cache_reload`
+
+3\. Pare o Zabbix server.
+
+4\. Faça backup do seu banco de dados.
+
+5\. Execute o patch apropriado (arquivo SQL) para o TimescaleDB:
+
+-   `/usr/share/zabbix-sql-scripts/postgresql/double.sql`
+
+Se estiver usando os fontes, veja o patch [PostgreSQL/TimescaleDB](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/database/postgresql/option-patches/double.sql?at=refs%2Fheads%2Frelease%2F6.4) para o Zabbix 6.4 no repositório GIT do Zabbix.
+
+6\. Inicie o Zabbix server.
+
+7\. Atualize ou defina o valor do parâmetro `$DB['DOUBLE_IEEE754']` para `true` em `/ui/conf/zabbix.conf.php`.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

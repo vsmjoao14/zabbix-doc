@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_windows_eventlog.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># 11 Monitor Windows event log using active checks</source>
+        <target># 11 Monitorar o log de eventos do Windows usando verificações ativas</target>
+      </trans-unit>
+      <trans-unit id="9c880c53" xml:space="preserve">
+        <source>#### Introduction
+
+This guide explains how to monitor Windows event logs with Zabbix using active checks. With Zabbix Windows-specific item keys, you can collect and analyze critical events (such as failed logon attempts, system errors, etc.) in real time.
+
+**Who this guide is for**
+
+This guide is designed for new Zabbix users and network administrators who want to monitor Windows event logs. For advanced configuration options, refer to the [Windows-specific item keys](/manual/config/items/itemtypes/zabbix_agent/win_keys#windows-specific-items) documentation.
+
+**Prerequisites**
+
+Before proceeding with this guide, you need to [download and install](https://www.zabbix.com/download) Zabbix server and Zabbix frontend according to the instructions for your OS. You also need Zabbix agent [downloaded and installed](https://www.zabbix.com/download_agents) on the Windows machine you want to monitor.</source>
+        <target>#### Introdução
+
+Este guia explica como monitorar logs de eventos do Windows com o Zabbix usando verificações ativas. Com as chaves de item específicas do Windows do Zabbix, você pode coletar e analisar eventos críticos (como tentativas de login falhas, erros do sistema, etc.) em tempo real.
+
+**Para quem é este guia**
+
+Este guia é destinado a novos usuários do Zabbix e administradores de rede que desejam monitorar logs de eventos do Windows. Para opções avançadas de configuração, consulte a documentação de [chaves de item específicas do Windows](/manual/config/items/itemtypes/zabbix_agent/win_keys#windows-specific-items).
+
+**Pré-requisitos**
+
+Antes de prosseguir com este guia, você precisa [baixar e instalar](https://www.zabbix.com/download) o Zabbix server e o Zabbix frontend de acordo com as instruções para o seu sistema operacional. Você também precisa do Zabbix agent [baixado e instalado](https://www.zabbix.com/download_agents) na máquina Windows que deseja monitorar.</target>
+      </trans-unit>
+      <trans-unit id="320398a9" xml:space="preserve">
+        <source>#### Configure Zabbix agent for Windows event log monitoring
+
+1\. Open `zabbix_agentd.conf` (default path `C:\Program Files\Zabbix Agent\zabbix_agentd.conf`) on your Windows host and ensure that the [ServerActive](/manual/appendix/config/zabbix_agentd_win#serveractive) parameter is set to the IP address of your Zabbix server, and the [Hostname](/manual/appendix/config/zabbix_agentd_win#hostname) parameter matches the host name that will be defined in [Zabbix frontend](#configure-zabbix-frontend). This enables the agent to request active checks for its host and from the specified Zabbix server. For example:
+   
+```ini
+ServerActive=192.0.2.0
+Hostname=MyWindowsHost
+```
+
+2\. Restart Zabbix agent service to apply the changes:
+
+```bash
+net stop "Zabbix Agent" &amp;&amp; net start "Zabbix Agent"
+```
+
+3\. Check that the Windows host is running:
+
+-   Ensure Zabbix agent service is running on the Windows host.
+-   Check that the Windows host can connect to Zabbix server on port 10051. To test connectivity from the Windows host, open PowerShell and run the following command:
+
+```powershell
+Test-NetConnection -ComputerName &lt;Zabbix-server-IP&gt; -Port 10051
+```</source>
+        <target>#### Configure o agent Zabbix para monitoramento do log de eventos do Windows
+
+1\. Abra o arquivo `zabbix_agentd.conf` (caminho padrão `C:\Program Files\Zabbix Agent\zabbix_agentd.conf`) no seu host Windows e certifique-se de que o parâmetro [ServerActive](/manual/appendix/config/zabbix_agentd_win#serveractive) está definido para o endereço IP do seu server Zabbix, e que o parâmetro [Hostname](/manual/appendix/config/zabbix_agentd_win#hostname) corresponde ao nome do host que será definido no [frontend Zabbix](#configure-zabbix-frontend). Isso permite que o agent solicite verificações ativas para seu host e a partir do server Zabbix especificado. Por exemplo:
+   
+```ini
+ServerActive=192.0.2.0
+Hostname=MyWindowsHost
+```
+
+2\. Reinicie o serviço do agent Zabbix para aplicar as alterações:
+
+```bash
+net stop "Zabbix Agent" &amp;&amp; net start "Zabbix Agent"
+```
+
+3\. Verifique se o host Windows está em execução:
+
+-   Certifique-se de que o serviço do agent Zabbix está em execução no host Windows.
+-   Verifique se o host Windows pode se conectar ao server Zabbix na porta 10051. Para testar a conectividade a partir do host Windows, abra o PowerShell e execute o seguinte comando:
+
+```powershell
+Test-NetConnection -ComputerName &lt;Zabbix-server-IP&gt; -Port 10051
+```</target>
+      </trans-unit>
+      <trans-unit id="25228513" xml:space="preserve">
+        <source>#### Configure Zabbix frontend
+
+1\. Navigate to *Data collection &gt; Hosts* and [create a host](/manual/config/hosts/host):
+
+-   In the *Host name* field, enter a host name (e.g., "MyWindowsHost").
+-   In the *Host groups* field, type or select a host group (e.g., "Event log Monitoring").
+-   Press *Add* to save the configured host.
+
+::: noteclassic
+In the *Templates* field you may add the "Windows by Zabbix agent active" template to help you troubleshoot by observing whether other active items on the same host are updating.
+:::
+
+![](../../../assets/en/manual/guides/eventlog_host.png){width="600"}
+
+2\. Create a new item with the following parameters:
+
+-  In the *Name* field, enter a descriptive item name (e.g., "Security log: failed logon events").
+-  In the *Type* drop-down, select "Zabbix agent (active)" (required for Event log monitoring).
+-  In the *Key* field, use the [eventlog](/manual/config/items/itemtypes/zabbix_agent/win_keys#eventlog) item key. For example, to monitor failed logon attempts (Event ID: 4625) in the Security log and to ignore entries older than the item's last check (using the `skip` parameter), enter the following item key: `eventlog[Security,,,,4625,,skip]`
+-  In the *Type of information* drop-down, select "Log".
+
+![](../../../assets/en/manual/guides/eventlog_item.png){width="600"}
+
+3\. Click *Add* to save the item.</source>
+        <target>#### Configure o frontend do Zabbix
+
+1\. Navegue até *Coleta de dados &gt; Hosts* e [crie um host](/manual/config/hosts/host):
+
+-   No campo *Nome do host*, insira um nome de host (por exemplo, "MeuHostWindows").
+-   No campo *Grupos de hosts*, digite ou selecione um grupo de hosts (por exemplo, "Monitoramento de log de eventos").
+-   Pressione *Adicionar* para salvar o host configurado.
+
+::: noteclassic
+No campo *Templates* você pode adicionar o template "Windows by Zabbix agent active" para ajudar na solução de problemas, observando se outros itens ativos no mesmo host estão sendo atualizados.
+:::
+
+![](../../../assets/en/manual/guides/eventlog_host.png){width="600"}
+
+2\. Crie um novo item com os seguintes parâmetros:
+
+-  No campo *Nome*, insira um nome descritivo para o item (por exemplo, "Log de segurança: eventos de falha de logon").
+-  No menu suspenso *Tipo*, selecione "Zabbix agent (active)" (obrigatório para monitoramento de log de eventos).
+-  No campo *Chave*, utilize a chave de item [eventlog](/manual/config/items/itemtypes/zabbix_agent/win_keys#eventlog). Por exemplo, para monitorar tentativas de logon com falha (ID do evento: 4625) no log de Segurança e ignorar entradas mais antigas que a última verificação do item (usando o parâmetro `skip`), insira a seguinte chave de item: `eventlog[Security,,,,4625,,skip]`
+-  No menu suspenso *Tipo de informação*, selecione "Log".
+
+![](../../../assets/en/manual/guides/eventlog_item.png){width="600"}
+
+3\. Clique em *Adicionar* para salvar o item.</target>
+      </trans-unit>
+      <trans-unit id="a35d4c3a" xml:space="preserve">
+        <source>#### Test and view collected metrics
+
+Congratulations! Zabbix is now set up to collect your Windows event logs.
+To verify that event logs are being collected, you can test the "Security log: failed logon events" item by logging out of your Windows account and attempting to log in using incorrect credentials.
+
+Then, view the collected logs in Zabbix frontend:
+
+1\. Navigate to *Monitoring &gt; Latest data* in Zabbix frontend.
+
+![](../../../assets/en/manual/guides/eventlog_latestdata.png){width="600"}
+
+2\. Filter by your "MyWindowsHost" host in the *Name* field.
+
+3\. Click *History* to view recorded log values. 
+
+![](../../../assets/en/manual/guides/eventlog_history.png){width="600"}
+
+4\. If log values are absent, proceed to the [Troubleshooting](#troubleshooting) section of the guide.</source>
+        <target>#### Teste e visualize as métricas coletadas
+
+Parabéns! O Zabbix agora está configurado para coletar os logs de eventos do Windows.
+Para verificar se os logs de eventos estão sendo coletados, você pode testar o item "Security log: failed logon events" saindo da sua conta do Windows e tentando fazer login usando credenciais incorretas.
+
+Em seguida, visualize os logs coletados no frontend do Zabbix:
+
+1\. Navegue até *Monitoramento &gt; Últimos dados* no frontend do Zabbix.
+
+![](../../../assets/en/manual/guides/eventlog_latestdata.png){width="600"}
+
+2\. Filtre pelo seu host "MyWindowsHost" no campo *Nome*.
+
+3\. Clique em *Histórico* para visualizar os valores de log registrados.
+
+![](../../../assets/en/manual/guides/eventlog_history.png){width="600"}
+
+4\. Se os valores de log estiverem ausentes, prossiga para a seção [Solução de problemas](#troubleshooting) deste guia.</target>
+      </trans-unit>
+      <trans-unit id="c98bb7b1" xml:space="preserve">
+        <source>#### Set up problem alerts
+
+This guide provides basic configuration steps for sending email alerts.
+
+1\. Navigate to Data collection &gt; Hosts to [define a trigger](/manual/quickstart/trigger#adding-trigger) that fires when your event log item records the pattern you care about. For example, to catch failed logon attempts in the Security log, use the [find()](/manual/appendix/functions/history#find) function:
+
+   find(/MyWindowsHost/eventlog[Security,,,,4625,,skip],10m,"like","Logon failed")
+
+2\. Navigate to [*User settings &gt; Profile*](/manual/web_interface/user_profile), switch to the *Media* tab and [add your email](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+3\. Follow the guide for [Receiving a problem notification](/manual/quickstart/notification).
+
+Next time, when Zabbix detects a problem, you should receive an alert via email.</source>
+        <target>#### Configurar alertas de problema
+
+Este guia fornece etapas básicas de configuração para o envio de alertas por e-mail.
+
+1\. Navegue até Coleta de dados &gt; Hosts para [definir um trigger](/manual/quickstart/trigger#adding-trigger) que será acionado quando o item de log de eventos registrar o padrão desejado. Por exemplo, para capturar tentativas de login com falha no log de Segurança, use a função [find()](/manual/appendix/functions/history#find):
+
+   find(/MyWindowsHost/eventlog[Security,,,,4625,,skip],10m,"like","Logon failed")
+
+2\. Navegue até [*Configurações do usuário &gt; Perfil*](/manual/web_interface/user_profile), alterne para a guia *Mídia* e [adicione seu e-mail](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+3\. Siga o guia para [Receber uma notificação de problema](/manual/quickstart/notification).
+
+Da próxima vez que o Zabbix detectar um problema, você deverá receber um alerta por e-mail.</target>
+      </trans-unit>
+      <trans-unit id="d7537870" xml:space="preserve">
+        <source>#### Troubleshooting
+
+If you encounter issues with collecting or viewing Windows event logs, use the tips below to identify and resolve common problems:
+
+1\. On Zabbix server (Linux) list your iptables rules with the following command:
+
+```bash
+sudo iptables -L -n
+```
+
+and verify there's an ACCEPT rule for TCP port 10051.
+
+2\. Make sure your `eventlog[...]` key uses the exact log name (case-sensitive), event ID, mode (e.g. skip) and other parameters exactly as shown in the [Windows-specific item keys](/manual/config/items/itemtypes/zabbix_agent/win_keys#windows-specific-items).</source>
+        <target>#### Solução de problemas
+
+Se você encontrar problemas ao coletar ou visualizar logs de eventos do Windows, use as dicas abaixo para identificar e resolver problemas comuns:
+
+1\. No Zabbix server (Linux), liste suas regras do iptables com o seguinte comando:
+
+```bash
+sudo iptables -L -n
+```
+
+e verifique se há uma regra ACCEPT para a porta TCP 10051.
+
+2\. Certifique-se de que sua chave `eventlog[...]` usa exatamente o nome do log (diferencia maiúsculas de minúsculas), ID do evento, modo (por exemplo, skip) e outros parâmetros exatamente como mostrado nas [chaves de item específicas do Windows](/manual/config/items/itemtypes/zabbix_agent/win_keys#windows-specific-items).</target>
+      </trans-unit>
+      <trans-unit id="aeb05d60" xml:space="preserve">
+        <source>
+**See also:**
+
+- [Creating an item](/manual/config/items/item) - learn how to add additional metrics.
+- [Zabbix agent on Microsoft Windows](/manual/appendix/install/windows_agent) - detailed installation instructions.
+- [Monitor Windows with Zabbix agent](/manual/guides/monitor_windows) - a comprehensive guide on setting up basic monitoring for Windows machines using Zabbix agent.
+- [Windows-specific item keys](/manual/config/items/itemtypes/zabbix_agent/win_keys) - detailed information on Windows-specific item keys supported by Zabbix agents, including those for event log monitoring.
+- [Log file monitoring](/manual/config/items/itemtypes/log_items) - instructions on configuring Zabbix for centralized monitoring and analysis of log files, applicable to Windows event logs.</source>
+        <target>**Veja também:**
+
+- [Criando um item](/manual/config/items/item) - saiba como adicionar métricas adicionais.
+- [Agent Zabbix no Microsoft Windows](/manual/appendix/install/windows_agent) - instruções detalhadas de instalação.
+- [Monitorando Windows com agent Zabbix](/manual/guides/monitor_windows) - um guia abrangente sobre como configurar o monitoramento básico para máquinas Windows usando o agent Zabbix.
+- [Chaves de item específicas do Windows](/manual/config/items/itemtypes/zabbix_agent/win_keys) - informações detalhadas sobre as chaves de item específicas do Windows suportadas pelos agents Zabbix, incluindo aquelas para monitoramento de logs de eventos.
+- [Monitoramento de arquivos de log](/manual/config/items/itemtypes/log_items) - instruções sobre como configurar o Zabbix para monitoramento centralizado e análise de arquivos de log, aplicável aos logs de eventos do Windows.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

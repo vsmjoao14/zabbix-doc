@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/extensions/frontendmodules.md">
+    <body>
+      <trans-unit id="ed2f6c13" xml:space="preserve">
+        <source># 3 Frontend modules</source>
+        <target># 3 Módulos do frontend</target>
+      </trans-unit>
+      <trans-unit id="1060eddf" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to enhance Zabbix frontend functionality by adding third-party modules or by developing your own modules
+without the need to change the source code of Zabbix.
+
+Note that the module code will run with the same privileges as Zabbix
+source code. This means:
+
+-   third-party modules can be harmful. You must trust the modules you are
+    installing;
+-   Errors in a third-party module code may crash the frontend. If this
+    happens, just remove the module code from the frontend. As soon as
+    you reload Zabbix frontend, you'll see a note saying that some
+    modules are absent. Go to [Module
+    administration](/manual/web_interface/frontend_sections/administration/general#modules)
+    (in *Administration* → *General* → *Modules*) and click *Scan
+    directory* again to remove non-existent modules from the database.</source>
+        <target>#### Visão geral
+
+É possível aprimorar a funcionalidade do frontend do Zabbix adicionando módulos de terceiros ou desenvolvendo seus próprios módulos sem a necessidade de alterar o código-fonte do Zabbix.
+
+Observe que o código do módulo será executado com os mesmos privilégios do código-fonte do Zabbix. Isso significa:
+
+-   módulos de terceiros podem ser prejudiciais. Você deve confiar nos módulos que está instalando;
+-   Erros no código de um módulo de terceiros podem travar o frontend. Se isso acontecer, basta remover o código do módulo do frontend. Assim que você recarregar o frontend do Zabbix, verá uma nota dizendo que alguns módulos estão ausentes. Vá para [Administração de módulos](/manual/web_interface/frontend_sections/administration/general#modules) (em *Administração* → *Geral* → *Módulos*) e clique em *Verificar diretório* novamente para remover módulos inexistentes do banco de dados.</target>
+      </trans-unit>
+      <trans-unit id="cffdc09c" xml:space="preserve">
+        <source>#### Installation
+
+Please always read the installation manual for a particular module. It
+is recommended to install new modules one by one to catch failures
+easily.
+
+Just before you install a module:
+
+-   Make sure you have downloaded the module from a trusted source.
+    Installation of harmful code may lead to consequences, such as data
+    loss
+-   Different versions of the same module (same ID) can be installed in
+    parallel, but only a single version can be enabled at once
+
+Steps to install a module:
+
+-   Unpack your module within its own folder in the `modules` folder of
+    the Zabbix frontend
+-   Ensure that your module folder contains at least the manifest.json
+    file
+-   Navigate to [Module
+    administration](/manual/web_interface/frontend_sections/administration/general#modules)
+    and click the *Scan directory* button
+-   New module will appear in the list along with its version, author,
+    description and status
+-   Enable module by clicking on its status
+
+Troubleshooting:
+
+|Problem|Solution|
+|-------|--------|
+|*Module did not appear in the list*|If your module didn't appear in the list, make sure manifest.json exists in modules/your-module/. If it doesn't, you might have unpacked the module to the wrong directory. If it does, the module might not be compatible with your Zabbix version. Also, check that the web server user has at least read and search access (`r-x`) to the module folder and all subdirectories, and read access (`r--`) to all files inside.|
+|*Frontend crashed*|The module code is not compatible with the current Zabbix version or server configuration. Please delete module files and reload the frontend. You'll see a notice that some modules are absent. Go to [Module administration](/manual/web_interface/frontend_sections/administration/general#modules) and click *Scan directory* again to remove non-existent modules from the database.|
+|*Error message about identical namespace, ID or actions appears*|New module tried to register a namespace, ID or actions which are already registered by other enabled modules. Disable the conflicting module (mentioned in error message) prior to enabling the new one.|
+|*Technical error messages appear*|Report errors to the developer of the module.|</source>
+        <target>#### Instalação
+
+Por favor, leia sempre o manual de instalação de um determinado módulo. Recomenda-se instalar novos módulos um por um para identificar falhas facilmente.
+
+Antes de instalar um módulo:
+
+-   Certifique-se de que você fez o download do módulo de uma fonte confiável. A instalação de código malicioso pode levar a consequências como perda de dados
+-   Diferentes versões do mesmo módulo (mesmo ID) podem ser instaladas em paralelo, mas apenas uma única versão pode ser habilitada por vez
+
+Etapas para instalar um módulo:
+
+-   Descompacte seu módulo em sua própria pasta dentro da pasta `modules` do frontend do Zabbix
+-   Certifique-se de que a pasta do seu módulo contenha pelo menos o arquivo manifest.json
+-   Navegue até a [Administração de módulos](/manual/web_interface/frontend_sections/administration/general#modules) e clique no botão *Procurar diretório*
+-   O novo módulo aparecerá na lista junto com sua versão, autor, descrição e status
+-   Habilite o módulo clicando em seu status
+
+Solução de problemas:
+
+|Problema|Solução|
+|-------|--------|
+|*O módulo não apareceu na lista*|Se o seu módulo não apareceu na lista, certifique-se de que o manifest.json existe em modules/seu-modulo/. Se não existir, você pode ter descompactado o módulo no diretório errado. Se existir, o módulo pode não ser compatível com a sua versão do Zabbix. Além disso, verifique se o usuário do servidor web tem pelo menos acesso de leitura e pesquisa (`r-x`) à pasta do módulo e a todos os subdiretórios, e acesso de leitura (`r--`) a todos os arquivos dentro dela.|
+|*O frontend travou*|O código do módulo não é compatível com a versão atual do Zabbix ou com a configuração do servidor. Por favor, exclua os arquivos do módulo e recarregue o frontend. Você verá um aviso de que alguns módulos estão ausentes. Vá para [Administração de módulos](/manual/web_interface/frontend_sections/administration/general#modules) e clique novamente em *Procurar diretório* para remover módulos inexistentes do banco de dados.|
+|*Mensagem de erro sobre namespace, ID ou ações idênticas aparece*|O novo módulo tentou registrar um namespace, ID ou ações que já estão registrados por outros módulos habilitados. Desabilite o módulo conflitante (mencionado na mensagem de erro) antes de habilitar o novo.|
+|*Mensagens de erro técnico aparecem*|Relate os erros ao desenvolvedor do módulo.|</target>
+      </trans-unit>
+      <trans-unit id="26c922c0" xml:space="preserve">
+        <source>#### Developing modules
+
+For information about developing custom modules, see [Developer center](/devel/modules).</source>
+        <target>#### Desenvolvendo módulos
+
+Para obter informações sobre o desenvolvimento de módulos personalizados, consulte o [Centro de desenvolvedores](/devel/modules).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

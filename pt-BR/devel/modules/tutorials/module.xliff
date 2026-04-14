@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/tutorials/module.md">
+    <body>
+      <trans-unit id="8fe7205c" xml:space="preserve">
+        <source># Create a module (tutorial)</source>
+        <target># Criar um módulo (tutorial)</target>
+      </trans-unit>
+      <trans-unit id="5fb5b83a" xml:space="preserve">
+        <source>This is a step-by-step tutorial that shows how to create a simple Zabbix frontend module.
+You can download all files of this module as a ZIP archive: [MyAddress.zip](../../../../assets/en/devel/modules/examples/MyAddress.zip).</source>
+        <target>Este é um tutorial passo a passo que mostra como criar um módulo simples de front-end do Zabbix. Você pode fazer o download de todos os arquivos desse módulo como um arquivo ZIP: [MyAddress.zip](../../../../../assets/en/devel/modules/examples/MyAddress.zip).</target>
+      </trans-unit>
+      <trans-unit id="5ce71b9d" xml:space="preserve">
+        <source>### What you'll build
+
+During this tutorial, you will first build a frontend module that adds a new *My Address* menu section
+and then convert it into a [more advanced](#part-iii---module-action) frontend module that makes an HTTP request to *https://api.seeip.org*
+and displays the response - the IP address of your computer - on a new page in the newly created *My Address* menu section.
+Here's how the finished module will look like:
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_finished.png){width="600"}</source>
+        <target>### O que você criará
+
+Durante este tutorial, você primeiro criará um módulo de frontend que adiciona uma nova seção de menu *My Address* e, em seguida, convertê-lo em um módulo de frontend  [more advanced](#part-iii---module-action) que faz uma solicitação HTTP para *https://api.seeip.org* e exibe a resposta - o endereço IP do seu computador - em uma nova página na recém-criada seção de menu *My Address*.
+Veja a seguir a aparência do módulo finalizado:
+
+![](../../../../../assets/en/devel/modules/tutorials/module/my_address_finished.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="8c2bcd9e" xml:space="preserve">
+        <source>### Part I - New menu section</source>
+        <target>### Parte I - Nova seção do menu</target>
+      </trans-unit>
+      <trans-unit id="1d4de634" xml:space="preserve">
+        <source>##### Add a blank module to Zabbix frontend
+
+1. Create a directory *MyAddress* in the *modules* directory of your Zabbix frontend installation (for example, *zabbix/ui/modules*).
+
+2. Create a *manifest.json* file with basic module metadata (see the description of supported [parameters](../file_structure/manifest)).
+
+**ui/modules/MyAddress/manifest.json**
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my-address",
+    "name": "My IP Address",
+    "version": "1.0",
+    "namespace": "MyAddress",
+    "description": "My External IP Address."
+}
+```
+
+3. In Zabbix frontend, go to *Administration → General → Modules* section and click on the *Scan directory* button.
+
+![](../../../../assets/en/devel/modules/tutorials/widget/scan_dir.png)
+
+4. Locate the new module *My IP Address* in the list and click on the "Disabled" hyperlink to change the module's status from "Disabled" to "Enabled"  (if the module is not listed, see [troubleshooting](/manual/extensions/frontendmodules#installation) section).
+
+![](../../../../assets/en/devel/modules/tutorials/module/module_register.png){width="600"}
+
+The module is now registered in the frontend. However, it is not visible yet, because you still need to define the module functionality.
+Once you add content to the module directory, you will immediately see the changes in Zabbix frontend upon refreshing the page.</source>
+        <target>##### Adicionar um módulo em branco ao front-end do Zabbix
+
+1. Crie um diretório *MyAddress* em *zabbix/ui/modules*.
+
+2. Crie um arquivo *manifest.json* com os metadados básicos do módulo (consulte a descrição dos [parameters] suportados(../file_structure/manifest)).
+
+**ui/modules/MyAddress/manifest.json**
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my-address",
+    "name": "Meu endereço IP",
+    "version" (versão): "1.0",
+    "namespace": "MyAddress",
+    "description" (descrição): "My External IP Address" (Meu endereço IP externo)
+}
+```
+
+3. No front-end do Zabbix, vá para a seção *Administration → General → Modules* e clique no botão *Scan directory*.
+
+![](../../../../../assets/en/devel/modules/tutorials/widget/scan_dir.png)
+
+4. Localize o novo módulo *My IP Address* na lista e clique no hiperlink "Disabled" (Desativado) para alterar o status do módulo de "Disabled" (Desativado) para "Enabled" (Ativado).
+
+![](../../../../../assets/en/devel/modules/tutorials/module/module_register.png){width="600"}
+
+O módulo agora está registrado no frontend. Entretanto, ele ainda não está visível, pois você ainda precisa definir a funcionalidade do módulo.
+Depois de adicionar conteúdo ao diretório do módulo, você verá imediatamente as alterações no frontend do Zabbix ao atualizar a página.</target>
+      </trans-unit>
+      <trans-unit id="d88b8114" xml:space="preserve">
+        <source>##### Create a menu section
+
+1. Create a *Module.php* file in the *MyAddress* directory.
+
+This file implements a new *Module* class that extends the default *CModule* class.
+The *Module* class will insert a new *My Address* menu section into the main menu.
+
+The *setAction()* method specifies an action to be executed upon clicking on the menu section.
+To start with, you can use the predefined action *userprofile.edit*, which will open the *User profile* page.
+In [part III](#part-iii---module-action) of this tutorial, you will learn how to create a custom action.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+    APP,
+    CMenuItem;
+
+class Module extends CModule {
+
+    public function init(): void {
+        APP::Component()-&gt;get('menu.main')
+            -&gt;add((new CMenuItem(_('My Address')))
+            -&gt;setAction('userprofile.edit'));
+    }
+}
+```
+
+:::noteclassic
+You can replace `'userprofile.edit'` with other actions, for example, `'charts.view'` (opens custom graphs), `'problems.view'` (opens *Monitoring → Problems*), or `'report.status'` (opens *System information* report).
+:::
+
+3. Refresh Zabbix frontend. There is now a new *My Address* section at the bottom of the Zabbix main menu.
+Click on *My Address* to open the *User profile* page.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_top_menu.png){width="600"}</source>
+        <target>##### Criar uma seção de menu
+
+1. Crie um arquivo *Module.php* no diretório *MyAddress*.
+
+Esse arquivo implementa uma nova classe *Module* que estende a classe padrão *CModule*.
+A classe *Module* inserirá uma nova seção de menu *My Address* no menu principal.
+
+O método *setAction()* especifica uma ação a ser executada ao clicar na seção do menu.
+Para começar, você pode usar a ação predefinida *userprofile.edit*, que abrirá a página *User profile*.
+Na [part III](#parte-iii---module-action) deste tutorial, você aprenderá a criar uma ação personalizada.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+    APP,
+    CMenuItem;
+
+class Module extends CModule {
+
+    public function init(): void {
+        APP::Component()-&gt;get('menu.main')
+            -&gt;add((new CMenuItem(_('My Address')))
+            -&gt;setAction('userprofile.edit'));
+    }
+}
+```
+
+:::noteclassic
+Você pode substituir `'userprofile.edit'` por outras ações, por exemplo, `'charts.view'` (opens custom graphs), `'problems.view'` (opens *Monitoring → Problems*) ou `'report.status'` (opens *System information* report).
+:::
+
+3. Atualize o front-end do Zabbix. Agora há uma nova seção *My Address* na parte inferior do menu principal do Zabbix.
+Clique em *My Address* para abrir a página *User profile*.
+
+![](../../../../../assets/en/devel/modules/tutorials/module/my_address_top_menu.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="5c3fc480" xml:space="preserve">
+        <source>### Part II - Menu section location change
+
+In this part, you will move the *My Address* menu section to the *Monitoring* section and then add a nested menu to it.
+As a result, users will be able to access two sub-menu pages from the *Monitoring → My Address* menu section.
+
+1. Open and edit the *Module.php* file.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+    APP,
+    CMenuItem;
+
+class Module extends CModule {
+
+    public function init(): void {
+        APP::Component()-&gt;get('menu.main')
+            -&gt;findOrAdd(_('Monitoring'))
+            -&gt;getSubmenu()
+            -&gt;insertAfter(_('Discovery'),
+                (new CMenuItem(_('My Address')))-&gt;setAction('userprofile.edit')
+            );
+    }
+}
+```
+
+2. Refresh Zabbix frontend. Expand the *Monitoring* menu section and observe that the *My address* section is now located below the *Discovery* section.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_monitoring.png){width="600"}
+
+3. To add nested pages to the *My Address* menu section, open and edit the *Module.php* file again.
+
+This step creates two subsections:
+
+-   *External IP* that executes a new 'my.address' action that will be defined in the next steps;
+-   *User profile* that executes the predefined 'userprofile.edit' action to open the *User profile* page.
+
+Note that for the nested menu, you need to use the *CMenu* class in addition to the classes used in the previous steps.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+    APP,
+    CMenu,
+    CMenuItem;
+
+class Module extends CModule {
+
+    public function init(): void {
+        APP::Component()-&gt;get('menu.main')
+            -&gt;findOrAdd(_('Monitoring'))
+            -&gt;getSubmenu()
+            -&gt;insertAfter(_('Discovery'),
+                (new CMenuItem(_('My Address')))-&gt;setSubMenu(
+                    new CMenu([
+                        (new CMenuItem(_('External IP')))-&gt;setAction('my.address'),
+                        (new CMenuItem(_('User profile')))-&gt;setAction('userprofile.edit')
+                    ])
+                )
+            );
+    }
+}
+```
+
+4. Refresh Zabbix frontend. Observe that the *My address* menu section now contains a third-level menu with two pages - *External IP* and *User profile*.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_nested.png){width="600"}</source>
+        <target>### Parte II - Alteração do local da seção do menu
+
+Nesta parte, você moverá a seção de menu *Meu Endereço* para a seção *Monitoramento* e adicionar um submenu a ela.
+Como resultado, os usuários poderão acessar duas páginas de submenu na seção de menu *Monitoramento → Meu Endereço*.
+
+1. Abra e edite o arquivo *Module.php*.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+    APP,
+    CMenuItem;
+
+class Module extends CModule {
+
+   public function init(): void {
+        APP::Component()-&gt;get('menu.main')
+            -&gt;findOrAdd(_('Monitoramento'))
+                -&gt;getSubmenu()
+                    -&gt;insertAfter(_('Descoberta'),
+                        (new CMenuItem(_('Meu Endereço')))-&gt;setAction('userprofile.edit')
+                    );
+    }
+}
+```
+
+2. Atualize o frontend do Zabbix. Expanda a seção do menu *Monitoramento* e observe que a seção *Meu Endereço* agora está localizada abaixo da seção *Descoberta*.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_monitoring.png){width="600"}
+
+3. Para adicionar paginas abaixo da seção do menu *Meu Endereço*, abra e edite o arquivo *Module.php* novamente.
+
+Esse passo cria duas subseções:
+
+-*IP Externo* que executa uma nova ação 'my.address', que será definida nos próximos passos;
+-*Perfil de Usuário* que executa a ação prédefinida 'userprofile.edit' para abrir a pagina *Perfil de usuário*.
+
+Note que para submenus, voce precisa usar a classe *CMenu* além das classes utilizadas em passos anteriores.
+
+**ui/modules/MyAddress/Module.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress;
+
+use Zabbix\Core\CModule,
+APP,
+CMenu,
+CMenuItem;
+
+class Module extends CModule {
+
+public function init(): void {
+APP::Component()-&gt;get('menu.main')
+-&gt;findOrAdd(_('Monitoramento'))
+-&gt;getSubmenu()
+-&gt;insertAfter(_('Descoberta'),
+(new CMenuItem(_('Meu Endereço')))-&gt;setSubMenu(
+new CMenu([
+(new CMenuItem(_('IP Externo')))-&gt;setAction('my.address'),
+(new CMenuItem(_('Perfil de Usuário')))-&gt;setAction('userprofile.edit')
+])
+)
+);
+}
+}
+```
+
+4. Atualize o frontend do Zabbix. Observe que a seção do menu *Meu Endereço* agora contem um menu de terceiro nível, com duas páginas - *IP Externo* and *Perfil de Usuário*.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_nested.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="8798eff6" xml:space="preserve">
+        <source>### Part III - Module action
+
+An action is implemented in two files - *actions/MyAddress.php* and *views/my.address.php*.
+The ***actions/MyAddress.php*** file takes care of the business logic implementation, while the ***views/my.address.php*** file is responsible for the view.
+
+1. Create a directory *actions* in the *MyAddress* directory.
+
+2. Create a *MyAddress.php* file in the *actions* directory.
+
+The action logic will be defined in the *MyAddress* class.
+This action class will implement four functions: *init()*, *checkInput()*, *checkPermissions()*, and *doAction()*.
+Zabbix frontend calls the *doAction()* function when the action is requested.
+This function is responsible for the business logic of the module.
+
+::: noteimportant
+The data must be organized as an associative array.
+The array can be multidimensional and may contain any data expected by the view.
+:::
+
+**ui/modules/MyAddress/actions/MyAddress.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress\Actions;
+
+use CController,
+    CControllerResponseData;
+
+class MyAddress extends CController {
+
+    public function init(): void {
+        $this-&gt;disableCsrfValidation();
+    }
+
+    protected function checkInput(): bool {
+        return true;
+    }
+
+    protected function checkPermissions(): bool {
+        return true;
+    }
+
+    protected function doAction(): void {
+        $data = ['my-ip' =&gt; file_get_contents("https://api.seeip.org")];
+        $response = new CControllerResponseData($data);
+        $this-&gt;setResponse($response);
+    }
+}
+```
+
+3. Create a new directory *views* in the *MyAddress* directory.
+
+4. Create a *my.address.php* file in the *views* directory and define the module view.
+
+Note that the variable `$data` is available in the view without specifically defining it.
+The framework automatically passes the associative array to the view.
+
+**ui/modules/MyAddress/views/my.address.php**
+
+```php
+&lt;?php
+
+(new CHtmlPage())
+    -&gt;setTitle(_('The HTML Title of My Address Page'))
+    -&gt;addItem(new CDiv($data['my-ip']))
+    -&gt;show();
+```
+
+5. The module action has to be registered in the *manifest.json* file. Open *manifest.json* and add a new object `actions` that contains:
+
+-   the action key with the action name written in lowercase (a-z) and with words separated by dots (for example, `my.address`);
+-   the action class name (`MyAddress`) as a value for the `class` key of the `my.address` object;
+-   the action view name (`my.address`) as a value for the `view` key of the `my.address` object.
+
+**ui/modules/MyAddress/manifest.json**
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my-address",
+    "name": "My IP Address",
+    "version": "1.0",
+    "namespace": "MyAddress",
+    "description": "My External IP Address.",
+    "actions": {
+        "my.address": {
+            "class": "MyAddress",
+            "view": "my.address"
+        }
+    }
+}
+```
+
+6. Refresh Zabbix frontend. Click on *My address → External IP* to see the IP address of your computer.
+
+![](../../../../assets/en/devel/modules/tutorials/module/my_address_finished.png){width="600"}</source>
+        <target>### Parte III - Módulo de ação
+
+Uma ação é implementada em dois arquivos - *actions/MyAddress.php* e *views/my.address.php*.
+O arquivo ***actions/MyAddress.php*** cuida da implementação da lógica de negócio, enquanto o arquivo ***views/my.address.php*** é responsável pela visualização.
+
+1. Crie um diretório *actions* no diretório *MyAddress*.
+
+2. Crie um arquivo *MyAddress.php* no diretório *actions*.
+
+A lógica da ação será definida na classe *MyAddress*.
+Essa classe de ação implementará quatro funções: *init()*, *checkInput()*, *checkPermissions()*, e *doAction()*.
+A interface web do Zabbix chama a função *doAction()* quando a ação é solicitada.
+Essa função é responsável pela lógica de negócio do módulo.
+
+::: noteimportant
+Os dados devem ser organizados como um sequência associativa.
+A sequência pode ser multidimensional e pode conter quaisquer dados esperados pela exibição.
+:::
+
+**ui/modules/MyAddress/actions/MyAddress.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyAddress\Actions;
+
+use CController,
+    CControllerResponseData;
+
+class MyAddress extends CController {
+
+   public function init(): void {
+   $this-&gt;disableCsrfValidation();
+   }
+
+   protected function checkInput(): bool {
+   return true;
+   }
+
+   protected function checkPermissions(): bool {
+   return true;
+   }
+
+   protected function doAction(): void {
+   $data = ['my-ip' =&gt; file_get_contents("https://api.seeip.org")];
+   $response = new CControllerResponseData($data);
+   $this-&gt;setResponse($response);
+   }
+}
+```
+
+3. Crie um novo diretório *views* no diretório *MyAddress*.
+
+4. Crie um arquivo *my.address.php* no diretório *views* e defina a visualização do módulo.
+
+Observe que a variável `$data` está disponível na visualização sem que ela seja especificamente definida.
+A estrutura passa automaticamente a sequência associativa para a visualização.
+
+**ui/modules/MyAddress/views/my.address.php**
+
+```php
+&lt;?php
+
+(new CHtmlPage())
+    -&gt;setTitle(_('O título HTML da minha Página de Endereço'))
+    -&gt;addItem(new CDiv($data['my-ip']))
+    -&gt;show();
+```
+
+5. A ação do módulo deve ser registrada no arquivo *manifest.json*. Abra o arquivo *manifest.json* e adicione um novo objeto `actions` que contenha:
+
+-   a chave da ação com o nome da ação escrito em letras minúsculas (a-z) e com palavras separadas por pontos (por exemplo, `my.address`);
+-   o nome da classe da ação (`MyAddress`) como um valor para a chave `class` do objeto `my.address`;
+-   o nome da visualização da ação (`my.address`) como um valor para a chave `view` do objeto `my.address`.
+
+**ui/modules/MyAddress/manifest.json**
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my-address",
+    "name": "Meu endereço IP",
+    "version" (versão): "1.0",
+    "namespace": "MyAddress",
+    "description" (descrição): "Meu endereço IP externo",
+    "actions": {
+    "my.address": {
+    "class": "MyAddress",
+    "view": "my.address"
+    }
+    }
+}
+```
+
+7. Atualize a interface web do Zabbix. Clique na seção do menu *My address → External IP* para ver o endereço IP do seu computador.
+
+![](../../../../../assets/pt/devel/modules/tutorials/module/my_address_finished.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

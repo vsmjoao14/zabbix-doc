@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/delete.md">
+    <body>
+      <trans-unit id="faff6037" xml:space="preserve">
+        <source># dashboard.delete</source>
+        <target># painel.delete</target>
+      </trans-unit>
+      <trans-unit id="6f29484b" xml:space="preserve">
+        <source>### Description
+
+`object dashboard.delete(array dashboardids)`
+
+This method allows to delete dashboards.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object dashboard.delete(array dashboardids)`
+
+Este método permite excluir dashboards.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="4fd471a4" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the dashboards to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos painéis a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="c04394d8" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted
+dashboards under the `dashboardids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do
+painéis sob a propriedade `dashboardids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4d5d4a5d" xml:space="preserve">
+        <source>#### Deleting multiple dashboards
+
+Delete two dashboards.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.delete",
+    "params": [
+        "2",
+        "3"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2",
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo vários painéis
+
+Exclua dois painéis.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.delete",
+    "params": [
+        "2",
+        "3"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2",
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="2bc6b04b" xml:space="preserve">
+        <source>### Source
+
+CDashboard::delete() in
+*ui/include/classes/api/services/CDashboard.php*.</source>
+        <target>### Fonte
+
+CDashboard::delete() in
+*ui/include/classes/api/services/CDashboard.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

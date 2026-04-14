@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/bitwise.md">
+    <body>
+      <trans-unit id="ca911365" xml:space="preserve">
+        <source># 2 Bitwise functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[bitand](#bitand)|The value of "bitwise AND" of an item value and mask.|
+|[bitlshift](#bitlshift)|The bitwise shift left of an item value.|
+|[bitnot](#bitnot)|The value of "bitwise NOT" of an item value.|
+|[bitor](#bitor)|The value of "bitwise OR" of an item value and mask.|
+|[bitrshift](#bitrshift)|The bitwise shift right of an item value.|
+|[bitxor](#bitxor)|The value of "bitwise exclusive OR" of an item value and mask.|</source>
+        <target># 2 Funções Bitwise
+
+Todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Itens calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções são listadas sem informações adicionais. Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[bitand](#bitand)|O valor do "E bit a bit" de um valor de item e máscara.|
+|[bitlshift](#bitlshift)|O deslocamento bit a bit para a esquerda de um valor de item.|
+|[bitnot](#bitnot)|O valor do "NÃO bit a bit" de um valor de item.|
+|[bitor](#bitor)|O valor do "OU bit a bit" de um valor de item e máscara.|
+|[bitrshift](#bitrshift)|O deslocamento bit a bit para a direita de um valor de item.|
+|[bitxor](#bitxor)|O valor do "OU exclusivo bit a bit" de um valor de item e máscara.|</target>
+      </trans-unit>
+      <trans-unit id="6803853f" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Expressions are accepted as parameters
+-   Optional function parameters (or parameter parts) are indicated by
+    `&lt;` `&gt;`</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por vírgula
+-   Expressões são aceitas como parâmetros
+-   Parâmetros opcionais da função (ou partes do parâmetro) são indicados por
+    `&lt;` `&gt;`</target>
+      </trans-unit>
+      <trans-unit id="7ffd1e30" xml:space="preserve">
+        <source>
+##### bitand(value,mask) {#bitand}
+
+The value of "bitwise AND" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.
+
+Examples:
+
+    bitand(last(/host/key),12)=8 or bitand(last(/host/key),12)=4 #3rd or 4th bit set, but not both at the same time
+    bitand(last(/host/key),20)=16 #3rd bit not set and 5th bit set</source>
+        <target>##### bitand(value,mask) {#bitand}
+
+O valor de "E bit a bit" de um valor de item e máscara.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;
+-   **mask** (obrigatório) - um inteiro sem sinal de 64 bits (0 - 18446744073709551615).
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, verificar o 3º bit é feito comparando com 4, não 100.
+
+Exemplos:
+
+    bitand(last(/host/key),12)=8 or bitand(last(/host/key),12)=4 #3º ou 4º bit definido, mas não ambos ao mesmo tempo
+    bitand(last(/host/key),20)=16 #3º bit não definido e 5º bit definido</target>
+      </trans-unit>
+      <trans-unit id="31f09935" xml:space="preserve">
+        <source>
+##### bitlshift(value,bits to shift) {#bitlshift}
+
+The bitwise shift left of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **bits to shift** (mandatory) - the number of bits to shift.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <target>##### bitlshift(value,bits to shift) {#bitlshift}
+
+O deslocamento de bits para a esquerda de um valor de item.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;
+-   **bits to shift** (obrigatório) - o número de bits a serem deslocados.
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, a verificação do 3º bit é feita comparando com 4, não com 100.</target>
+      </trans-unit>
+      <trans-unit id="d3633e68" xml:space="preserve">
+        <source>
+##### bitnot(value) {#bitnot}
+
+The value of "bitwise NOT" of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameter: 
+
+-   **value** - the value to check.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <target>##### bitnot(value) {#bitnot}
+
+O valor de "bitwise NOT" de um valor de item.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetro:
+
+-   **value** - o valor a ser verificado.
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, a verificação do 3º bit é feita comparando com 4, não com 100.</target>
+      </trans-unit>
+      <trans-unit id="781b9d08" xml:space="preserve">
+        <source>
+##### bitor(value,mask) {#bitor}
+
+The value of "bitwise OR" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <target>##### bitor(value,mask) {#bitor}
+
+O valor de "OU bit a bit" de um valor de item e máscara.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;
+-   **mask** (obrigatório) - um inteiro sem sinal de 64 bits (0 - 18446744073709551615).
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, a verificação do 3º bit é feita comparando com 4, não com 100.</target>
+      </trans-unit>
+      <trans-unit id="ade72509" xml:space="preserve">
+        <source>
+##### bitrshift(value,bits to shift) {#bitrshift}
+
+The bitwise shift right of an item value.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **bits to shift** (mandatory) - the number of bits to shift.
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <target>##### bitrshift(value,bits to shift) {#bitrshift}
+
+O deslocamento de bits para a direita de um valor de item.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;
+-   **bits to shift** (obrigatório) - o número de bits a serem deslocados.
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, a verificação do 3º bit é feita comparando com 4, não com 100.</target>
+      </trans-unit>
+      <trans-unit id="51a714f0" xml:space="preserve">
+        <source>
+##### bitxor(value,mask) {#bitxor}
+
+The value of "bitwise exclusive OR" of an item value and mask.&lt;br&gt;
+Supported value types: *Integer*.
+
+Parameters: 
+
+-   **value** - the value to check;
+-   **mask** (mandatory) - a 64-bit unsigned integer (0 - 18446744073709551615).
+
+Although the comparison is done in a bitwise manner, all the values must be supplied and are returned in decimal. For example, checking for the 3rd bit is done by comparing to 4, not 100.</source>
+        <target>##### bitxor(value,mask) {#bitxor}
+
+O valor de "OU exclusivo bit a bit" de um valor de item e máscara.&lt;br&gt;
+Tipos de valores suportados: *Integer*.
+
+Parâmetros:
+
+-   **value** - o valor a ser verificado;
+-   **mask** (obrigatório) - um inteiro sem sinal de 64 bits (0 - 18446744073709551615).
+
+Embora a comparação seja feita de forma bit a bit, todos os valores devem ser fornecidos e retornados em decimal. Por exemplo, a verificação do 3º bit é feita comparando com 4, não com 100.</target>
+      </trans-unit>
+      <trans-unit id="e800d07b" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/template/massremove.md">
+    <body>
+      <trans-unit id="ae0db7b8" xml:space="preserve">
+        <source># template.massremove</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ba911402" xml:space="preserve">
+        <source>### Description
+
+`object template.massremove(object parameters)`
+
+This method allows to remove related objects from multiple templates.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bd7f8b44" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the templates to update and
+the objects that should be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|templateids|ID/array|IDs of the [templates](/manual/api/reference/template/object#template) to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|groupids|ID/array|IDs of the [template groups](/manual/api/reference/templategroup/object) from which to remove the given templates.|
+|macros|string/array|IDs of the [user macros](/manual/api/reference/usermacro/object) to delete from the given templates.|
+|templateids\_clear|ID/array|IDs of the [templates](/manual/api/reference/template/object) to unlink and clear from the given templates (upstream).|
+|templateids\_link|ID/array|IDs of the [templates](/manual/api/reference/template/object) to unlink from the given templates (upstream).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dcba01c8" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated templates
+under the `templateids` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="20c1ddc2" xml:space="preserve">
+        <source>#### Removing templates from a group
+
+Remove two templates from group "2".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.massremove",
+    "params": {
+        "templateids": [
+            "10085",
+            "10086"
+        ],
+        "groupids": "2"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "10085",
+            "10086"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6459bc33" xml:space="preserve">
+        <source>#### Unlinking templates from a host
+
+Unlink templates "10106" and "10104" from template "10085".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "template.massremove",
+    "params": {
+        "templateids": "10085",
+        "templateids_link": [
+            "10106",
+            "10104"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "templateids": [
+            "10085"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="186aec66" xml:space="preserve">
+        <source>### See also
+
+-   [template.update](update)
+-   [User macro](/manual/api/reference/usermacro/object#hosttemplate-level-macro)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="aba9c6f9" xml:space="preserve">
+        <source>### Source
+
+CTemplate::massRemove() in
+*ui/include/classes/api/services/CTemplate.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/template/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

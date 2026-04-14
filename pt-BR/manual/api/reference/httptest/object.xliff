@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/httptest/object.md">
+    <body>
+      <trans-unit id="a17bb95b" xml:space="preserve">
+        <source># Web scenario object
+
+The following objects are directly related to the `webcheck` API.</source>
+        <target># Objeto de cenário web
+
+Os seguintes objetos estão diretamente relacionados à API `webcheck`.</target>
+      </trans-unit>
+      <trans-unit id="e60908bb" xml:space="preserve">
+        <source>### Web scenario
+
+The web scenario object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|httptestid|ID|ID of the web scenario.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|hostid|ID|ID of the host that the web scenario belongs to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*&lt;br&gt;- *required* for create operations|
+|name|string|Name of the web scenario.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|agent|string|User agent string that will be used by the web scenario.&lt;br&gt;&lt;br&gt;Default: Zabbix|
+|authentication|integer|Authentication method that will be used by the web scenario.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* none;&lt;br&gt;1 - basic HTTP authentication;&lt;br&gt;2 - NTLM authentication;&lt;br&gt;3 - Kerberos authentication;&lt;br&gt;4 - Digest authentication.|
+|delay|string|Execution interval of the web scenario.&lt;br&gt;&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m, 2h, 1d), or a user macro.&lt;br&gt;&lt;br&gt;Default: 1m.|
+|headers|array|[HTTP headers](/manual/api/reference/httptest/object#http-field) that will be sent when performing a request.|
+|http\_password|string|Password used for basic HTTP, NTLM, Kerberos, or Digest authentication.|
+|http\_proxy|string|Proxy that will be used by the web scenario given as *http://\[username\[:password\]@\]proxy.example.com\[:port\]*.|
+|http\_user|string|User name used for basic HTTP, NTLM, Kerberos, or Digest authentication.|
+|retries|integer|Number of times a web scenario will try to execute each step before failing.&lt;br&gt;&lt;br&gt;Default: 1.|
+|ssl\_cert\_file|string|Name of the SSL certificate file used for client authentication (must be in PEM format).|
+|ssl\_key\_file|string|Name of the SSL private key file used for client authentication (must be in PEM format).|
+|ssl\_key\_password|string|SSL private key password.|
+|status|integer|Whether the web scenario is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|templateid|ID|ID of the parent template web scenario.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|variables|array|Web scenario [variables](/manual/api/reference/httptest/object#http-field).|
+|verify\_host|integer|Whether to validate that the host name for the connection matches the one in the host's certificate.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* skip host verification;&lt;br&gt;1 - verify host.|
+|verify\_peer|integer|Whether to validate that the host's certificate is authentic.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* skip peer verification;&lt;br&gt;1 - verify peer.|
+|uuid|string|Global unique identifier, used for linking imported web scenarios to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the web scenario belongs to a template|</source>
+        <target>### Cenário web
+
+O objeto cenário web possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|httptestid|ID|ID do cenário web.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|hostid|ID|ID do host ao qual o cenário web pertence.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome do cenário web.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|agent|string|String do agente do usuário que será usada pelo cenário web.&lt;br&gt;&lt;br&gt;Padrão: Zabbix|
+|authentication|integer|Método de autenticação que será usado pelo cenário web.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* nenhum;&lt;br&gt;1 - autenticação HTTP básica;&lt;br&gt;2 - autenticação NTLM;&lt;br&gt;3 - autenticação Kerberos;&lt;br&gt;4 - autenticação Digest.|
+|delay|string|Intervalo de execução do cenário web.&lt;br&gt;&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m, 2h, 1d), ou uma macro de usuário.&lt;br&gt;&lt;br&gt;Padrão: 1m.|
+|headers|array|[Cabeçalhos HTTP](/manual/api/reference/httptest/object#http-field) que serão enviados ao realizar uma solicitação.|
+|http\_password|string|Senha usada para autenticação HTTP básica, NTLM, Kerberos ou Digest.|
+|http\_proxy|string|Proxy que será usado pelo cenário web fornecido como *http://\[username\[:password\]@\]proxy.example.com\[:port\]*.|
+|http\_user|string|Nome de usuário usado para autenticação HTTP básica, NTLM, Kerberos ou Digest.|
+|retries|integer|Número de vezes que um cenário web tentará executar cada etapa antes de falhar.&lt;br&gt;&lt;br&gt;Padrão: 1.|
+|ssl\_cert\_file|string|Nome do arquivo de certificado SSL usado para autenticação do cliente (deve estar no formato PEM).|
+|ssl\_key\_file|string|Nome do arquivo de chave privada SSL usado para autenticação do cliente (deve estar no formato PEM).|
+|ssl\_key\_password|string|Senha da chave privada SSL.|
+|status|integer|Se o cenário web está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitado;&lt;br&gt;1 - desabilitado.|
+|templateid|ID|ID do cenário web do template pai.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|variables|array|[Variáveis](/manual/api/reference/httptest/object#http-field) do cenário web.|
+|verify\_host|integer|Se deve validar que o nome do host para a conexão corresponde ao do certificado do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* ignorar verificação do host;&lt;br&gt;1 - verificar host.|
+|verify\_peer|integer|Se deve validar que o certificado do host é autêntico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* ignorar verificação do peer;&lt;br&gt;1 - verificar peer.|
+|uuid|string|Identificador global único, usado para vincular cenários web importados aos já existentes. Gerado automaticamente, se não fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se o cenário web pertencer a um template|</target>
+      </trans-unit>
+      <trans-unit id="eb20f47d" xml:space="preserve">
+        <source>### Scenario step
+
+The scenario step object defines a specific web scenario check. It has
+the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Name of the scenario step.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|no|integer|Sequence number of the step in a web scenario.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|url|string|URL to be checked.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|follow\_redirects|integer|Whether to follow HTTP redirects.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - don't follow redirects;&lt;br&gt;1 - *(default)* follow redirects.|
+|headers|array|[HTTP headers](/manual/api/reference/httptest/object#http-field) that will be sent when performing a request. Scenario step headers will overwrite headers specified for the web scenario.|
+|posts|string/array|HTTP POST variables as a string (raw post data) or as an array of [HTTP fields](/manual/api/reference/httptest/object#http-field) (form field data).|
+|required|string|Text that must be present in the response.|
+|retrieve\_mode|integer|Part of the HTTP response that the scenario step must retrieve.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* only body;&lt;br&gt;1 - only headers;&lt;br&gt;2 - headers and body.|
+|status\_codes|string|Ranges of required HTTP status codes, separated by commas.|
+|timeout|string|Request timeout in seconds. Accepts seconds, time unit with suffix, or a user macro.&lt;br&gt;&lt;br&gt;Default: 15s. Maximum: 1h. Minimum: 1s.|
+|variables|array|Scenario step [variables](/manual/api/reference/httptest/object#http-field).|
+|query\_fields|array|Query fields - array of [HTTP fields](/manual/api/reference/httptest/object#http-field) that will be added to URL when performing a request.|</source>
+        <target>### Etapa do cenário
+
+O objeto de etapa do cenário define uma verificação específica do cenário web. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome da etapa do cenário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|no|integer|Número sequencial da etapa em um cenário web.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|url|string|URL a ser verificada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|follow\_redirects|integer|Se deve seguir redirecionamentos HTTP.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não seguir redirecionamentos;&lt;br&gt;1 - *(padrão)* seguir redirecionamentos.|
+|headers|array|[Cabeçalhos HTTP](/manual/api/reference/httptest/object#http-field) que serão enviados ao realizar uma requisição. Os cabeçalhos da etapa do cenário sobrescreverão os cabeçalhos especificados para o cenário web.|
+|posts|string/array|Variáveis HTTP POST como uma string (dados brutos do post) ou como um array de [campos HTTP](/manual/api/reference/httptest/object#http-field) (dados de campo de formulário).|
+|required|string|Texto que deve estar presente na resposta.|
+|retrieve\_mode|integer|Parte da resposta HTTP que a etapa do cenário deve recuperar.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* apenas corpo;&lt;br&gt;1 - apenas cabeçalhos;&lt;br&gt;2 - cabeçalhos e corpo.|
+|status\_codes|string|Intervalos de códigos de status HTTP necessários, separados por vírgulas.|
+|timeout|string|Tempo limite da requisição em segundos. Aceita segundos, unidade de tempo com sufixo ou uma macro de usuário.&lt;br&gt;&lt;br&gt;Padrão: 15s. Máximo: 1h. Mínimo: 1s.|
+|variables|array|[Variáveis](/manual/api/reference/httptest/object#http-field) da etapa do cenário.|
+|query\_fields|array|Campos de consulta - array de [campos HTTP](/manual/api/reference/httptest/object#http-field) que serão adicionados à URL ao realizar uma requisição.|</target>
+      </trans-unit>
+      <trans-unit id="d69e8b7b" xml:space="preserve">
+        <source>#### HTTP field
+
+The HTTP field object defines the name and value that is used to specify the web scenario variables, HTTP headers, and POST fields or query fields.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Name of header/variable/POST or GET field.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Value of header/variable/POST or GET field.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Campo HTTP
+
+O objeto de campo HTTP define o nome e o valor que são usados para especificar as variáveis do cenário web, cabeçalhos HTTP e campos POST ou campos de consulta.
+Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome do cabeçalho/variável/campo POST ou GET.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do cabeçalho/variável/campo POST ou GET.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="c7ab7fb0" xml:space="preserve">
+        <source>### Web scenario tag
+
+The web scenario tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Web scenario tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Web scenario tag value.|</source>
+        <target>### Tag de cenário web
+
+O objeto de tag de cenário web possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag do cenário web.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag do cenário web.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

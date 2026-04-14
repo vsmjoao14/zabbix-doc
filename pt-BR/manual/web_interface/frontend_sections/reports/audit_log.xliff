@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/reports/audit_log.md">
+    <body>
+      <trans-unit id="66bd8c75" xml:space="preserve">
+        <source># 5 Audit log</source>
+        <target># 5 Log de auditoria</target>
+      </trans-unit>
+      <trans-unit id="b503e694" xml:space="preserve">
+        <source>#### Overview
+
+In the *Reports* → *Audit log* section, the records of user and system activity can be viewed.
+
+::: noteclassic
+For audit records to be collected and displayed, the *Enable audit logging* checkbox has to be marked in the *Administration* → [*Audit log*](/manual/web_interface/frontend_sections/administration/audit_log) section.
+Without this setting enabled, the history of activities will not be recorded in the database and will not be shown in the audit log.
+:::
+
+![](../../../../../assets/en/manual/web_interface/audit_log.png){width="600"}
+
+Audit log displays the following data:
+
+|Column|Description|
+|--|--------|
+|*Time*|Timestamp of the audit record.|
+|*User*|User who performed the activity.|
+|*IP*|IP from which the activity was initiated.&lt;br&gt;Clicking on the hyperlink will result in filtering audit log records by this IP (supported since Zabbix 7.0.4).|
+|*Resource*|Type of the affected resource (*API token*, *Action*, *Authentication*, *Autoregistration*, etc.).|
+|*ID*|ID of the affected resource.&lt;br&gt;Clicking on the hyperlink will result in filtering audit log records by this resource ID.|
+|*Action*|Type of the activity (*Add*, [*Configuration refresh*](/manual/web_interface/frontend_sections/administration/proxies#mass-editing-options), *Delete*, *Execute*, *Failed login*, *History clear*, *Login*, *Logout*, [*Push*](/manual/api/reference/history/push), *Update*).|
+|*Recordset ID*|Shared ID for all audit log records created as a result of the same operation.&lt;br&gt;For example, when linking a template to a host, a separate audit log record is created for each inherited template entity (item, trigger, etc.) - all these records will have the same *Recordset ID*.&lt;br&gt;Clicking on the hyperlink will result in filtering audit log records by this *Recordset ID*.|
+|*Details*|Description of the resource and detailed information about the performed activity.&lt;br&gt;If a record contains more than two rows, an additional *Details* link will be displayed. Click on this link to view the full list of changes.|
+
+::: noteclassic
+When a [trapper item](/manual/config/items/itemtypes/trapper) or an [HTTP agent item](/manual/config/items/itemtypes/http) (with trapping enabled) has received some data,
+an entry in the audit log will be added only if the data was sent using the [`history.push`](/manual/api/reference/history/push) API method, and not the [Zabbix sender](/manual/concepts/sender) utility.
+:::</source>
+        <target>#### Visão geral
+
+Na seção *Relatórios* → *Log de auditoria*, é possível visualizar os registros de atividade do usuário e do sistema.
+
+::: noteclassic
+Para que os registros de auditoria sejam coletados e exibidos, a caixa de seleção *Habilitar registro de auditoria* deve estar marcada na seção *Administração* → [*Log de auditoria*](/manual/web_interface/frontend_sections/administration/audit_log).
+Sem essa configuração habilitada, o histórico de atividades não será registrado no banco de dados e não será exibido no log de auditoria.
+:::
+
+![](../../../../../assets/en/manual/web_interface/audit_log.png){width="600"}
+
+O log de auditoria exibe os seguintes dados:
+
+|Coluna|Descrição|
+|--|--------|
+|*Hora*|Data e hora do registro de auditoria.|
+|*Usuário*|Usuário que realizou a atividade.|
+|*IP*|IP de onde a atividade foi iniciada.&lt;br&gt;Ao clicar no hiperlink, os registros do log de auditoria serão filtrados por esse IP (suportado desde o Zabbix 7.0.4).|
+|*Recurso*|Tipo do recurso afetado (*Token de API*, *Ação*, *Autenticação*, *Autoregistro*, etc.).|
+|*ID*|ID do recurso afetado.&lt;br&gt;Ao clicar no hiperlink, os registros do log de auditoria serão filtrados por esse ID de recurso.|
+|*Ação*|Tipo da atividade (*Adicionar*, [*Atualização de configuração*](/manual/web_interface/frontend_sections/administration/proxies#mass-editing-options), *Excluir*, *Executar*, *Falha de login*, *Limpar histórico*, *Login*, *Logout*, [*Push*](/manual/api/reference/history/push), *Atualizar*).|
+|*ID do conjunto de registros*|ID compartilhado para todos os registros do log de auditoria criados como resultado da mesma operação.&lt;br&gt;Por exemplo, ao vincular um template a um host, um registro de auditoria separado é criado para cada entidade herdada do template (item, trigger, etc.) - todos esses registros terão o mesmo *ID do conjunto de registros*.&lt;br&gt;Ao clicar no hiperlink, os registros do log de auditoria serão filtrados por esse *ID do conjunto de registros*.|
+|*Detalhes*|Descrição do recurso e informações detalhadas sobre a atividade realizada.&lt;br&gt;Se um registro contiver mais de duas linhas, um link adicional *Detalhes* será exibido. Clique neste link para visualizar a lista completa de alterações.|
+
+::: noteclassic
+Quando um [item trapper](/manual/config/items/itemtypes/trapper) ou um [item HTTP agent](/manual/config/items/itemtypes/http) (com trapping habilitado) recebe algum dado,
+uma entrada no log de auditoria será adicionada apenas se os dados forem enviados usando o método de API [`history.push`](/manual/api/reference/history/push), e não pela ferramenta [Zabbix sender](/manual/concepts/sender).
+:::</target>
+      </trans-unit>
+      <trans-unit id="d73129d8" xml:space="preserve">
+        <source>#### Using filter
+
+The filter is located below the *Audit log* bar.
+It can be opened and collapsed by clicking the *Filter* tab in the upper right corner.
+
+![](../../../../../assets/en/manual/web_interface/audit_log_filter.png){width="600"}
+
+You may use the filter to narrow the records by user, affected resource, resource ID, performed operation (*Recordset ID*), and IP (since Zabbix 7.0.4).
+Depending on the resource, one or more specific actions can be selected in the filter.
+
+For better search performance, all data is searched with macros unresolved.</source>
+        <target>#### Usando o filtro
+
+O filtro está localizado abaixo da barra *Log de auditoria*.
+Ele pode ser aberto e recolhido clicando na guia *Filtro* no canto superior direito.
+
+![](../../../../../assets/en/manual/web_interface/audit_log_filter.png){width="600"}
+
+Você pode usar o filtro para restringir os registros por usuário, recurso afetado, ID do recurso, operação realizada (*ID do conjunto de registros*) e IP (desde o Zabbix 7.0.4).
+Dependendo do recurso, uma ou mais ações específicas podem ser selecionadas no filtro.
+
+Para melhor desempenho de pesquisa, todos os dados são pesquisados com macros não resolvidas.</target>
+      </trans-unit>
+      <trans-unit id="23b43559" xml:space="preserve">
+        <source>#### Time period selector
+
+The [*Time period* selector](/manual/web_interface/time_period_selector) allows to select often required periods with one mouse click.
+The *Time period* selector can be expanded and collapsed by clicking the *Time period* tab in the upper right corner.</source>
+        <target>#### Seletor de período de tempo
+
+O [seletor de *Período de tempo*](/manual/web_interface/time_period_selector) permite selecionar períodos frequentemente necessários com um clique do mouse.
+O seletor de *Período de tempo* pode ser expandido e recolhido clicando na guia *Período de tempo* no canto superior direito.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

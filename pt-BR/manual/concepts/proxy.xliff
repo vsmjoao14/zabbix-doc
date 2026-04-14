@@ -1,0 +1,466 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/concepts/proxy.md">
+    <body>
+      <trans-unit id="f9458f4e" xml:space="preserve">
+        <source># 4 Proxy</source>
+        <target># 4 Proxy</target>
+      </trans-unit>
+      <trans-unit id="05d8de8a" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix proxy is a process that may collect monitoring data from one or more monitored devices and send the information to the Zabbix server, essentially working on behalf of the server.
+All collected data is buffered locally and then transferred to the Zabbix server the proxy belongs to.
+
+Deploying a proxy is optional, but may be very beneficial to distribute the load of a single Zabbix server.
+If only proxies collect data, processing on the server becomes less CPU and disk I/O hungry.
+
+A Zabbix proxy is the ideal solution for centralized monitoring of remote locations, branches and networks with no local administrators.
+
+Zabbix proxy requires a separate database.
+
+::: noteimportant
+Note that databases supported with Zabbix proxy are SQLite, MySQL and PostgreSQL.
+Using Oracle is at your own risk and may contain some limitations as, for example, in [return values](/manual/discovery/low_level_discovery#overview) of low-level discovery rules.
+:::
+
+See also: [Using proxies in a distributed environment](/manual/distributed_monitoring/proxies)</source>
+        <target>#### Visão geral
+
+O proxy Zabbix é um processo que pode coletar dados de monitoramento de um ou mais dispositivos monitorados e enviar as informações para o servidor Zabbix, funcionando essencialmente em nome do servidor.
+Todos os dados coletados são armazenados localmente em buffer e, em seguida, transferidos para o servidor Zabbix ao qual o proxy pertence.
+
+Implantar um proxy é opcional, mas pode ser muito benéfico para distribuir a carga de um único servidor Zabbix.
+Se apenas proxies coletarem dados, o processamento no servidor se torna menos exigente em CPU e I/O de disco.
+
+Um proxy Zabbix é a solução ideal para monitoramento centralizado de locais remotos, filiais e redes sem administradores locais.
+
+O proxy Zabbix requer um banco de dados separado.
+
+::: noteimportant
+Observe que os bancos de dados suportados com o proxy Zabbix são SQLite, MySQL e PostgreSQL.
+Usar Oracle é por sua conta e risco e pode conter algumas limitações, como, por exemplo, nos [valores de retorno](/manual/discovery/low_level_discovery#overview) das regras de descoberta de baixo nível.
+:::
+
+Veja também: [Usando proxies em um ambiente distribuído](/manual/distributed_monitoring/proxies)</target>
+      </trans-unit>
+      <trans-unit id="709824a5" xml:space="preserve">
+        <source>#### Running proxy</source>
+        <target>#### Executando o proxy</target>
+      </trans-unit>
+      <trans-unit id="a0a6c8d1" xml:space="preserve">
+        <source>##### If installed as package
+
+Zabbix proxy runs as a daemon process.
+The proxy can be started by executing:
+
+```bash
+systemctl start zabbix-proxy
+```
+
+This will work on most of GNU/Linux systems.
+On other systems you may need to run:
+
+```bash
+/etc/init.d/zabbix-proxy start
+```
+
+Similarly, for stopping/restarting/viewing status of Zabbix proxy, use the following commands:
+
+```bash
+systemctl stop zabbix-proxy
+systemctl restart zabbix-proxy
+systemctl status zabbix-proxy
+```</source>
+        <target>##### Se instalado como pacote
+
+O proxy Zabbix é executado como um processo daemon.
+O proxy pode ser iniciado executando:
+
+```bash
+systemctl start zabbix-proxy
+```
+
+Isso funcionará na maioria dos sistemas GNU/Linux.
+Em outros sistemas, pode ser necessário executar:
+
+```bash
+/etc/init.d/zabbix-proxy start
+```
+
+Da mesma forma, para parar/reiniciar/verificar o status do proxy Zabbix, use os seguintes comandos:
+
+```bash
+systemctl stop zabbix-proxy
+systemctl restart zabbix-proxy
+systemctl status zabbix-proxy
+```</target>
+      </trans-unit>
+      <trans-unit id="0b35181b" xml:space="preserve">
+        <source>##### Start up manually
+
+If the above does not work you have to start it manually.
+Find the path to the zabbix\_proxy binary and execute:
+
+```bash
+zabbix_proxy
+```
+
+You can use the following command-line parameters with Zabbix proxy:
+
+```bash
+-c --config &lt;file&gt;              path to the configuration file
+-f --foreground                 run Zabbix proxy in foreground
+-R --runtime-control &lt;option&gt;   perform administrative functions
+-T --test-config                validate configuration file and exit
+-h --help                       give this help
+-V --version                    display version number
+```
+
+Examples of running Zabbix proxy with command-line parameters:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf
+zabbix_proxy --help
+zabbix_proxy -V
+```</source>
+        <target>##### Iniciar manualmente
+
+Se o acima não funcionar, você terá que iniciá-lo manualmente.
+Encontre o caminho para o binário zabbix\_proxy e execute:
+
+```bash
+zabbix_proxy
+```
+
+Você pode usar os seguintes parâmetros de linha de comando com o Zabbix proxy:
+
+```bash
+-c --config &lt;file&gt;              caminho para o arquivo de configuração
+-f --foreground                 executa o Zabbix proxy em primeiro plano
+-R --runtime-control &lt;option&gt;   executa funções administrativas
+-T --test-config                valida o arquivo de configuração e sai
+-h --help                       exibe esta ajuda
+-V --version                    exibe o número da versão
+```
+
+Exemplos de execução do Zabbix proxy com parâmetros de linha de comando:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf
+zabbix_proxy --help
+zabbix_proxy -V
+```</target>
+      </trans-unit>
+      <trans-unit id="ee4dd6f0" xml:space="preserve">
+        <source>##### Runtime control
+
+Runtime control options:
+
+|Option|Description|Target|
+|--|------|------|
+|config\_cache\_reload|Reload configuration cache. Ignored if cache is being currently loaded.&lt;br&gt;Active Zabbix proxy will connect to the Zabbix server and request configuration data.&lt;br&gt;Passive Zabbix proxy will request configuration data from Zabbix server the next time when the server connects to the proxy.| |
+|diaginfo\[=&lt;**section**&gt;\]|Gather diagnostic information in the proxy log file.|**historycache** - history cache statistics&lt;br&gt;**preprocessing** - preprocessing manager statistics&lt;br&gt;**locks** - list of mutexes (is empty on *BSD* systems)|
+|snmp\_cache\_reload|Reload SNMP cache — clear SNMP engine properties (engine time, engine boots, engine id, credentials) for all hosts. Use to force a global cache clear when troubleshooting SNMP issues.| |
+|housekeeper\_execute|Start the housekeeping procedure. Ignored if the housekeeping procedure is currently in progress.| |
+|log\_level\_increase\[=&lt;**target**&gt;\]|Increase log level, affects all processes if target is not specified. &lt;br&gt;Not supported on *BSD* systems.|**process type** - All processes of specified type (e.g., poller)&lt;br&gt;See all [proxy process types](#proxy_process_types_and_threads).&lt;br&gt;**process type,N** - Process type and number (e.g., poller,3)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.|
+|log\_level\_decrease\[=&lt;**target**&gt;\]|Decrease log level, affects all processes if target is not specified.&lt;br&gt;Not supported on *BSD* systems.|^|
+|prof\_enable\[=&lt;**target**&gt;\]|Enable profiling.&lt;br&gt;Affects all processes if target is not specified.&lt;br&gt;Enabled profiling provides details of all rwlocks/mutexes by function name.|**process type** - All processes of specified type (e.g., history syncer)&lt;br&gt;See all [proxy process types](#proxy_process_types_and_threads).&lt;br&gt;**process type,N** - Process type and number (e.g., history syncer,1)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.&lt;br&gt;**scope** - `rwlock`, `mutex`, `processing` can be used with the process type and number (e.g., history syncer,1,processing) or all processes of type (e.g., history syncer,rwlock)|
+|prof\_disable\[=&lt;**target**&gt;\]|Disable profiling.&lt;br&gt;Affects all processes if target is not specified.|**process type** - All processes of specified type (e.g., history syncer)&lt;br&gt;See all [proxy process types](#proxy_process_types_and_threads).&lt;br&gt;**process type,N** - Process type and number (e.g., history syncer,1)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.|
+
+Example of using runtime control to reload the proxy configuration cache:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R config_cache_reload
+```
+
+Examples of using runtime control to gather diagnostic information:
+
+```bash
+# Gather all available diagnostic information in the proxy log file:
+zabbix_proxy -R diaginfo
+
+# Gather history cache statistics in the proxy log file:
+zabbix_proxy -R diaginfo=historycache
+```
+
+Example of using runtime control to reload the SNMP cache:
+
+```bash
+zabbix_proxy -R snmp_cache_reload
+```
+
+::: noteimportant
+When an SNMPv3 interface is updated via the Zabbix UI, Zabbix will automatically reload the new SNMPv3 credentials for that interface in most cases; use `-R snmp_cache_reload` only if polling still fails after credential changes (for example, due to engineBoots/engineID inconsistencies or non-RFC devices), or when you need to force a global SNMP cache clear for troubleshooting.
+:::
+
+Example of using runtime control to trigger execution of housekeeper:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R housekeeper_execute
+```
+
+Examples of using runtime control to change log level:
+
+```bash
+# Increase log level of all processes:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase
+
+# Increase log level of second poller process:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase=poller,2
+
+# Increase log level of process with PID 1234:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase=1234
+
+# Decrease log level of all http poller processes:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_decrease="http poller"
+```</source>
+        <target>##### Controle em tempo de execução
+
+Opções de controle em tempo de execução:
+
+|Opção|Descrição|Destino|
+|--|------|------|
+|config\_cache\_reload|Recarrega o cache de configuração. Ignorado se o cache estiver sendo carregado no momento.&lt;br&gt;O proxy Zabbix ativo se conectará ao servidor Zabbix e solicitará os dados de configuração.&lt;br&gt;O proxy Zabbix passivo solicitará os dados de configuração ao servidor Zabbix na próxima vez que o servidor se conectar ao proxy.| |
+|diaginfo\[=&lt;**section**&gt;\]|Coleta informações de diagnóstico no arquivo de log do proxy.|**historycache** - estatísticas do cache de histórico&lt;br&gt;**preprocessing** - estatísticas do gerenciador de pré-processamento&lt;br&gt;**locks** - lista de mutexes (fica vazia em sistemas *BSD*)|
+|snmp\_cache\_reload|Recarrega o cache SNMP — limpa as propriedades do mecanismo SNMP (engine time, engine boots, engine id, credenciais) para todos os hosts. Use para forçar uma limpeza global do cache ao solucionar problemas SNMP.| |
+|housekeeper\_execute|Inicia o procedimento de limpeza. Ignorado se o procedimento de limpeza estiver em andamento.| |
+|log\_level\_increase\[=&lt;**target**&gt;\]|Aumenta o nível de log, afeta todos os processos se o destino não for especificado.&lt;br&gt;Não suportado em sistemas *BSD*.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, poller)&lt;br&gt;Veja todos os [tipos de processos do proxy](#proxy_process_types_and_threads).&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, poller,3)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o destino como 'tipo de processo,N'.|
+|log\_level\_decrease\[=&lt;**target**&gt;\]|Diminui o nível de log, afeta todos os processos se o destino não for especificado.&lt;br&gt;Não suportado em sistemas *BSD*.|^|
+|prof\_enable\[=&lt;**target**&gt;\]|Habilita o profiling.&lt;br&gt;Afeta todos os processos se o destino não for especificado.&lt;br&gt;O profiling habilitado fornece detalhes de todos os rwlocks/mutexes por nome de função.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, history syncer)&lt;br&gt;Veja todos os [tipos de processos do proxy](#proxy_process_types_and_threads).&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, history syncer,1)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o destino como 'tipo de processo,N'.&lt;br&gt;**escopo** - `rwlock`, `mutex`, `processing` podem ser usados com o tipo de processo e número (por exemplo, history syncer,1,processing) ou todos os processos do tipo (por exemplo, history syncer,rwlock)|
+|prof\_disable\[=&lt;**target**&gt;\]|Desabilita o profiling.&lt;br&gt;Afeta todos os processos se o destino não for especificado.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, history syncer)&lt;br&gt;Veja todos os [tipos de processos do proxy](#proxy_process_types_and_threads).&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, history syncer,1)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o destino como 'tipo de processo,N'.|
+
+Exemplo de uso do controle em tempo de execução para recarregar o cache de configuração do proxy:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R config_cache_reload
+```
+
+Exemplos de uso do controle em tempo de execução para coletar informações de diagnóstico:
+
+```bash
+# Coletar todas as informações de diagnóstico disponíveis no arquivo de log do proxy:
+zabbix_proxy -R diaginfo
+
+# Coletar estatísticas do cache de histórico no arquivo de log do proxy:
+zabbix_proxy -R diaginfo=historycache
+```
+
+Exemplo de uso do controle em tempo de execução para recarregar o cache SNMP:
+
+```bash
+zabbix_proxy -R snmp_cache_reload
+```
+
+::: noteimportant
+Quando uma interface SNMPv3 é atualizada pela interface web do Zabbix, o Zabbix recarregará automaticamente as novas credenciais SNMPv3 para essa interface na maioria dos casos; use `-R snmp_cache_reload` apenas se a coleta ainda falhar após a alteração das credenciais (por exemplo, devido a inconsistências de engineBoots/engineID ou dispositivos que não seguem RFC), ou quando for necessário forçar uma limpeza global do cache SNMP para solução de problemas.
+:::
+
+Exemplo de uso do controle em tempo de execução para acionar a execução do housekeeper:
+
+```bash
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R housekeeper_execute
+```
+
+Exemplos de uso do controle em tempo de execução para alterar o nível de log:
+
+```bash
+# Aumentar o nível de log de todos os processos:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase
+
+# Aumentar o nível de log do segundo processo poller:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase=poller,2
+
+# Aumentar o nível de log do processo com PID 1234:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_increase=1234
+
+# Diminuir o nível de log de todos os processos http poller:
+zabbix_proxy -c /usr/local/etc/zabbix_proxy.conf -R log_level_decrease="http poller"
+```</target>
+      </trans-unit>
+      <trans-unit id="a9af55d3" xml:space="preserve">
+        <source>##### Process user
+
+Zabbix proxy is designed to run as a non-root user.
+It will run as whatever non-root user it is started as.
+So you can run proxy as any non-root user without any issues.
+
+If you will try to run it as 'root', it will switch to a hardcoded 'zabbix' user, which must be present on your system.
+You can only run proxy as 'root' if you modify the 'AllowRoot' parameter in the proxy configuration file accordingly.</source>
+        <target>##### Processo do usuário
+
+O proxy Zabbix foi projetado para ser executado como um usuário não-root.
+Ele será executado como qualquer usuário não-root que for iniciado.
+Portanto, você pode executar o proxy como qualquer usuário não-root sem problemas.
+
+Se você tentar executá-lo como 'root', ele mudará para o usuário 'zabbix', que deve estar presente no seu sistema.
+Você só pode executar o proxy como 'root' se modificar o parâmetro 'AllowRoot' no arquivo de configuração do proxy adequadamente.</target>
+      </trans-unit>
+      <trans-unit id="441f5ec7" xml:space="preserve">
+        <source>##### Configuration file
+
+See the [configuration file](/manual/appendix/config/zabbix_proxy) options for details on configuring zabbix\_proxy.</source>
+        <target>##### Arquivo de configuração
+
+Veja as opções do [arquivo de configuração](/manual/appendix/config/zabbix_proxy) para detalhes sobre como configurar o zabbix\_proxy.</target>
+      </trans-unit>
+      <trans-unit id="2cd46511" xml:space="preserve">
+        <source>#### Proxy process types and threads
+
+-   `agent poller` - asynchronous poller process for passive checks with a worker thread
+-   `availability manager` - process for host availability updates
+-   `browser poller` - poller for browser item checks
+-   `configuration syncer` - process for managing in-memory cache of configuration data
+-   `data sender` - proxy data sender
+-   `discovery manager` - manager process for discovery of devices
+-   `discovery worker` - process for handling discovery tasks from the discovery manager
+-   `history syncer` - history DB writer
+-   `housekeeper` - process for removing outdated item history
+-   `http agent poller` - asynchronous poller process for HTTP checks with a worker thread
+-   `http poller` - web monitoring poller
+-   `icmp pinger` - poller for icmpping checks
+-   `internal poller` - poller for internal checks
+-   `ipmi manager` - IPMI poller manager
+-   `ipmi poller` - poller for IPMI checks
+-   `java poller` - poller for Java checks
+-   `odbc poller` - poller for ODBC checks
+-   `poller` - normal poller for passive checks
+-   `preprocessing manager` - manager of preprocessing tasks with preprocessing worker threads
+-   `preprocessing worker` - thread for data preprocessing
+-   `self-monitoring` - process for collecting internal server statistics
+-   `snmp poller` - asynchronous poller process for SNMP checks with a worker thread (`walk[OID]` and `get[OID]` items only)
+-   `snmp trapper` - trapper for SNMP traps
+-   `task manager` - process for remote execution of tasks requested by other components (e.g. close problem, acknowledge problem, check item value now, remote command functionality)
+-   `trapper` - trapper for active checks, traps, proxy communication
+-   `unreachable poller` - poller for unreachable devices
+-   `vmware collector` - VMware data collector responsible for data gathering from VMware services
+
+The proxy log file can be used to observe these process types.
+
+Since Zabbix 7.0.22, the proxy log file is created with read-write permissions for the file owner only. Additionally the file is readable by the owner group. All other permissions are denied.
+
+Various types of Zabbix proxy processes can be monitored using the **zabbix\[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;\]** internal [item](/manual/config/items/itemtypes/internal).</source>
+        <target>#### Tipos de processos e threads do proxy
+
+-   `agent poller` - processo de poller assíncrono para verificações passivas com uma thread de trabalho
+-   `availability manager` - processo para atualizações de disponibilidade do host
+-   `browser poller` - poller para verificações de item de navegador
+-   `configuration syncer` - processo para gerenciar o cache em memória dos dados de configuração
+-   `data sender` - remetente de dados do proxy
+-   `discovery manager` - processo gerenciador para descoberta de dispositivos
+-   `discovery worker` - processo para lidar com tarefas de descoberta do discovery manager
+-   `history syncer` - gravador de histórico no banco de dados
+-   `housekeeper` - processo para remover histórico de item desatualizado
+-   `http agent poller` - processo de poller assíncrono para verificações HTTP com uma thread de trabalho
+-   `http poller` - poller de monitoramento web
+-   `icmp pinger` - poller para verificações icmpping
+-   `internal poller` - poller para verificações internas
+-   `ipmi manager` - gerenciador de poller IPMI
+-   `ipmi poller` - poller para verificações IPMI
+-   `java poller` - poller para verificações Java
+-   `odbc poller` - poller para verificações ODBC
+-   `poller` - poller normal para verificações passivas
+-   `preprocessing manager` - gerenciador de tarefas de pré-processamento com threads de trabalho de pré-processamento
+-   `preprocessing worker` - thread para pré-processamento de dados
+-   `self-monitoring` - processo para coletar estatísticas internas do servidor
+-   `snmp poller` - processo de poller assíncrono para verificações SNMP com uma thread de trabalho (apenas itens `walk[OID]` e `get[OID]`)
+-   `snmp trapper` - trapper para traps SNMP
+-   `task manager` - processo para execução remota de tarefas solicitadas por outros componentes (por exemplo, fechar problema, reconhecer problema, verificar valor de item agora, funcionalidade de comando remoto)
+-   `trapper` - trapper para verificações ativas, traps, comunicação de proxy
+-   `unreachable poller` - poller para dispositivos inalcançáveis
+-   `vmware collector` - coletor de dados VMware responsável pela coleta de dados dos serviços VMware
+
+O arquivo de log do proxy pode ser usado para observar esses tipos de processos.
+
+Desde o Zabbix 7.0.22, o arquivo de log do proxy é criado com permissões de leitura e gravação apenas para o proprietário do arquivo. Além disso, o arquivo é legível pelo grupo do proprietário. Todas as outras permissões são negadas.
+
+Vários tipos de processos do proxy Zabbix podem ser monitorados usando o [item](/manual/config/items/itemtypes/internal) interno **zabbix\[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;\]**.</target>
+      </trans-unit>
+      <trans-unit id="087c822f" xml:space="preserve">
+        <source>#### Supported platforms
+
+Zabbix proxy runs on the same list of [supported platforms](/manual/concepts/server#supported_platforms) as Zabbix server.</source>
+        <target>#### Plataformas suportadas
+
+O proxy Zabbix é executado na mesma lista de [plataformas suportadas](/manual/concepts/server#supported_platforms) que o server Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="d86eb1a8" xml:space="preserve">
+        <source>
+#### Memory buffer
+
+The memory buffer allows to store new data (item values, network discovery, host autoregistration) in the buffer and upload to Zabbix server without accessing the database.
+The memory buffer has been introduced for the proxy since Zabbix 7.0.
+
+In installations before Zabbix 7.0 the collected data was stored in the database before uploading to Zabbix server.
+For these installations this remains the default behavior after upgrading to Zabbix 7.0.
+
+For optimized performance, it is recommended to configure the use of  memory buffer on the proxy.
+This is possible by modifying the value of [ProxyBufferMode](/manual/appendix/config/zabbix_proxy#proxybuffermode) from "disk" (hardcoded default for existing installations) to "hybrid" (recommended) or "memory".
+It is also required to set the memory buffer size ([ProxyMemoryBufferSize](/manual/appendix/config/zabbix_proxy#proxymemorybuffersize) parameter).
+
+In hybrid mode the buffer is protected from data loss by flushing unsent data to the database if the proxy is stopped, the buffer is full or data too old.
+When all values have been flushed into database, the proxy goes back to using memory buffer.
+
+In memory mode, the memory buffer will be used, however, there is no protection against data loss.
+If the proxy is stopped, or the memory gets overfilled, the unsent data will be dropped.
+
+The hybrid mode (ProxyBufferMode=hybrid) is applied to all new installations since Zabbix 7.0.
+
+Additional parameters such as [ProxyMemoryBufferSize](/manual/appendix/config/zabbix_proxy#proxymemorybuffersize) and [ProxyMemoryBufferAge](/manual/appendix/config/zabbix_proxy#proxymemorybufferage) define the memory buffer size and the maximum age of data in the buffer, respectively.
+
+*Note* that with conflicting configuration the proxy will print an error and fail to start, for example, if:
+  
+-   ProxyBufferMode is set to "hybrid" or "memory" and ProxyMemoryBufferSize is "0";
+-   ProxyBufferMode is set to "hybrid" or "memory" and ProxyLocalBuffer is not "0".</source>
+        <target>#### Buffer de memória
+
+O buffer de memória permite armazenar novos dados (valores de item, descoberta de rede, autorregistro de host) no buffer e enviá-los para o Zabbix server sem acessar o banco de dados.
+O buffer de memória foi introduzido para o proxy a partir do Zabbix 7.0.
+
+Em instalações anteriores ao Zabbix 7.0, os dados coletados eram armazenados no banco de dados antes de serem enviados para o Zabbix server.
+Para essas instalações, esse continua sendo o comportamento padrão após a atualização para o Zabbix 7.0.
+
+Para desempenho otimizado, recomenda-se configurar o uso do buffer de memória no proxy.
+Isso é possível modificando o valor do [ProxyBufferMode](/manual/appendix/config/zabbix_proxy#proxybuffermode) de "disk" (padrão fixo para instalações existentes) para "hybrid" (recomendado) ou "memory".
+Também é necessário definir o tamanho do buffer de memória (parâmetro [ProxyMemoryBufferSize](/manual/appendix/config/zabbix_proxy#proxymemorybuffersize)).
+
+No modo híbrido, o buffer é protegido contra perda de dados, gravando os dados não enviados no banco de dados se o proxy for parado, o buffer estiver cheio ou os dados estiverem muito antigos.
+Quando todos os valores forem gravados no banco de dados, o proxy volta a usar o buffer de memória.
+
+No modo de memória, o buffer de memória será usado, porém, não há proteção contra perda de dados.
+Se o proxy for parado ou a memória ficar cheia, os dados não enviados serão descartados.
+
+O modo híbrido (ProxyBufferMode=hybrid) é aplicado a todas as novas instalações a partir do Zabbix 7.0.
+
+Parâmetros adicionais, como [ProxyMemoryBufferSize](/manual/appendix/config/zabbix_proxy#proxymemorybuffersize) e [ProxyMemoryBufferAge](/manual/appendix/config/zabbix_proxy#proxymemorybufferage), definem, respectivamente, o tamanho do buffer de memória e a idade máxima dos dados no buffer.
+
+*Nota* que, em caso de configuração conflitante, o proxy exibirá um erro e não iniciará, por exemplo, se:
+  
+-   ProxyBufferMode estiver definido como "hybrid" ou "memory" e ProxyMemoryBufferSize for "0";
+-   ProxyBufferMode estiver definido como "hybrid" ou "memory" e ProxyLocalBuffer não for "0".</target>
+      </trans-unit>
+      <trans-unit id="c703b792" xml:space="preserve">
+        <source>#### Locale
+
+Note that the proxy requires a UTF-8 locale so that some textual items can be interpreted correctly.
+Most modern Unix-like systems have a UTF-8 locale as default, however, there are some systems where that may need to be set specifically.</source>
+        <target>#### Localidade
+
+Observe que o proxy requer uma localidade UTF-8 para que alguns itens textuais possam ser interpretados corretamente.
+A maioria dos sistemas modernos semelhantes ao Unix possuem uma localidade UTF-8 como padrão, no entanto, existem alguns sistemas onde isso pode precisar ser definido especificamente.</target>
+      </trans-unit>
+      <trans-unit id="6420ecbe" xml:space="preserve">
+        <source>#### Calculation of queues during maintenance
+
+::: noteimportant
+The Zabbix proxy is not aware of maintenance periods; see [Calculation of queues during maintenance](/manual/maintenance#calculation-of-queues-during-maintenance) for details.
+:::</source>
+        <target>#### Cálculo de filas durante a manutenção
+
+::: noteimportant
+O proxy Zabbix não tem conhecimento dos períodos de manutenção; consulte [Cálculo de filas durante a manutenção](/manual/maintenance#calculation-of-queues-during-maintenance) para obter detalhes.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

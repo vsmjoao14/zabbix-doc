@@ -1,0 +1,856 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/snmptrap.md">
+    <body>
+      <trans-unit id="622befb9" xml:space="preserve">
+        <source># 3 SNMP traps</source>
+        <target># 3 Traps SNMP</target>
+      </trans-unit>
+      <trans-unit id="ff07904b" xml:space="preserve">
+        <source>#### Overview
+
+Receiving SNMP traps is the opposite to querying SNMP-enabled devices.
+
+In this case, the information is sent from an SNMP-enabled device to snmptrapd and is collected or "trapped" by Zabbix server or Zabbix proxy from file.
+
+Usually, traps are sent upon some condition change and the agent
+connects to the server on port 162 (as opposed to port 161 on the agent
+side that is used for queries). Using traps may detect some short
+problems that occur amidst the query interval and may be missed by the
+query data.
+
+Receiving SNMP traps in Zabbix is designed to work with **snmptrapd**
+and one of the mechanisms for passing the traps to Zabbix -
+either a Bash or Perl script or SNMPTT.
+
+::: noteclassic
+The simplest way to set up trap monitoring after configuring Zabbix
+is to use the Bash script solution, because Perl and SNMPTT are often
+missing in modern distributions and require more complex configuration.
+However, this solution uses a script configured as `traphandle`.
+For better performance on production systems, use the embedded Perl solution
+(either script with `do perl` option or SNMPTT).
+:::
+
+The workflow of receiving a trap:
+
+1.  `snmptrapd` receives a trap
+2.  `snmptrapd` passes the trap to the receiver script (Bash, Perl) 
+    or SNMPTT
+3.  The receiver parses, formats and writes the trap to
+    a file
+4.  Zabbix SNMP trapper reads and parses the trap file
+5.  For each trap Zabbix finds all "SNMP trapper" items with host
+    interfaces matching the received trap address. Note that only the
+    selected "IP" or "DNS" in host interface is used during the
+    matching.
+6.  For each found item, the trap is compared to regexp in
+    `snmptrap[regexp]`. The trap is set as the value of **all**
+    matched items. If no matching item is found and there is an
+    `snmptrap.fallback` item, the trap is set as the value of that.
+7.  If the trap was not set as the value of any item, Zabbix by default
+    logs the unmatched trap. (This is configured by "Log unmatched SNMP
+    traps" in Administration &gt; General &gt; Other.)</source>
+        <target>#### Visão geral
+
+Receber traps SNMP é o oposto de consultar dispositivos habilitados para SNMP.
+
+Neste caso, as informações são enviadas de um dispositivo habilitado para SNMP para o snmptrapd e são coletadas ou "capturadas" pelo Zabbix server ou Zabbix proxy a partir de um arquivo.
+
+Normalmente, traps são enviadas após alguma alteração de condição e o agent
+conecta-se ao server na porta 162 (em oposição à porta 161 no lado do agent
+que é usada para consultas). O uso de traps pode detectar alguns problemas
+rápidos que ocorrem durante o intervalo de consulta e podem ser perdidos pelos
+dados de consulta.
+
+O recebimento de traps SNMP no Zabbix foi projetado para funcionar com o **snmptrapd**
+e um dos mecanismos para passar as traps para o Zabbix -
+seja um script Bash ou Perl ou SNMPTT.
+
+::: noteclassic
+A maneira mais simples de configurar o monitoramento de traps após configurar o Zabbix
+é usar a solução de script Bash, pois Perl e SNMPTT geralmente
+não estão presentes em distribuições modernas e exigem uma configuração mais complexa.
+No entanto, esta solução usa um script configurado como `traphandle`.
+Para melhor desempenho em sistemas de produção, use a solução Perl embutida
+(seja script com a opção `do perl` ou SNMPTT).
+:::
+
+O fluxo de trabalho para receber uma trap:
+
+1.  O `snmptrapd` recebe uma trap
+2.  O `snmptrapd` passa a trap para o script receptor (Bash, Perl)
+    ou SNMPTT
+3.  O receptor analisa, formata e grava a trap em
+    um arquivo
+4.  O Zabbix SNMP trapper lê e analisa o arquivo de trap
+5.  Para cada trap, o Zabbix encontra todos os items "SNMP trapper" com interfaces de host
+    correspondentes ao endereço da trap recebida. Observe que apenas o
+    "IP" ou "DNS" selecionado na interface do host é usado durante a
+    correspondência.
+6.  Para cada item encontrado, a trap é comparada ao regexp em
+    `snmptrap[regexp]`. A trap é definida como o valor de **todos**
+    os items correspondentes. Se nenhum item correspondente for encontrado e houver um
+    item `snmptrap.fallback`, a trap é definida como o valor desse item.
+7.  Se a trap não foi definida como valor de nenhum item, o Zabbix, por padrão,
+    registra a trap não correspondida. (Isso é configurado por "Registrar traps SNMP não correspondidas" em Administração &gt; Geral &gt; Outros.)</target>
+      </trans-unit>
+      <trans-unit id="657fb528" xml:space="preserve">
+        <source>##### Notes on HA failover
+
+During high-availability (HA) node switch, Zabbix will continue processing after the last record within the last ISO 8601 timestamp; if the same record is not found then only the timestamp will be used to identify last position.</source>
+        <target>##### Notas sobre failover de HA
+
+Durante a troca de nó em alta disponibilidade (HA), o Zabbix continuará o processamento após o último registro dentro do último timestamp ISO 8601; se o mesmo registro não for encontrado, apenas o timestamp será usado para identificar a última posição.</target>
+      </trans-unit>
+      <trans-unit id="a8df124c" xml:space="preserve">
+        <source>#### Configuring SNMP traps
+
+This item type requires the following frontend configuration.
+
+1\. Create an SNMP interface for your host
+
+-   In *Data collection &gt; Hosts*, create/edit the host, and in the *Interfaces* field, add the interface type "SNMP", specifying the IP or DNS address.&lt;br&gt;&lt;br&gt;The address from each received trap will be compared to the IP and DNS addresses of all SNMP interfaces to find the corresponding hosts.
+
+2\. Configure the item
+
+-   In *Data collection &gt; Hosts*, create/edit the necessary item.
+-   In the *Key* field, use one of the SNMP trap keys:
+
+|Key|&lt;|&lt;|
+|--|--|------|
+|Description|Return value|Comments|
+|**snmptrap**\[regexp\]|&lt;|&lt;|
+|Catches all SNMP traps that match the [regular expression](/manual/regular_expressions) specified in **regexp**. If regexp is unspecified, catches any trap.|SNMP trap|This item can be set only for SNMP interfaces.&lt;br&gt;User macros and global regular expressions are supported in the parameter of this item key.|
+|**snmptrap.fallback**|&lt;|&lt;|
+|Catches all SNMP traps that were not caught by any of the snmptrap\[\] items for that interface.|SNMP trap|This item can be set only for SNMP interfaces.|
+
+::: noteclassic
+Multiline regular expression matching is not supported at this time.
+:::
+
+-   Set the *Type of information* to "Log" for the timestamps to be parsed. Other formats such as "Numeric" are also acceptable but might require a custom trap handler.</source>
+        <target>#### Configurando traps SNMP
+
+Este tipo de item requer a seguinte configuração no frontend.
+
+1\. Crie uma interface SNMP para seu host
+
+-   Em *Coleta de dados &gt; Hosts*, crie/edite o host e, no campo *Interfaces*, adicione o tipo de interface "SNMP", especificando o endereço IP ou DNS.&lt;br&gt;&lt;br&gt;O endereço de cada trap recebida será comparado aos endereços IP e DNS de todas as interfaces SNMP para encontrar os hosts correspondentes.
+
+2\. Configure o item
+
+-   Em *Coleta de dados &gt; Hosts*, crie/edite o item necessário.
+-   No campo *Chave*, use uma das chaves de trap SNMP:
+
+|Chave|&lt;|&lt;|
+|--|--|------|
+|Descrição|Valor de retorno|Comentários|
+|**snmptrap**\[regexp\]|&lt;|&lt;|
+|Captura todas as traps SNMP que correspondem à [expressão regular](/manual/regular_expressions) especificada em **regexp**. Se regexp não for especificado, captura qualquer trap.|Trap SNMP|Este item só pode ser definido para interfaces SNMP.&lt;br&gt;Macros de usuário e expressões regulares globais são suportadas no parâmetro desta chave de item.|
+|**snmptrap.fallback**|&lt;|&lt;|
+|Captura todas as traps SNMP que não foram capturadas por nenhum dos itens snmptrap\[\] para essa interface.|Trap SNMP|Este item só pode ser definido para interfaces SNMP.|
+
+::: noteclassic
+A correspondência de expressões regulares multilinha não é suportada no momento.
+:::
+
+-   Defina o *Tipo de informação* como "Log" para que os timestamps sejam analisados. Outros formatos, como "Numérico", também são aceitáveis, mas podem exigir um manipulador de trap personalizado.</target>
+      </trans-unit>
+      <trans-unit id="a08bce2a" xml:space="preserve">
+        <source>#### Setting up SNMP trap monitoring</source>
+        <target>#### Configurando o monitoramento de traps SNMP</target>
+      </trans-unit>
+      <trans-unit id="581aa946" xml:space="preserve">
+        <source>##### Configuring Zabbix server/proxy
+
+To read the traps, Zabbix server or proxy must be configured to start
+the SNMP trapper process and point to the trap file that is being
+written by SNMPTT or a Bash/Perl trap receiver. To do that, edit the
+configuration file
+([zabbix\_server.conf](/manual/appendix/config/zabbix_server) or
+[zabbix\_proxy.conf](/manual/appendix/config/zabbix_proxy)):
+
+```ini
+StartSNMPTrapper=1
+SNMPTrapperFile=[TRAP FILE]
+```
+
+::: notewarning
+If systemd parameter
+**[PrivateTmp](http://www.freedesktop.org/software/systemd/man/systemd.exec.html#PrivateTmp=)**
+is used, this file is unlikely to work in */tmp*.
+:::
+
+##### Configuring Bash trap receiver
+
+Requirements: only snmptrapd.
+
+A Bash trap receiver [script](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/usr/sbin/zabbix_trap_handler.sh)
+can be used to pass traps to Zabbix server from snmptrapd using trapper file. To
+configure it, add the `traphandle` option to snmptrapd configuration file (`snmptrapd.conf`),
+see [example](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/etc/snmp/snmptrapd.conf).
+
+:::notetip
+snmptrapd might need to be restarted to pick up changes to its configuration.
+:::</source>
+        <target>##### Configurando o Zabbix server/proxy
+
+Para ler os traps, o Zabbix server ou proxy deve ser configurado para iniciar
+o processo SNMP trapper e apontar para o arquivo de trap que está sendo
+escrito pelo SNMPTT ou por um receptor de trap Bash/Perl. Para isso, edite o
+arquivo de configuração
+([zabbix\_server.conf](/manual/appendix/config/zabbix_server) ou
+[zabbix\_proxy.conf](/manual/appendix/config/zabbix_proxy)):
+
+```ini
+StartSNMPTrapper=1
+SNMPTrapperFile=[TRAP FILE]
+```
+
+::: notewarning
+Se o parâmetro systemd
+**[PrivateTmp](http://www.freedesktop.org/software/systemd/man/systemd.exec.html#PrivateTmp=)**
+for usado, é improvável que este arquivo funcione em */tmp*.
+:::
+
+##### Configurando o receptor de trap Bash
+
+Requisitos: apenas snmptrapd.
+
+Um [script](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/usr/sbin/zabbix_trap_handler.sh) receptor de trap Bash
+pode ser usado para passar traps para o Zabbix server a partir do snmptrapd usando o arquivo trapper. Para
+configurá-lo, adicione a opção `traphandle` ao arquivo de configuração do snmptrapd (`snmptrapd.conf`),
+veja o [exemplo](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/etc/snmp/snmptrapd.conf).
+
+:::notetip
+O snmptrapd pode precisar ser reiniciado para aplicar as alterações em sua configuração.
+:::</target>
+      </trans-unit>
+      <trans-unit id="0aa82990" xml:space="preserve">
+        <source>##### Configuring Perl trap receiver
+
+Requirements: Perl, Net-SNMP compiled with --enable-embedded-perl (done
+by default since Net-SNMP 5.4)
+
+A Perl trap receiver (look for misc/snmptrap/zabbix\_trap\_receiver.pl)
+can be used to pass traps to Zabbix server directly from snmptrapd. To
+configure it:
+
+-   add the Perl script to the snmptrapd configuration file
+    (snmptrapd.conf), e.g.:
+
+```perl
+perl do "[FULL PATH TO PERL RECEIVER SCRIPT]";
+```
+
+-   configure the receiver, e.g:
+
+```ini
+$SNMPTrapperFile = '[TRAP FILE]';
+$DateTimeFormat = '[DATE TIME FORMAT]';
+```
+
+:::notetip
+snmptrapd might need to be restarted to pick up changes to its configuration.
+:::
+
+::: notetip
+If the script name is not quoted, snmptrapd will refuse to
+start up with messages, similar to these:&lt;br&gt;&lt;br&gt;
+
+```yaml
+Regexp modifiers "/l" and "/a" are mutually exclusive at (eval 2) line 1, at end of line
+Regexp modifier "/l" may not appear twice at (eval 2) line 1, at end of line
+```
+
+:::</source>
+        <target>##### Configurando o receptor de traps Perl
+
+Requisitos: Perl, Net-SNMP compilado com --enable-embedded-perl (feito por padrão desde o Net-SNMP 5.4)
+
+Um receptor de traps Perl (procure por misc/snmptrap/zabbix\_trap\_receiver.pl) pode ser usado para passar traps diretamente para o Zabbix server a partir do snmptrapd. Para configurá-lo:
+
+-   adicione o script Perl ao arquivo de configuração do snmptrapd (snmptrapd.conf), por exemplo:
+
+```perl
+perl do "[CAMINHO COMPLETO PARA O SCRIPT RECEPTOR]";
+```
+
+-   configure o receptor, por exemplo:
+
+```ini
+$SNMPTrapperFile = '[ARQUIVO DE TRAP]';
+$DateTimeFormat = '[FORMATO DE DATA E HORA]';
+```
+
+:::notetip
+O snmptrapd pode precisar ser reiniciado para aplicar as alterações em sua configuração.
+:::
+
+::: notetip
+Se o nome do script não estiver entre aspas, o snmptrapd se recusará a iniciar com mensagens semelhantes a estas:&lt;br&gt;&lt;br&gt;
+
+```yaml
+Regexp modifiers "/l" and "/a" are mutually exclusive at (eval 2) line 1, at end of line
+Regexp modifier "/l" may not appear twice at (eval 2) line 1, at end of line
+```
+
+:::</target>
+      </trans-unit>
+      <trans-unit id="af1e38f9" xml:space="preserve">
+        <source>##### Configuring SNMPTT
+
+At first, snmptrapd should be configured to use SNMPTT.
+
+::: notetip
+For the best performance, SNMPTT should be configured as
+a daemon using **snmptthandler-embedded** to pass the traps to it. See
+instructions for [configuring SNMPTT](http://snmptt.sourceforge.net/docs/snmptt.shtml).
+:::
+
+When SNMPTT is configured to receive the traps, configure `snmptt.ini`:
+
+1.  enable the use of the Perl module from the NET-SNMP package:
+
+```ini
+net_snmp_perl_enable = 1
+```
+
+2.  log traps to the trap file which will be read by Zabbix:
+
+```ini
+log_enable = 1
+log_file = [TRAP FILE]
+```
+    
+3.  set the date-time format:
+
+```ini
+date_time_format = %Y-%m-%dT%H:%M:%S%z
+```
+
+::: notewarning
+The "net-snmp-perl" package has been removed in RHEL 8.0-8.2; 
+re-added in RHEL 8.3. For more information, see the [known
+issues](/manual/installation/known_issues#snmp_traps).
+:::
+
+Now format the traps for Zabbix to recognize them (edit snmptt.conf):
+
+1.  Each FORMAT statement should start with "ZBXTRAP \[address\]", where
+    \[address\] will be compared to IP and DNS addresses of SNMP
+    interfaces on Zabbix. E.g.:
+
+```ini
+EVENT coldStart .1.3.6.1.6.3.1.1.5.1 "Status Events" Normal
+FORMAT ZBXTRAP $aA Device reinitialized (coldStart)
+```
+
+2.  See more about SNMP trap format below.
+
+::: noteimportant
+Do not use unknown traps - Zabbix will not be able to recognize them. 
+Unknown traps can be handled by defining a general event in snmptt.conf:&lt;br&gt;&lt;br&gt;
+
+```ini
+EVENT general .* "General event" Normal
+```
+
+:::</source>
+        <target>##### Configurando o SNMPTT
+
+Primeiro, o snmptrapd deve ser configurado para usar o SNMPTT.
+
+::: notetip
+Para melhor desempenho, o SNMPTT deve ser configurado como
+um daemon usando **snmptthandler-embedded** para passar os traps para ele. Veja
+instruções para [configurar o SNMPTT](http://snmptt.sourceforge.net/docs/snmptt.shtml).
+:::
+
+Quando o SNMPTT estiver configurado para receber os traps, configure o `snmptt.ini`:
+
+1.  habilite o uso do módulo Perl do pacote NET-SNMP:
+
+```ini
+net_snmp_perl_enable = 1
+```
+
+2.  registre os traps no arquivo de traps que será lido pelo Zabbix:
+
+```ini
+log_enable = 1
+log_file = [TRAP FILE]
+```
+    
+3.  defina o formato de data e hora:
+
+```ini
+date_time_format = %Y-%m-%dT%H:%M:%S%z
+```
+
+::: notewarning
+O pacote "net-snmp-perl" foi removido no RHEL 8.0-8.2;
+re-adicionado no RHEL 8.3. Para mais informações, veja os [problemas conhecidos](/manual/installation/known_issues#snmp_traps).
+:::
+
+Agora formate os traps para que o Zabbix possa reconhecê-los (edite o snmptt.conf):
+
+1.  Cada instrução FORMAT deve começar com "ZBXTRAP \[address\]", onde
+    \[address\] será comparado aos endereços IP e DNS das interfaces SNMP no Zabbix. Exemplo:
+
+```ini
+EVENT coldStart .1.3.6.1.6.3.1.1.5.1 "Status Events" Normal
+FORMAT ZBXTRAP $aA Device reinitialized (coldStart)
+```
+
+2.  Veja mais sobre o formato do trap SNMP abaixo.
+
+::: noteimportant
+Não use traps desconhecidos - o Zabbix não será capaz de reconhecê-los.
+Traps desconhecidos podem ser tratados definindo um evento geral no snmptt.conf:&lt;br&gt;&lt;br&gt;
+
+```ini
+EVENT general .* "General event" Normal
+```
+
+:::</target>
+      </trans-unit>
+      <trans-unit id="cd001892" xml:space="preserve">
+        <source>##### SNMP trap format
+
+All customized Perl trap receivers and SNMPTT trap configuration must
+format the trap in the following way: 
+
+```yaml
+[timestamp] [the trap, part 1] ZBXTRAP [address] [the trap, part 2]
+```
+
+where
+
+-   \[timestamp\] - the timestamp in "%Y-%m-%dT%H:%M:%S%z" format
+-   ZBXTRAP - header that indicates that a new trap starts in this line
+-   \[address\] - IP address used to find the host for this trap
+
+Note that "ZBXTRAP" and "\[address\]" will be cut out from the message
+during processing. If the trap is formatted otherwise, Zabbix might
+parse the traps unexpectedly.
+
+Example trap:
+
+```bash
+2024-01-11T15:28:47+0200 .1.3.6.1.6.3.1.1.5.3 Normal "Status Events" localhost - ZBXTRAP 192.168.1.1 Link down on interface 2. Admin state: 1. Operational state: 2
+```
+
+This will result in the following trap for SNMP interface with
+IP=192.168.1.1:
+
+```bash
+2024-01-11T15:28:47+0200 .1.3.6.1.6.3.1.1.5.3 Normal "Status Events"
+localhost - Link down on interface 2. Admin state: 1. Operational state: 2
+```</source>
+        <target>##### Formato do SNMP trap
+
+Todos os receptores de trap Perl personalizados e a configuração de trap SNMPTT devem
+formatar o trap da seguinte maneira: 
+
+```yaml
+[timestamp] [o trap, parte 1] ZBXTRAP [endereço] [o trap, parte 2]
+```
+
+onde
+
+-   \[timestamp\] - o timestamp no formato "%Y-%m-%dT%H:%M:%S%z"
+-   ZBXTRAP - cabeçalho que indica que um novo trap começa nesta linha
+-   \[endereço\] - endereço IP usado para encontrar o host para este trap
+
+Observe que "ZBXTRAP" e "\[endereço\]" serão removidos da mensagem
+durante o processamento. Se o trap for formatado de outra forma, o Zabbix pode
+analisar os traps de forma inesperada.
+
+Exemplo de trap:
+
+```bash
+2024-01-11T15:28:47+0200 .1.3.6.1.6.3.1.1.5.3 Normal "Status Events" localhost - ZBXTRAP 192.168.1.1 Link down on interface 2. Admin state: 1. Operational state: 2
+```
+
+Isso resultará no seguinte trap para a interface SNMP com
+IP=192.168.1.1:
+
+```bash
+2024-01-11T15:28:47+0200 .1.3.6.1.6.3.1.1.5.3 Normal "Status Events"
+localhost - Link down on interface 2. Admin state: 1. Operational state: 2
+```</target>
+      </trans-unit>
+      <trans-unit id="357f1824" xml:space="preserve">
+        <source>#### System requirements
+
+::: noteclassic
+It is recommended to [install MIB files](/manual/config/items/itemtypes/snmp/mibs)
+to ensure that item values are displayed in the correct format.
+Without the MIB files, formatting issues, such as displaying values in HEX instead of UTF-8 or vice versa, may occur. 
+:::</source>
+        <target>#### Requisitos do sistema
+
+::: noteclassic
+Recomenda-se [instalar arquivos MIB](/manual/config/items/itemtypes/snmp/mibs)
+para garantir que os valores dos items sejam exibidos no formato correto.
+Sem os arquivos MIB, podem ocorrer problemas de formatação, como exibir valores em HEX em vez de UTF-8 ou vice-versa.
+:::</target>
+      </trans-unit>
+      <trans-unit id="6245c6ae" xml:space="preserve">
+        <source>##### Large file support
+
+Zabbix has large file support for SNMP trapper files. The maximum file
+size that Zabbix can read is 2\^63 (8 EiB). Note that the filesystem may
+impose a lower limit on the file size.</source>
+        <target>##### Suporte a arquivos grandes
+
+O Zabbix possui suporte a arquivos grandes para arquivos SNMP trapper. O tamanho máximo de arquivo que o Zabbix pode ler é 2\^63 (8 EiB). Observe que o sistema de arquivos pode impor um limite inferior ao tamanho do arquivo.</target>
+      </trans-unit>
+      <trans-unit id="0f27a9bb" xml:space="preserve">
+        <source>##### Log rotation
+
+Zabbix does not provide any log rotation system - that should be handled
+by the user. The log rotation should first rename the old file and only later delete it so that no traps are lost:
+
+1.  Zabbix opens the trap file at the last known location and goes to
+    step 3
+2.  Zabbix checks if the currently opened file has been rotated by
+    comparing the inode number to the defined trap file's inode number.
+    If there is no opened file, Zabbix resets the last location and goes
+    to step 1.
+3.  Zabbix reads the data from the currently opened file and sets the
+    new location.
+4.  The new data are parsed. If this was the rotated file, the file is
+    closed and goes back to step 2.
+5.  If there was no new data, Zabbix sleeps for 1 second and goes back
+    to step 2.</source>
+        <target>##### Rotação de logs
+
+O Zabbix não fornece nenhum sistema de rotação de logs - isso deve ser tratado pelo usuário. A rotação de logs deve primeiro renomear o arquivo antigo e só depois excluí-lo para que nenhum trap seja perdido:
+
+1.  O Zabbix abre o arquivo de trap na última localização conhecida e vai para o passo 3
+2.  O Zabbix verifica se o arquivo atualmente aberto foi rotacionado comparando o número do inode com o número do inode do arquivo de trap definido. Se não houver arquivo aberto, o Zabbix redefine a última localização e vai para o passo 1.
+3.  O Zabbix lê os dados do arquivo atualmente aberto e define a nova localização.
+4.  Os novos dados são processados. Se este era o arquivo rotacionado, o arquivo é fechado e volta para o passo 2.
+5.  Se não houver novos dados, o Zabbix aguarda 1 segundo e volta para o passo 2.</target>
+      </trans-unit>
+      <trans-unit id="608a14bd" xml:space="preserve">
+        <source>##### File system
+
+Because of the trap file implementation, Zabbix needs the file system to
+support inodes to differentiate files (the information is acquired by a
+stat() call).</source>
+        <target>##### Sistema de arquivos
+
+Devido à implementação do arquivo trap, o Zabbix precisa que o sistema de arquivos
+suporte inodes para diferenciar arquivos (a informação é adquirida por uma
+chamada stat()).</target>
+      </trans-unit>
+      <trans-unit id="ee69482d" xml:space="preserve">
+        <source>#### Setup examples using different SNMP protocol versions
+
+This example uses snmptrapd and a Bash receiver script to pass traps to Zabbix server.
+
+Setup:
+
+1.  Configure Zabbix to start SNMP trapper and
+    set the trap file. Add to `zabbix_server.conf`:
+
+```ini
+StartSNMPTrapper=1
+SNMPTrapperFile=/var/lib/zabbix/snmptraps/snmptraps.log
+```
+
+2.  Download the Bash script to `/usr/sbin/zabbix_trap_handler.sh`:
+
+```bash
+curl -o /usr/sbin/zabbix_trap_handler.sh https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/usr/sbin/zabbix_trap_handler.sh
+```
+
+If necessary, adjust the ZABBIX_TRAPS_FILE variable in the script. To use the default value,
+create the parent directory first:
+
+```bash
+mkdir -p /var/lib/zabbix/snmptraps
+```
+
+3. Add the following to `snmtrapd.conf` (refer to working [example](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/etc/snmp/snmptrapd.conf))
+
+```ini
+traphandle default /bin/bash /usr/sbin/zabbix_trap_handler.sh
+```
+
+:::notetip
+snmptrapd might need to be restarted to pick up changes to its configuration.
+:::
+
+4.  [Create](/manual/config/items/item) an SNMP item TEST (keep in mind the initial [configuration requirements](/manual/config/items/itemtypes/snmptrap#configuring-snmp-traps)):
+
+    Type: SNMP trap&lt;br&gt;
+    Type of information: Log&lt;br&gt;
+    Host interface: SNMP 127.0.0.1&lt;br&gt;
+    Key: `snmptrap["linkUp"]`&lt;br&gt;
+    Log time format: yyyyMMdd.hhmmss
+
+Note that the ISO 8601 date and time format is used.
+
+5.  Next we will configure `snmptrapd` for our chosen SNMP protocol version and
+    send test traps using the `snmptrap` utility.
+
+##### SNMPv1, SNMPv2
+
+SNMPv1 and SNMPv2 protocols rely on "community string" authentication. In the example below
+we will use "secret" as community string. It must be set to the same value on SNMP trap senders.
+
+Please note that while still widely used in production environments, SNMPv2 doesn't offer
+any encryption and real sender authentication. The data is sent as plain text and therefore 
+these protocol versions should only be used in secure environments such as private network 
+and should never be used over any public or third-party network.
+
+SNMP version 1 isn't really used these days since it doesn't support 64-bit counters and
+is considered a legacy protocol.
+
+To enable accepting SNMPv1 or SNMPv2 traps you should add the following line to `snmptrapd.conf`.
+Replace "secret" with the SNMP community string configured on SNMP trap senders:
+
+```ini
+authCommunity log,execute,net secret
+```
+
+Next we can send a test trap using `snmptrap`. We will use the common "link up" OID in this example:
+
+```bash
+snmptrap -v 2c -c secret localhost '' linkUp.0
+```
+
+##### SNMPv3
+
+SNMPv3 addresses SNMPv1/v2 security issues and provides authentication and encryption.
+You can use the MD5 or multiple SHA authentication methods and DES/multiple AES as cipher.
+
+To enable accepting SNMPv3 add the following lines to `snmptrapd.conf`:
+
+```ini
+createUser -e 0x8000000001020304 traptest SHA mypassword AES
+authuser log,execute traptest
+```
+
+:::noteimportant
+Please note the "execute" keyword that allows to execute scripts for this user security model.
+:::
+
+```bash
+snmptrap -v 3 -n "" -a SHA -A mypassword -x AES -X mypassword -l authPriv -u traptest -e 0x8000000001020304 localhost 0 linkUp.0
+```
+
+::: notewarning
+If you wish to use strong encryption methods such as AES192 or AES256, please use
+net-snmp starting with version 5.8. You might have to recompile it with `configure`
+option: `--enable-blumenthal-aes`.
+Older versions of net-snmp do not support AES192/AES256.
+See also: [Strong Authentication or Encryption](http://www.net-snmp.org/wiki/index.php/Strong_Authentication_or_Encryption).
+:::
+
+##### Verification 
+
+In both examples you will see similar lines in your `/var/lib/zabbix/snmptraps/snmptraps.log`:
+
+```bash
+2024-01-30T10:04:23+0200 ZBXTRAP 127.0.0.1
+UDP: [127.0.0.1]:56585-&gt;[127.0.0.1]:162
+DISMAN-EVENT-MIB::sysUpTimeInstance = 2538834
+SNMPv2-MIB::snmpTrapOID.0 = IF-MIB::linkUp.0
+
+```
+
+The item value in Zabbix will be:
+
+```bash
+2024-01-30 10:04:23 2024-01-30 10:04:21	
+
+2024-01-30T10:04:21+0200 UDP: [127.0.0.1]:56585-&gt;[127.0.0.1]:162
+DISMAN-EVENT-MIB::sysUpTimeInstance = 2538834
+SNMPv2-MIB::snmpTrapOID.0 = IF-MIB::linkUp.0
+```
+
+Example with Perl:
+
+```perl
+2024-01-30T11:42:54+0200 ZBXTRAP 127.0.0.1
+PDU INFO:
+  receivedfrom                   UDP: [127.0.0.1]:58649-&gt;[127.0.0.1]:162
+  notificationtype               TRAP
+  version                        1
+  community                      public
+  errorstatus                    0
+  transactionid                  1
+  requestid                      2101882550
+  messageid                      0
+  errorindex                     0
+VARBINDS:
+  DISMAN-EVENT-MIB::sysUpTimeInstance type=67 value=Timeticks: (457671) 1:16:16.71
+  SNMPv2-MIB::snmpTrapOID.0      type=6  value=OID: IF-MIB::linkUp.0
+```</source>
+        <target>#### Exemplos de configuração usando diferentes versões do protocolo SNMP
+
+Este exemplo usa o snmptrapd e um script Bash receptor para passar traps para o Zabbix server.
+
+Configuração:
+
+1.  Configure o Zabbix para iniciar o SNMP trapper e
+    defina o arquivo de trap. Adicione ao `zabbix_server.conf`:
+
+```ini
+StartSNMPTrapper=1
+SNMPTrapperFile=/var/lib/zabbix/snmptraps/snmptraps.log
+```
+
+2.  Baixe o script Bash para `/usr/sbin/zabbix_trap_handler.sh`:
+
+```bash
+curl -o /usr/sbin/zabbix_trap_handler.sh https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/usr/sbin/zabbix_trap_handler.sh
+```
+
+Se necessário, ajuste a variável ZABBIX_TRAPS_FILE no script. Para usar o valor padrão,
+crie primeiro o diretório pai:
+
+```bash
+mkdir -p /var/lib/zabbix/snmptraps
+```
+
+3. Adicione o seguinte ao `snmtrapd.conf` (consulte o [exemplo](https://raw.githubusercontent.com/zabbix/zabbix-docker/7.0/Dockerfiles/snmptraps/alpine/conf/etc/snmp/snmptrapd.conf) funcional)
+
+```ini
+traphandle default /bin/bash /usr/sbin/zabbix_trap_handler.sh
+```
+
+:::notetip
+Pode ser necessário reiniciar o snmptrapd para que ele reconheça as alterações em sua configuração.
+:::
+
+4.  [Crie](/manual/config/items/item) um item SNMP TEST (lembre-se dos [requisitos de configuração](/manual/config/items/itemtypes/snmptrap#configuring-snmp-traps) iniciais):
+
+    Tipo: SNMP trap&lt;br&gt;
+    Tipo de informação: Log&lt;br&gt;
+    Interface do host: SNMP 127.0.0.1&lt;br&gt;
+    Chave: `snmptrap["linkUp"]`&lt;br&gt;
+    Formato de hora do log: yyyyMMdd.hhmmss
+
+Observe que o formato de data e hora ISO 8601 é usado.
+
+5.  Em seguida, vamos configurar o `snmptrapd` para a versão do protocolo SNMP escolhida e
+    enviar traps de teste usando o utilitário `snmptrap`.
+
+##### SNMPv1, SNMPv2
+
+Os protocolos SNMPv1 e SNMPv2 dependem da autenticação por "community string". No exemplo abaixo,
+usaremos "secret" como community string. Ela deve ser definida com o mesmo valor nos emissores de SNMP trap.
+
+Observe que, embora ainda seja amplamente utilizado em ambientes de produção, o SNMPv2 não oferece
+nenhuma criptografia e autenticação real do remetente. Os dados são enviados como texto simples e, portanto,
+essas versões do protocolo só devem ser usadas em ambientes seguros, como redes privadas,
+e nunca devem ser usadas em qualquer rede pública ou de terceiros.
+
+A versão 1 do SNMP não é realmente usada atualmente, pois não suporta contadores de 64 bits e
+é considerada um protocolo legado.
+
+Para habilitar a aceitação de traps SNMPv1 ou SNMPv2, adicione a seguinte linha ao `snmptrapd.conf`.
+Substitua "secret" pela community string SNMP configurada nos emissores de SNMP trap:
+
+```ini
+authCommunity log,execute,net secret
+```
+
+Em seguida, podemos enviar um trap de teste usando o `snmptrap`. Usaremos o OID comum "link up" neste exemplo:
+
+```bash
+snmptrap -v 2c -c secret localhost '' linkUp.0
+```
+
+##### SNMPv3
+
+O SNMPv3 resolve os problemas de segurança do SNMPv1/v2 e fornece autenticação e criptografia.
+Você pode usar os métodos de autenticação MD5 ou múltiplos SHA e DES/múltiplos AES como cifra.
+
+Para habilitar a aceitação de SNMPv3, adicione as seguintes linhas ao `snmptrapd.conf`:
+
+```ini
+createUser -e 0x8000000001020304 traptest SHA mypassword AES
+authuser log,execute traptest
+```
+
+:::noteimportant
+Observe a palavra-chave "execute" que permite executar scripts para este modelo de segurança de usuário.
+:::
+
+```bash
+snmptrap -v 3 -n "" -a SHA -A mypassword -x AES -X mypassword -l authPriv -u traptest -e 0x8000000001020304 localhost 0 linkUp.0
+```
+
+::: notewarning
+Se você deseja usar métodos de criptografia fortes, como AES192 ou AES256, use
+o net-snmp a partir da versão 5.8. Pode ser necessário recompilá-lo com a opção
+`configure`: `--enable-blumenthal-aes`.
+Versões mais antigas do net-snmp não suportam AES192/AES256.
+Veja também: [Strong Authentication or Encryption](http://www.net-snmp.org/wiki/index.php/Strong_Authentication_or_Encryption).
+:::
+
+##### Verificação
+
+Em ambos os exemplos, você verá linhas semelhantes em seu `/var/lib/zabbix/snmptraps/snmptraps.log`:
+
+```bash
+2024-01-30T10:04:23+0200 ZBXTRAP 127.0.0.1
+UDP: [127.0.0.1]:56585-&gt;[127.0.0.1]:162
+DISMAN-EVENT-MIB::sysUpTimeInstance = 2538834
+SNMPv2-MIB::snmpTrapOID.0 = IF-MIB::linkUp.0
+
+```
+
+O valor do item no Zabbix será:
+
+```bash
+2024-01-30 10:04:23 2024-01-30 10:04:21	
+
+2024-01-30T10:04:21+0200 UDP: [127.0.0.1]:56585-&gt;[127.0.0.1]:162
+DISMAN-EVENT-MIB::sysUpTimeInstance = 2538834
+SNMPv2-MIB::snmpTrapOID.0 = IF-MIB::linkUp.0
+```
+
+Exemplo com Perl:
+
+```perl
+2024-01-30T11:42:54+0200 ZBXTRAP 127.0.0.1
+PDU INFO:
+  receivedfrom                   UDP: [127.0.0.1]:58649-&gt;[127.0.0.1]:162
+  notificationtype               TRAP
+  version                        1
+  community                      public
+  errorstatus                    0
+  transactionid                  1
+  requestid                      2101882550
+  messageid                      0
+  errorindex                     0
+VARBINDS:
+  DISMAN-EVENT-MIB::sysUpTimeInstance type=67 value=Timeticks: (457671) 1:16:16.71
+  SNMPv2-MIB::snmpTrapOID.0      type=6  value=OID: IF-MIB::linkUp.0
+```</target>
+      </trans-unit>
+      <trans-unit id="75026475" xml:space="preserve">
+        <source>#### See also
+
+-   [Zabbix blog article on SNMP
+    traps](https://blog.zabbix.com/snmp-traps-in-zabbix)
+-   [Configuring snmptrapd (official net-snmp documentation)](https://net-snmp.sourceforge.io/wiki/index.php/TUT:Configuring_snmptrapd)
+-   [Configuring snmptrapd to receive SNMPv3 notifications (official net-snmp documentation)](https://net-snmp.sourceforge.io/wiki/index.php/TUT:Configuring_snmptrapd_to_receive_SNMPv3_notifications)</source>
+        <target>#### Veja também
+
+-   [Artigo do blog Zabbix sobre traps SNMP](https://blog.zabbix.com/snmp-traps-in-zabbix)
+-   [Configurando snmptrapd (documentação oficial do net-snmp)](https://net-snmp.sourceforge.io/wiki/index.php/TUT:Configuring_snmptrapd)
+-   [Configurando snmptrapd para receber notificações SNMPv3 (documentação oficial do net-snmp)](https://net-snmp.sourceforge.io/wiki/index.php/TUT:Configuring_snmptrapd_to_receive_SNMPv3_notifications)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

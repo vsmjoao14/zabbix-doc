@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/time_period_selector.md">
+    <body>
+      <trans-unit id="b282f075" xml:space="preserve">
+        <source># 13 Time period selector</source>
+        <target># 13 Seletor de período de tempo</target>
+      </trans-unit>
+      <trans-unit id="880861c5" xml:space="preserve">
+        <source>#### Overview
+
+The *Time period* selector allows to select often required periods with one mouse click.
+It can be expanded or collapsed by clicking the *Time period* tab in the top right corner.
+
+![](../../../assets/en/manual/web_interface/time_period_selector.png){width="600"}
+
+Options such as *Today*, *This week*, etc., display the whole period, including the hours/days in the future.
+Options such as *Today so far*, *This week so far*, etc., display only the hours passed.
+
+Once a period is selected, it can be moved back and forth in time by clicking the
+![](../../../assets/en/manual/config/visualization/arrow_left.png) ![](../../../assets/en/manual/config/visualization/arrow_right.png) arrow buttons.
+The *Zoom out* button allows to zoom out the period by 50% in each direction.
+
+::: noteclassic
+For [graphs](/manual/config/visualization/graphs) (except those with the *Custom* [time period](/manual/web_interface/frontend_sections/dashboards/widgets/graph/#time-period)), selecting the displayed time period is also possible by highlighting an area in the graph with the left mouse button.
+Once you release the left mouse button, the graph will zoom into the highlighted area.
+Zooming out is also possible by double-clicking in the graph.
+:::
+
+The *From/To* fields display the selected period in either absolute time syntax (in format `Y-m-d H:i:s`) or relative time syntax.
+A relative time period can contain one or several mathematical operations (- or +), for example, `now-1d` or `now-1d-2h+5m`.
+
+The following relative time abbreviations are supported:
+
+-   `now`
+-   `s` (seconds)
+-   `m` (minutes)
+-   `h` (hours)
+-   `d` (days)
+-   `w` (weeks)
+-   `M` (months)
+-   `y` (years)
+
+Precision is supported in the *Time period* selector (for example, `/M` in `now-1d/M`). Details of precision:
+
+|Precision|From|To|
+|--|----|----|
+|`m`|Y-m-d H:m:00|Y-m-d H:m:59|
+|`h`|Y-m-d H:00:00|Y-m-d H:59:59|
+|`d`|Y-m-d 00:00:00|Y-m-d 23:59:59|
+|`w`|Monday of the week 00:00:00|Sunday of the week 23:59:59|
+|`M`|First day of the month 00:00:00|Last day of the month 23:59:59|
+|`y`|1st of January of the year 00:00:00|31st of December of the year 23:59:59|
+
+It is also possible to select a time period using the *Date picker*.
+To open it, click the calendar icon next to the *From/To* fields.
+
+![](../../../assets/en/manual/config/date_picker.png)
+
+::: noteclassic
+Within the date picker, you can navigate between year/month/date using `Tab`, `Shift+Tab`, and keyboard arrow buttons.
+Pressing `Enter` confirms the selection.
+:::</source>
+        <target>#### Visão geral
+
+O seletor de *Período de tempo* permite selecionar períodos frequentemente necessários com um clique do mouse.
+Ele pode ser expandido ou recolhido clicando na guia *Período de tempo* no canto superior direito.
+
+![](../../../assets/en/manual/web_interface/time_period_selector.png){width="600"}
+
+Opções como *Hoje*, *Esta semana*, etc., exibem todo o período, incluindo as horas/dias no futuro.
+Opções como *Hoje até agora*, *Esta semana até agora*, etc., exibem apenas as horas já passadas.
+
+Uma vez selecionado um período, ele pode ser movido para frente e para trás no tempo clicando nos botões de seta
+![](../../../assets/en/manual/config/visualization/arrow_left.png) ![](../../../assets/en/manual/config/visualization/arrow_right.png).
+O botão *Reduzir zoom* permite reduzir o zoom do período em 50% em cada direção.
+
+::: noteclassic
+Para [gráficos](/manual/config/visualization/graphs) (exceto aqueles com o [período de tempo](/manual/web_interface/frontend_sections/dashboards/widgets/graph/#time-period) *Personalizado*), selecionar o período de tempo exibido também é possível destacando uma área no gráfico com o botão esquerdo do mouse.
+Assim que você soltar o botão esquerdo do mouse, o gráfico dará zoom na área destacada.
+Reduzir o zoom também é possível clicando duas vezes no gráfico.
+:::
+
+Os campos *De/Até* exibem o período selecionado em sintaxe de tempo absoluto (no formato `Y-m-d H:i:s`) ou sintaxe de tempo relativo.
+Um período de tempo relativo pode conter uma ou várias operações matemáticas (- ou +), por exemplo, `now-1d` ou `now-1d-2h+5m`.
+
+As seguintes abreviações de tempo relativo são suportadas:
+
+-   `now`
+-   `s` (segundos)
+-   `m` (minutos)
+-   `h` (horas)
+-   `d` (dias)
+-   `w` (semanas)
+-   `M` (meses)
+-   `y` (anos)
+
+A precisão é suportada no seletor de *Período de tempo* (por exemplo, `/M` em `now-1d/M`). Detalhes da precisão:
+
+|Precisão|De|Até|
+|--|----|----|
+|`m`|Y-m-d H:m:00|Y-m-d H:m:59|
+|`h`|Y-m-d H:00:00|Y-m-d H:59:59|
+|`d`|Y-m-d 00:00:00|Y-m-d 23:59:59|
+|`w`|Segunda-feira da semana 00:00:00|Domingo da semana 23:59:59|
+|`M`|Primeiro dia do mês 00:00:00|Último dia do mês 23:59:59|
+|`y`|1º de janeiro do ano 00:00:00|31 de dezembro do ano 23:59:59|
+
+Também é possível selecionar um período de tempo usando o *Seletor de datas*.
+Para abri-lo, clique no ícone de calendário ao lado dos campos *De/Até*.
+
+![](../../../assets/en/manual/config/date_picker.png)
+
+::: noteclassic
+Dentro do seletor de datas, você pode navegar entre ano/mês/data usando `Tab`, `Shift+Tab` e as setas do teclado.
+Pressionar `Enter` confirma a seleção.
+:::</target>
+      </trans-unit>
+      <trans-unit id="f6a303da" xml:space="preserve">
+        <source>#### Examples
+
+|From|To|Selected period|
+|--|--|------|
+|`now/d`|`now/d`|00:00 - 23:59 today|
+|`now/d`|`now/d+1d`|00:00 today - 23:59 tomorrow|
+|`now/w`|`now/w`|Monday 00:00:00 - Sunday 23:59:59 this week|
+|`now-1y/w`|`now-1y/w`|The week of Monday 00:00:00 - Sunday 23:59:59 one year ago|
+
+::: noteimportant
+Using "now/M+1M" for the *To* parameter may add 31 days, which can result in the date shifting by 1-3 days depending on the number of days in the month. For example, if used in January, the result may be 02 March instead of the expected 28 February. To avoid this issue, use "now/M-3d+1M/M", which adjusts for month length accurately. Similarly, if configuring *From* to go backward, use "now/M+3d-1M/M".
+:::</source>
+        <target>#### Exemplos
+
+|De|Para|Período selecionado|
+|--|--|------|
+|`now/d`|`now/d`|00:00 - 23:59 hoje|
+|`now/d`|`now/d+1d`|00:00 hoje - 23:59 amanhã|
+|`now/w`|`now/w`|Segunda-feira 00:00:00 - Domingo 23:59:59 desta semana|
+|`now-1y/w`|`now-1y/w`|A semana de Segunda-feira 00:00:00 - Domingo 23:59:59 há um ano|
+
+::: noteimportant
+Usar "now/M+1M" para o parâmetro *Para* pode adicionar 31 dias, o que pode resultar no deslocamento da data em 1-3 dias, dependendo do número de dias no mês. Por exemplo, se usado em janeiro, o resultado pode ser 02 de março em vez de 28 de fevereiro, como esperado. Para evitar esse problema, use "now/M-3d+1M/M", que ajusta corretamente para o comprimento do mês. Da mesma forma, se configurar *De* para retroceder, use "now/M+3d-1M/M".
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

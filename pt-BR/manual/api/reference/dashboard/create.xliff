@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/create.md">
+    <body>
+      <trans-unit id="c179cb27" xml:space="preserve">
+        <source># dashboard.create</source>
+        <target># dashboard.create (criar dashboard)</target>
+      </trans-unit>
+      <trans-unit id="00970602" xml:space="preserve">
+        <source>### Description
+
+`object dashboard.create(object/array dashboards)`
+
+This method allows to create new dashboards.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object dashboard.create(object/array dashboards)`
+
+Este método permite criar novos painéis.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para obter mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="df2301b4" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Dashboards to create.
+
+Additionally to the [standard dashboard properties](object#dashboard),
+the method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|pages|array|[Dashboard pages](object#dashboard-page) to be created for the dashboard. Dashboard pages will be ordered in the same order as specified.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|users|array|[Dashboard user](object#dashboard-user) shares to be created on the dashboard.|
+|userGroups|array|[Dashboard user group](object#dashboard-user-group) shares to be created on the dashboard.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Dashboards a serem criados.
+
+Além das [propriedades padrão do dashboard](object#dashboard),
+o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|pages|array|[Páginas do dashboard](object#dashboard-page) a serem criadas para o dashboard. As páginas do dashboard serão ordenadas na mesma ordem especificada.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|users|array|[Compartilhamentos de usuários do dashboard](object#dashboard-user) a serem criados no dashboard.|
+|userGroups|array|[Compartilhamentos de grupos de usuários do dashboard](object#dashboard-user-group) a serem criados no dashboard.|</target>
+      </trans-unit>
+      <trans-unit id="f460a18e" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created
+dashboards under the `dashboardids` property. The order of the returned
+IDs matches the order of the passed dashboards.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do criado
+painéis sob a propriedade `dashboardids`. A ordem do retorno
+Os IDs correspondem à ordem dos painéis passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b33dc2ee" xml:space="preserve">
+        <source>#### Creating a dashboard
+
+Create a dashboard named "My dashboard" with one Problems widget with
+tags and using two types of sharing (user group and user) on a single
+dashboard page.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "problems",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 1,
+                                "name": "tags.0.tag",
+                                "value": "service"
+                            },
+                            {
+                                "type": 0,
+                                "name": "tags.0.operator",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "tags.0.value",
+                                "value": "zabbix_server"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": "7",
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": "4",
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando um dashboard
+
+Crie um dashboard chamado "My dashboard" com um widget de Problemas com
+tags e usando dois tipos de compartilhamento (grupo de usuários e usuário) em uma única
+página do dashboard.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "problems",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 1,
+                                "name": "tags.0.tag",
+                                "value": "service"
+                            },
+                            {
+                                "type": 0,
+                                "name": "tags.0.operator",
+                                "value": 1
+                            },
+                            {
+                                "type": 1,
+                                "name": "tags.0.value",
+                                "value": "zabbix_server"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": "7",
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": "4",
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="299ae089" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard page](object#dashboard-page)
+-   [Dashboard widget](object#dashboard-widget)
+-   [Dashboard widget field](object#dashboard-widget-field)
+-   [Dashboard user](object#dashboard-user)
+-   [Dashboard user group](object#dashboard-user-group)</source>
+        <target>### Veja também
+
+-   [Página do dashboard](object#dashboard-page)
+-   [Widget do dashboard](object#dashboard-widget)
+-   [Campo do widget do dashboard](object#dashboard-widget-field)
+-   [Usuário do dashboard](object#dashboard-user)
+-   [Grupo de usuários do dashboard](object#dashboard-user-group)</target>
+      </trans-unit>
+      <trans-unit id="7d488f32" xml:space="preserve">
+        <source>### Source
+
+CDashboard::create() in
+*ui/include/classes/api/services/CDashboard.php*.</source>
+        <target>### Fonte
+
+CDashboard::create() em
+*ui/include/classes/api/services/CDashboard.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

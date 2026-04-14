@@ -1,0 +1,2208 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md">
+    <body>
+      <trans-unit id="871f8735" xml:space="preserve">
+        <source># 1 Zabbix agent 2</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3728d5da" xml:space="preserve">
+        <source>
+Zabbix agent 2 supports all item keys supported for Zabbix agent on [Unix](/manual/config/items/itemtypes/zabbix_agent) and [Windows](/manual/config/items/itemtypes/zabbix_agent/win_keys).
+This page provides details on the additional item keys, which you can use with Zabbix agent 2 only, grouped by the plugin they belong to.
+
+The item keys are listed without parameters and additional information.
+Click on the item key to see the full details.
+
+|Item key|Description|Plugin|
+|--|-------|-|
+|[ceph.df.details](#ceph.df.details)|The cluster's data usage and distribution among pools.|Ceph|
+|[ceph.osd.stats](#ceph.osd.stats)|Aggregated and per OSD statistics.|^|
+|[ceph.osd.discovery](#ceph.osd.discovery)|The list of discovered OSDs.|^|
+|[ceph.osd.dump](#ceph.osd.dump)|The usage thresholds and statuses of OSDs.|^|
+|[ceph.ping](#ceph.ping)|Tests whether a connection to Ceph can be established.|^|
+|[ceph.pool.discovery](#ceph.pool.discovery)|The list of discovered pools.|^|
+|[ceph.status](#ceph.status)|The overall cluster's status.|^|
+|[docker.container_info](#docker.container.info)|Low-level information about a container.|Docker|
+|[docker.container_stats](#docker.container.stats)|The container resource usage statistics.|^|
+|[docker.containers](#docker.containers)|Returns the list of containers.|^|
+|[docker.containers.discovery](#docker.containers.discovery)|Returns the list of containers. Used for low-level discovery.|^|
+|[docker.data.usage](#docker.data.usage)|Information about the current data usage.|^|
+|[docker.images](#docker.images)|Returns the list of images.|^|
+|[docker.images.discovery](#docker.images.discovery)|Returns the list of images. Used for low-level discovery.|^|
+|[docker.info](#docker.info)|The system information.|^|
+|[docker.ping](#docker.ping)|Test if the Docker daemon is alive or not.|^|
+|[ember.get](#ember.get)|Returns the result of the required device.|Ember+|
+|[memcached.ping](#memcached.ping)|Test if a connection is alive or not.|Memcached|
+|[memcached.stats](#memcached.stats)|Gets the output of the STATS command.|^|
+|[mongodb.collection.stats](#mongodb.collection.stats)|Returns a variety of storage statistics for a given collection.|MongoDB|
+|[mongodb.collections.discovery](#mongodb.collections.discovery)|Returns a list of discovered collections.|^|
+|[mongodb.collections.usage](#mongodb.collections.usage)|Returns the usage statistics for collections.|^|
+|[mongodb.connpool.stats](#mongodb.connpool.stats)|Returns information regarding the open outgoing connections from the current database instance to other members of the sharded cluster or replica set.|^|
+|[mongodb.db.stats](#mongodb.db.stats)|Returns the statistics reflecting a given database system state.|^|
+|[mongodb.db.discovery](#mongodb.db.discovery)|Returns a list of discovered databases.|^|
+|[mongodb.jumbo_chunks.count](#mongodb.jumbo.chunks.count)|Returns the count of jumbo chunks.|^|
+|[mongodb.oplog.stats](#mongodb.oplog.stats)|Returns the status of the replica set, using data polled from the oplog.|^|
+|[mongodb.ping](#mongodb.ping)|Test if a connection is alive or not.|^|
+|[mongodb.rs.config](#mongodb.rs.config)|Returns the current configuration of the replica set.|^|
+|[mongodb.rs.status](#mongodb.rs.status)|Returns the replica set status from the point of view of the member where the method is run.|^|
+|[mongodb.server.status](#mongodb.server.status)|Returns the database state.|^|
+|[mongodb.sh.discovery](#mongodb.sh.discovery)|Returns the list of discovered shards present in the cluster.|^|
+|[mongodb.version](#mongodb.version)|Returns the database server version.|^|
+|[mqtt.get](#mqtt.get)|Subscribes to a specific topic or topics (with wildcards) of the provided broker and waits for publications.|MQTT|
+|[mssql.availability.group.get](#mssql-availability-groups)|Returns availability groups.|MSSQL|
+|[mssql.custom.query](#mssql-custom-query)|Returns the result of a custom query.|^|
+|[mssql.db.get](#mssql-db)|Returns all available MSSQL databases.|^|
+|[mssql.job.status.get](#mssql-job-status)|Returns the status of jobs.|^|
+|[mssql.last.backup.get](#mssql-last-backup)|Returns the last backup time for all databases.|^|
+|[mssql.local.db.get](#mssql-local-db)|Returns databases that are participating in an Always On availability group and replica (primary or secondary) and are located on the server that the connection was established to.|^|
+|[mssql.mirroring.get](#mssql-mirroring)|Returns mirroring info.|^|
+|[mssql.nonlocal.db.get](#mssql-nonlocal-db)|Returns databases that are participating in an Always On availability group and replica (primary or secondary) located on other servers (the database is not local to the SQL Server instance that the connection was established to).|^|
+|[mssql.perfcounter.get](#mssql-perfcounter)|Returns the performance counters.|^|
+|[mssql.ping](#mssql-ping)|Test if a connection is alive or not.|^|
+|[mssql.quorum.get](#mssql-quorum)|Returns the quorum info.|^|
+|[mssql.quorum.member.get](#mssql-quorum-member)|Returns the quorum members.|^|
+|[mssql.replica.get](#mssql-replica)|Returns the replicas.|^|
+|[mssql.version](#mssql-version)|Returns the MSSQL version.|^|
+|[mysql.custom.query](#mysql.custom.query)|Returns the result of a custom query.|MySQL|
+|[mysql.db.discovery](#mysql.db.discovery)|Returns the list of MySQL databases.|^|
+|[mysql.db.size](#mysql.db.size)|The database size in bytes.|^|
+|[mysql.get_status_variables](#mysql.get.status.variables)|Values of the global status variables.|^|
+|[mysql.ping](#mysql.ping)|Test if a connection is alive or not.|^|
+|[mysql.replication.discovery](#mysql.replication.discovery)|Returns the list of MySQL replications.|^|
+|[mysql.replication.get_slave_status](#mysql.replication.get.slave.status)|The replication status.|^|
+|[mysql.version](#mysql.version)|The MySQL version.|^|
+|[net.dns.get](#net.dns.get)|Performs a DNS query and returns detailed DNS record information.|Network|
+|[oracle.diskgroups.stats](#oracle.diskgroups.stats)|Returns the Automatic Storage Management (ASM) disk groups statistics.|Oracle|
+|[oracle.diskgroups.discovery](#oracle.diskgroups.discovery)|Returns the list of ASM disk groups.|^|
+|[oracle.archive.info](#oracle.archive.info)|The archive logs statistics.|^|
+|[oracle.cdb.info](#oracle.cdb.info)|The Container Databases (CDBs) information.|^|
+|[oracle.custom.query](#oracle.custom.query)|The result of a custom query.|^|
+|[oracle.datafiles.stats](#oracle.datafiles.stats)|Returns the data files statistics.|^|
+|[oracle.db.discovery](#oracle.db.discovery)|Returns the list of databases.|^|
+|[oracle.fra.stats](#oracle.fra.stats)|Returns the Fast Recovery Area (FRA) statistics.|^|
+|[oracle.instance.info](#oracle.instance.info)|The instance statistics.|^|
+|[oracle.pdb.info](#oracle.pdb.info)|The Pluggable Databases (PDBs) information.|^|
+|[oracle.pdb.discovery](#oracle.pdb.discovery)|Returns the list of PDBs.|^|
+|[oracle.pga.stats](#oracle.pga.stats)|Returns the Program Global Area (PGA) statistics.|^|
+|[oracle.ping](#oracle.ping)|Test whether a connection to Oracle can be established.|^|
+|[oracle.proc.stats](#oracle.proc.stats)|Returns the processes statistics.|^|
+|[oracle.redolog.info](#oracle.redolog.info)|The log file information from the control file.|^|
+|[oracle.sga.stats](#oracle.sga.stats)|Returns the System Global Area (SGA) statistics.|^|
+|[oracle.sessions.stats](#oracle.sessions.stats)|Returns the sessions statistics.|^|
+|[oracle.sys.metrics](#oracle.sys.metrics)|Returns a set of system metric values.|^|
+|[oracle.sys.params](#oracle.sys.params)|Returns a set of system parameter values.|^|
+|[oracle.ts.stats](#oracle.ts.stats)|Returns the tablespaces statistics.|^|
+|[oracle.ts.discovery](#oracle.ts.discovery)|Returns a list of tablespaces.|^|
+|[oracle.user.info](#oracle.user.info)|Returns Oracle user information.|^|
+|[oracle.version](#oracle.version)|Returns the database server version.|^|
+|[pgsql.autovacuum.count](#pgsql.autovacuum.count)|The number of autovacuum workers.|PostgreSQL|
+|[pgsql.archive](#pgsql.archive)|The information about archived files.|^|
+|[pgsql.bgwriter](#pgsql.bgwriter)|The combined number of checkpoints for the database cluster, broken down by checkpoint type.|^|
+|[pgsql.cache.hit](#pgsql.cache.hit)|The PostgreSQL buffer cache hit rate.|^|
+|[pgsql.connections](#pgsql.connections)|Returns connections by type.|^|
+|[pgsql.custom.query](#pgsql.custom.query)|Returns the result of a custom query.|^|
+|[pgsql.db.age](#pgsql.db.age)|The age of the oldest FrozenXID of the database.|^|
+|[pgsql.db.bloating_tables](#pgsql.db.bloating.tables)|The number of bloating tables per database.|^|
+|[pgsql.db.discovery](#pgsql.db.discovery)|The list of PostgreSQL databases.|^|
+|[pgsql.db.size](#pgsql.db.size)|The database size in bytes.|^|
+|[pgsql.dbstat](#pgsql.dbstat)|Collects the statistics per database.|^|
+|[pgsql.dbstat.sum](#pgsql.dbstat.sum)|The summarized data for all databases in a cluster.|^|
+|[pgsql.locks](#pgsql.locks)|The information about granted locks per database.|^|
+|[pgsql.oldest.xid](#pgsql.oldest.xid)|The age of the oldest XID.|^|
+|[pgsql.ping](#pgsql.ping)|Test if a connection is alive or not.|^|
+|[pgsql.queries](#pgsql.queries)|Query metrics by execution time.|^|
+|[pgsql.replication.count](#pgsql.replication.count)|The number of standby servers.|^|
+|[pgsql.replication.process](#pgsql.replication.process)|The flush lag, write lag and replay lag per each sender process.|^|
+|[pgsql.replication.process.discovery](#pgsql.replication.process.discovery)|The replication process name discovery.|^|
+|[pgsql.replication.recovery_role](#pgsql.replication.recovery.role)|The recovery status.|^|
+|[pgsql.replication.status](#pgsql.replication.status)|The status of replication.|^|
+|[pgsql.replication_lag.b](#pgsql.replication.lag.b)|The replication lag in bytes.|^|
+|[pgsql.replication_lag.sec](#pgsql.replication.lag.sec)|The replication lag in seconds.|^|
+|[pgsql.uptime](#pgsql.uptime)|The PostgreSQL uptime in milliseconds.|^|
+|[pgsql.version](#pgsql.version)|Returns PostgreSQL version.|^|
+|[pgsql.wal.stat](#pgsql.wal.stat)|The WAL statistics.|^|
+|[redis.config](#redis.config)|Gets the configuration parameters of a Redis instance that match the pattern.|Redis|
+|[redis.info](#redis.info)|Gets the output of the INFO command.|^|
+|[redis.ping](#redis.ping)|Test if a connection is alive or not.|^|
+|[redis.slowlog.count](#redis.slowlog.count)|The number of slow log entries since Redis was started.|^|
+|[smart.attribute.discovery](#smart.attribute.discovery)|Returns a list of S.M.A.R.T. device attributes.|S.M.A.R.T.|
+|[smart.disk.discovery](#smart.disk.discovery)|Returns a list of S.M.A.R.T. devices.|^|
+|[smart.disk.get](#smart.disk.get)|Returns all available properties of S.M.A.R.T. devices.|^|
+|[systemd.unit.get](#systemd.unit.get)|Returns all properties of a systemd unit.|Systemd|
+|[systemd.unit.info](#systemd.unit.info)|Systemd unit information.|^|
+|[systemd.unit.discovery](#systemd.unit.discovery)|The list of systemd units and their details.|^|
+|[web.certificate.get](#web.certificate.get)|Validates the certificates and returns certificate details.|Web certificates|
+
+See also:
+
+-   [Built-in plugins](/manual/extensions/plugins#built-in-plugins)
+-   [Loadable plugins](/manual/extensions/plugins#loadable-plugins)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3077d649" xml:space="preserve">
+        <source>### Item key details
+
+Parameters without angle brackets are mandatory.
+Parameters marked with angle brackets **&lt;** **&gt;** are optional.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e443ac84" xml:space="preserve">
+        <source>
+##### ceph.df.details[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.df.details}
+
+&lt;br&gt;
+The cluster’s data usage and distribution among pools.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8b08b33c" xml:space="preserve">
+        <source>
+##### ceph.osd.stats[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.osd.stats}
+
+&lt;br&gt;
+Aggregated and per OSD statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="07bfdcb6" xml:space="preserve">
+        <source>
+##### ceph.osd.discovery[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.osd.discovery}
+
+&lt;br&gt;
+The list of discovered OSDs.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="236454b9" xml:space="preserve">
+        <source>
+##### ceph.osd.dump[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.osd.dump}
+
+&lt;br&gt;
+The usage thresholds and statuses of OSDs.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="04750a8f" xml:space="preserve">
+        <source>
+##### ceph.ping[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.ping}
+
+&lt;br&gt;
+Tests whether a connection to Ceph can be established.&lt;br&gt;
+Return value: *0* - connection is broken (if there is any error presented including AUTH and configuration issues); *1* - connection is successful.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5930838a" xml:space="preserve">
+        <source>
+##### ceph.pool.discovery[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.pool.discovery}
+
+&lt;br&gt;
+The list of discovered pools.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d2e29bd4" xml:space="preserve">
+        <source>
+##### ceph.status[connString,&lt;user&gt;,&lt;apikey&gt;] {#ceph.status}
+
+&lt;br&gt;
+The overall cluster's status.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, apikey** - the user name and API key for connecting to Ceph.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0f9ad2d9" xml:space="preserve">
+        <source>
+##### docker.container_info[&lt;ID&gt;,&lt;info&gt;] {#docker.container.info}
+
+&lt;br&gt;
+Low-level information about a container.&lt;br&gt;
+Return value: The output of the [ContainerInspect](https://docs.docker.com/engine/api/v1.28/#operation/ContainerInspect) API call serialized as JSON.
+
+Parameters:
+
+-   **ID** - the ID or name of the container;&lt;br&gt;
+-   **info** - the amount of information returned.
+Supported values: *short* (default) or *full*.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9e9006b3" xml:space="preserve">
+        <source>
+##### docker.container_stats[&lt;ID&gt;] {#docker.container.stats}
+
+&lt;br&gt;
+The container resource usage statistics.&lt;br&gt;
+Return value: The output of the [ContainerStats](https://docs.docker.com/engine/api/v1.28/#operation/ContainerStats) API call and CPU usage percentage serialized as JSON.
+
+Parameter:
+
+-   **ID** - the ID or name of the container.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="30610c8f" xml:space="preserve">
+        <source>
+##### docker.containers {#docker.containers}
+
+&lt;br&gt;
+The list of containers.&lt;br&gt;
+Return value: The output of the [ContainerList](https://docs.docker.com/engine/api/v1.28/#operation/ContainerList) API call serialized as JSON.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="39cceff0" xml:space="preserve">
+        <source>
+##### docker.containers.discovery[&lt;options&gt;] {#docker.containers.discovery}
+
+&lt;br&gt;
+Returns the list of containers.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameter:
+
+-   **options** - specify whether all or only running containers should be discovered.
+Supported values: *true* - return all containers; *false* - return only running containers (default).
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7a99eb4b" xml:space="preserve">
+        <source>
+##### docker.data.usage {#docker.data.usage}
+
+&lt;br&gt;
+Information about the current data usage.&lt;br&gt;
+Return value: The output of the [SystemDataUsage](https://docs.docker.com/engine/api/v1.28/#operation/SystemDataUsage) API call serialized as JSON.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6c71011c" xml:space="preserve">
+        <source>
+##### docker.images {#docker.images}
+
+&lt;br&gt;
+Returns the list of images.&lt;br&gt;
+Return value: The output of the [ImageList](https://docs.docker.com/engine/api/v1.28/#operation/ImageList) API call serialized as JSON.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1c03f201" xml:space="preserve">
+        <source>
+##### docker.images.discovery {#docker.images.discovery}
+
+&lt;br&gt;
+Returns the list of images.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/).&lt;br&gt;
+Return value: *JSON object*.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d549fed5" xml:space="preserve">
+        <source>
+##### docker.info {#docker.info}
+
+&lt;br&gt;
+The system information.&lt;br&gt;
+Return value: The output of the [SystemInfo](https://docs.docker.com/engine/api/v1.28/#operation/SystemInfo) API call serialized as JSON.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e8a64d82" xml:space="preserve">
+        <source>
+##### docker.ping {#docker.ping}
+
+&lt;br&gt;
+Test if the Docker daemon is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken.
+
+The Agent 2 user ('zabbix') must be added to the 'docker' [group](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for sufficient privileges.
+Otherwise the check will fail.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="96264c65" xml:space="preserve">
+        <source>
+##### ember.get[&lt;uri&gt;,&lt;path&gt;] {#ember.get}
+
+&lt;br&gt;
+Returns the result of the required device.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - Ember+ device URI.
+Default: 127.0.0.1:9998;&lt;br&gt;
+-   **path** - OID path to device.
+Empty by default, returns root collection data.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d4eb298e" xml:space="preserve">
+        <source>
+##### memcached.ping[connString,&lt;user&gt;,&lt;password&gt;] {#memcached.ping}
+
+&lt;br&gt;
+Test if a connection is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the Memcached login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ceb374d4" xml:space="preserve">
+        <source>
+##### memcached.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;type&gt;] {#memcached.stats}
+
+&lt;br&gt;
+Gets the output of the STATS command.&lt;br&gt;
+Return value: *JSON* - the output is serialized as JSON.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the Memcached login credentials;&lt;br&gt;
+-   **type** - stat type to be returned: *items*, *sizes*, *slabs* or *settings* (empty by default, returns general statistics).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ba10c6a3" xml:space="preserve">
+        <source>
+##### mongodb.collection.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;database&gt;,collection] {#mongodb.collection.stats}
+
+&lt;br&gt;
+Returns a variety of storage statistics for a given collection.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials;&lt;br&gt;
+-   **database** - the database name (default: admin);&lt;br&gt;
+-   **collection** - the collection name.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d3f908ab" xml:space="preserve">
+        <source>
+##### mongodb.collections.discovery[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.collections.discovery}
+
+&lt;br&gt;
+Returns a list of discovered collections.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d9af9de6" xml:space="preserve">
+        <source>
+##### mongodb.collections.usage[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.collections.usage}
+
+&lt;br&gt;
+Returns the usage statistics for collections.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="20da93d0" xml:space="preserve">
+        <source>
+##### mongodb.connpool.stats[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.connpool.stats}
+
+&lt;br&gt;
+Returns information regarding the open outgoing connections from the current database instance to other members of the sharded cluster or replica set.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="52b800b7" xml:space="preserve">
+        <source>
+##### mongodb.db.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;database&gt;] {#mongodb.db.stats}
+
+&lt;br&gt;
+Returns the statistics reflecting a given database system state.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials;&lt;br&gt;
+-   **database** - the database name (default: admin).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e12a4df1" xml:space="preserve">
+        <source>
+##### mongodb.db.discovery[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.db.discovery}
+
+&lt;br&gt;
+Returns a list of discovered databases.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2d0db89c" xml:space="preserve">
+        <source>
+##### mongodb.jumbo_chunks.count[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.jumbo.chunks.count}
+
+&lt;br&gt;
+Returns the count of jumbo chunks.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5bb28367" xml:space="preserve">
+        <source>
+##### mongodb.oplog.stats[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.oplog.stats}
+
+&lt;br&gt;
+Returns the status of the replica set, using data polled from the oplog.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="57fd60cc" xml:space="preserve">
+        <source>
+##### mongodb.ping[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.ping}
+
+&lt;br&gt;
+Test if a connection is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7bd73d75" xml:space="preserve">
+        <source>
+##### mongodb.rs.config[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.rs.config}
+
+&lt;br&gt;
+Returns the current configuration of the replica set.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fbfe0a2b" xml:space="preserve">
+        <source>
+##### mongodb.rs.status[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.rs.status}
+
+&lt;br&gt;
+Returns the replica set status from the point of view of the member where the method is run.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="df1e29bd" xml:space="preserve">
+        <source>
+##### mongodb.server.status[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.server.status}
+
+&lt;br&gt;
+Returns the database state.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="989959f8" xml:space="preserve">
+        <source>
+##### mongodb.sh.discovery[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.sh.discovery}
+
+&lt;br&gt;
+Returns the list of discovered shards present in the cluster.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="28a9c65c" xml:space="preserve">
+        <source>##### mongodb.version[connString,&lt;user&gt;,&lt;password&gt;] {#mongodb.version}
+
+&lt;br&gt;
+Returns the database server version.&lt;br&gt;
+Return value: *String*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MongoDB login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d1bb976a" xml:space="preserve">
+        <source>
+##### mqtt.get[&lt;broker url&gt;,topic,&lt;user&gt;,&lt;password&gt;] {#mqtt.get}
+
+&lt;br&gt;
+Subscribes to a specific topic or topics (with wildcards) of the provided broker and waits for publications.&lt;br&gt;
+Return value: Depending on topic content.
+If wildcards are used, returns topic content as JSON.
+
+Parameters:
+
+-   **broker url** - the MQTT broker URL in the format `protocol://host:port` without query parameters (supported protocols: `tcp`, `ssl`, `ws`).
+If no value is specified, the agent will use `tcp://localhost:1883`.
+If a protocol or port are omitted, default protocol (`tcp`) or port (`1883`) will be used; &lt;br&gt;
+-   **topic** - the MQTT topic (mandatory).
+Wildcards (+,\#) are supported;&lt;br&gt;
+-   **user, password** - the authentication credentials (if required).&lt;br&gt;
+
+Comments:
+
+-   The item must be configured as an [active check](/manual/appendix/items/activepassive#active_checks) ('Zabbix agent (active)' item type);
+-   TLS encryption certificates can be used by saving them into a default location (e.g. `/etc/ssl/certs/` directory for Ubuntu).
+For TLS, use the `tls://` scheme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6c398c8e" xml:space="preserve">
+        <source>
+##### mssql.availability.group.get[URI,&lt;user&gt;,&lt;password&gt;] {#mssql-availability-groups}
+
+&lt;br&gt;
+Returns availability groups.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **URI** - MSSQL server URI (the only supported schema is `sqlserver://`).
+Embedded credentials will be ignored.
+Since Zabbix 7.0.6, it is possible to specify an instance name as part of the URI, i.e.: `sqlserver://localhost/InstanceName` (no port).
+If port is specified, the instance name is ignored;&lt;br&gt;
+-   **user, password** - username, password to send to protected MSSQL server.&lt;br&gt;
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cd610587" xml:space="preserve">
+        <source>
+##### mssql.custom.query[URI,&lt;user&gt;,&lt;password&gt;,queryName,&lt;args...&gt;] {#mssql-custom-query}
+
+&lt;br&gt;
+Returns the result of a custom query.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **URI** - MSSQL server URI (the only supported schema is `sqlserver://`).
+Embedded credentials will be ignored.
+Since Zabbix 7.0.6, it is possible to specify an instance name as part of the URI, i.e.: `sqlserver://localhost/InstanceName` (no port).
+If port is specified, the instance name is ignored;&lt;br&gt;
+-   **user, password** - username, password to send to protected MSSQL server;&lt;br&gt;
+-   **queryName** - name of a custom query configured in `Plugins.MSSQL.CustomQueriesDir` without the .sql extension;&lt;br&gt;
+-   **args** - one or several comma-separated arguments to pass to a query.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2ccaed02" xml:space="preserve">
+        <source>
+##### mssql.db.get {#mssql-db}
+
+&lt;br&gt;
+Returns all available MSSQL databases.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9a01c58d" xml:space="preserve">
+        <source>
+##### mssql.job.status.get {#mssql-job-status}
+
+&lt;br&gt;
+Returns the status of jobs.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="82f6b4a7" xml:space="preserve">
+        <source>
+##### mssql.last.backup.get {#mssql-last-backup}
+
+&lt;br&gt;
+Returns the last backup time for all databases.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e113d3b4" xml:space="preserve">
+        <source>
+##### mssql.local.db.get {#mssql-local-db}
+
+&lt;br&gt;
+Returns databases that are participating in an Always On availability group and replica (primary or secondary) and are located on the server that the connection was established to.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fe193722" xml:space="preserve">
+        <source>
+##### mssql.mirroring.get {#mssql-mirroring}
+
+&lt;br&gt;
+Returns mirroring info.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0473c1ed" xml:space="preserve">
+        <source>
+##### mssql.nonlocal.db.get {#mssql-nonlocal-db}
+
+&lt;br&gt;
+Returns databases that are participating in an Always On availability group and replica (primary or secondary) located on other servers (the database is not local to the SQL Server instance that the connection was established to).&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="57c1330b" xml:space="preserve">
+        <source>
+##### mssql.perfcounter.get {#mssql-perfcounter}
+
+&lt;br&gt;
+Returns the performance counters.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b73763b6" xml:space="preserve">
+        <source>
+##### mssql.ping {#mssql-ping}
+
+&lt;br&gt;
+Ping the database.
+Test if connection is correctly configured.&lt;br&gt;
+Return value: *1* - alive, *0* - not alive.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6dcbc5f2" xml:space="preserve">
+        <source>
+##### mssql.quorum.get {#mssql-quorum}
+
+&lt;br&gt;
+Returns the quorum info.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="deb94054" xml:space="preserve">
+        <source>
+##### mssql.quorum.member.get {#mssql-quorum-member}
+
+&lt;br&gt;
+Returns the quorum members.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="33120c2e" xml:space="preserve">
+        <source>
+##### mssql.replica.get {#mssql-replica}
+
+&lt;br&gt;
+Returns the replicas.&lt;br&gt;
+Return value: *JSON object*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c4cbbde9" xml:space="preserve">
+        <source>
+##### mssql.version {#mssql-version}
+
+&lt;br&gt;
+Returns the MSSQL version.&lt;br&gt;
+Return value: *String*.
+
+For more information see the [MSSQL plugin](https://git.zabbix.com/projects/AP/repos/mssql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="mysql" xml:space="preserve">
+        <source>##### mysql.custom.query[connString,&lt;user&gt;,&lt;password&gt;,queryName,&lt;args...&gt;] {#mysql.custom.query}
+
+&lt;br&gt;
+Returns the result of a custom query.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - URI or session name;&lt;br&gt;
+-   **user, password** - MySQL login credentials;&lt;br&gt;
+-   **queryName** - name of a custom query, must match SQL file name without an extension;&lt;br&gt;
+-   **args** - one or several comma-separated arguments to pass to a query.
+
+For more information see the [MySQL plugin](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/plugins/mysql/README.md?at=refs%2Fheads%2Frelease%2F7.0) readme, the *Custom queries* section.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="87221485" xml:space="preserve">
+        <source>
+##### mysql.db.discovery[connString,&lt;user&gt;,&lt;password&gt;] {#mysql.db.discovery}
+
+&lt;br&gt;
+Returns the list of MySQL databases.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: The result of the "show databases" SQL query in LLD JSON format.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="661ad031" xml:space="preserve">
+        <source>
+##### mysql.db.size[connString,&lt;user&gt;,&lt;password&gt;,&lt;database name&gt;] {#mysql.db.size}
+
+&lt;br&gt;
+The database size in bytes.&lt;br&gt;
+Return value: Result of the "select coalesce(sum(data_length + index_length),0) as size from information_schema.tables where table_schema=?" SQL query for specific database in bytes.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials;&lt;br&gt;
+-   **database name** - the database name.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c135cdf1" xml:space="preserve">
+        <source>
+##### mysql.get_status_variables[connString,&lt;user&gt;,&lt;password&gt;] {#mysql.get.status.variables}
+
+&lt;br&gt;
+Values of the global status variables.&lt;br&gt;
+Return value: Result of the "show global status" SQL query in JSON format.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="353c20ea" xml:space="preserve">
+        <source>
+##### mysql.ping[connString,&lt;user&gt;,&lt;password&gt;] {#mysql.ping}
+
+&lt;br&gt;
+Test if a connection is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="baf67c1f" xml:space="preserve">
+        <source>
+##### mysql.replication.discovery[connString,&lt;user&gt;,&lt;password&gt;] {#mysql.replication.discovery}
+
+&lt;br&gt;
+Returns the list of MySQL replications.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: the result of the `SHOW SLAVE STATUS` or `SHOW REPLICA STATUS` SQL query in LLD JSON format.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="90f6ce4d" xml:space="preserve">
+        <source>
+##### mysql.replication.get_slave_status[connString,&lt;user&gt;,&lt;password&gt;,&lt;master host&gt;] {#mysql.replication.get.slave.status}
+
+&lt;br&gt;
+The replication status.&lt;br&gt;
+Return value: result of the `SHOW SLAVE STATUS` or `SHOW REPLICA STATUS` SQL query in JSON format.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials;&lt;br&gt;
+-   **master host** - the replication master host name.
+If none found, an error is returned.
+If this parameter is not specified, all hosts are returned.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f55a22aa" xml:space="preserve">
+        <source>
+##### mysql.version[connString,&lt;user&gt;,&lt;password&gt;] {#mysql.version}
+
+&lt;br&gt;
+The MySQL version.&lt;br&gt;
+Return value: *String* (with the MySQL instance version).
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **user, password** - the MySQL login credentials.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0afa530f" xml:space="preserve">
+        <source>
+##### net.dns.get[&lt;ip&gt;,name,&lt;type&gt;,&lt;timeout&gt;,&lt;count&gt;,&lt;protocol&gt;,"&lt;flags&gt;"] {#net.dns.get}
+
+Performs a DNS query and returns detailed DNS record information.&lt;br&gt;
+This item is an extended version of the [`net.dns.record`](/manual/config/items/itemtypes/zabbix_agent#net.dns.record) Zabbix agent item with more record types and customizable flags supported.&lt;br&gt;
+Return values: *JSON object*
+
+Parameters:
+
+-   **ip** - the IP address of DNS server (leave empty for the default DNS server);
+-   **name** - the DNS name to query;
+-   **type** - the record type to be queried (default is *SOA*);
+-   **timeout** - the timeout for the request in seconds (default is 1 second);
+-   **count** - the number of tries for the request (default is 2);
+-   **protocol** - the protocol used to perform DNS queries: *udp* (default) or *tcp*;
+-   **flags** - one or more comma-separated arguments to pass to a query.
+
+Comments:
+
+-   The possible values for `type` are: *A*, *NS*, *MD*, *MF*, *CNAME*, *SOA*, *MB*, *MG*, *MR*, *NULL*, *PTR*, *HINFO*, *MINFO*, *MX*, *TXT*, *RP*, *AFSDB*, *X25*, *ISDN*, *RT*, *NSAPPTR*, *SIG*, *KEY*, *PX*, *GPOS*, *AAAA*, *LOC*, *NXT*, *EID*, *NIMLOC*, *SRV*, *ATMA*, *NAPTR*, *KX*, *CERT*, *DNAME*, *OPT*, *APL*, *DS*, *SSHFP*, *IPSECKEY*, *RRSIG*, *NSEC*, *DNSKEY*, *DHCID*, *NSEC3*, *NSEC3PARAM*, *TLSA*, *SMIMEA*, *HIP*, *NINFO*, *RKEY*, *TALINK*, *CDS*, *CDNSKEY*, *OPENPGPKEY*, *CSYNC*, *ZONEMD*, *SVCB*, *HTTPS*, *SPF*, *UINFO*, *UID*, *GID*, *UNSPEC*, *NID*, *L32*, *L64*, *LP*, *EUI48*, *EUI64*, *URI*, *CAA*, *AVC*, *AMTRELAY*.
+Note that values must be in uppercase only; lowercase or mixed case values are not supported.
+-   For reverse DNS lookups (when `type` is set to *PTR*), you can provide the DNS name in both reversed and non-reversed format (see examples below).
+Note that when PTR record is requested, the DNS name is actually an IP address.
+-   The possible values for `flags` are: *cdflag* or *nocdflag* (default), *rdflag* (default) or *nordflag*, *dnssec* or *nodnssec* (default), *nsid* or *nonsid* (default), *edns0* (default) or *noedns0*, *aaflag* or *noaaflag* (default), *adflag* or *noadflag* (default).
+The `flags` *dnssec* and *nsid* cannot be used together with *noedns0*, as both require *edns0*.
+Note that values must be in lowercase only; uppercase case or mixed case values are not supported.
+-   Internationalized domain names are not supported, please use IDNA encoded names instead.
+-   The output is an object containing DNS record information based on the parameters provided (see [more details](/manual/appendix/items/return_values_net_dns_get)).
+
+Examples:
+
+```bash
+net.dns.get[192.0.2.0,example.com,DNSKEY,3,3,tcp,"cdflag,rdflag,nsid"]
+
+net.dns.get[,198.51.100.1,PTR,,,,"cdflag,rdflag,nsid"]
+net.dns.get[,1.100.51.198.in-addr.arpa,PTR,,,,"cdflag,rdflag,nsid"]
+
+net.dns.get[,2a00:1450:400f:800::200e,PTR,,,,"cdflag,rdflag,nsid"]
+net.dns.get[,e.0.0.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.0.f.0.0.4.0.5.4.1.0.0.a.2.ip6.arpa,PTR,,,,"cdflag,rdflag,nsid"]
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9773f5ca" xml:space="preserve">
+        <source>
+##### oracle.diskgroups.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;diskgroup&gt;] {#oracle.diskgroups.stats}
+
+&lt;br&gt;
+Returns the Automatic Storage Management (ASM) disk groups statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **diskgroup** - the name of the ASM disk group to query.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ecd5f683" xml:space="preserve">
+        <source>
+##### oracle.diskgroups.discovery[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.diskgroups.discovery}
+
+&lt;br&gt;
+Returns the list of ASM disk groups.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dcf5ffe2" xml:space="preserve">
+        <source>
+##### oracle.archive.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;destination&gt;] {#oracle.archive.info}
+
+&lt;br&gt;
+The archive logs statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **destination** - the name of the destination to query.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a1afc726" xml:space="preserve">
+        <source>
+##### oracle.cdb.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;database&gt;] {#oracle.cdb.info}
+
+&lt;br&gt;
+The Container Databases (CDBs) information.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **database** - the name of the database to query.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="83723c39" xml:space="preserve">
+        <source>
+##### oracle.custom.query[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,queryName,&lt;args...&gt;] {#oracle.custom.query}
+
+&lt;br&gt;
+The result of a custom query.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **queryName** - the name of a custom query, must match SQL file name without an extension;&lt;br&gt;
+-   **args** - one or several comma-separated arguments to pass to the query.
+
+Comments:
+-   Returned data is automatically converted into JSON.
+-   Avoid returning JSON directly from queries, as it will become corrupted when the plugin attempts to convert it into JSON again.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ef413040" xml:space="preserve">
+        <source>
+##### oracle.datafiles.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.datafiles.stats}
+
+&lt;br&gt;
+Returns the data files statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3aee96da" xml:space="preserve">
+        <source>
+##### oracle.db.discovery[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.db.discovery}
+
+&lt;br&gt;
+Returns the list of databases.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d1925e26" xml:space="preserve">
+        <source>
+##### oracle.fra.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.fra.stats}
+
+&lt;br&gt;
+Returns the Fast Recovery Area (FRA) statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d0b09033" xml:space="preserve">
+        <source>
+##### oracle.instance.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.instance.info}
+
+&lt;br&gt;
+The instance statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e6cb70e2" xml:space="preserve">
+        <source>
+##### oracle.pdb.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;database&gt;] {#oracle.pdb.info}
+
+&lt;br&gt;
+The Pluggable Databases (PDBs) information.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **database** - the name of the database to query.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7cabfeb8" xml:space="preserve">
+        <source>
+##### oracle.pdb.discovery[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.pdb.discovery}
+
+&lt;br&gt;
+Returns the list of PDBs.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2ca3eeaf" xml:space="preserve">
+        <source>
+##### oracle.pga.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.pga.stats}
+
+&lt;br&gt;
+Returns the Program Global Area (PGA) statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e13b9288" xml:space="preserve">
+        <source>
+##### oracle.ping[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.ping}
+
+&lt;br&gt;
+Test whether a connection to Oracle can be established.&lt;br&gt;
+Return value: *1* - the connection is successful; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;
+
+Examples:
+
+```default
+oracle.ping[tcp://127.0.0.1:1521,ZABBIX_MON,zabbix,xe]
+oracle.ping[localhost,ZABBIX_MON,zabbix,xe]
+oracle.ping[zbx_tns_example,ZABBIX_MON,zabbix,xe]
+oracle.ping["(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=xe)))",ZABBIX_MON,zabbix]
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="77cd7d3d" xml:space="preserve">
+        <source>
+##### oracle.proc.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.proc.stats}
+
+&lt;br&gt;
+Returns the processes statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f219cf27" xml:space="preserve">
+        <source>
+##### oracle.redolog.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.redolog.info}
+
+&lt;br&gt;
+The log file information from the control file.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2008672b" xml:space="preserve">
+        <source>
+##### oracle.sga.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.sga.stats}
+
+&lt;br&gt;
+Returns the System Global Area (SGA) statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2a343448" xml:space="preserve">
+        <source>
+##### oracle.sessions.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;lockMaxTime&gt;] {#oracle.sessions.stats}
+
+&lt;br&gt;
+Returns the sessions statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **lockMaxTime** - the maximum session lock duration in seconds to count the session as a prolongedly locked.
+Default: 600 seconds.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="585ccbd4" xml:space="preserve">
+        <source>
+##### oracle.sys.metrics[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;duration&gt;] {#oracle.sys.metrics}
+
+&lt;br&gt;
+Returns a set of system metric values.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **duration** - the capturing interval (in seconds) of system metric values.
+Possible values: *60* — long duration (default), *15* — short duration.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4ad20624" xml:space="preserve">
+        <source>
+##### oracle.sys.params[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.sys.params}
+
+&lt;br&gt;
+Returns a set of system parameter values.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fd9b5b8e" xml:space="preserve">
+        <source>
+##### oracle.ts.stats[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;tablespace&gt;,&lt;type&gt;,&lt;conname&gt;] {#oracle.ts.stats}
+
+&lt;br&gt;
+Returns the tablespaces statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **tablespace** - name of the tablespace to query.
+Default (if left empty and `type` is set):
+    - "TEMP" (if `type` is set to "TEMPORARY");
+    - "USERS" (if `type` is set to "PERMANENT").
+-   **type** - the type of the tablespace to query.
+Default (if `tablespace` is set): "PERMANENT".
+-   **conname** - name of the container for which the information is required.
+
+If `tablespace`, `type`, or `conname` is omitted, the item will return tablespace statistics for all matching containers (including PDBs and CDB).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="836285d4" xml:space="preserve">
+        <source>
+##### oracle.ts.discovery[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.ts.discovery}
+
+&lt;br&gt;
+Returns a list of tablespaces.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="213a30fa" xml:space="preserve">
+        <source>
+##### oracle.user.info[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;,&lt;username&gt;] {#oracle.user.info}
+
+&lt;br&gt;
+Returns Oracle user information.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name;&lt;br&gt;
+-   **username** - the username for which the information is needed.
+Lowercase usernames are not supported.
+Default: current user.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6727a9fe" xml:space="preserve">
+        <source>##### oracle.version[connString,&lt;user&gt;,&lt;password&gt;,&lt;service&gt;] {#oracle.version}
+
+&lt;br&gt;
+Returns the database server version.&lt;br&gt;
+Return value: *String*.
+
+Parameters:
+
+-   **connString** - it can be:&lt;br&gt;
+    -   the URI - if no session with the given name is found, and `Plugins.Oracle.ResolveTNS` is set to false.
+    If it contains a schema (e.g., "tcp://"), port (e.g., 1521) or both, the ResolveTNS option will not be taken into account, and it anyway will be treated as URI;&lt;br&gt;
+    -   session name - if such a name is found in the plugin configuration file;&lt;br&gt;
+    -   TNS key (supported since Zabbix 7.0.19) - if the ResolveTNS option is set to true, and none of the above conditions apply;&lt;br&gt;
+    -   TNS value (supported since Zabbix 7.0.19) - if it starts with the open bracket “(“ (leading spaces ignored).
+    In this case, the ResolveTNS option is not taken into account.&lt;br&gt;
+-   **user** - the Oracle username, supports appending one of the login options `as sysdba`, `as sysoper`, `as sysasm`, `as sysbackup`, `as sysdg`, `as syskm`, or `as sysrac` in the format `user as sysdba` (a login option is case-insensitive, must not contain a trailing space).
+Note that only `as sysdba`, `as sysoper`, or `as sysasm` login options are supported before Zabbix 7.0.18;&lt;br&gt;
+-   **password** - the Oracle password;&lt;br&gt;
+-   **service** - the Oracle service name.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="681f20c2" xml:space="preserve">
+        <source>
+##### pgsql.autovacuum.count[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.autovacuum.count}
+
+&lt;br&gt;
+The number of autovacuum workers.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d00cb61c" xml:space="preserve">
+        <source>
+##### pgsql.archive[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.archive}
+
+&lt;br&gt;
+The information about archived files.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="00011d59" xml:space="preserve">
+        <source>
+##### pgsql.bgwriter[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.bgwriter}
+
+&lt;br&gt;
+The combined number of checkpoints for the database cluster, broken down by checkpoint type.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="00ab276d" xml:space="preserve">
+        <source>
+##### pgsql.cache.hit[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.cache.hit}
+
+&lt;br&gt;
+The PostgreSQL buffer cache hit rate.&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="32909ece" xml:space="preserve">
+        <source>
+##### pgsql.connections[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.connections}
+
+&lt;br&gt;
+Returns connections by type.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="21431ffe" xml:space="preserve">
+        <source>
+##### pgsql.custom.query[uri,&lt;username&gt;,&lt;password&gt;,queryName,&lt;args...&gt;] {#pgsql.custom.query}
+
+&lt;br&gt;
+Returns the result of a custom query.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **queryName** - the name of a custom query, must match the SQL file name without an extension;&lt;br&gt;
+-   **args** - one or several comma-separated arguments to pass to a query.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="11f6be08" xml:space="preserve">
+        <source>
+##### pgsql.db.age[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.db.age}
+
+&lt;br&gt;
+The age of the oldest FrozenXID of the database.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ae9c9740" xml:space="preserve">
+        <source>
+##### pgsql.db.bloating_tables[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.db.bloating.tables}
+
+&lt;br&gt;
+The number of bloating tables per database.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bead66f0" xml:space="preserve">
+        <source>
+##### pgsql.db.discovery[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.db.discovery}
+
+&lt;br&gt;
+The list of PostgreSQL databases.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a209d73f" xml:space="preserve">
+        <source>
+##### pgsql.db.size[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.db.size}
+
+&lt;br&gt;
+The database size in bytes.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2a2e3c05" xml:space="preserve">
+        <source>
+##### pgsql.dbstat[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.dbstat}
+
+&lt;br&gt;
+Collects the statistics per database.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="96f0fa06" xml:space="preserve">
+        <source>
+##### pgsql.dbstat.sum[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.dbstat.sum}
+
+&lt;br&gt;
+The summarized data for all databases in a cluster.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="14ca0aec" xml:space="preserve">
+        <source>
+##### pgsql.locks[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.locks}
+
+&lt;br&gt;
+The information about granted locks per database.
+Used for [low-level discovery](/manual/discovery/low_level_discovery).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f37282e1" xml:space="preserve">
+        <source>
+##### pgsql.oldest.xid[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.oldest.xid}
+
+&lt;br&gt;
+The age of the oldest XID.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a61feaf8" xml:space="preserve">
+        <source>
+##### pgsql.ping[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.ping}
+
+&lt;br&gt;
+Tests whether a connection is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1240f49d" xml:space="preserve">
+        <source>
+##### pgsql.queries[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;,time period] {#pgsql.queries}
+
+&lt;br&gt;
+Queries metrics by execution time.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used);&lt;br&gt;
+-   **time period** - the execution time limit for the count of slow queries (must be a positive integer).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7da2d7a1" xml:space="preserve">
+        <source>
+##### pgsql.replication.count[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.count}
+
+&lt;br&gt;
+The number of standby servers.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="46c214a7" xml:space="preserve">
+        <source>
+##### pgsql.replication.process[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.process}
+
+&lt;br&gt;
+The flush lag, write lag and replay lag per each sender process.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4e97798b" xml:space="preserve">
+        <source>
+##### pgsql.replication.process.discovery[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.process.discovery}
+
+&lt;br&gt;
+The replication process name discovery.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2db43ebf" xml:space="preserve">
+        <source>
+##### pgsql.replication.recovery_role[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.recovery.role}
+
+&lt;br&gt;
+The recovery status.&lt;br&gt;
+Return value: *0* - master mode; *1* - recovery is still in progress (standby mode).
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0b42de61" xml:space="preserve">
+        <source>
+##### pgsql.replication.status[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.status}
+
+&lt;br&gt;
+The status of replication.&lt;br&gt;
+Return value: *0* - streaming is down; *1* - streaming is up; *2* - master mode.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dce31b13" xml:space="preserve">
+        <source>
+##### pgsql.replication_lag.b[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.lag.b}
+
+&lt;br&gt;
+The replication lag in bytes.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="911ce6f3" xml:space="preserve">
+        <source>
+##### pgsql.replication_lag.sec[uri,&lt;username&gt;,&lt;password&gt;] {#pgsql.replication.lag.sec}
+
+&lt;br&gt;
+The replication lag in seconds.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a81f90e6" xml:space="preserve">
+        <source>
+##### pgsql.uptime[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.uptime}
+
+&lt;br&gt;
+The PostgreSQL uptime in milliseconds.&lt;br&gt;
+Return value: *Float*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="35ce2a14" xml:space="preserve">
+        <source>##### pgsql.version[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.version}
+
+&lt;br&gt;
+Returns PostgreSQL version.&lt;br&gt;
+Return value: *String*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3a4ac3ad" xml:space="preserve">
+        <source>
+##### pgsql.wal.stat[uri,&lt;username&gt;,&lt;password&gt;,&lt;database name&gt;] {#pgsql.wal.stat}
+
+&lt;br&gt;
+The WAL statistics.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **uri** - the URI or session name;&lt;br&gt;
+-   **username, password** - the PostgreSQL credentials;&lt;br&gt;
+-   **database name** - the database name (if omitted, the value of [Plugins.PostgreSQL.Default.Database](/manual/appendix/config/zabbix_agent2_plugins/postgresql_plugin#parameters) from postgresql.conf is used).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fb03aca5" xml:space="preserve">
+        <source>
+##### redis.config[connString,&lt;password&gt;,&lt;pattern&gt;] {#redis.config}
+
+&lt;br&gt;
+Gets the configuration parameters of a Redis instance that match the pattern.&lt;br&gt;
+Return value: *JSON* - if a glob-style pattern was used; single value - if a pattern did not contain any wildcard character.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **password** - the Redis password;&lt;br&gt;
+-   **pattern** - a glob-style pattern (*\** by default).
+
+Comment:
+
+-   Security warning: `redis.config` runs the Redis `CONFIG GET` command and may return sensitive configuration parameters (for example `requirepass`, `masterauth`, TLS-related settings, and other secrets).
+Using the default pattern (`*`) or wide patterns may expose these secrets to anyone with permission to view item values in Zabbix.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8c5408f6" xml:space="preserve">
+        <source>
+##### redis.info[connString,&lt;password&gt;,&lt;section&gt;] {#redis.info}
+
+&lt;br&gt;
+Gets the output of the INFO command.&lt;br&gt;
+Return value: *JSON* - the output is serialized as JSON.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **password** - the Redis password;&lt;br&gt;
+-   **section** - the [section](https://redis.io/commands/info) of information (*default* by default).&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7952fb43" xml:space="preserve">
+        <source>
+##### redis.ping[connString,&lt;password&gt;] {#redis.ping}
+
+&lt;br&gt;
+Test if a connection is alive or not.&lt;br&gt;
+Return value: *1* - the connection is alive; *0* - the connection is broken (if there is any error presented including AUTH and configuration issues).
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **password** - the Redis password.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e6d86f50" xml:space="preserve">
+        <source>
+##### redis.slowlog.count[connString,&lt;password&gt;] {#redis.slowlog.count}
+
+&lt;br&gt;
+The number of slow log entries since Redis was started.&lt;br&gt;
+Return value: *Integer*.
+
+Parameters:
+
+-   **connString** - the URI or session name;&lt;br&gt;
+-   **password** - the Redis password.&lt;br&gt;</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="74faa2be" xml:space="preserve">
+        <source>
+##### smart.attribute.discovery {#smart.attribute.discovery}
+
+&lt;br&gt;
+Returns a list of S.M.A.R.T. device attributes.&lt;br&gt;
+Return value: *JSON object*.
+
+Comments:
+
+-   The following macros and their values are returned: {\#NAME}, {\#DISKTYPE}, {\#ID}, {\#ATTRNAME}, {\#THRESH};
+-   HDD, SSD and NVME drive types are supported.
+Drives can be alone or combined in a RAID.
+{\#NAME} will have an add-on in case of RAID, e.g: {"{\#NAME}": "/dev/sda cciss,2"}.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c0ca5d9d" xml:space="preserve">
+        <source>
+##### smart.disk.discovery[&lt;type&gt;] {#smart.disk.discovery}
+
+&lt;br&gt;
+Returns a list of S.M.A.R.T. devices.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameter:
+
+-   **type** - specifies a value to scan for the disks.
+Possible values: *id*, *name* (default).
+*id* is not supported on Windows, and will return an error if selected
+
+Comments:
+
+-   The following macros and their values are returned: {\#NAME}, {\#DISKTYPE}, {\#MODEL}, {\#SN}, {\#PATH}, {\#ATTRIBUTES}, {\#RAIDTYPE};
+-   HDD, SSD and NVME drive types are supported.
+If a drive does not belong to a RAID, the {\#RAIDTYPE} will be empty.
+{\#NAME} will have an add-on in case of RAID, e.g: {"{\#NAME}": "/dev/sda cciss,2"}.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="85fda450" xml:space="preserve">
+        <source>
+##### smart.disk.get[&lt;path&gt;,&lt;raid type&gt;] {#smart.disk.get}
+
+&lt;br&gt;
+Returns all available properties of S.M.A.R.T. devices.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **path** - the disk path, the {\#PATH} macro may be used as a value;&lt;br&gt;
+-   **raid_type** - the RAID type, the {\#RAID} macro may be used as a value
+
+Comments:
+
+-   HDD, SSD and NVME drive types are supported.
+Drives can be alone or combined in a RAID;&lt;br&gt;
+-   The data includes smartctl version and call arguments, and additional fields:&lt;br&gt;*disk\_name* - holds the name with the required add-ons for RAID discovery, e.g: {"disk\_name": "/dev/sda cciss,2"}&lt;br&gt;*disk\_type* - holds the disk type HDD, SSD, or NVME, e.g: {"disk\_type": "ssd"};&lt;br&gt;
+-   If no parameters are specified, the item will return information about all disks.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a2e1203a" xml:space="preserve">
+        <source>
+##### systemd.unit.get[unit name,&lt;interface&gt;] {#systemd.unit.get}
+
+&lt;br&gt;
+Returns all properties of a systemd unit.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **unit name** - the unit name (you may want to use the {\#UNIT.NAME} macro in item prototype to discover the name);&lt;br&gt;
+-   **interface** - the unit interface type, possible values: *Unit* (default), *Service*, *Socket*, *Device*, *Mount*, *Automount*, *Swap*, *Target*, *Path*.
+
+Comments:
+
+-   This item is supported on Linux platform only;
+-   LoadState, ActiveState and UnitFileState for Unit interface are returned as text and integer: `"ActiveState":{"state":1,"text":"active"}`.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="04d19e13" xml:space="preserve">
+        <source>
+##### systemd.unit.info[unit name,&lt;property&gt;,&lt;interface&gt;] {#systemd.unit.info}
+
+&lt;br&gt;
+A systemd unit information.&lt;br&gt;
+Return value: *String*.
+
+Parameters:
+
+-   **unit name** - the unit name (you may want to use the {\#UNIT.NAME} macro in item prototype to discover the name);&lt;br&gt;
+-   **property** - unit property (e.g. ActiveState (default), LoadState, Description);
+-   **interface** - the unit interface type (e.g. Unit (default), Socket, Service).
+
+Comments:
+
+-   This item is supported on Linux platform only;
+-   This item allows to retrieve a specific property from specific type of interface as described in [dbus API](https://www.freedesktop.org/wiki/Software/systemd/dbus/).
+
+Examples:
+
+```default
+systemd.unit.info["{#UNIT.NAME}"] #collect active state (active, reloading, inactive, failed, activating, deactivating) info on discovered systemd units
+systemd.unit.info["{#UNIT.NAME}",LoadState] #collect load state info on discovered systemd units
+systemd.unit.info[mysqld.service,Id] #retrieve the service technical name (mysqld.service)
+systemd.unit.info[mysqld.service,Description] #retrieve the service description (MySQL Server)
+systemd.unit.info[mysqld.service,ActiveEnterTimestamp] #retrieve the last time the service entered the active state (1562565036283903)
+systemd.unit.info[dbus.socket,NConnections,Socket] #collect the number of connections from this socket unit
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="28908462" xml:space="preserve">
+        <source>
+##### systemd.unit.discovery[&lt;type&gt;] {#systemd.unit.discovery}
+
+&lt;br&gt;
+List of systemd units and their details.
+Used for [low-level discovery](/manual/discovery/low_level_discovery/examples/systemd).&lt;br&gt;
+Return value: *JSON object*.
+
+Parameter:
+
+-   **type** - possible values: *all*, *automount*, *device*, *mount*, *path*, *service* (default), *socket*, *swap*, *target*.
+
+This item is supported on Linux platform only.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9a731445" xml:space="preserve">
+        <source>
+##### web.certificate.get[hostname,&lt;port&gt;,&lt;address&gt;] {#web.certificate.get}
+
+&lt;br&gt;
+Validates the certificates and returns certificate details.&lt;br&gt;
+Return value: *JSON object*.
+
+Parameters:
+
+-   **hostname** - can be either IP or DNS.&lt;br&gt;May contain the URL scheme (*https* only), path (it will be ignored), and port.&lt;br&gt;If a port is provided in both the first and the second parameters, their values must match.&lt;br&gt;If address (the 3rd parameter) is specified, the hostname is only used for SNI and hostname verification;&lt;br&gt;
+-   **port** - the port number (default is 443 for HTTPS);&lt;br&gt;
+-   **address** - can be either IP or DNS.
+If specified, it will be used for connection, and hostname (the 1st parameter) will be used for SNI, and host verification.
+In case, the 1st parameter is an IP and the 3rd parameter is DNS, the 1st parameter will be used for connection, and the 3rd parameter will be used for SNI and host verification.
+
+Comments:
+
+-   This item turns unsupported if the destination specified in the host configuration does not exist, is unavailable, or if the TLS handshake fails with any error except an invalid certificate;&lt;br&gt;
+-   Currently, AIA (Authority Information Access) X.509 extension, CRLs and OCSP (including OCSP stapling), and Certificate Transparency are not supported;
+-   JSON response fields:
+    -   *x509*: contains the details of the X.509 certificate.
+        -   *version*: the X.509 version (e.g., ``3``).
+        -   *serial_number*: the serial number of the certificate.
+        -   *signature_algorithm*: the algorithm used to sign the certificate (e.g., ``SHA256-RSA``).
+        -   *issuer*: the issuer of the certificate.
+        -   *not_before*: the start date of the certificate's validity.
+        -   *not_after*: the expiration date of the certificate.
+        -   *subject*: the subject of the certificate.
+        -   *public_key_algorithm*: the algorithm used for the public key (e.g., ``RSA``).
+        -   *alternative_names*: subject alternative names (if present), otherwise ``null``.
+    -   result: contains the validation result.
+        -   *value*: the validation status (see possible values below).
+        -   *message*: detailed validation message (e.g., ``"certificate verified successfully"``).
+    -   *sha1_fingerprint*: the SHA-1 fingerprint of the certificate.
+    -   *sha256_fingerprint*: the SHA-256 fingerprint of the certificate.
+-   The ``$.result.value`` field indicates the certificate validation result.
+Possible values include:
+    -   *valid* – the certificate is valid and trusted.
+    -   *valid-but-self-signed* – the certificate is valid but self-signed, meaning its subject matches its issuer.
+    -   *invalid* – the certificate is invalid due to an issue such as expiration, incorrect hostname, or an unknown signing authority.
+
+Example:
+
+```bash
+web.certificate.get[example.com,443]
+```
+
+JSON Response:
+
+```json
+{
+  "x509": {
+    "version": 3,
+    "serial_number": "0ad893bafa68b0b7fb7a404f06ecaf9a",
+    "signature_algorithm": "ECDSA-SHA384",
+    "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
+    "not_before": {
+      "value": "Jan 15 00:00:00 2025 GMT",
+      "timestamp": 1736899200
+    },
+    "not_after": {
+      "value": "Jan 15 23:59:59 2026 GMT",
+      "timestamp": 1768521599
+    },
+    "subject": "CN=*.example.com,O=Internet Corporation for Assigned Names and Numbers,L=Los Angeles,ST=California,C=US",
+    "public_key_algorithm": "ECDSA",
+    "alternative_names": [
+      "*.example.com",
+      "example.com"
+    ]
+  },
+  "result": {
+    "value": "valid",
+    "message": "certificate verified successfully"
+  },
+  "sha1_fingerprint": "310db7af4b2bc9040c8344701aca08d0c69381e3",
+  "sha256_fingerprint": "455943cf819425761d1f950263ebf54755d8d684c25535943976f488bc79d23b"
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/templategroup/massremove.md">
+    <body>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source># templategroup.massremove</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b5ff62ed" xml:space="preserve">
+        <source>### Description
+
+`object templategroup.massremove(object parameters)`
+
+This method allows to remove related objects from multiple template groups.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6102edd8" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the template groups to update
+and the objects that should be removed.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupids|ID/array|IDs of the [template groups](/manual/api/reference/templategroup/object#template-group) to be updated.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|templateids|ID/array|IDs of the [templates](/manual/api/reference/template/object#template) to remove from all template groups.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2acda80b" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated template
+groups under the `groupids` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6044f589" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2f48a174" xml:space="preserve">
+        <source>#### Removing templates from template groups
+
+Remove two templates from the given template groups.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "templategroup.massremove",
+    "params": {
+        "groupids": [
+            "5",
+            "6"
+        ],
+        "templateids": [
+            "30050",
+            "30001"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1d275edf" xml:space="preserve">
+        <source>### Source
+
+CTemplateGroup::massRemove() in
+*ui/include/classes/api/services/CTemplateGroup.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/templategroup/massremove.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

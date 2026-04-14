@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/file_structure/assets.md">
+    <body>
+      <trans-unit id="cd954d56" xml:space="preserve">
+        <source>
+# Assets
+
+The folder *assets* may contain any files and subfolders that do not belong to other directories. You can use it for:
+
+- JavaScript styles (must be inside *[assets/js](#assetsjs)*);
+- CSS styles (must be inside *[assets/css](#assetscss)*);
+- Images;
+- Fonts;
+- Anything else you need to include.</source>
+        <target># Ativos
+
+A pasta *ativos* pode conter quaisquer arquivos ou subpastas que não pertençam a outros diretórios. Você pode usar isso para:
+
+- Estilos JavaScript (deve estar dentro de *[assets/js](#assetsjs)*);
+- Estilos CSS (deve estar dentro de *[assets/css](#assetscss)*);
+- Imagens;
+- Fontes;
+- Qualquer outra coisa que você precise incluir.</target>
+      </trans-unit>
+      <trans-unit id="08585fb9" xml:space="preserve">
+        <source>
+### assets/js
+
+*assets/js* directory is reserved and should only contain JavaScript files.
+To be used by the widget, specify these files in the *[manifest.json](/devel/modules/file_structure/manifest)*.
+
+For example:
+
+```json
+"assets": {
+    "js": ["class.widget.js"]
+}
+```</source>
+        <target>### assets/js
+
+A pasta *assets/js*  é reservada e deve conter apenas arquivos JavaScript.
+Para ser usada pelo widget, especifique esses arquivos em:  *[manifest.json](/devel/modules/file_structure/manifest)*.
+
+Por exemplo:
+
+```json
+"assets": {
+"js": ["class.widget.js"]
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="18641225" xml:space="preserve">
+        <source>
+### assets/css
+
+*assets/css* is reserved and should only contain CSS style files.
+To be used by the widget, specify these files in the *[manifest.json](/devel/modules/file_structure/manifest)*.
+
+For example:
+
+```json
+"assets": {
+    "css": ["mywidget.css"]
+}
+```</source>
+        <target>
+### ativos/css
+
+O *assets/css* é reservado e deve conter apenas arquivos de estilo CSS.
+Para ser usado pelo widget, especifique esses arquivos no *[manifest.json](/devel/modules/file_structure/manifest)*.
+
+Por exemplo:
+
+```json
+"assets": {
+    "css": ["mywidget.css"]
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="aedbe0c5" xml:space="preserve">
+        <source>
+##### CSS styles
+
+CSS files may contain a custom attribute `theme` to define different style for a specific frontend themes.
+
+Available themes and their attribute values:
+
+-   **Blue** - [theme='blue-theme']
+-   **Dark** - [theme='dark-theme']
+-   **High-contrast light** - [theme='hc-light']
+-   **High-contrast dark** - [theme='hc-dark']
+
+Example:
+
+```css
+.widget {
+    background-color: red;
+}
+ 
+[theme='dark-theme'] .widget {
+    background-color: green;
+}
+```</source>
+        <target>
+##### Estilos CSS
+
+Os arquivos CSS podem conter um atributo personalizado `theme` para definir um estilo diferente para um tema de front-end específico.
+
+Temas disponíveis e seus valores de atributo:
+
+- **Blue** - [theme='blue-theme']
+- **Dark** - [theme='dark-theme']
+- **High-contrast light** - [theme='hc-light']
+- **High-contrast dark** - [theme='hc-dark']
+
+Exemplo:
+
+```css
+.widget {
+    background-color: red;
+}
+ 
+[theme='dark-theme'] .widget {
+    background-color: green;
+}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/restrict_checks.md">
+    <body>
+      <trans-unit id="780b1aa2" xml:space="preserve">
+        <source># 12 Restricting agent checks</source>
+        <target># 12 Restringindo verificações do agent</target>
+      </trans-unit>
+      <trans-unit id="9de656b2" xml:space="preserve">
+        <source>#### Overview
+
+You can control which item keys Zabbix agent or agent 2 is allowed or denied to use when executing item checks, remote commands, or scripts.
+
+To do that, use these [agent configuration](/manual/appendix/config/zabbix_agentd) parameters to define allow/deny rules:
+
+-   `AllowKey=&lt;pattern&gt;`
+-   `DenyKey=&lt;pattern&gt;`
+
+The `&lt;pattern&gt;` must contain a single item key and supports wildcards (`*`).
+The wildcard matches any number of any characters in its position, and can be used to match item keys or parameters (e.g., `vfs.file.*[*]`).
+
+::: noteimportant
+To improve security, it is recommended to use exact item keys instead of wildcards.
+For details, see [Securing allow/deny rules](#securing-allowdeny-rules).
+:::
+
+In contrast to other agent configuration parameters, you can specify an unlimited number of `AllowKey` or `DenyKey` parameters.</source>
+        <target>#### Visão geral
+
+Você pode controlar quais keys de item o agent Zabbix ou agent 2 está autorizado ou proibido de usar ao executar verificações de item, comandos remotos ou scripts.
+
+Para isso, utilize estes parâmetros de [configuração do agent](/manual/appendix/config/zabbix_agentd) para definir regras de permissão/negação:
+
+-   `AllowKey=&lt;pattern&gt;`
+-   `DenyKey=&lt;pattern&gt;`
+
+O `&lt;pattern&gt;` deve conter uma única key de item e suporta curingas (`*`).
+O curinga corresponde a qualquer número de quaisquer caracteres em sua posição e pode ser usado para corresponder a keys de item ou parâmetros (por exemplo, `vfs.file.*[*]`).
+
+::: noteimportant
+Para melhorar a segurança, recomenda-se usar keys de item exatas em vez de curingas.
+Para mais detalhes, consulte [Protegendo regras de permissão/negação](#securing-allowdeny-rules).
+:::
+
+Ao contrário de outros parâmetros de configuração do agent, você pode especificar um número ilimitado de parâmetros `AllowKey` ou `DenyKey`.</target>
+      </trans-unit>
+      <trans-unit id="3145c750" xml:space="preserve">
+        <source>#### Important notes
+
+-   All [`system.run`](/manual/config/items/itemtypes/zabbix_agent/#system.run) items are disabled by default (even when `DenyKey` is empty), as if `DenyKey=system.run[*]` was set as the [last rule](#allowdeny-rule-order).
+    Because of this, you can allow specific `system.run` items without explicitly denying other `system.run` items.
+
+-   An item specified in `AllowKey` must also be specified in `DenyKey` (except for `system.run` items); otherwise, Zabbix agent **will not start**.
+
+-   If possible, use `AllowKey` to allow only required items and deny everything else.
+    Some keys can be abused to read unintended files via path traversal (e.g., `vfs.file.contents["../../../../etc/passwd"]`), and new Zabbix agent versions may introduce keys not covered by your `DenyKey` rules.
+
+-   `AllowKey` and `DenyKey` configuration does not affect `HostnameItem`, `HostMetadataItem`, or `HostInterfaceItem` agent parameters.
+
+-   Denied items become unsupported without any hints or error messages; for example:
+    -   Zabbix agent [`--print (-p)`](/manual/concepts/agent#options) command-line parameter will not show denied item keys.
+    -   Zabbix agent [`--test (-t)`](/manual/concepts/agent#options) command-line parameter will return "Unsupported item key." for denied item keys.
+    -   When logging is activated (`LogRemoteCommands=1`), Zabbix agent log file will not log denied [remote commands](/manual/config/notifications/action/operation/remote_command).</source>
+        <target>#### Notas importantes
+
+-   Todos os itens [`system.run`](/manual/config/items/itemtypes/zabbix_agent/#system.run) estão desabilitados por padrão (mesmo quando `DenyKey` está vazio), como se `DenyKey=system.run[*]` estivesse definido como a [última regra](#allowdeny-rule-order).
+    Por causa disso, você pode permitir itens `system.run` específicos sem negar explicitamente outros itens `system.run`.
+
+-   Um item especificado em `AllowKey` também deve ser especificado em `DenyKey` (exceto para itens `system.run`); caso contrário, o agent Zabbix **não iniciará**.
+
+-   Se possível, use `AllowKey` para permitir apenas os itens necessários e negar todo o resto.
+    Algumas chaves podem ser abusadas para ler arquivos não intencionais via path traversal (por exemplo, `vfs.file.contents["../../../../etc/passwd"]`), e novas versões do agent Zabbix podem introduzir chaves não cobertas por suas regras `DenyKey`.
+
+-   A configuração de `AllowKey` e `DenyKey` não afeta os parâmetros do agent `HostnameItem`, `HostMetadataItem` ou `HostInterfaceItem`.
+
+-   Itens negados tornam-se não suportados sem qualquer dica ou mensagem de erro; por exemplo:
+    -   O parâmetro de linha de comando do agent Zabbix [`--print (-p)`](/manual/concepts/agent#options) não mostrará as chaves de itens negados.
+    -   O parâmetro de linha de comando do agent Zabbix [`--test (-t)`](/manual/concepts/agent#options) retornará "Unsupported item key." para as chaves de itens negados.
+    -   Quando o log está ativado (`LogRemoteCommands=1`), o arquivo de log do agent Zabbix não registrará [comandos remotos](/manual/config/notifications/action/operation/remote_command) negados.</target>
+      </trans-unit>
+      <trans-unit id="66ec4bb8" xml:space="preserve">
+        <source>#### Allow/deny rule order
+
+You can specify an unlimited number of `AllowKey` or `DenyKey` rules, though their order matters.
+
+-   Rules are evaluated one by one, from top to bottom.
+-   When an item key matches a rule, it is either allowed or denied, and rule evaluation stops.
+
+For example, when evaluating `vfs.file.contents[/etc/passwd]`, the rules are processed as follows:
+
+```default
+AllowKey=vfs.file.contents[/tmp/app.log]    # Item key pattern does not match, agent proceeds to the next rule.
+AllowKey=vfs.file.contents[/etc/passwd]     # Item key pattern matches; agent allows the item check and stops rule evaluation.
+DenyKey=vfs.file.*[*]                       # Agent ignores the rule, as the evaluation has stopped.
+```
+
+The following rule order will deny the item check:
+
+```default
+DenyKey=vfs.file.*[*]                       # Item key pattern matches; agent denies the item check and stops rule evaluation.
+AllowKey=vfs.file.contents[/etc/passwd]     # Agent ignores the rule, as the evaluation has stopped.
+AllowKey=vfs.file.contents[/tmp/app.log]    # Agent ignores the rule, as the evaluation has stopped.
+```</source>
+        <target>#### Ordem das regras de permitir/negar
+
+Você pode especificar um número ilimitado de regras `AllowKey` ou `DenyKey`, embora a ordem delas seja importante.
+
+-   As regras são avaliadas uma a uma, de cima para baixo.
+-   Quando uma chave de item corresponde a uma regra, ela é permitida ou negada, e a avaliação das regras é interrompida.
+
+Por exemplo, ao avaliar `vfs.file.contents[/etc/passwd]`, as regras são processadas da seguinte forma:
+
+```default
+AllowKey=vfs.file.contents[/tmp/app.log]    # O padrão da chave do item não corresponde, o agent prossegue para a próxima regra.
+AllowKey=vfs.file.contents[/etc/passwd]     # O padrão da chave do item corresponde; o agent permite a checagem do item e interrompe a avaliação das regras.
+DenyKey=vfs.file.*[*]                       # O agent ignora a regra, pois a avaliação foi interrompida.
+```
+
+A seguinte ordem de regras irá negar a checagem do item:
+
+```default
+DenyKey=vfs.file.*[*]                       # O padrão da chave do item corresponde; o agent nega a checagem do item e interrompe a avaliação das regras.
+AllowKey=vfs.file.contents[/etc/passwd]     # O agent ignora a regra, pois a avaliação foi interrompida.
+AllowKey=vfs.file.contents[/tmp/app.log]    # O agent ignora a regra, pois a avaliação foi interrompida.
+```</target>
+      </trans-unit>
+      <trans-unit id="253ad144" xml:space="preserve">
+        <source>#### Examples
+
+The following examples show common configuration patterns for `AllowKey` and `DenyKey`.</source>
+        <target>#### Exemplos
+
+Os exemplos a seguir mostram padrões comuns de configuração para `AllowKey` e `DenyKey`.</target>
+      </trans-unit>
+      <trans-unit id="19895d10" xml:space="preserve">
+        <source>##### Allowing specific checks and commands
+
+Allow only two [`vfs.file`](/manual/config/items/itemtypes/zabbix_agent#vfs.file.cksum) item checks and two [`system.run`](/manual/config/items/itemtypes/zabbix_agent#system.run) commands:
+
+```default
+AllowKey=vfs.file.contents[/tmp/app.log]
+AllowKey=vfs.file.size[/tmp/app.log]
+AllowKey=system.run[/usr/bin/uptime]
+AllowKey=system.run[/usr/bin/df -h /]
+DenyKey=vfs.file.*[*]
+```
+
+::: noteclassic
+Setting `DenyKey=system.run[*]` is unnecessary, because all other `system.run` commands are denied by default.
+:::</source>
+        <target>##### Permitindo verificações e comandos específicos
+
+Permitir apenas duas verificações de item [`vfs.file`](/manual/config/items/itemtypes/zabbix_agent#vfs.file.cksum) e dois comandos [`system.run`](/manual/config/items/itemtypes/zabbix_agent#system.run):
+
+```default
+AllowKey=vfs.file.contents[/tmp/app.log]
+AllowKey=vfs.file.size[/tmp/app.log]
+AllowKey=system.run[/usr/bin/uptime]
+AllowKey=system.run[/usr/bin/df -h /]
+DenyKey=vfs.file.*[*]
+```
+
+::: noteclassic
+Definir `DenyKey=system.run[*]` é desnecessário, pois todos os outros comandos `system.run` são negados por padrão.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3cc5f239" xml:space="preserve">
+        <source>##### Allowing scripts
+
+Allow Zabbix agent to execute scripts on hosts via all available methods:
+
+-   [Global scripts](/manual/web_interface/frontend_sections/alerts/scripts) that can be executed in the frontend or via API (this method always uses the `system.run[myscript.sh]` key)
+-   Remote commands from [action operations](/manual/config/notifications/action/operation#operation-details) (this method always uses the `system.run[myscript.sh,nowait]` key)
+-   [`system.run`](/manual/config/items/itemtypes/zabbix_agent#system.run) Zabbix agent items with the script, for example:
+    -   `system.run[myscript.sh]`
+    -   `system.run[myscript.sh,wait]`
+    -   `system.run[myscript.sh,nowait]`
+
+```default
+AllowKey=system.run[myscript.sh,*]
+```
+
+To control the `wait`/`nowait` parameter, you must set a different rule.
+For example, you can allow only `system.run[myscript.sh,wait]` items, thus excluding other methods:
+
+```default
+AllowKey=system.run[myscript.sh,wait]
+```</source>
+        <target>##### Permitindo scripts
+
+Permita que o agent Zabbix execute scripts em hosts por todos os métodos disponíveis:
+
+-   [Scripts globais](/manual/web_interface/frontend_sections/alerts/scripts) que podem ser executados no frontend ou via API (este método sempre usa a chave `system.run[myscript.sh]`)
+-   Comandos remotos de [operações de ação](/manual/config/notifications/action/operation#operation-details) (este método sempre usa a chave `system.run[myscript.sh,nowait]`)
+-   Itens do agent Zabbix [`system.run`](/manual/config/items/itemtypes/zabbix_agent#system.run) com o script, por exemplo:
+    -   `system.run[myscript.sh]`
+    -   `system.run[myscript.sh,wait]`
+    -   `system.run[myscript.sh,nowait]`
+
+```default
+AllowKey=system.run[myscript.sh,*]
+```
+
+Para controlar o parâmetro `wait`/`nowait`, você deve definir uma regra diferente.
+Por exemplo, você pode permitir apenas itens `system.run[myscript.sh,wait]`, excluindo assim outros métodos:
+
+```default
+AllowKey=system.run[myscript.sh,wait]
+```</target>
+      </trans-unit>
+      <trans-unit id="1965a7d7" xml:space="preserve">
+        <source>##### Securing allow/deny rules
+
+This example shows how to secure overly permissive `AllowKey` or `DenyKey` rules.
+
+Consider the following rules:
+
+```default
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat*"]
+DenyKey=vfs.file.*
+DenyKey=system.cpu.load[*]
+```
+
+::: noteclassic
+On Windows, you must escape spaces in the path using a caret (`^`).
+:::
+
+These rules contain a wildcard (`*`), which can be misused:
+
+-   The `test.bat` script can be executed with any arguments, including unintended ones.
+-   The `vfs.file.*` pattern matches only item keys without parameters; however, all [`vfs.file`](/manual/config/items/itemtypes/zabbix_agent#vfs.file.cksum) items require parameters.
+-   The `system.cpu.load[*]` pattern matches only item keys with parameters; however [`system.cpu.load`](/manual/config/items/itemtypes/zabbix_agent#system.cpu.load) items do not require parameters.
+
+To secure these rules, explicitly allow executing `test.bat` only with specific arguments, and deny correct item key patterns; for example:
+
+```default
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat status"]
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat version"]
+DenyKey=vfs.file.*[*]
+DenyKey=system.cpu.load
+DenyKey=system.cpu.load[*]
+```
+
+You can test the rules by running the following commands, which will return `ZBX_NOTSUPPORTED`.
+
+```bash
+cd "C:\Program Files\Zabbix Agent 2"
+zabbix_agent2.exe -t system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat debug"]
+zabbix_agent2.exe -t vfs.file.size["C:\ProgramData\MyApp\config.ini"]
+zabbix_agent2.exe -t vfs.file.contents["C:\Windows\System32\drivers\etc\hosts"]
+zabbix_agent2.exe -t system.cpu.load
+zabbix_agent2.exe -t system.cpu.load[all,avg1]
+```</source>
+        <target>##### Protegendo regras allow/deny
+
+Este exemplo mostra como proteger regras `AllowKey` ou `DenyKey` excessivamente permissivas.
+
+Considere as seguintes regras:
+
+```default
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat*"]
+DenyKey=vfs.file.*
+DenyKey=system.cpu.load[*]
+```
+
+::: noteclassic
+No Windows, você deve escapar os espaços no caminho usando um acento circunflexo (`^`).
+:::
+
+Essas regras contêm um curinga (`*`), que pode ser mal utilizado:
+
+-   O script `test.bat` pode ser executado com quaisquer argumentos, incluindo argumentos não intencionais.
+-   O padrão `vfs.file.*` corresponde apenas a chaves de item sem parâmetros; no entanto, todos os itens [`vfs.file`](/manual/config/items/itemtypes/zabbix_agent#vfs.file.cksum) requerem parâmetros.
+-   O padrão `system.cpu.load[*]` corresponde apenas a chaves de item com parâmetros; no entanto, os itens [`system.cpu.load`](/manual/config/items/itemtypes/zabbix_agent#system.cpu.load) não requerem parâmetros.
+
+Para proteger essas regras, permita explicitamente a execução de `test.bat` apenas com argumentos específicos e negue padrões corretos de chaves de item; por exemplo:
+
+```default
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat status"]
+AllowKey=system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat version"]
+DenyKey=vfs.file.*[*]
+DenyKey=system.cpu.load
+DenyKey=system.cpu.load[*]
+```
+
+Você pode testar as regras executando os seguintes comandos, que retornarão `ZBX_NOTSUPPORTED`.
+
+```bash
+cd "C:\Program Files\Zabbix Agent 2"
+zabbix_agent2.exe -t system.run["C:\Program^ Files\Zabbix^ Agent^ 2\scripts\test.bat debug"]
+zabbix_agent2.exe -t vfs.file.size["C:\ProgramData\MyApp\config.ini"]
+zabbix_agent2.exe -t vfs.file.contents["C:\Windows\System32\drivers\etc\hosts"]
+zabbix_agent2.exe -t system.cpu.load
+zabbix_agent2.exe -t system.cpu.load[all,avg1]
+```</target>
+      </trans-unit>
+      <trans-unit id="16bccaff" xml:space="preserve">
+        <source>##### Pattern examples
+
+The following table shows how item key patterns are matched:
+
+-   A key matches the pattern only if it meets **all** conditions in the *Matches* column.
+-   Parameters must be fully enclosed in square brackets (e.g., `vfs.file.contents[*` and `vfs.file.contents*utf8]` are invalid patterns).
+
+|Pattern|Matches|Examples|
+|--|----|----|
+|`*`|Any key with or without parameters| |
+|`vfs.file.*`|Key starts with `vfs.file.`&lt;br&gt;No parameters|Matches:&lt;br&gt;`vfs.file.size`&lt;br&gt;`vfs.file.contents`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;`vfs.file.size[/var/log/app.log]`|
+|`vfs.*.contents`|Key starts with `vfs.`&lt;br&gt;Key ends with `.contents`&lt;br&gt;No parameters|Matches: &lt;br&gt;`vfs..contents`&lt;br&gt;`vfs.mount.point.file.contents`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.contents`&lt;br&gt;`vfs.file.contents[]`|
+|`vfs.file.*[*]`|Key starts with `vfs.file.`&lt;br&gt;Any or empty parameters|Matches&lt;br&gt;`vfs.file.get.custom[]`&lt;br&gt;`vfs.file.size[/var/log/app.log, utf8]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.get.custom`|
+|`vfs.file.contents`|Key is `vfs.file.contents`&lt;br&gt;No parameters|Matches:&lt;br&gt;`vfs.file.contents`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[/etc/passwd]`|
+|`vfs.file.contents[]`|Key is `vfs.file.contents[]`&lt;br&gt;Empty parameters|Matches:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents`|
+|`vfs.file.contents[*]`|Key is `vfs.file.contents`&lt;br&gt;Any or empty parameters|Matches:&lt;br&gt;`vfs.file.contents[/path/to/file]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents`|
+|`vfs.file.contents[/etc/passwd,*]`|Key is `vfs.file.contents`&lt;br&gt;First parameter is `/etc/passwd`&lt;br&gt;Any or empty second parameter|Matches:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;`vfs.file.contents[/etc/passwd]`|
+|`vfs.file.contents[*passwd*]`|Key is `vfs.file.contents`&lt;br&gt;First parameter includes `passwd`&lt;br&gt;No second parameter|Matches:&lt;br&gt;`vfs.file.contents[/etc/passwd]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`|
+|`vfs.file.contents[*passwd*,*]`|Key is `vfs.file.contents`&lt;br&gt;First parameter includes `passwd`&lt;br&gt;Any or empty second parameter|Matches:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[/etc/passwd]`&lt;br&gt;`vfs.file.contents[/tmp/test]`|
+|`vfs.file.contents[/etc/passwd,utf8]`|Key is `vfs.file.contents`&lt;br&gt;First parameter is `/etc/passwd`&lt;br&gt;Second parameter is `utf8`|Matches:&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Does not match:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf16]`|</source>
+        <target>##### Exemplos de padrões
+
+A tabela a seguir mostra como os padrões de chave de item são correspondidos:
+
+-   Uma chave corresponde ao padrão apenas se atender a **todas** as condições na coluna *Corresponde*.
+-   Os parâmetros devem estar totalmente entre colchetes (por exemplo, `vfs.file.contents[*` e `vfs.file.contents*utf8]` são padrões inválidos).
+
+|Padrão|Corresponde|Exemplos|
+|--|----|----|
+|`*`|Qualquer chave com ou sem parâmetros| |
+|`vfs.file.*`|A chave começa com `vfs.file.`&lt;br&gt;Sem parâmetros|Corresponde:&lt;br&gt;`vfs.file.size`&lt;br&gt;`vfs.file.contents`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;`vfs.file.size[/var/log/app.log]`|
+|`vfs.*.contents`|A chave começa com `vfs.`&lt;br&gt;A chave termina com `.contents`&lt;br&gt;Sem parâmetros|Corresponde: &lt;br&gt;`vfs..contents`&lt;br&gt;`vfs.mount.point.file.contents`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.contents`&lt;br&gt;`vfs.file.contents[]`|
+|`vfs.file.*[*]`|A chave começa com `vfs.file.`&lt;br&gt;Qualquer parâmetro ou vazio|Corresponde&lt;br&gt;`vfs.file.get.custom[]`&lt;br&gt;`vfs.file.size[/var/log/app.log, utf8]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.get.custom`|
+|`vfs.file.contents`|A chave é `vfs.file.contents`&lt;br&gt;Sem parâmetros|Corresponde:&lt;br&gt;`vfs.file.contents`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd]`|
+|`vfs.file.contents[]`|A chave é `vfs.file.contents[]`&lt;br&gt;Parâmetros vazios|Corresponde:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents`|
+|`vfs.file.contents[*]`|A chave é `vfs.file.contents`&lt;br&gt;Qualquer parâmetro ou vazio|Corresponde:&lt;br&gt;`vfs.file.contents[/path/to/file]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents`|
+|`vfs.file.contents[/etc/passwd,*]`|A chave é `vfs.file.contents`&lt;br&gt;O primeiro parâmetro é `/etc/passwd`&lt;br&gt;Qualquer segundo parâmetro ou vazio|Corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[]`&lt;br&gt;`vfs.file.contents[/etc/passwd]`|
+|`vfs.file.contents[*passwd*]`|A chave é `vfs.file.contents`&lt;br&gt;O primeiro parâmetro inclui `passwd`&lt;br&gt;Sem segundo parâmetro|Corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`|
+|`vfs.file.contents[*passwd*,*]`|A chave é `vfs.file.contents`&lt;br&gt;O primeiro parâmetro inclui `passwd`&lt;br&gt;Qualquer segundo parâmetro ou vazio|Corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd]`&lt;br&gt;`vfs.file.contents[/tmp/test]`|
+|`vfs.file.contents[/etc/passwd,utf8]`|A chave é `vfs.file.contents`&lt;br&gt;O primeiro parâmetro é `/etc/passwd`&lt;br&gt;O segundo parâmetro é `utf8`|Corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd,utf8]`&lt;br&gt;&lt;br&gt;Não corresponde:&lt;br&gt;`vfs.file.contents[/etc/passwd,]`&lt;br&gt;`vfs.file.contents[/etc/passwd,utf16]`|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

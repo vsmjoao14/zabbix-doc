@@ -1,0 +1,321 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/macros/user_macros.md">
+    <body>
+      <trans-unit id="d30dc182" xml:space="preserve">
+        <source># 2 User macros</source>
+        <target># 2 Macros de usuário</target>
+      </trans-unit>
+      <trans-unit id="3e220640" xml:space="preserve">
+        <source>#### Overview
+
+User macros are supported in Zabbix for greater flexibility, in addition
+to the macros [supported](/manual/appendix/macros/supported_by_location)
+out-of-the-box.
+
+User macros can be defined on global, template and host level. These
+macros have a special syntax:
+
+    {$MACRO}
+
+Zabbix resolves macros according to the following precedence:
+
+1.  host level macros (checked first)
+2.  macros defined for first level templates of the host (i.e.,
+    templates linked directly to the host), sorted by template ID
+3.  macros defined for second level templates of the host, sorted by
+    template ID
+4.  macros defined for third level templates of the host, sorted by
+    template ID, etc.
+5.  global macros (checked last)
+
+In other words, if a macro does not exist for a host, Zabbix will try to
+find it in the host templates of increasing depth. If still not found, a
+global macro will be used, if exists.
+
+::: notewarning
+If a macro with the **same name** exists on multiple
+linked templates of the same level, the macro from the template with the
+lowest ID will be used. Thus having macros with the same name in
+multiple templates is a configuration risk.
+:::
+
+If Zabbix is unable to find a macro, the macro will not be resolved.
+
+::: noteimportant
+Macros (including user macros) are left unresolved
+in the Configuration section (for example, in the trigger list) by
+design to make complex configuration more transparent.
+:::
+
+User macros can be used in:
+
+-   item name
+-   item key parameter
+-   item update intervals and flexible intervals
+-   trigger name and description
+-   trigger expression parameters and constants (see
+    [examples](#examples))
+-   many other locations - see the [full
+    list](/manual/appendix/macros/supported_by_location_user)</source>
+        <target>#### Visão geral
+
+Macros de usuário são suportadas no Zabbix para maior flexibilidade, além das macros [suportadas](/manual/appendix/macros/supported_by_location) por padrão.
+
+Macros de usuário podem ser definidas em nível global, de template e de host. Essas macros têm uma sintaxe especial:
+
+    {$MACRO}
+
+O Zabbix resolve as macros de acordo com a seguinte precedência:
+
+1.  macros em nível de host (verificadas primeiro)
+2.  macros definidas para templates de primeiro nível do host (ou seja, templates vinculados diretamente ao host), ordenadas pelo ID do template
+3.  macros definidas para templates de segundo nível do host, ordenadas pelo ID do template
+4.  macros definidas para templates de terceiro nível do host, ordenadas pelo ID do template, etc.
+5.  macros globais (verificadas por último)
+
+Em outras palavras, se uma macro não existir para um host, o Zabbix tentará encontrá-la nos templates do host em profundidade crescente. Se ainda não for encontrada, uma macro global será usada, se existir.
+
+::: notewarning
+Se uma macro com o **mesmo nome** existir em vários templates vinculados do mesmo nível, a macro do template com o menor ID será usada. Portanto, ter macros com o mesmo nome em vários templates é um risco de configuração.
+:::
+
+Se o Zabbix não conseguir encontrar uma macro, a macro não será resolvida.
+
+::: noteimportant
+As macros (incluindo macros de usuário) permanecem não resolvidas na seção de Configuração (por exemplo, na lista de triggers) por design, para tornar a configuração complexa mais transparente.
+:::
+
+Macros de usuário podem ser usadas em:
+
+-   nome do item
+-   parâmetro da chave do item
+-   intervalos de atualização do item e intervalos flexíveis
+-   nome e descrição do trigger
+-   parâmetros e constantes de expressão do trigger (veja [exemplos](#examples))
+-   muitos outros locais - veja a [lista completa](/manual/appendix/macros/supported_by_location_user)</target>
+      </trans-unit>
+      <trans-unit id="e3755145" xml:space="preserve">
+        <source>##### Common use cases of global and host macros
+
+-   use a global macro in several locations; then change the macro value
+    and apply configuration changes to all locations with one click
+-   take advantage of templates with host-specific attributes:
+    passwords, port numbers, file names, regular expressions, etc.</source>
+        <target>##### Casos de uso comuns de macros globais e de host
+
+-   use uma macro global em vários locais; depois altere o valor da macro
+    e aplique as alterações de configuração a todos os locais com um clique
+-   aproveite os templates com atributos específicos do host:
+    senhas, números de porta, nomes de arquivos, expressões regulares, etc.</target>
+      </trans-unit>
+      <trans-unit id="60e46db2" xml:space="preserve">
+        <source>::: notetip
+It is advisable to use host macros instead of global macros because adding, updating or deleting global macros forces incremental configuration update for all hosts. For more information, see [Passive and active agent checks](/manual/appendix/items/activepassive#active-checks).
+:::</source>
+        <target>::: notetip
+É recomendável usar macros de host em vez de macros globais, pois adicionar, atualizar ou excluir macros globais força a atualização incremental da configuração para todos os hosts. Para mais informações, consulte [Verificações passivas e ativas do agent](/manual/appendix/items/activepassive#active-checks).
+:::</target>
+      </trans-unit>
+      <trans-unit id="561314a3" xml:space="preserve">
+        <source>#### Configuration
+
+To define user macros, go to the corresponding location in the frontend:
+
+-   for global macros, visit *Administration → Macros*
+-   for host and template level macros, open host or template properties
+    and look for the *Macros* tab
+
+A user macro has the following attributes:
+
+![](../../../../assets/en/manual/config/macros/user_macros.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Macro*|Macro name. The name must be wrapped in curly brackets and start with a dollar sign.&lt;br&gt;Example: {$FRONTEND\_URL}. The following characters are allowed in the macro names: **A-Z** (uppercase only) , **0-9** , **\_** , **.**|
+|*Value*|Macro value. Three value types are supported:&lt;br&gt;**Text** (default) - plain-text value&lt;br&gt;**[Secret text](/manual/config/macros/secret_macros#secret_text)** - the value is masked with asterisks&lt;br&gt; **[Vault secret](/manual/config/macros/secret_macros#vault_secret)** - the value contains a path/query to a [vault secret](/manual/config/secrets). &lt;br&gt;&lt;br&gt;To change the value type click on the button at the end of the value input field.&lt;br&gt;&lt;br&gt;Maximum length of a user macro value is 2048 characters.|
+|*Description*|Text field used to provide more information about this macro.|
+
+When configuring user macros, **note** the following context-specific behaviors:
+
+-   if user macros are used in template items or triggers, consider adding those macros to the template as well (even if they are defined globally); that way, *Text* type macros will work as expected after exporting the template to XML and importing into another system (secret macro values are not [exported](/manual/xml_export_import))
+-   if user macros are used in trigger expressions, those macros will resolve only if referencing a parameter or constant; they will NOT resolve if referencing a host, item key, function, operator, or another trigger expression (secret macros cannot be used in trigger expressions)
+-   if user macros are used on a host that has a low-level discovery rule with host prototypes, [discovered hosts](/manual/discovery/low_level_discovery/host_prototypes#discovered-hosts) will inherit all user macros defined on that host</source>
+        <target>#### Configuração
+
+Para definir macros de usuário, vá até o local correspondente no frontend:
+
+-   para macros globais, acesse *Administração → Macros*
+-   para macros em nível de host e template, abra as propriedades do host ou template e procure pela aba *Macros*
+
+Uma macro de usuário possui os seguintes atributos:
+
+![](../../../../assets/en/manual/config/macros/user_macros.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Macro*|Nome da macro. O nome deve estar entre chaves e começar com um cifrão.&lt;br&gt;Exemplo: {$FRONTEND\_URL}. Os seguintes caracteres são permitidos nos nomes das macros: **A-Z** (apenas maiúsculas), **0-9**, **\_**, **.**|
+|*Valor*|Valor da macro. Três tipos de valor são suportados:&lt;br&gt;**Texto** (padrão) - valor em texto simples&lt;br&gt;**[Texto secreto](/manual/config/macros/secret_macros#secret_text)** - o valor é mascarado com asteriscos&lt;br&gt; **[Segredo do Vault](/manual/config/macros/secret_macros#vault_secret)** - o valor contém um caminho/consulta para um [segredo do vault](/manual/config/secrets). &lt;br&gt;&lt;br&gt;Para alterar o tipo de valor, clique no botão ao final do campo de valor.&lt;br&gt;&lt;br&gt;O comprimento máximo do valor de uma macro de usuário é de 2048 caracteres.|
+|*Descrição*|Campo de texto usado para fornecer mais informações sobre esta macro.|
+
+Ao configurar macros de usuário, **observe** os seguintes comportamentos específicos de contexto:
+
+-   se macros de usuário forem usadas em items ou triggers de template, considere adicionar essas macros também ao template (mesmo que estejam definidas globalmente); dessa forma, macros do tipo *Texto* funcionarão conforme o esperado após exportar o template para XML e importar em outro sistema (valores de macros secretas não são [exportados](/manual/xml_export_import))
+-   se macros de usuário forem usadas em expressões de trigger, essas macros serão resolvidas apenas se fizerem referência a um parâmetro ou constante; elas NÃO serão resolvidas se fizerem referência a um host, chave de item, função, operador ou outra expressão de trigger (macros secretas não podem ser usadas em expressões de trigger)
+-   se macros de usuário forem usadas em um host que possui uma regra de descoberta de baixo nível com protótipos de host, os [hosts descobertos](/manual/discovery/low_level_discovery/host_prototypes#discovered-hosts) herdarão todas as macros de usuário definidas nesse host</target>
+      </trans-unit>
+      <trans-unit id="4c860844" xml:space="preserve">
+        <source>#### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b9cf8f56" xml:space="preserve">
+        <source>##### Example 1
+
+Use of host-level macro in the "Status of SSH daemon" item key:
+
+`net.tcp.service[ssh,,{$SSH_PORT}]`
+
+This item can be assigned to multiple hosts, providing that the value of
+**{$SSH\_PORT}** is defined on those hosts.</source>
+        <target>##### Exemplo 1
+
+Uso de macro de nível de host na chave do item "Status do daemon SSH":
+
+`net.tcp.service[ssh,,{$SSH_PORT}]`
+
+Este item pode ser atribuído a vários hosts, desde que o valor de
+**{$SSH\_PORT}** esteja definido nesses hosts.</target>
+      </trans-unit>
+      <trans-unit id="0fa7cf4a" xml:space="preserve">
+        <source>##### Example 2
+
+Use of host-level macro in the "CPU load is too high" trigger:
+
+`last(/ca_001/system.cpu.load[,avg1])&gt;{$MAX_CPULOAD}`
+
+Such a trigger would be created on the template, not edited in
+individual hosts.
+
+::: notetip
+If you want to use the amount of values as the function
+parameter (for example, **max(/host/key,\#3)**), include hash mark in
+the macro definition like this: SOME\_PERIOD =&gt; \#3
+:::</source>
+        <target>##### Exemplo 2
+
+Uso de macro de nível de host no trigger "CPU load is too high":
+
+`last(/ca_001/system.cpu.load[,avg1])&gt;{$MAX_CPULOAD}`
+
+Esse trigger seria criado no template, não editado em hosts individuais.
+
+::: notetip
+Se você quiser usar a quantidade de valores como parâmetro da função (por exemplo, **max(/host/key,\#3)**), inclua o símbolo de cerquilha na definição da macro assim: SOME\_PERIOD =&gt; \#3
+:::</target>
+      </trans-unit>
+      <trans-unit id="36dc94ca" xml:space="preserve">
+        <source>##### Example 3
+
+Use of two macros in the "CPU load is too high" trigger:
+
+`min(/ca_001/system.cpu.load[,avg1],{$CPULOAD_PERIOD})&gt;{$MAX_CPULOAD}`
+
+Note that a macro can be used as a parameter of trigger function, in
+this example function **min()**.</source>
+        <target>##### Exemplo 3
+
+Uso de duas macros no trigger "CPU load is too high":
+
+`min(/ca_001/system.cpu.load[,avg1],{$CPULOAD_PERIOD})&gt;{$MAX_CPULOAD}`
+
+Observe que uma macro pode ser usada como parâmetro da função do trigger, neste exemplo a função **min()**.</target>
+      </trans-unit>
+      <trans-unit id="0dabfae5" xml:space="preserve">
+        <source>##### Example 4
+
+Synchronize the agent unavailability condition with the item update
+interval:
+
+-   define {$INTERVAL} macro and use it in the item update interval;
+-   use {$INTERVAL} as parameter of the agent unavailability trigger:
+
+`nodata(/ca_001/agent.ping,{$INTERVAL})=1`</source>
+        <target>##### Exemplo 4
+
+Sincronize a condição de indisponibilidade do agent com o intervalo de atualização do item:
+
+-   defina a macro {$INTERVAL} e use-a no intervalo de atualização do item;
+-   use {$INTERVAL} como parâmetro do trigger de indisponibilidade do agent:
+
+`nodata(/ca_001/agent.ping,{$INTERVAL})=1`</target>
+      </trans-unit>
+      <trans-unit id="0f8052f1" xml:space="preserve">
+        <source>##### Example 5
+
+Centralize configuration of working hours:
+
+-   create a global {$WORKING\_HOURS} macro equal to `1-5,09:00-18:00`;
+-   use it in the *Working time* field in *Administration* → *General* →
+    *GUI*;
+-   use it in the *When active* field in *Users* → *Users*, *Media* tab of a user;
+-   use it to set up more frequent item polling during working hours:
+
+![](../../../../assets/en/manual/config/macros/usermacro_example5.png)
+
+-   use it in the *Time period* action condition;
+-   adjust the working time in *Administration* → *Macros*,
+    if needed.</source>
+        <target>##### Exemplo 5
+
+Centralize a configuração do horário de trabalho:
+
+-   crie uma macro global {$WORKING\_HOURS} igual a `1-5,09:00-18:00`;
+-   use-a no campo *Horário de trabalho* em *Administração* → *Geral* →
+    *GUI*;
+-   use-a no campo *Quando ativo* em *Usuários* → *Usuários*, aba *Mídias* de um usuário;
+-   use-a para configurar uma coleta de item mais frequente durante o horário de trabalho:
+
+![](../../../../assets/en/manual/config/macros/usermacro_example5.png)
+
+-   use-a na condição de ação *Período de tempo*;
+-   ajuste o horário de trabalho em *Administração* → *Macros*,
+    se necessário.</target>
+      </trans-unit>
+      <trans-unit id="3c2ac944" xml:space="preserve">
+        <source>##### Example 6
+
+Use host prototype macro to configure items for discovered hosts:
+
+-   on a host prototype define user macro {$SNMPVALUE} with
+    {\#SNMPVALUE} [low-level
+    discovery](/manual/config/macros/lld_macros) macro as a value:
+
+![](../../../../assets/en/manual/config/macros/usermacro_example6.png)
+
+-   assign *Generic SNMPv2* template to the host prototype;
+-   use {$SNMPVALUE} in the *SNMP OID* field of *Generic SNMPv2*
+    template items.</source>
+        <target>##### Exemplo 6
+
+Use a macro de protótipo de host para configurar items para hosts descobertos:
+
+-   em um protótipo de host, defina a macro de usuário {$SNMPVALUE} com
+    a macro {\#SNMPVALUE} [descoberta de baixo nível](/manual/config/macros/lld_macros) como valor:
+
+![](../../../../assets/en/manual/config/macros/usermacro_example6.png)
+
+-   atribua o template *Generic SNMPv2* ao protótipo de host;
+-   use {$SNMPVALUE} no campo *SNMP OID* dos items do template *Generic SNMPv2*.</target>
+      </trans-unit>
+      <trans-unit id="44ca625a" xml:space="preserve">
+        <source>#### User macro context
+
+See [user macros with
+context](/manual/config/macros/user_macros_context).</source>
+        <target>#### Contexto de macro de usuário
+
+Veja [macros de usuário com contexto](/manual/config/macros/user_macros_context).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

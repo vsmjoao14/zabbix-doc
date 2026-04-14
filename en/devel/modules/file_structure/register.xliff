@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="devel/modules/file_structure/register.md">
+    <body>
+      <trans-unit id="8ac5649a" xml:space="preserve">
+        <source># Register a new module
+
+This section explains how to add a new module to Zabbix frontend.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/modules/file_structure/register.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cfc878a8" xml:space="preserve">
+        <source>## Pre-requisites
+
+Before proceeding make sure, that:
+
+- The module is located inside the *modules* directory of your Zabbix frontend installation (for example, *zabbix/ui/modules*).
+- The module has at least a basic version of [manifest.json](/devel/modules/file_structure/manifest) file.
+- You have access to the Administration menu section in Zabbix (requires Super admin user role type).
+
+:::notetip
+The frontend will not install or even recognize incompatible modules.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/modules/file_structure/register.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="65ec7200" xml:space="preserve">
+        <source>## Adding a module
+
+Open *Administration→General→Modules* page and press *Scan directory*.
+
+![](../../../../assets/en/devel/modules/tutorials/widget/scan_dir.png)
+
+Locate your module in the list and activate it.
+
+To activate a module, press on the *Disabled* hyperlink - the module's state will change to *Enabled*.
+
+Press on the module name to view additional information about the module, such as author, version, or short description (if defined in the manifest).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/modules/file_structure/register.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b30bf9b8" xml:space="preserve">
+        <source>## Widget preview
+
+Widget modules, once added, become immediately visible in the dashboard widget list.
+
+You can open a dashboard, switch to the edit mode and add the widget to the dashboard as usual.
+
+When you make some changes to the widget, refresh the dashboard to view how the widget looks with the most recent updates.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/devel/modules/file_structure/register.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

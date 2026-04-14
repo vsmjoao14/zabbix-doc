@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/ipmi_sensors.md">
+    <body>
+      <trans-unit id="d10ce153" xml:space="preserve">
+        <source># 7 Discovery of IPMI sensors</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="de00bb83" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to automatically discover IPMI sensors.
+
+To do that, you may use a combination of:
+
+-   the `ipmi.get` IPMI item as the
+    master item
+-   dependent low-level discovery rule and item prototypes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5d32b87c" xml:space="preserve">
+        <source>#### Configuration</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d4ca9138" xml:space="preserve">
+        <source>##### Master item
+
+Create an IPMI item using the following key:
+
+    ipmi.get
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/ipmi_get_item.png)
+
+Set the type of information to "Text" for possibly big JSON data.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eacff693" xml:space="preserve">
+        <source>##### Dependent LLD rule
+
+Create a low-level discovery rule as "Dependent item" type:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/ipmi_get_lld.png)
+
+As master item select the `ipmi.get` item we created.
+
+In the "LLD macros" tab define a custom macro with the corresponding
+JSONPath:
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/ipmi_get_lld_b.png)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="11e01b0e" xml:space="preserve">
+        <source>##### Dependent item prototype
+
+Create an item prototype with "Dependent item" type in this LLD rule. As
+master item for this prototype select the `ipmi.get` item we created.
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/ipmi_get_prototype.png)
+
+Note the use of the {\#SENSOR\_ID} macro in the item prototype name and
+key:
+
+-   *Name*: IPMI value for sensor {\#SENSOR\_ID}
+-   *Key*: ipmi\_sensor\[{\#SENSOR\_ID}\]
+
+As type of information, *Numeric (unsigned)*.
+
+In the item prototype "Preprocessing" tab select JSONPath and use the
+following JSONPath expression as parameter:
+
+    $.[?(@.id=='{#SENSOR_ID}')].value.first()
+
+![](../../../../../assets/en/manual/discovery/low_level_discovery/ipmi_get_prototype_b.png)
+
+When discovery starts, one item per each IPMI sensor will be created.
+This item will return the integer value of the given sensor.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/discovery/low_level_discovery/examples/ipmi_sensors.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

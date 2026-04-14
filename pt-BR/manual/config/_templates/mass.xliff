@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/_templates/mass.md">
+    <body>
+      <trans-unit id="bfcc3bc2" xml:space="preserve">
+        <source># 5 Mass update</source>
+        <target># 5 Atualização em massa</target>
+      </trans-unit>
+      <trans-unit id="cb0c0890" xml:space="preserve">
+        <source>#### Overview
+
+Sometimes you may want to change some attribute for a number of
+templates at once. Instead of opening each individual template for
+editing, you may use the mass update function for that.</source>
+        <target>#### Visão geral
+
+Às vezes você pode querer mudar algum atributo para um número de
+modelos de uma só vez. Em vez de abrir cada modelo individual para
+edição, você pode usar a função de atualização em massa para isso.</target>
+      </trans-unit>
+      <trans-unit id="b2a07f91" xml:space="preserve">
+        <source>#### Using mass update
+
+To mass-update some templates, do the following:
+
+1. Mark the checkboxes before the templates you want to update in the [template list](/manual/web_interface/frontend_sections/data_collection/templates).
+2. Click on *Mass update* below the list.
+3. Navigate to the tab with required attributes (*Template*, *Tags*, *Macros* or *Value mapping*).
+4. Mark the checkboxes of any attribute to update and enter a new value for them.</source>
+        <target>#### Usando atualização em massa
+
+Para atualizar várias templates de uma vez, faça o seguinte:
+
+1. Marque as caixas de seleção antes das templates que você deseja atualizar na [lista de templates](/manual/web_interface/frontend_sections/data_collection/templates).
+2. Clique em *Atualização em massa* abaixo da lista.
+3. Navegue até a aba com os atributos necessários (*Template*, *Tags*, *Macros* ou *Mapeamento de valores*).
+4. Marque as caixas de seleção de qualquer atributo a ser atualizado e insira um novo valor para eles.</target>
+      </trans-unit>
+      <trans-unit id="be3b0440" xml:space="preserve">
+        <source>
+The **Template** tab contains general template mass update options.
+
+![](../../../../assets/en/manual/config/templates/templ_mass.png){width=600}
+
+The following options are available when selecting the respective button for the *Link templates* update:
+
+-   *Link* - specify which additional templates to link;
+-   *Replace* - specify which templates to link while at the same time unlinking any previously linked templates;
+-   *Unlink* - specify which templates to unlink.
+
+To specify the templates to link/unlink, start typing the template name in the auto-complete field until a dropdown appears offering the matching templates.
+Just scroll down to select the required templates.
+
+The *Clear when unlinking* option will allow to unlink any previously linked templates, as well as to remove all elements inherited from them (items, triggers, graphs, etc.).
+
+The following options are available when selecting the respective button
+for the *Template groups* update:
+
+-   *Add* - allows to specify additional template groups from the existing ones or enter completely new template groups for the templates;
+-   *Replace* - will remove the template from any existing template groups and replace them with the one(s) specified in this field (existing or new template groups);
+-   *Remove* - will remove specific template groups from templates.
+
+These fields are auto-complete - starting to type in them offers a
+dropdown of matching template groups. If the template group is new, it also
+appears in the dropdown and it is indicated by *(new)* after the string.
+Just scroll down to select.</source>
+        <target>A guia **Template** contém opções gerais de atualização em massa de templates.
+
+![](../../../../assets/en/manual/config/templates/templ_mass.png){width=600}
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão para a atualização de *Linkar templates*:
+
+-   *Linkar* - especifique quais templates adicionais serão linkados;
+-   *Substituir* - especifique quais templates serão linkados, desvinculando ao mesmo tempo quaisquer templates previamente vinculados;
+-   *Desvincular* - especifique quais templates serão desvinculados.
+
+Para especificar os templates a serem vinculados/desvinculados, comece a digitar o nome do template no campo de preenchimento automático até que um menu suspenso apareça oferecendo os templates correspondentes.
+Basta rolar para baixo para selecionar os templates necessários.
+
+A opção *Limpar ao desvincular* permitirá desvincular quaisquer templates previamente vinculados, bem como remover todos os elementos herdados deles (items, triggers, gráficos, etc.).
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão para a atualização de *Grupos de templates*:
+
+-   *Adicionar* - permite especificar grupos de templates adicionais a partir dos existentes ou inserir grupos de templates completamente novos para os templates;
+-   *Substituir* - removerá o template de quaisquer grupos de templates existentes e os substituirá pelos especificados neste campo (grupos de templates existentes ou novos);
+-   *Remover* - removerá grupos de templates específicos dos templates.
+
+Esses campos são de preenchimento automático - ao começar a digitar neles, é exibido um menu suspenso com os grupos de templates correspondentes. Se o grupo de templates for novo, ele também aparecerá no menu suspenso e será indicado por *(novo)* após a string.
+Basta rolar para baixo para selecionar.</target>
+      </trans-unit>
+      <trans-unit id="fd5d684f" xml:space="preserve">
+        <source>
+The **Tags** tab allows you to mass update template-level tags.
+
+![](../../../../assets/en/manual/config/templates/templ_mass_c.png){width=600}
+
+User macros, {INVENTORY.\*} macros, {HOST.HOST}, {HOST.NAME},
+{HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} and {HOST.ID} macros are
+supported in tags. Note that tags with the same name, but different
+values are not considered 'duplicates' and can be added to the same
+template.</source>
+        <target>A guia **Tags** permite atualizar em massa as tags no nível do template.
+
+![](../../../../assets/pt/manual/config/templates/templ_mass_c.png){width=600}
+
+Macros de usuário, macros {INVENTORY.\*}, {HOST.HOST}, {HOST.NAME},
+{HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} e {HOST.ID} são
+suportadas em tags. Observe que tags com o mesmo nome, mas valores diferentes não são consideradas 'duplicadas' e podem ser adicionadas ao mesmo template.</target>
+      </trans-unit>
+      <trans-unit id="62e49505" xml:space="preserve">
+        <source>
+The **Macros** tab allows you to mass update template-level macros.
+
+![](../../../../assets/en/manual/config/templates/templ_mass_d.png){width=600}
+
+The following options are available when selecting the respective button
+for macros update:
+
+-   *Add* - allows to specify additional user macros for the templates.
+    If *Update existing* checkbox is checked, value, type and
+    description for the specified macro name will be updated. If
+    unchecked, if a macro with that name already exist on the
+    template(s), it will not be updated.
+-   *Update* - will replace values, types and descriptions of macros
+    specified in this list. If *Add missing* checkbox is checked, macro
+    that didn't previously exist on a template will be added as new
+    macro. If unchecked, only macros that already exist on a template
+    will be updated.
+-   *Remove* - will remove specified macros from templates. If *Except
+    selected* box is checked, all macros except specified in the list
+    will be removed. If unchecked, only macros specified in the list
+    will be removed.
+-   *Remove all* - will remove all user macros from templates. If *I
+    confirm to remove all macros* checkbox is not checked, a new popup
+    window will open asking to confirm removal of all macros.</source>
+        <target>A aba **Macros** permite atualizar em massa macros no nível de template.
+
+![](../../../../assets/en/manual/config/templates/templ_mass_d.png){width=600}
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão
+para atualização de macros:
+
+-   *Adicionar* - permite especificar macros de usuário adicionais para os templates.
+    Se a caixa *Atualizar existentes* estiver marcada, o valor, tipo e
+    descrição para o nome da macro especificado serão atualizados. Se
+    desmarcada, se uma macro com esse nome já existir no(s)
+    template(s), ela não será atualizada.
+-   *Atualizar* - substituirá valores, tipos e descrições das macros
+    especificadas nesta lista. Se a caixa *Adicionar ausentes* estiver marcada, a macro
+    que não existia anteriormente em um template será adicionada como nova
+    macro. Se desmarcada, apenas macros que já existem em um template
+    serão atualizadas.
+-   *Remover* - removerá as macros especificadas dos templates. Se a caixa *Exceto
+    selecionadas* estiver marcada, todas as macros, exceto as especificadas na lista,
+    serão removidas. Se desmarcada, apenas as macros especificadas na lista
+    serão removidas.
+-   *Remover todas* - removerá todas as macros de usuário dos templates. Se a caixa *Confirmo a remoção de todas as macros* não estiver marcada, uma nova janela pop-up será aberta solicitando a confirmação da remoção de todas as macros.</target>
+      </trans-unit>
+      <trans-unit id="40ab4576" xml:space="preserve">
+        <source>
+The **Value mapping** tab allows you to mass update [value mappings](/manual/config/items/mapping).
+
+![](../../../../assets/en/manual/config/templates/templ_mass_e.png){width=600}
+
+Buttons with the following options are available for value map update:
+
+-   *Add* - add value maps to the templates. If you mark *Update
+    existing*, all properties of the value map with this name will be
+    updated. Otherwise, if a value map with that name already exists, it
+    will not be updated.
+-   *Update* - update existing value maps. If you mark *Add missing*, a
+    value map that didn't previously exist on a template will be added
+    as a new value map. Otherwise only the value maps that already exist
+    on a template will be updated.
+-   *Rename* - give new name to an existing value map.
+-   *Remove* - remove the specified value maps from the templates. If
+    you mark *Except selected*, all value maps will be removed
+    **except** the ones that are specified.
+-   *Remove all* - remove all value maps from the templates. If the *I
+    confirm to remove all value maps* checkbox is not marked, a new
+    popup window will open asking to confirm the removal.
+
+*Add from template* and *Add from host* options are available for value mapping add/update operations. 
+They allow to select value mappings from a template or a host respectively.</source>
+        <target>A guia **Mapeamento de valores** permite atualizar em massa os [mapeamentos de valores](/manual/config/items/mapping).
+
+![](../../../../assets/en/manual/config/templates/templ_mass_e.png){width=600}
+
+Botões com as seguintes opções estão disponíveis para atualização de mapas de valores:
+
+-   *Adicionar* - adiciona mapas de valores aos templates. Se você marcar *Atualizar existentes*, todas as propriedades do mapa de valores com esse nome serão atualizadas. Caso contrário, se já existir um mapa de valores com esse nome, ele não será atualizado.
+-   *Atualizar* - atualiza mapas de valores existentes. Se você marcar *Adicionar ausentes*, um mapa de valores que não existia anteriormente em um template será adicionado como um novo mapa de valores. Caso contrário, apenas os mapas de valores que já existem em um template serão atualizados.
+-   *Renomear* - atribui um novo nome a um mapa de valores existente.
+-   *Remover* - remove os mapas de valores especificados dos templates. Se você marcar *Exceto selecionados*, todos os mapas de valores serão removidos **exceto** os que forem especificados.
+-   *Remover todos* - remove todos os mapas de valores dos templates. Se a caixa de seleção *Confirmo a remoção de todos os mapas de valores* não estiver marcada, uma nova janela pop-up será aberta solicitando a confirmação da remoção.
+
+As opções *Adicionar do template* e *Adicionar do host* estão disponíveis para operações de adição/atualização de mapeamento de valores.
+Elas permitem selecionar mapeamentos de valores de um template ou de um host, respectivamente.</target>
+      </trans-unit>
+      <trans-unit id="84e57bb5" xml:space="preserve">
+        <source>
+When done with all required changes, click on *Update*. The attributes
+will be updated accordingly for all the selected templates.</source>
+        <target>Quando terminar todas as alterações necessárias, clique em *Atualizar*. Os atributos
+serão atualizados de acordo para todos os templates selecionados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/check_now.md">
+    <body>
+      <trans-unit id="17ac0201" xml:space="preserve">
+        <source># 11 Execute now</source>
+        <target># 11 Executar agora</target>
+      </trans-unit>
+      <trans-unit id="e417ef3e" xml:space="preserve">
+        <source>#### Overview
+
+The *Execute now* option allows executing passive checks immediately.
+
+Item value collection in Zabbix follows configured update intervals.
+Some items (e.g., low-level discovery rules) have long intervals, and you may need to fetch a new value immediately—for example, to detect changes in discoverable resources.
+
+The *Execute now* option is supported for the following item types:
+
+-   Zabbix agent (passive)
+-   Simple check
+-   SNMP agent (v1/v2/v3)
+-   Zabbix internal
+-   External check
+-   Database monitor
+-   HTTP agent
+-   IPMI agent
+-   SSH agent
+-   TELNET agent
+-   JMX agent
+-   Calculated
+-   Dependent item
+-   Script
+-   Browser
+
+If the item is of type "Dependent item", then its master item must also be one of the above types.</source>
+        <target>#### Visão geral
+
+A opção *Executar agora* permite executar verificações passivas imediatamente.
+
+A coleta de valores de item no Zabbix segue os intervalos de atualização configurados.
+Alguns itens (por exemplo, regras de descoberta de baixo nível) têm intervalos longos e pode ser necessário buscar um novo valor imediatamente — por exemplo, para detectar alterações em recursos descobertos.
+
+A opção *Executar agora* é suportada para os seguintes tipos de item:
+
+-   Zabbix agent (passivo)
+-   Verificação simples
+-   SNMP agent (v1/v2/v3)
+-   Zabbix interno
+-   Verificação externa
+-   Monitor de banco de dados
+-   HTTP agent
+-   IPMI agent
+-   SSH agent
+-   TELNET agent
+-   JMX agent
+-   Calculado
+-   Item dependente
+-   Script
+-   Navegador
+
+Se o item for do tipo "Item dependente", seu item mestre também deve ser de um dos tipos acima.</target>
+      </trans-unit>
+      <trans-unit id="d51c596d" xml:space="preserve">
+        <source>#### Configuration
+
+You can execute passive checks from:
+
+-   *Monitoring* &gt; [*Latest data*](/manual/web_interface/frontend_sections/monitoring/latest_data)
+-   *Data collection* &gt; *Hosts* &gt; [*Items*](/manual/web_interface/frontend_sections/data_collection/hosts/items) or [*Discovery*](/manual/web_interface/frontend_sections/data_collection/hosts/discovery)
+-   The [item menu](/manual/web_interface/menu/item_menu)
+-   When editing items or low-level discovery rules (in their configuration forms)
+
+::: noteimportant
+The check must exist in the configuration cache in order to get executed; see also [CacheUpdateFrequency](/manual/appendix/config/zabbix_server#cacheupdatefrequency).
+The cache is **not updated** before check execution, so recent changes to item or low-level discovery rule configuration will not be picked up.
+To test items or LLD rules that are being created or newly created, you can use the [Test](/manual/config/items/item#testing) option instead.
+:::
+
+For example, to execute a passive check in *Monitoring* &gt; [*Latest data*](/manual/web_interface/frontend_sections/monitoring/latest_data):
+
+1. Select items; you can execute the check for multiple items at once.
+2. Click *Execute now*.
+
+![](../../../../assets/en/manual/config/items/execute_now_latest_data.png)
+
+::: noteclassic
+In *Latest data*, users may *Execute now* items on hosts for which they have *read-write* [permission](/manual/config/users_and_usergroups/usergroup#configuration), or *read* permission and *Invoke "Execute now" on read-only hosts* [action](/manual/web_interface/frontend_sections/users/user_roles#default-permissions) enabled for their role.
+:::</source>
+        <target>#### Configuração
+
+Você pode executar verificações passivas a partir de:
+
+-   *Monitoramento* &gt; [*Últimos dados*](/manual/web_interface/frontend_sections/monitoring/latest_data)
+-   *Coleta de dados* &gt; *Hosts* &gt; [*Itens*](/manual/web_interface/frontend_sections/data_collection/hosts/items) ou [*Descoberta*](/manual/web_interface/frontend_sections/data_collection/hosts/discovery)
+-   O [menu de item](/manual/web_interface/menu/item_menu)
+-   Ao editar items ou regras de descoberta de baixo nível (em seus formulários de configuração)
+
+::: noteimportant
+A verificação deve existir no cache de configuração para ser executada; veja também [CacheUpdateFrequency](/manual/appendix/config/zabbix_server#cacheupdatefrequency).
+O cache **não é atualizado** antes da execução da verificação, portanto, alterações recentes na configuração do item ou da regra de descoberta de baixo nível não serão consideradas.
+Para testar items ou regras LLD que estão sendo criadas ou recém-criadas, você pode usar a opção [Testar](/manual/config/items/item#testing).
+:::
+
+Por exemplo, para executar uma verificação passiva em *Monitoramento* &gt; [*Últimos dados*](/manual/web_interface/frontend_sections/monitoring/latest_data):
+
+1. Selecione os items; você pode executar a verificação para vários items de uma vez.
+2. Clique em *Executar agora*.
+
+![](../../../../assets/en/manual/config/items/execute_now_latest_data.png)
+
+::: noteclassic
+Em *Últimos dados*, os usuários podem *Executar agora* items em hosts para os quais possuem permissão de *leitura-escrita* [permissão](/manual/config/users_and_usergroups/usergroup#configuration), ou permissão de *leitura* e a ação *Permitir "Executar agora" em hosts somente leitura* [ação](/manual/web_interface/frontend_sections/users/user_roles#default-permissions) habilitada para sua função.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostprototype/object.md">
+    <body>
+      <trans-unit id="6e26e29b" xml:space="preserve">
+        <source># Host prototype object
+
+The following objects are directly related to the `hostprototype` API.</source>
+        <target># Objeto de protótipo de host
+
+Os seguintes objetos estão diretamente relacionados à API `hostprototype`.</target>
+      </trans-unit>
+      <trans-unit id="e69daa4d" xml:space="preserve">
+        <source>### Host prototype
+
+The host prototype object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hostid|ID|ID of the host prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|host|string|Technical name of the host prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|name|string|Visible name of the host prototype.&lt;br&gt;&lt;br&gt;Default: `host` property value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only* for inherited objects|
+|status|integer|Status of the host prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* monitored host;&lt;br&gt;1 - unmonitored host.|
+|inventory\_mode|integer|Host inventory population mode.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;-1 - *(default)* disabled;&lt;br&gt;0 - manual;&lt;br&gt;1 - automatic.|
+|templateid|ID|ID of the parent template host prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|discover|integer|Host prototype discovery status.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* new hosts will be discovered;&lt;br&gt;1 - new hosts will not be discovered and existing hosts will be marked as lost.|
+|custom\_interfaces|integer|Source of [custom interfaces](#custom-interface) for hosts created by the host prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* inherit interfaces from parent host;&lt;br&gt;1 - use host prototypes custom interfaces.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only* for inherited objects|
+|uuid|string|Universal unique identifier, used for linking imported host prototypes to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the host prototype belongs to a template|</source>
+        <target>### Protótipo de host
+
+O objeto protótipo de host possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hostid|ID|ID do protótipo de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|host|string|Nome técnico do protótipo de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|name|string|Nome visível do protótipo de host.&lt;br&gt;&lt;br&gt;Padrão: valor da propriedade `host`.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura* para objetos herdados|
+|status|integer|Status do protótipo de host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* host monitorado;&lt;br&gt;1 - host não monitorado.|
+|inventory\_mode|integer|Modo de preenchimento do inventário do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;-1 - *(padrão)* desabilitado;&lt;br&gt;0 - manual;&lt;br&gt;1 - automático.|
+|templateid|ID|ID do protótipo de host do template pai.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|discover|integer|Status de descoberta do protótipo de host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* novos hosts serão descobertos;&lt;br&gt;1 - novos hosts não serão descobertos e hosts existentes serão marcados como perdidos.|
+|custom\_interfaces|integer|Fonte das [interfaces personalizadas](#custom-interface) para hosts criados pelo protótipo de host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* herda interfaces do host pai;&lt;br&gt;1 - usa interfaces personalizadas dos protótipos de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura* para objetos herdados|
+|uuid|string|Identificador único universal, usado para vincular protótipos de host importados a já existentes. Gerado automaticamente, se não fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se o protótipo de host pertencer a um template|</target>
+      </trans-unit>
+      <trans-unit id="e3297546" xml:space="preserve">
+        <source>### Group link
+
+The group link object links a host prototype with a host group.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupid|ID|ID of the host group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Associação de grupo
+
+O objeto de associação de grupo vincula um protótipo de host a um grupo de hosts.
+Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groupid|ID|ID do grupo de hosts.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="dabb4716" xml:space="preserve">
+        <source>### Group prototype
+
+The group prototype object defines a group that will be created for a discovered host.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|group_prototypeid|ID|ID of the group prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|name|string|Name of the group prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|</source>
+        <target>### Protótipo de grupo
+
+O objeto de protótipo de grupo define um grupo que será criado para um host descoberto.
+Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|group_prototypeid|ID|ID do protótipo de grupo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|name|string|Nome do protótipo de grupo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|</target>
+      </trans-unit>
+      <trans-unit id="d42c6308" xml:space="preserve">
+        <source>### Host prototype tag
+
+The host prototype tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Host prototype tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Host prototype tag value.|</source>
+        <target>### Tag de protótipo de host
+
+O objeto de tag de protótipo de host possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag do protótipo de host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag do protótipo de host.|</target>
+      </trans-unit>
+      <trans-unit id="ed8d8550" xml:space="preserve">
+        <source>### Custom interface
+
+Custom interfaces are supported if `custom_interfaces` of [Host prototype object](#host-prototype) is set to "use host prototypes custom interfaces".
+The custom interface object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|Interface type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - Agent;&lt;br&gt;2 - SNMP;&lt;br&gt;3 - IPMI;&lt;br&gt;4 - JMX.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|useip|integer|Whether the connection should be made via IP.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - connect using host DNS name;&lt;br&gt;1 - connect using host IP address.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|ip|string|IP address used by the interface.&lt;br&gt;Can contain macros.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `useip` is set to "connect using host IP address"|
+|dns|string|DNS name used by the interface.&lt;br&gt;Can contain macros.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `useip` is set to "connect using host DNS name"|
+|port|string|Port number used by the interface.&lt;br&gt;Can contain user and LLD macros.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|main|integer|Whether the interface is used as default on the host.&lt;br&gt;Only one interface of some type can be set as default on a host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not default;&lt;br&gt;1 - default.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|details|object|Additional object for [custom interface details](#custom-interface-details).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SNMP"|</source>
+        <target>### Interface personalizada
+
+Interfaces personalizadas são suportadas se `custom_interfaces` do [objeto protótipo de host](#host-prototype) estiver definido como "usar interfaces personalizadas dos protótipos de host".
+O objeto de interface personalizada possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|Tipo de interface.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - Agent;&lt;br&gt;2 - SNMP;&lt;br&gt;3 - IPMI;&lt;br&gt;4 - JMX.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|useip|integer|Se a conexão deve ser feita via IP.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - conectar usando o nome DNS do host;&lt;br&gt;1 - conectar usando o endereço IP do host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|ip|string|Endereço IP usado pela interface.&lt;br&gt;Pode conter macros.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `useip` estiver definido como "conectar usando o endereço IP do host"|
+|dns|string|Nome DNS usado pela interface.&lt;br&gt;Pode conter macros.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `useip` estiver definido como "conectar usando o nome DNS do host"|
+|port|string|Número da porta usada pela interface.&lt;br&gt;Pode conter macros de usuário e LLD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|main|integer|Se a interface é usada como padrão no host.&lt;br&gt;Apenas uma interface de cada tipo pode ser definida como padrão em um host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não é padrão;&lt;br&gt;1 - padrão.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|details|object|Objeto adicional para [detalhes da interface personalizada](#custom-interface-details).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "SNMP"|</target>
+      </trans-unit>
+      <trans-unit id="6ea1b012" xml:space="preserve">
+        <source>#### Custom interface details
+
+The details object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|version|integer|SNMP interface version.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - SNMPv1;&lt;br&gt;2 - SNMPv2c;&lt;br&gt;3 - SNMPv3.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|bulk|integer|Whether to use bulk SNMP requests.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - don't use bulk requests;&lt;br&gt;1 - *(default)* - use bulk requests.|
+|community|string|SNMP community.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `version` is set to "SNMPv1" or "SNMPv2c"|
+|max_repetitions|integer|Max repetition value for [native SNMP bulk requests](#native-snmp-bulk-requests) (GetBulkRequest-PDUs).&lt;br&gt;Used only for `discovery[]` and `walk[]` items in SNMPv2 and v3.&lt;br&gt;&lt;br&gt;Default: 10.|
+|securityname|string|SNMPv3 security name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3"|
+|securitylevel|integer|SNMPv3 security level.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* - noAuthNoPriv;&lt;br&gt;1 - authNoPriv;&lt;br&gt;2 - authPriv.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3"|
+|authpassphrase|string|SNMPv3 authentication passphrase.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3" and `securitylevel` is set to "authNoPriv" or "authPriv"|
+|privpassphrase|string|SNMPv3 privacy passphrase.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3" and `securitylevel` is set to "authPriv"|
+|authprotocol|integer|SNMPv3 authentication protocol.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* - MD5;&lt;br&gt;1 - SHA1;&lt;br&gt;2 - SHA224;&lt;br&gt;3 - SHA256;&lt;br&gt;4 - SHA384;&lt;br&gt;5 - SHA512.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3" and `securitylevel` is set to "authNoPriv" or "authPriv"|
+|privprotocol|integer|SNMPv3 privacy protocol. Used only by SNMPv3 interfaces.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* - DES;&lt;br&gt;1 - AES128;&lt;br&gt;2 - AES192;&lt;br&gt;3 - AES256;&lt;br&gt;4 - AES192C;&lt;br&gt;5 - AES256C.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3" and `securitylevel` is set to "authPriv"|
+|contextname|string|SNMPv3 context name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `version` is set to "SNMPv3"|</source>
+        <target>#### Detalhes da interface personalizada
+
+O objeto de detalhes possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|version|integer|Versão da interface SNMP.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - SNMPv1;&lt;br&gt;2 - SNMPv2c;&lt;br&gt;3 - SNMPv3.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|bulk|integer|Se deve usar requisições SNMP bulk.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não usar requisições bulk;&lt;br&gt;1 - *(padrão)* - usar requisições bulk.|
+|community|string|Comunidade SNMP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `version` estiver definido como "SNMPv1" ou "SNMPv2c"|
+|max_repetitions|integer|Valor máximo de repetição para [requisições SNMP bulk nativas](#native-snmp-bulk-requests) (GetBulkRequest-PDUs).&lt;br&gt;Usado apenas para itens `discovery[]` e `walk[]` em SNMPv2 e v3.&lt;br&gt;&lt;br&gt;Padrão: 10.|
+|securityname|string|Nome de segurança SNMPv3.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3"|
+|securitylevel|integer|Nível de segurança SNMPv3.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* - noAuthNoPriv;&lt;br&gt;1 - authNoPriv;&lt;br&gt;2 - authPriv.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3"|
+|authpassphrase|string|Senha de autenticação SNMPv3.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3" e `securitylevel` estiver definido como "authNoPriv" ou "authPriv"|
+|privpassphrase|string|Senha de privacidade SNMPv3.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3" e `securitylevel` estiver definido como "authPriv"|
+|authprotocol|integer|Protocolo de autenticação SNMPv3.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* - MD5;&lt;br&gt;1 - SHA1;&lt;br&gt;2 - SHA224;&lt;br&gt;3 - SHA256;&lt;br&gt;4 - SHA384;&lt;br&gt;5 - SHA512.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3" e `securitylevel` estiver definido como "authNoPriv" ou "authPriv"|
+|privprotocol|integer|Protocolo de privacidade SNMPv3. Usado apenas por interfaces SNMPv3.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* - DES;&lt;br&gt;1 - AES128;&lt;br&gt;2 - AES192;&lt;br&gt;3 - AES256;&lt;br&gt;4 - AES192C;&lt;br&gt;5 - AES256C.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3" e `securitylevel` estiver definido como "authPriv"|
+|contextname|string|Nome do contexto SNMPv3.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `version` estiver definido como "SNMPv3"|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

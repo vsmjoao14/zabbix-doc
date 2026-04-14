@@ -1,0 +1,216 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/script/update.md">
+    <body>
+      <trans-unit id="4f2ac53b" xml:space="preserve">
+        <source># script.update</source>
+        <target># script.update</target>
+      </trans-unit>
+      <trans-unit id="3bbc6786" xml:space="preserve">
+        <source>### Description
+
+`object script.update(object/array scripts)`
+
+This method allows to update existing scripts.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object script.update(object/array scripts)`
+
+Este método permite atualizar scripts existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja
+[Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="8f315bab" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` [Script properties](object#script) to be updated.
+
+The `scriptid` property must be defined for each script, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged. An exception is `type` property change
+from 5 (Webhook) to other: the `parameters` property will be cleaned.</source>
+        <target>### Parâmetros  
+  
+`(object/array)` [Propriedades do script](object#script) a ser atualizado.  
+  
+A propriedade `scriptid` deve ser definida para cada script, todas as outras propriedades são opcionais. Apenas as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas. Uma exceção é a mudança da propriedade `type` de 5 (Webhook) para outra: a propriedade `parameters` será limpa.</target>
+      </trans-unit>
+      <trans-unit id="5062432a" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated scripts
+under the `scriptids` property.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs dos scripts atualizados na propriedade `scriptids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4f3506ff" xml:space="preserve">
+        <source>#### Change script command
+
+Change the command of the script to "/bin/ping -c 10 {HOST.CONN}
+2&gt;&amp;1".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.update",
+    "params": {
+        "scriptid": "1",
+        "command": "/bin/ping -c 10 {HOST.CONN} 2&gt;&amp;1"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "scriptids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterar comando do script
+
+Altere o comando do script para "/bin/ping -c 10 {HOST.CONN}
+2&gt;&amp;1".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.update",
+    "params": {
+        "scriptid": "1",
+        "command": "/bin/ping -c 10 {HOST.CONN} 2&gt;&amp;1"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "scriptids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="eb14467c" xml:space="preserve">
+        <source>#### Change script command and add manual input
+
+Change the command of the script to "/bin/ping -c {MANUALINPUT}
+{HOST.CONN} 2&gt;&amp;1".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.update",
+    "params": {
+      "scriptid": "1",
+      "command": "/bin/ping -c {MANUALINPUT} {HOST.CONN} 2&gt;&amp;1",
+      "manualinput": "1",
+      "manualinput_prompt": "Specify the number of ICMP packets to send with the ping command",
+      "manualinput_validator": "^(?:[1-9]|10)$",
+      "manualinput_validator_type": "0",
+      "manualinput_default_value": "10"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "scriptids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterar o comando do script e adicionar entrada manual
+
+Altere o comando do script para "/bin/ping -c {MANUALINPUT}
+{HOST.CONN} 2&gt;&amp;1".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "script.update",
+    "params": {
+      "scriptid": "1",
+      "command": "/bin/ping -c {MANUALINPUT} {HOST.CONN} 2&gt;&amp;1",
+      "manualinput": "1",
+      "manualinput_prompt": "Specify the number of ICMP packets to send with the ping command",
+      "manualinput_validator": "^(?:[1-9]|10)$",
+      "manualinput_validator_type": "0",
+      "manualinput_default_value": "10"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "scriptids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="cded8a11" xml:space="preserve">
+        <source>### Source
+
+CScript::update() in *ui/include/classes/api/services/CScript.php*.</source>
+        <target>### Fonte
+
+CScript::update() in *ui/include/classes/api/services/CScript.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

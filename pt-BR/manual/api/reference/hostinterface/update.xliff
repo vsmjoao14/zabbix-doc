@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostinterface/update.md">
+    <body>
+      <trans-unit id="59b410c0" xml:space="preserve">
+        <source># hostinterface.update</source>
+        <target>#hostinterface.update</target>
+      </trans-unit>
+      <trans-unit id="253ed57f" xml:space="preserve">
+        <source>### Description
+
+`object hostinterface.update(object/array hostInterfaces)`
+
+This method allows to update existing host interfaces.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostinterface.update(object/array hostInterfaces)`
+
+Este método permite atualizar interfaces de host existentes.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="a99ac0ad" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` [Host interface properties](object#host-interface) to
+be updated.
+
+The `interfaceid` property must be defined for each host interface, all
+other properties are optional. Only the given properties will be
+updated, all others will remain unchanged.</source>
+        <target>### Parâmetros
+
+`(object/array)` [Propriedades da interface do host](object#host-interface) a serem atualizadas.
+
+A propriedade `interfaceid` deve ser definida para cada interface do host, todas as outras propriedades são opcionais. Somente as propriedades fornecidas serão atualizadas, todas as outras permanecerão inalteradas.</target>
+      </trans-unit>
+      <trans-unit id="d3be3202" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated host
+interfaces under the `interfaceids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do host atualizado
+interfaces sob a propriedade `interfaceids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="eb8b35e8" xml:space="preserve">
+        <source>#### Changing a host interface port
+
+Change the port of a host interface.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.update",
+    "params": {
+        "interfaceid": "30048",
+        "port": "30050"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30048"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando a porta da interface do host
+
+Altere a porta de uma interface do host.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostinterface.update",
+    "params": {
+        "interfaceid": "30048",
+        "port": "30050"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "interfaceids": [
+            "30048"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="97e4c8d0" xml:space="preserve">
+        <source>### Source
+
+CHostInterface::update() in
+*ui/include/classes/api/services/CHostInterface.php*.</source>
+        <target>### Fonte
+
+CHostInterface::update() em
+*ui/include/classes/api/services/CHostInterface.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

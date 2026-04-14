@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/graph_prototype.md">
+    <body>
+      <trans-unit id="9ee1626a" xml:space="preserve">
+        <source># 11 Graph prototype</source>
+        <target># 11 Protótipo de gráfico</target>
+      </trans-unit>
+      <trans-unit id="8c5a70cd" xml:space="preserve">
+        <source>#### Overview
+
+In the graph prototype widget, you can display a grid of graphs created from either a graph prototype or an item prototype by low-level discovery.</source>
+        <target>#### Visão geral
+
+No widget de protótipo de gráfico, você pode exibir uma grade de gráficos criados a partir de um protótipo de gráfico ou de um protótipo de item por descoberta de baixo nível.</target>
+      </trans-unit>
+      <trans-unit id="59ea4161" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Graph prototype* as widget type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/graph_prototype.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Source*|Select the source of the graphs: **Graph prototype** or **Simple graph prototype**.|
+|*Graph prototype*|Select a graph prototype to display graphs discovered by the graph prototype.&lt;br&gt;This parameter is available if *Source* is set to "Graph prototype".|
+|*Item prototype*|Select an item prototype to display simple graphs for items discovered by the item prototype.&lt;br&gt;This parameter is available if *Source* is set to "Simple graph prototype".|
+|*Time period*|Set a time period for which to display data in the graphs. Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*Show legend*|Unmark this checkbox to hide the legend on the graphs (marked by default).|
+|*Override host*|Select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Columns*|Enter the number of columns of graphs to display within a graph prototype widget.|
+|*Rows*|Enter the number of rows of graphs to display within a graph prototype widget.|
+
+The legend of the graph consists of three sections:
+
+-   Items and their aggregated values
+-   Percentiles (if configured)
+-   Triggers (if any are associated with the displayed items)
+
+If the height of the graph within the widget is insufficient, the legend may not be displayed or may be displayed only partially. 
+Triggers and percentiles are hidden first, followed by the item legend.
+To display the full legend, increase the widget's vertical size.
+
+::: noteclassic
+No more than 3 trigger lines can be displayed. 
+If there are more triggers then the triggers with lower severity are prioritized for display.
+:::
+
+While the *Columns* and *Rows* parameters allow fitting more than one graph in the widget, there still may be more discovered graphs than there are columns/rows in the widget.
+In this case, paging becomes available in the widget, and a slide-up header allows to switch between pages using the left and right arrows:
+
+![](../../../../../../assets/en/manual/config/visualization/host_dashboards_discovered.png)</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Protótipo de gráfico* como tipo de widget:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/graph_prototype.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Origem*|Selecione a origem dos gráficos: **Protótipo de gráfico** ou **Protótipo de gráfico simples**.|
+|*Protótipo de gráfico*|Selecione um protótipo de gráfico para exibir gráficos descobertos pelo protótipo de gráfico.&lt;br&gt;Este parâmetro está disponível se *Origem* estiver definido como "Protótipo de gráfico".|
+|*Protótipo de item*|Selecione um protótipo de item para exibir gráficos simples para itens descobertos pelo protótipo de item.&lt;br&gt;Este parâmetro está disponível se *Origem* estiver definido como "Protótipo de gráfico simples".|
+|*Período de tempo*|Defina um período de tempo para exibir dados nos gráficos. Selecione a [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para o período de tempo:&lt;br&gt;**Dashboard** - define o seletor *Período de tempo* como fonte de dados;&lt;br&gt;**Widget** - define um widget compatível especificado no parâmetro *Widget* como fonte de dados;&lt;br&gt;**Personalizado** - define o período de tempo especificado nos parâmetros *De* e *Até* como fonte de dados; se definido, um ícone de relógio será exibido no canto superior direito do widget, indicando o tempo definido ao passar o mouse.|
+|*Widget*|Digite ou selecione um widget compatível como fonte de dados para o período de tempo.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Widget".|
+|*De*|Digite ou selecione o início do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Até*|Digite ou selecione o final do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Mostrar legenda*|Desmarque esta caixa para ocultar a legenda nos gráficos (marcada por padrão).|
+|*Substituir host*|Selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Colunas*|Digite o número de colunas de gráficos a serem exibidas em um widget de protótipo de gráfico.|
+|*Linhas*|Digite o número de linhas de gráficos a serem exibidas em um widget de protótipo de gráfico.|
+
+A legenda do gráfico consiste em três seções:
+
+-   Itens e seus valores agregados
+-   Percentis (se configurados)
+-   Triggers (se houver algum associado aos itens exibidos)
+
+Se a altura do gráfico dentro do widget for insuficiente, a legenda pode não ser exibida ou pode ser exibida apenas parcialmente.
+Triggers e percentis são ocultados primeiro, seguidos pela legenda do item.
+Para exibir a legenda completa, aumente o tamanho vertical do widget.
+
+::: noteclassic
+Não é possível exibir mais de 3 linhas de trigger.
+Se houver mais triggers, as triggers com menor severidade terão prioridade para exibição.
+:::
+
+Embora os parâmetros *Colunas* e *Linhas* permitam ajustar mais de um gráfico no widget, ainda pode haver mais gráficos descobertos do que colunas/linhas no widget.
+Neste caso, a paginação fica disponível no widget, e um cabeçalho deslizante permite alternar entre as páginas usando as setas esquerda e direita:
+
+![](../../../../../../assets/en/manual/config/visualization/host_dashboards_discovered.png)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

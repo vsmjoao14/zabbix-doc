@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/items/encoding_of_values.md">
+    <body>
+      <trans-unit id="df5bbb96" xml:space="preserve">
+        <source># 4 Encoding of returned values
+
+Zabbix server expects every returned text value in the UTF8 encoding.
+This is related to any type of checks: Zabbix agent, SSH, Telnet, etc.
+
+Different monitored systems/devices and checks can return non-ASCII
+characters in the value. For such cases, almost all possible **zabbix** keys
+contain an additional item key parameter - **&lt;encoding&gt;**. This
+key parameter is optional but it should be specified if the returned
+value is not in the UTF8 encoding and it contains non-ASCII characters.
+Otherwise the result can be unexpected and unpredictable.
+
+A description of behavior with different database backends in such cases
+follows.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/items/encoding_of_values.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b4119079" xml:space="preserve">
+        <source>#### MySQL
+
+If a value contains a non-ASCII character in non UTF8 encoding - this
+character and the following will be discarded when the database stores
+this value. No warning messages will be written to the
+*zabbix\_server.log*.&lt;br&gt;
+Relevant for at least MySQL version 5.1.61.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/items/encoding_of_values.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c305c3e1" xml:space="preserve">
+        <source>#### PostgreSQL
+
+If a value contains a non-ASCII character in non UTF8 encoding - this
+will lead to a failed SQL query (PGRES\_FATAL\_ERROR:ERROR invalid byte
+sequence for encoding) and data will not be stored. An appropriate
+warning message will be written to the *zabbix\_server.log*.&lt;br&gt;
+Relevant for at least PostgreSQL version 9.1.3.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/items/encoding_of_values.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

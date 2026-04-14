@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/export/files.md">
+    <body>
+      <trans-unit id="5d090816" xml:space="preserve">
+        <source># 1 Export to files</source>
+        <target># 1 Exportar para arquivos</target>
+      </trans-unit>
+      <trans-unit id="0a31d68c" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to configure real-time exporting of trigger events, item
+values and trends in a newline-delimited JSON format.
+
+Exporting is done into files, where each line of the export file is a
+JSON object. Value mappings are not applied.
+
+In case of errors (data cannot be written to the export file or the
+export file cannot be renamed or a new one cannot be created after
+renaming it), the data item is dropped and never written to the export
+file. It is written only in the Zabbix database. Writing data to the
+export file is resumed when the writing problem is resolved.
+
+Since Zabbix 7.0.22, the export file is created with read-write permissions only for the file owner. Additionally the file is readable by the owner group. All other permissions are denied. 
+
+For precise details on what information is exported, see the [export
+protocol](/manual/appendix/protocols/real_time_export) page.
+
+Note that host/item can have no metadata (host groups, host name, item
+name) if the host/item was removed after the data was received, but
+before server exported data.</source>
+        <target>#### Visão geral
+
+É possível configurar a exportação em tempo real de eventos de trigger, valores de item e tendências em um formato JSON delimitado por nova linha.
+
+A exportação é feita em arquivos, onde cada linha do arquivo de exportação é um objeto JSON. Mapeamentos de valores não são aplicados.
+
+Em caso de erros (os dados não podem ser gravados no arquivo de exportação ou o arquivo de exportação não pode ser renomeado ou um novo não pode ser criado após renomeá-lo), o item de dados é descartado e nunca gravado no arquivo de exportação. Ele é gravado apenas no banco de dados do Zabbix. A gravação de dados no arquivo de exportação é retomada quando o problema de gravação é resolvido.
+
+Desde o Zabbix 7.0.22, o arquivo de exportação é criado com permissões de leitura e gravação apenas para o proprietário do arquivo. Além disso, o arquivo é legível pelo grupo do proprietário. Todas as outras permissões são negadas.
+
+Para detalhes precisos sobre quais informações são exportadas, consulte a página do [protocolo de exportação](/manual/appendix/protocols/real_time_export).
+
+Observe que o host/item pode não ter metadados (grupos de host, nome do host, nome do item) se o host/item foi removido após o recebimento dos dados, mas antes do server exportar os dados.</target>
+      </trans-unit>
+      <trans-unit id="d3aad59d" xml:space="preserve">
+        <source>#### Configuration
+
+Real-time export of trigger events, item values and trends is configured
+by specifying a directory for the export files - see the [ExportDir](/manual/appendix/config/zabbix_server#exportdir)
+parameter in server configuration.
+
+Two other parameters are available:
+
+-   `ExportFileSize` may be used to set the maximum allowed size of an
+    individual export file. When a process needs to write to a file it
+    checks the size of the file first. If it exceeds the configured size
+    limit, the file is renamed by appending .old to its name and a new
+    file with the original name is created.
+
+::: noteimportant
+A file will be created per each process that will
+write data (i.e. approximately 4-30 files). As the default size per
+export file is 1G, keeping large export files may drain the disk space
+fast.
+:::
+
+-   `ExportType` allows to specify which entity types (events, history,
+    trends) will be exported.</source>
+        <target>#### Configuração
+
+A exportação em tempo real de eventos de trigger, valores de item e tendências é configurada especificando um diretório para os arquivos de exportação - veja o parâmetro [ExportDir](/manual/appendix/config/zabbix_server#exportdir) na configuração do server.
+
+Outros dois parâmetros estão disponíveis:
+
+-   `ExportFileSize` pode ser usado para definir o tamanho máximo permitido de um arquivo de exportação individual. Quando um processo precisa gravar em um arquivo, ele verifica primeiro o tamanho do arquivo. Se exceder o limite de tamanho configurado, o arquivo é renomeado adicionando .old ao seu nome e um novo arquivo com o nome original é criado.
+
+::: noteimportant
+Um arquivo será criado para cada processo que irá gravar dados (ou seja, aproximadamente 4-30 arquivos). Como o tamanho padrão por arquivo de exportação é 1G, manter arquivos de exportação grandes pode esgotar rapidamente o espaço em disco.
+:::
+
+-   `ExportType` permite especificar quais tipos de entidades (eventos, histórico, tendências) serão exportados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

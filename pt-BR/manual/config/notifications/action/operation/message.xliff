@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/operation/message.md">
+    <body>
+      <trans-unit id="66eca2c9" xml:space="preserve">
+        <source># 1 Sending message</source>
+        <target># 1 Enviando mensagem</target>
+      </trans-unit>
+      <trans-unit id="a1d73332" xml:space="preserve">
+        <source>#### Overview
+
+Sending a message is one of the best ways of notifying people about a
+problem. That is why it is one of the primary actions offered by Zabbix.</source>
+        <target>#### Visão geral
+
+Enviar uma mensagem é uma das melhores maneiras de notificar as pessoas sobre um
+problema. Por isso é uma das principais ações oferecidas pelo Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="2540ef35" xml:space="preserve">
+        <source>#### Configuration
+
+To be able to send and receive notifications from Zabbix you have to:
+
+-   [define the media](/manual/config/notifications/media) to send a
+    message to
+
+
+If the operation takes place outside of the [When active](/manual/config/notifications/media#user-media) time period 
+defined for the selected media in the user configuration, the message will not be sent.
+
+The default trigger severity ('Not classified')
+**must be** checked in user media
+[configuration](/manual/config/notifications/media/email#user_media) if
+you want to receive notifications for non-trigger events such as
+discovery, active agent autoregistration or internal events.
+
+
+-   [configure an action
+    operation](/manual/config/notifications/action/operation) that sends
+    a message to one of the defined media
+
+::: noteimportant
+Zabbix sends notifications only to those users
+that have at least 'read' permissions to the host that generated the
+event. At least one host of a trigger expression must be
+accessible.
+:::
+
+You can configure custom scenarios for sending messages using
+[escalations](/manual/config/notifications/action/escalations).
+
+To successfully receive and read emails from Zabbix, email
+servers/clients must support standard 'SMTP/MIME email' format since
+Zabbix sends UTF-8 data (If the subject contains ASCII characters only,
+it is not UTF-8 encoded.). The subject and the body of the message are
+base64-encoded to follow 'SMTP/MIME email' format standard.
+
+Message limit after all macros expansion is the same as message limit
+for [Remote
+commands](/manual/config/notifications/action/operation/remote_command).</source>
+        <target>#### Configuração
+
+Para poder enviar e receber notificações do Zabbix, você deve:
+
+-   [definir a mídia](/manual/config/notifications/media) para a qual enviar uma mensagem
+
+Se a operação ocorrer fora do período de tempo [Quando ativo](/manual/config/notifications/media#user-media) definido para a mídia selecionada na configuração do usuário, a mensagem não será enviada.
+
+A gravidade padrão do trigger ('Não classificado') **deve ser** marcada na [configuração](/manual/config/notifications/media/email#user_media) da mídia do usuário se você deseja receber notificações para eventos que não sejam de trigger, como descoberta, autoregistro ativo do agent ou eventos internos.
+
+-   [configurar uma operação de ação](/manual/config/notifications/action/operation) que envie uma mensagem para uma das mídias definidas
+
+::: noteimportant
+O Zabbix envia notificações apenas para os usuários que tenham pelo menos permissão de 'leitura' para o host que gerou o evento. Pelo menos um host de uma expressão de trigger deve ser acessível.
+:::
+
+Você pode configurar cenários personalizados para envio de mensagens usando [escalonamentos](/manual/config/notifications/action/escalations).
+
+Para receber e ler e-mails do Zabbix com sucesso, os servidores/clients de e-mail devem suportar o formato padrão 'SMTP/MIME email', pois o Zabbix envia dados em UTF-8 (se o assunto contiver apenas caracteres ASCII, ele não será codificado em UTF-8). O assunto e o corpo da mensagem são codificados em base64 para seguir o padrão do formato 'SMTP/MIME email'.
+
+O limite de mensagem após a expansão de todas as macros é o mesmo que o limite de mensagem para [Comandos remotos](/manual/config/notifications/action/operation/remote_command).</target>
+      </trans-unit>
+      <trans-unit id="c0442483" xml:space="preserve">
+        <source>#### Tracking messages
+
+You can view the status of messages sent in *Monitoring → Problems*.
+
+In the *Actions* column you can see summarized information about actions
+taken. In there green numbers represent messages sent, red ones - failed
+messages. *In progress* indicates that an action is initiated. *Failed*
+informs that no action has executed successfully.
+
+If you click on the event time to view event details, you will be able to 
+see details of messages sent (or not sent) due to the event in the 
+*Actions* block.
+
+In *Reports → Action log* you will see details of all actions taken for
+those events that have an action configured.</source>
+        <target>#### Acompanhamento de mensagens
+
+Você pode visualizar o status das mensagens enviadas em *Monitoramento → Problemas*.
+
+Na coluna *Ações* você pode ver informações resumidas sobre as ações
+realizadas. Números verdes representam mensagens enviadas, números vermelhos - mensagens com falha. *Em andamento* indica que uma ação foi iniciada. *Falha*
+informa que nenhuma ação foi executada com sucesso.
+
+Se você clicar no horário do evento para visualizar os detalhes do evento, poderá
+ver detalhes das mensagens enviadas (ou não enviadas) devido ao evento no
+bloco *Ações*.
+
+Em *Relatórios → Log de ações* você verá detalhes de todas as ações realizadas para
+aqueles eventos que possuem uma ação configurada.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

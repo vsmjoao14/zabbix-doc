@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/maintenance/get.md">
+    <body>
+      <trans-unit id="0d3af930" xml:space="preserve">
+        <source># maintenance.get</source>
+        <target># maintenance.get</target>
+      </trans-unit>
+      <trans-unit id="a04dd4c9" xml:space="preserve">
+        <source>### Description
+
+`integer/array maintenance.get(object parameters)`
+
+The method allows to retrieve maintenances according to the given parameters.
+
+::: noteclassic
+This method is available to users of any type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array maintenance.get(object parameters)`
+
+O método permite recuperar manutenções de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="9ca798d7" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groupids|ID/array|Return only maintenances that are assigned to the given host groups.|
+|hostids|ID/array|Return only maintenances that are assigned to the given hosts.|
+|maintenanceids|ID/array|Return only maintenances with the given IDs.|
+|selectHostGroups|query|Return a [`hostgroups`](/manual/api/reference/hostgroup/object) property with host groups assigned to the maintenance.|
+|selectHosts|query|Return a [`hosts`](/manual/api/reference/host/object) property with hosts assigned to the maintenance.|
+|selectTags|query|Return a [`tags`](/manual/api/reference/maintenance/object#problem-tag) property with problem tags of the maintenance.|
+|selectTimeperiods|query|Return a [`timeperiods`](/manual/api/reference/maintenance/object#time-period) property with time periods of the maintenance.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `maintenanceid`, `name`, `maintenance_type`, `active_since`, `active_till`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(deprecated)|query|This parameter is deprecated, please use `selectHostGroups` instead.&lt;br&gt;Return a [`groups`](/manual/api/reference/hostgroup/object) property with host groups assigned to the maintenance.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groupids|ID/array|Retorna apenas manutenções atribuídas aos grupos de hosts fornecidos.|
+|hostids|ID/array|Retorna apenas manutenções atribuídas aos hosts fornecidos.|
+|maintenanceids|ID/array|Retorna apenas manutenções com os IDs fornecidos.|
+|selectHostGroups|query|Retorna uma propriedade [`hostgroups`](/manual/api/reference/hostgroup/object) com os grupos de hosts atribuídos à manutenção.|
+|selectHosts|query|Retorna uma propriedade [`hosts`](/manual/api/reference/host/object) com os hosts atribuídos à manutenção.|
+|selectTags|query|Retorna uma propriedade [`tags`](/manual/api/reference/maintenance/object#problem-tag) com as tags de problema da manutenção.|
+|selectTimeperiods|query|Retorna uma propriedade [`timeperiods`](/manual/api/reference/maintenance/object#time-period) com os períodos de tempo da manutenção.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `maintenanceid`, `name`, `maintenance_type`, `active_since`, `active_till`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(obsoleto)|query|Este parâmetro está obsoleto, por favor, use `selectHostGroups` em seu lugar.&lt;br&gt;Retorna uma propriedade [`groups`](/manual/api/reference/hostgroup/object) com os grupos de hosts atribuídos à manutenção.|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+-   um array de objetos;
+-   a contagem de objetos recuperados, se o parâmetro `countOutput` tiver sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="0b1cb387" xml:space="preserve">
+        <source>#### Retrieving maintenances
+
+Retrieve all configured maintenances, and the data about the assigned host groups, defined time periods and problem tags.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "maintenance.get",
+    "params": {
+        "output": "extend",
+        "selectHostGroups": "extend",
+        "selectTimeperiods": "extend",
+        "selectTags": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "maintenanceid": "3",
+            "name": "Sunday maintenance",
+            "maintenance_type": "0",
+            "description": "",
+            "active_since": "1358844540",
+            "active_till": "1390466940",
+            "tags_evaltype": "0",
+            "hostgroups": [
+                {
+                    "groupid": "4",
+                    "name": "Zabbix servers",
+                    "flags": "0",
+                    "uuid": "6f6799aa69e844b4b3918f779f2abf08"
+                }
+            ],
+            "timeperiods": [
+                {
+                    "timeperiod_type": "3",
+                    "every": "1",
+                    "month": "0",
+                    "dayofweek": "1",
+                    "day": "0",
+                    "start_time": "64800",
+                    "period": "3600",
+                    "start_date": "2147483647"
+                }
+            ],
+            "tags": [
+                {
+                    "tag": "service",
+                    "operator": "0",
+                    "value": "mysqld",
+                },
+                {
+                    "tag": "error",
+                    "operator": "2",
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando manutenções
+
+Recupere todas as manutenções configuradas e os dados sobre os grupos de hosts atribuídos, períodos de tempo definidos e tags de problemas.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "maintenance.get",
+    "params": {
+        "output": "extend",
+        "selectHostGroups": "extend",
+        "selectTimeperiods": "extend",
+        "selectTags": "extend"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "maintenanceid": "3",
+            "name": "Sunday maintenance",
+            "maintenance_type": "0",
+            "description": "",
+            "active_since": "1358844540",
+            "active_till": "1390466940",
+            "tags_evaltype": "0",
+            "hostgroups": [
+                {
+                    "groupid": "4",
+                    "name": "Zabbix servers",
+                    "flags": "0",
+                    "uuid": "6f6799aa69e844b4b3918f779f2abf08"
+                }
+            ],
+            "timeperiods": [
+                {
+                    "timeperiod_type": "3",
+                    "every": "1",
+                    "month": "0",
+                    "dayofweek": "1",
+                    "day": "0",
+                    "start_time": "64800",
+                    "period": "3600",
+                    "start_date": "2147483647"
+                }
+            ],
+            "tags": [
+                {
+                    "tag": "service",
+                    "operator": "0",
+                    "value": "mysqld",
+                },
+                {
+                    "tag": "error",
+                    "operator": "2",
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="dbcf678a" xml:space="preserve">
+        <source>### See also
+
+-   [Host](/manual/api/reference/host/object#host)
+-   [Host group](/manual/api/reference/hostgroup/object#host-group)
+-   [Time period](object#time-period)</source>
+        <target>### Veja também
+
+-   [Host](/manual/api/reference/host/object#host)
+-   [Grupo de hosts](/manual/api/reference/hostgroup/object#host-group)
+-   [Período de tempo](object#time-period)</target>
+      </trans-unit>
+      <trans-unit id="50ed5be3" xml:space="preserve">
+        <source>### Source
+
+CMaintenance::get() in *ui/include/classes/api/services/CMaintenance.php*.</source>
+        <target>### Fonte
+
+CMaintenance::get() em *ui/include/classes/api/services/CMaintenance.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

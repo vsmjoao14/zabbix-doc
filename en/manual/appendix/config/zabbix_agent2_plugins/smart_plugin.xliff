@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/smart_plugin.md">
+    <body>
+      <trans-unit id="88a3dfb2" xml:space="preserve">
+        <source># 13 SMART plugin</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_agent2_plugins/smart_plugin.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dc0ed23f" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the SMART Zabbix agent 2
+plugin configuration file (smart.conf).
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   The path to the `smartctl` executable must be set either by adding its directory to the system's `PATH` environment variable or by configuring `Plugins.Smart.Path`; this applies to both Linux and Windows;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_agent2_plugins/smart_plugin.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4577d3c5" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Smart.Path|no| |smartctl|Path to the smartctl executable.|
+|Plugins.Smart.Timeout|no|1-30|global timeout|Request execution timeout (the duration, in seconds, to wait for a request to complete before shutting it down).|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_agent2_plugins/smart_plugin.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

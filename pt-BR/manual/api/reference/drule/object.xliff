@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/drule/object.md">
+    <body>
+      <trans-unit id="141f308b" xml:space="preserve">
+        <source># Discovery rule object
+
+The following objects are directly related to the `drule` API.</source>
+        <target># Objeto de regra de descoberta
+
+Os seguintes objetos estão diretamente relacionados à API `drule`.</target>
+      </trans-unit>
+      <trans-unit id="8884a1d1" xml:space="preserve">
+        <source>### Discovery rule
+
+The discovery rule object defines a network discovery rule. It has the
+following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|druleid|ID|ID of the discovery rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|iprange|string|One or several IP ranges to check, separated by commas.&lt;br&gt;&lt;br&gt;Refer to the [network discovery configuration](/manual/discovery/network_discovery/rule) section for more information on supported formats of IP ranges.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|name|string|Name of the discovery rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|delay|string|Execution interval of the discovery rule.&lt;br&gt;&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m, 2h, 1d), or a user macro.&lt;br&gt;&lt;br&gt;Default: 1h.|
+|proxyid|ID|ID of the proxy used for discovery.|
+|status|integer|Whether the discovery rule is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|concurrency\_max|integer|Maximum number of concurrent checks per discovery rule.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* unlimited number of checks;&lt;br&gt;1 - one check;&lt;br&gt;2-999 - custom number of checks.|
+|error|string|Error text if there have been any problems when executing the discovery rule.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Regra de descoberta
+
+O objeto de regra de descoberta define uma regra de descoberta de rede. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|druleid|ID|ID da regra de descoberta.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|iprange|string|Um ou vários intervalos de IP a serem verificados, separados por vírgulas.&lt;br&gt;&lt;br&gt;Consulte a seção de [configuração de descoberta de rede](/manual/discovery/network_discovery/rule) para obter mais informações sobre os formatos suportados de intervalos de IP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome da regra de descoberta.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|delay|string|Intervalo de execução da regra de descoberta.&lt;br&gt;&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m, 2h, 1d), ou uma macro de usuário.&lt;br&gt;&lt;br&gt;Padrão: 1h.|
+|proxyid|ID|ID do proxy usado para descoberta.|
+|status|integer|Se a regra de descoberta está habilitada.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitada;&lt;br&gt;1 - desabilitada.|
+|concurrency\_max|integer|Número máximo de verificações simultâneas por regra de descoberta.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* número ilimitado de verificações;&lt;br&gt;1 - uma verificação;&lt;br&gt;2-999 - número personalizado de verificações.|
+|error|string|Texto do erro caso tenha havido algum problema ao executar a regra de descoberta.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

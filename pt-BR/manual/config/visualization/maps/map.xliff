@@ -1,0 +1,554 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/visualization/maps/map.md">
+    <body>
+      <trans-unit id="825145a8" xml:space="preserve">
+        <source># 1 Configuring a network map</source>
+        <target># 1 Configurando um mapa de rede</target>
+      </trans-unit>
+      <trans-unit id="b1737d97" xml:space="preserve">
+        <source>#### Overview
+
+Configuring a map in Zabbix requires that you first create a map by
+defining its general parameters and then you start filling the actual
+map with elements and their links.
+
+You can populate the map with elements that are a host, a host group, a
+trigger, an image, or another map.
+
+Icons are used to represent map elements. You can define the information
+that will be displayed with the icons and set that recent problems are
+displayed in a special way. You can link the icons and define
+information to be displayed on the links.
+
+You can add custom URLs to be accessible by clicking on the icons. Thus
+you may link a host icon to host properties or a map icon to another
+map.
+
+The problem count in maps is displayed for cause problems only.
+
+Maps are managed in *Monitoring* &gt;
+*[Maps](/manual/web_interface/frontend_sections/monitoring/maps)*, where
+they can be configured, managed, and viewed. In the monitoring view, you
+can click on the icons and take advantage of the links to some scripts
+and URLs.
+
+Network maps are based on vector graphics (SVG).</source>
+        <target>#### Visão geral
+
+Configurar um mapa no Zabbix requer que você primeiro crie um mapa definindo seus parâmetros gerais e, em seguida, comece a preencher o mapa real com elementos e seus links.
+
+Você pode preencher o mapa com elementos que podem ser um host, um grupo de hosts, um trigger, uma imagem ou outro mapa.
+
+Ícones são usados para representar elementos do mapa. Você pode definir as informações que serão exibidas com os ícones e definir que problemas recentes sejam exibidos de uma maneira especial. Você pode vincular os ícones e definir informações a serem exibidas nos links.
+
+Você pode adicionar URLs personalizadas para serem acessadas ao clicar nos ícones. Assim, você pode vincular um ícone de host às propriedades do host ou um ícone de mapa a outro mapa.
+
+A contagem de problemas nos mapas é exibida apenas para problemas de causa.
+
+Os mapas são gerenciados em *Monitoramento* &gt; *[Mapas](/manual/web_interface/frontend_sections/monitoring/maps)*, onde podem ser configurados, gerenciados e visualizados. Na visualização de monitoramento, você pode clicar nos ícones e aproveitar os links para alguns scripts e URLs.
+
+Os mapas de rede são baseados em gráficos vetoriais (SVG).</target>
+      </trans-unit>
+      <trans-unit id="8ca16024" xml:space="preserve">
+        <source>#### Public and private maps
+
+All users in Zabbix (including non-admin users) can create network maps.
+Maps have an owner - the user who created them. Maps can be made public
+or private.
+
+-   *Public* maps are visible to all users, although to see them, the user
+    must have read access to at least one map element. Public maps can
+    be edited in case a user/user group has read-write permissions for
+    this map and at least read permissions to all elements of the
+    corresponding map, including triggers in the links.
+
+```{=html}
+&lt;!-- --&gt;
+```
+-   *Private* maps are visible only to their owner and the users/user
+    groups the map is [shared](/manual/config/visualization/maps/map#sharing)
+    with by the owner. Regular (non-Super admin) users can only share
+    with the groups they belong to and users who belong to those groups. Admin level users can
+    see private maps regardless of being the owner or belonging to the
+    shared user list. Private maps can be edited by the owner of the map
+    and in case a user/user group has read-write permissions for this
+    map and at least read permissions to all elements of the
+    corresponding map, including triggers in the links.
+
+Map elements that the user does not have read permission to are
+displayed with a grayed-out icon and all textual information on the
+element is hidden. However, the trigger label is visible even if the
+user has no permission to the trigger.
+
+To add an element to the map, the user must also have at least read permission to the element.</source>
+        <target>#### Mapas públicos e privados
+
+Todos os usuários no Zabbix (incluindo usuários não administradores) podem criar mapas de rede.
+Os mapas têm um proprietário - o usuário que os criou. Os mapas podem ser tornados públicos
+ou privados.
+
+-   *Mapas públicos* são visíveis para todos os usuários, embora, para vê-los, o usuário
+    deva ter permissão de leitura para pelo menos um elemento do mapa. Mapas públicos podem
+    ser editados caso um usuário/grupo de usuários tenha permissões de leitura e escrita para
+    este mapa e pelo menos permissões de leitura para todos os elementos do
+    mapa correspondente, incluindo triggers nos links.
+
+```{=html}
+&lt;!-- --&gt;
+```
+-   *Mapas privados* são visíveis apenas para seu proprietário e para os usuários/grupos de usuários
+    com os quais o mapa é [compartilhado](/manual/config/visualization/maps/map#sharing)
+    pelo proprietário. Usuários regulares (não Super administradores) só podem compartilhar
+    com os grupos aos quais pertencem e usuários que pertencem a esses grupos. Usuários com nível de administrador podem
+    ver mapas privados independentemente de serem o proprietário ou pertencerem à
+    lista de usuários compartilhados. Mapas privados podem ser editados pelo proprietário do mapa
+    e caso um usuário/grupo de usuários tenha permissões de leitura e escrita para este
+    mapa e pelo menos permissões de leitura para todos os elementos do
+    mapa correspondente, incluindo triggers nos links.
+
+Elementos do mapa para os quais o usuário não tem permissão de leitura são
+exibidos com um ícone acinzentado e todas as informações textuais sobre o
+elemento são ocultadas. No entanto, o rótulo do trigger é visível mesmo que o
+usuário não tenha permissão para o trigger.
+
+Para adicionar um elemento ao mapa, o usuário também deve ter pelo menos permissão de leitura para o elemento.</target>
+      </trans-unit>
+      <trans-unit id="2202cec4" xml:space="preserve">
+        <source>#### Creating a map
+
+To create a map, do the following:
+
+-   Go to *Monitoring &gt; Maps*
+-   Go to the view with all maps
+-   Click on *Create map*
+
+You can also use the *Clone* button in the configuration form of an existing map to create a new map.
+This map will have all of the properties of the existing map, including general layout attributes, as well as the elements of the existing map.
+
+The **Map** tab contains general map attributes:
+
+![](../../../../../assets/en/manual/config/visualization/map_config.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+General map attributes:
+
+|Parameter|Description|
+|--|--------|
+|*Owner*|Name of map owner.|
+|*Name*|Unique map name.|
+|*Width*|Map width in pixels.|
+|*Height*|Map height in pixels.|
+|*Background image*|Use background image:&lt;br&gt;**No image** - no background image (white background)&lt;br&gt;**Image** - selected image to be used as a background image. No scaling is performed. You may use a geographical map or any other image to enhance your map.|
+|*Automatic icon mapping*|You can set to use an automatic icon mapping, configured in *Administration → General → Icon mapping*. Icon mapping allows mapping certain icons against certain host inventory fields.|
+|*Icon highlight*|If you check this box, map elements will be highlighted.&lt;br&gt;Elements with an active trigger will receive a round background, in the same color as the highest severity trigger. Moreover, a thick green line will be displayed around the circle if all problems are acknowledged.&lt;br&gt;Elements with "disabled" or "in maintenance" status will get a square background, gray and orange respectively.&lt;br&gt;See also: [Viewing maps](/manual/web_interface/frontend_sections/monitoring/maps#viewing_maps)|
+|*Mark elements on trigger status change*|A recent change of trigger status (recent problem or resolution) will be highlighted with markers (inward-pointing red triangles) on the three sides of the element icon that are free of the label. Markers are displayed for 30 minutes.|
+|*Display problems*|Select how problems are displayed with a map element:&lt;br&gt;**Expand single problem** - if there is only one problem, the problem name is displayed. Otherwise, the total number of problems is displayed.&lt;br&gt;**Number of problems** - the total number of problems is displayed&lt;br&gt;**Number of problems and expand most critical one** - the name of the most critical problem and the total number of problems is displayed.&lt;br&gt;'Most critical' is determined based on problem severity and, if equal, problem event ID (higher ID or later problem displayed first). For a *trigger map element* it is based on problem severity and if equal, trigger position in the trigger list. In case of multiple problems of the same trigger, the most recent one will be displayed.|
+|*Advanced labels*|If you check this box you will be able to define separate label types for separate element types.|
+|*Map element label type*|Label type used for map elements:&lt;br&gt;**Label** - map element label&lt;br&gt;**IP address** - IP address&lt;br&gt;**Element name** - element name (for example, host name)&lt;br&gt;**Status only** - status only (OK or PROBLEM)&lt;br&gt;**Nothing** - no labels are displayed|
+|*Map element label location*|Label location in relation to the map element:&lt;br&gt;**Bottom** - beneath the map element&lt;br&gt;**Left** - to the left&lt;br&gt;**Right** - to the right&lt;br&gt;**Top** - above the map element|
+|*Problem display*|Display problem count as:&lt;br&gt;**All** - full problem count will be displayed&lt;br&gt;**Separated** - unacknowledged problem count will be displayed separated as a number of the total problem count&lt;br&gt;**Unacknowledged only** - only the unacknowledged problem count will be displayed|
+|*Minimum trigger severity*|Problems below the selected minimum severity level will not be displayed on the map.&lt;br&gt;For example, with *Warning* selected, changes with *Information* and *Not classified* level triggers will not be reflected in the map.|
+|*Show suppressed problems*|Mark the checkbox to display problems that would otherwise be suppressed (not shown) because of host maintenance.|
+|*URLs*|URLs (up to 2048 characters) for each element type can be defined. A label for the URL can also be defined. These will be displayed as links when a user clicks on the element in the map viewing mode.&lt;br&gt;Macros can be used in map URL names and values. For a full list, see [supported macros](/manual/appendix/macros/supported_by_location) and search for 'map URL names and values'.|</source>
+        <target>#### Criando um mapa
+
+Para criar um mapa, faça o seguinte:
+
+-   Vá para *Monitoramento &gt; Mapas*
+-   Vá para a visualização com todos os mapas
+-   Clique em *Criar mapa*
+
+Você também pode usar o botão *Clonar* no formulário de configuração de um mapa existente para criar um novo mapa.
+Este mapa terá todas as propriedades do mapa existente, incluindo atributos gerais de layout, bem como os elementos do mapa existente.
+
+A aba **Mapa** contém os atributos gerais do mapa:
+
+![](../../../../../assets/en/manual/config/visualization/map_config.png)
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Atributos gerais do mapa:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Proprietário*|Nome do proprietário do mapa.|
+|*Nome*|Nome único do mapa.|
+|*Largura*|Largura do mapa em pixels.|
+|*Altura*|Altura do mapa em pixels.|
+|*Imagem de fundo*|Usar imagem de fundo:&lt;br&gt;**Sem imagem** - sem imagem de fundo (fundo branco)&lt;br&gt;**Imagem** - imagem selecionada para ser usada como imagem de fundo. Nenhum redimensionamento é realizado. Você pode usar um mapa geográfico ou qualquer outra imagem para aprimorar seu mapa.|
+|*Mapeamento automático de ícones*|Você pode definir o uso de um mapeamento automático de ícones, configurado em *Administração → Geral → Mapeamento de ícones*. O mapeamento de ícones permite mapear certos ícones para determinados campos de inventário do host.|
+|*Destaque de ícone*|Se você marcar esta caixa, os elementos do mapa serão destacados.&lt;br&gt;Elementos com um trigger ativo receberão um fundo circular, na mesma cor do trigger de maior severidade. Além disso, uma linha verde grossa será exibida ao redor do círculo se todos os problemas forem reconhecidos.&lt;br&gt;Elementos com status "desabilitado" ou "em manutenção" receberão um fundo quadrado, cinza e laranja, respectivamente.&lt;br&gt;Veja também: [Visualizando mapas](/manual/web_interface/frontend_sections/monitoring/maps#viewing_maps)|
+|*Marcar elementos na mudança de status do trigger*|Uma mudança recente no status do trigger (problema recente ou resolução) será destacada com marcadores (triângulos vermelhos apontando para dentro) nos três lados do ícone do elemento que estiverem livres do rótulo. Os marcadores são exibidos por 30 minutos.|
+|*Exibir problemas*|Selecione como os problemas são exibidos com um elemento do mapa:&lt;br&gt;**Expandir problema único** - se houver apenas um problema, o nome do problema é exibido. Caso contrário, o número total de problemas é exibido.&lt;br&gt;**Número de problemas** - o número total de problemas é exibido&lt;br&gt;**Número de problemas e expandir o mais crítico** - o nome do problema mais crítico e o número total de problemas são exibidos.&lt;br&gt;'Mais crítico' é determinado com base na severidade do problema e, se igual, no ID do evento do problema (ID maior ou problema mais recente exibido primeiro). Para um *elemento de mapa de trigger* é baseado na severidade do problema e, se igual, na posição do trigger na lista de triggers. No caso de vários problemas do mesmo trigger, o mais recente será exibido.|
+|*Rótulos avançados*|Se você marcar esta caixa, poderá definir tipos de rótulos separados para tipos de elementos separados.|
+|*Tipo de rótulo do elemento do mapa*|Tipo de rótulo usado para elementos do mapa:&lt;br&gt;**Rótulo** - rótulo do elemento do mapa&lt;br&gt;**Endereço IP** - endereço IP&lt;br&gt;**Nome do elemento** - nome do elemento (por exemplo, nome do host)&lt;br&gt;**Apenas status** - apenas status (OK ou PROBLEMA)&lt;br&gt;**Nada** - nenhum rótulo é exibido|
+|*Localização do rótulo do elemento do mapa*|Localização do rótulo em relação ao elemento do mapa:&lt;br&gt;**Inferior** - abaixo do elemento do mapa&lt;br&gt;**Esquerda** - à esquerda&lt;br&gt;**Direita** - à direita&lt;br&gt;**Superior** - acima do elemento do mapa|
+|*Exibição de problemas*|Exibir a contagem de problemas como:&lt;br&gt;**Todos** - a contagem total de problemas será exibida&lt;br&gt;**Separados** - a contagem de problemas não reconhecidos será exibida separadamente como um número da contagem total de problemas&lt;br&gt;**Apenas não reconhecidos** - apenas a contagem de problemas não reconhecidos será exibida|
+|*Severidade mínima do trigger*|Problemas abaixo do nível mínimo de severidade selecionado não serão exibidos no mapa.&lt;br&gt;Por exemplo, com *Aviso* selecionado, alterações com triggers de nível *Informação* e *Não classificado* não serão refletidas no mapa.|
+|*Mostrar problemas suprimidos*|Marque a caixa para exibir problemas que, de outra forma, seriam suprimidos (não exibidos) devido à manutenção do host.|
+|*URLs*|URLs (até 2048 caracteres) para cada tipo de elemento podem ser definidas. Um rótulo para a URL também pode ser definido. Eles serão exibidos como links quando um usuário clicar no elemento no modo de visualização do mapa.&lt;br&gt;Macros podem ser usadas em nomes e valores de URLs de mapas. Para uma lista completa, consulte [macros suportadas](/manual/appendix/macros/supported_by_location) e pesquise por 'nomes e valores de URLs de mapas'.|</target>
+      </trans-unit>
+      <trans-unit id="01e19658" xml:space="preserve">
+        <source>#### Sharing
+
+The **Sharing** tab contains the map type as well as sharing options
+(user groups, users) for private maps:
+
+![](../../../../../assets/en/manual/config/visualization/map_config2.png)
+
+|Parameter|Description|
+|--|--------|
+|*Type*|Select map type:&lt;br&gt;**Private** - map is visible only to selected user groups and users&lt;br&gt;**Public** - map is visible to all|
+|*List of user group shares*|Select user groups that the map is accessible to.&lt;br&gt;You may allow read-only or read-write access.|
+|*List of user shares*|Select users that the map is accessible to.&lt;br&gt;You may allow read-only or read-write access.|
+
+When you click on *Add* to save this map, you have created an empty map
+with a name, dimensions, and certain preferences. Now you need to add
+some elements. For that, click on *Edit* in the map list to open
+the editable area.</source>
+        <target>#### Compartilhamento
+
+A guia **Compartilhamento** contém o tipo de mapa, bem como as opções de compartilhamento
+(grupos de usuários, usuários) para mapas privados:
+
+![](../../../../../assets/en/manual/config/visualization/map_config2.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Tipo*|Selecione o tipo de mapa:&lt;br&gt;**Privado** - o mapa é visível apenas para grupos de usuários e usuários selecionados&lt;br&gt;**Público** - o mapa é visível para todos|
+|*Lista de compartilhamento de grupos de usuários*|Selecione os grupos de usuários que terão acesso ao mapa.&lt;br&gt;Você pode permitir acesso somente leitura ou leitura e gravação.|
+|*Lista de compartilhamento de usuários*|Selecione os usuários que terão acesso ao mapa.&lt;br&gt;Você pode permitir acesso somente leitura ou leitura e gravação.|
+
+Ao clicar em *Adicionar* para salvar este mapa, você criou um mapa vazio
+com um nome, dimensões e algumas preferências. Agora você precisa adicionar
+alguns elementos. Para isso, clique em *Editar* na lista de mapas para abrir
+a área editável.</target>
+      </trans-unit>
+      <trans-unit id="3ed51336" xml:space="preserve">
+        <source>#### Adding elements
+
+To add an element, click on *Add* next to `Map element`. The new element
+will appear at the top left corner of the map. Drag and drop it wherever
+you like.
+
+Note that with the Grid option "On", elements will always align to the
+grid (you can pick various grid sizes from the dropdown, also hide/show
+the grid). If you want to put elements anywhere without alignment, turn
+the option to "Off". (You can align random elements to the grid later, 
+by clicking on *Align map elements*.)
+
+Now that you have some elements in place, you may want to start
+differentiating them by giving names, etc. By clicking on the element, a
+form is displayed and you can set the element type, give a name, choose
+a different icon, etc.
+
+![](../../../../../assets/en/manual/config/visualization/map_element.png){width="600"}
+
+Map element attributes:
+
+|Parameter|Description|
+|--|--------|
+|*Type*|Type of the element:&lt;br&gt;**Host** - icon representing status of all triggers of the selected host&lt;br&gt;**Map** - icon representing status of all elements of a map&lt;br&gt;**Trigger** - icon representing status of one or more triggers&lt;br&gt;**[Host group](/manual/config/visualization/maps/host_groups)** - icon representing status of all triggers of all hosts belonging to the selected group&lt;br&gt;**Image** - an icon, not linked to any resource|
+|*Label*|Icon label, any string.&lt;br&gt;Macros and multiline strings can be used.&lt;br&gt;Expression [macros](/manual/appendix/macros/supported_by_location) are supported in this field, but only with `avg`, `last`, `min` and `max` functions, with time as parameter (for example, `{?avg(/host/key,1h)}`).&lt;br&gt;For a full list of supported macros, see [supported macros](/manual/appendix/macros/supported_by_location) and search for 'map element labels'.|
+|*Label location*|Label location in relation to the icon:&lt;br&gt;**Default** - map's default label location&lt;br&gt;**Bottom** - beneath the icon&lt;br&gt;**Left** - to the left&lt;br&gt;**Right** - to the right&lt;br&gt;**Top** - above the icon|
+|*Host*|Enter the host if the element type is 'Host'. This field is auto-complete so starting to type the name of a host will offer a dropdown of matching hosts. Scroll down to select. Click on 'x' to remove the selected.|
+|*Map*|Select the map if the element type is 'Map'. This field is auto-complete so starting to type the name of a map will offer a dropdown of matching maps. Scroll down to select. Click on 'x' to remove the selected.|
+|*Triggers*|If the element type is 'Trigger', select one or more triggers in the *New triggers* field below and click on *Add*.&lt;br&gt;The order of selected triggers can be changed, but only within the same severity of triggers. Multiple trigger selection also affects {HOST.\*} macro resolution both in the editing and view modes.&lt;br&gt;In editing mode, the first displayed {HOST.\*} macros will be resolved depending on the first trigger in the list (based on trigger severity).&lt;br&gt;View mode depends on the [Display problems](/manual/config/visualization/maps/map#creating_a_map) parameter in General map attributes:&lt;br&gt;- If *Expand single problem* mode is chosen, the first displayed {HOST.\*} macros will be resolved depending on the latest detected problem trigger (not mattering the severity) or the first trigger in the list (in case no problem detected).&lt;br&gt;- If *Number of problems and expand most critical one* mode is chosen, the first displayed {HOST.\*} macros will be resolved depending on the trigger severity.&lt;br&gt;|
+|*Host group*|Enter the host group if the element type is 'Host group'. This field is auto-complete so starting to type the name of a group will offer a dropdown of matching groups. Scroll down to select. Click on 'x' to remove the selected.|
+|*Tags*|Specify tags to limit the number of problems displayed in the widget. It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive)&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive)&lt;br&gt;**Does not exist** - exclude the specified tag names&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive)&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive)&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition&lt;br&gt;**Or** - enough if one condition is met&lt;br&gt;This field is available for host and host group element types.|
+|*Automatic icon selection*|In this case an icon mapping will be used to determine which icon to display.|
+|*Icons*|You can choose to display different icons for the element in these cases: default, problem, maintenance, disabled.|
+|*Coordinate X*|X coordinate of the map element.|
+|*Coordinate Y*|Y coordinate of the map element.|
+|*URLs*|Element-specific URLs (up to 2048 characters) can be set for the element. A label for the URL can also be defined. These will be displayed as links when a user clicks on the element in the map viewing mode. If the element has its own URLs and there are map level URLs for its type defined, they will be combined in the same menu.&lt;br&gt;Macros can be used in map element names and values. For a full list, see [supported macros](/manual/appendix/macros/supported_by_location) and search for 'map URL names and values'.|
+
+::: noteimportant
+Added elements are not automatically saved. If you
+navigate away from the page, all changes may be lost.
+
+Therefore, it is a good idea to click on the **Update** button in the upper-right corner. Once clicked, the changes are saved regardless of what you
+choose in the following popup.
+
+Selected grid options are also saved with each map.
+:::</source>
+        <target>#### Adicionando elementos
+
+Para adicionar um elemento, clique em *Adicionar* ao lado de `Elemento do mapa`. O novo elemento aparecerá no canto superior esquerdo do mapa. Arraste e solte-o onde desejar.
+
+Observe que, com a opção Grade "Ligada", os elementos sempre se alinharão à grade (você pode escolher vários tamanhos de grade no menu suspenso, além de ocultar/exibir a grade). Se quiser posicionar elementos em qualquer lugar sem alinhamento, altere a opção para "Desligada". (Você pode alinhar elementos aleatórios à grade posteriormente, clicando em *Alinhar elementos do mapa*.)
+
+Agora que você já tem alguns elementos no lugar, talvez queira começar a diferenciá-los dando nomes, etc. Ao clicar no elemento, um formulário é exibido e você pode definir o tipo de elemento, dar um nome, escolher um ícone diferente, etc.
+
+![](../../../../../assets/en/manual/config/visualization/map_element.png){width="600"}
+
+Atributos do elemento do mapa:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Tipo*|Tipo do elemento:&lt;br&gt;**Host** - ícone representando o status de todos os triggers do host selecionado&lt;br&gt;**Mapa** - ícone representando o status de todos os elementos de um mapa&lt;br&gt;**Trigger** - ícone representando o status de um ou mais triggers&lt;br&gt;**[Grupo de hosts](/manual/config/visualization/maps/host_groups)** - ícone representando o status de todos os triggers de todos os hosts pertencentes ao grupo selecionado&lt;br&gt;**Imagem** - um ícone, não vinculado a nenhum recurso|
+|*Rótulo*|Rótulo do ícone, qualquer string.&lt;br&gt;Macros e strings multilinha podem ser usadas.&lt;br&gt;Expressões de [macros](/manual/appendix/macros/supported_by_location) são suportadas neste campo, mas apenas com as funções `avg`, `last`, `min` e `max`, com o tempo como parâmetro (por exemplo, `{?avg(/host/key,1h)}`).&lt;br&gt;Para uma lista completa de macros suportadas, consulte [macros suportadas](/manual/appendix/macros/supported_by_location) e pesquise por 'rótulos de elementos do mapa'.|
+|*Localização do rótulo*|Localização do rótulo em relação ao ícone:&lt;br&gt;**Padrão** - localização padrão do rótulo do mapa&lt;br&gt;**Inferior** - abaixo do ícone&lt;br&gt;**Esquerda** - à esquerda&lt;br&gt;**Direita** - à direita&lt;br&gt;**Superior** - acima do ícone|
+|*Host*|Informe o host se o tipo de elemento for 'Host'. Este campo é autocompletável, então ao começar a digitar o nome de um host será exibida uma lista suspensa de hosts correspondentes. Role para baixo para selecionar. Clique em 'x' para remover o selecionado.|
+|*Mapa*|Selecione o mapa se o tipo de elemento for 'Mapa'. Este campo é autocompletável, então ao começar a digitar o nome de um mapa será exibida uma lista suspensa de mapas correspondentes. Role para baixo para selecionar. Clique em 'x' para remover o selecionado.|
+|*Triggers*|Se o tipo de elemento for 'Trigger', selecione um ou mais triggers no campo *Novos triggers* abaixo e clique em *Adicionar*.&lt;br&gt;A ordem dos triggers selecionados pode ser alterada, mas apenas dentro da mesma severidade de triggers. A seleção de múltiplos triggers também afeta a resolução de macros {HOST.\*} tanto nos modos de edição quanto de visualização.&lt;br&gt;No modo de edição, as primeiras macros {HOST.\*} exibidas serão resolvidas dependendo do primeiro trigger na lista (com base na severidade do trigger).&lt;br&gt;O modo de visualização depende do parâmetro [Exibir problemas](/manual/config/visualization/maps/map#creating_a_map) nos atributos gerais do mapa:&lt;br&gt;- Se o modo *Expandir único problema* for escolhido, as primeiras macros {HOST.\*} exibidas serão resolvidas dependendo do último trigger de problema detectado (não importando a severidade) ou do primeiro trigger na lista (caso nenhum problema seja detectado).&lt;br&gt;- Se o modo *Número de problemas e expandir o mais crítico* for escolhido, as primeiras macros {HOST.\*} exibidas serão resolvidas dependendo da severidade do trigger.&lt;br&gt;|
+|*Grupo de hosts*|Informe o grupo de hosts se o tipo de elemento for 'Grupo de hosts'. Este campo é autocompletável, então ao começar a digitar o nome de um grupo será exibida uma lista suspensa de grupos correspondentes. Role para baixo para selecionar. Clique em 'x' para remover o selecionado.|
+|*Tags*|Especifique tags para limitar o número de problemas exibidos no widget. É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;Há vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas)&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contenham a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas)&lt;br&gt;**Não existe** - exclui os nomes de tags especificados&lt;br&gt;**Diferente** - exclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas)&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contenham a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas)&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou&lt;br&gt;**Ou** - basta que uma condição seja atendida&lt;br&gt;Este campo está disponível para os tipos de elemento host e grupo de hosts.|
+|*Seleção automática de ícone*|Neste caso, um mapeamento de ícone será usado para determinar qual ícone exibir.|
+|*Ícones*|Você pode escolher exibir ícones diferentes para o elemento nestes casos: padrão, problema, manutenção, desabilitado.|
+|*Coordenada X*|Coordenada X do elemento do mapa.|
+|*Coordenada Y*|Coordenada Y do elemento do mapa.|
+|*URLs*|URLs específicas do elemento (até 2048 caracteres) podem ser definidas para o elemento. Um rótulo para a URL também pode ser definido. Elas serão exibidas como links quando um usuário clicar no elemento no modo de visualização do mapa. Se o elemento tiver suas próprias URLs e houver URLs em nível de mapa para seu tipo definidas, elas serão combinadas no mesmo menu.&lt;br&gt;Macros podem ser usadas em nomes e valores de elementos do mapa. Para uma lista completa, consulte [macros suportadas](/manual/appendix/macros/supported_by_location) e pesquise por 'nomes e valores de URL do mapa'.|
+
+::: noteimportant
+Os elementos adicionados não são salvos automaticamente. Se você
+navegar para fora da página, todas as alterações podem ser perdidas.
+
+Portanto, é uma boa ideia clicar no botão **Atualizar** no canto superior direito. Uma vez clicado, as alterações são salvas independentemente do que você
+escolher no pop-up seguinte.
+
+As opções de grade selecionadas também são salvas com cada mapa.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e720d30b" xml:space="preserve">
+        <source>#### Selecting elements
+
+To select elements, select one and then hold down *Ctrl* to select the
+others.
+
+You can also select multiple elements by dragging a rectangle in the
+editable area and selecting all elements in it.
+
+Once you select more than one element, the element property form shifts
+to the mass-update mode so you can change attributes of selected
+elements in one go. To do so, mark the attribute using the checkbox and
+enter a new value for it. You may use macros here (for example,
+{HOST.NAME} for the element label).
+
+![](../../../../../assets/en/manual/config/visualization/map_update.png){width="600"}</source>
+        <target>#### Selecionando elementos
+
+Para selecionar elementos, selecione um e, em seguida, mantenha pressionado *Ctrl* para selecionar o
+outras.
+
+Você também pode selecionar vários elementos arrastando um retângulo na
+área editável e selecionando todos os elementos nela.
+
+Depois de selecionar mais de um elemento, a forma de propriedade do elemento muda
+para o modo de atualização em massa para que você possa alterar os atributos de
+elementos de uma só vez. Para fazer isso, marque o atributo usando a caixa de seleção e
+insira um novo valor para ele. Você pode usar macros aqui (por exemplo,
+{HOST.NAME} para o rótulo do elemento).
+
+![](../../../../../assets/en/manual/config/visualization/map_update.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="d9136de4" xml:space="preserve">
+        <source>#### Linking elements
+
+Once you have put some elements on the map, it is time to start linking
+them. To link two elements you must first select them. With the elements
+selected, click on *Add* next to Link.
+
+With a link created, the single element form now contains an additional
+*Links* section. Click on *Edit* to edit link attributes.
+
+![](../../../../../assets/en/manual/config/visualization/map_links.png){width="600"}
+
+Link attributes:
+
+|Parameter|Description|
+|--|--------|
+|*Label*|Label that will be rendered on top of the link.&lt;br&gt;Expression [macros](/manual/appendix/macros/supported_by_location) are supported in this field, but only with `avg`, `last`, `min` and `max` functions, with time as parameter (for example, `{?avg(/host/key,1h)}`).|
+|*Connect to*|The element that the link connects to.|
+|*Type (OK)*|Default link style:&lt;br&gt;**Line** - single line&lt;br&gt;**Bold line** - bold line&lt;br&gt;**Dot** - dots&lt;br&gt;**Dashed line** - dashed line|
+|*Color (OK)*|Default link color.|
+|*[Link indicators](links)*|List of triggers linked to the link. In case a trigger has status PROBLEM, its style is applied to the link.|</source>
+        <target>#### Ligando elementos
+
+Depois de colocar alguns elementos no mapa, é hora de começar a ligá-los.
+Para ligar dois elementos, você deve primeiro selecioná-los. Com os elementos
+selecionados, clique em *Adicionar* ao lado de Link.
+
+Com um link criado, o formulário de elemento único agora contém uma seção adicional
+*Links*. Clique em *Editar* para editar os atributos do link.
+
+![](../../../../../assets/en/manual/config/visualization/map_links.png){width="600"}
+
+Atributos do link:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Rótulo*|Rótulo que será exibido sobre o link.&lt;br&gt;Expressões [macros](/manual/appendix/macros/supported_by_location) são suportadas neste campo, mas apenas com as funções `avg`, `last`, `min` e `max`, com o tempo como parâmetro (por exemplo, `{?avg(/host/key,1h)}`).|
+|*Conectar a*|O elemento ao qual o link se conecta.|
+|*Tipo (OK)*|Estilo padrão do link:&lt;br&gt;**Linha** - linha simples&lt;br&gt;**Linha em negrito** - linha em negrito&lt;br&gt;**Pontos** - pontos&lt;br&gt;**Linha tracejada** - linha tracejada|
+|*Cor (OK)*|Cor padrão do link.|
+|*[Indicadores de link](links)*|Lista de triggers vinculados ao link. Caso um trigger tenha status PROBLEM, seu estilo será aplicado ao link.|</target>
+      </trans-unit>
+      <trans-unit id="726a54c2" xml:space="preserve">
+        <source>#### Moving and copy-pasting elements
+
+Several selected elements can be **moved** to another place in the map
+by clicking on one of the selected elements, holding down the mouse
+button, and moving the cursor to the desired location.
+
+One or more elements can be **copied** by selecting the elements, then
+clicking on a selected element with the right mouse button and selecting
+*Copy* from the menu.
+
+![](../../../../../assets/en/manual/config/visualization/map_copy.png){width="600"}
+
+To paste the elements, click on a map area with the right mouse button
+and select *Paste* from the menu. The *Paste without external links*
+option will paste the elements retaining only the links that are between
+the selected elements.
+
+Copy-pasting works within the same browser window. Keyboard shortcuts
+are not supported.</source>
+        <target>#### Movendo e copiando e colando elementos
+
+Vários elementos selecionados podem ser **movidos** para outro lugar no mapa
+clicando em um dos elementos selecionados, mantendo pressionado o mouse
+botão e movendo o cursor para o local desejado.
+
+Um ou mais elementos podem ser **copiados** selecionando os elementos e, em seguida,
+clicando em um elemento selecionado com o botão direito do mouse e selecionando
+*Copiar* do menu.
+
+![](../../../../../assets/en/manual/config/visualization/map_copy.png){width="600"}
+
+Para colar os elementos, clique em uma área do mapa com o botão direito do mouse
+e selecione *Colar* no menu. O *Colar sem links externos*
+opção irá colar os elementos retendo apenas os links que estão entre
+os elementos selecionados.
+
+Copiar e colar funciona na mesma janela do navegador. Atalhos do teclado
+não são suportados.</target>
+      </trans-unit>
+      <trans-unit id="26543c2f" xml:space="preserve">
+        <source>#### Adding shapes
+
+In addition to map elements, it is also possible to add some shapes.
+Shapes are not map elements; they are just a visual representation. For
+example, a rectangle shape can be used as a background to group some
+hosts. Rectangle and ellipse shapes can be added.
+
+To add a shape, click on *Add* next to Shape. The new shape will appear
+at the top left corner of the map. Drag and drop it wherever you like.
+
+A new shape is added with default colors. By clicking on the shape, a
+form is displayed and you can customize the way a shape looks, add text,
+etc.
+
+![](../../../../../assets/en/manual/config/visualization/map_shape.png){width="600"}
+
+To select shapes, select one and then hold down *Ctrl* to select the
+others. With several shapes selected, common properties can be mass
+updated, similarly as with elements.
+
+Text can be added in the shapes. Expression
+[macros](/manual/appendix/macros/supported_by_location) are supported in
+the text, but only with `avg`, `last`, `min` and `max` functions, with
+time as parameter (for example, `{?avg(/host/key,1h)}`).
+
+To display text only, the shape can be made invisible by removing the
+shape border (select 'None' in the *Border* field). For example, take
+note of how the {MAP.NAME} macro, visible in the screenshot above, is
+actually a rectangle shape with text, which can be seen when clicking on
+the macro:
+
+![](../../../../../assets/en/manual/config/visualization/map_name_macro.png)
+
+{MAP.NAME} resolves to the configured map name when viewing the map.
+
+If hyperlinks are used in the text, they become clickable when viewing
+the map.
+
+Line wrapping for text is always "on" within shapes. However, within an
+ellipse, the lines are wrapped as though the ellipse were a rectangle.
+Word wrapping is not implemented, so long words (words that do not fit
+the shape) are not wrapped, but are masked (on map editing page) or clipped
+(other pages with maps).</source>
+        <target>#### Adicionando formas
+
+Além dos elementos do mapa, também é possível adicionar algumas formas.
+As formas não são elementos do mapa; são apenas uma representação visual. Por
+exemplo, uma forma de retângulo pode ser usada como fundo para agrupar alguns
+hosts. É possível adicionar formas de retângulo e elipse.
+
+Para adicionar uma forma, clique em *Adicionar* ao lado de Forma. A nova forma aparecerá
+no canto superior esquerdo do mapa. Arraste e solte onde quiser.
+
+Uma nova forma é adicionada com cores padrão. Ao clicar na forma, um
+formulário é exibido e você pode personalizar a aparência da forma, adicionar texto,
+etc.
+
+![](../../../../../assets/en/manual/config/visualization/map_shape.png){width="600"}
+
+Para selecionar formas, selecione uma e depois mantenha pressionada a tecla *Ctrl* para selecionar as
+outras. Com várias formas selecionadas, propriedades comuns podem ser atualizadas em massa,
+da mesma forma que com os elementos.
+
+É possível adicionar texto nas formas. Expressões
+[macros](/manual/appendix/macros/supported_by_location) são suportadas no
+texto, mas apenas com as funções `avg`, `last`, `min` e `max`, com
+tempo como parâmetro (por exemplo, `{?avg(/host/key,1h)}`).
+
+Para exibir apenas texto, a forma pode ser tornada invisível removendo a
+borda da forma (selecione 'Nenhuma' no campo *Borda*). Por exemplo, observe
+como a macro {MAP.NAME}, visível na captura de tela acima, é
+na verdade uma forma de retângulo com texto, que pode ser vista ao clicar na
+macro:
+
+![](../../../../../assets/en/manual/config/visualization/map_name_macro.png)
+
+{MAP.NAME} é resolvida para o nome do mapa configurado ao visualizar o mapa.
+
+Se hiperlinks forem usados no texto, eles se tornam clicáveis ao visualizar
+o mapa.
+
+A quebra de linha para texto está sempre "ativada" dentro das formas. No entanto, dentro de uma
+elipse, as linhas são quebradas como se a elipse fosse um retângulo.
+A quebra de palavras não é implementada, portanto, palavras longas (palavras que não cabem
+na forma) não são quebradas, mas são mascaradas (na página de edição do mapa) ou cortadas
+(em outras páginas com mapas).</target>
+      </trans-unit>
+      <trans-unit id="ef42602b" xml:space="preserve">
+        <source>#### Adding lines
+
+In addition to shapes, it is also possible to add some lines. Lines can
+be used to link elements or shapes in a map.
+
+To add a line, click on *Add* next to Shape. A new shape will appear at
+the top left corner of the map. Select it and click on *Line* in the
+editing form to change the shape into a line. Then adjust line
+properties, such as line type, width, color, etc.
+
+![map\_line.png](../../../../../assets/en/manual/config/visualization/map_line.png){width="600"}</source>
+        <target>#### Adicionando linhas
+
+Além das formas, também é possível adicionar algumas linhas. As linhas podem
+ser usado para vincular elementos ou formas em um mapa.
+
+Para adicionar uma linha, clique em *Adicionar* ao lado de Forma. Uma nova forma aparecerá em
+no canto superior esquerdo do mapa. Selecione-o e clique em *Linha* no
+formulário de edição para alterar a forma em uma linha. Em seguida, ajuste a linha
+propriedades, como tipo de linha, largura, cor, etc.
+
+![map\_line.png](../../../../../assets/en/manual/config/visualization/map_line.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="1b4ca573" xml:space="preserve">
+        <source>#### Ordering shapes and lines
+
+To bring one shape in front of the other (or vice versa), click on the shape with the right mouse button bringing up the map shape menu.
+
+![](../../../../../assets/en/manual/config/visualization/map_shape_menu.png)</source>
+        <target>#### Ordenando formas e linhas
+
+Para trazer uma forma para frente da outra (ou vice-versa), clique na forma com o botão direito do mouse para abrir o menu de formas do mapa.
+
+![](../../../../../assets/en/manual/config/visualization/map_shape_menu.png)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

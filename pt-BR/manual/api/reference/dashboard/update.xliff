@@ -1,0 +1,345 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/update.md">
+    <body>
+      <trans-unit id="66fb9690" xml:space="preserve">
+        <source># dashboard.update</source>
+        <target># dashboard.update (atualização de dashboard)</target>
+      </trans-unit>
+      <trans-unit id="f235159f" xml:space="preserve">
+        <source>### Description
+
+`object dashboard.update(object/array dashboards)`
+
+This method allows to update existing dashboards.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`painel de objetos.update(painéis de objetos/matrizes)`
+
+Este método permite atualizar os painéis existentes.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. Permissões
+para chamar o método pode ser revogado nas configurações de função do usuário. Veja [Usuário
+funções](/manual/web_interface/frontend_sections/administration/user_roles)
+Para maiores informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="62947aa0" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Dashboard properties to be updated.
+
+The `dashboardid` property must be defined for each dashboard, all
+other properties are optional. Only the passed properties will be
+updated, all others will remain unchanged.
+
+Additionally to the [standard dashboard properties](object#dashboard),
+the method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|pages|array|[Dashboard pages](object#dashboard-page) to replace the existing dashboard pages.&lt;br&gt;&lt;br&gt;Dashboard pages are updated by the `dashboard_pageid` property. New dashboard pages will be created for objects without `dashboard_pageid` property and the existing dashboard pages will be deleted if not reused. Dashboard pages will be ordered in the same order as specified. Only the specified properties of the dashboard pages will be updated.|
+|users|array|[Dashboard user](object#dashboard-user) shares to replace the existing elements.|
+|userGroups|array|[Dashboard user group](object#dashboard-user-group) shares to replace the existing elements.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do dashboard a serem atualizadas.
+
+A propriedade `dashboardid` deve ser definida para cada dashboard, todas as
+outras propriedades são opcionais. Somente as propriedades passadas serão
+atualizadas, todas as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do dashboard](object#dashboard),
+o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|pages|array|[Páginas do dashboard](object#dashboard-page) para substituir as páginas existentes do dashboard.&lt;br&gt;&lt;br&gt;As páginas do dashboard são atualizadas pela propriedade `dashboard_pageid`. Novas páginas do dashboard serão criadas para objetos sem a propriedade `dashboard_pageid` e as páginas existentes do dashboard serão excluídas se não forem reutilizadas. As páginas do dashboard serão ordenadas na mesma ordem especificada. Somente as propriedades especificadas das páginas do dashboard serão atualizadas.|
+|users|array|[Compartilhamentos de usuários do dashboard](object#dashboard-user) para substituir os elementos existentes.|
+|userGroups|array|[Compartilhamentos de grupos de usuários do dashboard](object#dashboard-user-group) para substituir os elementos existentes.|</target>
+      </trans-unit>
+      <trans-unit id="28e89b38" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated
+dashboards under the `dashboardids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do
+painéis sob a propriedade `dashboardids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="7fcf7de4" xml:space="preserve">
+        <source>#### Renaming a dashboard
+
+Rename a dashboard to "SQL server status".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "name": "SQL server status"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Renomeando um dashboard
+
+Renomeie um dashboard para "SQL server status".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "name": "SQL server status"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="b8348b8a" xml:space="preserve">
+        <source>#### Updating dashboard pages
+
+Rename the first dashboard page, replace widgets on the second dashboard
+page and add a new page as the third one. Delete all other dashboard
+pages.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "pages": [
+            {
+                "dashboard_pageid": 1,
+                "name": "Renamed Page"
+            },
+            {
+                "dashboard_pageid": 2,
+                "widgets": [
+                    {
+                        "type": "clock",
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 3
+                    }
+                ]
+            },
+            {
+                "display_period": 60
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualizando páginas do dashboard
+
+Renomeie a primeira página do dashboard, substitua os widgets na segunda página do dashboard e adicione uma nova página como a terceira. Exclua todas as outras páginas do dashboard.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "pages": [
+            {
+                "dashboard_pageid": 1,
+                "name": "Renamed Page"
+            },
+            {
+                "dashboard_pageid": 2,
+                "widgets": [
+                    {
+                        "type": "clock",
+                        "x": 0,
+                        "y": 0,
+                        "width": 12,
+                        "height": 3
+                    }
+                ]
+            },
+            {
+                "display_period": 60
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e4a57dd3" xml:space="preserve">
+        <source>#### Change dashboard owner
+
+Available only for admins and super admins.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "userid": "1"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterar o proprietário do dashboard
+
+Disponível apenas para administradores e superadministradores.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.update",
+    "params": {
+        "dashboardid": "2",
+        "userid": "1"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="299ae089" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard page](object#dashboard-page)
+-   [Dashboard widget](object#dashboard-widget)
+-   [Dashboard widget field](object#dashboard-widget-field)
+-   [Dashboard user](object#dashboard-user)
+-   [Dashboard user group](object#dashboard-user-group)</source>
+        <target>### Veja também
+
+-   [Página do dashboard](object#dashboard-page)
+-   [Widget do dashboard](object#dashboard-widget)
+-   [Campo do widget do dashboard](object#dashboard-widget-field)
+-   [Usuário do dashboard](object#dashboard-user)
+-   [Grupo de usuários do dashboard](object#dashboard-user-group)</target>
+      </trans-unit>
+      <trans-unit id="456ac32b" xml:space="preserve">
+        <source>### Source
+
+CDashboard::update() in
+*ui/include/classes/api/services/CDashboard.php*.</source>
+        <target>### Fonte
+
+CDashboard::update() em
+*ui/include/classes/api/services/CDashboard.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

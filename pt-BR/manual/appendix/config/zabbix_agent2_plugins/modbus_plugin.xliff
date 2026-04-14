@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/modbus_plugin.md">
+    <body>
+      <trans-unit id="9778afa5" xml:space="preserve">
+        <source># 5 Modbus plugin</source>
+        <target># 5 Plugin Modbus</target>
+      </trans-unit>
+      <trans-unit id="f2cac608" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the Modbus Zabbix agent 2
+plugin configuration file (modbus.conf). 
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração
+do Modbus para o Zabbix Agent 2 (modbus.conf). Note que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores
+    nos arquivos de configuração transportados;
+-   O Zabbix suporta apenas arquivos de configuração codificados em UTF-8
+    sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários começando com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="c69b0a6d" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.Endpoint|no| | |Endpoint is a connection string consisting of a protocol scheme, a host address and a port or serial port name and attributes.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.SlaveID|no| | |Slave ID of a named session.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;Example: `Plugins.Modbus.Sessions.MB1.SlaveID=20`&lt;br&gt;*Note* that this named session parameter is checked only if the value provided in the [item key](/manual/config/items/itemtypes/zabbix_agent#modbus) slave ID parameter is empty.|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.Timeout|no| | |Timeout of a named session in seconds.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;Example: `Plugins.Modbus.Sessions.MB1.Timeout=2`|
+
+If you need to set the request execution timeout (how long to wait for a request to complete before shutting it down),
+use the [item configuration](/manual/config/items/item#configuration) form.
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.Endpoint|não| | |Endpoint é uma string de conexão composta por um esquema de protocolo, um endereço de host e uma porta ou nome de porta serial e atributos.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.SlaveID|não| | |Slave ID de uma sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.&lt;br&gt;Exemplo: `Plugins.Modbus.Sessions.MB1.SlaveID=20`&lt;br&gt;*Nota* que este parâmetro de sessão nomeada é verificado apenas se o valor fornecido no parâmetro slave ID da [chave de item](/manual/config/items/itemtypes/zabbix_agent#modbus) estiver vazio.|
+|Plugins.Modbus.Sessions.&lt;SessionName&gt;.Timeout|não| | |Timeout de uma sessão nomeada em segundos.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.&lt;br&gt;Exemplo: `Plugins.Modbus.Sessions.MB1.Timeout=2`|
+
+Se você precisar definir o tempo limite de execução da requisição (quanto tempo esperar para que uma requisição seja concluída antes de encerrá-la),
+use o formulário de [configuração do item](/manual/config/items/item#configuration).
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

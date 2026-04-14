@@ -1,0 +1,522 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hanode/get.md">
+    <body>
+      <trans-unit id="065d382b" xml:space="preserve">
+        <source># hanode.get</source>
+        <target># hanode.get</target>
+      </trans-unit>
+      <trans-unit id="6959a37d" xml:space="preserve">
+        <source>### Description
+
+`integer/array hanode.get(object parameters)`
+
+The method allows to retrieve a list of High availability cluster nodes
+according to the given parameters.
+
+::: noteclassic
+This method is only available to *Super admin* user types.
+See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array hanode.get(object parameters)`
+
+O método permite recuperar uma lista de nós de cluster de alta disponibilidade
+de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para tipos de usuário *Super admin*.
+Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="029d9518" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|ha\_nodeids|ID/array|Return only nodes with the given node IDs.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Supports properties: `name`, `address`, `status`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `name`, `lastaccess`, `status`.|
+|countOutput|flag|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|sortorder|string/array|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|ha\_nodeids|ID/array|Retorna apenas os nodes com os IDs de node fornecidos.|
+|filter|object|Retorna apenas os resultados que correspondem exatamente ao filtro fornecido.&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades e os valores são um único valor ou um array de valores para comparar.&lt;br&gt;&lt;br&gt;Suporta as propriedades: `name`, `address`, `status`.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `name`, `lastaccess`, `status`.|
+|countOutput|flag|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|sortorder|string/array|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="ed719206" xml:space="preserve">
+        <source>#### Get a list of nodes ordered by status
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "preservekeys": true,
+        "sortfield": "status",
+        "sortorder": "DESC"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "ckuo7i1nw000h0sajj3l3hh8u": {
+      "ha_nodeid": "ckuo7i1nw000h0sajj3l3hh8u",
+      "name": "node-active",
+      "address": "192.168.1.13",
+      "port": "10051",
+      "lastaccess": "1635335704",
+      "status": "3"
+    },
+    "ckuo7i1nw000e0sajwfttc1mp": {
+      "ha_nodeid": "ckuo7i1nw000e0sajwfttc1mp",
+      "name": "node6",
+      "address": "192.168.1.10",
+      "port": "10053",
+      "lastaccess": "1635332902",
+      "status": "2"
+    },
+    "ckuo7i1nv000c0sajz85xcrtt": {
+      "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+      "name": "node4",
+      "address": "192.168.1.8",
+      "port": "10052",
+      "lastaccess": "1635334214",
+      "status": "1"
+    },
+    "ckuo7i1nv000a0saj1fcdkeu4": {
+      "ha_nodeid": "ckuo7i1nv000a0saj1fcdkeu4",
+      "name": "node2",
+      "address": "192.168.1.6",
+      "port": "10051",
+      "lastaccess": "1635335705",
+      "status": "0"
+    }
+  },
+  "id": 1
+}
+```</source>
+        <target>#### Obter uma lista de nós ordenados por status
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "preservekeys": true,
+        "sortfield": "status",
+        "sortorder": "DESC"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "ckuo7i1nw000h0sajj3l3hh8u": {
+      "ha_nodeid": "ckuo7i1nw000h0sajj3l3hh8u",
+      "name": "node-active",
+      "address": "192.168.1.13",
+      "port": "10051",
+      "lastaccess": "1635335704",
+      "status": "3"
+    },
+    "ckuo7i1nw000e0sajwfttc1mp": {
+      "ha_nodeid": "ckuo7i1nw000e0sajwfttc1mp",
+      "name": "node6",
+      "address": "192.168.1.10",
+      "port": "10053",
+      "lastaccess": "1635332902",
+      "status": "2"
+    },
+    "ckuo7i1nv000c0sajz85xcrtt": {
+      "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+      "name": "node4",
+      "address": "192.168.1.8",
+      "port": "10052",
+      "lastaccess": "1635334214",
+      "status": "1"
+    },
+    "ckuo7i1nv000a0saj1fcdkeu4": {
+      "ha_nodeid": "ckuo7i1nv000a0saj1fcdkeu4",
+      "name": "node2",
+      "address": "192.168.1.6",
+      "port": "10051",
+      "lastaccess": "1635335705",
+      "status": "0"
+    }
+  },
+  "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="7cb963f4" xml:space="preserve">
+        <source>#### Get a list of specific nodes by their IDs
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "ha_nodeids": ["ckuo7i1nw000e0sajwfttc1mp", "ckuo7i1nv000c0sajz85xcrtt"]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+            "name": "node4",
+            "address": "192.168.1.8",
+            "port": "10052",
+            "lastaccess": "1635334214",
+            "status": "1"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nw000e0sajwfttc1mp",
+            "name": "node6",
+            "address": "192.168.1.10",
+            "port": "10053",
+            "lastaccess": "1635332902",
+            "status": "2"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Obter uma lista de nós específicos por seus IDs
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "ha_nodeids": ["ckuo7i1nw000e0sajwfttc1mp", "ckuo7i1nv000c0sajz85xcrtt"]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+            "name": "node4",
+            "address": "192.168.1.8",
+            "port": "10052",
+            "lastaccess": "1635334214",
+            "status": "1"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nw000e0sajwfttc1mp",
+            "name": "node6",
+            "address": "192.168.1.10",
+            "port": "10053",
+            "lastaccess": "1635332902",
+            "status": "2"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="acac81bc" xml:space="preserve">
+        <source>#### Get a list of stopped nodes
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "output": ["ha_nodeid", "address", "port"],
+        "filter": {
+            "status": 1
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "ha_nodeid": "ckuo7i1nw000g0sajjsjre7e3",
+            "address": "192.168.1.12",
+            "port": "10051"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+            "address": "192.168.1.8",
+            "port": "10052"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nv000d0sajd95y1b6x",
+            "address": "192.168.1.9",
+            "port": "10053"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Obter uma lista de nós parados
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "output": ["ha_nodeid", "address", "port"],
+        "filter": {
+            "status": 1
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "ha_nodeid": "ckuo7i1nw000g0sajjsjre7e3",
+            "address": "192.168.1.12",
+            "port": "10051"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nv000c0sajz85xcrtt",
+            "address": "192.168.1.8",
+            "port": "10052"
+        },
+        {
+            "ha_nodeid": "ckuo7i1nv000d0sajd95y1b6x",
+            "address": "192.168.1.9",
+            "port": "10053"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="f14ff801" xml:space="preserve">
+        <source>#### Get a count of standby nodes
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "countOutput": true,
+        "filter": {
+            "status": 0
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "3",
+    "id": 1
+}
+```</source>
+        <target>#### Obter uma contagem de nós em espera
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "countOutput": true,
+        "filter": {
+            "status": 0
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": "3",
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="ed7236c1" xml:space="preserve">
+        <source>#### Check status of nodes at specific IP addresses
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "output": ["name", "status"],
+        "filter": {
+            "address": ["192.168.1.7", "192.168.1.13"]
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "name": "node3",
+            "status": "0"
+        },
+        {
+            "name": "node-active",
+            "status": "3"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Verificar o status dos nodes em endereços IP específicos
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hanode.get",
+    "params": {
+        "output": ["name", "status"],
+        "filter": {
+            "address": ["192.168.1.7", "192.168.1.13"]
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "name": "node3",
+            "status": "0"
+        },
+        {
+            "name": "node-active",
+            "status": "3"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="698a6e58" xml:space="preserve">
+        <source>### Source
+
+CHaNode::get() in *ui/include/classes/api/services/CHaNode.php*.</source>
+        <target>### Fonte
+
+CHaNode::get() em *ui/include/classes/api/services/CHaNode.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

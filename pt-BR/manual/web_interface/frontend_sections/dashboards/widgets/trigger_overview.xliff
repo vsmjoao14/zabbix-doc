@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/trigger_overview.md">
+    <body>
+      <trans-unit id="da50605d" xml:space="preserve">
+        <source># 28 Trigger overview</source>
+        <target># 28 Visão geral do trigger</target>
+      </trans-unit>
+      <trans-unit id="8f45cbdc" xml:space="preserve">
+        <source>#### Overview
+
+In the trigger overview widget, you can display the trigger states for a group of hosts.
+
+-   The trigger states are displayed as colored blocks
+    (the color of the blocks for PROBLEM triggers depends on the problem severity color, which can be adjusted in the [problem update](/manual/acknowledgment#updating_problems) screen).
+    Note that recent trigger state changes (within the last 2 minutes) will be displayed as blinking blocks.
+-   Gray up and down arrows indicate triggers that have dependencies. On mouseover, dependency details are revealed.
+-   A checkbox icon indicates acknowledged problems.
+    All problems or resolved problems of the trigger must be acknowledged for this icon to be displayed.
+
+Clicking on a trigger block provides context-dependent links to problem
+events of the trigger, the problem acknowledgment screen, trigger
+configuration, trigger URL or a simple graph/latest values list.
+
+Note that 50 records are displayed by default (configurable in
+*Administration* → *General* →
+*[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*,
+using the *Max number of columns and rows in overview tables* option).
+If more records exist than are configured to display, a message is
+displayed at the bottom of the table, asking to provide more specific
+filtering criteria. There is no pagination. Note that this limit is applied 
+first, before any further filtering of data, for example, by tags.</source>
+        <target>#### Visão geral
+
+No widget de visão geral de triggers, você pode exibir os estados das triggers para um grupo de hosts.
+
+-   Os estados das triggers são exibidos como blocos coloridos
+    (a cor dos blocos para triggers de PROBLEMA depende da cor de severidade do problema, que pode ser ajustada na tela de [atualização de problema](/manual/acknowledgment#updating_problems)).
+    Observe que alterações recentes no estado da trigger (nos últimos 2 minutos) serão exibidas como blocos piscando.
+-   Setas cinzas para cima e para baixo indicam triggers que possuem dependências. Ao passar o mouse, os detalhes das dependências são revelados.
+-   Um ícone de caixa de seleção indica problemas reconhecidos.
+    Todos os problemas ou problemas resolvidos da trigger devem ser reconhecidos para que este ícone seja exibido.
+
+Clicar em um bloco de trigger fornece links dependentes do contexto para eventos de problema da trigger, tela de reconhecimento de problema, configuração da trigger, URL da trigger ou um gráfico simples/lista de valores mais recentes.
+
+Observe que 50 registros são exibidos por padrão (configurável em
+*Administração* → *Geral* →
+*[GUI](/manual/web_interface/frontend_sections/administration/general#gui)*,
+usando a opção *Número máximo de colunas e linhas nas tabelas de visão geral*).
+Se existirem mais registros do que o configurado para exibição, uma mensagem será exibida na parte inferior da tabela, solicitando critérios de filtragem mais específicos. Não há paginação. Observe que esse limite é aplicado primeiro, antes de qualquer filtragem adicional dos dados, por exemplo, por tags.</target>
+      </trans-unit>
+      <trans-unit id="d9e485e9" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Trigger overview* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/trigger_overview.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Show*|Filter triggers by trigger state:&lt;br&gt;**Recent problems** - *(default)* show triggers that recently have been or still are in a PROBLEM state (resolved and unresolved);&lt;br&gt;**Problems** - show triggers that are in a PROBLEM state (unresolved);&lt;br&gt;**Any** - show all triggers.|
+|*Host groups*|Select host groups.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Select hosts.&lt;br&gt;Alternatively, select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Problem tags*|Specify tags to filter the triggers displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;**Note:** If the parameter *Show* is set to 'Any', all triggers will be displayed even if tags are specified. However, while recent trigger state changes (displayed as blinking blocks) will update for all triggers, the trigger state details (problem severity color and whether the problem is acknowledged) will only update for triggers that match the specified tags.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the *Or* condition;&lt;br&gt;**Or** - enough if one condition is met.|
+|*Show suppressed problems*|Mark the checkbox to display problems that would otherwise be suppressed (not shown) because of host maintenance.|
+|*Hosts location*|Select host location - left or top.&lt;br&gt;This parameter is labeled *Host location* when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Visão geral de triggers* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/trigger_overview.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Mostrar*|Filtrar triggers pelo estado do trigger:&lt;br&gt;**Problemas recentes** - *(padrão)* mostra triggers que recentemente estiveram ou ainda estão em estado de PROBLEMA (resolvidos e não resolvidos);&lt;br&gt;**Problemas** - mostra triggers que estão em estado de PROBLEMA (não resolvidos);&lt;br&gt;**Qualquer** - mostra todos os triggers.|
+|*Grupos de hosts*|Selecione grupos de hosts.&lt;br&gt;Alternativamente, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para grupos de hosts.&lt;br&gt;Este campo é autocompletável, então ao começar a digitar o nome de um grupo será exibida uma lista suspensa de grupos correspondentes.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Selecione hosts.&lt;br&gt;Alternativamente, selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este campo é autocompletável, então ao começar a digitar o nome de um host será exibida uma lista suspensa de hosts correspondentes.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Tags de problema*|Especifique tags para filtrar os triggers exibidos no widget.&lt;br&gt;É possível incluir e também excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;&lt;br&gt;**Nota:** Se o parâmetro *Mostrar* estiver definido como 'Qualquer', todos os triggers serão exibidos mesmo que as tags sejam especificadas. No entanto, enquanto as alterações recentes de estado do trigger (exibidas como blocos piscando) serão atualizadas para todos os triggers, os detalhes do estado do trigger (cor de severidade do problema e se o problema foi reconhecido) serão atualizados apenas para triggers que correspondam às tags especificadas.&lt;br&gt;&lt;br&gt;Existem vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tags especificados;&lt;br&gt;**Diferente** - exclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição *Ou*;&lt;br&gt;**Ou** - basta que uma condição seja atendida.|
+|*Mostrar problemas suprimidos*|Marque a caixa de seleção para exibir problemas que, de outra forma, seriam suprimidos (não exibidos) devido à manutenção do host.|
+|*Localização dos hosts*|Selecione a localização do host - esquerda ou topo.&lt;br&gt;Este parâmetro é rotulado como *Localização do host* ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

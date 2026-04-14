@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/quickstart/trigger.md">
+    <body>
+      <trans-unit id="848667e6" xml:space="preserve">
+        <source># 4 New trigger</source>
+        <target># 4 Novo trigger</target>
+      </trans-unit>
+      <trans-unit id="97bd6e32" xml:space="preserve">
+        <source>#### Overview
+
+In this section you will learn how to set up a trigger.
+
+Items only collect data. To automatically evaluate incoming data we need
+to define triggers. A trigger contains an expression that defines a
+threshold of what is an acceptable level for the data.
+
+If that level is surpassed by the incoming data, a trigger will "fire"
+or go into a 'Problem' state - letting us know that something has
+happened that may require attention. If the level is acceptable again,
+trigger returns to an 'Ok' state.</source>
+        <target>#### Visão geral
+
+Nesta seção você aprenderá como configurar um gatilho.
+
+Itens apenas coletam dados. Para avaliar automaticamente os dados entrantes
+nós precisamos definir gatilhos. Um gatilho contém uma expressão que define
+um limite do que é um nível aceitável para o dado.
+
+Se este nível é ultrapassado pelo dado de entrada, um gatilho irá "disparar"
+ou entrará em um estado de 'Problema' - permitindo que tomemos consciência
+de que algo aconteceu e que pode necessitar de atenção. Se o nível voltar a
+ser aceitável, o gatilho retorna para um estado 'Ok'.</target>
+      </trans-unit>
+      <trans-unit id="e69902f4" xml:space="preserve">
+        <source>#### Adding trigger
+
+To configure a trigger for our item, go to *Data collection → Hosts*.
+Click on the *Triggers* link in the row of 'New host', and then click on *Create trigger*.
+This will present us with a trigger configuration form.
+
+![](../../../assets/en/manual/quickstart/new_trigger.png){width="600"}
+
+For our trigger, the essential information to enter here is:
+
+*Name*
+
+-   Enter *CPU load too high on 'New host' for 3 minutes* as the value.
+    This will be the trigger name displayed in lists and elsewhere.
+
+*Expression*
+
+-   Enter: avg(/New host/system.cpu.load,3m)&gt;2
+
+This is the trigger expression. Make sure that the expression is entered
+right, down to the last symbol. The item key here (system.cpu.load) is
+used to refer to the item. This particular expression basically says
+that the problem threshold is exceeded when the CPU load average value
+for 3 minutes is over 2. You can learn more about the [syntax of trigger
+expressions](/manual/config/triggers/expression).
+
+When done, click *Add*. The new trigger should appear in the trigger
+list.</source>
+        <target>#### Adicionando um trigger
+
+Para configurar um trigger para nosso item, vá para *Coleta de dados → Hosts*.
+Clique no link *Triggers* na linha do 'Novo host' e, em seguida, clique em *Criar trigger*.
+Isso apresentará um formulário de configuração de trigger.
+
+![](../../../assets/en/manual/quickstart/new_trigger.png){width="600"}
+
+Para nosso trigger, as informações essenciais a serem inseridas aqui são:
+
+*Nome*
+
+-   Insira *Carga de CPU muito alta no 'Novo host' por 3 minutos* como valor.
+    Este será o nome do trigger exibido em listas e outros lugares.
+
+*Expressão*
+
+-   Insira: avg(/Novo host/system.cpu.load,3m)&gt;2
+
+Esta é a expressão do trigger. Certifique-se de que a expressão seja inserida corretamente, até o último símbolo. A chave do item aqui (system.cpu.load) é usada para se referir ao item. Esta expressão específica basicamente diz que o limite de problema é excedido quando o valor médio da carga da CPU por 3 minutos está acima de 2. Você pode aprender mais sobre a [sintaxe das expressões de trigger](/manual/config/triggers/expression).
+
+Quando terminar, clique em *Adicionar*. O novo trigger deve aparecer na lista de triggers.</target>
+      </trans-unit>
+      <trans-unit id="7a7f221f" xml:space="preserve">
+        <source>#### Displaying trigger status
+
+With a trigger defined, you might be interested to see its status.
+
+If the CPU load has exceeded the threshold level you defined in the
+trigger, the problem will be displayed in *Monitoring → Problems*.
+
+![](../../../assets/en/manual/quickstart/trigger_status0.png){width="600"}
+
+The flashing in the status column indicates a recent change of trigger
+status, one that has taken place in the last 30 minutes.</source>
+        <target>#### Exibindo estado do gatilho
+
+Com um gatilho definido, você deve estar interessado em ver seu estado.
+
+Se a carga de CPU excedeu o nível limite que você definiu no gatilho,
+o problema será exibido em *Monitoramento → Problemas*.
+
+![](../../../assets/en/manual/quickstart/trigger_status0.png){width="600"}
+
+A intermitência na coluna de estado indica uma mudança recente do estado
+do gatilho, uma que tenha surgido nos últimos 30 minutos.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

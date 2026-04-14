@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/encryption/troubleshooting.md">
+    <body>
+      <trans-unit id="ad64ebf5" xml:space="preserve">
+        <source># 3 Troubleshooting</source>
+        <target># 3 Solução de problemas</target>
+      </trans-unit>
+      <trans-unit id="385ec312" xml:space="preserve">
+        <source>#### General recommendations
+
+-   Start with understanding which component acts as a TLS client and which one acts as a TLS server in problem case.&lt;br&gt;
+    Zabbix server, proxies and agents, depending on interaction between them, all can work as TLS servers and clients.&lt;br&gt;
+    For example, Zabbix server connecting to agent for a passive check, acts as a TLS client. The agent is in role of TLS server.&lt;br&gt;
+    Zabbix agent, requesting a list of active checks from proxy, acts as a TLS client. The proxy is in role of TLS server.&lt;br&gt;
+    `zabbix_get` and `zabbix_sender` utilities always act as TLS
+    clients.
+-   Zabbix uses mutual authentication.&lt;br&gt;
+    Each side verifies its peer and may refuse connection.&lt;br&gt;
+    For example, Zabbix server connecting to agent can close connection
+    immediately if agent's certificate is invalid. And vice versa -
+    Zabbix agent accepting a connection from server can close connection
+    if server is not trusted by agent.
+-   Examine logfiles in both sides - in TLS client and TLS server.&lt;br&gt;
+    The side which refuses connection may log a precise reason why it
+    was refused. Other side often reports rather general error (e.g.
+    "Connection closed by peer", "connection was non-properly
+    terminated").
+-   Sometimes misconfigured encryption results in confusing error messages in no way pointing to real cause.&lt;br&gt;
+    In subsections below we try to provide a (far from exhaustive) collection of messages and possible causes which could help in troubleshooting.&lt;br&gt;
+    Please note that different crypto toolkits (OpenSSL, GnuTLS) often produce different error messages in same problem situations.&lt;br&gt;
+    Sometimes error messages depend even on particular combination of
+    crypto toolkits on both sides.</source>
+        <target>#### Recomendações gerais
+
+-   Comece entendendo qual componente atua como cliente TLS e qual atua como servidor TLS no caso do problema.&lt;br&gt;
+    O Zabbix server, proxies e agents, dependendo da interação entre eles, podem funcionar como servidores e clientes TLS.&lt;br&gt;
+    Por exemplo, o Zabbix server conectando-se ao agent para uma verificação passiva, atua como um cliente TLS. O agent está no papel de servidor TLS.&lt;br&gt;
+    O Zabbix agent, solicitando uma lista de verificações ativas ao proxy, atua como um cliente TLS. O proxy está no papel de servidor TLS.&lt;br&gt;
+    As utilitários `zabbix_get` e `zabbix_sender` sempre atuam como clientes TLS.
+-   O Zabbix usa autenticação mútua.&lt;br&gt;
+    Cada lado verifica seu par e pode recusar a conexão.&lt;br&gt;
+    Por exemplo, o Zabbix server conectando-se ao agent pode fechar a conexão imediatamente se o certificado do agent for inválido. E vice-versa - o Zabbix agent aceitando uma conexão do server pode fechar a conexão se o server não for confiável para o agent.
+-   Examine os arquivos de log em ambos os lados - no cliente TLS e no servidor TLS.&lt;br&gt;
+    O lado que recusa a conexão pode registrar um motivo preciso pelo qual ela foi recusada. O outro lado geralmente relata um erro mais geral (por exemplo, "Connection closed by peer", "connection was non-properly terminated").
+-   Às vezes, a criptografia mal configurada resulta em mensagens de erro confusas que não apontam para a causa real.&lt;br&gt;
+    Nas subseções abaixo, tentamos fornecer uma coleção (longe de ser exaustiva) de mensagens e possíveis causas que podem ajudar na solução de problemas.&lt;br&gt;
+    Observe que diferentes toolkits de criptografia (OpenSSL, GnuTLS) geralmente produzem mensagens de erro diferentes nas mesmas situações problemáticas.&lt;br&gt;
+    Às vezes, as mensagens de erro dependem até mesmo da combinação específica de toolkits de criptografia em ambos os lados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

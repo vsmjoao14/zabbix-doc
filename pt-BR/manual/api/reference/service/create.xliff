@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/service/create.md">
+    <body>
+      <trans-unit id="f5d7e62f" xml:space="preserve">
+        <source># service.create</source>
+        <target># service.create</target>
+      </trans-unit>
+      <trans-unit id="c44d5a50" xml:space="preserve">
+        <source>### Description
+
+`object service.create(object/array services)`
+
+This method allows to create new services.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object service.create(object/array services)`
+
+Este método permite criar novos serviços.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="69be5e01" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` services to create.
+
+Additionally to the [standard service properties](object#service), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|children|array|Child [services](/manual/api/reference/service/object#service) to be linked to the service.&lt;br&gt;&lt;br&gt;The child services must have only the `serviceid` property defined.|
+|parents|array|Parent [services](/manual/api/reference/service/object#service) to be linked to the service.&lt;br&gt;&lt;br&gt;The parent services must have only the `serviceid` property defined.|
+|tags|array|[Service tags](/manual/api/reference/service/object#service-tag) to be created for the service.|
+|problem\_tags|array|[Problem tags](/manual/api/reference/service/object#problem-tag) to be created for the service.|
+|status\_rules|array|[Status rules](/manual/api/reference/service/object#status-rule) to be created for the service.|</source>
+        <target>### Parâmetros
+
+`(object/array)` serviços a serem criados.
+
+Além das [propriedades padrão do serviço](object#service), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|children|array|[Serviços](/manual/api/reference/service/object#service) filhos a serem vinculados ao serviço.&lt;br&gt;&lt;br&gt;Os serviços filhos devem ter apenas a propriedade `serviceid` definida.|
+|parents|array|[Serviços](/manual/api/reference/service/object#service) pais a serem vinculados ao serviço.&lt;br&gt;&lt;br&gt;Os serviços pais devem ter apenas a propriedade `serviceid` definida.|
+|tags|array|[Tags de serviço](/manual/api/reference/service/object#service-tag) a serem criadas para o serviço.|
+|problem\_tags|array|[Tags de problema](/manual/api/reference/service/object#problem-tag) a serem criadas para o serviço.|
+|status\_rules|array|[Regras de status](/manual/api/reference/service/object#status-rule) a serem criadas para o serviço.|</target>
+      </trans-unit>
+      <trans-unit id="f5eb6cfd" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created services
+under the `serviceids` property. The order of the returned IDs matches
+the order of the passed services.</source>
+        <target>Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos serviços criados na propriedade `serviceids`. A ordem dos IDs retornados corresponde à ordem dos serviços passados</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="fc6bed3c" xml:space="preserve">
+        <source>#### Creating a service
+
+Create a service that will be switched to problem state, if at least one
+child has a problem.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.create",
+    "params": {
+        "name": "Server 1",
+        "algorithm": 1,
+        "sortorder": 1
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando um serviço
+
+Crie um serviço que será alternado para o estado de problema, se pelo menos um
+filho tiver um problema.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "service.create",
+    "params": {
+        "name": "Server 1",
+        "algorithm": 1,
+        "sortorder": 1
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "serviceids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fda6729e" xml:space="preserve">
+        <source>### Source
+
+CService::create() in *ui/include/classes/api/services/CService.php*.</source>
+        <target>### Fonte
+
+CService::create() in *ui/include/classes/api/services/CService.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

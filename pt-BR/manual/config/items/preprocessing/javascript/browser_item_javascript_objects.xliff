@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/preprocessing/javascript/browser_item_javascript_objects.md">
+    <body>
+      <trans-unit id="5b27f125" xml:space="preserve">
+        <source># 2 Browser item JavaScript objects</source>
+        <target># 2 Objetos JavaScript de item de navegador</target>
+      </trans-unit>
+      <trans-unit id="8dceeea0" xml:space="preserve">
+        <source>#### Overview
+
+This section describes Zabbix additions to the JavaScript language implemented with Duktape for use in the [Browser item](/manual/config/items/itemtypes/browser) script.
+These additions supplement the JavaScript objects described on the [Additional JavaScript objects](/manual/config/items/preprocessing/javascript/javascript_objects) page.</source>
+        <target>#### Visão geral
+
+Esta seção descreve as adições do Zabbix à linguagem JavaScript implementada com Duktape para uso no script do [item Browser](/manual/config/items/itemtypes/browser).
+Essas adições complementam os objetos JavaScript descritos na página [Objetos JavaScript adicionais](/manual/config/items/preprocessing/javascript/javascript_objects).</target>
+      </trans-unit>
+      <trans-unit id="63b1c0c6" xml:space="preserve">
+        <source>#### Browser
+
+The `Browser` object manages WebDriver sessions, initializing a session upon creation and terminating it upon destruction.
+A single script can support up to four `Browser` objects.
+
+To construct a `Browser` object, use the `new Browser(options)` syntax.
+The `options` (*JSON object*) parameter specifies browser options, usually the WebDriver options method result (for example, `Browser.chromeOptions()`).
+
+The following methods are supported with the `Browser` object.
+
+|Method|Description|
+|---|-------|
+|`navigate(url)`|Navigate to the specified URL.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`url` - (string) URL to navigate to.|
+|`getUrl()`|Return a string of the opened page URL.|
+|`getPageSource()`|Return a string of the opened page source.|
+|`findElement(strategy, selector)`|Return an [`Element`](#element) object with one element in the opened page (or return `null` if no elements match `strategy` and `selector`).&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`strategy` - (string, css selector/link text/partial link text/tag name/xpath) [Location strategy](https://www.selenium.dev/documentation/webdriver/elements/locators/);&lt;br&gt;`selector` - (string) Element selector using the specified location strategy.|
+|`findElements(strategy, target)`|Return an array of [`Element`](#element) objects with multiple elements in the opened page (or return an empty array if no elements match location strategy and target).&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`strategy` - (string, css selector/link text/partial link text/tag name/xpath) [Location strategy](https://www.selenium.dev/documentation/webdriver/elements/locators/);&lt;br&gt;`target` - (string) Element selector using the specified location strategy.|
+|`getCookies()`|Return an array of [`Cookie`](#cookie) objects.|
+|`addCookie(cookie)`|Set cookies.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`cookie` - ([`Cookie`](#cookie) object) Cookie to set.|
+|`getScreenshot()`|Return a Base64 encoded string representing an image of the browser's viewport.|
+|`setScreenSize(x,y)`|Set the browser's viewport size.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`x` - (string) Width in pixels;&lt;br&gt;`y` - (string) Height in pixels.|
+|`setScriptTimeout(timeout)`|Set script loading timeout.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`timeout` - (integer) Timeout value in milliseconds.|
+|`setSessionTimeout(timeout)`|Set session (page load) timeout.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`timeout` - (integer) Timeout value in milliseconds.|
+|`setElementWaitTimeout(timeout)`|Set element location strategy (implicit) timeout.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`timeout` - (integer) Timeout value in milliseconds.|
+|`collectPerfEntries(mark)`|Collect performance entries to retrieve with the `getResult()` method.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`mark` - (string, optional) Performance snapshot mark.|
+|`getRawPerfEntries()`|Return an array of performance entry objects.|
+|`getResult()`|Return a [`Result`](#result) object with browser session statistics (error information, performance snapshots, etc.).|
+|`getError()`|Return a `BrowserError` object with browser errors (or return `null` if there are no browser errors).|
+|`setError(message)`|Set a custom error message to be included in the [`Result`](#result) object.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`message` - (string) Error message.|
+|`discardError()`|Discard the error to be returned in the [`Result`](#result) object.|
+|`getAlert()`|Return an [`Alert`](#alert) object with browser alerts (or return `null` if there are no browser alerts).|
+|`chromeOptions()`|Return a `chromeOptions` object with predefined Chrome browser options.|
+|`firefoxOptions()`|Return a `firefoxOptions` object with predefined Firefox browser options.|
+|`safariOptions()`|Return a `safariOptions` object with predefined Safari browser options.|
+|`edgeOptions()`|Return an `edgeOptions` object with predefined Edge browser options.|
+|`switchFrame(target)`| Switch to the specified frame. Supported since version 7.0.4. &lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`target` - (browser element or integer, optional) Target frame. To select a frame by element, pass the element. To select a frame by index, pass the number. If left empty, will switch to the top-level browsing context. |
+
+All Browser methods can throw the following errors:
+
+-   `BrowserError` - derived from the `Error` object that is thrown if the `Browser` constructor fails; contains an additional `browser` property with a `Browser` object that threw this `BrowserError`.
+-   `WebdriverError` - derived from `BrowserError`; contains the same properties as the `BrowserError` object, which indicate if the error was generated in response to an error in the WebDriver response.</source>
+        <target>#### Browser
+
+O objeto `Browser` gerencia sessões do WebDriver, inicializando uma sessão ao ser criado e encerrando-a ao ser destruído.
+Um único script pode suportar até quatro objetos `Browser`.
+
+Para construir um objeto `Browser`, use a sintaxe `new Browser(options)`.
+O parâmetro `options` (*objeto JSON*) especifica as opções do navegador, geralmente o resultado do método de opções do WebDriver (por exemplo, `Browser.chromeOptions()`).
+
+Os seguintes métodos são suportados com o objeto `Browser`.
+
+|Método|Descrição|
+|---|-------|
+|`navigate(url)`|Navega para a URL especificada.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`url` - (string) URL para navegar.|
+|`getUrl()`|Retorna uma string da URL da página aberta.|
+|`getPageSource()`|Retorna uma string do código-fonte da página aberta.|
+|`findElement(strategy, selector)`|Retorna um objeto [`Element`](#element) com um elemento na página aberta (ou retorna `null` se nenhum elemento corresponder a `strategy` e `selector`).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`strategy` - (string, seletor css/texto do link/texto parcial do link/nome da tag/xpath) [Estratégia de localização](https://www.selenium.dev/documentation/webdriver/elements/locators/);&lt;br&gt;`selector` - (string) Seletor do elemento usando a estratégia de localização especificada.|
+|`findElements(strategy, target)`|Retorna um array de objetos [`Element`](#element) com vários elementos na página aberta (ou retorna um array vazio se nenhum elemento corresponder à estratégia de localização e ao alvo).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`strategy` - (string, seletor css/texto do link/texto parcial do link/nome da tag/xpath) [Estratégia de localização](https://www.selenium.dev/documentation/webdriver/elements/locators/);&lt;br&gt;`target` - (string) Seletor do elemento usando a estratégia de localização especificada.|
+|`getCookies()`|Retorna um array de objetos [`Cookie`](#cookie).|
+|`addCookie(cookie)`|Define cookies.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`cookie` - (objeto [`Cookie`](#cookie)) Cookie a ser definido.|
+|`getScreenshot()`|Retorna uma string codificada em Base64 representando uma imagem da viewport do navegador.|
+|`setScreenSize(x,y)`|Define o tamanho da viewport do navegador.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`x` - (string) Largura em pixels;&lt;br&gt;`y` - (string) Altura em pixels.|
+|`setScriptTimeout(timeout)`|Define o tempo limite de carregamento do script.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`timeout` - (inteiro) Valor do tempo limite em milissegundos.|
+|`setSessionTimeout(timeout)`|Define o tempo limite da sessão (carregamento da página).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`timeout` - (inteiro) Valor do tempo limite em milissegundos.|
+|`setElementWaitTimeout(timeout)`|Define o tempo limite da estratégia de localização do elemento (implícito).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`timeout` - (inteiro) Valor do tempo limite em milissegundos.|
+|`collectPerfEntries(mark)`|Coleta entradas de desempenho para recuperar com o método `getResult()`.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`mark` - (string, opcional) Marca do snapshot de desempenho.|
+|`getRawPerfEntries()`|Retorna um array de objetos de entrada de desempenho.|
+|`getResult()`|Retorna um objeto [`Result`](#result) com estatísticas da sessão do navegador (informações de erro, snapshots de desempenho, etc.).|
+|`getError()`|Retorna um objeto `BrowserError` com erros do navegador (ou retorna `null` se não houver erros do navegador).|
+|`setError(message)`|Define uma mensagem de erro personalizada a ser incluída no objeto [`Result`](#result).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`message` - (string) Mensagem de erro.|
+|`discardError()`|Descarta o erro a ser retornado no objeto [`Result`](#result).|
+|`getAlert()`|Retorna um objeto [`Alert`](#alert) com alertas do navegador (ou retorna `null` se não houver alertas do navegador).|
+|`chromeOptions()`|Retorna um objeto `chromeOptions` com opções predefinidas do navegador Chrome.|
+|`firefoxOptions()`|Retorna um objeto `firefoxOptions` com opções predefinidas do navegador Firefox.|
+|`safariOptions()`|Retorna um objeto `safariOptions` com opções predefinidas do navegador Safari.|
+|`edgeOptions()`|Retorna um objeto `edgeOptions` com opções predefinidas do navegador Edge.|
+|`switchFrame(target)`| Alterna para o frame especificado. Suportado desde a versão 7.0.4. &lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`target` - (elemento do navegador ou inteiro, opcional) Frame de destino. Para selecionar um frame por elemento, passe o elemento. Para selecionar um frame por índice, passe o número. Se deixado em branco, alternará para o contexto de navegação de nível superior. |
+
+Todos os métodos do Browser podem lançar os seguintes erros:
+
+-   `BrowserError` - derivado do objeto `Error` que é lançado se o construtor do `Browser` falhar; contém uma propriedade adicional `browser` com um objeto `Browser` que lançou este `BrowserError`.
+-   `WebdriverError` - derivado de `BrowserError`; contém as mesmas propriedades do objeto `BrowserError`, que indicam se o erro foi gerado em resposta a um erro na resposta do WebDriver.</target>
+      </trans-unit>
+      <trans-unit id="d4cb4fbc" xml:space="preserve">
+        <source>#### Element
+
+The `Element` object is returned by the [`Browser`](#browser) object `findElement()`/`findElements()` methods and cannot be constructed directly.
+
+The `Element` object represents an element in the web page and provides methods to interact with it.
+
+The following methods are supported with the `Element` object.
+
+|Method|Description|
+|--|--------|
+|`getAttribute(name)`|Return an attribute value string of the element attribute (or return `null` if the specified attribute was not found).&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`name` - (string) Attribute name.|
+|`getProperty(name)`|Return a property value string of the element property (or return `null` if the specified property was not found).&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`name` - (string) Property name.|
+|`getText()`|Return a text value string of the element text.|
+|`click()`|Click on an element.|
+|`clear()`|Clear the content of an editable element.|
+|`sendKeys(keys)`|Send keys.&lt;br&gt;&lt;br&gt;Parameters:&lt;br&gt;`keys` - (string) Keys to send.|</source>
+        <target>#### Elemento
+
+O objeto `Element` é retornado pelos métodos `findElement()`/`findElements()` do objeto [`Browser`](#browser) e não pode ser construído diretamente.
+
+O objeto `Element` representa um elemento na página da web e fornece métodos para interagir com ele.
+
+Os seguintes métodos são suportados com o objeto `Element`.
+
+|Método|Descrição|
+|--|--------|
+|`getAttribute(name)`|Retorna uma string com o valor do atributo do elemento (ou retorna `null` se o atributo especificado não for encontrado).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`name` - (string) Nome do atributo.|
+|`getProperty(name)`|Retorna uma string com o valor da propriedade do elemento (ou retorna `null` se a propriedade especificada não for encontrada).&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`name` - (string) Nome da propriedade.|
+|`getText()`|Retorna uma string com o valor do texto do elemento.|
+|`click()`|Clica em um elemento.|
+|`clear()`|Limpa o conteúdo de um elemento editável.|
+|`sendKeys(keys)`|Envia teclas.&lt;br&gt;&lt;br&gt;Parâmetros:&lt;br&gt;`keys` - (string) Teclas a serem enviadas.|</target>
+      </trans-unit>
+      <trans-unit id="8f51d1aa" xml:space="preserve">
+        <source>#### Cookie
+
+The `Cookie` object is returned by the [`Browser`](#browser) object `getCookies()` method and passed to the `addCookie()` method.
+
+While the `Cookie` object does not have any methods, it can contain the following properties:
+
+|Property|Type|Description|
+|--|--|------|
+|name|string|Name of the cookie.|
+|value|string|Value of the cookie.|
+|path|string|Path for which the cookie is valid.&lt;br&gt;Defaults to `"/"` if omitted when adding a cookie.|
+|domain|string|Domain to which the cookie is visible.&lt;br&gt;Defaults to the URL domain of the session's current browsing context's active document if omitted when adding a cookie.|
+|secure|boolean|Indicates whether the cookie is secure.&lt;br&gt;Defaults to `false` if omitted when adding a cookie.|
+|httpOnly|boolean|Indicates whether the cookie is HTTP-only.&lt;br&gt;Defaults to `false` if omitted when adding a cookie.|
+|expiry|integer|Expiration time of the cookie (in seconds since the Unix Epoch). Must not be set if omitted when adding a cookie.|
+|sameSite|string|The `sameSite` attribute of the cookie, which controls whether the cookie should be restricted to a first-party or same-site context.&lt;br&gt;Can be set to either `"Lax"` or `"Strict"`.&lt;br&gt;Defaults to `"None"` if omitted when adding a cookie.|</source>
+        <target>#### Cookie
+
+O objeto `Cookie` é retornado pelo método `getCookies()` do objeto [`Browser`](#browser) e passado para o método `addCookie()`.
+
+Embora o objeto `Cookie` não tenha nenhum método, ele pode conter as seguintes propriedades:
+
+|Propriedade|Tipo|Descrição|
+|--|--|------|
+|name|string|Nome do cookie.|
+|value|string|Valor do cookie.|
+|path|string|Caminho para o qual o cookie é válido.&lt;br&gt;O padrão é `"/"` se omitido ao adicionar um cookie.|
+|domain|string|Domínio para o qual o cookie é visível.&lt;br&gt;O padrão é o domínio da URL do documento ativo do contexto de navegação atual da sessão, se omitido ao adicionar um cookie.|
+|secure|boolean|Indica se o cookie é seguro.&lt;br&gt;O padrão é `false` se omitido ao adicionar um cookie.|
+|httpOnly|boolean|Indica se o cookie é HTTP-only.&lt;br&gt;O padrão é `false` se omitido ao adicionar um cookie.|
+|expiry|integer|Tempo de expiração do cookie (em segundos desde a Época Unix). Não deve ser definido se omitido ao adicionar um cookie.|
+|sameSite|string|O atributo `sameSite` do cookie, que controla se o cookie deve ser restrito a um contexto de primeira parte ou mesmo site.&lt;br&gt;Pode ser definido como `"Lax"` ou `"Strict"`.&lt;br&gt;O padrão é `"None"` se omitido ao adicionar um cookie.|</target>
+      </trans-unit>
+      <trans-unit id="a8d4ccbd" xml:space="preserve">
+        <source>#### Alert
+
+The `Alert` object represents a web page alert, is returned by [`Browser`](#browser) object `getAlert()` method, and cannot be constructed directly.
+
+The `Alert` object contains the `text` property with the alert text (or `null` if there are no alerts).
+
+The following methods are supported with the `Alert` object.
+
+|Method|Description|
+|--|--------|
+|`accept()`|Accept the alert.|
+|`dismiss()`|Dismiss the alert.|</source>
+        <target>#### Alert
+
+O objeto `Alert` representa um alerta de página web, é retornado pelo método `getAlert()` do objeto [`Browser`](#browser) e não pode ser construído diretamente.
+
+O objeto `Alert` contém a propriedade `text` com o texto do alerta (ou `null` se não houver alertas).
+
+Os seguintes métodos são suportados com o objeto `Alert`.
+
+|Método|Descrição|
+|--|--------|
+|`accept()`|Aceita o alerta.|
+|`dismiss()`|Descarta o alerta.|</target>
+      </trans-unit>
+      <trans-unit id="54b41590" xml:space="preserve">
+        <source>#### Result
+
+The `Result` object contains session statistics and is returned by the [`Browser`](#browser) object `getResult()` method.
+
+Typically, the `Result` object is stringified and returned from the script, and then parsed into dependent item values through preprocessing.
+
+While the `Result` object does not have any methods, it can contain the following properties.
+
+|Property|&lt;|&lt;|Type|Description|
+|-|-|-|-----|---------------------|
+|duration|&lt;|&lt;|string|Session duration from session creation to result retrieval.|
+|error|&lt;|&lt;|object|Error information.|
+|&lt;|http_status|&lt;|integer|HTTP status returned by the WebDriver (or 0 if there are no WebDriver errors).|
+|^|error_code|&lt;|string|Error returned by the WebDriver (or empty string if there are no WebDriver errors).|
+|^|message|&lt;|string|WebDriver error message (or empty string if there are no WebDriver errors).|
+|performance_data|&lt;|&lt;|object|Performance statistics.|
+|&lt;|summary|&lt;|object|Performance summary.|
+|^|&lt;|navigation|object|Navigation summary.|
+|^|^|resource|object|Resource summary.|
+|&lt;|details|&lt;|array of objects|Performance statistics after each operation that could have resulted in navigation.|
+|^|&lt;|mark|string|*(optional)* Performance snapshot mark specified with the [`collectPerfEntries()`](#browser) method.|
+|^|^|navigation|object|Navigation statistics.|
+|^|^|resource|object|Resource summary for this step.|
+|^|^|user|array of objects|Array of mark/measure type statistics.|
+|&lt;|marks|&lt;|array of objects|Marked performance snapshot indexes.|
+|^|&lt;|name|string|Performance snapshot mark name.|
+|^|^|index|integer|Performance snapshot index in details array.|</source>
+        <target>#### Result
+
+O objeto `Result` contém estatísticas de sessão e é retornado pelo método `getResult()` do objeto [`Browser`](#browser).
+
+Normalmente, o objeto `Result` é convertido em string e retornado do script, e então analisado em valores de item dependente por meio de pré-processamento.
+
+Embora o objeto `Result` não tenha nenhum método, ele pode conter as seguintes propriedades.
+
+|Propriedade|&lt;|&lt;|Tipo|Descrição|
+|-|-|-|-----|---------------------|
+|duration|&lt;|&lt;|string|Duração da sessão desde a criação da sessão até a recuperação do resultado.|
+|error|&lt;|&lt;|object|Informações de erro.|
+|&lt;|http_status|&lt;|integer|Status HTTP retornado pelo WebDriver (ou 0 se não houver erros do WebDriver).|
+|^|error_code|&lt;|string|Erro retornado pelo WebDriver (ou string vazia se não houver erros do WebDriver).|
+|^|message|&lt;|string|Mensagem de erro do WebDriver (ou string vazia se não houver erros do WebDriver).|
+|performance_data|&lt;|&lt;|object|Estatísticas de desempenho.|
+|&lt;|summary|&lt;|object|Resumo de desempenho.|
+|^|&lt;|navigation|object|Resumo de navegação.|
+|^|^|resource|object|Resumo de recursos.|
+|&lt;|details|&lt;|array de objetos|Estatísticas de desempenho após cada operação que poderia ter resultado em navegação.|
+|^|&lt;|mark|string|*(opcional)* Marca de snapshot de desempenho especificada com o método [`collectPerfEntries()`](#browser).|
+|^|^|navigation|object|Estatísticas de navegação.|
+|^|^|resource|object|Resumo de recursos para esta etapa.|
+|^|^|user|array de objetos|Array de estatísticas do tipo mark/measure.|
+|&lt;|marks|&lt;|array de objetos|Índices de snapshot de desempenho marcados.|
+|^|&lt;|name|string|Nome da marca de snapshot de desempenho.|
+|^|^|index|integer|Índice de snapshot de desempenho no array de detalhes.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graph/delete.md">
+    <body>
+      <trans-unit id="cf547db2" xml:space="preserve">
+        <source># graph.delete</source>
+        <target># graph.delete</target>
+      </trans-unit>
+      <trans-unit id="c740de99" xml:space="preserve">
+        <source>### Description
+
+`object graph.delete(array graphIds)`
+
+This method allows to delete graphs.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object graph.delete(array graphIds)`
+
+Este método permite excluir gráficos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="54514063" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the graphs to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos gráficos a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="eb5c8bd8" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted graphs
+under the `graphids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos gráficos excluídos
+sob a propriedade `graphids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="3a78f2ec" xml:space="preserve">
+        <source>#### Deleting multiple graphs
+
+Delete two graphs.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.delete",
+    "params": [
+        "652",
+        "653"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652",
+            "653"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo múltiplos gráficos
+
+Exclua dois gráficos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graph.delete",
+    "params": [
+        "652",
+        "653"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652",
+            "653"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e06af123" xml:space="preserve">
+        <source>### Source
+
+CGraph::delete() in *ui/include/classes/api/services/CGraph.php*.</source>
+        <target>### Fonte
+
+CGraph::delete() em *ui/include/classes/api/services/CGraph.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

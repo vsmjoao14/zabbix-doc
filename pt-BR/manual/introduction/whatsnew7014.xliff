@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/whatsnew7014.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># 19 What's new in Zabbix 7.0.14</source>
+        <target># 19 Novidades no Zabbix 7.0.14</target>
+      </trans-unit>
+      <trans-unit id="f5a3f2f9" xml:space="preserve">
+        <source>#### SNMP walk and get retries increased
+
+[SNMP agent](/manual/config/items/itemtypes/snmp) `walk` and `get` items now make up to 5 retries (instead of 1) to retrieve all values if previous attempts time out or fail.
+Each retry resets the timeout and resumes from the last successful request, improving data reliability in case of packet loss or delayed responses during SNMP data collection.
+
+Consider setting a low timeout in the [item configuration](/manual/config/items/item#configuration) form to avoid long delays if the device is unreachable (e.g., 3-second timeout can result in 15-second wait time).</source>
+        <target>#### SNMP walk e get com tentativas aumentadas
+
+[SNMP agent](/manual/config/items/itemtypes/snmp) `walk` e `get` agora fazem até 5 tentativas (em vez de 1) para recuperar todos os valores se as tentativas anteriores expirarem ou falharem.
+Cada tentativa redefine o tempo limite e retoma a partir da última solicitação bem-sucedida, melhorando a confiabilidade dos dados em caso de perda de pacotes ou respostas atrasadas durante a coleta de dados SNMP.
+
+Considere definir um tempo limite baixo no formulário de [configuração do item](/manual/config/items/item#configuration) para evitar longos atrasos se o dispositivo estiver inacessível (por exemplo, um tempo limite de 3 segundos pode resultar em um tempo de espera de 15 segundos).</target>
+      </trans-unit>
+      <trans-unit id="9e703ee5" xml:space="preserve">
+        <source>#### Server/proxy preprocessing diagnostic information
+
+Top items sections sorted by the received value number and size have been added to the preprocessing section of server/proxy runtime diagnostic information (accessed by running the `diaginfo` runtime command).</source>
+        <target>#### Informações de diagnóstico de pré-processamento do server/proxy
+
+Seções de principais items classificadas pelo número e tamanho do valor recebido foram adicionadas à seção de pré-processamento das informações de diagnóstico em tempo de execução do server/proxy (acessadas executando o comando de tempo de execução `diaginfo`).</target>
+      </trans-unit>
+      <trans-unit id="8b3f0169" xml:space="preserve">
+        <source>#### Webhook integrations updated
+
+The following out-of-the-box webhooks have been updated, with changes reflected in the documentation:
+
+-   [OTRS CE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/otrs_ce/README.md?at=refs%2Fheads%2Frelease%2F7.0) - ticket type parameter and missing web service file added.
+-   [Telegram](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/telegram/README.md?at=refs%2Fheads%2Frelease%2F7.0) - support for supergroup topics added.</source>
+        <target>#### Integrações de Webhook atualizadas
+
+Os seguintes webhooks prontos para uso foram atualizados, com alterações refletidas na documentação:
+
+-   [OTRS CE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/otrs_ce/README.md?at=refs%2Fheads%2Frelease%2F7.0) - parâmetro de tipo de ticket e arquivo de serviço web ausente adicionados.
+-   [Telegram](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/telegram/README.md?at=refs%2Fheads%2Frelease%2F7.0) - suporte para tópicos de supergrupo adicionado.</target>
+      </trans-unit>
+      <trans-unit id="4211896c" xml:space="preserve">
+        <source>#### Oracle Database plugin for Zabbix agent 2 updated
+
+The [Oracle Database plugin](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/plugins/oracle?at=refs%2Fheads%2Frelease%2F7.0) for Zabbix agent 2 now supports both the container name and container ID in the `conname` parameter of the `oracle.ts.stats key`.</source>
+        <target>#### Plugin do Oracle Database para o Zabbix agent 2 atualizado
+
+O [plugin do Oracle Database](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/plugins/oracle?at=refs%2Fheads%2Frelease%2F7.0) para o Zabbix agent 2 agora suporta tanto o nome do container quanto o ID do container no parâmetro `conname` da chave `oracle.ts.stats`.</target>
+      </trans-unit>
+      <trans-unit id="d1b0fd3a" xml:space="preserve">
+        <source>#### Templates
+
+For changes to existing templates and information on new templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.14).</source>
+        <target>#### Templates
+
+Para alterações em templates existentes e informações sobre novos templates, consulte [Alterações em templates](/manual/installation/template_changes#changes-in-7.0.14).</target>
+      </trans-unit>
+      <trans-unit id="80a99c1d" xml:space="preserve">
+        <source>## Widgets</source>
+        <target>## Widgets</target>
+      </trans-unit>
+      <trans-unit id="1d09b783" xml:space="preserve">
+        <source>#### Dynamic unit size in Clock widget
+
+The [Clock](/manual/web_interface/frontend_sections/dashboards/widgets/clock) widget's digital clock information unit (date, time, time zone) size now dynamically adjusts to fill all available space based on displayed units, widget size, and display scaling.
+Configuration parameters for setting the unit size have been removed.</source>
+        <target>#### Tamanho dinâmico da unidade no widget Clock
+
+O tamanho da unidade de informação do relógio digital (data, hora, fuso horário) do widget [Clock](/manual/web_interface/frontend_sections/dashboards/widgets/clock) agora se ajusta dinamicamente para preencher todo o espaço disponível com base nas unidades exibidas, no tamanho do widget e na escala de exibição.
+Os parâmetros de configuração para definir o tamanho da unidade foram removidos.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

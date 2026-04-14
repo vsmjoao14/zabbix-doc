@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostgroup/massupdate.md">
+    <body>
+      <trans-unit id="c07c9092" xml:space="preserve">
+        <source># hostgroup.massupdate</source>
+        <target># hostgroup.massupdate</target>
+      </trans-unit>
+      <trans-unit id="0ec0a392" xml:space="preserve">
+        <source>### Description
+
+`object hostgroup.massupdate(object parameters)`
+
+This method allows to replace hosts and templates with the specified
+ones in multiple host groups.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostgroup.massupdate(object parameters)`
+
+Este método permite substituir hosts e templates pelos especificados em vários grupos de hosts.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="d4028a54" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the host groups to update
+and the objects that should be updated.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groups|object/array|[Host groups](/manual/api/reference/hostgroup/object) to be updated.&lt;br&gt;&lt;br&gt;The host groups must have only the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) to replace the current hosts on the given host groups.&lt;br&gt;All other hosts, except the ones mentioned, will be excluded from host groups.&lt;br&gt;Discovered hosts will not be affected.&lt;br&gt;&lt;br&gt;The hosts must have only the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos grupos de hosts a serem atualizados
+e os objetos que devem ser atualizados.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groups|object/array|[Grupos de hosts](/manual/api/reference/hostgroup/object) a serem atualizados.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter apenas a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) para substituir os hosts atuais nos grupos de hosts fornecidos.&lt;br&gt;Todos os outros hosts, exceto os mencionados, serão excluídos dos grupos de hosts.&lt;br&gt;Hosts descobertos não serão afetados.&lt;br&gt;&lt;br&gt;Os hosts devem ter apenas a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="736f3b05" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated host
+groups under the `groupids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do host atualizado
+grupos sob a propriedade `groupids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b4adf299" xml:space="preserve">
+        <source>#### Replacing hosts in a host group
+
+Replace all hosts in a host group to ones mentioned host.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massupdate",
+    "params": {
+        "groups": [
+            {
+                "groupid": "6"
+            }
+        ],
+        "hosts": [
+            {
+                "hostid": "30050"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "6",
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Substituindo hosts em um grupo de hosts
+
+Substitua todos os hosts em um grupo de hosts pelos hosts mencionados.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massupdate",
+    "params": {
+        "groups": [
+            {
+                "groupid": "6"
+            }
+        ],
+        "hosts": [
+            {
+                "hostid": "30050"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "6",
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="a1410648" xml:space="preserve">
+        <source>### See also
+
+-   [hostgroup.update](update)
+-   [hostgroup.massadd](massadd)
+-   [Host](/manual/api/reference/host/object#host)</source>
+        <target>### Veja também
+
+-   [hostgroup.update](update)
+-   [hostgroup.massadd](massadd)
+-   [Host](/manual/api/reference/host/object#host)</target>
+      </trans-unit>
+      <trans-unit id="243072aa" xml:space="preserve">
+        <source>### Source
+
+CHostGroup::massUpdate() in
+*ui/include/classes/api/services/CHostGroup.php*.</source>
+        <target>### Fonte
+
+CHostGroup::massUpdate() em
+*ui/include/classes/api/services/CHostGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

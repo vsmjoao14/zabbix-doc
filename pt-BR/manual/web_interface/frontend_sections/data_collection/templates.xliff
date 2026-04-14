@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/data_collection/templates.md">
+    <body>
+      <trans-unit id="e8fbaf7c" xml:space="preserve">
+        <source># 3 Templates</source>
+        <target># 3 Templates</target>
+      </trans-unit>
+      <trans-unit id="2fff982e" xml:space="preserve">
+        <source>#### Overview
+
+In the *Data collection* → *Templates* section users can configure and
+maintain templates.
+
+A listing of existing templates with their details is displayed.
+
+![](../../../../../assets/en/manual/web_interface/templates.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the template.&lt;br&gt;Clicking on the template name opens the template [configuration form](/manual/config/templates/template#creating_a_template).|
+|*Hosts*|Number of editable hosts to which the template is linked; read-only hosts are not included.&lt;br&gt;Clicking on *Hosts* will open the host list with only those hosts filtered that are linked to the template.|
+|*Entities (Items, Triggers, Graphs, Dashboards, Discovery, Web)*|Number of the respective entities in the template (displayed in gray).&lt;br&gt;Clicking on the entity name will, in the whole listing of that entity, filter out those that belong to the template.|
+|*Linked templates*|Templates that are [linked](/manual/config/templates/nesting) to the template.|
+|*Linked to templates*|Templates that the template is [linked](/manual/config/templates/nesting) to.|
+|*Vendor*, *Version*|Template vendor and version; displayed if the template configuration contains such information, and only for [out-of-the-box templates](/manual/config/templates_out_of_the_box), [imported templates](/manual/xml_export_import/templates#importing), or templates modified through the [Template API](/manual/api/reference/template).&lt;br&gt;For out-of-the-box templates, version is displayed as follows: major version of Zabbix, delimiter ("-"), revision number (increased with each new version of the template, and reset with each major version of Zabbix). For example, 6.4-0, 6.4-3, 7.0-0, 7.0-3.|
+|*Tags*|[Tags](/manual/config/tagging) of the template, with macros unresolved.|
+
+To [configure a new template](/manual/config/templates/template), click on the *Create template* button in the top right-hand corner.
+
+To [import a template](/manual/xml_export_import/templates#importing) from a YAML, XML, or JSON file, click on the *Import* button in the top right-hand corner.</source>
+        <target>#### Visão geral
+
+Na seção *Coleta de dados* → *Templates*, os usuários podem configurar e manter templates.
+
+Uma lista dos templates existentes com seus detalhes é exibida.
+
+![](../../../../../assets/en/manual/web_interface/templates.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome do template.&lt;br&gt;Clicar no nome do template abre o [formulário de configuração](/manual/config/templates/template#creating_a_template) do template.|
+|*Hosts*|Número de hosts editáveis aos quais o template está vinculado; hosts somente leitura não estão incluídos.&lt;br&gt;Clicar em *Hosts* abrirá a lista de hosts filtrando apenas aqueles que estão vinculados ao template.|
+|*Entidades (Itens, Triggers, Gráficos, Dashboards, Descoberta, Web)*|Número das respectivas entidades no template (exibido em cinza).&lt;br&gt;Clicar no nome da entidade irá, na listagem completa dessa entidade, filtrar apenas aquelas que pertencem ao template.|
+|*Templates vinculados*|Templates que estão [vinculados](/manual/config/templates/nesting) ao template.|
+|*Vinculado a templates*|Templates aos quais o template está [vinculado](/manual/config/templates/nesting).|
+|*Fornecedor*, *Versão*|Fornecedor e versão do template; exibido se a configuração do template contiver essas informações, e apenas para [templates prontos para uso](/manual/config/templates_out_of_the_box), [templates importados](/manual/xml_export_import/templates#importing) ou templates modificados através da [API de Template](/manual/api/reference/template).&lt;br&gt;Para templates prontos para uso, a versão é exibida da seguinte forma: versão principal do Zabbix, delimitador ("-"), número de revisão (aumentado a cada nova versão do template e reiniciado a cada versão principal do Zabbix). Por exemplo, 6.4-0, 6.4-3, 7.0-0, 7.0-3.|
+|*Tags*|[Tags](/manual/config/tagging) do template, com macros não resolvidas.|
+
+Para [configurar um novo template](/manual/config/templates/template), clique no botão *Criar template* no canto superior direito.
+
+Para [importar um template](/manual/xml_export_import/templates#importing) de um arquivo YAML, XML ou JSON, clique no botão *Importar* no canto superior direito.</target>
+      </trans-unit>
+      <trans-unit id="f09409e4" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the templates you are interested
+in. For better search performance, data is searched with macros
+unresolved.
+
+The *Filter* link is available below *Create template* and *Import*
+buttons. If you click on it, a filter becomes available where you can
+filter templates by template group, linked templates, name and tags.
+
+![](../../../../../assets/en/manual/web_interface/template_filter.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Template groups*|Filter by one or more template groups.&lt;br&gt;Specifying a parent template group implicitly selects all nested groups.|
+|*Linked templates*|Filter by directly linked templates.|
+|*Name*|Filter by template name.|
+|*Vendor*|Filter by template vendor.|
+|*Version*|Filter by template version.|
+|*Tags*|Filter by template tag name and value.&lt;br&gt;Filtering is possible only by template-level tags (not inherited ones). It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.|</source>
+        <target>##### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os templates de seu interesse.
+Para melhor desempenho na pesquisa, os dados são pesquisados com macros não resolvidas.
+
+O link *Filtro* está disponível abaixo dos botões *Criar template* e *Importar*.
+Se você clicar nele, um filtro ficará disponível onde você pode filtrar os templates por grupo de templates, templates vinculados, nome e tags.
+
+![](../../../../../assets/en/manual/web_interface/template_filter.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Grupos de templates*|Filtra por um ou mais grupos de templates.&lt;br&gt;Especificar um grupo de templates pai seleciona implicitamente todos os grupos aninhados.|
+|*Templates vinculados*|Filtra por templates vinculados diretamente.|
+|*Nome*|Filtra pelo nome do template.|
+|*Fornecedor*|Filtra pelo fornecedor do template.|
+|*Versão*|Filtra pela versão do template.|
+|*Tags*|Filtra pelo nome e valor da tag do template.&lt;br&gt;A filtragem é possível apenas por tags no nível do template (não herdadas). É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;&lt;br&gt;Existem vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tags especificados;&lt;br&gt;**Não é igual** - exclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou;&lt;br&gt;**Ou** - basta que uma condição seja atendida.|</target>
+      </trans-unit>
+      <trans-unit id="1ff75389" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Export* - export the template to a YAML, XML or JSON file;
+-   *Mass update* - [update several properties](/manual/config/templates/mass) for a number of templates at once;
+-   *Delete* - delete the template while leaving its linked entities (items, triggers etc.) with the hosts;
+-   *Delete and clear* - delete the template and its linked entities from the hosts.
+
+To use these options, mark the checkboxes before the respective
+templates, then click on the required button.</source>
+        <target>##### Opções de edição em massa
+
+Os botões abaixo da lista oferecem algumas opções de edição em massa:
+
+-   *Exportar* - exporta o template para um arquivo YAML, XML ou JSON;
+-   *Atualização em massa* - [atualiza várias propriedades](/manual/config/templates/mass) para vários templates de uma vez;
+-   *Excluir* - exclui o template, mas mantém suas entidades vinculadas (items, triggers, etc.) nos hosts;
+-   *Excluir e limpar* - exclui o template e suas entidades vinculadas dos hosts.
+
+Para usar essas opções, marque as caixas de seleção antes dos respectivos
+templates e clique no botão desejado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/proxygroup/object.md">
+    <body>
+      <trans-unit id="184c01b6" xml:space="preserve">
+        <source># Proxy group object
+
+The following objects are directly related to the `proxygroup` API.</source>
+        <target># Objeto de grupo de proxy
+
+Os seguintes objetos estão diretamente relacionados à API `proxygroup`.</target>
+      </trans-unit>
+      <trans-unit id="98298e41" xml:space="preserve">
+        <source>### Proxy group
+
+The proxy group object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|proxy_groupid|ID|ID of the proxy group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the proxy group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the proxy group.|
+|failover_delay|string|Period during which a proxy in the proxy group must communicate with Zabbix server to be considered online.&lt;br&gt;&lt;br&gt;Time suffixes are supported, e.g. 30s, 1m.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Possible values: 10s-15m.&lt;br&gt;&lt;br&gt;Default: 1m.|
+|min_online|string|Minimum number of online proxies required to keep the proxy group online.&lt;br&gt;&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Possible values range: 1-1000.&lt;br&gt;&lt;br&gt;Default: 1.|
+|state|integer|State of the proxy group.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Unknown;&lt;br&gt;1 - Offline;&lt;br&gt;2 - Recovering;&lt;br&gt;3 - Online;&lt;br&gt;4 - Degrading.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Grupo de proxy
+
+O objeto grupo de proxy possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|proxy_groupid|ID|ID do grupo de proxy.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do grupo de proxy.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|description|text|Descrição do grupo de proxy.|
+|failover_delay|string|Período durante o qual um proxy no grupo de proxy deve se comunicar com o Zabbix server para ser considerado online.&lt;br&gt;&lt;br&gt;Sufixos de tempo são suportados, por exemplo, 30s, 1m.&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;Valores possíveis: 10s-15m.&lt;br&gt;&lt;br&gt;Padrão: 1m.|
+|min_online|string|Número mínimo de proxies online necessários para manter o grupo de proxy online.&lt;br&gt;&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;Faixa de valores possíveis: 1-1000.&lt;br&gt;&lt;br&gt;Padrão: 1.|
+|state|integer|Estado do grupo de proxy.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desconhecido;&lt;br&gt;1 - Offline;&lt;br&gt;2 - Recuperando;&lt;br&gt;3 - Online;&lt;br&gt;4 - Degradando.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

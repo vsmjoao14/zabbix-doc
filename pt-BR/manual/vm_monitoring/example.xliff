@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/vm_monitoring/example.md">
+    <body>
+      <trans-unit id="7bc79a95" xml:space="preserve">
+        <source># 4 VMware monitoring setup example</source>
+        <target># 4 Exemplo de configuração de monitoramento do VMware</target>
+      </trans-unit>
+      <trans-unit id="4948cb9c" xml:space="preserve">
+        <source>#### Overview
+
+The following example describes how to set up Zabbix for monitoring VMware virtual machines. This involves:
+
+- creating a host that represents your VMware environment;
+- creating a low-level discovery rule that discovers virtual machines in your VMware environment;
+- creating a host prototype, based on which Zabbix will generate real hosts for virtual machines discovered by the low-level discovery rule.</source>
+        <target>#### Visão geral
+
+O exemplo a seguir descreve como configurar o Zabbix para monitorar máquinas virtuais VMware. Isso envolve:
+
+- criar um host que representa seu ambiente VMware;
+- criar uma regra de descoberta de baixo nível que descobre máquinas virtuais em seu ambiente VMware;
+- criar um protótipo de host, com base no qual o Zabbix irá gerar hosts reais para as máquinas virtuais descobertas pela regra de descoberta de baixo nível.</target>
+      </trans-unit>
+      <trans-unit id="5d265fdc" xml:space="preserve">
+        <source>#### Prerequisites
+
+::: noteclassic
+This example does not cover the configuration of VMware. It is assumed that VMware is already configured.
+:::
+
+Before proceeding, set the [`StartVMwareCollectors`](/manual/appendix/config/zabbix_server#startvmwarecollectors) parameter in Zabbix server configuration file to `2` [or more](/manual/vm_monitoring#configuration) (the default value is `0`).</source>
+        <target>#### Pré-requisitos
+
+::: noteclassic
+Este exemplo não cobre a configuração do VMware. Pressupõe-se que o VMware já esteja configurado.
+:::
+
+Antes de prosseguir, defina o parâmetro [`StartVMwareCollectors`](/manual/appendix/config/zabbix_server#startvmwarecollectors) no arquivo de configuração do Zabbix server para `2` [ou mais](/manual/vm_monitoring#configuration) (o valor padrão é `0`).</target>
+      </trans-unit>
+      <trans-unit id="05232a19" xml:space="preserve">
+        <source>#### Create a host
+
+1\. Go to *Data collection* → [*Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+2\. [Create](/manual/config/hosts/host) a host:
+
+- In the *Host name* field, enter a host name (for example, "VMware VMs").
+- In the *Host groups* field, type or select a host group (for example, "Virtual machines").
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host.png){width="600"}
+
+- In the *Macros* tab, set the following host macros:
+    - {$VMWARE.URL} - VMware service (ESXi hypervisor) SDK URL (https://servername/sdk)
+    - {$VMWARE.USERNAME} - VMware service user name
+    - {$VMWARE.PASSWORD} - VMware service {$VMWARE.USERNAME} user password
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_macros.png){width="600"}
+
+3\. Click the *Add* button to create the host. This host will represent your VMware environment.</source>
+        <target>#### Crie um host
+
+1\. Vá para *Coleta de dados* → [*Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+2\. [Crie](/manual/config/hosts/host) um host:
+
+- No campo *Nome do host*, insira um nome para o host (por exemplo, "VMware VMs").
+- No campo *Grupos de hosts*, digite ou selecione um grupo de hosts (por exemplo, "Virtual machines").
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host.png){width="600"}
+
+- Na aba *Macros*, defina as seguintes macros de host:
+    - {$VMWARE.URL} - URL do SDK do serviço VMware (hypervisor ESXi) (https://servername/sdk)
+    - {$VMWARE.USERNAME} - Nome de usuário do serviço VMware
+    - {$VMWARE.PASSWORD} - Senha do usuário {$VMWARE.USERNAME} do serviço VMware
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_macros.png){width="600"}
+
+3\. Clique no botão *Adicionar* para criar o host. Este host representará seu ambiente VMware.</target>
+      </trans-unit>
+      <trans-unit id="967b85cf" xml:space="preserve">
+        <source>#### Create a low-level discovery rule
+
+1\. Click *Discovery* for the created host to go to the list of low-level discovery rules for that host.
+
+2\. [Create](/manual/discovery/low_level_discovery#configuring-low-level-discovery) a low-level discovery rule:
+
+- In the *Name* field, enter a low-level discovery rule name (for example, "Discover VMware VMs").
+- In the *Type* field, select "[Simple check](/manual/config/items/itemtypes/simple_checks)".
+- In the *Key* field, enter the built-in item key for discovering VMware virtual machines: [`vmware.vm.discovery[{$VMWARE.URL}]`](/manual/vm_monitoring/vmware_keys#vmware.vm.discovery)
+- In the *User name* and *Password* fields, enter the corresponding macros previously configured on the host.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_discovery.png){width="600"}
+
+3\. Click the *Add* button to create the low-level discovery rule.
+This discovery rule will discover virtual machines in your VMware environment.</source>
+        <target>#### Crie uma regra de descoberta de baixo nível
+
+1\. Clique em *Descoberta* para o host criado para acessar a lista de regras de descoberta de baixo nível para esse host.
+
+2\. [Crie](/manual/discovery/low_level_discovery#configuring-low-level-discovery) uma regra de descoberta de baixo nível:
+
+- No campo *Nome*, insira um nome para a regra de descoberta de baixo nível (por exemplo, "Descobrir VMs VMware").
+- No campo *Tipo*, selecione "[Verificação simples](/manual/config/items/itemtypes/simple_checks)".
+- No campo *Chave*, insira a chave de item interna para descobrir máquinas virtuais VMware: [`vmware.vm.discovery[{$VMWARE.URL}]`](/manual/vm_monitoring/vmware_keys#vmware.vm.discovery)
+- Nos campos *Nome de usuário* e *Senha*, insira as macros correspondentes previamente configuradas no host.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_discovery.png){width="600"}
+
+3\. Clique no botão *Adicionar* para criar a regra de descoberta de baixo nível.
+Esta regra de descoberta irá descobrir máquinas virtuais em seu ambiente VMware.</target>
+      </trans-unit>
+      <trans-unit id="4202131d" xml:space="preserve">
+        <source>#### Create a host prototype
+
+1\. In the list of low-level discovery rules, click *Host prototypes* for the previously created low-level discovery rule.
+
+2\. [Create](/manual/discovery/low_level_discovery/host_prototypes#configuration) a host prototype.
+Since host prototypes are blueprints for creating hosts through low-level discovery rules, most fields will contain [low-level discovery macros](/manual/config/macros/lld_macros).
+This ensures that the hosts are created with properties based on the [content retrieved](/manual/vm_monitoring/discovery_fields) by the previously created low-level discovery rule.
+
+- In the *Host name* field, enter the macro {#VM.UUID}.
+- In the *Visible name* field, enter the macro {#VM.NAME}.
+- In the *Templates* field, enter or select the "VMware Guest" template.
+This template contains [VMware items](/manual/vm_monitoring/vmware_keys) and discovery rules for monitoring the power state of a virtual machine, CPU usage, memory usage, network devices, etc.
+- In the *Host groups* field, enter or select a host group (for example, "Discovered hosts").
+- In the *Interfaces* field, add a custom [host interface](/manual/discovery/low_level_discovery/host_prototypes#host-interfaces).
+Then, enter the macro {#VM.DNS} in the *DNS name* field, or enter the macro {#VM.IP} in the *IP address* field.
+Alternatively, if your VMware environment virtual machines have multiple interfaces, proceed to the [*Advanced host interface configuration*](#advanced-host-interface-configuration) section.
+Configuring a custom host interface is necessary for the correct functioning of the *VMware Guest* template.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_prototype.png){width="600"}
+
+- In the *Macros* tab, set the {$VMWARE.VM.UUID} macro with the value {#VM.UUID}.
+This is necessary for the correct functioning of the *VMware Guest* template that uses this macro as a host-level user macro in item parameters
+(for example, *vmware.vm.net.if.discovery\[{$VMWARE.URL}, {$VMWARE.VM.UUID}\]*).
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_prototype_macros.png){width="600"}
+
+3\. Click the *Add* button to create the host prototype.
+This host prototype will be used to create hosts for virtual machines discovered by the previously created low-level discovery rule.</source>
+        <target>#### Criar um protótipo de host
+
+1\. Na lista de regras de descoberta de baixo nível, clique em *Protótipos de host* para a regra de descoberta de baixo nível criada anteriormente.
+
+2\. [Crie](/manual/discovery/low_level_discovery/host_prototypes#configuration) um protótipo de host.
+Como os protótipos de host são modelos para criar hosts por meio de regras de descoberta de baixo nível, a maioria dos campos conterá [macros de descoberta de baixo nível](/manual/config/macros/lld_macros).
+Isso garante que os hosts sejam criados com propriedades baseadas no [conteúdo recuperado](/manual/vm_monitoring/discovery_fields) pela regra de descoberta de baixo nível criada anteriormente.
+
+- No campo *Nome do host*, insira a macro {#VM.UUID}.
+- No campo *Nome visível*, insira a macro {#VM.NAME}.
+- No campo *Templates*, insira ou selecione o template "VMware Guest".
+Esse template contém [itens VMware](/manual/vm_monitoring/vmware_keys) e regras de descoberta para monitorar o estado de energia de uma máquina virtual, uso de CPU, uso de memória, dispositivos de rede, etc.
+- No campo *Grupos de hosts*, insira ou selecione um grupo de hosts (por exemplo, "Hosts descobertos").
+- No campo *Interfaces*, adicione uma [interface de host](/manual/discovery/low_level_discovery/host_prototypes#host-interfaces) personalizada.
+Em seguida, insira a macro {#VM.DNS} no campo *Nome DNS* ou insira a macro {#VM.IP} no campo *Endereço IP*.
+Alternativamente, se as máquinas virtuais do seu ambiente VMware tiverem várias interfaces, prossiga para a seção [*Configuração avançada de interface de host*](#advanced-host-interface-configuration).
+Configurar uma interface de host personalizada é necessário para o funcionamento correto do template *VMware Guest*.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_prototype.png){width="600"}
+
+- Na aba *Macros*, defina a macro {$VMWARE.VM.UUID} com o valor {#VM.UUID}.
+Isso é necessário para o funcionamento correto do template *VMware Guest*, que utiliza essa macro como uma macro de usuário em nível de host nos parâmetros do item
+(por exemplo, *vmware.vm.net.if.discovery\[{$VMWARE.URL}, {$VMWARE.VM.UUID}\]*).
+
+![](../../../assets/en/manual/vm_monitoring/vmware_host_prototype_macros.png){width="600"}
+
+3\. Clique no botão *Adicionar* para criar o protótipo de host.
+Esse protótipo de host será usado para criar hosts para máquinas virtuais descobertas pela regra de descoberta de baixo nível criada anteriormente.</target>
+      </trans-unit>
+      <trans-unit id="92a7e887" xml:space="preserve">
+        <source>#### View hosts and metrics
+
+After the host prototype has been created, the low-level discovery rule will create hosts for discovered VMware virtual machines, and Zabbix will start to monitor them.
+Note that the discovery and creation of hosts can also be [executed manually](/manual/config/items/check_now), if necessary.
+
+To view the created hosts, navigate to the [*Data collection* → *Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts) menu section.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_discovered_hosts.png){width="600"}
+
+To view collected metrics, navigate to the [*Monitoring* → *Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) menu section and click *Latest data* for one of the hosts.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_monitored_hosts.png){width="600"}</source>
+        <target>#### Visualizar hosts e métricas
+
+Após a criação do protótipo de host, a regra de descoberta de baixo nível criará hosts para as máquinas virtuais VMware descobertas, e o Zabbix começará a monitorá-las.
+Observe que a descoberta e a criação de hosts também podem ser [executadas manualmente](/manual/config/items/check_now), se necessário.
+
+Para visualizar os hosts criados, navegue até a seção de menu [*Coleta de dados* → *Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+![](../../../assets/en/manual/vm_monitoring/vmware_discovered_hosts.png){width="600"}
+
+Para visualizar as métricas coletadas, navegue até a seção de menu [*Monitoramento* → *Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) e clique em *Últimos dados* para um dos hosts.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_monitored_hosts.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="2c1d07a4" xml:space="preserve">
+        <source>#### Advanced host interface configuration
+
+The `vmware.vm.discovery[{$VMWARE.URL}]` item key, configured in the [*Create a low-level discovery rule*](#create-a-low-level-discovery-rule) section, returns network interfaces data in the ["net_if" field](/manual/vm_monitoring/discovery_fields):
+
+```json
+"net_if": [
+      {
+        "ifname": "5000",
+        "ifdesc": "Network adapter 1",
+        "ifmac": "00:11:22:33:44:55",
+        "ifconnected": true,
+        "iftype": "VirtualVmxnet3",
+        "ifbackingdevice": "VLAN(myLab)",
+        "ifdvswitch_uuid": "",
+        "ifdvswitch_portgroup": "",
+        "ifdvswitch_port": "",
+        "ifip": [
+          "127.0.0.1",
+          "::1"
+        ]
+      },
+      {
+        "ifname": "5001",
+        "ifdesc": "Network adapter 2",
+        "ifmac": "00:11:22:33:44:55",
+        "ifconnected": false,
+        "iftype": "VirtualVmxnet3",
+        "ifbackingdevice": "VLAN(myLab2)",
+        "ifdvswitch_uuid": "",
+        "ifdvswitch_portgroup": "",
+        "ifdvswitch_port": "",
+        "ifip": []
+      }
+    ]
+```
+
+This data can be used to configure a custom host interface.
+
+1\. When [creating a low-level discovery rule](#create-a-low-level-discovery-rule), additionally configure a [low-level discovery macro](/manual/config/macros/lld_macros).
+In the *LLD macros* tab, create a custom LLD macro with a [JSONPath](/manual/config/items/preprocessing/jsonpath_functionality) value. For example:
+
+- {#MYLAB.NET.IF} - `$.net_if[?(@.ifbackingdevice=="VLAN(myLab)")].ifip[0].first()`
+
+![](../../../assets/en/manual/vm_monitoring/vmware_lld_macro.png){width="600"}
+
+2\. When [creating a host prototype](#create-a-host-prototype), add a custom host interface and enter the LLD macro in the *DNS name* or *IP address* field.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_lld_macro_host_prototype.png){width="600"}</source>
+        <target>#### Configuração avançada de interface de host
+
+A chave de item `vmware.vm.discovery[{$VMWARE.URL}]`, configurada na seção [*Criar uma regra de descoberta de baixo nível*](#create-a-low-level-discovery-rule), retorna dados das interfaces de rede no [campo "net_if"](/manual/vm_monitoring/discovery_fields):
+
+```json
+"net_if": [
+      {
+        "ifname": "5000",
+        "ifdesc": "Network adapter 1",
+        "ifmac": "00:11:22:33:44:55",
+        "ifconnected": true,
+        "iftype": "VirtualVmxnet3",
+        "ifbackingdevice": "VLAN(myLab)",
+        "ifdvswitch_uuid": "",
+        "ifdvswitch_portgroup": "",
+        "ifdvswitch_port": "",
+        "ifip": [
+          "127.0.0.1",
+          "::1"
+        ]
+      },
+      {
+        "ifname": "5001",
+        "ifdesc": "Network adapter 2",
+        "ifmac": "00:11:22:33:44:55",
+        "ifconnected": false,
+        "iftype": "VirtualVmxnet3",
+        "ifbackingdevice": "VLAN(myLab2)",
+        "ifdvswitch_uuid": "",
+        "ifdvswitch_portgroup": "",
+        "ifdvswitch_port": "",
+        "ifip": []
+      }
+    ]
+```
+
+Esses dados podem ser usados para configurar uma interface de host personalizada.
+
+1\. Ao [criar uma regra de descoberta de baixo nível](#create-a-low-level-discovery-rule), configure adicionalmente uma [macro de descoberta de baixo nível](/manual/config/macros/lld_macros).
+Na aba *Macros LLD*, crie uma macro LLD personalizada com um valor [JSONPath](/manual/config/items/preprocessing/jsonpath_functionality). Por exemplo:
+
+- {#MYLAB.NET.IF} - `$.net_if[?(@.ifbackingdevice=="VLAN(myLab)")].ifip[0].first()`
+
+![](../../../assets/en/manual/vm_monitoring/vmware_lld_macro.png){width="600"}
+
+2\. Ao [criar um protótipo de host](#create-a-host-prototype), adicione uma interface de host personalizada e insira a macro LLD no campo *Nome DNS* ou *Endereço IP*.
+
+![](../../../assets/en/manual/vm_monitoring/vmware_lld_macro_host_prototype.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

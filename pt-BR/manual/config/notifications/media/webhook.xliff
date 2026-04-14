@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/media/webhook.md">
+    <body>
+      <trans-unit id="56bf7160" xml:space="preserve">
+        <source># 4 Webhook</source>
+        <target># 4 Webhook</target>
+      </trans-unit>
+      <trans-unit id="6584b266" xml:space="preserve">
+        <source>#### Overview
+
+The webhook media type is useful for making HTTP calls using custom JavaScript code for straightforward integration with external software such as helpdesk systems, chats, or messengers.
+You may choose to import an integration provided by Zabbix or create a custom integration from scratch.</source>
+        <target>#### Visão geral
+
+O tipo de mídia webhook é útil para fazer chamadas HTTP usando código JavaScript personalizado para integração direta com software externo, como sistemas de helpdesk, chats ou mensageiros.
+Você pode optar por importar uma integração fornecida pelo Zabbix ou criar uma integração personalizada do zero.</target>
+      </trans-unit>
+      <trans-unit id="27a06b1f" xml:space="preserve">
+        <source>#### Integrations
+
+The following integrations are available allowing to use predefined webhook media types for pushing Zabbix notifications to:
+
+-   [brevis.one](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/brevis.one/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Discord](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/discord/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Event-Driven Ansible](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/event_driven_ansible/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Express.ms messenger](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/express.ms/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [GitHub](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/github/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [GLPI](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/glpi/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [IBM Maximo Service Request](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/maximo_service_request/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [iLert](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/ilert/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [iTop](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/itop/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Jira](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Jira Service Management](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira_service_management/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [ManageEngine ServiceDesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/manageengine_servicedesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Mantis Bug Tracker](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/mantisbt/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Mattermost](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/mattermost/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [MS Teams](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [MS Teams Workflows](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams-workflow?at=refs%2Fheads%2Frelease%2F7.0)
+-   [LINE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/line/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Opsgenie](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/opsgenie/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [OTRS CE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/otrs_ce/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [PagerDuty](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pagerduty/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Pushover](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pushover/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Redmine](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/redmine/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Rocket.Chat](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/rocketchat/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [ServiceNow](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/servicenow/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SIGNL4](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/signl4/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Slack](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/slack/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SolarWinds](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/solarwinds/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SysAid](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/sysaid/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Telegram](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/telegram/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [TOPdesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/topdesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [VictorOps](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/victorops/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Zammad](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/zammad/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Zendesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/zendesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+
+::: notetip
+In addition to the services listed here, Zabbix can be integrated with **Spiceworks** (no webhook is required).
+To convert Zabbix notifications into Spiceworks tickets, create an [email media type](/manual/config/notifications/media/email) and enter Spiceworks helpdesk email address (e.g. help\@zabbix.on.spiceworks.com) in the profile settings of a designated Zabbix user.
+:::</source>
+        <target>#### Integrações
+
+As seguintes integrações estão disponíveis, permitindo o uso de tipos de mídia webhook predefinidos para enviar notificações do Zabbix para:
+
+-   [brevis.one](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/brevis.one/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Discord](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/discord/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Event-Driven Ansible](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/event_driven_ansible/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Express.ms messenger](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/express.ms/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [GitHub](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/github/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [GLPI](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/glpi/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [IBM Maximo Service Request](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/maximo_service_request/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [iLert](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/ilert/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [iTop](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/itop/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Jira](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Jira Service Management](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira_service_management/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [ManageEngine ServiceDesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/manageengine_servicedesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Mantis Bug Tracker](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/mantisbt/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Mattermost](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/mattermost/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [MS Teams](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [MS Teams Workflows](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams-workflow?at=refs%2Fheads%2Frelease%2F7.0)
+-   [LINE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/line/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Opsgenie](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/opsgenie/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [OTRS CE](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/otrs_ce/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [PagerDuty](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pagerduty/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Pushover](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/pushover/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Redmine](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/redmine/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Rocket.Chat](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/rocketchat/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [ServiceNow](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/servicenow/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SIGNL4](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/signl4/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Slack](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/slack/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SolarWinds](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/solarwinds/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [SysAid](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/sysaid/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Telegram](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/telegram/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [TOPdesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/topdesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [VictorOps](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/victorops/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Zammad](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/zammad/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+-   [Zendesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/zendesk/README.md?at=refs%2Fheads%2Frelease%2F7.0)
+
+::: notetip
+Além dos serviços listados aqui, o Zabbix pode ser integrado ao **Spiceworks** (nenhum webhook é necessário).
+Para converter notificações do Zabbix em tickets do Spiceworks, crie um [tipo de mídia de e-mail](/manual/config/notifications/media/email) e insira o endereço de e-mail do helpdesk do Spiceworks (por exemplo, help\@zabbix.on.spiceworks.com) nas configurações de perfil de um usuário Zabbix designado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="d84f1038" xml:space="preserve">
+        <source>#### Configuration
+
+To start using a webhook integration:
+
+1.  Locate the required .yaml file in the `templates/media` directory of the downloaded Zabbix version or download it from Zabbix [git repository](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media?at=refs%2Fheads%2Frelease%2F7.0).
+2.  [Import](/manual/xml_export_import/media#importing) the file into your Zabbix installation.
+The webhook will appear in the list of media types.
+3.  Configure the webhook according to instructions in the *Readme.md* file (you may click on a webhook's name above to quickly access *Readme.md*).
+
+To create a custom webhook from scratch:
+
+1.  Go to *Alerts &gt; Media types*.
+2.  Click on *Create media type*.
+
+The **Media type** tab contains various attributes specific for this media type:
+
+![](../../../../../assets/en/manual/config/notifications/media/media_webhook_express.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+The following parameters are specific for the webhook media type:
+
+|Parameter|Description|
+|--|--------|
+|*Parameters*|Specify the webhook variables as the attribute and value pairs.&lt;br&gt;For preconfigured webhooks, a list of parameters varies, depending on the service. Check the webhook's *Readme.md* file for parameter description.&lt;br&gt;For new webhooks, several common variables are included by default (URL:&lt;empty&gt;, HTTPProxy:&lt;empty&gt;, To:{ALERT.SENDTO}, Subject:{ALERT.SUBJECT}, Message:{ALERT.MESSAGE}), feel free to keep or remove them.&lt;br&gt;&lt;br&gt;Webhook parameters support [user macros](/manual/appendix/macros/supported_by_location_user), all [macros](/manual/appendix/macros/supported_by_location) that are supported in problem notifications and, additionally, {ALERT.SENDTO}, {ALERT.SUBJECT}, and {ALERT.MESSAGE} macros.&lt;br&gt;&lt;br&gt;If you specify an HTTP proxy, the field supports the same functionality as in the item configuration [HTTP proxy](/manual/config/items/itemtypes/http#configuration) field. The proxy string may be prefixed with `[scheme]://` to specify which kind of proxy is used (e.g., https, socks4, socks5; see [documentation](https://curl.haxx.se/libcurl/c/CURLOPT_PROXY.html)).|
+|*Script*|Enter JavaScript code in the modal editor that opens when clicking in the parameter field or on the pencil icon next to it. This code will perform the webhook operation.&lt;br&gt;The script is a function code that accepts parameter - value pairs. The values should be converted into JSON objects using JSON.parse() method, for example: `var params = JSON.parse(value);`.&lt;br&gt;&lt;br&gt;The code has access to all parameters, it may perform HTTP GET, POST, PUT and DELETE requests, support additional methods such as CONNECT, PATCH, HEAD, OPTIONS and TRACE, and has control over HTTP headers and request body.&lt;br&gt;The script must contain a return operator, otherwise it will not be valid. It may return OK status along with an optional list of tags and tag values (see *Process tags* option) or an error string.&lt;br&gt;&lt;br&gt;Note that the script is executed only after an alert is created. If the script is configured to return and process tags, these tags will not get resolved in {EVENT.TAGS} and {EVENT.RECOVERY.TAGS} macros in the initial problem message and recovery messages because the script has not had the time to run yet.&lt;br&gt;*Note*: Using local variables (e.g. `var local = 1`) instead of a global one (e.g. `global = 1`) is recommended to ensure each script operates on its own data and to avoid collisions between simultaneous calls (see [known issues](/manual/installation/known_issues#preprocessing--global-variables-are-unsafe)).&lt;br&gt;&lt;br&gt;See also: [Webhook development guidelines](https://www.zabbix.com/documentation/guidelines/en/webhooks), [Webhook script examples](/manual/config/notifications/media/webhook/webhook_examples), [Additional JavaScript objects](/manual/config/items/preprocessing/javascript/javascript_objects).&lt;br&gt;|
+|*Timeout*|JavaScript execution timeout (1-60s, default 30s).&lt;br&gt;Time suffixes are supported, e.g., 30s, 1m.|
+|*Process tags*|Mark the checkbox to process returned JSON property values as tags. These tags are added to any existing problem tags.&lt;br&gt;Note that when using [webhook tags](https://www.zabbix.com/documentation/guidelines/en/webhooks#webhook-tags), the webhook must return a JSON object containing at least an empty tags object: `var result = {tags: {}};`&lt;br&gt;Examples of tags that can be returned: *jira-id:prod-1234*, *responsible:John Smith*, *processed:&lt;no value&gt;*|
+|*Include event menu entry*|Mark the checkbox to include an entry in the [event menu](/manual/web_interface/menu/event_menu) linking to a created external ticket.&lt;br&gt;An entry will be included for each webhook that is enabled and has this checkbox marked. Note that if the *Menu entry name* and *Menu entry URL* parameters contain any [{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events) macros, an entry will be included only if these macros can be resolved (that is, the event has these tags defined).&lt;br&gt;If marked, the webhook should not be used for sending notifications to different users (consider creating a [dedicated user](/manual/config/notifications/media/webhook#user_media) instead) and should not be used in multiple alert actions [for a single problem event](/manual/config/notifications/media/webhook#configuring-alert-actions).|
+|*Menu entry name*|Specify the menu entry name.&lt;br&gt;[{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events) macro is supported.&lt;br&gt;This field is only mandatory if *Include event menu entry* is marked.|
+|*Menu entry URL*|Specify the underlying URL of the menu entry.&lt;br&gt;[{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events) macro is supported.&lt;br&gt;This field is only mandatory if *Include event menu entry* is marked.|
+
+See [common media type parameters](/manual/config/notifications/media#common_parameters) for details on how to configure default messages and alert processing options.
+
+::: notewarning
+Even if a webhook doesn't use default messages, message templates for operation types used by this webhook must still be defined.
+:::</source>
+        <target>#### Configuração
+
+Para começar a usar uma integração de webhook:
+
+1.  Localize o arquivo .yaml necessário no diretório `templates/media` da versão do Zabbix baixada ou faça o download a partir do [repositório git do Zabbix](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media?at=refs%2Fheads%2Frelease%2F7.0).
+2.  [Importe](/manual/xml_export_import/media#importing) o arquivo para sua instalação do Zabbix.
+O webhook aparecerá na lista de tipos de mídia.
+3.  Configure o webhook de acordo com as instruções no arquivo *Readme.md* (você pode clicar no nome do webhook acima para acessar rapidamente o *Readme.md*).
+
+Para criar um webhook personalizado do zero:
+
+1.  Vá para *Alertas &gt; Tipos de mídia*.
+2.  Clique em *Criar tipo de mídia*.
+
+A aba **Tipo de mídia** contém vários atributos específicos para este tipo de mídia:
+
+![](../../../../../assets/en/manual/config/notifications/media/media_webhook_express.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Os seguintes parâmetros são específicos para o tipo de mídia webhook:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Parâmetros*|Especifique as variáveis do webhook como pares de atributo e valor.&lt;br&gt;Para webhooks pré-configurados, a lista de parâmetros varia dependendo do serviço. Verifique o arquivo *Readme.md* do webhook para a descrição dos parâmetros.&lt;br&gt;Para novos webhooks, várias variáveis comuns são incluídas por padrão (URL:&lt;vazio&gt;, HTTPProxy:&lt;vazio&gt;, To:{ALERT.SENDTO}, Subject:{ALERT.SUBJECT}, Message:{ALERT.MESSAGE}), fique à vontade para mantê-las ou removê-las.&lt;br&gt;&lt;br&gt;Os parâmetros do webhook suportam [macros de usuário](/manual/appendix/macros/supported_by_location_user), todas as [macros](/manual/appendix/macros/supported_by_location) que são suportadas em notificações de problemas e, adicionalmente, as macros {ALERT.SENDTO}, {ALERT.SUBJECT} e {ALERT.MESSAGE}.&lt;br&gt;&lt;br&gt;Se você especificar um proxy HTTP, o campo suporta a mesma funcionalidade que no campo de configuração do item [HTTP proxy](/manual/config/items/itemtypes/http#configuration). A string do proxy pode ser prefixada com `[scheme]://` para especificar qual tipo de proxy é usado (por exemplo, https, socks4, socks5; veja a [documentação](https://curl.haxx.se/libcurl/c/CURLOPT_PROXY.html)).|
+|*Script*|Insira o código JavaScript no editor modal que abre ao clicar no campo de parâmetro ou no ícone de lápis ao lado dele. Este código executará a operação do webhook.&lt;br&gt;O script é um código de função que aceita pares de parâmetro - valor. Os valores devem ser convertidos em objetos JSON usando o método JSON.parse(), por exemplo: `var params = JSON.parse(value);`.&lt;br&gt;&lt;br&gt;O código tem acesso a todos os parâmetros, pode executar requisições HTTP GET, POST, PUT e DELETE, suportar métodos adicionais como CONNECT, PATCH, HEAD, OPTIONS e TRACE, e tem controle sobre os cabeçalhos HTTP e o corpo da requisição.&lt;br&gt;O script deve conter um operador return, caso contrário não será válido. Ele pode retornar o status OK junto com uma lista opcional de tags e valores de tags (veja a opção *Processar tags*) ou uma string de erro.&lt;br&gt;&lt;br&gt;Observe que o script é executado apenas após um alerta ser criado. Se o script estiver configurado para retornar e processar tags, essas tags não serão resolvidas nas macros {EVENT.TAGS} e {EVENT.RECOVERY.TAGS} na mensagem inicial do problema e nas mensagens de recuperação porque o script ainda não teve tempo de ser executado.&lt;br&gt;*Nota*: Usar variáveis locais (por exemplo, `var local = 1`) em vez de globais (por exemplo, `global = 1`) é recomendado para garantir que cada script opere em seus próprios dados e evitar colisões entre chamadas simultâneas (veja [problemas conhecidos](/manual/installation/known_issues#preprocessing--global-variables-are-unsafe)).&lt;br&gt;&lt;br&gt;Veja também: [Diretrizes de desenvolvimento de webhook](https://www.zabbix.com/documentation/guidelines/en/webhooks), [Exemplos de scripts de webhook](/manual/config/notifications/media/webhook/webhook_examples), [Objetos JavaScript adicionais](/manual/config/items/preprocessing/javascript/javascript_objects).&lt;br&gt;|
+|*Timeout*|Tempo limite de execução do JavaScript (1-60s, padrão 30s).&lt;br&gt;Sufixos de tempo são suportados, por exemplo, 30s, 1m.|
+|*Processar tags*|Marque a caixa de seleção para processar os valores das propriedades JSON retornadas como tags. Essas tags são adicionadas a quaisquer tags de problema existentes.&lt;br&gt;Observe que ao usar [tags de webhook](https://www.zabbix.com/documentation/guidelines/en/webhooks#webhook-tags), o webhook deve retornar um objeto JSON contendo pelo menos um objeto tags vazio: `var result = {tags: {}};`&lt;br&gt;Exemplos de tags que podem ser retornadas: *jira-id:prod-1234*, *responsible:John Smith*, *processed:&lt;sem valor&gt;*|
+|*Incluir entrada no menu de eventos*|Marque a caixa de seleção para incluir uma entrada no [menu de eventos](/manual/web_interface/menu/event_menu) vinculando a um ticket externo criado.&lt;br&gt;Uma entrada será incluída para cada webhook que estiver habilitado e tiver esta caixa marcada. Observe que se os parâmetros *Nome da entrada do menu* e *URL da entrada do menu* contiverem quaisquer macros [{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events), uma entrada será incluída apenas se essas macros puderem ser resolvidas (ou seja, o evento tiver essas tags definidas).&lt;br&gt;Se marcado, o webhook não deve ser usado para enviar notificações para diferentes usuários (considere criar um [usuário dedicado](/manual/config/notifications/media/webhook#user_media) em vez disso) e não deve ser usado em várias ações de alerta [para um único evento de problema](/manual/config/notifications/media/webhook#configuring-alert-actions).|
+|*Nome da entrada do menu*|Especifique o nome da entrada do menu.&lt;br&gt;A macro [{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events) é suportada.&lt;br&gt;Este campo só é obrigatório se *Incluir entrada no menu de eventos* estiver marcado.|
+|*URL da entrada do menu*|Especifique a URL subjacente da entrada do menu.&lt;br&gt;A macro [{EVENT.TAGS.&lt;tag name&gt;}](/manual/appendix/macros/supported_by_location#events) é suportada.&lt;br&gt;Este campo só é obrigatório se *Incluir entrada no menu de eventos* estiver marcado.|
+
+Veja [parâmetros comuns de tipo de mídia](/manual/config/notifications/media#common_parameters) para detalhes sobre como configurar mensagens padrão e opções de processamento de alertas.
+
+::: notewarning
+Mesmo que um webhook não use mensagens padrão, os modelos de mensagem para os tipos de operação usados por este webhook ainda devem ser definidos.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e5e73ea8" xml:space="preserve">
+        <source>
+#### Testing
+
+To test a configured webhook media type:
+
+1.  Locate the relevant webhook in the [list](/manual/config/notifications/media#overview) of media types.
+2.  Click on *Test* in the last column of the list (a testing window will open).
+3.  Edit the webhook parameter values as needed.
+Replace macros with example values; otherwise, macros will not resolve, and the test will fail.
+4.  Click on *Test*.
+
+Replacing or deleting values in the testing window affects the test procedure only, the actual webhook attribute values will remain unchanged.
+
+![](../../../../../assets/en/manual/config/webhook_test1.png){width="600"}
+
+To view media type test log entries without leaving the test window, click on *Open log* (a new pop-up window will open).
+
+![](../../../../../assets/en/manual/config/mediatype_test2.png){width="600"}</source>
+        <target>#### Testando
+
+Para testar um tipo de mídia webhook configurado:
+
+1.  Localize o webhook relevante na [lista](/manual/config/notifications/media#overview) de tipos de mídia.
+2.  Clique em *Testar* na última coluna da lista (uma janela de teste será aberta).
+3.  Edite os valores dos parâmetros do webhook conforme necessário.
+Substitua as macros por valores de exemplo; caso contrário, as macros não serão resolvidas e o teste falhará.
+4.  Clique em *Testar*.
+
+Substituir ou excluir valores na janela de teste afeta apenas o procedimento de teste, os valores reais dos atributos do webhook permanecerão inalterados.
+
+![](../../../../../assets/en/manual/config/webhook_test1.png){width="600"}
+
+Para visualizar as entradas de log do teste do tipo de mídia sem sair da janela de teste, clique em *Abrir log* (uma nova janela pop-up será aberta).
+
+![](../../../../../assets/en/manual/config/mediatype_test2.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="b2974109" xml:space="preserve">
+        <source>**If the webhook test is successful:**
+
+-   *"Media type test successful."* message is displayed.
+-   Server response appears in the gray *Response* field.
+-   Response type (JSON or String) is specified below the *Response* field.</source>
+        <target>**Se o teste do webhook for bem-sucedido:**
+
+-   A mensagem *"Teste do tipo de mídia bem-sucedido."* é exibida.
+-   A resposta do servidor aparece no campo cinza *Resposta*.
+-   O tipo de resposta (JSON ou String) é especificado abaixo do campo *Resposta*.</target>
+      </trans-unit>
+      <trans-unit id="abfbc807" xml:space="preserve">
+        <source>**If the webhook test fails:**
+
+-   *"Media type test failed."* message is displayed, followed by additional failure details.</source>
+        <target>**Se o teste do webhook falhar:**
+
+-   A mensagem *"Media type test failed."* é exibida, seguida por detalhes adicionais da falha.</target>
+      </trans-unit>
+      <trans-unit id="6eeec89a" xml:space="preserve">
+        <source>
+#### User media
+
+Once the media type is configured, go to the *Users &gt; Users* section and assign the webhook media to an existing user or create a new user to represent the webhook.
+Steps for setting up user media for an existing user, being common for all media types, are described on the [Media types](/manual/config/notifications/media#user_media) page.
+
+If a webhook uses tags to store ticket\\message ID, avoid assigning the same webhook as a media to different users as doing so may cause webhook errors (applies to the majority of webhooks that utilize *Include event menu entry* option).
+In this case, the best practice is to create a dedicated user to represent the webhook:
+
+1.  After configuring the webhook media type, go to the *Users &gt; Users* section and create a dedicated Zabbix user to represent the webhook - for example, with a username *Slack* for the Slack webhook.
+All settings, except media, can be left at their defaults as this user will not be logging into Zabbix.
+2.  In the user profile, go to a tab *Media* and [add a webhook](/manual/config/notifications/media#user_media) with the required contact information.
+If the webhook does not use a *Send to* field, enter any combination of supported characters to bypass validation requirements.
+3.  Grant this user at least read [permissions](/manual/config/users_and_usergroups/permissions#permissions_to_host_groups) to all hosts for which it should send the alerts.
+
+When configuring alert action, add this user in the *Send to users* field in Operation details - this will tell Zabbix to use the webhook for notifications from this action.</source>
+        <target>#### Mídia do usuário
+
+Depois que o tipo de mídia for configurado, vá para a seção *Usuários &gt; Usuários* e atribua a mídia webhook a um usuário existente ou crie um novo usuário para representar o webhook.
+As etapas para configurar a mídia do usuário para um usuário existente, sendo comuns para todos os tipos de mídia, estão descritas na página [Tipos de mídia](/manual/config/notifications/media#user_media).
+
+Se um webhook usar tags para armazenar o ID do ticket\\mensagem, evite atribuir o mesmo webhook como mídia para diferentes usuários, pois isso pode causar erros no webhook (aplica-se à maioria dos webhooks que utilizam a opção *Incluir entrada de menu de evento*).
+Nesse caso, a melhor prática é criar um usuário dedicado para representar o webhook:
+
+1.  Após configurar o tipo de mídia webhook, vá para a seção *Usuários &gt; Usuários* e crie um usuário Zabbix dedicado para representar o webhook - por exemplo, com o nome de usuário *Slack* para o webhook do Slack.
+Todas as configurações, exceto a mídia, podem ser deixadas como padrão, pois esse usuário não fará login no Zabbix.
+2.  No perfil do usuário, vá até a guia *Mídia* e [adicione um webhook](/manual/config/notifications/media#user_media) com as informações de contato necessárias.
+Se o webhook não usar um campo *Enviar para*, insira qualquer combinação de caracteres suportados para contornar os requisitos de validação.
+3.  Conceda a esse usuário pelo menos permissões de leitura [permissões](/manual/config/users_and_usergroups/permissions#permissions_to_host_groups) para todos os hosts para os quais ele deve enviar os alertas.
+
+Ao configurar a ação de alerta, adicione esse usuário no campo *Enviar para usuários* nos Detalhes da operação - isso informará ao Zabbix para usar o webhook para notificações dessa ação.</target>
+      </trans-unit>
+      <trans-unit id="ac89791d" xml:space="preserve">
+        <source>#### Configuring alert actions
+
+Actions determine which notifications should be sent via the webhook.
+Steps for [configuring actions](/manual/config/notifications/action) involving webhooks are the same as for all other media types with these exceptions:
+
+-   If a webhook uses [webhook tags](https://www.zabbix.com/documentation/guidelines/en/webhooks#webhook-tags) to store ticket\\message ID and handle update\\resolve operations, avoid using the same webhook in multiple alert actions for a single problem event.
+If {EVENT.TAGS.&lt;tag name&gt;} exists and gets updated in the webhook, its resulting value will be undefined.
+To avoid this, use a new tag name in the webhook for storing updated values.
+This applies to Jira, Jira Service Desk, Mattermost, Opsgenie, OTRS, Redmine, ServiceNow, Slack, Zammad, and Zendesk webhooks provided by Zabbix and to most webhooks utilizing the *Include event menu entry* option.
+Note, however, that a single webhook can be used in multiple operations or escalation steps of the same action, as well as in different actions that will not be triggered by the same problem event due to different [conditions](/manual/config/notifications/action/conditions).
+-   When using a webhook in actions for [internal events](/manual/config/events/sources#internal-events), ensure to mark the *Custom message* checkbox and define a custom message in the action operation configuration.
+Otherwise, a notification will not be sent.</source>
+        <target>#### Configurando ações de alerta
+
+As ações determinam quais notificações devem ser enviadas via webhook.
+Os passos para [configurar ações](/manual/config/notifications/action) envolvendo webhooks são os mesmos que para todos os outros tipos de mídia, com estas exceções:
+
+-   Se um webhook usa [tags de webhook](https://www.zabbix.com/documentation/guidelines/en/webhooks#webhook-tags) para armazenar o ID do ticket\\mensagem e lidar com operações de atualização\\resolução, evite usar o mesmo webhook em várias ações de alerta para um único evento de problema.
+Se {EVENT.TAGS.&lt;tag name&gt;} existir e for atualizada no webhook, seu valor resultante será indefinido.
+Para evitar isso, use um novo nome de tag no webhook para armazenar valores atualizados.
+Isso se aplica aos webhooks Jira, Jira Service Desk, Mattermost, Opsgenie, OTRS, Redmine, ServiceNow, Slack, Zammad e Zendesk fornecidos pelo Zabbix e à maioria dos webhooks que utilizam a opção *Incluir entrada de menu de evento*.
+Observe, no entanto, que um único webhook pode ser usado em várias operações ou etapas de escalonamento da mesma ação, bem como em diferentes ações que não serão acionadas pelo mesmo evento de problema devido a diferentes [condições](/manual/config/notifications/action/conditions).
+-   Ao usar um webhook em ações para [eventos internos](/manual/config/events/sources#internal-events), certifique-se de marcar a caixa de seleção *Mensagem personalizada* e definir uma mensagem personalizada na configuração da operação da ação.
+Caso contrário, uma notificação não será enviada.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

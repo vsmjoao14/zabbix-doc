@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/connector/update.md">
+    <body>
+      <trans-unit id="0f96d4e3" xml:space="preserve">
+        <source># connector.update</source>
+        <target># Método connector.update</target>
+      </trans-unit>
+      <trans-unit id="c5c262c6" xml:space="preserve">
+        <source>### Description
+
+`object connector.update(object/array connectors)`
+
+This method allows to update existing connectors.
+
+::: noteclassic
+This method is only available to *Super admin* user type. Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object connector.update(object/array connectors)`
+
+This method allows to update existing connectors.
+
+:::Nota
+Este método só é disponível para usuários do tipo *Super admin*. Permissões para chamar o método podem ser revogadas na configurações de role do usuário. Consulte [User roles] (/manual/web_interface/frontend_sections/users/user_roles) for more information.</target>
+      </trans-unit>
+      <trans-unit id="7604a8a7" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Connector properties to be updated.
+
+The `connectorid` property must be defined for each connector, all other properties are optional.
+Only the passed properties will be updated, all others will remain unchanged.
+
+Additionally to the [standard connector properties](object#connector), the method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tags|array|Connector [tag filter](/manual/api/reference/connector/object#tag-filter) to replace the current tag filter.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do conector a serem atualizadas.
+
+A propriedade `connectorid` deve ser definida para cada conector, todas as outras propriedades são opcionais.
+Somente as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do conector](object#connector), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tags|array|[Filtro de tag](/manual/api/reference/connector/object#tag-filter) do conector para substituir o filtro de tag atual.|</target>
+      </trans-unit>
+      <trans-unit id="aed16236" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated connectors under the `connectorids` property.</source>
+        <target>### Valores retornados
+
+`(object)` Retorna um objeto contendo os IDs dos conectores atualizados sob a propriedade  `connectorids`.</target>
+      </trans-unit>
+      <trans-unit id="20154cf3" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4bc523df" xml:space="preserve">
+        <source>#### Changing HTTP authentication type
+
+Change HTTP authentication type to Bearer for connector with ID "3".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "connector.update",
+    "params": {
+        "connectorid": 3,
+        "authtype": 5,
+        "token": "{$DATA_EXPORT_BEARER_TOKEN}"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "connectorids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Alterando o tipo de autenticação HTTP
+
+Altere o tipo de autenticação HTTP para Bearer para o conector com ID "3".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "connector.update",
+    "params": {
+        "connectorid": 3,
+        "authtype": 5,
+        "token": "{$DATA_EXPORT_BEARER_TOKEN}"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "connectorids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c1adf037" xml:space="preserve">
+        <source>#### Updating tag filter
+
+Change tag filter for connector with ID "5".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "connector.update",
+    "params": [
+        {
+            "connectorid": 5,
+            "tags_evaltype": 2,
+            "tags": [
+                {
+                    "tag": "service",
+                    "operator": 0,
+                    "value": "mysqld"
+                },
+                {
+                    "tag": "error",
+                    "operator": 12,
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "connectorids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Atualização do filtro tag
+
+Alterar o filtro de tag para o conector com ID "5".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "connector.update",
+    "params": [
+        {
+            "connectorid": 5,
+            "tags_evaltype": 2,
+            "tags": [
+                {
+                    "tag": "service",
+                    "operator": 0,
+                    "value": "mysqld"
+                },
+                {
+                    "tag": "error",
+                    "operator": 12,
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "connectorids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="f93b099e" xml:space="preserve">
+        <source>### Source
+
+CConnector::update() in *ui/include/classes/api/services/CConnector.php*.</source>
+        <target>### Fonte
+
+CConnector::update() in *ui/include/classes/api/services/CConnector.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

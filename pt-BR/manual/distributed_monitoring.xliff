@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/distributed_monitoring.md">
+    <body>
+      <trans-unit id="9f1711bf" xml:space="preserve">
+        <source># 16 Distributed monitoring</source>
+        <target># 16 Monitoração distribuída</target>
+      </trans-unit>
+      <trans-unit id="e207d054" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix provides an effective and reliable way of monitoring a
+distributed IT infrastructure using Zabbix
+[proxies](/manual/distributed_monitoring/proxies).
+
+Proxies can be used to collect data locally on behalf of a centralized
+Zabbix server and then report the data to the server.</source>
+        <target>#### Visão geral
+
+O Zabbix fornece uma maneira eficaz e confiável de monitorar uma infraestrutura de TI distribuída usando Zabbix
+[proxies](/manual/distributed_monitoring/proxies).
+
+Os proxies podem ser usados para coletar dados localmente em nome de um Zabbix server centralizado e, em seguida, reportar os dados ao server.</target>
+      </trans-unit>
+      <trans-unit id="6744cab9" xml:space="preserve">
+        <source>##### Proxy features
+
+When making a choice of using/not using a proxy, several considerations
+must be taken into account.
+
+| |Proxy|
+|--------|--|
+|*Lightweight*|**Yes**|
+|*GUI*|No|
+|*Works independently*|**Yes**|
+|*Easy maintenance*|**Yes**|
+|*Automatic DB creation*|**Yes**^1^|
+|*Local administration*|No|
+|*Ready for embedded hardware*|**Yes**|
+|*One way TCP connections*|**Yes**|
+|*Centralized configuration*|**Yes**|
+|*Generates notifications*|No|
+
+^1^ Automatic DB creation feature works only with SQLite.
+Other supported databases require [manual setup](/manual/appendix/install/db_scripts).
+
+::: noteimportant
+The Zabbix proxy is not aware of maintenance periods; see [Calculation of queues during maintenance](/manual/maintenance#calculation-of-queues-during-maintenance) for details.
+:::</source>
+        <target>##### Recursos do proxy
+
+Ao decidir usar ou não um proxy, várias considerações devem ser levadas em conta.
+
+| |Proxy|
+|--------|--|
+|*Leve*|**Sim**|
+|*GUI*|Não|
+|*Funciona independentemente*|**Sim**|
+|*Fácil manutenção*|**Sim**|
+|*Criação automática de banco de dados*|**Sim**^1^|
+|*Administração local*|Não|
+|*Pronto para hardware embarcado*|**Sim**|
+|*Conexões TCP unidirecionais*|**Sim**|
+|*Configuração centralizada*|**Sim**|
+|*Gera notificações*|Não|
+
+^1^ O recurso de criação automática de banco de dados funciona apenas com SQLite.
+Outros bancos de dados suportados requerem [configuração manual](/manual/appendix/install/db_scripts).
+
+::: noteimportant
+O proxy Zabbix não reconhece períodos de manutenção; veja [Cálculo de filas durante a manutenção](/manual/maintenance#calculation-of-queues-during-maintenance) para mais detalhes.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

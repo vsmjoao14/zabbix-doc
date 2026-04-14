@@ -1,0 +1,296 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/gauge.md">
+    <body>
+      <trans-unit id="7f83c4c7" xml:space="preserve">
+        <source># 7 Gauge</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1c93902f" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*Gauge*](/manual/web_interface/frontend_sections/dashboards/widgets/gauge) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *Gauge* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2e17e0ed" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Gauge* widget.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|-----|-|-----|-------------------|
+|*Refresh interval*|&lt;|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - *(default)* 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - 15 minutes.|
+|*Item*|&lt;|4|itemid.0|[Item](/manual/api/reference/item/get) ID.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Item (Widget)* is not set|
+|&lt;|*Item (Widget)*|1|itemid.\_reference|Instead of [Item](/manual/api/reference/item/get) ID:&lt;br&gt;`ABCDE._itemid` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for items.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if *Item* is not set|
+|*Min*|&lt;|1|min|Any numeric value. [Suffixes](/manual/appendix/suffixes) (e.g. "1d", "2w", "4K", "8G") are supported.&lt;br&gt;&lt;br&gt;Default: "0".|
+|*Max*|&lt;|1|max|Any numeric value. [Suffixes](/manual/appendix/suffixes) (e.g. "1d", "2w", "4K", "8G") are supported.&lt;br&gt;&lt;br&gt;Default: "100".|
+|*Value arc*|&lt;|1|value_arc_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Arc background*|&lt;|1|empty_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Background*|&lt;|1|bg_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|*Show*|&lt;|0|show.0|1 - Description;&lt;br&gt;2 - Value;&lt;br&gt;3 - Needle;&lt;br&gt;4 - Scale;&lt;br&gt;5 - Value arc.&lt;br&gt;&lt;br&gt;Note: To configure multiple values, create a dashboard widget field object for each value with an incremented number in the property name.&lt;br&gt;&lt;br&gt;Default: 1, 2, 4, 5.&lt;br&gt;&lt;br&gt;Values "Needle" and "Scale" are not supported if both:&lt;br&gt;- no dashboard widget field object for *Show* with the value "Value arc" is set;&lt;br&gt;- *Show arc* [advanced configuration](#advanced-configuration) parameter is set to "Disabled".&lt;br&gt;&lt;br&gt;[Advanced configuration](#advanced-configuration) parameters for *Show* options are not supported if no dashboard widget field objects with the respective values are set.|
+|*Override host*|&lt;|1|override_hostid.\_reference|`ABCDE._hostid` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for hosts;&lt;br&gt;`DASHBOARD._hostid` - set the dashboard [*Host* selector](/manual/web_interface/frontend_sections/dashboards/widgets#override-host) as the data source for hosts.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1db7caf7" xml:space="preserve">
+        <source>#### Advanced configuration
+
+The following advanced configuration parameters are supported for the *Gauge* widget.
+
+::: noteclassic
+The number in the *Thresholds* property name (e.g. thresholds.0.color) references the threshold place in a list, sorted in ascending order.
+However, if thresholds are configured in a different order, the values will be sorted in ascending order after updating widget configuration in Zabbix frontend
+(e.g. `"thresholds.0.threshold":"5"` → `"thresholds.0.threshold":"1"`; `"thresholds.1.threshold":"1"` → `"thresholds.1.threshold": "5"`).
+:::
+
+|Parameter|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-----|-|-----|-------------------|
+|*Angle*|0|angle|Possible values: 180 *(default)* or 270.|
+|***Description***|&lt;|&lt;|&lt;|
+|*Description*|1|description|Any string value, including macros.&lt;br&gt;Supported macros: {HOST.\*}, {ITEM.\*}, {INVENTORY.\*}, user macros.&lt;br&gt;&lt;br&gt;Default: {ITEM.NAME}.|
+|*Size*|0|desc_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 15.|
+|*Vertical position*|0|desc_v_pos|0 - Top;&lt;br&gt;1 - *(default)* Bottom.|
+|*Bold*|0|desc_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Color*|1|desc_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|***Value***|&lt;|&lt;|&lt;|
+|*Decimal places*|0|decimal_places|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 2.|
+|*Size*|0|value_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 25.|
+|*Bold*|0|value_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Color*|1|value_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|***Units***|&lt;|&lt;|&lt;|
+|*Units* (checkbox)|0|units_show|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|*Units* (value)|1|units|Any string value.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Units* (checkbox) is set to "Enabled"|
+|*Size*|0|units_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 25.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Units* (checkbox) is set to "Enabled"|
+|*Bold*|0|units_bold|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Units* (checkbox) is set to "Enabled"|
+|*Position*|0|units_pos|0 - Before value;&lt;br&gt;1 - Above value;&lt;br&gt;2 - *(default)* After value;&lt;br&gt;3 - Below value.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Units* (checkbox) is set to "Enabled"&lt;br&gt;&lt;br&gt;This parameter is ignored if set to one of the following [time-related units](/manual/config/items/item#configuration): unixtime, uptime, s.|
+|*Color*|1|units_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).|
+|***Value arc***|&lt;|&lt;|&lt;|
+|*Arc size*|0|value_arc_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 20.|
+|***Needle***|&lt;|&lt;|&lt;|
+|*Color*|1|needle_color|Hexadecimal color code (e.g. `FF0000`).&lt;br&gt;&lt;br&gt;Default: `""` (empty).&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if a dashboard widget field object for *Show* with the value "Value arc" is set, or *Show arc* is set to "Enabled"|
+|***Scale***|&lt;|&lt;|&lt;|
+|*Show units*|0|scale_show_units|0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Units* (checkbox) is set to "Enabled" and either a dashboard widget field object for *Show* with the value "Value arc" is set, or *Show arc* is set to "Enabled"|
+|*Size*|0|scale_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 15.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if a dashboard widget field object for *Show* with the value "Value arc" is set, or *Show arc* is set to "Enabled"|
+|*Decimal places*|0|scale_decimal_places|Possible values range from 1-10.&lt;br&gt;&lt;br&gt;Default: 0.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if a dashboard widget field object for *Show* with the value "Value arc" is set, or *Show arc* is set to "Enabled"|
+|***Thresholds***|&lt;|&lt;|&lt;|
+|*Color*|1|thresholds.0.color|Hexadecimal color code (e.g. `FF0000`).|
+|*Threshold*|1|thresholds.0.threshold|Any numeric value. [Suffixes](/manual/appendix/suffixes) (e.g. "1d", "2w", "4K", "8G") are supported.|
+|*Show labels*|0|th_show_labels|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Thresholds* are set and either a dashboard widget field object for *Show* with the value "Value arc" is set or *Show arc* is set to "Enabled"|
+|*Show arc*|0|th_show_arc|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Thresholds* are set|
+|*Arc size*|0|th_arc_size|Possible values range from 1-100.&lt;br&gt;&lt;br&gt;Default: 5.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if *Show arc* is set to "Enabled"|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f2849ab5" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Gauge* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f3687306" xml:space="preserve">
+        <source>#### Configuring a *Gauge* widget
+
+Configure a *Gauge* widget that displays the item value for the item "44474" (Interface enp0s3: Bits sent).
+In addition, visually fine-tune the widget with multiple advanced options, including thresholds.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "gauge",
+                        "name": "Gauge",
+                        "x": 0,
+                        "y": 0,
+                        "width": 18,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 4,
+                                "name": "itemid.0",
+                                "value": 44474
+                            },
+                            {
+                                "type": 1,
+                                "name": "min",
+                                "value": "100000"
+                            },
+                            {
+                                "type": 1,
+                                "name": "max",
+                                "value": "1000000"
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.0",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.1",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.2",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.4",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "show.5",
+                                "value": 5
+                            },
+                            {
+                                "type": 0,
+                                "name": "angle",
+                                "value": 270
+                            },
+                            {
+                                "type": 0,
+                                "name": "desc_size",
+                                "value": 10
+                            },
+                            {
+                                "type": 0,
+                                "name": "desc_bold",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "decimal_places",
+                                "value": 0
+                            },
+                            {
+                                "type": 0,
+                                "name": "value_bold",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "units_size",
+                                "value": 15
+                            },
+                            {
+                                "type": 0,
+                                "name": "units_pos",
+                                "value": 3
+                            },
+                            {
+                                "type": 1,
+                                "name": "needle_color",
+                                "value": "3C3C3C"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.0.color",
+                                "value": "FF465C"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.0.threshold",
+                                "value": "700000"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.1.color",
+                                "value": "FFD54F"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.1.threshold",
+                                "value": "500000"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.2.color",
+                                "value": "0EC9AC"
+                            },
+                            {
+                                "type": 1,
+                                "name": "thresholds.2.threshold",
+                                "value": "100000"
+                            },
+                            {
+                                "type": 0,
+                                "name": "th_show_labels",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "th_show_arc",
+                                "value": 1
+                            },
+                            {
+                                "type": 0,
+                                "name": "th_arc_size",
+                                "value": 15
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ced660a5" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/dashboard/widget_fields/gauge.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

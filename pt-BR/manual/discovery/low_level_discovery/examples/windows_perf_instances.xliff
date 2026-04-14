@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/windows_perf_instances.md">
+    <body>
+      <trans-unit id="fb204a33" xml:space="preserve">
+        <source># 10 Discovery of Windows performance counter instances</source>
+        <target># 10 Descoberta de instâncias de contadores de desempenho do Windows</target>
+      </trans-unit>
+      <trans-unit id="f150cb4f" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to discover object instances of Windows performance counters.
+This is useful for multi-instance performance counters.</source>
+        <target>#### Visão geral
+
+É possível descobrir instâncias de objetos de contadores de desempenho do Windows.
+Isso é útil para contadores de desempenho com várias instâncias.</target>
+      </trans-unit>
+      <trans-unit id="b89c3c17" xml:space="preserve">
+        <source>#### Item key
+
+To configure the [discovery rule](/manual/discovery/low_level_discovery#discovery_rule), use the following item:
+
+-   `perf_instance.discovery[object]`
+
+Note that the object name may be localized. For example:
+
+```bash
+perf_instance.discovery[Processor] # The object name is in English.
+perf_instance.discovery[Processador] # The object name is in Portuguese.
+```
+
+Alternatively, to ensure that the object name is provided in English, independent of OS localization, use the following item:
+
+-   `perf_instance_en.discovery[object]`
+
+For example:
+
+```bash
+perf_instance_en.discovery[Processor]
+perf_instance_en.discovery[Memory]
+```</source>
+        <target>#### Chave do item
+
+Para configurar a [regra de descoberta](/manual/discovery/low_level_discovery#discovery_rule), use o seguinte item:
+
+-   `perf_instance.discovery[object]`
+
+Observe que o nome do objeto pode estar localizado. Por exemplo:
+
+```bash
+perf_instance.discovery[Processor] # O nome do objeto está em inglês.
+perf_instance.discovery[Processador] # O nome do objeto está em português.
+```
+
+Como alternativa, para garantir que o nome do objeto seja fornecido em inglês, independentemente da localização do SO, use o seguinte item:
+
+-   `perf_instance_en.discovery[object]`
+
+Por exemplo:
+
+```bash
+perf_instance_en.discovery[Processor]
+perf_instance_en.discovery[Memory]
+```</target>
+      </trans-unit>
+      <trans-unit id="4407d98a" xml:space="preserve">
+        <source>#### Supported macros
+
+The discovery process will return all instances of the specified object in the `{#INSTANCE}` macro:
+
+```json
+[
+    {"{#INSTANCE}":"0"},
+    {"{#INSTANCE}":"1"},
+    {"{#INSTANCE}":"_Total"}
+]
+```
+
+This macro may be used in the prototypes of `perf_counter[]` and `perf_counter_en[]` items.
+
+For example, if the item key used in the discovery rule is `perf_instance.discovery[Processor]`, you may create the following item prototype:
+
+```bash
+perf_counter["\Processor({#INSTANCE})\% Processor Time"]
+```
+
+Note:
+
+-   If the specified object is not found or does not support variable instances, the discovery item will become NOTSUPPORTED.
+-   If the specified object supports variable instances but currently does not have any instances, an empty JSON array will be returned.
+-   Duplicate instances will be skipped.</source>
+        <target>#### Macros suportadas
+
+O processo de descoberta retornará todas as instâncias do objeto especificado na macro `{#INSTANCE}`:
+
+```json
+[
+    {"{#INSTANCE}":"0"},
+    {"{#INSTANCE}":"1"},
+    {"{#INSTANCE}":"_Total"}
+]
+```
+
+Esta macro pode ser usada nos protótipos de items `perf_counter[]` e `perf_counter_en[]`.
+
+Por exemplo, se a chave do item usada na regra de descoberta for `perf_instance.discovery[Processor]`, você pode criar o seguinte protótipo de item:
+
+```bash
+perf_counter["\Processor({#INSTANCE})\% Processor Time"]
+```
+
+Nota:
+
+-   Se o objeto especificado não for encontrado ou não suportar instâncias variáveis, o item de descoberta se tornará NOTSUPPORTED.
+-   Se o objeto especificado suportar instâncias variáveis, mas atualmente não tiver nenhuma instância, um array JSON vazio será retornado.
+-   Instâncias duplicadas serão ignoradas.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

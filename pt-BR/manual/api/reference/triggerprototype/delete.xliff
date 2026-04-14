@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/triggerprototype/delete.md">
+    <body>
+      <trans-unit id="c233abea" xml:space="preserve">
+        <source># triggerprototype.delete</source>
+        <target># triggerprototype.delete</target>
+      </trans-unit>
+      <trans-unit id="4ed080b7" xml:space="preserve">
+        <source>### Description
+
+`object triggerprototype.delete(array triggerPrototypeIds)`
+
+This method allows to delete trigger prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object triggerprototype.delete(array triggerPrototypeIds)`
+
+Este método permite excluir protótipos de trigger.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="93be9503" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the trigger prototypes to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos protótipos de trigger a serem excluídos.</target>
+      </trans-unit>
+      <trans-unit id="91b09722" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted trigger
+prototypes under the `triggerids` property.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs dos protótipos de trigger excluídos na propriedade `triggerids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="ed4ab6a8" xml:space="preserve">
+        <source>#### Deleting multiple trigger prototypes
+
+Delete two trigger prototypes.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "triggerprototype.delete",
+    "params": [
+        "12002",
+        "12003"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "triggerids": [
+            "12002",
+            "12003"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluindo múltiplos protótipos de trigger
+
+Exclua dois protótipos de trigger.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "triggerprototype.delete",
+    "params": [
+        "12002",
+        "12003"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "triggerids": [
+            "12002",
+            "12003"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c4ac1758" xml:space="preserve">
+        <source>### Source
+
+CTriggerPrototype::delete() in
+*ui/include/classes/api/services/CTriggerPrototype.php*.</source>
+        <target>### Fonte
+
+CTriggerPrototype::delete() in
+*ui/include/classes/api/services/CTriggerPrototype.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

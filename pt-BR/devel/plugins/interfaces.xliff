@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/plugins/interfaces.md">
+    <body>
+      <trans-unit id="3e219327" xml:space="preserve">
+        <source># Plugin interfaces
+
+This section describes available plugin interfaces.</source>
+        <target># Interfaces de plug-in
+
+Esta seção descreve as interfaces de plug-in disponíveis.</target>
+      </trans-unit>
+      <trans-unit id="bd74c36c" xml:space="preserve">
+        <source>
+### plugin.Exporter
+
+*Exporter* is the simplest interface that performs a poll and returns a value (values), nothing, or error.
+It accepts a preparsed item key, parameters, and context.
+Access to all other plugin interfaces is exclusive and no method can be called if a plugin is already performing a task.
+Also, there is a limit of 100 maximum concurrent *Export()* calls per plugin, which can be reduced according to the requirements for each plugin.</source>
+        <target>
+### plugin.Exporter
+
+O *Exporter* é a interface mais simples que executa uma pesquisa e retorna um valor (valores), nada ou erro.
+Ela aceita uma chave de item preparada, parâmetros e contexto.
+O acesso a todas as outras interfaces de plug-in é exclusivo e nenhum método pode ser chamado se um plug-in já estiver executando uma tarefa.
+Além disso, há um limite máximo de 100 chamadas *Export()* simultâneas por plug-in, que pode ser reduzido de acordo com os requisitos de cada plug-in.</target>
+      </trans-unit>
+      <trans-unit id="a9e7836a" xml:space="preserve">
+        <source>
+### plugin.Configurator
+
+*Configurator* interface provides plugin configuration parameters from Zabbix agent 2 configuration files.</source>
+        <target>
+### Plugin.Configurator
+
+A interface *Configurator* fornece parâmetros de configuração do plug-in a partir dos arquivos de configuração do Zabbix Agent 2.</target>
+      </trans-unit>
+      <trans-unit id="d6cfe5ec" xml:space="preserve">
+        <source>
+### plugin.Runner
+
+*Runner* interface provides the means for performing initialization when a plugin is started (activated) and deinitialization when a plugin is stopped (deactivated).
+For example, a plugin can start/stop some background *goroutine* by implementing the Runner interface.</source>
+        <target>
+### plugin.Runner
+
+*A interface Runner* fornece os meios para executar a inicialização quando um plug-in é iniciado (ativado) e a desinicialização quando um plug-in é interrompido (desativado).
+Por exemplo, um plug-in pode iniciar/parar alguma *goroutine* em segundo plano implementando a interface Runner.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

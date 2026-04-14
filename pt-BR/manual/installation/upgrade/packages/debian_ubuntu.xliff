@@ -1,0 +1,421 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade/packages/debian_ubuntu.md">
+    <body>
+      <trans-unit id="91aab3e5" xml:space="preserve">
+        <source># 2 Debian/Ubuntu</source>
+        <target># 2 Debian/Ubuntu</target>
+      </trans-unit>
+      <trans-unit id="d02acea9" xml:space="preserve">
+        <source>#### Overview
+
+This section provides instructions on upgrading from Zabbix **6.4.x** to the latest version of Zabbix **7.0.x** using official Zabbix packages for Debian/Ubuntu.
+
+::: notewarning
+Before upgrading, please review the relevant [upgrade notes](/manual/installation/upgrade) and ensure that your system meets the [requirements](/manual/installation/requirements) for Zabbix 7.0.
+:::
+
+::: noteclassic
+Consider running two parallel SSH sessions during the upgrade: one for executing the upgrade steps and another for monitoring server/proxy logs.
+For example, run `tail -f zabbix_server.log` or `tail -f zabbix_proxy.log` in the second session to view the latest log entries and possible errors in real time.
+This can be critical for production instances.
+:::
+
+For instructions on upgrading between Zabbix 7.0.x minor versions (for example, from 7.0.1 to 7.0.3), see [Upgrade between minor versions](#upgrade-between-minor-versions).</source>
+        <target>#### Visão geral
+
+Esta seção fornece instruções para atualizar do Zabbix **6.4.x** para a versão mais recente do Zabbix **7.0.x** usando os pacotes oficiais do Zabbix para Debian/Ubuntu.
+
+::: notewarning
+Antes de atualizar, revise as [notas de atualização](/manual/installation/upgrade) relevantes e certifique-se de que seu sistema atenda aos [requisitos](/manual/installation/requirements) para o Zabbix 7.0.
+:::
+
+::: noteclassic
+Considere executar duas sessões SSH paralelas durante a atualização: uma para executar as etapas de atualização e outra para monitorar os logs do server/proxy.
+Por exemplo, execute `tail -f zabbix_server.log` ou `tail -f zabbix_proxy.log` na segunda sessão para visualizar as entradas de log mais recentes e possíveis erros em tempo real.
+Isso pode ser crítico para instâncias de produção.
+:::
+
+Para instruções sobre como atualizar entre versões menores do Zabbix 7.0.x (por exemplo, de 7.0.1 para 7.0.3), consulte [Atualizar entre versões menores](#upgrade-between-minor-versions).</target>
+      </trans-unit>
+      <trans-unit id="93ff8b03" xml:space="preserve">
+        <source>#### Upgrade procedure</source>
+        <target>#### Procedimento de atualização</target>
+      </trans-unit>
+      <trans-unit id="f8102233" xml:space="preserve">
+        <source>##### 1 Stop Zabbix processes
+
+Stop Zabbix server to make sure that no new data is inserted into database:
+
+```bash
+systemctl stop zabbix-server
+```
+
+If upgrading Zabbix proxy, agent, or agent 2, stop these components too:
+
+```bash
+systemctl stop zabbix-proxy
+systemctl stop zabbix-agent
+systemctl stop zabbix-agent2
+```</source>
+        <target>##### 1 Parar os processos do Zabbix
+
+Pare o servidor Zabbix para garantir que nenhum novo dado seja inserido no banco de dados:
+
+```bash
+systemctl stop zabbix-server
+```
+
+Se estiver atualizando o proxy, agent ou agent 2 do Zabbix, pare esses componentes também:
+
+```bash
+systemctl stop zabbix-proxy
+systemctl stop zabbix-agent
+systemctl stop zabbix-agent2
+```</target>
+      </trans-unit>
+      <trans-unit id="ab13a6a4" xml:space="preserve">
+        <source>##### 2 Back up Zabbix database
+
+Back up your existing Zabbix database to safeguard against upgrade failures (for example, disk space issues, power loss, or unexpected problems).</source>
+        <target>##### 2 Faça backup do banco de dados do Zabbix
+
+Faça backup do seu banco de dados Zabbix existente para se proteger contra falhas de atualização (por exemplo, problemas de espaço em disco, falta de energia ou problemas inesperados).</target>
+      </trans-unit>
+      <trans-unit id="6c141723" xml:space="preserve">
+        <source>##### 3 Back up Zabbix configuration files, PHP files, and Zabbix binaries
+
+Back up existing Zabbix configuration files, PHP files, and Zabbix binaries.
+
+For configuration files, run:
+
+```bash
+mkdir /opt/zabbix-backup/
+cp /etc/zabbix/zabbix_server.conf /opt/zabbix-backup/
+cp /etc/apache2/conf-enabled/zabbix.conf /opt/zabbix-backup/
+```
+
+For PHP files and Zabbix binaries, run:
+
+```bash
+cp -R /usr/share/zabbix/ /opt/zabbix-backup/
+cp -R /usr/share/zabbix-* /opt/zabbix-backup/
+```</source>
+        <target>##### 3 Faça backup dos arquivos de configuração do Zabbix, arquivos PHP e binários do Zabbix
+
+Faça backup dos arquivos de configuração existentes do Zabbix, arquivos PHP e binários do Zabbix.
+
+Para os arquivos de configuração, execute:
+
+```bash
+mkdir /opt/zabbix-backup/
+cp /etc/zabbix/zabbix_server.conf /opt/zabbix-backup/
+cp /etc/apache2/conf-enabled/zabbix.conf /opt/zabbix-backup/
+```
+
+Para os arquivos PHP e binários do Zabbix, execute:
+
+```bash
+cp -R /usr/share/zabbix/ /opt/zabbix-backup/
+cp -R /usr/share/zabbix-* /opt/zabbix-backup/
+```</target>
+      </trans-unit>
+      <trans-unit id="31c75b55" xml:space="preserve">
+        <source>##### 4 Update repository configuration package
+
+Before proceeding with the upgrade, uninstall your current Zabbix repository package:
+
+```bash
+rm -Rf /etc/apt/sources.list.d/zabbix.list
+```
+
+You may also need to manually remove any old Zabbix packages from your working directory (e.g., ``rm zabbix-release_latest+debian12_all.deb``) before downloading the new one to prevent the package manager from reusing an outdated version during the upgrade process.
+
+Then, install the latest repository configuration package to ensure compatibility with the newest packages and to include any recent security patches or bug fixes.
+
+On **Debian 12**, run:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/zabbix-release_latest+debian12_all.deb
+dpkg -i zabbix-release_latest+debian12_all.deb
+```
+
+::: noteclassic
+For older Debian versions, replace the link above with the correct one from the [Zabbix repository](https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/). Note, however, that packages for these versions may not include all Zabbix components, and to upgrade those components from packages, consider upgrading your OS. For a list of components included, see [Zabbix repository](https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/).
+:::
+
+On **Ubuntu 24.04**, run:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest+ubuntu24.04_all.deb
+dpkg -i zabbix-release_latest+ubuntu24.04_all.deb
+```
+
+On **Ubuntu 22.04**, run:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest+ubuntu22.04_all.deb
+dpkg -i zabbix-release_latest+ubuntu22.04_all.deb
+```
+
+::: noteclassic
+For older Ubuntu versions, replace the link above with the correct one from the [Zabbix repository](https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/). Note, however, that packages for these versions may not include all Zabbix components, and to upgrade those components from packages, consider upgrading your OS. For a list of components included, see [Zabbix packages](https://www.zabbix.com/download?zabbix=7.0&amp;os_distribution=ubuntu&amp;os_version=20.04&amp;components=agent&amp;db=&amp;ws=).
+:::
+
+You may see a prompt about the Zabbix repository configuration:
+
+```bash
+Configuration file '/etc/apt/sources.list.d/zabbix.list'
+==&gt; Deleted (by you or by a script) since installation.
+==&gt; Package distributor has shipped an updated version.
+What would you like to do about it ?  Your options are:
+Y or I  : install the package maintainer's version
+N or O  : keep your currently-installed version
+D       : show the differences between the versions
+Z       : start a shell to examine the situation
+The default action is to keep your current version.
+*** zabbix.list (Y/I/N/O/D/Z) [default=N] ?
+```
+
+Enter `Y` (or `I`) to install the package maintainer's version of the Zabbix repository configuration.
+
+Then, update the repository information:
+
+```bash
+apt update
+```</source>
+        <target>##### 4 Atualizar o pacote de configuração do repositório
+
+Antes de prosseguir com a atualização, desinstale o pacote de repositório Zabbix atual:
+
+```bash
+rm -Rf /etc/apt/sources.list.d/zabbix.list
+```
+
+Você também pode precisar remover manualmente quaisquer pacotes antigos do Zabbix do seu diretório de trabalho (por exemplo, ``rm zabbix-release_latest+debian12_all.deb``) antes de baixar o novo, para evitar que o gerenciador de pacotes reutilize uma versão desatualizada durante o processo de atualização.
+
+Em seguida, instale o pacote de configuração do repositório mais recente para garantir a compatibilidade com os pacotes mais recentes e incluir quaisquer correções de segurança ou bugs recentes.
+
+No **Debian 12**, execute:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/zabbix-release_latest+debian12_all.deb
+dpkg -i zabbix-release_latest+debian12_all.deb
+```
+
+::: noteclassic
+Para versões mais antigas do Debian, substitua o link acima pelo correto do [repositório Zabbix](https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/). Observe, no entanto, que os pacotes para essas versões podem não incluir todos os componentes do Zabbix e, para atualizar esses componentes a partir dos pacotes, considere atualizar seu sistema operacional. Para uma lista de componentes incluídos, consulte o [repositório Zabbix](https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/).
+:::
+
+No **Ubuntu 24.04**, execute:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest+ubuntu24.04_all.deb
+dpkg -i zabbix-release_latest+ubuntu24.04_all.deb
+```
+
+No **Ubuntu 22.04**, execute:
+
+```bash
+wget https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest+ubuntu22.04_all.deb
+dpkg -i zabbix-release_latest+ubuntu22.04_all.deb
+```
+
+::: noteclassic
+Para versões mais antigas do Ubuntu, substitua o link acima pelo correto do [repositório Zabbix](https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/). Observe, no entanto, que os pacotes para essas versões podem não incluir todos os componentes do Zabbix e, para atualizar esses componentes a partir dos pacotes, considere atualizar seu sistema operacional. Para uma lista de componentes incluídos, consulte [Zabbix packages](https://www.zabbix.com/download?zabbix=7.0&amp;os_distribution=ubuntu&amp;os_version=20.04&amp;components=agent&amp;db=&amp;ws=).
+:::
+
+Você pode ver um prompt sobre a configuração do repositório Zabbix:
+
+```bash
+Configuration file '/etc/apt/sources.list.d/zabbix.list'
+==&gt; Deleted (by you or by a script) since installation.
+==&gt; Package distributor has shipped an updated version.
+What would you like to do about it ?  Your options are:
+Y or I  : install the package maintainer's version
+N or O  : keep your currently-installed version
+D       : show the differences between the versions
+Z       : start a shell to examine the situation
+The default action is to keep your current version.
+*** zabbix.list (Y/I/N/O/D/Z) [default=N] ?
+```
+
+Digite `Y` (ou `I`) para instalar a versão do mantenedor do pacote da configuração do repositório Zabbix.
+
+Em seguida, atualize as informações do repositório:
+
+```bash
+apt update
+```</target>
+      </trans-unit>
+      <trans-unit id="08c7383c" xml:space="preserve">
+        <source>##### 5 Upgrade Zabbix components
+
+To upgrade Zabbix components, run:
+
+```bash
+apt install --only-upgrade zabbix-server-mysql zabbix-frontend-php zabbix-agent
+```
+
+-   If using PostgreSQL, replace `mysql` with `pgsql` in the command.
+-   If upgrading proxy, replace `server` with `proxy` in the command.
+-   If upgrading Zabbix agent 2, replace `zabbix-agent` with `zabbix-agent2 zabbix-agent2-plugin-*` in the command.
+
+::: noteimportant
+Upgrading Zabbix agent 2 with the `apt install zabbix-agent2` command could lead to an error.
+For more information, see [*Known issues*](/manual/installation/known_issues#upgrading-zabbix-agent-2-6.0.5-or-older).
+:::
+
+You may see a prompt about the Zabbix server (or proxy) configuration:
+
+```bash
+Configuration file '/etc/zabbix/zabbix_server.conf'
+==&gt; Modified (by you or by a script) since installation.
+==&gt; Package distributor has shipped an updated version.
+What would you like to do about it ?  Your options are:
+Y or I  : install the package maintainer's version
+N or O  : keep your currently-installed version
+D       : show the differences between the versions
+Z       : start a shell to examine the situation
+The default action is to keep your current version.
+*** zabbix_server.conf (Y/I/N/O/D/Z) [default=N] ?
+```
+
+Enter the option that best fits your situation.
+For example, enter `D` to compare the current and new configuration, then decide if you want to install the package maintainer's version (`Y` or `I`).
+
+Then, to upgrade Zabbix frontend with Apache and restart Apache, run:
+
+```bash
+apt install zabbix-apache-conf
+systemctl restart apache2
+```</source>
+        <target>##### 5 Atualizar componentes do Zabbix
+
+Para atualizar os componentes do Zabbix, execute:
+
+```bash
+apt install --only-upgrade zabbix-server-mysql zabbix-frontend-php zabbix-agent
+```
+
+-   Se estiver usando PostgreSQL, substitua `mysql` por `pgsql` no comando.
+-   Se estiver atualizando o proxy, substitua `server` por `proxy` no comando.
+-   Se estiver atualizando o Zabbix agent 2, substitua `zabbix-agent` por `zabbix-agent2 zabbix-agent2-plugin-*` no comando.
+
+::: noteimportant
+Atualizar o Zabbix agent 2 com o comando `apt install zabbix-agent2` pode causar um erro.
+Para mais informações, consulte [*Problemas conhecidos*](/manual/installation/known_issues#upgrading-zabbix-agent-2-6.0.5-or-older).
+:::
+
+Você pode ver um prompt sobre a configuração do Zabbix server (ou proxy):
+
+```bash
+Configuration file '/etc/zabbix/zabbix_server.conf'
+==&gt; Modified (by you or by a script) since installation.
+==&gt; Package distributor has shipped an updated version.
+What would you like to do about it ?  Your options are:
+Y or I  : install the package maintainer's version
+N or O  : keep your currently-installed version
+D       : show the differences between the versions
+Z       : start a shell to examine the situation
+The default action is to keep your current version.
+*** zabbix_server.conf (Y/I/N/O/D/Z) [default=N] ?
+```
+
+Digite a opção que melhor se encaixa na sua situação.
+Por exemplo, digite `D` para comparar a configuração atual e a nova, depois decida se deseja instalar a versão do mantenedor do pacote (`Y` ou `I`).
+
+Em seguida, para atualizar o frontend do Zabbix com Apache e reiniciar o Apache, execute:
+
+```bash
+apt install zabbix-apache-conf
+systemctl restart apache2
+```</target>
+      </trans-unit>
+      <trans-unit id="455f4e97" xml:space="preserve">
+        <source>##### 6 Review component configuration parameters
+
+Review the relevant [upgrade notes](/manual/installation/upgrade_notes_700) to check if any changes in the configuration parameters are necessary.
+
+For new optional parameters, see the [What's new](/manual/introduction/whatsnew700) page.</source>
+        <target>##### 6 Revisar os parâmetros de configuração dos componentes
+
+Revise as [notas de atualização](/manual/installation/upgrade_notes_700) relevantes para verificar se são necessárias alterações nos parâmetros de configuração.
+
+Para novos parâmetros opcionais, consulte a página [O que há de novo](/manual/introduction/whatsnew700).</target>
+      </trans-unit>
+      <trans-unit id="624a8fc7" xml:space="preserve">
+        <source>##### 7 Start Zabbix processes
+
+Start the upgraded Zabbix components:
+
+```bash
+systemctl start zabbix-server
+systemctl start zabbix-proxy
+systemctl start zabbix-agent
+systemctl start zabbix-agent2
+```</source>
+        <target>##### 7 Inicie os processos do Zabbix
+
+Inicie os componentes atualizados do Zabbix:
+
+```bash
+systemctl start zabbix-server
+systemctl start zabbix-proxy
+systemctl start zabbix-agent
+systemctl start zabbix-agent2
+```</target>
+      </trans-unit>
+      <trans-unit id="49e4f43e" xml:space="preserve">
+        <source>##### 8 Clear web browser cookies and cache
+
+After the upgrade, you may need to clear web browser cookies and web browser cache for the Zabbix web interface to work properly.</source>
+        <target>##### 8 Limpar cookies e cache do navegador
+
+Após a atualização, pode ser necessário limpar os cookies e o cache do navegador para que a interface web do Zabbix funcione corretamente.</target>
+      </trans-unit>
+      <trans-unit id="9bab02f2" xml:space="preserve">
+        <source>#### Upgrade between minor versions
+
+It is possible to upgrade between Zabbix 7.0.x minor versions (for example, from 7.0.1 to 7.0.3).
+
+First, update the repository information:
+
+```bash
+apt update
+```
+
+Then, to upgrade all Zabbix components, run:
+
+```bash
+apt install --only-upgrade 'zabbix*'
+```
+
+-   To upgrade Zabbix server only, replace `'zabbix*'` with `'zabbix-server*'` in the command.
+-   To upgrade Zabbix proxy only, replace `'zabbix*'` with `'zabbix-proxy*'` in the command.
+-   To upgrade Zabbix agent only, replace `'zabbix*'` with `'zabbix-agent*'` in the command.
+-   To upgrade Zabbix agent 2 only, replace `'zabbix*'` with `'zabbix-agent2*'` in the command.</source>
+        <target>#### Atualização entre versões secundárias
+
+É possível atualizar entre versões secundárias do Zabbix 7.0.x (por exemplo, de 7.0.1 para 7.0.3).
+
+Primeiro, atualize as informações do repositório:
+
+```bash
+apt update
+```
+
+Em seguida, para atualizar todos os componentes do Zabbix, execute:
+
+```bash
+apt install --only-upgrade 'zabbix*'
+```
+
+-   Para atualizar apenas o Zabbix server, substitua `'zabbix*'` por `'zabbix-server*'` no comando.
+-   Para atualizar apenas o Zabbix proxy, substitua `'zabbix*'` por `'zabbix-proxy*'` no comando.
+-   Para atualizar apenas o Zabbix agent, substitua `'zabbix*'` por `'zabbix-agent*'` no comando.
+-   Para atualizar apenas o Zabbix agent 2, substitua `'zabbix*'` por `'zabbix-agent2*'` no comando.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

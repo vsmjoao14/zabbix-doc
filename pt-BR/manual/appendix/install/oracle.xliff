@@ -1,0 +1,393 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/oracle.md">
+    <body>
+      <trans-unit id="710cea74" xml:space="preserve">
+        <source># 14 Oracle database setup</source>
+        <target># 14 Configuração do banco de dados Oracle</target>
+      </trans-unit>
+      <trans-unit id="c3411fd2" xml:space="preserve">
+        <source>#### Overview
+
+This section contains instructions for creating Oracle database and
+configuring connections between the database and Zabbix server, proxy,
+and frontend.
+
+::: noteimportant
+The support for Oracle DB is deprecated since Zabbix 7.0.
+:::</source>
+        <target>#### Visão geral
+
+Esta seção contém instruções para criar o banco de dados Oracle e
+configurar as conexões entre o banco de dados e o Zabbix server, proxy
+e frontend.
+
+::: noteimportant
+O suporte ao Oracle DB está obsoleto desde o Zabbix 7.0.
+:::</target>
+      </trans-unit>
+      <trans-unit id="2fd36a67" xml:space="preserve">
+        <source>#### Database creation
+
+We assume that a *zabbix* database user with *password* password exists
+and has permissions to create database objects in ORCL service located
+on the *host* Oracle database server. Zabbix requires a Unicode database
+character set and a `UTF8` national character set. Check current
+settings:
+
+    sqlplus&gt; select parameter,value from v$nls_parameters where parameter='NLS_CHARACTERSET' or parameter='NLS_NCHAR_CHARACTERSET';
+
+Now prepare the database:
+
+    cd /path/to/zabbix-sources/database/oracle
+    sqlplus zabbix/password@oracle_host/ORCL
+    sqlplus&gt; @schema.sql
+    # stop here if you are creating database for Zabbix proxy
+    sqlplus&gt; @images.sql
+    sqlplus&gt; @data.sql
+
+::: notetip
+Please set the initialization parameter
+CURSOR\_SHARING=FORCE for best performance.
+:::</source>
+        <target>#### Criação do banco de dados
+
+Assumimos que um usuário de banco de dados *zabbix* com a senha *password* existe
+e tem permissões para criar objetos de banco de dados no serviço ORCL localizado
+no servidor de banco de dados Oracle *host*. O Zabbix requer um conjunto de caracteres Unicode
+e um conjunto de caracteres nacionais `UTF8`. Verifique as configurações atuais:
+
+    sqlplus&gt; select parameter,value from v$nls_parameters where parameter='NLS_CHARACTERSET' or parameter='NLS_NCHAR_CHARACTERSET';
+
+Agora prepare o banco de dados:
+
+    cd /path/to/zabbix-sources/database/oracle
+    sqlplus zabbix/password@oracle_host/ORCL
+    sqlplus&gt; @schema.sql
+    # pare aqui se estiver criando o banco de dados para o Zabbix proxy
+    sqlplus&gt; @images.sql
+    sqlplus&gt; @data.sql
+
+::: notetip
+Por favor, defina o parâmetro de inicialização
+CURSOR\_SHARING=FORCE para melhor desempenho.
+:::</target>
+      </trans-unit>
+      <trans-unit id="db4ecc98" xml:space="preserve">
+        <source>#### Connection setup
+
+Zabbix supports two types of connect identifiers (connection methods):
+
+-   Easy Connect
+-   Net Service Name
+
+Connection configuration parameters for Zabbix server and Zabbix proxy
+can be set in the configuration files. Important parameters for the
+server and proxy are *DBHost*, *DBUser*, *DBName* and *DBPassword*. The
+same parameters are important for the frontend: *$DB\["SERVER"\]*,
+*$DB\["PORT"\]*, *$DB\["DATABASE"\]*, *$DB\["USER"\]*,
+*$DB\["PASSWORD"\]*.
+
+Zabbix uses the following connection string syntax:
+
+    {DBUser/DBPassword[@&lt;connect_identifier&gt;]} 
+
+&lt;connect\_identifier&gt; can be specified either in the form of "Net
+Service Name" or "Easy Connect".
+
+    @[[//]Host[:Port]/&lt;service_name&gt; | &lt;net_service_name&gt;]</source>
+        <target>#### Configuração da conexão
+
+O Zabbix suporta dois tipos de identificadores de conexão (métodos de conexão):
+
+-   Easy Connect
+-   Net Service Name
+
+Os parâmetros de configuração de conexão para o Zabbix server e o Zabbix proxy
+podem ser definidos nos arquivos de configuração. Os parâmetros importantes para o
+server e o proxy são *DBHost*, *DBUser*, *DBName* e *DBPassword*. Os
+mesmos parâmetros são importantes para o frontend: *$DB\["SERVER"\]*,
+*$DB\["PORT"\]*, *$DB\["DATABASE"\]*, *$DB\["USER"\]*,
+*$DB\["PASSWORD"\]*.
+
+O Zabbix usa a seguinte sintaxe de string de conexão:
+
+    {DBUser/DBPassword[@&lt;connect_identifier&gt;]} 
+
+&lt;connect\_identifier&gt; pode ser especificado tanto na forma de "Net
+Service Name" quanto de "Easy Connect".
+
+    @[[//]Host[:Port]/&lt;service_name&gt; | &lt;net_service_name&gt;]</target>
+      </trans-unit>
+      <trans-unit id="ed80a373" xml:space="preserve">
+        <source>##### Easy Connect
+
+Easy Connect uses the following parameters to connect to the database:
+
+-   *Host* - the host name or IP address of the database server computer
+    (DBHost parameter in the configuration file).
+-   *Port* - the listening port on the database server (DBPort parameter
+    in the configuration file; if not set the default 1521 port will be
+    used).
+-   &lt;service\_name&gt; - the service name of the database you want to
+    access (DBName parameter in the configuration file).
+
+**Example**
+
+Database parameters set in the server or proxy configuration file
+(zabbix\_server.conf and zabbix\_proxy.conf):
+
+    DBHost=localhost
+    DBPort=1521
+    DBUser=myusername
+    DBName=ORCL
+    DBPassword=mypassword
+
+Connection string used by Zabbix to establish connection:
+
+    DBUser/DBPassword@DBHost:DBPort/DBName
+
+During Zabbix frontend installation, set the corresponding parameters in
+the *Configure DB connection* step of the setup wizard:
+
+-   Database host: localhost
+-   Database port: 1521
+-   Database name: ORCL
+-   User: myusername
+-   Password: mypassword
+
+![](../../../../assets/en/manual/appendix/install/oracle_easy_connect.png){width="600"}
+
+Alternatively, these parameters can be set in the frontend configuration
+file (zabbix.conf.php):
+
+    $DB["TYPE"]                     = 'ORACLE';
+    $DB["SERVER"]                   = 'localhost';
+    $DB["PORT"]             = '1521';
+    $DB["DATABASE"]                 = 'ORCL';
+    $DB["USER"]                     = 'myusername';
+    $DB["PASSWORD"]                 = 'mypassword';</source>
+        <target>##### Easy Connect
+
+O Easy Connect usa os seguintes parâmetros para se conectar ao banco de dados:
+
+-   *Host* - o nome do host ou endereço IP do computador do servidor de banco de dados
+    (parâmetro DBHost no arquivo de configuração).
+-   *Port* - a porta de escuta no servidor de banco de dados (parâmetro DBPort
+    no arquivo de configuração; se não for definida, a porta padrão 1521 será
+    usada).
+-   &lt;service\_name&gt; - o nome do serviço do banco de dados que você deseja
+    acessar (parâmetro DBName no arquivo de configuração).
+
+**Exemplo**
+
+Parâmetros do banco de dados definidos no arquivo de configuração do server ou proxy
+(zabbix\_server.conf e zabbix\_proxy.conf):
+
+    DBHost=localhost
+    DBPort=1521
+    DBUser=myusername
+    DBName=ORCL
+    DBPassword=mypassword
+
+String de conexão usada pelo Zabbix para estabelecer a conexão:
+
+    DBUser/DBPassword@DBHost:DBPort/DBName
+
+Durante a instalação do frontend do Zabbix, defina os parâmetros correspondentes na
+etapa *Configure DB connection* do assistente de instalação:
+
+-   Database host: localhost
+-   Database port: 1521
+-   Database name: ORCL
+-   User: myusername
+-   Password: mypassword
+
+![](../../../../assets/en/manual/appendix/install/oracle_easy_connect.png){width="600"}
+
+Como alternativa, esses parâmetros podem ser definidos no arquivo de configuração do frontend
+(zabbix.conf.php):
+
+    $DB["TYPE"]                     = 'ORACLE';
+    $DB["SERVER"]                   = 'localhost';
+    $DB["PORT"]             = '1521';
+    $DB["DATABASE"]                 = 'ORCL';
+    $DB["USER"]                     = 'myusername';
+    $DB["PASSWORD"]                 = 'mypassword';</target>
+      </trans-unit>
+      <trans-unit id="fe8fa72a" xml:space="preserve">
+        <source>##### Net service name
+
+It is possible to connect to Oracle by using net
+service name.
+
+&lt;net\_service\_name&gt; is a simple name for a service that resolves
+to a connect descriptor.
+
+In order to use the service name for creating a connection, this service
+name has to be defined in the tnsnames.ora file located on both the
+database server and the client systems. The easiest way to make sure
+that the connection will succeed is to define the location of
+tnsnames.ora file in the TNS\_ADMIN environment variable. The default
+location of the tnsnames.ora file is:
+
+    $ORACLE_HOME/network/admin/
+
+A simple tnsnames.ora file example:
+
+    ORCL =
+      (DESCRIPTION =
+        (ADDRESS = (PROTOCOL = TCP)(HOST = localhost)(PORT = 1521))
+        (CONNECT_DATA =
+          (SERVER = DEDICATED)
+          (SERVICE_NAME = ORCL)
+        )
+      )
+
+To set configuration parameters for the "Net Service Name" connection
+method, use one of the following options:
+
+-    Set an empty parameter DBHost and set DBName as usual:
+
+```{=html}
+&lt;!-- --&gt;
+```
+    DBHost=
+    DBName=ORCL
+
+-   Set both parameters and leave both empty:
+
+```{=html}
+&lt;!-- --&gt;
+```
+    DBHost=
+    DBName=
+
+In the second case, the TWO\_TASK environment variable has to be set. It
+specifies the default remote Oracle service (service name). When this
+variable is defined, the connector connects to the specified database by
+using an Oracle listener that accepts connection requests. This variable
+is for use on Linux and UNIX only. Use the LOCAL environment variable
+for Microsoft Windows.
+
+**Example**
+
+Connect to a database using Net Service Name set as ORCL and the default
+port. Database parameters set in the server or proxy configuration file
+(zabbix\_server.conf and zabbix\_proxy.conf):
+
+    DBHost=
+    #DBPort=
+    DBUser=myusername
+    DBName=ORCL
+    DBPassword=mypassword
+
+During Zabbix frontend installation, set the corresponding parameters in
+the *Configure DB connection* step of the setup wizard:
+
+-   Database host:
+-   Database port: 0
+-   Database name: ORCL
+-   User: myusername
+-   Password: mypassword
+
+![](../../../../assets/en/manual/appendix/install/oracle_service_name.png){width="600"}
+
+Alternatively, these parameters can be set in the frontend configuration
+file (zabbix.conf.php):
+
+    $DB["TYPE"]                     = 'ORACLE';
+    $DB["SERVER"]                   = '';
+    $DB["PORT"]           = '0';
+    $DB["DATABASE"]                 = 'ORCL';
+    $DB["USER"]                     = 'myusername';
+    $DB["PASSWORD"]                 = 'mypassword';
+
+Connection string used by Zabbix to establish connection:
+
+    DBUser/DBPassword@ORCL</source>
+        <target>##### Nome do serviço de rede
+
+É possível conectar ao Oracle usando o nome do serviço de rede.
+
+&lt;net\_service\_name&gt; é um nome simples para um serviço que resolve para um descritor de conexão.
+
+Para usar o nome do serviço para criar uma conexão, este nome de serviço deve ser definido no arquivo tnsnames.ora localizado tanto no servidor de banco de dados quanto nos sistemas clientes. A maneira mais fácil de garantir que a conexão será bem-sucedida é definir a localização do arquivo tnsnames.ora na variável de ambiente TNS\_ADMIN. O local padrão do arquivo tnsnames.ora é:
+
+    $ORACLE_HOME/network/admin/
+
+Um exemplo simples de arquivo tnsnames.ora:
+
+    ORCL =
+      (DESCRIPTION =
+        (ADDRESS = (PROTOCOL = TCP)(HOST = localhost)(PORT = 1521))
+        (CONNECT_DATA =
+          (SERVER = DEDICATED)
+          (SERVICE_NAME = ORCL)
+        )
+      )
+
+Para definir os parâmetros de configuração para o método de conexão "Nome do Serviço de Rede", use uma das seguintes opções:
+
+-    Defina um parâmetro DBHost vazio e defina DBName normalmente:
+
+```{=html}
+&lt;!-- --&gt;
+```
+    DBHost=
+    DBName=ORCL
+
+-   Defina ambos os parâmetros e deixe ambos vazios:
+
+```{=html}
+&lt;!-- --&gt;
+```
+    DBHost=
+    DBName=
+
+No segundo caso, a variável de ambiente TWO\_TASK deve ser definida. Ela especifica o serviço Oracle remoto padrão (nome do serviço). Quando esta variável é definida, o conector conecta-se ao banco de dados especificado usando um listener Oracle que aceita solicitações de conexão. Esta variável é para uso apenas em Linux e UNIX. Use a variável de ambiente LOCAL para Microsoft Windows.
+
+**Exemplo**
+
+Conecte-se a um banco de dados usando o Nome do Serviço de Rede definido como ORCL e a porta padrão. Parâmetros do banco de dados definidos no arquivo de configuração do server ou proxy (zabbix\_server.conf e zabbix\_proxy.conf):
+
+    DBHost=
+    #DBPort=
+    DBUser=myusername
+    DBName=ORCL
+    DBPassword=mypassword
+
+Durante a instalação do frontend do Zabbix, defina os parâmetros correspondentes na etapa *Configure DB connection* do assistente de configuração:
+
+-   Database host:
+-   Database port: 0
+-   Database name: ORCL
+-   User: myusername
+-   Password: mypassword
+
+![](../../../../assets/en/manual/appendix/install/oracle_service_name.png){width="600"}
+
+Alternativamente, esses parâmetros podem ser definidos no arquivo de configuração do frontend (zabbix.conf.php):
+
+    $DB["TYPE"]                     = 'ORACLE';
+    $DB["SERVER"]                   = '';
+    $DB["PORT"]           = '0';
+    $DB["DATABASE"]                 = 'ORCL';
+    $DB["USER"]                     = 'myusername';
+    $DB["PASSWORD"]                 = 'mypassword';
+
+String de conexão usada pelo Zabbix para estabelecer a conexão:
+
+    DBUser/DBPassword@ORCL</target>
+      </trans-unit>
+      <trans-unit id="d6cd676f" xml:space="preserve">
+        <source>#### Known issues
+
+To improve performance, you can convert the field types from *nclob* to *nvarchar2*, see [known issues](/manual/installation/known_issues#slow-configuration-sync-with-oracle).</source>
+        <target>#### Problemas conhecidos
+
+Para melhorar o desempenho, você pode converter os tipos de campo de *nclob* para *nvarchar2*, consulte [problemas conhecidos](/manual/installation/known_issues#slow-configuration-sync-with-oracle).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

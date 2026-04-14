@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/host_interfaces.md">
+    <body>
+      <trans-unit id="235db3de" xml:space="preserve">
+        <source># 15 Discovery of host interfaces in Zabbix</source>
+        <target># 15 Descoberta de interfaces de host no Zabbix</target>
+      </trans-unit>
+      <trans-unit id="f39b74a6" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to [discover](/manual/discovery/low_level_discovery) all
+interfaces configured in Zabbix frontend for a host.</source>
+        <target>#### Visão geral
+
+É possível [descobrir](/manual/discovery/low_level_discovery) todos
+interfaces configuradas no frontend do Zabbix para um host.</target>
+      </trans-unit>
+      <trans-unit id="797dbf7c" xml:space="preserve">
+        <source>#### Item key
+
+The item to use in the [discovery
+rule](/manual/discovery/low_level_discovery#discovery_rule) is the Zabbix internal item:
+
+    zabbix[host,discovery,interfaces]
+
+This item returns a JSON with the description of interfaces, including:
+
+-   IP address/DNS hostname (depending on the “Connect to” host setting)
+-   Port number
+-   Interface type (Zabbix agent, SNMP, JMX, IPMI)
+-   If it is the default interface or not
+-   If the bulk request feature is enabled - for SNMP interfaces only.
+
+For example:
+
+    [{"{#IF.CONN}":"192.168.3.1","{#IF.IP}":"192.168.3.1","{#IF.DNS}":"","{#IF.PORT}":"10050","{#IF.TYPE}":"AGENT","{#IF.DEFAULT}":1}]  
+
+With multiple interfaces their records in JSON are ordered by:
+
+-   Interface type,
+-   Default - the default interface is put before non-default
+    interfaces,
+-   Interface ID (in ascending order).</source>
+        <target>#### Chave do item
+
+O item a ser usado na [regra de descoberta](/manual/discovery/low_level_discovery#discovery_rule) é o item interno do Zabbix:
+
+    zabbix[host,discovery,interfaces]
+
+Este item retorna um JSON com a descrição das interfaces, incluindo:
+
+-   Endereço IP/nome DNS (dependendo da configuração “Conectar a” do host)
+-   Número da porta
+-   Tipo de interface (agent Zabbix, SNMP, JMX, IPMI)
+-   Se é a interface padrão ou não
+-   Se o recurso de requisição em lote está habilitado - apenas para interfaces SNMP.
+
+Por exemplo:
+
+    [{"{#IF.CONN}":"192.168.3.1","{#IF.IP}":"192.168.3.1","{#IF.DNS}":"","{#IF.PORT}":"10050","{#IF.TYPE}":"AGENT","{#IF.DEFAULT}":1}]  
+
+Com múltiplas interfaces, seus registros em JSON são ordenados por:
+
+-   Tipo de interface,
+-   Padrão - a interface padrão é colocada antes das interfaces não padrão,
+-   ID da interface (em ordem crescente).</target>
+      </trans-unit>
+      <trans-unit id="b669a58b" xml:space="preserve">
+        <source>#### Supported macros
+
+The following macros are supported for use in the discovery rule
+[filter](/manual/discovery/low_level_discovery#filter)
+and prototypes of items, triggers and graphs:
+
+|Macro|Description|
+|-----|-----------|
+|{\#IF.CONN}|Interface IP address or DNS host name.|
+|{\#IF.IP}|Interface IP address.|
+|{\#IF.DNS}|Interface DNS host name.|
+|{\#IF.PORT}|Interface port number.|
+|{\#IF.TYPE}|Interface type ("AGENT", "SNMP", "JMX", or "IPMI").|
+|{\#IF.DEFAULT}|Default status for the interface:&lt;br&gt;0 - not default interface&lt;br&gt;1 - default interface|
+|{\#IF.SNMP.BULK}|SNMP bulk processing status for the interface:&lt;br&gt;0 - disabled&lt;br&gt;1 - enabled&lt;br&gt;This macro is returned only if interface type is “SNMP”.|</source>
+        <target>#### Macros suportadas
+
+As seguintes macros são suportadas para uso na
+[regra de descoberta](/manual/discovery/low_level_discovery#filter)
+(filtro) e protótipos de items, triggers e gráficos:
+
+|Macro|Descrição|
+|-----|-----------|
+|{\#IF.CONN}|Endereço IP da interface ou nome DNS do host.|
+|{\#IF.IP}|Endereço IP da interface.|
+|{\#IF.DNS}|Nome DNS do host da interface.|
+|{\#IF.PORT}|Número da porta da interface.|
+|{\#IF.TYPE}|Tipo de interface ("AGENT", "SNMP", "JMX" ou "IPMI").|
+|{\#IF.DEFAULT}|Status padrão para a interface:&lt;br&gt;0 - não é a interface padrão&lt;br&gt;1 - interface padrão|
+|{\#IF.SNMP.BULK}|Status do processamento SNMP bulk para a interface:&lt;br&gt;0 - desabilitado&lt;br&gt;1 - habilitado&lt;br&gt;Esta macro é retornada apenas se o tipo de interface for “SNMP”.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

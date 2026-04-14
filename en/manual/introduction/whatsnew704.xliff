@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/introduction/whatsnew704.md">
+    <body>
+      <trans-unit id="44ed62ae" xml:space="preserve">
+        <source># 9 What's new in Zabbix 7.0.4
+
+See [breaking changes](/manual/installation/upgrade_notes_704#breaking_changes) for this version.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="372216e1" xml:space="preserve">
+        <source>
+## Requirements</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2d74ffc8" xml:space="preserve">
+        <source>
+#### libevent 2.0.10 required
+
+The minimum required version of libevent has been raised to 2.0.10.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="aa54ce08" xml:space="preserve">
+        <source>
+## Macros</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c33e5cf1" xml:space="preserve">
+        <source>
+#### Macro functions
+
+New macro functions have been added:
+
+|Functions|Description|
+|---|-------|
+|regrepl|Replace a character or substring in a macro value.&lt;br&gt;*Note* that this function is only supported with the **libpcre2** library. If Zabbix server/proxy was compiled with `libpcre`, this function will return UNKNOWN.|
+|tr|Transliterate characters in a macro value.|
+|btoa|Encode macro value to Base64 format.|
+|htmlencode,htmldecode|Encode/decode macro value to/from HTML-encoded format.|
+|urlencode,urldecode|Encode/decode macro value to/from URL-encoded format.|
+|uppercase,lowercase|Transform text to uppercase, lowercase.|
+
+For more information, see [macro functions](/manual/config/macros/macro_functions).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ac17e3f3" xml:space="preserve">
+        <source>
+## Items</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8454a9c0" xml:space="preserve">
+        <source>
+#### Retry for SNMP bulk items
+
+A retry has been added for SNMP bulk items to avoid failure if one of the packets is lost.
+
+The timeout for SNMP items with `get` and `walk` is set for whole session. If the timeout is reached then a retry will occur one time, the timeout will be reset and the last request will be resent allowing to continue the session from last request if a single packet is lost or arrived too late.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8305f586" xml:space="preserve">
+        <source>
+#### Frame selection in browser items
+
+[Browser items](/manual/config/items/itemtypes/browser) now support a new [method](/manual/config/items/preprocessing/javascript/browser_item_javascript_objects) browser.switchFrame() for switching to a specific frame specified in the method parameters. </source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="80030bf4" xml:space="preserve">
+        <source>
+## Web scenarios</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b770d9af" xml:space="preserve">
+        <source>
+#### Web scenario variables enhanced
+
+Variables in [web scenarios](/manual/web_monitoring#configuring-a-web-scenario) have been enhanced by adding:
+
+-   support of macro functions, e.g., `{newVar}={{myVar}.btoa()}`
+-   JSONPath support, e.g., `{url}=jsonpath:$.host_url`
+-   XML Xpath support, e.g., `{status}=xmlxpath://host/response/status`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4f8c0270" xml:space="preserve">
+        <source>## Databases</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6f1e922b" xml:space="preserve">
+        <source>#### TimescaleDB 2.16 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.16.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="268f52f1" xml:space="preserve">
+        <source>#### MariaDB 11.5 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MariaDB is now 11.5.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e15d930e" xml:space="preserve">
+        <source>## Notifications</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="21abfe37" xml:space="preserve">
+        <source>#### Webhook integrations
+
+A new integration is available that allows to integrate Zabbix with the [MS Teams workflow feature](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams-workflow?at=refs%2Fheads%2Frelease%2F7.0) using the Zabbix [webhook](/manual/config/notifications/media/webhook) media type.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2041d39f" xml:space="preserve">
+        <source>## Templates</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="96a1b0a4" xml:space="preserve">
+        <source>
+For new templates and changes to existing templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.4).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1cb54cb4" xml:space="preserve">
+        <source>## Frontend</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b6536953" xml:space="preserve">
+        <source>#### TAB key in scripts
+
+Pressing the TAB key in the modal JavaScript editor now inserts a tab character (equivalent to 4 spaces) instead of shifting focus to another element.
+This applies to the *Script* parameter in [Browser items](/manual/config/items/itemtypes/browser#configuration), [Script items](/manual/config/items/itemtypes/script#configuration),
+[Webhooks](/manual/config/notifications/media/webhook#configuration), and the [JavaScript preprocessing step](/manual/config/items/preprocessing#javascript).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bdc1ac5d" xml:space="preserve">
+        <source>#### Quick access to host or template configuration
+
+In *Data collection &gt; Hosts* as well as *Data collection &gt; Templates* subsections (such as [*Items*](/manual/web_interface/frontend_sections/data_collection/hosts/items) or [*Discovery rules*](/manual/web_interface/frontend_sections/data_collection/hosts/discovery)), you can now click on the host or template name to open their configuration form.
+
+Additionally, the [item menu](/manual/web_interface/menu/item_menu) now includes the *Host* or *Template* option, allowing you to quickly access and configure the host or template that the item belongs to.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c416a08d" xml:space="preserve">
+        <source>#### Filter audit log by IP
+
+The IP option has been added to the [audit log](/manual/web_interface/frontend_sections/reports/audit_log) filter. You may now filter the audit log by the IP from which activity was initiated.
+
+Additionally, IPs in the list are now clickable. Clicking on the hyperlink will filter records by the respective IP.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="12bbc3b5" xml:space="preserve">
+        <source>#### Actions numbered where media type/script is used
+
+The actions where a media type/script is used are now preceded by a number indicating the total number of such actions. See [Media types](/manual/web_interface/frontend_sections/alerts/mediatypes)/[Scripts](/manual/web_interface/frontend_sections/alerts/scripts).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7372c960" xml:space="preserve">
+        <source>
+## Encryption</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="03b0681b" xml:space="preserve">
+        <source>
+#### TLS cipher options in Zabbix agent 2
+
+TLS cipher options have been added to [Zabbix agent 2](/manual/appendix/config/zabbix_agent2) and [Windows agent 2](/manual/appendix/config/zabbix_agent2_win) configuration.
+
+|Option|Zabbix agent 2|Windows agent 2|
+|----|---|---|
+|TLSCipherCert|yes|-|
+|TLSCipherCert13|yes|yes|
+|TLSCipherPSK|yes|-|
+|TLSCipherPSK13|yes|yes|
+|TLSCipherAll|yes|-|
+|TLSCipherAll13|yes|yes|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew704.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,247 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_vmware.md">
+    <body>
+      <trans-unit id="f12088b9" xml:space="preserve">
+        <source># 5 Monitor VMware with Zabbix</source>
+        <target># 5 Monitorar VMware com o Zabbix</target>
+      </trans-unit>
+      <trans-unit id="5d1315b7" xml:space="preserve">
+        <source>#### Introduction
+
+This page walks you through the steps required to start basic monitoring of VMware.</source>
+        <target>#### Introdução
+
+Esta página orienta você nas etapas necessárias para iniciar o monitoramento básico do VMware.</target>
+      </trans-unit>
+      <trans-unit id="c72a7574" xml:space="preserve">
+        <source>**Who this guide is for**
+
+This guide is designed for new Zabbix users and contains the minimum set of steps required to enable basic monitoring of VMware.
+If you are looking for deep customization options or require more advanced configuration, see the [Virtual machine monitoring](/manual/vm_monitoring) section or the [Configuration](/manual/config) section of Zabbix manual.</source>
+        <target>**Para quem é este guia**
+
+Este guia foi desenvolvido para novos usuários do Zabbix e contém o conjunto mínimo de etapas necessárias para habilitar o monitoramento básico do VMware.
+Se você procura opções de personalização avançadas ou precisa de uma configuração mais avançada, consulte a seção [Monitoramento de máquinas virtuais](/manual/vm_monitoring) ou a seção [Configuração](/manual/config) do manual do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="8f8b7ac1" xml:space="preserve">
+        <source>**Prerequisites**
+
+Before proceeding with this guide, you need to [download and install](https://www.zabbix.com/download) Zabbix server and Zabbix frontend according to the instructions for your OS.
+
+Depending on your environment, some steps in this guide may slightly differ.
+This guide is based on an environment running Ubuntu.
+
+It is assumed that VMware is already configured. This guide does not cover the configuration of VMware. </source>
+        <target>**Pré-requisitos**
+
+Antes de prosseguir com este guia, você precisa [baixar e instalar](https://www.zabbix.com/download) o Zabbix server e o Zabbix frontend de acordo com as instruções para o seu sistema operacional.
+
+Dependendo do seu ambiente, alguns passos deste guia podem ser ligeiramente diferentes.
+Este guia é baseado em um ambiente rodando Ubuntu.
+
+Pressupõe-se que o VMware já esteja configurado. Este guia não cobre a configuração do VMware.</target>
+      </trans-unit>
+      <trans-unit id="90ebdd62" xml:space="preserve">
+        <source>#### Configure Zabbix server
+
+To monitor VMware, the *vmware collector* Zabbix processes need to be enabled.
+For more information on how VMware monitoring is performed, see [Virtual machine monitoring](/manual/vm_monitoring#data-collection).
+
+1\. Open the Zabbix server configuration file.
+
+```bash
+vi /etc/zabbix/zabbix_server.conf
+```
+
+2\. Locate and set the [`StartVMwareCollectors`](/manual/appendix/config/zabbix_server#startvmwarecollectors) parameter in Zabbix server configuration file to `2` [or more](/manual/vm_monitoring#configuration) (the default value is `0`).
+
+```ini
+### Option: StartVMwareCollectors
+#       Number of pre-forked vmware collector instances.
+#
+# Mandatory: no
+# Range: 0-250
+# Default:
+# StartVMwareCollectors=0
+
+StartVMwareCollectors=2
+```
+
+3\. Restart Zabbix server.
+
+```bash
+systemctl restart zabbix-server
+```
+
+Once the *vmware collector* processes have been started, move on to the next step.</source>
+        <target>#### Configurar o Zabbix server
+
+Para monitorar o VMware, os processos *vmware collector* do Zabbix precisam ser habilitados.
+Para mais informações sobre como o monitoramento do VMware é realizado, consulte [Monitoramento de máquinas virtuais](/manual/vm_monitoring#data-collection).
+
+1\. Abra o arquivo de configuração do Zabbix server.
+
+```bash
+vi /etc/zabbix/zabbix_server.conf
+```
+
+2\. Localize e defina o parâmetro [`StartVMwareCollectors`](/manual/appendix/config/zabbix_server#startvmwarecollectors) no arquivo de configuração do Zabbix server para `2` [ou mais](/manual/vm_monitoring#configuration) (o valor padrão é `0`).
+
+```ini
+### Option: StartVMwareCollectors
+#       Number of pre-forked vmware collector instances.
+#
+# Mandatory: no
+# Range: 0-250
+# Default:
+# StartVMwareCollectors=0
+
+StartVMwareCollectors=2
+```
+
+3\. Reinicie o Zabbix server.
+
+```bash
+systemctl restart zabbix-server
+```
+
+Assim que os processos *vmware collector* forem iniciados, prossiga para a próxima etapa.</target>
+      </trans-unit>
+      <trans-unit id="578be2d0" xml:space="preserve">
+        <source>#### Configure Zabbix frontend
+
+1\. Log into Zabbix frontend.
+
+2\. [Create a host](/manual/config/hosts/host) in Zabbix web interface:
+
+- In the *Host name* field, enter a host name (for example, "VMware environment").
+- In the *Templates* field, type or select the "VMware FQDN" (or "VMware") template.
+For more information on these templates, see [Virtual machine monitoring](/manual/vm_monitoring#ready-to-use-templates).
+- In the *Host groups* field, type or select a host group (for example, a new host group "VMware").
+
+![](../../../assets/en/manual/guides/vmware_host.png){width="600"}
+
+- In the *Macros* tab, set the following host macros:
+    - {$VMWARE.URL} - VMware service (vCenter or ESXi hypervisor) SDK URL (https://servername/sdk)
+    - {$VMWARE.USERNAME} - VMware service user name
+    - {$VMWARE.PASSWORD} - VMware service {$VMWARE.USERNAME} user password
+
+![](../../../assets/en/manual/guides/vmware_macros.png){width="600"}
+
+3\. Click the *Add* button to create the host. This host will represent your VMware environment.</source>
+        <target>#### Configure o frontend do Zabbix
+
+1\. Faça login no frontend do Zabbix.
+
+2\. [Crie um host](/manual/config/hosts/host) na interface web do Zabbix:
+
+- No campo *Nome do host*, insira um nome de host (por exemplo, "Ambiente VMware").
+- No campo *Templates*, digite ou selecione o template "VMware FQDN" (ou "VMware").
+Para mais informações sobre esses templates, consulte [Monitoramento de máquina virtual](/manual/vm_monitoring#ready-to-use-templates).
+- No campo *Grupos de hosts*, digite ou selecione um grupo de hosts (por exemplo, um novo grupo de hosts "VMware").
+
+![](../../../assets/en/manual/guides/vmware_host.png){width="600"}
+
+- Na aba *Macros*, defina as seguintes macros de host:
+    - {$VMWARE.URL} - URL do SDK do serviço VMware (vCenter ou hipervisor ESXi) (https://nomedoservidor/sdk)
+    - {$VMWARE.USERNAME} - Nome de usuário do serviço VMware
+    - {$VMWARE.PASSWORD} - Senha do usuário {$VMWARE.USERNAME} do serviço VMware
+
+![](../../../assets/en/manual/guides/vmware_macros.png){width="600"}
+
+3\. Clique no botão *Adicionar* para criar o host. Este host representará seu ambiente VMware.</target>
+      </trans-unit>
+      <trans-unit id="9efdc0ab" xml:space="preserve">
+        <source>#### View collected metrics
+
+Congratulations! At this point, Zabbix is already monitoring your VMware environment.
+
+Depending on the configuration of your VMware environment, Zabbix may [discover](/manual/vm_monitoring#discovery) and then create hosts for the discovered entities.
+Note that the discovery and creation of hosts can also be [executed manually](/manual/config/items/check_now), if necessary.
+
+To view created hosts, navigate to the [*Data collection → Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts) menu section.
+
+![](../../../assets/en/manual/guides/vmware_discovered_hosts.png){width="600"}
+
+To view collected metrics, navigate to the [*Monitoring → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) menu section and click *Latest data* next to the created "VMware environment" host or one of the hosts that were created for the discovered entities.
+
+![](../../../assets/en/manual/guides/vmware_monitored_hosts.png){width="600"}
+
+This action will open a list of all the latest metrics collected from the selected host.
+
+![](../../../assets/en/manual/guides/vmware_latest_data.png){width="600"}
+
+Note that some items have no data and the *Not supported* state.
+This is because Zabbix cannot find valid [performance counters](/manual/vm_monitoring/vmware_keys#footnotes) on the specific datastore, as it is not enabled in the VMware environment being monitored.</source>
+        <target>#### Visualizar métricas coletadas
+
+Parabéns! Neste ponto, o Zabbix já está monitorando seu ambiente VMware.
+
+Dependendo da configuração do seu ambiente VMware, o Zabbix pode [descobrir](/manual/vm_monitoring#discovery) e então criar hosts para as entidades descobertas.
+Observe que a descoberta e a criação de hosts também podem ser [executadas manualmente](/manual/config/items/check_now), se necessário.
+
+Para visualizar os hosts criados, navegue até a seção de menu [*Coleta de dados → Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+![](../../../assets/en/manual/guides/vmware_discovered_hosts.png){width="600"}
+
+Para visualizar as métricas coletadas, navegue até a seção de menu [*Monitoramento → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) e clique em *Últimos dados* ao lado do host "VMware environment" criado ou de um dos hosts que foram criados para as entidades descobertas.
+
+![](../../../assets/en/manual/guides/vmware_monitored_hosts.png){width="600"}
+
+Esta ação abrirá uma lista de todas as métricas mais recentes coletadas do host selecionado.
+
+![](../../../assets/en/manual/guides/vmware_latest_data.png){width="600"}
+
+Observe que alguns items não possuem dados e estão no estado *Não suportado*.
+Isso ocorre porque o Zabbix não consegue encontrar [contadores de desempenho](/manual/vm_monitoring/vmware_keys#footnotes) válidos no datastore específico, pois ele não está habilitado no ambiente VMware monitorado.</target>
+      </trans-unit>
+      <trans-unit id="be8f9f3b" xml:space="preserve">
+        <source>#### Set up problem alerts
+
+Zabbix can notify you about a problem with your infrastructure using a variety of methods.
+This guide provides basic configuration steps for sending email alerts.
+
+1\. Navigate to [*User settings → Profile*](/manual/web_interface/user_profile), switch to the *Media* tab and [add your email](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Follow the guide for [Receiving a problem notification](/manual/quickstart/notification).
+
+Next time, when Zabbix detects a problem, you should receive an alert via email.</source>
+        <target>#### Configure alertas de problemas
+
+O Zabbix pode notificá-lo sobre um problema em sua infraestrutura usando vários métodos.
+Este guia fornece etapas básicas de configuração para o envio de alertas por e-mail.
+
+1\. Navegue até [*Configurações do usuário → Perfil*](/manual/web_interface/user_profile), alterne para a guia *Mídia* e [adicione seu e-mail](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Siga o guia para [Receber uma notificação de problema](/manual/quickstart/notification).
+
+Da próxima vez que o Zabbix detectar um problema, você deverá receber um alerta por e-mail.</target>
+      </trans-unit>
+      <trans-unit id="3dd552d0" xml:space="preserve">
+        <source>#### See also
+
+- [Creating an item](/manual/config/items/item) - how to start monitoring additional metrics.
+- [Problem escalations](/manual/config/notifications/action/escalations) - how to create multi-step alert scenarios
+  (e.g., first send message to the system administrator, then, if a problem is not resolved in 45 minutes, send message to the data center manager).
+- [Virtual machine monitoring](/manual/vm_monitoring#ready-to-use-templates) - additional information about VMware monitoring (data collection process, server configuration options, troubleshooting guidance, etc.).
+- [VMware monitoring item keys](/manual/vm_monitoring/vmware_keys) - a full list of VMware metrics that can be monitored using Zabbix.
+- Template [*VMware*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware) - additional information about the *VMware* template.
+- Template [*VMware FQDN*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn) - additional information about the *VMware FQDN* template.</source>
+        <target>#### Veja também
+
+- [Criando um item](/manual/config/items/item) - como começar a monitorar métricas adicionais.
+- [Escalonamentos de problemas](/manual/config/notifications/action/escalations) - como criar cenários de alerta em várias etapas
+  (por exemplo, primeiro enviar mensagem ao administrador do sistema, depois, se o problema não for resolvido em 45 minutos, enviar mensagem ao gerente do data center).
+- [Monitoramento de máquinas virtuais](/manual/vm_monitoring#ready-to-use-templates) - informações adicionais sobre o monitoramento do VMware (processo de coleta de dados, opções de configuração do server, orientações para solução de problemas, etc.).
+- [Chaves de item de monitoramento do VMware](/manual/vm_monitoring/vmware_keys) - uma lista completa de métricas do VMware que podem ser monitoradas usando o Zabbix.
+- Template [*VMware*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware) - informações adicionais sobre o template *VMware*.
+- Template [*VMware FQDN*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn) - informações adicionais sobre o template *VMware FQDN*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

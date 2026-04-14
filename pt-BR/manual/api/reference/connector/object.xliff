@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/connector/object.md">
+    <body>
+      <trans-unit id="d96a863c" xml:space="preserve">
+        <source># Connector object
+
+The following objects are directly related to the `connector` API.</source>
+        <target># Objeto Connector
+
+Os seguintes objetos estão diretamente relacionados à API `connector`.</target>
+      </trans-unit>
+      <trans-unit id="bb03100b" xml:space="preserve">
+        <source>### Connector
+
+The connector object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|connectorid|ID|ID of the connector.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the connector.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|url|string|Endpoint URL, that is, URL of the receiver.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|protocol|integer|Communication protocol.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Zabbix Streaming Protocol v1.0.|
+|data\_type|integer|Data type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Item values;&lt;br&gt;1 - Events.|
+|item\_value\_type|integer|A sum of item value types to be sent.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - Numeric (float);&lt;br&gt;2 - Character;&lt;br&gt;4 - Log;&lt;br&gt;8 - Numeric (unsigned);&lt;br&gt;16 - Text;&lt;br&gt;32 - Binary (supported since Zabbix 7.0.5).&lt;br&gt;&lt;br&gt;Default: 31 - All item types (except binary).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `data_type` is set to "Item values".|
+|max\_records|integer|Maximum number of events or items that can be sent within one message.&lt;br&gt;&lt;br&gt;Possible values: 0-2147483647 (max value of 32-bit signed integer).&lt;br&gt;&lt;br&gt;Default: 0 - Unlimited.|
+|max\_senders|integer|Number of sender processes to run for this connector.&lt;br&gt;&lt;br&gt;Possible values: 1-100.&lt;br&gt;&lt;br&gt;Default: 1.|
+|max\_attempts|integer|Number of attempts.&lt;br&gt;&lt;br&gt;Possible values: 1-5.&lt;br&gt;&lt;br&gt;Default: 1.|
+|attempt\_interval|string|The interval between retry attempts.&lt;br&gt;Accepts seconds.&lt;br&gt;&lt;br&gt;Possible values: 0s-10s.&lt;br&gt;&lt;br&gt;Default: 5s.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `max_attempts` is greater than 1.|
+|timeout|string|Timeout.&lt;br&gt;Time suffixes are supported (e.g., 30s, 1m).&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Possible values: 1s-60s.&lt;br&gt;&lt;br&gt;Default: 5s.|
+|http\_proxy|string|HTTP(S) proxy connection string given as &lt;br&gt;*\[protocol\]://\[username\[:password\]@\]proxy.example.com\[:port\]*.&lt;br&gt;&lt;br&gt;User macros are supported.|
+|authtype|integer|HTTP authentication method.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* None;&lt;br&gt;1 - Basic;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest;&lt;br&gt;5 - Bearer.|
+|username|string|User name.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `authtype` is set to "Basic", "NTLM", "Kerberos", or "Digest"|
+|password|string|Password.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `authtype` is set to "Basic", "NTLM", "Kerberos", or "Digest"|
+|token|string|Bearer token.&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `authtype` is set to "Bearer"|
+|verify\_peer|integer|Whether to validate that the host's certificate is authentic.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not validate;&lt;br&gt;1 - *(default)* Validate.|
+|verify\_host|integer|Whether to validate that the host name for the connection matches the one in the host's certificate.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not validate;&lt;br&gt;1 - *(default)* Validate.|
+|ssl\_cert\_file|string|Public SSL Key file path.&lt;br&gt;User macros are supported.|
+|ssl\_key\_file|string|Private SSL Key file path.&lt;br&gt;User macros are supported.|
+|ssl\_key\_password|string|Password for SSL Key file.&lt;br&gt;User macros are supported.|
+|description|text|Description of the connector.|
+|status|integer|Whether the connector is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|tags\_evaltype|integer|Tag [evaluation method](/manual/config/export/streaming#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;2 - Or.|</source>
+        <target>### Conector
+
+O objeto conector possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|connectorid|ID|ID do conector.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do conector.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|url|string|URL do endpoint, ou seja, URL do receptor.&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|protocol|integer|Protocolo de comunicação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Zabbix Streaming Protocol v1.0.|
+|data\_type|integer|Tipo de dado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Valores de item;&lt;br&gt;1 - Eventos.|
+|item\_value\_type|integer|Uma soma dos tipos de valores de item a serem enviados.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - Numérico (float);&lt;br&gt;2 - Caractere;&lt;br&gt;4 - Log;&lt;br&gt;8 - Numérico (sem sinal);&lt;br&gt;16 - Texto;&lt;br&gt;32 - Binário (suportado desde o Zabbix 7.0.5).&lt;br&gt;&lt;br&gt;Padrão: 31 - Todos os tipos de item (exceto binário).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `data_type` estiver definido como "Valores de item".|
+|max\_records|integer|Número máximo de eventos ou itens que podem ser enviados em uma mensagem.&lt;br&gt;&lt;br&gt;Valores possíveis: 0-2147483647 (valor máximo de um inteiro assinado de 32 bits).&lt;br&gt;&lt;br&gt;Padrão: 0 - Ilimitado.|
+|max\_senders|integer|Número de processos de envio a serem executados para este conector.&lt;br&gt;&lt;br&gt;Valores possíveis: 1-100.&lt;br&gt;&lt;br&gt;Padrão: 1.|
+|max\_attempts|integer|Número de tentativas.&lt;br&gt;&lt;br&gt;Valores possíveis: 1-5.&lt;br&gt;&lt;br&gt;Padrão: 1.|
+|attempt\_interval|string|O intervalo entre as tentativas de repetição.&lt;br&gt;Aceita segundos.&lt;br&gt;&lt;br&gt;Valores possíveis: 0s-10s.&lt;br&gt;&lt;br&gt;Padrão: 5s.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `max_attempts` for maior que 1.|
+|timeout|string|Timeout.&lt;br&gt;Sufixos de tempo são suportados (por exemplo, 30s, 1m).&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;Valores possíveis: 1s-60s.&lt;br&gt;&lt;br&gt;Padrão: 5s.|
+|http\_proxy|string|String de conexão do proxy HTTP(S) fornecida como &lt;br&gt;*\[protocol\]://\[username\[:password\]@\]proxy.example.com\[:port\]*.&lt;br&gt;&lt;br&gt;Macros de usuário são suportadas.|
+|authtype|integer|Método de autenticação HTTP.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Nenhum;&lt;br&gt;1 - Básico;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest;&lt;br&gt;5 - Bearer.|
+|username|string|Nome de usuário.&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `authtype` estiver definido como "Básico", "NTLM", "Kerberos" ou "Digest"|
+|password|string|Senha.&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `authtype` estiver definido como "Básico", "NTLM", "Kerberos" ou "Digest"|
+|token|string|Token Bearer.&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `authtype` estiver definido como "Bearer"|
+|verify\_peer|integer|Se deve validar que o certificado do host é autêntico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não validar;&lt;br&gt;1 - *(padrão)* Validar.|
+|verify\_host|integer|Se deve validar que o nome do host para a conexão corresponde ao do certificado do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não validar;&lt;br&gt;1 - *(padrão)* Validar.|
+|ssl\_cert\_file|string|Caminho do arquivo da chave pública SSL.&lt;br&gt;Macros de usuário são suportadas.|
+|ssl\_key\_file|string|Caminho do arquivo da chave privada SSL.&lt;br&gt;Macros de usuário são suportadas.|
+|ssl\_key\_password|string|Senha para o arquivo da chave SSL.&lt;br&gt;Macros de usuário são suportadas.|
+|description|text|Descrição do conector.|
+|status|integer|Se o conector está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|tags\_evaltype|integer|[Método de avaliação](/manual/config/export/streaming#configuration) das tags.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* And/Or;&lt;br&gt;2 - Or.|</target>
+      </trans-unit>
+      <trans-unit id="228356ed" xml:space="preserve">
+        <source>### Tag filter
+
+Tag filter allows to export only matching item values or events. If not set then everything will be exported.
+The tag filter object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|operator|integer|Condition [operator](/manual/config/export/streaming#configuration).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Equals;&lt;br&gt;1 - Does not equal;&lt;br&gt;2 - Contains;&lt;br&gt;3 - Does not contain;&lt;br&gt;12 - Exists;&lt;br&gt;13 - Does not exist.|
+|value|string|Tag value.|</source>
+        <target>### Filtro de tag
+
+O filtro de tag permite exportar apenas valores de item ou eventos correspondentes. Se não for definido, tudo será exportado.
+O objeto de filtro de tag possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|operator|integer|[Operador](/manual/config/export/streaming#configuration) da condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Igual;&lt;br&gt;1 - Diferente;&lt;br&gt;2 - Contém;&lt;br&gt;3 - Não contém;&lt;br&gt;12 - Existe;&lt;br&gt;13 - Não existe.|
+|value|string|Valor da tag.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

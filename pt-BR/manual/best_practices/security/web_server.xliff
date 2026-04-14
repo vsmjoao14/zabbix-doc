@@ -1,0 +1,447 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/best_practices/security/web_server.md">
+    <body>
+      <trans-unit id="40cfdec2" xml:space="preserve">
+        <source># 3 Web server</source>
+        <target># 3 Servidor web</target>
+      </trans-unit>
+      <trans-unit id="129e34f5" xml:space="preserve">
+        <source>#### Overview
+
+This section contains best practices for setting up the web server in a secure way.</source>
+        <target>#### Visão geral
+
+Esta seção contém as melhores práticas para configurar o servidor web de forma segura.</target>
+      </trans-unit>
+      <trans-unit id="bb3706f4" xml:space="preserve">
+        <source>#### Enforcing root URL redirect to Zabbix SSL
+
+On RHEL-based systems, add a virtual host to Apache configuration (`/etc/httpd/conf/httpd.conf`) and set a permanent redirect for document root to Zabbix SSL URL.
+Note that `example.com` should be replaced with the actual name of the server.
+
+```ini
+# Add lines:
+
+&lt;VirtualHost *:*&gt;
+    ServerName example.com
+    Redirect permanent / https://example.com
+&lt;/VirtualHost&gt;
+```
+
+Restart the Apache service to apply the changes:
+
+```bash
+systemctl restart httpd.service
+```</source>
+        <target>#### Forçando o redirecionamento da URL raiz para o Zabbix SSL
+
+Em sistemas baseados em RHEL, adicione um host virtual à configuração do Apache (`/etc/httpd/conf/httpd.conf`) e defina um redirecionamento permanente da raiz do documento para a URL SSL do Zabbix.
+Observe que `example.com` deve ser substituído pelo nome real do servidor.
+
+```ini
+# Adicione as linhas:
+
+&lt;VirtualHost *:*&gt;
+    ServerName example.com
+    Redirect permanent / https://example.com
+&lt;/VirtualHost&gt;
+```
+
+Reinicie o serviço Apache para aplicar as alterações:
+
+```bash
+systemctl restart httpd.service
+```</target>
+      </trans-unit>
+      <trans-unit id="c7ee0bb2" xml:space="preserve">
+        <source>#### Enabling HTTP Strict Transport Security (HSTS) on the web server
+
+To protect Zabbix frontend against protocol downgrade attacks, we recommend enabling the [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) policy on the web server.
+
+To enable the HSTS policy for your Zabbix frontend in Apache configuration, follow these steps:
+
+1\. Locate your virtual host's configuration file:
+
+-   `/etc/httpd/conf/httpd.conf` on RHEL-based systems
+-   `/etc/apache2/sites-available/000-default.conf` on Debian/Ubuntu
+
+2\. Add the following directive to your virtual host's configuration file:
+
+```ini
+&lt;VirtualHost *:*&gt;
+    Header set Strict-Transport-Security "max-age=31536000"
+&lt;/VirtualHost&gt;
+```
+
+3\. Restart the Apache service to apply the changes:
+
+```bash
+# On RHEL-based systems:
+systemctl restart httpd.service
+
+# On Debian/Ubuntu
+systemctl restart apache2.service
+```</source>
+        <target>#### Habilitando HTTP Strict Transport Security (HSTS) no servidor web
+
+Para proteger o frontend do Zabbix contra ataques de downgrade de protocolo, recomendamos habilitar a política [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) no servidor web.
+
+Para habilitar a política HSTS para o seu frontend do Zabbix na configuração do Apache, siga estas etapas:
+
+1\. Localize o arquivo de configuração do seu host virtual:
+
+-   `/etc/httpd/conf/httpd.conf` em sistemas baseados em RHEL
+-   `/etc/apache2/sites-available/000-default.conf` no Debian/Ubuntu
+
+2\. Adicione a seguinte diretiva ao arquivo de configuração do seu host virtual:
+
+```ini
+&lt;VirtualHost *:*&gt;
+    Header set Strict-Transport-Security "max-age=31536000"
+&lt;/VirtualHost&gt;
+```
+
+3\. Reinicie o serviço Apache para aplicar as alterações:
+
+```bash
+# Em sistemas baseados em RHEL:
+systemctl restart httpd.service
+
+# No Debian/Ubuntu
+systemctl restart apache2.service
+```</target>
+      </trans-unit>
+      <trans-unit id="8057bf9f" xml:space="preserve">
+        <source>#### Enforcing Secure and SameSite session cookies in Zabbix
+
+When configuring Zabbix, it is essential to enforce secure and SameSite attributes for session cookies to enhance security and prevent cross-site request forgery (CSRF) attacks. However, enforcing ``SameSite=Strict`` may cause issues in certain scenarios, such as:
+
+-   Dashboard URL widgets displaying "user not logged in" when embedding same-domain iframes.
+-   Users accessing the dashboard via HTTP instead of HTTPS may face login issues.
+-   Inability to share URLs to specific Zabbix menu sections or hosts.
+
+To mitigate these issues, users should have a way to adjust the SameSite policy.
+
+1\. Secure cookies
+
+Setting the ``secure`` flag ensures that cookies are only transmitted over HTTPS, preventing exposure over unencrypted connections.
+
+To enable secure cookies in Zabbix, add or modify the following setting in the web server configuration:
+
+For Apache:
+
+    Header always edit Set-Cookie ^(.*)$ $1;Secure
+
+For Nginx:
+
+    proxy_cookie_path / "/; Secure";
+
+Ensure that your Zabbix frontend is accessed via HTTPS; otherwise, cookies with the ``Secure`` flag will not be sent.
+
+2\. Configuring the SameSite attribute
+
+Web server settings can also enforce the SameSite attribute:
+
+For Apache:
+
+    &lt;IfModule mod_headers.c&gt;
+        Header onsuccess edit Set-Cookie (.*) "$1; SameSite=Strict"
+    &lt;/IfModule&gt;
+
+For Nginx (version 1.19.3+):
+
+    proxy_cookie_flags ~ samesite=Strict; # Replace ~ with 'zbx_session' for specificity</source>
+        <target>#### Aplicando cookies de sessão Secure e SameSite no Zabbix
+
+Ao configurar o Zabbix, é essencial aplicar os atributos Secure e SameSite para cookies de sessão, a fim de aumentar a segurança e evitar ataques de falsificação de solicitação entre sites (CSRF). No entanto, aplicar ``SameSite=Strict`` pode causar problemas em determinados cenários, como:
+
+-   Widgets de URL no dashboard exibindo "usuário não autenticado" ao incorporar iframes do mesmo domínio.
+-   Usuários acessando o dashboard via HTTP em vez de HTTPS podem enfrentar problemas de login.
+-   Impossibilidade de compartilhar URLs para seções específicas do menu do Zabbix ou hosts.
+
+Para mitigar esses problemas, os usuários devem ter uma forma de ajustar a política SameSite.
+
+1\. Cookies seguros
+
+Definir o parâmetro ``secure`` garante que os cookies sejam transmitidos apenas por HTTPS, evitando a exposição em conexões não criptografadas.
+
+Para habilitar cookies seguros no Zabbix, adicione ou modifique a seguinte configuração no servidor web:
+
+Para Apache:
+
+    Header always edit Set-Cookie ^(.*)$ $1;Secure
+
+Para Nginx:
+
+    proxy_cookie_path / "/; Secure";
+
+Certifique-se de que o frontend do Zabbix seja acessado via HTTPS; caso contrário, cookies com o parâmetro ``Secure`` não serão enviados.
+
+2\. Configurando o atributo SameSite
+
+As configurações do servidor web também podem aplicar o atributo SameSite:
+
+Para Apache:
+
+    &lt;IfModule mod_headers.c&gt;
+        Header onsuccess edit Set-Cookie (.*) "$1; SameSite=Strict"
+    &lt;/IfModule&gt;
+
+Para Nginx (versão 1.19.3+):
+
+    proxy_cookie_flags ~ samesite=Strict; # Substitua ~ por 'zbx_session' para especificidade</target>
+      </trans-unit>
+      <trans-unit id="55d3532e" xml:space="preserve">
+        <source>#### Enabling Content Security Policy (CSP) on the web server
+
+To protect Zabbix frontend against Cross Site Scripting (XSS), data injection, and similar attacks, we recommend enabling Content Security Policy on the web server.
+To do so, configure the web server to return the [HTTP header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy).
+
+::: noteimportant
+The following CSP header configuration is only for the default Zabbix frontend installation and for cases when all content originates from the site's domain (excluding subdomains).
+A different CSP header configuration may be required if you are, for example, configuring the [*URL*](/manual/web_interface/frontend_sections/dashboards/widgets/url) widget to display content from the site's subdomains or external domains, switching from *OpenStreetMap* to another map engine, or adding external CSS or widgets.
+If you're using the Duo Universal Prompt [multi-factor authentication](/manual/web_interface/frontend_sections/users/authentication/mfa) method, make sure to add "duo.com" to the CSP directive in your virtual host's configuration file.
+:::
+
+To enable CSP for your Zabbix frontend in Apache configuration, follow these steps:
+
+1\. Locate your virtual host's configuration file:
+
+-   `/etc/httpd/conf/httpd.conf` on RHEL-based systems
+-   `/etc/apache2/sites-available/000-default.conf` on Debian/Ubuntu
+
+2\. Add the following directive to your virtual host's configuration file:
+
+```ini
+&lt;VirtualHost *:*&gt;
+    Header set Content-Security-Policy: "default-src 'self' *.openstreetmap.org; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'; img-src 'self' data: *.openstreetmap.org; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';"
+&lt;/VirtualHost&gt;
+```
+
+3\. Restart the Apache service to apply the changes:
+
+```bash
+# On RHEL-based systems:
+systemctl restart httpd.service
+
+# On Debian/Ubuntu
+systemctl restart apache2.service
+```</source>
+        <target>#### Habilitando a Content Security Policy (CSP) no servidor web
+
+Para proteger o frontend do Zabbix contra ataques de Cross Site Scripting (XSS), injeção de dados e ataques semelhantes, recomendamos habilitar a Content Security Policy no servidor web.
+Para isso, configure o servidor web para retornar o [cabeçalho HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy).
+
+::: noteimportant
+A configuração do cabeçalho CSP a seguir é apenas para a instalação padrão do frontend do Zabbix e para casos em que todo o conteúdo se origina do domínio do site (excluindo subdomínios).
+Uma configuração diferente do cabeçalho CSP pode ser necessária se você estiver, por exemplo, configurando o widget [*URL*](/manual/web_interface/frontend_sections/dashboards/widgets/url) para exibir conteúdo dos subdomínios do site ou de domínios externos, trocando o *OpenStreetMap* por outro mecanismo de mapa ou adicionando CSS ou widgets externos.
+Se você estiver usando o método de autenticação multifator Duo Universal Prompt [multi-factor authentication](/manual/web_interface/frontend_sections/users/authentication/mfa), certifique-se de adicionar "duo.com" à diretiva CSP no arquivo de configuração do seu virtual host.
+:::
+
+Para habilitar o CSP para o seu frontend do Zabbix na configuração do Apache, siga estas etapas:
+
+1\. Localize o arquivo de configuração do seu virtual host:
+
+-   `/etc/httpd/conf/httpd.conf` em sistemas baseados em RHEL
+-   `/etc/apache2/sites-available/000-default.conf` no Debian/Ubuntu
+
+2\. Adicione a seguinte diretiva ao arquivo de configuração do seu virtual host:
+
+```ini
+&lt;VirtualHost *:*&gt;
+    Header set Content-Security-Policy: "default-src 'self' *.openstreetmap.org; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self'; img-src 'self' data: *.openstreetmap.org; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';"
+&lt;/VirtualHost&gt;
+```
+
+3\. Reinicie o serviço Apache para aplicar as alterações:
+
+```bash
+# Em sistemas baseados em RHEL:
+systemctl restart httpd.service
+
+# No Debian/Ubuntu
+systemctl restart apache2.service
+```</target>
+      </trans-unit>
+      <trans-unit id="cd09dcd1" xml:space="preserve">
+        <source>#### Disabling web server information exposure
+
+To improve security, disabling all web server signatures is recommended.
+
+By default, the web server is exposing the software signature:
+
+![](../../../../assets/en/manual/installation/requirements/software_signature.png)
+
+The signature can be disabled by adding the following parameters to the Apache configuration file:
+
+```ini
+ServerSignature Off
+ServerTokens Prod
+```
+
+PHP signature (X-Powered-By HTTP header) can be disabled by changing the `php.ini` configuration file (by default, the signature is disabled):
+
+```ini
+expose_php = Off
+```
+
+Web server restart is required for configuration file changes to be applied.
+
+For additional security, you can use the *mod_security* tool with Apache (package *libapache2-mod-security2*).
+This tool allows removing the server signature instead of removing only the version from the server signature.
+The server signature can be changed to any value by setting "SecServerSignature" to any desired value after installing *mod_security*.
+
+Please refer to the documentation of your web server to find help on how to remove/change software signatures.</source>
+        <target>#### Desabilitando a exposição de informações do servidor web
+
+Para melhorar a segurança, é recomendável desabilitar todas as assinaturas do servidor web.
+
+Por padrão, o servidor web está expondo a assinatura do software:
+
+![](../../../../assets/en/manual/installation/requirements/software_signature.png)
+
+A assinatura pode ser desabilitada adicionando os seguintes parâmetros ao arquivo de configuração do Apache:
+
+```ini
+ServerSignature Off
+ServerTokens Prod
+```
+
+A assinatura do PHP (cabeçalho HTTP X-Powered-By) pode ser desabilitada alterando o arquivo de configuração `php.ini` (por padrão, a assinatura está desabilitada):
+
+```ini
+expose_php = Off
+```
+
+É necessário reiniciar o servidor web para que as alterações no arquivo de configuração sejam aplicadas.
+
+Para segurança adicional, você pode usar a ferramenta *mod_security* com o Apache (pacote *libapache2-mod-security2*).
+Esta ferramenta permite remover a assinatura do servidor em vez de remover apenas a versão da assinatura do servidor.
+A assinatura do servidor pode ser alterada para qualquer valor definindo "SecServerSignature" para qualquer valor desejado após instalar o *mod_security*.
+
+Consulte a documentação do seu servidor web para obter ajuda sobre como remover/alterar assinaturas de software.</target>
+      </trans-unit>
+      <trans-unit id="720052da" xml:space="preserve">
+        <source>#### Disabling web server default error pages
+
+To avoid information exposure, disabling the default error pages is recommended.
+
+By default, a web server uses built-in error pages:
+
+![](../../../../assets/en/manual/installation/requirements/error_page_text.png)
+
+These default error pages should be replaced/removed.
+For example, the "ErrorDocument" directive can be used to define a custom error page/text for the Apache web server.
+
+Please refer to the documentation of your web server to find help on how to replace/remove default error pages.</source>
+        <target>#### Desabilitando as páginas de erro padrão do servidor web
+
+Para evitar a exposição de informações, recomenda-se desabilitar as páginas de erro padrão.
+
+Por padrão, um servidor web usa páginas de erro internas:
+
+![](../../../../assets/en/manual/installation/requirements/error_page_text.png)
+
+Essas páginas de erro padrão devem ser substituídas/removidas.
+Por exemplo, a diretiva "ErrorDocument" pode ser usada para definir uma página/texto de erro personalizado para o servidor web Apache.
+
+Consulte a documentação do seu servidor web para obter ajuda sobre como substituir/remover as páginas de erro padrão.</target>
+      </trans-unit>
+      <trans-unit id="ba1547c0" xml:space="preserve">
+        <source>#### Removing web server test page
+
+To avoid information exposure, removing the web server test page is recommended.
+
+By default, the Apache web server webroot contains the `index.html` test page:
+
+![](../../../../assets/en/manual/installation/requirements/test_page.png)
+
+Please refer to the documentation of your web server to find help on how to remove default test pages.</source>
+        <target>#### Removendo a página de teste do servidor web
+
+Para evitar a exposição de informações, é recomendada a remoção da página de teste do servidor web.
+
+Por padrão, o diretório webroot do servidor web Apache contém a página de teste `index.html`:
+
+![](../../../../assets/en/manual/installation/requirements/test_page.png)
+
+Consulte a documentação do seu servidor web para obter ajuda sobre como remover as páginas de teste padrão.</target>
+      </trans-unit>
+      <trans-unit id="7e4e4a45" xml:space="preserve">
+        <source>#### Set X-Frame-Options HTTP response header
+
+By default, Zabbix is configured with the *Use X-Frame-Options HTTP header* parameter set to `SAMEORIGIN`.
+This means that content can only be loaded in a frame that has the same origin as the page itself.
+
+Zabbix frontend elements that pull content from external URLs (namely, the URL [dashboard widget](/manual/web_interface/frontend_sections/dashboards/widgets/url)) display retrieved content in a sandbox with all sandboxing restrictions enabled.
+
+These settings enhance the security of the Zabbix frontend and provide protection against XSS and clickjacking attacks.
+*Super admin* users can [modify](/manual/web_interface/frontend_sections/administration/general#security) the *Use iframe sandboxing* and *Use X-Frame-Options HTTP header* parameters as needed.
+Please carefully weigh the risks and benefits before changing default settings.
+Turning iframe sandboxing or X-Frame-Options HTTP header off completely is not recommended.</source>
+        <target>#### Definir o cabeçalho de resposta HTTP X-Frame-Options
+
+Por padrão, o Zabbix é configurado com o parâmetro *Usar o cabeçalho HTTP X-Frame-Options* definido como `SAMEORIGIN`.
+Isso significa que o conteúdo só pode ser carregado em um frame que tenha a mesma origem da própria página.
+
+Os elementos do frontend do Zabbix que puxam conteúdo de URLs externas (nomeadamente, o [widget de dashboard de URL](/manual/web_interface/frontend_sections/dashboards/widgets/url)) exibem o conteúdo recuperado em uma sandbox com todas as restrições de sandboxing ativadas.
+
+Essas configurações aumentam a segurança do frontend do Zabbix e fornecem proteção contra ataques de XSS e clickjacking.
+Usuários *Super admin* podem [modificar](/manual/web_interface/frontend_sections/administration/general#security) os parâmetros *Usar sandboxing de iframe* e *Usar o cabeçalho HTTP X-Frame-Options* conforme necessário.
+Por favor, avalie cuidadosamente os riscos e benefícios antes de alterar as configurações padrão.
+Não é recomendado desativar completamente o sandboxing de iframe ou o cabeçalho HTTP X-Frame-Options.</target>
+      </trans-unit>
+      <trans-unit id="3f76ae70" xml:space="preserve">
+        <source>#### Hiding the file with list of common passwords
+
+To increase the complexity of password brute force attacks, limiting access to the `ui/data/top_passwords.txt` file is recommended.
+This file contains a list of the most common and context-specific passwords and prevents users from setting such passwords (if the *Avoid easy-to-guess passwords* parameter is enabled in the [password policy](/manual/web_interface/frontend_sections/users/authentication#internal_authentication)).
+
+To limit access to the `top_passwords.txt` file, modify your web server configuration.
+
+On Apache, file access can be limited using the `.htaccess` file:
+
+```ini
+&lt;Files "top_passwords.txt"&gt;
+    Order Allow,Deny
+    Deny from all
+&lt;/Files&gt;
+```
+
+On NGINX, file access can be limited using the `location` directive:
+
+```ini
+location = /data/top_passwords.txt {
+    deny all;
+    return 404;
+}
+```</source>
+        <target>#### Ocultando o arquivo com a lista de senhas comuns
+
+Para aumentar a complexidade dos ataques de força bruta de senha, recomenda-se limitar o acesso ao arquivo `ui/data/top_passwords.txt`.
+Este arquivo contém uma lista das senhas mais comuns e específicas de contexto e impede que os usuários definam tais senhas (se o parâmetro *Evitar senhas fáceis de adivinhar* estiver ativado na [política de senha](/manual/web_interface/frontend_sections/users/authentication#internal_authentication)).
+
+Para limitar o acesso ao arquivo `top_passwords.txt`, modifique a configuração do seu servidor web.
+
+No Apache, o acesso ao arquivo pode ser limitado usando o arquivo `.htaccess`:
+
+```ini
+&lt;Files "top_passwords.txt"&gt;
+    Order Allow,Deny
+    Deny from all
+&lt;/Files&gt;
+```
+
+No NGINX, o acesso ao arquivo pode ser limitado usando a diretiva `location`:
+
+```ini
+location = /data/top_passwords.txt {
+    deny all;
+    return 404;
+}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

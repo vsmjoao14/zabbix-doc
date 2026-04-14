@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/graph_classic.md">
+    <body>
+      <trans-unit id="84b81c15" xml:space="preserve">
+        <source># 10 Graph (classic)</source>
+        <target># 10 Gráfico (clássico)</target>
+      </trans-unit>
+      <trans-unit id="57f0025a" xml:space="preserve">
+        <source>#### Overview
+
+In the classic graph widget, you can display a single custom graph or
+simple graph.</source>
+        <target>#### Visão geral
+
+No widget de gráfico clássico, você pode exibir um único gráfico personalizado ou gráfico simples.</target>
+      </trans-unit>
+      <trans-unit id="70ee38b8" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Graph (classic)* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/graph_classic.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Source*|Select the graph type:&lt;br&gt;**Graph** - [custom graph](/manual/config/visualization/graphs/custom);&lt;br&gt;**Simple graph** - [simple graph](/manual/config/visualization/graphs/simple).|
+|*Graph*|Select the custom graph to display.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for graphs.&lt;br&gt;This parameter is available if *Source* is set to "Graph".|
+|*Item*|Select the item to display in a simple graph.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for items.&lt;br&gt;This parameter is available if *Source* is set to "Simple graph".|
+|*Time period*|Set a time period for which to display data in the graph. Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*Show legend*|Unmark this checkbox to hide the legend on the graph (marked by default).|
+|*Override host*|Select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+
+The legend of the graph consists of three sections:
+
+-   Items and their aggregated values
+-   Percentiles (if configured)
+-   Triggers (if any are associated with the displayed items)
+
+If the height of the graph within the widget is insufficient, the legend may not be displayed or may be displayed only partially. 
+Triggers and percentiles are hidden first, followed by the item legend.
+To display the full legend, increase the widget's vertical size.
+
+::: noteclassic
+No more than 3 trigger lines can be displayed. 
+If there are more triggers then the triggers with lower severity are prioritized for
+display.
+:::
+
+Information displayed by the classic graph widget can be downloaded as *.png* image using the [widget
+menu](/manual/web_interface/frontend_sections/dashboards#widget_menu):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/graph_download.png)
+
+A screenshot of the widget will be saved to the *Downloads* folder.</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Gráfico (clássico)* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/graph_classic.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Fonte*|Selecione o tipo de gráfico:&lt;br&gt;**Gráfico** - [gráfico personalizado](/manual/config/visualization/graphs/custom);&lt;br&gt;**Gráfico simples** - [gráfico simples](/manual/config/visualization/graphs/simple).|
+|*Gráfico*|Selecione o gráfico personalizado a ser exibido.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para gráficos.&lt;br&gt;Este parâmetro está disponível se *Fonte* estiver definido como "Gráfico".|
+|*Item*|Selecione o item a ser exibido em um gráfico simples.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para itens.&lt;br&gt;Este parâmetro está disponível se *Fonte* estiver definido como "Gráfico simples".|
+|*Período de tempo*|Defina um período de tempo para exibir os dados no gráfico. Selecione a [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para o período de tempo:&lt;br&gt;**Dashboard** - define o seletor *Período de tempo* como fonte de dados;&lt;br&gt;**Widget** - define um widget compatível especificado no parâmetro *Widget* como fonte de dados;&lt;br&gt;**Personalizado** - define o período de tempo especificado nos parâmetros *De* e *Até* como fonte de dados; se definido, um ícone de relógio será exibido no canto superior direito do widget, indicando o tempo definido ao passar o mouse.|
+|*Widget*|Digite ou selecione um widget compatível como fonte de dados para o período de tempo.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Widget".|
+|*De*|Digite ou selecione o início do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Até*|Digite ou selecione o final do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Mostrar legenda*|Desmarque esta caixa para ocultar a legenda no gráfico (marcada por padrão).|
+|*Substituir host*|Selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+
+A legenda do gráfico consiste em três seções:
+
+-   Itens e seus valores agregados
+-   Percentis (se configurados)
+-   Triggers (se houver algum associado aos itens exibidos)
+
+Se a altura do gráfico dentro do widget for insuficiente, a legenda pode não ser exibida ou pode ser exibida apenas parcialmente. 
+Triggers e percentis são ocultados primeiro, seguidos pela legenda do item.
+Para exibir a legenda completa, aumente o tamanho vertical do widget.
+
+::: noteclassic
+Não mais que 3 linhas de trigger podem ser exibidas. 
+Se houver mais triggers, as triggers com menor severidade terão prioridade para
+exibição.
+:::
+
+As informações exibidas pelo widget de gráfico clássico podem ser baixadas como imagem *.png* usando o [menu do widget](/manual/web_interface/frontend_sections/dashboards#widget_menu):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/graph_download.png)
+
+Uma captura de tela do widget será salva na pasta *Downloads*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

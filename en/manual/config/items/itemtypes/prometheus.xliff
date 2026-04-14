@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/itemtypes/prometheus.md">
+    <body>
+      <trans-unit id="d1352224" xml:space="preserve">
+        <source># 17 Prometheus checks</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="06c90457" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix can query metrics exposed in the Prometheus line format.
+
+Two steps are required to start gathering Prometheus data:
+
+-   an [HTTP master item](/manual/config/items/itemtypes/http) pointing
+    to the appropriate data endpoint, e.g.
+    `https://&lt;prometheus host&gt;/metrics`
+-   dependent items using a Prometheus preprocessing option to query
+    required data from the metrics gathered by the master item
+
+There are two Prometheus data preprocessing options:
+
+-   *Prometheus pattern* - used in normal items to query Prometheus data
+-   *Prometheus to JSON* - used in normal items and for low-level
+    discovery. In this case queried Prometheus data are returned in a
+    JSON format.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4473dc29" xml:space="preserve">
+        <source>
+##### Bulk processing
+
+Bulk processing is supported for dependent items. To enable caching and indexing, 
+the *Prometheus pattern* preprocessing must be the **first** preprocessing step. 
+When *Prometheus pattern* is first preprocessing step then the parsed Prometheus 
+data is cached and indexed by the first `&lt;label&gt;==&lt;value&gt;` condition in the 
+*Prometheus pattern* preprocessing step. This cache is reused when processing 
+other dependent items in this batch. For optimal performance, the first label 
+should be the one with most different values.
+
+If there is other preprocessing to be done before the first step, it should be 
+moved either to the master item or to a new dependent item which would be used as 
+the master item for the dependent items.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="73ac7ad6" xml:space="preserve">
+        <source>
+#### Configuration
+
+Providing you have the HTTP master item configured, you need to create a
+[dependent item](/manual/config/items/itemtypes/dependent_items) that
+uses a Prometheus preprocessing step:
+
+-   Enter general dependent item parameters in the configuration form
+-   Go to the Preprocessing tab
+-   Select a Prometheus preprocessing option (*Prometheus pattern* or
+    *Prometheus to JSON*)
+
+![](../../../../../assets/en/manual/config/items/itemtypes/prometheus_item.png)
+
+The following parameters are specific to the *Prometheus pattern* preprocessing option:
+
+|Parameter|Description|Examples|
+|--|------|------|
+|*Pattern*|To define the required data pattern you may use a query language that is similar to Prometheus query language (see [comparison table](#query-language-comparison)), e.g.:&lt;br&gt;&lt;metric name&gt; - select by metric name&lt;br&gt;{\_\_name\_\_="&lt;metric name&gt;"} - select by metric name&lt;br&gt;{\_\_name\_\_=\~"&lt;regex&gt;"} - select by metric name matching a regular expression&lt;br&gt;{&lt;label name&gt;="&lt;label value&gt;",...} - select by label name&lt;br&gt;{&lt;label name&gt;=\~"&lt;regex&gt;",...} - select by label name matching a regular expression&lt;br&gt;{\_\_name\_\_=\~".\*"}==&lt;value&gt; - select by metric value&lt;br&gt;Or a combination of the above:&lt;br&gt;&lt;metric name&gt;{&lt;label1 name&gt;="&lt;label1 value&gt;",&lt;label2 name&gt;=\~"&lt;regex&gt;",...}==&lt;value&gt;&lt;br&gt;&lt;br&gt;Label value can be any sequence of UTF-8 characters, but the backslash, double-quote and line feed characters have to be escaped as `\\`, `\"` and `\n` respectively; other characters shall not be escaped.|*wmi\_os\_physical\_memory\_free\_bytes*&lt;br&gt;*cpu\_usage\_system{cpu="cpu-total"}*&lt;br&gt;*cpu\_usage\_system{cpu=\~".\*"}*&lt;br&gt;*cpu\_usage\_system{cpu="cpu-total",host=\~".\*"}*&lt;br&gt;*wmi\_service\_state{name="dhcp"}==1*&lt;br&gt;*wmi\_os\_timezone{timezone=\~".\*"}==1*|
+|*Result processing*|Specify whether to return the value, the label or apply the appropriate function (if the pattern matches several lines and the result needs to be aggregated):&lt;br&gt;**value** - return metric value (error if multiple lines matched)&lt;br&gt;**label** - return value of the label specified in the *Label* field (error if multiple metrics are matched)&lt;br&gt;**sum** - return the sum of values&lt;br&gt;**min** - return the minimum value&lt;br&gt;**max** - return the maximum value&lt;br&gt;**avg** - return the average value&lt;br&gt;**count** - return the count of values&lt;br&gt;This field is only available for the *Prometheus pattern* option. |See also examples of using parameters below.|
+|*Output*|Define label name (optional). In this case the value corresponding to the label name is returned.&lt;br&gt;This field is only available for the *Prometheus pattern* option, if 'Label' is selected in the *Result processing* field.| |
+
+**Examples of using parameters**
+
+1. The most common use case is to return the **value**. To return 
+the value of `/var/db` from:
+
+&gt; `node_disk_usage_bytes{path="/var/cache"} 2.1766144e+09`&lt;br&gt;
+&gt; `node_disk_usage_bytes{path="/var/db"} 20480`&lt;br&gt;
+&gt; `node_disk_usage_bytes{path="/var/dpkg"} 8192`&lt;br&gt;
+&gt; `node_disk_usage_bytes{path="/var/empty"} 4096`
+
+use the following parameters:
+
+* *Pattern* - `node_disk_usage_bytes{path="/var/db"}`
+* *Result processing* - select 'value'
+
+2. You may also be interested in the **average** value of all 
+`node_disk_usage_bytes` parameters:
+
+* *Pattern* - `node_disk_usage_bytes`
+* *Result processing* - select 'avg'
+
+3. While Prometheus supports only numerical data, it is popular to use a 
+workaround that allows to return the relevant textual description as well. 
+This can be accomplished with a filter and specifying the label. So, to 
+return the value of the 'color' label from
+
+&gt; `elasticsearch_cluster_health_status{cluster="elasticsearch",color="green"} 1`&lt;br&gt;
+&gt; `elasticsearch_cluster_health_status{cluster="elasticsearch",color="red"} 0`&lt;br&gt;
+&gt; `elasticsearch_cluster_health_status{cluster="elasticsearch",color="yellow"} 0`
+
+use the following parameters:
+
+* *Pattern* - `elasticsearch_cluster_health_status {cluster="elasticsearch"} == 1`
+* *Result processing* - select 'label'
+* *Label* - specify 'color'
+
+The filter (based on the numeric value '1') will match the appropriate row, while the label will 
+return the health status description (currently 'green'; but potentially also 'red' or 'yellow').</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8902eb84" xml:space="preserve">
+        <source>#### Prometheus to JSON
+
+Data from Prometheus can be used for low-level discovery. In this case
+data in JSON format are needed and the *Prometheus to JSON*
+preprocessing option will return exactly that.
+
+For more details, see [Discovery using Prometheus
+data](/manual/discovery/low_level_discovery/examples/prometheus).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2fbe720b" xml:space="preserve">
+        <source>#### Query language comparison
+
+The following table lists differences and similarities between PromQL
+and Zabbix Prometheus preprocessing query language.
+
+|[PromQL instant vector selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#instant-vector-selectors)|&lt;|Zabbix Prometheus preprocessing|
+|----|----|----|
+|**Differences**|&lt;|&lt;|
+|Query target|Prometheus server|Plain text in Prometheus exposition format|
+|Returns|Instant vector|Metric or label value (Prometheus pattern)&lt;br&gt;Array of metrics for single value in JSON (Prometheus to JSON)|
+|Label matching operators|**=**, **!=**, **=\~**, **!\~**|**=**, **!=**, **=\~**, **!\~**|
+|Regular expression used in label or metric name matching|RE2|PCRE|
+|Comparison operators|See [list](https://prometheus.io/docs/prometheus/latest/querying/operators/#comparison-binary-operators)|Only **==** (equal) is supported for value filtering|
+|**Similarities**|&lt;|&lt;|
+|Selecting by metric name that equals string|&lt;metric name&gt; or {\_\_name\_\_="&lt;metric name&gt;"}|&lt;metric name&gt; or {\_\_name\_\_="&lt;metric name&gt;"}|
+|Selecting by metric name that matches regular expression|{\_\_name\_\_=\~"&lt;regex&gt;"}|{\_\_name\_\_=\~"&lt;regex&gt;"}|
+|Selecting by &lt;label name&gt; value that equals string|{&lt;label name&gt;="&lt;label value&gt;",...}|{&lt;label name&gt;="&lt;label value&gt;",...}|
+|Selecting by &lt;label name&gt; value that matches regular expression|{&lt;label name&gt;=\~"&lt;regex&gt;",...}|{&lt;label name&gt;=\~"&lt;regex&gt;",...}|
+|Selecting by value that equals string|{\_\_name\_\_=\~".\*"} == &lt;value&gt;|{\_\_name\_\_=\~".\*"} == &lt;value&gt;|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/prometheus.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

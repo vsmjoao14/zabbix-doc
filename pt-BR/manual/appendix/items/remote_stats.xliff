@@ -1,0 +1,424 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/items/remote_stats.md">
+    <body>
+      <trans-unit id="3aa2cead" xml:space="preserve">
+        <source># 12 Remote monitoring of Zabbix stats</source>
+        <target># 12 Monitoramento remoto das estatísticas do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="22debe41" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to make some internal metrics of Zabbix server and proxy
+accessible remotely by another Zabbix instance or a third-party tool.
+This can be useful so that supporters/service providers can monitor
+their client Zabbix servers/proxies remotely or, in organizations where
+Zabbix is not the main monitoring tool, that Zabbix internal metrics can
+be monitored by a third-party system in an umbrella-monitoring setup.
+
+Zabbix internal stats are exposed to a configurable set of addresses
+listed in the new 'StatsAllowedIP'
+[server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy)
+parameter. Requests will be accepted only from these addresses.</source>
+        <target>#### Visão geral
+
+É possível tornar algumas métricas internas do Zabbix server e proxy acessíveis remotamente por outra instância do Zabbix ou por uma ferramenta de terceiros. Isso pode ser útil para que equipes de suporte/provedores de serviço possam monitorar remotamente os servidores/proxies Zabbix de seus clientes ou, em organizações onde o Zabbix não é a principal ferramenta de monitoramento, para que as métricas internas do Zabbix possam ser monitoradas por um sistema de terceiros em uma configuração de monitoramento centralizado.
+
+As estatísticas internas do Zabbix são expostas para um conjunto configurável de endereços listados no novo parâmetro 'StatsAllowedIP' do [server](/manual/appendix/config/zabbix_server)/[proxy](/manual/appendix/config/zabbix_proxy). As solicitações serão aceitas apenas desses endereços.</target>
+      </trans-unit>
+      <trans-unit id="a506f2e2" xml:space="preserve">
+        <source>#### Items
+
+To configure querying of internal stats on another Zabbix instance, you
+may use two items:
+
+-   `zabbix[stats,&lt;ip&gt;,&lt;port&gt;]` internal item - for direct remote
+    queries of Zabbix server/proxy. &lt;ip&gt; and &lt;port&gt; are used
+    to identify the target instance.
+-   `zabbix.stats[&lt;ip&gt;,&lt;port&gt;]` agent item - for agent-based remote
+    queries of Zabbix server/proxy. &lt;ip&gt; and &lt;port&gt; are used
+    to identify the target instance.
+
+See also: [Internal items](/manual/config/items/itemtypes/internal),
+[Zabbix agent items](/manual/config/items/itemtypes/zabbix_agent)
+
+The following diagram illustrates the use of either item depending on
+the context.
+
+![](../../../../assets/en/manual/appendix/items/ext_stats.png)
+
+-   ![](../../../../assets/en/manual/appendix/items/green.png) - Server
+    → external Zabbix instance (`zabbix[stats,&lt;ip&gt;,&lt;port&gt;]`)
+-   ![](../../../../assets/en/manual/appendix/items/pink.png) - Server →
+    proxy → external Zabbix instance (`zabbix[stats,&lt;ip&gt;,&lt;port&gt;]`)
+-   ![](../../../../assets/en/manual/appendix/items/blue.png) - Server →
+    agent → external Zabbix instance (`zabbix.stats[&lt;ip&gt;,&lt;port&gt;]`)
+-   ![](../../../../assets/en/manual/appendix/items/red.png) - Server →
+    proxy → agent → external Zabbix instance
+    (`zabbix.stats[&lt;ip&gt;,&lt;port&gt;]`)
+
+To make sure that the target instance allows querying it by the external
+instance, list the address of the external instance in the
+'StatsAllowedIP' parameter on the target instance.</source>
+        <target>#### Itens
+
+Para configurar a consulta de estatísticas internas em outra instância do Zabbix, você
+pode usar dois itens:
+
+- `zabbix[stats,&lt;ip&gt;,&lt;port&gt;]` item interno - para controle remoto direto
+    consultas do servidor/proxy Zabbix. &lt;ip&gt; e &lt;port&gt; são usados
+    para identificar a instância de destino.
+- `zabbix.stats[&lt;ip&gt;,&lt;port&gt;]` item de agente - para remoto baseado em agente
+    consultas do servidor/proxy Zabbix. &lt;ip&gt; e &lt;port&gt; são usados
+    para identificar a instância de destino.
+
+Veja também: [Itens internos](/manual/config/items/itemtypes/internal),
+[itens do agente Zabbix](/manual/config/items/itemtypes/zabbix_agent)
+
+O diagrama a seguir ilustra o uso de qualquer item dependendo
+o contexto.
+
+![](../../../../assets/en/manual/appendix/items/ext_stats.png)
+
+- ![](../../../../assets/en/manual/appendix/items/green.png) - Servidor
+    → instância externa do Zabbix (`zabbix[stats,&lt;ip&gt;,&lt;port&gt;]`)
+- ![](../../../../assets/en/manual/appendix/items/pink.png) - Servidor →
+    proxy → instância externa do Zabbix (`zabbix[stats,&lt;ip&gt;,&lt;port&gt;]`)
+- ![](../../../../assets/en/manual/appendix/items/blue.png) - Servidor →
+    agente → instância externa do Zabbix (`zabbix.stats[&lt;ip&gt;,&lt;port&gt;]`)
+- ![](../../../../assets/en/manual/appendix/items/red.png) - Servidor →
+    proxy → agente → instância externa do Zabbix
+    (`zabbix.stats[&lt;ip&gt;,&lt;port&gt;]`)
+
+Para certificar-se de que a instância de destino permite consultá-la pelo
+instância, liste o endereço da instância externa no
+Parâmetro 'StatsAllowedIP' na instância de destino.</target>
+      </trans-unit>
+      <trans-unit id="ae65d17e" xml:space="preserve">
+        <source>#### Exposed metrics
+
+The stats items gather the statistics in bulk and return a JSON, which
+is the basis for dependent items to get their data from. The following
+[internal metrics](/manual/config/items/itemtypes/internal) are returned
+by either of the two items:
+
+-   `zabbix[boottime]`
+-   `zabbix[hosts]`
+-   `zabbix[items]`
+-   `zabbix[items_unsupported]`
+-   `zabbix[preprocessing]` (server only)
+-   `zabbix[preprocessing_queue]` (server only)
+-   `zabbix[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;]` (only process type based
+    statistics)
+-   `zabbix[rcache,&lt;cache&gt;,&lt;mode&gt;]`
+-   `zabbix[requiredperformance]`
+-   `zabbix[triggers]` (server only)
+-   `zabbix[uptime]`
+-   `zabbix[vcache,buffer,&lt;mode&gt;]` (server only)
+-   `zabbix[vcache,cache,&lt;parameter&gt;]`
+-   `zabbix[version]`
+-   `zabbix[vmware,buffer,&lt;mode&gt;]`
+-   `zabbix[wcache,&lt;cache&gt;,&lt;mode&gt;]` ('trends' cache type server only)</source>
+        <target>#### Métricas expostas
+
+Os itens de estatísticas coletam as estatísticas em lote e retornam um JSON, que
+é a base para que itens dependentes obtenham seus dados. As seguintes
+[métricas internas](/manual/config/items/itemtypes/internal) são retornadas
+por qualquer um dos dois itens:
+
+-   `zabbix[boottime]`
+-   `zabbix[hosts]`
+-   `zabbix[items]`
+-   `zabbix[items_unsupported]`
+-   `zabbix[preprocessing]` (apenas no server)
+-   `zabbix[preprocessing_queue]` (apenas no server)
+-   `zabbix[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;]` (apenas estatísticas baseadas em tipo de processo)
+-   `zabbix[rcache,&lt;cache&gt;,&lt;mode&gt;]`
+-   `zabbix[requiredperformance]`
+-   `zabbix[triggers]` (apenas no server)
+-   `zabbix[uptime]`
+-   `zabbix[vcache,buffer,&lt;mode&gt;]` (apenas no server)
+-   `zabbix[vcache,cache,&lt;parameter&gt;]`
+-   `zabbix[version]`
+-   `zabbix[vmware,buffer,&lt;mode&gt;]`
+-   `zabbix[wcache,&lt;cache&gt;,&lt;mode&gt;]` (tipo de cache 'trends' apenas no server)</target>
+      </trans-unit>
+      <trans-unit id="33cbf401" xml:space="preserve">
+        <source>#### Templates
+
+Templates are available for remote
+monitoring of Zabbix server or
+proxy internal metrics from an external instance:
+
+-   Remote Zabbix server health
+-   Remote Zabbix proxy health
+
+Note that in order to use a template for remote monitoring of multiple
+external instances, a separate host is required for each external
+instance monitoring.</source>
+        <target>#### Templates
+
+Templates estão disponíveis para o monitoramento remoto de métricas internas do Zabbix server ou proxy a partir de uma instância externa:
+
+-   Saúde remota do Zabbix server
+-   Saúde remota do Zabbix proxy
+
+Observe que, para usar um template para monitoramento remoto de várias instâncias externas, é necessário um host separado para cada monitoramento de instância externa.</target>
+      </trans-unit>
+      <trans-unit id="89428848" xml:space="preserve">
+        <source>#### Trapper process
+
+Receiving internal metric requests from an external Zabbix instance is
+handled by the trapper process that validates the request, gathers the
+metrics, creates the JSON data buffer and sends the prepared JSON back,
+for example, from server:
+
+``` {.java}
+{
+  "response": "success",
+  "data": {
+    "boottime": N,
+    "uptime": N,
+    "hosts": N,
+    "items": N,
+    "items_unsupported": N,
+    "preprocessing": {
+        "queued": {
+          "count": N,
+          "size": N
+        },
+        "direct": {
+          "count": N,
+          "size": N
+        },
+        "queue": N
+    },
+    "preprocessing_queue": N,
+    "process": {
+      "alert manager": {
+        "busy": {
+          "avg": N,
+          "max": N,
+          "min": N
+        },
+        "idle": {
+          "avg": N,
+          "max": N,
+          "min": N
+        },
+        "count": N
+      },
+...
+    },
+    "queue": N,
+    "rcache": {
+      "total": N,
+      "free": N,
+      "pfree": N,
+      "used": N,
+      "pused": N
+    },
+    "requiredperformance": N,
+    "triggers": N,
+    "uptime": N,
+    "vcache": {
+      "buffer": {
+        "total": N,
+        "free": N,
+        "pfree": N,
+        "used": N,
+        "pused": N
+      },
+      "cache": {
+        "requests": N,
+        "hits": N,
+        "misses": N,
+        "mode": N
+      }
+    },
+    "vmware": {
+      "total": N,
+      "free": N,
+      "pfree": N,
+      "used": N,
+      "pused": N
+    },
+    "version": "N",
+    "wcache": {
+      "values": {
+        "all": N,
+        "float": N,
+        "uint": N,
+        "str": N,
+        "log": N,
+        "text": N,
+        "not supported": N
+      },
+      "history": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      },
+      "index": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      },
+      "trend": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      }
+    }
+  }
+}
+```</source>
+        <target>#### Processo trapper
+
+O recebimento de solicitações de métricas internas de uma instância Zabbix externa é
+tratado pelo processo trapper, que valida a solicitação, coleta as
+métricas, cria o buffer de dados JSON e envia o JSON preparado de volta,
+por exemplo, do server:
+
+``` {.java}
+{
+  "response": "success",
+  "data": {
+    "boottime": N,
+    "uptime": N,
+    "hosts": N,
+    "items": N,
+    "items_unsupported": N,
+    "preprocessing": {
+        "queued": {
+          "count": N,
+          "size": N
+        },
+        "direct": {
+          "count": N,
+          "size": N
+        },
+        "queue": N
+    },
+    "preprocessing_queue": N,
+    "process": {
+      "alert manager": {
+        "busy": {
+          "avg": N,
+          "max": N,
+          "min": N
+        },
+        "idle": {
+          "avg": N,
+          "max": N,
+          "min": N
+        },
+        "count": N
+      },
+...
+    },
+    "queue": N,
+    "rcache": {
+      "total": N,
+      "free": N,
+      "pfree": N,
+      "used": N,
+      "pused": N
+    },
+    "requiredperformance": N,
+    "triggers": N,
+    "uptime": N,
+    "vcache": {
+      "buffer": {
+        "total": N,
+        "free": N,
+        "pfree": N,
+        "used": N,
+        "pused": N
+      },
+      "cache": {
+        "requests": N,
+        "hits": N,
+        "misses": N,
+        "mode": N
+      }
+    },
+    "vmware": {
+      "total": N,
+      "free": N,
+      "pfree": N,
+      "used": N,
+      "pused": N
+    },
+    "version": "N",
+    "wcache": {
+      "values": {
+        "all": N,
+        "float": N,
+        "uint": N,
+        "str": N,
+        "log": N,
+        "text": N,
+        "not supported": N
+      },
+      "history": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      },
+      "index": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      },
+      "trend": {
+        "pfree": N,
+        "free": N,
+        "total": N,
+        "used": N,
+        "pused": N
+      }
+    }
+  }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c668697f" xml:space="preserve">
+        <source>#### Internal queue items
+
+There are also another two items specifically allowing to remote query
+internal queue stats on another Zabbix instance:
+
+-   `zabbix[stats,&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;]` internal item - for
+    direct internal queue queries to remote Zabbix server/proxy
+-   `zabbix.stats[&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;]` agent item - for
+    agent-based internal queue queries to remote Zabbix server/proxy
+
+See also: [Internal items](/manual/config/items/itemtypes/internal),
+[Zabbix agent items](/manual/config/items/itemtypes/zabbix_agent)</source>
+        <target>#### Itens da fila interna
+
+Há também outros dois itens que permitem especificamente a consulta remota
+estatísticas da fila interna em outra instância do Zabbix:
+
+- `zabbix[stats,&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;]` item interno - para
+    consultas de filas internas diretas para servidor/proxy Zabbix remoto
+- `zabbix.stats[&lt;ip&gt;,&lt;port&gt;,queue,&lt;from&gt;,&lt;to&gt;]` item do agente - para
+    consultas de filas internas baseadas em agente para servidor/proxy Zabbix remoto
+
+Veja também: [Itens internos](/manual/config/items/itemtypes/internal),
+[itens do agente Zabbix](/manual/config/items/itemtypes/zabbix_agent)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

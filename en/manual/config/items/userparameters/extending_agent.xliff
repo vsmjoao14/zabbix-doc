@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/userparameters/extending_agent.md">
+    <body>
+      <trans-unit id="ffe98fbd" xml:space="preserve">
+        <source># 1 Extending Zabbix agents
+
+This tutorial provides step-by-step instructions on how to extend the
+functionality of Zabbix agent with the use of a [user
+parameter](/manual/config/items/userparameters).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/userparameters/extending_agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8f2323c0" xml:space="preserve">
+        <source>##### Step 1
+
+Write a script or command line to retrieve required parameter.
+
+For example, we may write the following command in order to get total
+number of queries executed by a MySQL server:
+
+    mysqladmin -uroot status | cut -f4 -d":" | cut -f1 -d"S"
+
+When executed, the command returns total number of SQL queries.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/userparameters/extending_agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6117d271" xml:space="preserve">
+        <source>##### Step 2
+
+Add the command to zabbix\_agentd.conf:
+
+    UserParameter=mysql.questions,mysqladmin -uroot status | cut -f4 -d":" | cut -f1 -d"S"
+
+**mysql.questions** is a unique identifier. It can be any valid key
+identifier, for example, *queries*.
+
+Test this parameter by using Zabbix agent with "-t" flag (if running
+under root, however, note that the agent may have different permissions
+when launched as a daemon):
+
+    zabbix_agentd -t mysql.questions</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/userparameters/extending_agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="67b38df5" xml:space="preserve">
+        <source>##### Step 3
+
+Reload user parameters from the configuration file by running:
+
+    zabbix_agentd -R userparameter_reload
+
+You may also restart the agent instead of the runtime control command.
+
+Test the parameter by using [zabbix\_get](/manual/concepts/get) utility.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/userparameters/extending_agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4a46fd71" xml:space="preserve">
+        <source>##### Step 4
+
+Add new item with Key=mysql.questions to the monitored host. Type of the
+item must be either Zabbix Agent or Zabbix Agent (active).
+
+Be aware that type of returned values must be set correctly on Zabbix
+server. Otherwise Zabbix won't accept them.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/userparameters/extending_agent.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

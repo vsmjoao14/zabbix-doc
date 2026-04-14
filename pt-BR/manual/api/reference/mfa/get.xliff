@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/mfa/get.md">
+    <body>
+      <trans-unit id="e25d0b8e" xml:space="preserve">
+        <source># mfa.get</source>
+        <target># mfa.get</target>
+      </trans-unit>
+      <trans-unit id="32584e90" xml:space="preserve">
+        <source>### Description
+
+`integer/array mfa.get(object parameters)`
+
+The method allows to retrieve MFA methods according to the given parameters.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array mfa.get(object parameters)`
+
+O método permite recuperar métodos MFA de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para obter mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="b64d62fe" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mfaids|ID/array|Return only MFA methods with the given IDs.|
+|selectUsrgrps|query|Return a `usrgrps` property with [user groups](/manual/api/reference/usergroup/object) associated with MFA methods.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Supports properties:&lt;br&gt;`mfaid` - ID of the MFA method;&lt;br&gt;`type` - Type of the MFA method.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `name`.|
+|search|object|Return results that match the given pattern (case-insensitive).&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are strings to search for. If no additional options are given, this will perform a `LIKE "%…%"` search.&lt;br&gt;&lt;br&gt;Supported properties: `name`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|mfaids|ID/array|Retorna apenas métodos MFA com os IDs fornecidos.|
+|selectUsrgrps|query|Retorna uma propriedade `usrgrps` com [grupos de usuários](/manual/api/reference/usergroup/object) associados aos métodos MFA.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|filter|object|Retorna apenas os resultados que correspondem exatamente ao filtro fornecido.&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades e os valores são um único valor ou um array de valores para comparar.&lt;br&gt;&lt;br&gt;Suporta propriedades:&lt;br&gt;`mfaid` - ID do método MFA;&lt;br&gt;`type` - Tipo do método MFA.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `name`.|
+|search|object|Retorna resultados que correspondam ao padrão fornecido (case-insensitive).&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades e os valores são strings a serem pesquisadas. Se nenhuma opção adicional for fornecida, será realizada uma busca `LIKE "%…%"`.&lt;br&gt;&lt;br&gt;Propriedades suportadas: `name`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="be3c5307" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+-   um array de objetos;
+-   a contagem de objetos recuperados, se o parâmetro `countOutput` tiver sido usado.</target>
+      </trans-unit>
+      <trans-unit id="21e802b7" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="a4c952d8" xml:space="preserve">
+        <source>#### Finding MFA methods by name
+
+Retrieve all MFA methods with "Zabbix" in their name.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.get",
+    "params": {
+        "output": "extend",
+        "search": {
+            "name": "Zabbix"
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "mfaid": "1",
+            "type": "1",
+            "name": "Zabbix TOTP 1",
+            "hash_function": "1",
+            "code_length": "6",
+            "api_hostname": "",
+            "clientid": ""
+        },
+        {
+            "mfaid": "2",
+            "type": "1",
+            "name": "Zabbix TOTP 2",
+            "hash_function": "3",
+            "code_length": "8",
+            "api_hostname": "",
+            "clientid": ""
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Encontrando métodos MFA por nome
+
+Recupere todos os métodos MFA com "Zabbix" no nome.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.get",
+    "params": {
+        "output": "extend",
+        "search": {
+            "name": "Zabbix"
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "mfaid": "1",
+            "type": "1",
+            "name": "Zabbix TOTP 1",
+            "hash_function": "1",
+            "code_length": "6",
+            "api_hostname": "",
+            "clientid": ""
+        },
+        {
+            "mfaid": "2",
+            "type": "1",
+            "name": "Zabbix TOTP 2",
+            "hash_function": "3",
+            "code_length": "8",
+            "api_hostname": "",
+            "clientid": ""
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fdffee34" xml:space="preserve">
+        <source>### Source
+
+CMfa::get() in *ui/include/classes/api/services/CMfa.php*.</source>
+        <target>### Fonte
+
+CMfa::get() em *ui/include/classes/api/services/CMfa.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/trigger/create.md">
+    <body>
+      <trans-unit id="56486046" xml:space="preserve">
+        <source># trigger.create</source>
+        <target># trigger.create</target>
+      </trans-unit>
+      <trans-unit id="8efa90c6" xml:space="preserve">
+        <source>### Description
+
+`object trigger.create(object/array triggers)`
+
+This method allows to create new triggers.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object trigger.create(object/array triggers)`
+
+Este método permite criar novos triggers.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="c2c3e90f" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Triggers to create.
+
+Additionally to the [standard trigger properties](object#trigger) the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dependencies|array|[Triggers](/manual/api/reference/trigger/object#trigger) that the trigger is dependent on.&lt;br&gt;&lt;br&gt;The triggers must have only the `triggerid` property defined.|
+|tags|array|[Trigger tags](/manual/api/reference/trigger/object#trigger-tag).|</source>
+        <target>### Parâmetros
+
+`(object/array)` Triggers a serem criados.
+
+Além das [propriedades padrão do trigger](object#trigger), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dependencies|array|[Triggers](/manual/api/reference/trigger/object#trigger) das quais o trigger depende.&lt;br&gt;&lt;br&gt;Os triggers devem ter apenas a propriedade `triggerid` definida.|
+|tags|array|[Tags do trigger](/manual/api/reference/trigger/object#trigger-tag).|</target>
+      </trans-unit>
+      <trans-unit id="4938d22d" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created triggers
+under the `triggerids` property. The order of the returned IDs matches
+the order of the passed triggers.</source>
+        <target>### Valores de retorno  
+  
+`(object)` Retorna um objeto contendo os IDs das triggers criados na propriedade `triggerids`. A ordem dos IDs retornados corresponde à ordem das triggers passadas.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="f57689d3" xml:space="preserve">
+        <source>#### Creating a trigger
+
+Create two triggers, each depending on one other trigger.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trigger.create",
+    "params": [
+        {
+            "description": "Processor load is too high on {HOST.NAME}",
+            "expression": "last(/Linux server/system.cpu.load[percpu,avg1])&gt;5",
+            "dependencies": [
+                {
+                    "triggerid": "17367"
+                }
+            ]
+        },
+        {
+            "description": "Service has stopped",
+            "expression": "length(last(/Linux server/log[/var/log/system,Service .* has stopped]))&lt;&gt;0",
+            "dependencies": [
+                {
+                    "triggerid": "17368"
+                }
+            ],
+            "tags": [
+                {
+                    "tag": "service",
+                    "value": "{{ITEM.VALUE}.regsub(\"Service (.*) has stopped\", \"\\1\")}"
+                },
+                {
+                    "tag": "error",
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "triggerids": [
+            "17369",
+            "17370"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando um trigger
+
+Crie dois triggers, cada um dependendo de outro trigger.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "trigger.create",
+    "params": [
+        {
+            "description": "Processor load is too high on {HOST.NAME}",
+            "expression": "last(/Linux server/system.cpu.load[percpu,avg1])&gt;5",
+            "dependencies": [
+                {
+                    "triggerid": "17367"
+                }
+            ]
+        },
+        {
+            "description": "Service has stopped",
+            "expression": "length(last(/Linux server/log[/var/log/system,Service .* has stopped]))&lt;&gt;0",
+            "dependencies": [
+                {
+                    "triggerid": "17368"
+                }
+            ],
+            "tags": [
+                {
+                    "tag": "service",
+                    "value": "{{ITEM.VALUE}.regsub(\"Service (.*) has stopped\", \"\\1\")}"
+                },
+                {
+                    "tag": "error",
+                    "value": ""
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "triggerids": [
+            "17369",
+            "17370"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="7d49da78" xml:space="preserve">
+        <source>### Source
+
+CTrigger::create() in *ui/include/classes/api/services/CTrigger.php*.</source>
+        <target>### Fonte
+
+CTrigger::create() in *ui/include/classes/api/services/CTrigger.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

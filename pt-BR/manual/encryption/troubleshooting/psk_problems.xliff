@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/encryption/troubleshooting/psk_problems.md">
+    <body>
+      <trans-unit id="58c98254" xml:space="preserve">
+        <source># 3 PSK problems</source>
+        <target># 3 Problemas de PSK</target>
+      </trans-unit>
+      <trans-unit id="aebe0aa7" xml:space="preserve">
+        <source>#### PSK contains an odd number of hex-digits
+
+Proxy or agent does not start, message in the proxy or agent log:
+
+    invalid PSK in file "/home/zabbix/zabbix_proxy.psk"</source>
+        <target>#### PSK contém um número ímpar de dígitos hexadecimais
+
+Proxy ou agent não inicia, mensagem no log do proxy ou agent:
+
+    invalid PSK in file "/home/zabbix/zabbix_proxy.psk"</target>
+      </trans-unit>
+      <trans-unit id="887ee505" xml:space="preserve">
+        <source>#### PSK identity string longer than 128 bytes is passed to GnuTLS
+
+In TLS client side log:
+
+    gnutls_handshake() failed: -110 The TLS connection was non-properly terminated.
+
+In TLS server side log.
+
+    gnutls_handshake() failed: -90 The SRP username supplied is illegal.</source>
+        <target>#### Uma string de identidade PSK com mais de 128 bytes é passada para o GnuTLS
+
+No log do lado do cliente TLS:
+
+    gnutls_handshake() failed: -110 The TLS connection was non-properly terminated.
+
+No log do lado do servidor TLS.
+
+    gnutls_handshake() failed: -90 The SRP username supplied is illegal.</target>
+      </trans-unit>
+      <trans-unit id="a2e71eaa" xml:space="preserve">
+        <source>#### Too long PSK value used with OpenSSL 1.1.1
+
+In connecting-side log:
+
+    ...OpenSSL library (version OpenSSL 1.1.1  11 Sep 2018) initialized
+    ...
+    ...In zbx_tls_connect(): psk_identity:"PSK 1"
+    ...zbx_psk_client_cb() requested PSK identity "PSK 1"
+    ...End of zbx_tls_connect():FAIL error:'SSL_connect() set result code to SSL_ERROR_SSL: file ssl\statem\extensions_clnt.c line 801: error:14212044:SSL routines:tls_construct_ctos_early_data:internal error: TLS write fatal alert "internal error"'
+
+In accepting-side log:
+
+    ...Message from 123.123.123.123 is missing header. Message ignored.
+
+This problem typically arises when upgrading OpenSSL from 1.0.x or 1.1.0
+to 1.1.1 and if the PSK value is longer than 512-bit (64-byte PSK,
+entered as 128 hexadecimal digits).
+
+See also: [Value size
+limits](/manual/encryption/using_pre_shared_keys#size_limits)</source>
+        <target>#### Valor PSK muito longo usado com OpenSSL 1.1.1
+
+No log do lado da conexão:
+
+    ...OpenSSL library (version OpenSSL 1.1.1  11 Sep 2018) initialized
+    ...
+    ...In zbx_tls_connect(): psk_identity:"PSK 1"
+    ...zbx_psk_client_cb() requested PSK identity "PSK 1"
+    ...End of zbx_tls_connect():FAIL error:'SSL_connect() set result code to SSL_ERROR_SSL: file ssl\statem\extensions_clnt.c line 801: error:14212044:SSL routines:tls_construct_ctos_early_data:internal error: TLS write fatal alert "internal error"'
+
+No log do lado de aceitação:
+
+    ...Message from 123.123.123.123 is missing header. Message ignored.
+
+Esse problema normalmente ocorre ao atualizar o OpenSSL de 1.0.x ou 1.1.0
+para 1.1.1 e se o valor PSK for maior que 512 bits (PSK de 64 bytes,
+inserido como 128 dígitos hexadecimais).
+
+Veja também: [Limites de tamanho de valor](/manual/encryption/using_pre_shared_keys#size_limits)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

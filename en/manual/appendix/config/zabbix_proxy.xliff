@@ -1,0 +1,1221 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/config/zabbix_proxy.md">
+    <body>
+      <trans-unit id="452d5bc5" xml:space="preserve">
+        <source># 2 Zabbix proxy</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="221978cc" xml:space="preserve">
+        <source>### Overview
+
+The parameters supported by the Zabbix proxy configuration file (zabbix\_proxy.conf) are listed in this section.
+
+The parameters are listed without additional information.
+Click on the parameter to see the full details.
+
+|Parameter|Description|
+|--|--------|
+|[AllowRoot](#allowroot)|Allow the proxy to run as 'root'.|
+|[AllowUnsupportedDBVersions](#allowunsupporteddbversions)|Allow the proxy to work with unsupported database versions.|
+|[CacheSize](#cachesize)|The size of the configuration cache.|
+|[ConfigFrequency](#configfrequency)|This parameter is **deprecated** (use ProxyConfigFrequency instead).&lt;br&gt;How often the proxy retrieves configuration data from Zabbix server in seconds.|
+|[DataSenderFrequency](#datasenderfrequency)|The proxy will send collected data to the server every N seconds.|
+|[DBHost](#dbhost)|The database host name.|
+|[DBName](#dbname)|The database name or path to the database file for SQLite3.|
+|[DBPassword](#dbpassword)|The database password.|
+|[DBPort](#dbport)|The database port when not using local socket.|
+|[DBSchema](#dbschema)|The database schema name. Used for PostgreSQL.|
+|[DBSocket](#dbsocket)|The path to the MySQL socket file.|
+|[DBUser](#dbuser)|The database user.|
+|[DBTLSConnect](#dbtlsconnect)|Setting this option to the specified value enforces to use a TLS connection to the database.|
+|[DBTLSCAFile](#dbtlscafile)|The full pathname of a file containing the top-level CA(s) certificates for database certificate verification.|
+|[DBTLSCertFile](#dbtlscertfile)|The full pathname of a file containing the Zabbix proxy certificate for authenticating to database.|
+|[DBTLSKeyFile](#dbtlskeyfile)|The full pathname of a file containing the private key for authenticating to database.|
+|[DBTLSCipher](#dbtlscipher)|The list of encryption ciphers that Zabbix proxy permits for TLS protocols up through TLS v1.2. Supported only for MySQL.|
+|[DBTLSCipher13](#dbtlscipher13)|The list of encryption ciphersuites that Zabbix proxy permits for the TLS v1.3 protocol. Supported only for MySQL, starting from version 8.0.16.|
+|[DebugLevel](#debuglevel)|The debug level.|
+|[EnableRemoteCommands](#enableremotecommands)|Whether remote commands from Zabbix server are allowed.|
+|[ExternalScripts](#externalscripts)|The location of external scripts.|
+|[Fping6Location](#fping6location)|The location of fping6.|
+|[FpingLocation](#fpinglocation)|The location of fping.|
+|[HistoryCacheSize](#historycachesize)|The size of the history cache.|
+|[HistoryIndexCacheSize](#historyindexcachesize)|The size of the history index cache.|
+|[Hostname](#hostname)|A unique, case sensitive proxy name.|
+|[HostnameItem](#hostnameitem)|The item used for setting Hostname if it is undefined.|
+|[HousekeepingFrequency](#housekeepingfrequency)|How often Zabbix will perform the housekeeping procedure in hours.|
+|[Include](#include)|You may include individual files or all files in a directory in the configuration file.|
+|[JavaGateway](#javagateway)|The IP address (or hostname) of Zabbix Java gateway.|
+|[JavaGatewayPort](#javagatewayport)|The port that Zabbix Java gateway listens on.|
+|[ListenBacklog](#listenbacklog)|The maximum number of pending connections in the TCP queue.|
+|[ListenIP](#listenip)|A list of comma-delimited IP addresses that the trapper should listen on.|
+|[ListenPort](#listenport)|The listen port for trapper.|
+|[LoadModule](#loadmodule)|The module to load at proxy startup.|
+|[LoadModulePath](#loadmodulepath)|The full path to the location of proxy modules.|
+|[LogFile](#logfile)|The name of the log file.|
+|[LogFileSize](#logfilesize)|The maximum size of the log file.|
+|[LogRemoteCommands](#logremotecommands)|Enable logging of executed shell commands as warnings.|
+|[LogSlowQueries](#logslowqueries)|How long a database query may take before being logged.|
+|[LogType](#logtype)|The type of the log output.|
+|[MaxConcurrentChecksPerPoller](#maxconcurrentchecksperpoller)|The maximum number of asynchronous checks that can be executed at once by each HTTP agent poller, agent poller or SNMP poller.|
+|[PidFile](#pidfile)|The name of the PID file.|
+|[ProxyBufferMode](#proxybuffermode)|Specifies history, discovery and autoregistration data storage mechanism (disk/memory/hybrid).|
+|[ProxyConfigFrequency](#proxyconfigfrequency)|How often the proxy retrieves configuration data from Zabbix server in seconds.|
+|[ProxyLocalBuffer](#proxylocalbuffer)|The proxy will keep data locally for N hours, even if the data have already been synced with the server.|
+|[ProxyMemoryBufferAge](#proxymemorybufferage)|The maximum age of data in proxy memory buffer in seconds.|
+|[ProxyMemoryBufferSize](#proxymemorybuffersize)|The size of shared memory cache for collected history, discovery and auto registration data.|
+|[ProxyMode](#proxymode)|The proxy operating mode (active/passive).|
+|[ProxyOfflineBuffer](#proxyofflinebuffer)|The proxy will keep data for N hours in case of no connectivity with Zabbix server.|
+|[Server](#server)|If ProxyMode is set to active mode: Zabbix server IP address or DNS name (address:port) or cluster (address:port;address2:port) to get configuration data from and send data to.&lt;br&gt;If ProxyMode is set to passive mode: List of comma delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix server.|
+|[SNMPTrapperFile](#snmptrapperfile)|The temporary file used for passing data from the SNMP trap daemon to the proxy.|
+|[SocketDir](#socketdir)|The directory to store the IPC sockets used by internal Zabbix services.|
+|[SourceIP](#sourceip)|The source IP address.|
+|[SSHKeyLocation](#sshkeylocation)|The location of public and private keys for SSH checks and actions.|
+|[SSLCertLocation](#sslcertlocation)|The location of SSL client certificate files for client authentication.|
+|[SSLKeyLocation](#sslkeylocation)|The location of SSL private key files for client authentication.|
+|[SSLCALocation](#sslcalocation)|Override the location of certificate authority (CA) files for SSL server certificate verification.|
+|[StartAgentPollers](#startagentpollers)|The number of pre-forked instances of asynchronous Zabbix agent pollers.|
+|[StartBrowserPollers](#startbrowserpollers)|The number of pre-forked instances of browser item pollers.|
+|[StartDBSyncers](#startdbsyncers)|The number of pre-forked instances of history syncers.|
+|[StartDiscoverers](#startdiscoverers)|The number of pre-forked instances of discovery workers.|
+|[StartHTTPAgentPollers](#starthttpagentpollers)|The number of pre-forked instances of asynchronous HTTP agent pollers.|
+|[StartHTTPPollers](#starthttppollers)|The number of pre-forked instances of HTTP pollers.|
+|[StartIPMIPollers](#startipmipollers)|The number of pre-forked instances of IPMI pollers.|
+|[StartJavaPollers](#startjavapollers)|The number of pre-forked instances of Java pollers.|
+|[StartODBCPollers](#startodbcpollers)|The number of pre-forked instances of ODBC pollers.|
+|[StartPingers](#startpingers)|The number of pre-forked instances of ICMP pingers.|
+|[StartPollersUnreachable](#startpollersunreachable)|The number of pre-forked instances of pollers for unreachable hosts (including IPMI and Java).|
+|[StartPollers](#startpollers)|The number of pre-forked instances of pollers.|
+|[StartPreprocessors](#startpreprocessors)|The number of pre-started instances of preprocessing workers.|
+|[StartSNMPPollers](#startsnmppollers)|The number of pre-forked instances of asynchronous SNMP pollers.|
+|[StartSNMPTrapper](#startsnmptrapper)|If set to 1, an SNMP trapper process will be started.|
+|[StartTrappers](#starttrappers)|The number of pre-forked instances of trappers.|
+|[StartVMwareCollectors](#startvmwarecollectors)|The number of pre-forked VMware collector instances.|
+|[StatsAllowedIP](#statsallowedip)|A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of external Zabbix instances. The stats request will be accepted only from the addresses listed here.|
+|[Timeout](#timeout)|Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix proxy, agent, web service, and for SNMP checks (except SNMP `walk[OID]` and `get[OID]` items).|
+|[TLSAccept](#tlsaccept)|What incoming connections to accept from Zabbix server.|
+|[TLSCAFile](#tlscafile)|The full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.|
+|[TLSCertFile](#tlscertfile)|The full pathname of a file containing the server certificate or certificate chain, used for encrypted communications between Zabbix components.|
+|[TLSCipherAll](#tlscipherall)|The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for certificate- and PSK-based encryption.|
+|[TLSCipherAll13](#tlscipherall13)|The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for certificate- and PSK-based encryption.|
+|[TLSCipherCert](#tlsciphercert)|The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for certificate-based encryption.|
+|[TLSCipherCert13](#tlsciphercert13)|The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for certificate-based encryption.|
+|[TLSCipherPSK](#tlscipherpsk)|The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string. Override the default ciphersuite selection criteria for PSK-based encryption.|
+|[TLSCipherPSK13](#tlscipherpsk13)|The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3. Override the default ciphersuite selection criteria for PSK-based encryption.|
+|[TLSConnect](#tlsconnect)|How the proxy should connect to Zabbix server.|
+|[TLSCRLFile](#tlscrlfile)|The full pathname of a file containing revoked certificates. This parameter is used for encrypted communications between Zabbix components.|
+|[TLSKeyFile](#tlskeyfile)|The full pathname of a file containing the proxy private key, used for encrypted communications between Zabbix components.|
+|[TLSPSKFile](#tlspskfile)|The full pathname of a file containing the proxy pre-shared key, used for encrypted communications with Zabbix server.|
+|[TLSPSKIdentity](#tlspskidentity)|The pre-shared key identity string, used for encrypted communications with Zabbix server.|
+|[TLSServerCertIssuer](#tlsservercertissuer)|The allowed server certificate issuer.|
+|[TLSServerCertSubject](#tlsservercertsubject)|The allowed server certificate subject.|
+|[TmpDir](#tmpdir)|The temporary directory.|
+|[TrapperTimeout](#trappertimeout)|Specifies timeout in seconds for: &lt;br&gt; - retrieval of configuration data from the Zabbix server;&lt;br&gt; - global script execution or remote command execution.|
+|[UnavailableDelay](#unavailabledelay)|How often a host is checked for availability during the unavailability period.|
+|[UnreachableDelay](#unreachabledelay)|How often a host is checked for availability during the unreachability period.|
+|[UnreachablePeriod](#unreachableperiod)|After how many seconds of unreachability treat the host as unavailable.|
+|[User](#user)|Drop privileges to a specific, existing user on the system.|
+|[Vault](#vault)|The vault provider.|
+|[VaultDBPath](#vaultdbpath)|The location, from where database credentials should be retrieved by keys.|
+|[VaultPrefix](#vaultprefix)|Custom prefix for the vault path or query.|
+|[VaultTLSCertFile](#vaulttlscertfile)|The name of the SSL certificate file used for client authentication.|
+|[VaultTLSKeyFile](#vaulttlskeyfile)|The name of the SSL private key file used for client authentication.|
+|[VaultToken](#vaulttoken)|The HashiCorp vault authentication token.|
+|[VaultURL](#vaulturl)|The vault server HTTP\[S\] URL.|
+|[VMwareCacheSize](#vmwarecachesize)|The shared memory size for storing VMware data.|
+|[VMwareFrequency](#vmwarefrequency)|The delay in seconds between data gathering from a single VMware service.|
+|[VMwarePerfFrequency](#vmwareperffrequency)|The delay in seconds between performance counter statistics retrieval from a single VMware service.|
+|[VMwareTimeout](#vmwaretimeout)|The maximum number of seconds a vmware collector will wait for a response from VMware service.|
+|[WebDriverURL](#webdriverurl)|WebDriver interface HTTP\[S\] URL.|
+
+All parameters are non-mandatory unless explicitly stated that the parameter is mandatory.
+
+Note that:
+
+-   The default values reflect daemon defaults, not the values in the shipped configuration files.
+-   Zabbix supports configuration files only in UTF-8 encoding without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comments starting with "\#" are only supported in the beginning of the line.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7bf44544" xml:space="preserve">
+        <source>### Parameter details</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fc4d81ba" xml:space="preserve">
+        <source>##### AllowRoot
+
+Allow the proxy to run as 'root'.
+If disabled and the proxy is started by 'root', the proxy will try to switch to the 'zabbix' user instead.
+Has no effect if started under a regular user.
+
+Default: `0`&lt;br&gt;
+Values: 0 - do not allow; 1 - allow</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c26999ee" xml:space="preserve">
+        <source>##### AllowUnsupportedDBVersions
+
+Allow the proxy to work with unsupported database versions.
+
+Default: `0`&lt;br&gt;
+Values: 0 - do not allow; 1 - allow</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="317e46d4" xml:space="preserve">
+        <source>##### CacheSize
+
+The size of the configuration cache, in bytes.
+The shared memory size for storing host and item data.
+
+Default: `32M`&lt;br&gt;
+Range: 128K-64G</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a1148208" xml:space="preserve">
+        <source>##### ConfigFrequency
+
+This parameter is **deprecated** (use ProxyConfigFrequency instead).&lt;br&gt;How often the proxy retrieves configuration data from Zabbix server in seconds.&lt;br&gt;Active proxy parameter.
+Ignored for passive proxies (see ProxyMode parameter).
+
+Default: `3600`&lt;br&gt;
+Range: 1-604800</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="797b5d4b" xml:space="preserve">
+        <source>##### DataSenderFrequency
+
+The proxy will send collected data to the server every N seconds.
+Note that an active proxy will still poll Zabbix server every second for remote command tasks.&lt;br&gt;Active proxy parameter.
+Ignored for passive proxies (see ProxyMode parameter).
+
+Default: `1`&lt;br&gt;
+Range: 1-3600</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="68d91db6" xml:space="preserve">
+        <source>##### DBHost
+
+The database host name.&lt;br&gt;With MySQL `localhost` or empty string results in using a socket.
+With PostgreSQL only empty string results in attempt to use socket.
+With [Oracle](/manual/appendix/install/oracle#connection_set_up) empty string results in using the Net Service Name connection method; in this case consider using the TNS\_ADMIN environment variable to specify the directory of the tnsnames.ora file.
+
+Default: `localhost`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a63deb51" xml:space="preserve">
+        <source>##### DBName
+
+The database name or path to the database file for SQLite3 (the multi-process architecture of Zabbix does not allow to use [in-memory database](https://www.sqlite.org/inmemorydb.html), e.g. `:memory:`, `file::memory:?cache=shared` or `file:memdb1?mode=memory&amp;cache=shared`).&lt;br&gt;*Warning*: Do not attempt to use the same database the Zabbix server is using.&lt;br&gt;With [Oracle](/manual/appendix/install/oracle#connection_set_up), if the Net Service Name connection method is used, specify the service name from tnsnames.ora or set to empty string; set the TWO\_TASK environment variable if DBName is set to empty string.
+
+Mandatory: Yes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="41ef1a35" xml:space="preserve">
+        <source>##### DBPassword
+
+The database password.
+Comment this line if no password is used.
+Ignored for SQLite.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4f65edaa" xml:space="preserve">
+        <source>##### DBPort
+
+The database port when not using local socket.**^[1](zabbix_proxy#footnotes)^** Ignored for SQLite.&lt;br&gt;With [Oracle](/manual/appendix/install/oracle#connection_set_up), if the Net Service Name connection method is used, this parameter will be ignored; the port number from the tnsnames.ora file will be used instead.
+
+Default for MySQL: `3306`
+
+Default for PostgreSQL: `5432`
+
+Range: 1024-65535</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="432321c5" xml:space="preserve">
+        <source>##### DBSchema
+
+The database schema name.
+Used for PostgreSQL.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c1dbb854" xml:space="preserve">
+        <source>##### DBSocket
+
+The path to the MySQL socket file.**^[1](zabbix_proxy#footnotes)^**&lt;br&gt;The database port when not using local socket.
+Ignored for SQLite.
+
+Default: `3306`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c2cec654" xml:space="preserve">
+        <source>##### DBUser
+
+The database user.
+Ignored for SQLite.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c6670742" xml:space="preserve">
+        <source>##### DBTLSConnect
+
+Setting this option enforces to use TLS connection to the database:&lt;br&gt;*required* - connect using TLS&lt;br&gt;*verify\_ca* - connect using TLS and verify certificate&lt;br&gt;*verify\_full* - connect using TLS, verify certificate and verify that database identity specified by DBHost matches its certificate&lt;br&gt;On MySQL starting from 5.7.11 and PostgreSQL the following values are supported: "required", "verify", "verify\_full".&lt;br&gt;On MariaDB starting from version 10.2.6 "required" and "verify\_full" values are supported.&lt;br&gt;By default not set to any option and the behavior depends on database configuration.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fd8ea2b2" xml:space="preserve">
+        <source>##### DBTLSCAFile
+
+The full pathname of a file containing the top-level CA(s) certificates for database certificate verification.
+
+Mandatory: no (yes, if DBTLSConnect set to *verify\_ca* or *verify\_full*)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6ec7937a" xml:space="preserve">
+        <source>##### DBTLSCertFile
+
+The full pathname of a file containing the Zabbix proxy certificate for authenticating to database.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eda6649f" xml:space="preserve">
+        <source>##### DBTLSKeyFile
+
+The full pathname of a file containing the private key for authenticating to the database.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="150712b8" xml:space="preserve">
+        <source>##### DBTLSCipher
+
+The list of encryption ciphers that Zabbix proxy permits for TLS protocols up through TLS v1.2.
+Supported only for MySQL.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1594abd5" xml:space="preserve">
+        <source>##### DBTLSCipher13
+
+The list of encryption ciphersuites that Zabbix proxy permits for the TLS v1.3 protocol.
+Supported only for MySQL, starting from version 8.0.16.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c65cefa5" xml:space="preserve">
+        <source>##### DebugLevel
+
+Specify the debug level:&lt;br&gt;*0* - basic information about starting and stopping of Zabbix processes&lt;br&gt;*1* - critical information;&lt;br&gt;*2* - error information;&lt;br&gt;*3* - warnings;&lt;br&gt;*4* - for debugging (produces lots of information);&lt;br&gt;*5* - extended debugging (produces even more information).
+
+Default: `3`&lt;br&gt;
+Range: 0-5</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="404189de" xml:space="preserve">
+        <source>##### EnableRemoteCommands
+
+Whether remote commands from Zabbix server are allowed.
+
+Default: `0`&lt;br&gt;
+Values: 0 - not allowed; 1 - allowed</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="62d00bff" xml:space="preserve">
+        <source>##### ExternalScripts
+
+The location of external scripts (depends on the `datadir` compile-time installation variable).
+
+Default: `/usr/local/share/zabbix/externalscripts`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c6a5104d" xml:space="preserve">
+        <source>##### Fping6Location
+
+The location of fping6.
+Make sure that the fping6 binary has root ownership and the SUID flag set.
+Make empty ("Fping6Location=") if your fping utility is capable to process IPv6 addresses.
+
+Default: `/usr/sbin/fping6`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1be0920c" xml:space="preserve">
+        <source>##### FpingLocation
+
+The location of fping.
+Make sure that the fping binary has root ownership and the SUID flag set.
+
+Default: `/usr/sbin/fping`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b516dcd6" xml:space="preserve">
+        <source>##### HistoryCacheSize
+
+The size of the history cache, in bytes.
+The shared memory size for storing history data.
+
+Default: `16M`&lt;br&gt;
+Range: 128K-2G</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="026e7a12" xml:space="preserve">
+        <source>##### HistoryIndexCacheSize
+
+The size of the history index cache, in bytes.
+The shared memory size for indexing the history data stored in history cache.
+The index cache size needs roughly 100 bytes to cache one item.
+
+Default: `4M`&lt;br&gt;
+Range: 128K-2G</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6281710b" xml:space="preserve">
+        <source>##### Hostname
+
+A unique, case sensitive proxy name.
+Make sure the proxy name is known to the server.&lt;br&gt;Allowed characters: alphanumeric, '.', ' ', '\_' and '-'.
+Maximum length: 128
+
+Default: Set by HostnameItem</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="76df478d" xml:space="preserve">
+        <source>##### HostnameItem
+
+The item used for setting Hostname if it is undefined (this will be run on the proxy similarly as on an agent).
+Ignored if Hostname is set.&lt;br&gt;Does not support UserParameters, performance counters or aliases, but does support system.run\[\].
+
+Default: system.hostname</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="44c82860" xml:space="preserve">
+        <source>##### HousekeepingFrequency
+
+How often Zabbix will perform housekeeping procedure (in hours).
+Housekeeping is removing outdated information from the database.&lt;br&gt;*Note*: To lower load on proxy startup housekeeping is postponed for 30 minutes after proxy start.
+Thus, if HousekeepingFrequency is 1, the very first housekeeping procedure after proxy start will run after 30 minutes, and will repeat every hour thereafter.&lt;br&gt;It is possible to disable automatic housekeeping by setting HousekeepingFrequency to 0.
+In this case the housekeeping procedure can only be started by *housekeeper\_execute* runtime control option.&lt;br&gt;See also [runtime control](/manual/concepts/proxy#runtime-control) options.
+
+Default: `1`&lt;br&gt;
+Range: 0-24</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b4d0a8d4" xml:space="preserve">
+        <source>##### Include
+
+You may include individual files or all files in a directory in the configuration file.&lt;br&gt;To only include relevant files in the specified directory, the asterisk wildcard character is supported for pattern matching.&lt;br&gt;See [special notes](special_notes_include) about limitations.
+
+Example:
+
+```default
+Include=/absolute/path/to/config/files/*.conf
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="39256ab5" xml:space="preserve">
+        <source>##### JavaGateway
+
+The IP address (or hostname) of Zabbix Java gateway.
+Only required if Java pollers are started.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d68c6bf4" xml:space="preserve">
+        <source>##### JavaGatewayPort
+
+The port that Zabbix Java gateway listens on.
+
+Default: `10052`&lt;br&gt;
+Range: 1024-32767</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8ac8d5c2" xml:space="preserve">
+        <source>##### ListenBacklog
+
+The maximum number of pending connections in the TCP queue.&lt;br&gt;The default value is a hard-coded constant, which depends on the system.&lt;br&gt;The maximum supported value depends on the system, too high values may be silently truncated to the 'implementation-specified maximum'.
+
+Default: `SOMAXCONN`&lt;br&gt;
+Range: 0 - INT\_MAX</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2f753245" xml:space="preserve">
+        <source>##### ListenIP
+
+A list of comma-delimited IP addresses that the trapper should listen on.&lt;br&gt;Trapper will listen on all network interfaces if this parameter is missing.
+
+Default: `0.0.0.0`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8d927671" xml:space="preserve">
+        <source>##### ListenPort
+
+The listen port for trapper.
+
+Default: `10051`&lt;br&gt;
+Range: 1024-32767</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0cc86b53" xml:space="preserve">
+        <source>##### LoadModule
+
+The module to load at proxy startup.
+Modules are used to extend the functionality of the proxy.
+The module must be located in the directory specified by LoadModulePath or the path must precede the module name.
+If the preceding path is absolute (starts with '/') then LoadModulePath is ignored.&lt;br&gt;Formats:&lt;br&gt;LoadModule=&lt;module.so&gt;&lt;br&gt;LoadModule=&lt;path/module.so&gt;&lt;br&gt;LoadModule=&lt;/abs\_path/module.so&gt;&lt;br&gt;It is allowed to include multiple LoadModule parameters.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7cb0d475" xml:space="preserve">
+        <source>##### LoadModulePath
+
+The full path to the location of proxy modules.
+The default depends on compilation options.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4c7ecf23" xml:space="preserve">
+        <source>##### LogFile
+
+The name of the log file.
+
+Mandatory: Yes, if LogType is set to *file*; otherwise no</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="13e6856d" xml:space="preserve">
+        <source>##### LogFileSize
+
+The maximum size of a log file in MB.&lt;br&gt;0 - disable automatic log rotation.&lt;br&gt;*Note*: If the log file size limit is reached and file rotation fails, for whatever reason, the existing log file is truncated and started anew.
+
+Default: `1`&lt;br&gt;
+Range: 0-1024</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="333e6ac4" xml:space="preserve">
+        <source>##### LogRemoteCommands
+
+Enable the logging of executed shell commands as warnings.
+
+Default: `0`&lt;br&gt;
+Values: 0 - disabled, 1 - enabled</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3d118128" xml:space="preserve">
+        <source>##### LogType
+
+The type of the log output:&lt;br&gt;*file* - write log to the file specified by LogFile parameter;&lt;br&gt;*system* - write log to syslog;&lt;br&gt;*console* - write log to standard output.
+
+Default: `file`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c4c01b03" xml:space="preserve">
+        <source>##### LogSlowQueries
+
+How long a database query may take before being logged (in milliseconds).&lt;br&gt;0 - don't log slow queries.&lt;br&gt;This option becomes enabled starting with DebugLevel=3.
+
+Default: `0`&lt;br&gt;
+Range: 0-3600000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8d21abb7" xml:space="preserve">
+        <source>##### MaxConcurrentChecksPerPoller
+The maximum number of asynchronous checks that can be executed at once by each HTTP agent poller, agent poller or SNMP poller.
+See [StartHTTPAgentPollers](#starthttpagentpollers), [StartAgentPollers](#startagentpollers), and [StartSNMPPollers](#startsnmppollers).
+
+Default: `1000`&lt;br&gt;
+Range: 1-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3bbd77c8" xml:space="preserve">
+        <source>##### PidFile
+
+The name of the PID file.
+
+Default: `/tmp/zabbix_proxy.pid`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="92cc63b4" xml:space="preserve">
+        <source>
+##### ProxyBufferMode
+
+Specifies history, network discovery and autoregistration data storage mechanism: *disk* - data are stored in database and uploaded from database; *memory* - data are stored in memory and uploaded from memory.
+If buffer runs out of memory the old data will be discarded.
+On shutdown the buffer is discarded.
+*hybrid* - the proxy buffer normally works like in the memory mode until it runs out of memory or the oldest record exceeds the configured age.
+If that happens the buffer is flushed to database and it works like in disk mode until all data have been uploaded and it starts working with memory again.
+On shutdown the memory buffer is flushed to database.
+
+See also: [Proxy memory buffer](/manual/concepts/proxy#memory-buffer).
+
+Default: `disk`&lt;br&gt;
+Values: disk; memory; hybrid</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1289de66" xml:space="preserve">
+        <source>##### ProxyConfigFrequency
+
+How often the proxy retrieves configuration data from Zabbix server in seconds.&lt;br&gt;Active proxy parameter.
+Ignored for passive proxies (see ProxyMode parameter).
+
+Default: `10`&lt;br&gt;
+Range: 1-604800</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a8e60c77" xml:space="preserve">
+        <source>##### ProxyLocalBuffer
+
+The proxy will keep data locally for N hours, even if the data have already been synced with the server.&lt;br&gt;This parameter may be used if local data will be used by third-party applications.
+
+Default: `0`&lt;br&gt;
+Range: 0-720</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f9a4db8a" xml:space="preserve">
+        <source>
+##### ProxyMemoryBufferAge
+
+The maximum age of data in proxy memory buffer, in seconds.
+When enabled (not zero) and records in proxy memory buffer are older, then it forces proxy buffer to switch to database mode until all records are uploaded to server.
+This parameter must be less or equal to ProxyOfflineBuffer parameter.
+
+Default: `0`&lt;br&gt;
+Range: 0;600-864000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ff2de06f" xml:space="preserve">
+        <source>
+##### ProxyMemoryBufferSize
+
+The size of shared memory cache for collected history, discovery, and autoregistration data, in bytes.
+If enabled (not zero) proxy will keep history discovery and autoregistration data in memory unless cache is full or stored records are older than defined ProxyMemoryBufferAge.
+This parameter cannot be used together with ProxyLocalBuffer parameter.
+
+Default: `0`&lt;br&gt;
+Range: 0;128K-2G</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9ff179d3" xml:space="preserve">
+        <source>##### ProxyMode
+
+The proxy operating mode.&lt;br&gt;0 - proxy in the active mode&lt;br&gt;1 - proxy in the passive mode&lt;br&gt;*Note* that (sensitive) proxy configuration data may become available to parties having access to the Zabbix server trapper port when using an active proxy.
+This is possible because anyone may pretend to be an active proxy and request configuration data; authentication does not take place.
+
+Default: `0`&lt;br&gt;
+Range: 0-1</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="de891fc0" xml:space="preserve">
+        <source>##### ProxyOfflineBuffer
+
+The proxy will keep data for N hours in case of no connectivity with Zabbix server.&lt;br&gt;Older data will be lost.
+
+Default: `1`&lt;br&gt;
+Range: 1-720</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a5cda34e" xml:space="preserve">
+        <source>##### Server
+
+If ProxyMode is set to *active mode*:&lt;br&gt;Zabbix server IP address or DNS name (address:port) or [cluster](/manual/concepts/server/ha) (address:port;address2:port) to get configuration data from and send data to.&lt;br&gt;If port is not specified, the default port is used.&lt;br&gt;Cluster nodes must be separated by a semicolon.&lt;br&gt;&lt;br&gt;If ProxyMode is set to *passive mode*:&lt;br&gt;List of comma delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix server.
+Incoming connections will be accepted only from the addresses listed here.
+If IPv6 support is enabled then '127.0.0.1', '::127.0.0.1', '::ffff:127.0.0.1' are treated equally.&lt;br&gt;'::/0' will allow any IPv4 or IPv6 address.
+'0.0.0.0/0' can be used to allow any IPv4 address.
+
+Example: 
+
+```default
+Server=127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+```
+
+Mandatory: yes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6984d380" xml:space="preserve">
+        <source>##### SNMPTrapperFile
+
+A temporary file used for passing data from the SNMP trap daemon to the proxy.&lt;br&gt;Must be the same as in zabbix\_trap\_receiver.pl or SNMPTT configuration file.
+
+Default: `/tmp/zabbix_traps.tmp`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8ab25b82" xml:space="preserve">
+        <source>##### SocketDir
+
+The directory to store IPC sockets used by internal Zabbix services.
+
+Default: `/tmp`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="94ec4682" xml:space="preserve">
+        <source>##### SourceIP
+
+The source IP address for:
+
+-   outgoing connections to Zabbix server
+-   agentless connections (VMware, SSH, JMX, SNMP, Telnet and simple checks)
+-   HTTP agent connections
+-   script item JavaScript HTTP requests
+-   preprocessing JavaScript HTTP requests
+-   connections to the Vault</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d3fc6fd2" xml:space="preserve">
+        <source>##### SSHKeyLocation
+
+The location of public and private keys for SSH checks and actions.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="752b95c3" xml:space="preserve">
+        <source>##### SSLCertLocation
+
+The location of SSL client certificate files for client authentication.&lt;br&gt;This parameter is used in web monitoring only.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="005ddd3a" xml:space="preserve">
+        <source>##### SSLKeyLocation
+
+The location of SSL private key files for client authentication.&lt;br&gt;This parameter is used in web monitoring only.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9e6c8051" xml:space="preserve">
+        <source>##### SSLCALocation
+
+The location of certificate authority (CA) files for SSL server certificate verification.&lt;br&gt;Note that the value of this parameter will be set as the CURLOPT\_CAPATH libcurl option.
+For libcurl versions before 7.42.0, this only has effect if libcurl was compiled to use OpenSSL.
+For more information see the [cURL web page](http://curl.haxx.se/libcurl/c/CURLOPT_CAPATH.html).&lt;br&gt;This parameter is used in web monitoring and in SMTP authentication.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5563dd3f" xml:space="preserve">
+        <source>##### StartAgentPollers
+The number of pre-forked instances of Zabbix agent [pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+See [MaxConcurrentChecksPerPoller](#maxconcurrentchecksperpoller).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="77e3bbd2" xml:space="preserve">
+        <source>##### StartBrowserPollers
+The number of pre-forked instances of browser item [pollers](/manual/concepts/proxy#proxy-process-types-and-threads).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="13933066" xml:space="preserve">
+        <source>##### StartDBSyncers
+
+The number of pre-forked instances of [history syncers](/manual/concepts/proxy#proxy_process_types_and_threads).&lt;br&gt;*Note*: Be careful when changing this value, increasing it may do more harm than good.
+
+Default: `4`&lt;br&gt;
+Range: 1-100</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2d92ef95" xml:space="preserve">
+        <source>##### StartDiscoverers
+
+The number of pre-forked instances of [discovery workers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `5`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="96160e05" xml:space="preserve">
+        <source>##### StartHTTPAgentPollers
+The number of pre-forked instances of HTTP agent [pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+See [MaxConcurrentChecksPerPoller](#maxconcurrentchecksperpoller).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4493a1db" xml:space="preserve">
+        <source>##### StartHTTPPollers
+
+The number of pre-forked instances of [HTTP pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bff9bcdc" xml:space="preserve">
+        <source>##### StartIPMIPollers
+
+The number of pre-forked instances of [IPMI pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `0`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9f5d0d89" xml:space="preserve">
+        <source>##### StartJavaPollers
+
+The number of pre-forked instances of [Java pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `0`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e8b76471" xml:space="preserve">
+        <source>##### StartODBCPollers
+
+The number of pre-forked instances of [ODBC pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fa161a46" xml:space="preserve">
+        <source>##### StartPingers
+
+The number of pre-forked instances of [ICMP pingers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eef37c0d" xml:space="preserve">
+        <source>##### StartPollersUnreachable
+
+The number of pre-forked instances of [pollers for unreachable hosts](/manual/concepts/proxy#proxy_process_types_and_threads) (including IPMI and Java).
+At least one poller for unreachable hosts must be running if regular, IPMI or Java pollers are started.
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9d7927c0" xml:space="preserve">
+        <source>##### StartPollers
+
+The number of pre-forked instances of [pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+
+Default: `5`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8e40eddf" xml:space="preserve">
+        <source>##### StartPreprocessors
+
+The number of pre-started instances of preprocessing [worker](/manual/concepts/proxy#proxy_process_types_and_threads) threads should be set to no less than the available CPU core count.
+More workers should be set if preprocessing is not CPU-bound and has lots of network requests.
+
+Default: `16` (before Zabbix 7.0.6: `3`)&lt;br&gt;
+Range: 1-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8bb450cd" xml:space="preserve">
+        <source>##### StartSNMPPollers
+The number of pre-forked instances of SNMP [pollers](/manual/concepts/proxy#proxy_process_types_and_threads).
+See [MaxConcurrentChecksPerPoller](#maxconcurrentchecksperpoller).
+
+Default: `1`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="43ff6725" xml:space="preserve">
+        <source>##### StartSNMPTrapper
+
+If set to 1, an [SNMP trapper](/manual/concepts/proxy#proxy_process_types_and_threads) process will be started.
+
+Default: `0`&lt;br&gt;
+Range: 0-1</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3943d442" xml:space="preserve">
+        <source>##### StartTrappers
+
+The number of pre-forked instances of [trappers](/manual/concepts/proxy#proxy_process_types_and_threads).&lt;br&gt;Trappers accept incoming connections from Zabbix sender and active agents.
+
+Default: `5`&lt;br&gt;
+Range: 0-1000</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3a4ddabb" xml:space="preserve">
+        <source>##### StartVMwareCollectors
+
+The number of pre-forked [VMware collector](/manual/concepts/proxy#proxy_process_types_and_threads) instances.
+
+Default: `0`&lt;br&gt;
+Range: 0-250</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="32b0fe66" xml:space="preserve">
+        <source>##### StatsAllowedIP
+
+A list of comma-delimited IP addresses, optionally in CIDR notation, or DNS names of external Zabbix instances.
+The stats request will be accepted only from the addresses listed here.
+If this parameter is not set no stats requests will be accepted.&lt;br&gt;If IPv6 support is enabled then '127.0.0.1', '::127.0.0.1', '::ffff:127.0.0.1' are treated equally and '::/0' will allow any IPv4 or IPv6 address.
+'0.0.0.0/0' can be used to allow any IPv4 address.
+
+Example:
+
+```default
+StatsAllowedIP=127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="136f6bfe" xml:space="preserve">
+        <source>##### Timeout
+
+Specifies how long to wait (in seconds) for establishing connection and exchanging data with Zabbix server, agent, web service, and legacy SNMP checks (single OID number or string).
+
+This parameter defines the duration for various communication operations:
+
+-   Remote command execution on Zabbix agent
+-   SSH / Telnet command execution
+-   Rescheduling of items when IPMI interface becomes unavailable
+-   Sending response to Zabbix server when failing to exchange data due to rights or encryption issues
+-   Deadline for IPC asynchronous sockets and runtime control options
+-   Asynchronous poller DNS requests
+-   Response for active check heartbeat
+-   Retrieval of Zabbix agent data (values) from active agents
+-   Retrieval of data from Zabbix sender
+-   Sending active check list to Zabbix agent
+
+This timeout will **not** be used for those checks that have [flexible timeout](/manual/config/items/item#item-timeout) settings configured in the frontend (on global, proxy, or per-item level). 
+For example, SNMP `walk[OID]` and `get[OID]` items use the configured timeout from the frontend; legacy SNMP checks still use the server timeout value.
+
+
+Default: `3`&lt;br&gt;
+Range: 1-30</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b2420c82" xml:space="preserve">
+        <source>##### TLSAccept
+
+What incoming connections to accept from Zabbix server.
+Used for a passive proxy, ignored on an active proxy.
+Multiple values can be specified, separated by comma:&lt;br&gt;*unencrypted* - accept connections without encryption (default)&lt;br&gt;*psk* - accept connections with TLS and a pre-shared key (PSK)&lt;br&gt;*cert* - accept connections with TLS and a certificate
+
+Mandatory: yes for passive proxy, if TLS certificate or PSK parameters are defined (even for *unencrypted* connection); otherwise no</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a1178240" xml:space="preserve">
+        <source>##### TLSCAFile
+
+The full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a8ec843d" xml:space="preserve">
+        <source>##### TLSCertFile
+The full pathname of a file containing the proxy certificate or certificate chain, used for encrypted communications between Zabbix components.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c9ea574f" xml:space="preserve">
+        <source>##### TLSCipherAll
+
+The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string.
+Override the default ciphersuite selection criteria for certificate- and PSK-based encryption.
+
+Example:
+
+```default
+TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="985d238a" xml:space="preserve">
+        <source>##### TLSCipherAll13
+
+The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3.
+Override the default ciphersuite selection criteria for certificate- and PSK-based encryption.
+
+Example for GnuTLS: 
+
+```default
+NONE:+VERS-TLS1.2:+ECDHE-RSA:+RSA:+ECDHE-PSK:+PSK:+AES-128-GCM:+AES-128-CBC:+AEAD:+SHA256:+SHA1:+CURVE-ALL:+COMP-NULL::+SIGN-ALL:+CTYPE-X.509
+```
+
+Example for OpenSSL: 
+
+```default
+EECDH+aRSA+AES128:RSA+aRSA+AES128:kECDHEPSK+AES128:kPSK+AES128
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ccd8c768" xml:space="preserve">
+        <source>##### TLSCipherCert
+
+The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string.
+Override the default ciphersuite selection criteria for certificate-based encryption.
+
+Example for GnuTLS: 
+
+```default
+NONE:+VERS-TLS1.2:+ECDHE-RSA:+RSA:+AES-128-GCM:+AES-128-CBC:+AEAD:+SHA256:+SHA1:+CURVE-ALL:+COMP-NULL:+SIGN-ALL:+CTYPE-X.509
+```
+
+Example for OpenSSL: 
+
+```default
+EECDH+aRSA+AES128:RSA+aRSA+AES128
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d746a953" xml:space="preserve">
+        <source>##### TLSCipherCert13
+
+The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3.
+Override the default ciphersuite selection criteria for certificate-based encryption.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5d6b530a" xml:space="preserve">
+        <source>##### TLSCipherPSK
+
+The GnuTLS priority string or OpenSSL (TLS 1.2) cipher string.
+Override the default ciphersuite selection criteria for PSK-based encryption.
+
+Example for GnuTLS: 
+
+```default
+NONE:+VERS-TLS1.2:+ECDHE-PSK:+PSK:+AES-128-GCM:+AES-128-CBC:+AEAD:+SHA256:+SHA1:+CURVE-ALL:+COMP-NULL:+SIGN-ALL
+```
+
+Example for OpenSSL: 
+
+```default
+kECDHEPSK+AES128:kPSK+AES128
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="afe5c125" xml:space="preserve">
+        <source>##### TLSCipherPSK13
+
+The cipher string for OpenSSL 1.1.1 or newer in TLS 1.3.
+Override the default ciphersuite selection criteria for PSK-based encryption.
+
+Example:
+
+```default
+TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b6a5938b" xml:space="preserve">
+        <source>##### TLSConnect
+
+How the proxy should connect to Zabbix server.
+Used for an active proxy, ignored on a passive proxy.
+Only one value can be specified:&lt;br&gt;*unencrypted* - connect without encryption (default)&lt;br&gt;*psk* - connect using TLS and a pre-shared key (PSK)&lt;br&gt;*cert* - connect using TLS and a certificate
+
+Mandatory: yes for active proxy, if TLS certificate or PSK parameters are defined (even for *unencrypted* connection); otherwise no</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4ff06d66" xml:space="preserve">
+        <source>##### TLSCRLFile
+
+The full pathname of a file containing revoked certificates.
+This parameter is used for encrypted communications between Zabbix components.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2cc39b48" xml:space="preserve">
+        <source>##### TLSKeyFile
+
+The full pathname of a file containing the proxy private key, used for encrypted communications between Zabbix components.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0f2bf96e" xml:space="preserve">
+        <source>##### TLSPSKFile
+
+The full pathname of a file containing the proxy pre-shared key, used for encrypted communications with Zabbix server.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b57e989d" xml:space="preserve">
+        <source>##### TLSPSKIdentity
+
+The pre-shared key identity string, used for encrypted communications with Zabbix server.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c8d8910c" xml:space="preserve">
+        <source>##### TLSServerCertIssuer
+
+The allowed server certificate issuer.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="89726b49" xml:space="preserve">
+        <source>##### TLSServerCertSubject
+
+The allowed server certificate subject.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="18ebe014" xml:space="preserve">
+        <source>##### TmpDir
+
+The temporary directory.
+
+Default: `/tmp`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4880108e" xml:space="preserve">
+        <source>##### TrapperTimeout
+
+Specifies timeout in seconds for: &lt;br&gt; - retrieval of configuration data from the Zabbix server;&lt;br&gt; - global script execution or remote command execution.
+
+Default: `300`&lt;br&gt;
+Range: 1-300</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4d4f80c6" xml:space="preserve">
+        <source>##### UnavailableDelay
+
+How often a host is checked for availability during the [unavailability](/manual/appendix/items/unreachability#unavailable-interface) period in seconds.
+
+Default: `60`&lt;br&gt;
+Range: 1-3600</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fad94d05" xml:space="preserve">
+        <source>##### UnreachableDelay
+
+How often a host is checked for availability during the [unreachability](/manual/appendix/items/unreachability#unreachable-interface) period in seconds.
+
+Default: `15`&lt;br&gt;
+Range: 1-3600</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="316715df" xml:space="preserve">
+        <source>##### UnreachablePeriod
+
+After how many seconds of [unreachability](/manual/appendix/items/unreachability#unreachable-interface) treat a host as unavailable.
+
+Default: `45`&lt;br&gt;
+Range: 1-3600</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="12e5d15b" xml:space="preserve">
+        <source>##### User
+
+Drop privileges to a specific, existing user on the system.&lt;br&gt;Only has effect if run as 'root' and AllowRoot is disabled.
+
+Default: `zabbix`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="df11844d" xml:space="preserve">
+        <source>##### Vault
+
+The vault provider:&lt;br&gt;*HashiCorp* - HashiCorp KV Secrets Engine version 2&lt;br&gt;*CyberArk*  - CyberArk Central Credential Provider&lt;br&gt;Must match the vault provider set in the frontend.
+
+Default: `HashiCorp`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b096e1d2" xml:space="preserve">
+        <source>##### VaultDBPath
+Vault path or query, depending on the Vault, from where credentials for database will be retrieved by keys.
+
+The keys used for [HashiCorp](/manual/config/secrets/hashicorp#retrieving-database-credentials) are 'password' and 'username'.
+
+Example path with VaultPrefix=/v1/secret/data/zabbix/:
+
+```default
+database
+```
+
+Example path without VaultPrefix:
+
+```default
+secret/zabbix/database
+```
+
+The keys used for [CyberArk](/manual/config/secrets/cyberark#database-credentials) are 'Content' and 'UserName'.
+
+Example: 
+
+```default
+AppID=zabbix_server&amp;Query=Safe=passwordSafe;Object=zabbix_proxy_database
+```
+
+This option can only be used if DBUser and DBPassword are not specified.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8d45efef" xml:space="preserve">
+        <source>##### VaultPrefix
+A custom prefix for Vault path or query, depending on the Vault.
+The most suitable defaults will be used if not specified.&lt;br&gt;Note that 'data' is automatically appended after mountpoint for HashiCorp if VaultPrefix is not specified.
+
+Example prefix for Hashicorp: 
+
+```default
+v1/secret/data/zabbix/
+```
+
+Example prefix for Cyberark: 
+
+```default
+/AIMWebService/api/Accounts?
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2a2c177c" xml:space="preserve">
+        <source>##### VaultTLSCertFile
+
+The name of the SSL certificate file used for client authentication.
+The certificate file must be in PEM1 format.&lt;br&gt;If the certificate file contains also the private key, leave the SSL key file field empty.&lt;br&gt;The directory containing this file is specified by the SSLCertLocation configuration parameter.&lt;br&gt;This option can be omitted, but is recommended for CyberArkCCP vault.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7d66e718" xml:space="preserve">
+        <source>##### VaultTLSKeyFile
+
+The name of the SSL private key file used for client authentication.
+The private key file must be in PEM1 format.&lt;br&gt;The directory containing this file is specified by the SSLKeyLocation configuration parameter.&lt;br&gt;This option can be omitted, but is recommended for CyberArkCCP vault.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="54de6e11" xml:space="preserve">
+        <source>##### VaultToken
+
+The HashiCorp vault authentication token that should have been generated exclusively for Zabbix proxy with read-only permission to the path specified in the optional VaultDBPath configuration parameter.&lt;br&gt;It is an error if VaultToken and the VAULT\_TOKEN environment variable are defined at the same time.
+
+Mandatory: Yes, if Vault is set to *HashiCorp*; otherwise no</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0ad4c413" xml:space="preserve">
+        <source>##### VaultURL
+
+The vault server HTTP\[S\] URL.
+The system-wide CA certificates directory will be used if SSLCALocation is not specified.
+
+Default: `https://127.0.0.1:8200`</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="25ec9d34" xml:space="preserve">
+        <source>##### VMwareCacheSize
+
+The shared memory size for storing VMware data.&lt;br&gt;A VMware internal check zabbix\[vmware,buffer,...\] can be used to monitor the VMware cache usage (see [Internal checks](/manual/config/items/itemtypes/internal)).&lt;br&gt;Note that shared memory is not allocated if there are no vmware collector instances configured to start.
+
+Default: `8M`&lt;br&gt;
+Range: 256K-2G</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cd0433e9" xml:space="preserve">
+        <source>##### VMwareFrequency
+
+The delay in seconds between data gathering from a single VMware service.&lt;br&gt;This delay should be set to the least update interval of any VMware monitoring item.
+
+Default: `60`&lt;br&gt;
+Range: 10-86400</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4eb71305" xml:space="preserve">
+        <source>##### VMwarePerfFrequency
+
+The delay in seconds between performance counter statistics retrieval from a single VMware service.&lt;br&gt;This delay should be set to the least update interval of any VMware monitoring [item](/manual/vm_monitoring/vmware_keys#footnotes) that uses VMware performance counters.
+
+Default: `60`&lt;br&gt;
+Range: 10-86400</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c2a39b44" xml:space="preserve">
+        <source>##### VMwareTimeout
+
+The maximum number of seconds a vmware collector will wait for a response from VMware service (vCenter or ESX hypervisor).
+
+Default: `10`&lt;br&gt;
+Range: 1-300</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="336a13b8" xml:space="preserve">
+        <source>##### WebDriverURL
+WebDriver interface HTTP\[S\] URL.
+
+Example (used with Selenium WebDriver standalone server):
+
+```default
+WebDriverURL=http://localhost:4444
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9f551d31" xml:space="preserve">
+        <source>#### Footnotes
+
+^**1**^ DBSocket and DBPort are mutually exclusive in proxy configuration.
+Specify only one, or leave both undefined.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/config/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

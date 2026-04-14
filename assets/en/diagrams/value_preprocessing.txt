@@ -1,0 +1,65 @@
+@startuml
+title Value Preprocessing
+
+database "History Cache" as history
+participant Manager as manager
+box "Task queue"
+queue "Pending Tasks" as pending
+queue "Finished Tasks" as finished
+end box
+collections Worker as worker
+
+== normal item ==
+[-> manager++ : preprocess item value
+manager -> pending : create new preprocessing task
+manager --> worker-- : notify worker
+
+activate worker
+pending <- worker++ : get new task
+pending -> worker-- :
+worker -> worker : preprocess value
+finished <- worker : return finished task to queue
+manager <-- worker: notify manager
+deactivate worker
+activate manager
+
+manager -> finished++ : get finished task
+manager <- finished--
+manager -> history-- : flush processed value
+
+== master item ==
+[-> manager++ : preprocess item value
+manager -> pending : create new preprocessing task
+manager --> worker-- : notify worker
+
+activate worker
+pending <- worker++ : get new task
+pending -> worker-- :
+worker -> worker : preprocess value
+finished <- worker : return finished task to queue
+manager <-- worker: notify manager
+deactivate worker
+activate manager
+
+manager -> finished++ : get finished task
+manager <- finished--
+manager -> history : flush processed value
+loop for each dependent item
+manager -> pending : create dependent item preprocessing task
+end
+manager --> worker-- : notify all workers
+
+activate worker
+pending <- worker++ : get new task
+pending -> worker-- :
+worker -> worker : preprocess value
+finished <- worker : return finished task to queue
+manager <-- worker: notify manager
+deactivate worker
+activate manager
+
+manager -> finished++ : get finished task
+manager <- finished--
+manager -> history-- : flush processed value
+
+@enduml

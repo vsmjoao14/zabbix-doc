@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/user/object.md">
+    <body>
+      <trans-unit id="0834cf88" xml:space="preserve">
+        <source># User object
+
+The following objects are directly related to the `user` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0ecc45be" xml:space="preserve">
+        <source>### User
+
+The user object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|userid|ID|ID of the user.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|username|string|User's name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for [provisioned users](/manual/web_interface/frontend_sections/users/authentication#default-authentication) if the user is linked to a [user directory](/manual/api/reference/userdirectory/object) (`userdirectoryid` is set to a valid value that is not "0"), and user directory provisioning status is enabled (`provision_status` of [User directory object](/manual/api/reference/userdirectory/object#userdirectory) is set to "1"), and authentication status of all LDAP or SAML provisioning is enabled (`ldap_jit_status` of [Authentication object](/manual/api/reference/authentication/object#authentication) is set to "Enabled for configured LDAP IdPs" or `saml_jit_status` of [Authentication object](/manual/api/reference/authentication/object#authentication) is set to "Enabled for configured SAML IdPs")|
+|passwd|string|User's password.&lt;br&gt;&lt;br&gt;The value of this parameter can be an empty string if the user is linked to a [user directory](/manual/api/reference/userdirectory/object).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*|
+|roleid|ID|ID of the role of the user.&lt;br&gt;&lt;br&gt;Note that users without a role can log into Zabbix only using [LDAP](/manual/web_interface/frontend_sections/users/authentication/ldap) or [SAML](/manual/web_interface/frontend_sections/users/authentication/saml) authentication, provided their LDAP/SAML information matches the user group mappings configured in Zabbix.|
+|attempt\_clock|timestamp|Time of the last unsuccessful login attempt.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|attempt\_failed|integer|Recent failed login attempt count.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|attempt\_ip|string|IP address from where the last unsuccessful login attempt came from.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|autologin|integer|Whether to enable auto-login.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* auto-login disabled;&lt;br&gt;1 - auto-login enabled.|
+|autologout|string|User session life time. Accepts seconds and time unit with suffix. If set to 0s, the session will never expire.&lt;br&gt;&lt;br&gt;Default: 15m.|
+|lang|string|Language code of the user's language, for example, `en_US`.&lt;br&gt;&lt;br&gt;Default: `default` - system default.|
+|name|string|Name of the user.|
+|provisioned|integer|Whether the user has been [provisioned](/manual/api/reference/user/provision).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not provisioned;&lt;br&gt;1 - provisioned.&lt;br&gt;&lt;br&gt;This property is supported since Zabbix 7.0.9.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|refresh|string|Automatic refresh period. Accepts seconds or time unit with suffix (e.g., 30s, 90s, 1m, 1h).&lt;br&gt;&lt;br&gt;Default: 30s.|
+|rows\_per\_page|integer|Amount of object rows to show per page.&lt;br&gt;&lt;br&gt;Default: 50.|
+|surname|string|Surname of the user.|
+|theme|string|User's theme.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;`default` - *(default)* system default;&lt;br&gt;`blue-theme` - Blue;&lt;br&gt;`dark-theme` - Dark;&lt;br&gt;`hc-light` - High-contrast light;&lt;br&gt;`hc-dark` - High-contrast dark.|
+|ts_provisioned|timestamp|Time when the latest [provisioning](/manual/api/reference/user/provision) operation was made.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)|
+|url|string|URL of the page to redirect the user to after logging in.|
+|userdirectoryid|ID|ID of the [user directory](/manual/api/reference/userdirectory/object) that the user in linked to.&lt;br&gt;&lt;br&gt;Used for provisioning (creating or updating), as well as to login a user that is linked to a user directory.&lt;br&gt;&lt;br&gt;For login operations the value of this property will have priority over the `userdirectoryid` property of [user groups](/manual/api/reference/usergroup/object#user-group) that the user belongs to.&lt;br&gt;&lt;br&gt;Default: 0.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)|
+|timezone|string|User's time zone, for example, `Europe/London`, `UTC`.&lt;br&gt;&lt;br&gt;Default: `default` - system default.&lt;br&gt;&lt;br&gt;For the full list of supported time zones please refer to [PHP documentation](https://www.php.net/manual/en/timezones.php).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1ad487be" xml:space="preserve">
+        <source>### Media
+
+The media object has the following properties.
+
+|Property|Type|Description|
+|--|--|------|
+|mediaid|ID|ID of the user's media.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|mediatypeid|ID|ID of the media type used by the user's media.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|sendto|string/array|Address, user name or other identifier of the recipient.&lt;br&gt;&lt;br&gt;If `type` of [Media type](/manual/api/reference/mediatype/object#mediatype) is set to "Email", values are represented as array. For other types of [Media types](/manual/api/reference/mediatype/object#mediatype), value is represented as a string.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|active|integer|Whether the media is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|severity|integer|Trigger severities to send notifications about.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - Not classified;&lt;br&gt;2 - Information;&lt;br&gt;4 - Warning;&lt;br&gt;8 - Average;&lt;br&gt;16 - High;&lt;br&gt;32 - Disaster.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 48 for Average, High, and Disaster).&lt;br&gt;&lt;br&gt;Default: 63.|
+|period|string|Time when the notifications can be sent as a [time period](/manual/appendix/time_period) or user macros separated by a semicolon.&lt;br&gt;&lt;br&gt;Default: 1-7,00:00-24:00.|
+|provisioned|integer|Whether the user has been [provisioned](/manual/api/reference/user/provision).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not provisioned;&lt;br&gt;1 - provisioned.&lt;br&gt;&lt;br&gt;This property is supported since Zabbix 7.0.9.|
+|userdirectory_mediaid|ID|User directory media mapping ID for provisioned media.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

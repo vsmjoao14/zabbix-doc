@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/acknowledgment/suppression.md">
+    <body>
+      <trans-unit id="0d6af14b" xml:space="preserve">
+        <source># 1 Problem suppression</source>
+        <target># 1 Supressão de problemas
+
+COMENTE https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/acknowledgment/suppression.md?at=refs%2Fheads%2Frelease%2F6.4
+CONTEXTO 0d6af14b
+RECURSO Documentação 6.4•manual/acknowledgement/suppression.xliff</target>
+      </trans-unit>
+      <trans-unit id="dd253226" xml:space="preserve">
+        <source>#### Overview
+
+Problem suppression offers a way of temporarily hiding a problem that 
+can be dealt with later. This is useful for cleaning up the problem list 
+in order to give the highest priority to the most urgent issues. 
+For example, sometimes an issue may arise on the weekend that is not 
+urgent enough to be dealt with immediately, so it can be "snoozed" 
+until Monday morning.
+
+Problem suppression allows to hide a *single* problem, in contrast to problem 
+suppression through host maintenance when all problems 
+of the maintenance host are hidden.
+
+Operations for trigger actions will be paused for suppressed problems the same 
+way as it is done with [host maintenance](/manual/maintenance).</source>
+        <target>#### Visão geral 
+
+A supressão de problemas oferece uma maneira de temporariamente ocultar um problema que pode ser resolvido posteriormente. Isso é útil para limpar a lista de problemas, dando alta prioridade às questões mais urgentes. Por exemplo, às vezes surge um problema no fim de semana que não é urgente o suficiente para ser resolvido imediatamente, então pode ser "adiado" até segunda-feira de manhã.
+
+A supressão de problemas permite ocultar um _único_ problema, ao contrário da supressão de problemas por meio da manutenção do host, quando todos os problemas do host em manutenção são ocultados.
+
+Operações para ações de triggers serão pausadas para problemas suprimidos da mesma forma que é feito com a manutenção do host [host maintenance](/manual/maintenance).</target>
+      </trans-unit>
+      <trans-unit id="d96cee1e" xml:space="preserve">
+        <source>#### Configuration
+
+A problem can be suppressed through the **[problem update](/manual/acknowledgment#updating-problems)** 
+window, where suppression is one of the problem update options along with 
+commenting, changing severity, acknowledging, etc. 
+
+A problem may also be unsuppressed through the same problem 
+update window.</source>
+        <target>#### Configuração 
+
+
+Um problema pode ser suprimido através da janela de atualização de problemas **[problem update](/manual/acknowledgment#updating-problems)**, onde a supressão é uma das opções de atualização do problema, juntamente com comentários, alteração de gravidade, reconhecimento, etc.
+
+Um problema também pode ser desativado através da mesma janela de atualização de problemas.</target>
+      </trans-unit>
+      <trans-unit id="7827d22e" xml:space="preserve">
+        <source>#### Display
+
+Once suppressed the problem is marked by a blinking 
+![](../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_suppression.png) 
+suppression icon in the *Info* column, before being hidden. 
+
+The suppression icon is blinking while the suppression task is in the waiting list. 
+Once the task manager has suppressed the problem, the icon will stop blinking. 
+If the suppression icon keeps blinking for a long time, this may indicate a server problem, 
+for example, if the server is down and the task manager cannot complete the task. 
+The same logic applies to unsuppression. In the short period after the task is 
+submitted and the server has not completed it, the unsuppression icon is blinking. 
+
+A suppressed problem may be both hidden or shown, depending on the problem filter/widget settings.
+
+When shown in the problem list, a suppressed problem is marked by the suppression icon and 
+suppression details are shown on mouseover:
+
+![](../../../assets/en/manual/web_interface/suppressed_problem_listed.png)
+
+Suppression details are also displayed in a popup when positioning the mouse on the suppression 
+icon in the *Actions* column.</source>
+        <target>#### Exibição 
+
+Uma vez suprimido, o problema é marcado por um ícone de supressão piscando na coluna de * Informações*
+![](../../../assets/en/manual/web_interface/frontend_sections/monitoring/icon_suppression.png) , antes de ser ocultado. 
+
+O ícone de supressão pisca enquanto a tarefa de supressão está na lista de espera.
+Assim que o gerenciador de tarefas suprimir o problema, o ícone parará de piscar.
+Se o ícone de supressão continuar piscando por um longo período, isso pode indicar um problema no servidor, por exemplo, se o servidor estiver inativo e o gerenciador de tarefas não puder concluir a tarefa.
+A mesma lógica se aplica à dessupressão. No curto período após a submissão da tarefa e o servidor não tiver concluído, o ícone de dessupressão estará piscando.
+
+Um problema suprimido pode ser tanto oculto quanto mostrado, dependendo das configurações do filtro/widget de problema.
+
+Quando mostrado na lista de problemas, um problema suprimido é marcado pelo ícone de supressão e os detalhes da supressão são mostrados ao passar o mouse sobre ele:
+
+![](../../../assets/en/manual/web_interface/suppressed_problem_listed.png)
+
+Detalhes de supressão também são exibidos em um pop-up ao posicionar o mouse sobre o ícone de supressão na coluna *Ações*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

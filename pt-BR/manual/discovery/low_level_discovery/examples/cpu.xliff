@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/examples/cpu.md">
+    <body>
+      <trans-unit id="c2b618f4" xml:space="preserve">
+        <source># 3 Discovery of CPUs and CPU cores
+
+In a similar way as [file
+systems](/manual/discovery/low_level_discovery#configuring_low-level_discovery)
+are discovered, it is possible to also discover CPUs and CPU cores.</source>
+        <target># 3 Descoberta de CPUs e núcleos de CPU
+
+De maneira semelhante ao [arquivo
+sistemas](/manual/discovery/low_level_discovery#configuring_low-level_discovery)
+são descobertos, é possível descobrir também CPUs e núcleos de CPU.</target>
+      </trans-unit>
+      <trans-unit id="3494efeb" xml:space="preserve">
+        <source>#### Item key
+
+The item key to use in the [discovery
+rule](/manual/discovery/low_level_discovery#discovery_rule) is
+
+    system.cpu.discovery</source>
+        <target>#### Chave do item
+
+A chave do item a ser usada na [regra de descoberta](/manual/discovery/low_level_discovery#discovery_rule) é
+
+    system.cpu.discovery</target>
+      </trans-unit>
+      <trans-unit id="33246748" xml:space="preserve">
+        <source>#### Supported macros
+
+This discovery key returns two macros - {\#CPU.NUMBER} and
+{\#CPU.STATUS} identifying the CPU order number and status respectively.
+It enumerates processors from 0 to N - 1, where N is total processor count.
+
+```json
+[
+    {
+        "{#CPU.NUMBER}": 0,
+        "{#CPU.STATUS}": "online"
+    },
+    {
+        "{#CPU.NUMBER}": 1,
+        "{#CPU.STATUS}": "offline"
+    },
+    {
+        "{#CPU.NUMBER}": 2,
+        "{#CPU.STATUS}": "unknown" /* "unknown" is only on Windows */
+    },
+    {
+        "{#CPU.NUMBER}": 3,
+        "{#CPU.STATUS}": "online"
+    }
+]
+```
+
+Note that a clear distinction cannot be made between actual, physical
+processors, cores and hyperthreads. {\#CPU.STATUS} on Linux, UNIX and
+BSD systems returns the status of the processor, which can be either
+"online" or "offline". On Windows systems, this same macro may represent
+a third value - "unknown" - which indicates that a processor has been
+detected, but no information has been collected for it yet.
+
+CPU discovery relies on the agent's collector process to remain
+consistent with the data provided by the collector and save resources on
+obtaining the data. This has the effect of this item key not working
+with the test (-t) command line flag of the agent binary, which will
+return a NOT\_SUPPORTED status and an accompanying message indicating
+that the collector process has not been started.
+
+Item prototypes that can be created based on CPU discovery include, for
+example:
+
+-   `system.cpu.util[{#CPU.NUMBER},&lt;type&gt;,&lt;mode&gt;]`
+-   `system.hw.cpu[{#CPU.NUMBER},&lt;info&gt;]`
+
+For detailed item key description, see [Zabbix agent item
+keys](/manual/config/items/itemtypes/zabbix_agent#supported_item_keys).</source>
+        <target>#### Macros suportadas
+
+Esta chave de descoberta retorna duas macros - {\#CPU.NUMBER} e
+{\#CPU.STATUS} identificando o número de ordem da CPU e o status,
+respectivamente. Ela enumera os processadores de 0 a N - 1, onde N é o
+número total de processadores.
+
+```json
+[
+    {
+        "{#CPU.NUMBER}": 0,
+        "{#CPU.STATUS}": "online"
+    },
+    {
+        "{#CPU.NUMBER}": 1,
+        "{#CPU.STATUS}": "offline"
+    },
+    {
+        "{#CPU.NUMBER}": 2,
+        "{#CPU.STATUS}": "unknown" /* "unknown" só existe no Windows */
+    },
+    {
+        "{#CPU.NUMBER}": 3,
+        "{#CPU.STATUS}": "online"
+    }
+]
+```
+
+Observe que não é possível fazer uma distinção clara entre processadores
+físicos reais, núcleos e hyperthreads. {\#CPU.STATUS} em sistemas Linux,
+UNIX e BSD retorna o status do processador, que pode ser "online" ou
+"offline". Em sistemas Windows, essa mesma macro pode representar um
+terceiro valor - "unknown" - que indica que um processador foi detectado,
+mas ainda não foram coletadas informações para ele.
+
+A descoberta de CPU depende do processo coletor do agent para permanecer
+consistente com os dados fornecidos pelo coletor e economizar recursos na
+obtenção dos dados. Isso faz com que essa chave de item não funcione com
+o parâmetro de linha de comando de teste (-t) do binário do agent, que
+retornará um status NOT\_SUPPORTED e uma mensagem indicando que o processo
+coletor não foi iniciado.
+
+Protótipos de item que podem ser criados com base na descoberta de CPU
+incluem, por exemplo:
+
+-   `system.cpu.util[{#CPU.NUMBER},&lt;type&gt;,&lt;mode&gt;]`
+-   `system.hw.cpu[{#CPU.NUMBER},&lt;info&gt;]`
+
+Para uma descrição detalhada da chave de item, consulte [Chaves de item do Zabbix agent](/manual/config/items/itemtypes/zabbix_agent#supported_item_keys).</target>
+      </trans-unit>
+      <trans-unit id="c862efec" xml:space="preserve">
+        <source>
+#### Notes on discovered performance counter items on NUMA systems
+
+Some [Windows performance counters](/manual/config/items/perfcounters) might be not available for some of the logical processors at NUMA systems.
+
+For example, items discovered with an item prototype with the key below might work only for the first NUMA node. Items for the other NUMA nodes might be in unsupported state.
+
+```
+perf_counter[\Processor({#CPU.NUMBER})\% Processor Time,60]
+```
+
+Also, a discovery rule with key "system.cpu.discovery" does not provide any low-level discovery macro values to substitute into such performance counters as:
+
+```
+perf_counter["\Processor Information(&lt;NUMA node index&gt;,&lt;CPU index in NUMA node&gt;)\% Processor Time",60]
+```
+
+While [system.cpu.util](/manual/appendix/items/system_cpu_util) items rely on different performance counters
+to monitor CPU utilization percentage depending on the processor group count and processor count.
+Also, there is a rare bug related to [processor groups on Windows](/manual/installation/known_issues#win-proc-groups).</source>
+        <target>#### Observações sobre itens de contadores de desempenho descobertos em sistemas NUMA
+
+Alguns [contadores de desempenho do Windows](/manual/config/items/perfcounters) podem não estar disponíveis para alguns dos processadores lógicos em sistemas NUMA.
+
+Por exemplo, itens descobertos com um protótipo de item com a chave abaixo podem funcionar apenas para o primeiro nó NUMA. Itens para os outros nós NUMA podem estar em estado não suportado.
+
+```
+perf_counter[\Processor({#CPU.NUMBER})\% Processor Time,60]
+```
+
+Além disso, uma regra de descoberta com a chave "system.cpu.discovery" não fornece nenhum valor de macro de descoberta de baixo nível para substituir nesses contadores de desempenho, como:
+
+```
+perf_counter["\Processor Information(&lt;NUMA node index&gt;,&lt;CPU index in NUMA node&gt;)\% Processor Time",60]
+```
+
+Enquanto os itens [system.cpu.util](/manual/appendix/items/system_cpu_util) dependem de diferentes contadores de desempenho
+para monitorar a porcentagem de utilização da CPU, dependendo da contagem de grupos de processadores e da contagem de processadores.
+Além disso, existe um bug raro relacionado a [grupos de processadores no Windows](/manual/installation/known_issues#win-proc-groups).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

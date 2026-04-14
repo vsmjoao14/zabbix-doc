@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/aggregate.md">
+    <body>
+      <trans-unit id="ee60e21e" xml:space="preserve">
+        <source># 1 Aggregate functions
+
+Except where stated otherwise, all functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+Aggregate functions can work with either:
+
+-   history of items, for example, `min(/host/key,1h)`
+-   [foreach functions](/manual/appendix/functions/aggregate/foreach) as
+    the only parameter, for example, `min(last_foreach(/*/key))` (only in calculated items; cannot be used in triggers)
+
+The functions are listed without additional information. Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[avg](#avg)|The average value of an item within the defined evaluation period.|
+|[bucket_percentile](#bucket-percentile)|Calculates the percentile from the buckets of a histogram.|
+|[count](#count)|The count of values in an array returned by a foreach function.|
+|[histogram_quantile](#histogram-quantile)|Calculates the φ-quantile from the buckets of a histogram.|
+|[item_count](#item-count)|The count of existing items in configuration that match the filter criteria.|
+|[kurtosis](#kurtosis)|The "tailedness" of the probability distribution in collected values within the defined evaluation period.|
+|[mad](#mad)|The median absolute deviation in collected values within the defined evaluation period.|
+|[max](#max)|The highest value of an item within the defined evaluation period.|
+|[min](#min)|The lowest value of an item within the defined evaluation period.|
+|[skewness](#skewness)|The asymmetry of the probability distribution in collected values within the defined evaluation period.|
+|[stddevpop](#stddevpop)|The population standard deviation in collected values within the defined evaluation period.|
+|[stddevsamp](#stddevsamp)|The sample standard deviation in collected values within the defined evaluation period.|
+|[sum](#sum)|The sum of collected values within the defined evaluation period.|
+|[sumofsquares](#sumofsquares)|The sum of squares in collected values within the defined evaluation period.|
+|[varpop](#varpop)|The population variance of collected values within the defined evaluation period.|
+|[varsamp](#varsamp)|The sample variance of collected values within the defined evaluation period.|</source>
+        <target># 1 Funções agregadas
+
+Exceto quando indicado de outra forma, todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Itens calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções agregadas podem trabalhar com:
+
+-   histórico de items, por exemplo, `min(/host/key,1h)`
+-   [funções foreach](/manual/appendix/functions/aggregate/foreach) como
+    o único parâmetro, por exemplo, `min(last_foreach(/*/key))` (apenas em itens calculados; não pode ser usado em triggers)
+
+As funções são listadas sem informações adicionais. Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[avg](#avg)|O valor médio de um item dentro do período de avaliação definido.|
+|[bucket_percentile](#bucket-percentile)|Calcula o percentil a partir dos buckets de um histograma.|
+|[count](#count)|A contagem de valores em um array retornado por uma função foreach.|
+|[histogram_quantile](#histogram-quantile)|Calcula o φ-quantil a partir dos buckets de um histograma.|
+|[item_count](#item-count)|A contagem de itens existentes na configuração que correspondem aos critérios de filtro.|
+|[kurtosis](#kurtosis)|A "caudacidade" da distribuição de probabilidade nos valores coletados dentro do período de avaliação definido.|
+|[mad](#mad)|O desvio absoluto da mediana nos valores coletados dentro do período de avaliação definido.|
+|[max](#max)|O maior valor de um item dentro do período de avaliação definido.|
+|[min](#min)|O menor valor de um item dentro do período de avaliação definido.|
+|[skewness](#skewness)|A assimetria da distribuição de probabilidade nos valores coletados dentro do período de avaliação definido.|
+|[stddevpop](#stddevpop)|O desvio padrão da população nos valores coletados dentro do período de avaliação definido.|
+|[stddevsamp](#stddevsamp)|O desvio padrão da amostra nos valores coletados dentro do período de avaliação definido.|
+|[sum](#sum)|A soma dos valores coletados dentro do período de avaliação definido.|
+|[sumofsquares](#sumofsquares)|A soma dos quadrados nos valores coletados dentro do período de avaliação definido.|
+|[varpop](#varpop)|A variância da população dos valores coletados dentro do período de avaliação definido.|
+|[varsamp](#varsamp)|A variância da amostra dos valores coletados dentro do período de avaliação definido.|</target>
+      </trans-unit>
+      <trans-unit id="4d343eb8" xml:space="preserve">
+        <source>#### Common parameters
+
+-   `/host/key` is a common mandatory first parameter for the functions
+    referencing the host item history
+-   `(sec|#num)&lt;:time shift&gt;` is a common second parameter for the
+    functions referencing the host item history, where:
+    -   **sec** - maximum [evaluation
+        period](/manual/config/triggers#evaluation-period) in seconds
+        (time [suffixes](/manual/appendix/suffixes) can be used), or
+    -   **\#num** - maximum [evaluation
+        range](/manual/config/triggers#evaluation-period) in latest
+        collected values (if preceded by a hash mark)
+    -   **time shift** (optional) allows to move the evaluation point
+        back in time. See [more
+        details](/manual/config/triggers/expression#time-shift) on
+        specifying time shift.</source>
+        <target>#### Parâmetros comuns
+
+-   `/host/key` é um parâmetro obrigatório comum para as funções que referenciam o histórico do item do host
+-   `(sec|#num)&lt;:deslocamento de tempo&gt;` é um parâmetro comum para as funções que referenciam o histórico do item do host, onde:
+    -   **sec** - [período de avaliação](/manual/config/triggers#evaluation-period) máximo em segundos (sufixos de [tempo](/manual/appendix/suffixes) podem ser usados), ou
+    -   **\#num** - [intervalo de avaliação](/manual/config/triggers#evaluation-period) máximo nos últimos valores coletados (se precedido por um sinal de hash)
+    -   **deslocamento de tempo** (opcional) permite mover o ponto de avaliação para trás no tempo. Veja [mais detalhes](/manual/config/triggers/expression#time-shift) sobre como especificar o deslocamento de tempo.</target>
+      </trans-unit>
+      <trans-unit id="fe53c04c" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Optional function parameters (or parameter parts) are indicated by
+    `&lt;` `&gt;`
+-   Function-specific parameters are described with each function
+-   `/host/key` and `(sec|#num)&lt;:time shift&gt;` parameters must never be
+    quoted</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por vírgula
+-   Parâmetros opcionais da função (ou partes do parâmetro) são indicados por
+    `&lt;` `&gt;`
+-   Parâmetros específicos da função são descritos com cada função
+-   Os parâmetros `/host/key` e `(sec|#num)&lt;:time shift&gt;` nunca devem ser
+    colocados entre aspas</target>
+      </trans-unit>
+      <trans-unit id="f5993b4c" xml:space="preserve">
+        <source>
+##### avg(/host/key,(sec|#num)&lt;:time shift&gt;) {#avg}
+
+The average value of an item within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach functions](/manual/appendix/functions/aggregate/foreach): *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Time shift is useful when there is a need to compare the current average value with the average value some time ago.
+
+Examples:
+
+    avg(/host/key,1h) #the average value for the last hour until now
+    avg(/host/key,1h:now-1d) #the average value for an hour from 25 hours ago to 24 hours ago from now
+    avg(/host/key,#5) #the average value of the five latest values
+    avg(/host/key,#5:now-1d) #the average value of the five latest values excluding the values received in the last 24 hours</source>
+        <target>##### avg(/host/key,(sec|#num)&lt;:time shift&gt;) {#avg}
+
+O valor médio de um item dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Funções foreach](/manual/appendix/functions/aggregate/foreach) suportadas: *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+O deslocamento de tempo é útil quando há necessidade de comparar o valor médio atual com o valor médio de algum tempo atrás.
+
+Exemplos:
+
+    avg(/host/key,1h) #o valor médio da última hora até agora
+    avg(/host/key,1h:now-1d) #o valor médio de uma hora de 25 horas atrás até 24 horas atrás a partir de agora
+    avg(/host/key,#5) #o valor médio dos cinco valores mais recentes
+    avg(/host/key,#5:now-1d) #o valor médio dos cinco valores mais recentes, excluindo os valores recebidos nas últimas 24 horas</target>
+      </trans-unit>
+      <trans-unit id="af24d13f" xml:space="preserve">
+        <source>
+##### bucket_percentile(item filter,time period,percentage) {#bucket-percentile}
+
+Calculates the percentile from the buckets of a histogram.&lt;br&gt;
+
+Parameters: 
+
+-   **item filter** - see [item filter](/manual/appendix/functions/aggregate/foreach#item-filter-syntax);&lt;br&gt;
+-   **time period** - see [time period](/manual/appendix/functions/aggregate/foreach#time-period);&lt;br&gt;
+-   **percentage** - percentage (0-100).
+
+Comments:
+
+-   Supported only in calculated items;
+-   This function is an alias for `histogram_quantile(percentage/100, bucket_rate_foreach(item filter, time period, 1))`.</source>
+        <target>##### bucket_percentile(filtro de item,período de tempo,porcentagem) {#bucket-percentile}
+
+Calcula o percentil a partir dos buckets de um histograma.&lt;br&gt;
+
+Parâmetros:
+
+-   **filtro de item** - veja [filtro de item](/manual/appendix/functions/aggregate/foreach#item-filter-syntax);&lt;br&gt;
+-   **período de tempo** - veja [período de tempo](/manual/appendix/functions/aggregate/foreach#time-period);&lt;br&gt;
+-   **porcentagem** - porcentagem (0-100).
+
+Comentários:
+
+-   Suportado apenas em items calculados;
+-   Esta função é um alias para `histogram_quantile(porcentagem/100, bucket_rate_foreach(filtro de item, período de tempo, 1))`.</target>
+      </trans-unit>
+      <trans-unit id="3c498650" xml:space="preserve">
+        <source>
+##### count(func_foreach(item filter,&lt;time period&gt;),&lt;operator&gt;,&lt;pattern&gt;) {#count}
+
+The count of values in an array returned by a foreach function.&lt;br&gt;
+Supported [foreach functions](/manual/appendix/functions/aggregate/foreach): *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parameters: 
+
+-   **func_foreach** - foreach function for which the number of returned values should be counted. See [foreach functions](/manual/appendix/functions/aggregate/foreach) for details. Note that count_foreach and bucket_rate_foreach support [additional parameters](/manual/appendix/functions/aggregate/foreach#additional-parameters).
+-   **item filter** - see [item filter](/manual/appendix/functions/aggregate/foreach#item-filter-syntax);&lt;br&gt;
+-   **time period** - see [time period](/manual/appendix/functions/aggregate/foreach#time-period);&lt;br&gt;
+-   **operator** (must be double-quoted). Supported `operators`:&lt;br&gt;*eq* - equal&lt;br&gt;*ne* - not equal&lt;br&gt;*gt* - greater&lt;br&gt;*ge* - greater or equal&lt;br&gt;*lt* - less&lt;br&gt;*le* - less or equal&lt;br&gt;*like* - matches if contains pattern (case-sensitive)&lt;br&gt;*bitand* - bitwise AND&lt;br&gt;*regexp* - case-sensitive match of the regular expression given in `pattern`&lt;br&gt;*iregexp* - case-insensitive match of the regular expression given in `pattern`&lt;br&gt;
+-   **pattern** - the required pattern (string arguments must be double-quoted); supported if *operator* is specified in the third parameter.
+
+Comments: 
+
+-   Using **count()** with a history-related foreach function (max_foreach, avg_foreach, etc.) may lead to performance implications, whereas using **exists_foreach()**, which works only with configuration data, will not have such effect.
+-   Optional parameters *operator* or *pattern* can't be left empty after a comma, only fully omitted.
+-   With *bitand* as the third parameter, the fourth `pattern` parameter can be specified as two numbers, separated by '/': **number_to_compare_with/mask**. count() calculates "bitwise AND" from the value and the *mask* and compares the result to *number_to_compare_with*. If the result of "bitwise AND" is equal to *number_to_compare_with*, the value is counted.&lt;br&gt;If *number_to_compare_with* and *mask* are equal, only the *mask* need be specified (without '/').
+-   With *regexp* or *iregexp* as the third parameter, the fourth `pattern` parameter can be an ordinary or [global](/manual/regular_expressions#global-regular-expressions) (starting with '@') regular expression. In case of global regular expressions case sensitivity is inherited from global regular expression settings. For the purpose of regexp matching, float values will always be represented with 4 decimal digits after '.'. Also note that for large numbers difference in decimal (stored in database) and binary (used by Zabbix server) representation may affect the 4th decimal digit.
+
+Examples:
+
+    count(max_foreach(/*/net.if.in[*],1h)) #the number of net.if.in items that received data in the last hour until now
+    count(last_foreach(/*/vfs.fs.size[*,pused]),"gt",95) #the number of file systems with over 95% of disk space used</source>
+        <target>##### count(func_foreach(item filter,&lt;período de tempo&gt;),&lt;operador&gt;,&lt;padrão&gt;) {#count}
+
+A contagem de valores em um array retornado por uma função foreach.&lt;br&gt;
+[Funções foreach](/manual/appendix/functions/aggregate/foreach) suportadas: *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parâmetros:
+
+-   **func_foreach** - função foreach para a qual o número de valores retornados deve ser contado. Veja [funções foreach](/manual/appendix/functions/aggregate/foreach) para detalhes. Observe que count_foreach e bucket_rate_foreach suportam [parâmetros adicionais](/manual/appendix/functions/aggregate/foreach#additional-parameters).
+-   **item filter** - veja [filtro de item](/manual/appendix/functions/aggregate/foreach#item-filter-syntax);&lt;br&gt;
+-   **período de tempo** - veja [período de tempo](/manual/appendix/functions/aggregate/foreach#time-period);&lt;br&gt;
+-   **operador** (deve estar entre aspas duplas). `operadores` suportados:&lt;br&gt;*eq* - igual&lt;br&gt;*ne* - diferente&lt;br&gt;*gt* - maior&lt;br&gt;*ge* - maior ou igual&lt;br&gt;*lt* - menor&lt;br&gt;*le* - menor ou igual&lt;br&gt;*like* - corresponde se contiver o padrão (case-sensitive)&lt;br&gt;*bitand* - AND bit a bit&lt;br&gt;*regexp* - correspondência case-sensitive da expressão regular fornecida em `padrão`&lt;br&gt;*iregexp* - correspondência case-insensitive da expressão regular fornecida em `padrão`&lt;br&gt;
+-   **padrão** - o padrão necessário (argumentos de string devem estar entre aspas duplas); suportado se *operador* for especificado no terceiro parâmetro.
+
+Comentários:
+
+-   Usar **count()** com uma função foreach relacionada ao histórico (max_foreach, avg_foreach, etc.) pode ter implicações de desempenho, enquanto usar **exists_foreach()**, que funciona apenas com dados de configuração, não terá esse efeito.
+-   Os parâmetros opcionais *operador* ou *padrão* não podem ser deixados vazios após uma vírgula, apenas totalmente omitidos.
+-   Com *bitand* como terceiro parâmetro, o quarto parâmetro `padrão` pode ser especificado como dois números, separados por '/': **numero_para_comparar/mascara**. count() calcula o "AND bit a bit" do valor e da *máscara* e compara o resultado com *numero_para_comparar*. Se o resultado do "AND bit a bit" for igual a *numero_para_comparar*, o valor é contado.&lt;br&gt;Se *numero_para_comparar* e *máscara* forem iguais, apenas a *máscara* precisa ser especificada (sem '/').
+-   Com *regexp* ou *iregexp* como terceiro parâmetro, o quarto parâmetro `padrão` pode ser uma expressão regular comum ou [global](/manual/regular_expressions#global-regular-expressions) (começando com '@'). No caso de expressões regulares globais, a sensibilidade a maiúsculas e minúsculas é herdada das configurações da expressão regular global. Para fins de correspondência regexp, valores float sempre serão representados com 4 dígitos decimais após o '.'. Observe também que, para números grandes, a diferença na representação decimal (armazenada no banco de dados) e binária (usada pelo Zabbix server) pode afetar o 4º dígito decimal.
+
+Exemplos:
+
+    count(max_foreach(/*/net.if.in[*],1h)) #o número de items net.if.in que receberam dados na última hora até agora
+    count(last_foreach(/*/vfs.fs.size[*,pused]),"gt",95) #o número de sistemas de arquivos com mais de 95% do espaço em disco usado</target>
+      </trans-unit>
+      <trans-unit id="f3ad7158" xml:space="preserve">
+        <source>
+##### histogram_quantile(quantile,bucket1,value1,bucket2,value2,...) {#histogram-quantile}
+
+Calculates the φ-quantile from the buckets of a histogram.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *bucket_rate_foreach*.
+
+Parameters: 
+
+-   **quantile** - 0 ≤ φ ≤ 1;&lt;br&gt;
+-   **bucketN, valueN** - manually entered pairs (&gt;=2) of parameters or the response of [bucket_rate_foreach](/manual/appendix/functions/aggregate/foreach).
+
+Comments:
+
+-   Supported only in calculated items;
+-   Functionally corresponds to '[histogram\_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram-quantile)' of PromQL;
+-   Returns -1 if values of the last 'Infinity' bucket (*"+inf"*) are equal to 0.
+
+Examples:
+
+    histogram_quantile(0.75,1.0,last(/host/rate_bucket[1.0]),"+Inf",last(/host/rate_bucket[Inf]))
+    histogram_quantile(0.5,bucket_rate_foreach(//item_key,30s))</source>
+        <target>##### histogram_quantile(quantile,bucket1,value1,bucket2,value2,...) {#histogram-quantile}
+
+Calcula o φ-quantil a partir dos buckets de um histograma.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *bucket_rate_foreach*.
+
+Parâmetros:
+
+-   **quantile** - 0 ≤ φ ≤ 1;&lt;br&gt;
+-   **bucketN, valueN** - pares de parâmetros inseridos manualmente (&gt;=2) ou a resposta de [bucket_rate_foreach](/manual/appendix/functions/aggregate/foreach).
+
+Comentários:
+
+-   Suportado apenas em items calculados;
+-   Corresponde funcionalmente ao '[histogram\_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram-quantile)' do PromQL;
+-   Retorna -1 se os valores do último bucket 'Infinity' (*"+inf"*) forem iguais a 0.
+
+Exemplos:
+
+    histogram_quantile(0.75,1.0,last(/host/rate_bucket[1.0]),"+Inf",last(/host/rate_bucket[Inf]))
+    histogram_quantile(0.5,bucket_rate_foreach(//item_key,30s))</target>
+      </trans-unit>
+      <trans-unit id="c8e3133a" xml:space="preserve">
+        <source>
+##### item_count(item filter) {#item-count}
+
+The count of existing items in configuration that match the filter criteria.&lt;br&gt;
+Supported value type: *Integer*.
+
+Parameter: 
+
+-   **item filter** - criteria for item selection, allows referencing by host group, host, item key, and tags. Wildcards are supported. See [item filter](/manual/appendix/functions/aggregate/foreach#item-filter-syntax) for more details.&lt;br&gt;
+
+Comments:
+
+-   Supported only in calculated items;
+-   Works as an alias for the *count(exists_foreach(item_filter))* function.
+
+Examples:
+
+    item_count(/*/agent.ping?[group="Host group 1"]) #the number of hosts with the *agent.ping* item in the "Host group 1"</source>
+        <target>##### item_count(item filter) {#item-count}
+
+A contagem de items existentes na configuração que correspondem aos critérios do filtro.&lt;br&gt;
+Tipo de valor suportado: *Integer*.
+
+Parâmetro:
+
+-   **item filter** - critérios para seleção de item, permite referência por grupo de hosts, host, chave do item e tags. Caracteres curinga são suportados. Veja [item filter](/manual/appendix/functions/aggregate/foreach#item-filter-syntax) para mais detalhes.&lt;br&gt;
+
+Comentários:
+
+-   Suportado apenas em items calculados;
+-   Funciona como um alias para a função *count(exists_foreach(item_filter))*.
+
+Exemplos:
+
+    item_count(/*/agent.ping?[group="Host group 1"]) #o número de hosts com o item *agent.ping* no "Host group 1"</target>
+      </trans-unit>
+      <trans-unit id="88a54099" xml:space="preserve">
+        <source>
+##### kurtosis(/host/key,(sec|#num)&lt;:time shift&gt;) {#kurtosis}
+
+The "tailedness" of the probability distribution in collected values within the defined evaluation period. See also: [Kurtosis](https://en.wikipedia.org/wiki/Kurtosis).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    kurtosis(/host/key,1h) #kurtosis for the last hour until now</source>
+        <target>##### kurtosis(/host/key,(sec|#num)&lt;:time shift&gt;) {#kurtosis}
+
+A "cauda" da distribuição de probabilidade nos valores coletados dentro do período de avaliação definido. Veja também: [Kurtosis](https://en.wikipedia.org/wiki/Kurtosis).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    kurtosis(/host/key,1h) #kurtosis para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="bfb43a27" xml:space="preserve">
+        <source>
+##### mad(/host/key,(sec|#num)&lt;:time shift&gt;) {#mad}
+
+The median absolute deviation in collected values within the defined evaluation period. See also: [Median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    mad(/host/key,1h) #median absolute deviation for the last hour until now</source>
+        <target>##### mad(/host/key,(sec|#num)&lt;:time shift&gt;) {#mad}
+
+O desvio absoluto da mediana nos valores coletados dentro do período de avaliação definido. Veja também: [Desvio absoluto da mediana](https://en.wikipedia.org/wiki/Median_absolute_deviation).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    mad(/host/key,1h) #desvio absoluto da mediana para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="5882010b" xml:space="preserve">
+        <source>
+##### max(/host/key,(sec|#num)&lt;:time shift&gt;) {#max}
+
+The highest value of an item within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach functions](/manual/appendix/functions/aggregate/foreach): *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    max(/host/key,1h) - min(/host/key,1h) #calculate the difference between the maximum and minimum values within the last hour until now (the delta of values)</source>
+        <target>##### max(/host/key,(sec|#num)&lt;:time shift&gt;) {#max}
+
+O maior valor de um item dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Funções foreach](/manual/appendix/functions/aggregate/foreach) suportadas: *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    max(/host/key,1h) - min(/host/key,1h) #calcula a diferença entre os valores máximo e mínimo dentro da última hora até agora (o delta dos valores)</target>
+      </trans-unit>
+      <trans-unit id="ffd1e499" xml:space="preserve">
+        <source>
+##### min(/host/key,(sec|#num)&lt;:time shift&gt;) {#min}
+
+The lowest value of an item within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach functions](/manual/appendix/functions/aggregate/foreach): *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    max(/host/key,1h) - min(/host/key,1h) #calculate the difference between the maximum and minimum values within the last hour until now (the delta of values)</source>
+        <target>##### min(/host/key,(sec|#num)&lt;:time shift&gt;) {#min}
+
+O menor valor de um item dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Funções foreach](/manual/appendix/functions/aggregate/foreach) suportadas: *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    max(/host/key,1h) - min(/host/key,1h) #calcula a diferença entre os valores máximo e mínimo dentro da última hora até agora (o delta dos valores)</target>
+      </trans-unit>
+      <trans-unit id="6b6fb273" xml:space="preserve">
+        <source>
+##### skewness(/host/key,(sec|#num)&lt;:time shift&gt;) {#skewness}
+
+The asymmetry of the probability distribution in collected values within the defined evaluation period. See also: [Skewness](https://en.wikipedia.org/wiki/Skewness).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    skewness(/host/key,1h) #the skewness for the last hour until now</source>
+        <target>##### skewness(/host/key,(sec|#num)&lt;:time shift&gt;) {#skewness}
+
+A assimetria da distribuição de probabilidade nos valores coletados dentro do período de avaliação definido. Veja também: [Assimetria](https://en.wikipedia.org/wiki/Skewness).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    skewness(/host/key,1h) #a assimetria para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="11c2ea25" xml:space="preserve">
+        <source>
+##### stddevpop(/host/key,(sec|#num)&lt;:time shift&gt;) {#stddevpop}
+
+The population standard deviation in collected values within the defined evaluation period. See also: [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    stddevpop(/host/key,1h) #the population standard deviation for the last hour until now</source>
+        <target>##### stddevpop(/host/key,(sec|#num)&lt;:time shift&gt;) {#stddevpop}
+
+O desvio padrão da população nos valores coletados dentro do período de avaliação definido. Veja também: [Desvio padrão](https://en.wikipedia.org/wiki/Standard_deviation).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    stddevpop(/host/key,1h) #o desvio padrão da população para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="1db77c44" xml:space="preserve">
+        <source>
+##### stddevsamp(/host/key,(sec|#num)&lt;:time shift&gt;) {#stddevsamp}
+
+The sample standard deviation in collected values within the defined evaluation period. See also: [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+At least two data values are required for this function to work.
+
+Example:
+
+    stddevsamp(/host/key,1h) #the sample standard deviation for the last hour until now</source>
+        <target>##### stddevsamp(/host/key,(sec|#num)&lt;:time shift&gt;) {#stddevsamp}
+
+O desvio padrão amostral nos valores coletados dentro do período de avaliação definido. Veja também: [Desvio padrão](https://en.wikipedia.org/wiki/Standard_deviation).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Pelo menos dois valores de dados são necessários para que esta função funcione.
+
+Exemplo:
+
+    stddevsamp(/host/key,1h) #o desvio padrão amostral para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="0ecf79eb" xml:space="preserve">
+        <source>
+##### sum(/host/key,(sec|#num)&lt;:time shift&gt;) {#sum}
+
+The sum of collected values within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach functions](/manual/appendix/functions/aggregate/foreach): *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    sum(/host/key,1h) #the sum of values for the last hour until now</source>
+        <target>##### sum(/host/key,(sec|#num)&lt;:time shift&gt;) {#sum}
+
+A soma dos valores coletados dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Funções foreach](/manual/appendix/functions/aggregate/foreach) suportadas: *avg_foreach*, *count_foreach*, *exists_foreach*, *last_foreach*, *max_foreach*, *min_foreach*, *sum_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    sum(/host/key,1h) #a soma dos valores da última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="6f6556f2" xml:space="preserve">
+        <source>
+##### sumofsquares(/host/key,(sec|#num)&lt;:time shift&gt;) {#sumofsquares}
+
+The sum of squares in collected values within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    sumofsquares(/host/key,1h) #the sum of squares for the last hour until now</source>
+        <target>##### sumofsquares(/host/key,(sec|#num)&lt;:time shift&gt;) {#sumofsquares}
+
+A soma dos quadrados dos valores coletados dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    sumofsquares(/host/key,1h) #a soma dos quadrados da última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="d299bd33" xml:space="preserve">
+        <source>
+##### varpop(/host/key,(sec|#num)&lt;:time shift&gt;) {#varpop}
+
+The population variance of collected values within the defined evaluation period. See also: [Variance](https://en.wikipedia.org/wiki/Variance).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+Example:
+
+    varpop(/host/key,1h) #the population variance for the last hour until now</source>
+        <target>##### varpop(/host/key,(sec|#num)&lt;:time shift&gt;) {#varpop}
+
+A variância populacional dos valores coletados dentro do período de avaliação definido. Veja também: [Variance](https://en.wikipedia.org/wiki/Variance).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Exemplo:
+
+    varpop(/host/key,1h) #a variância populacional para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="b1bc041c" xml:space="preserve">
+        <source>
+##### varsamp(/host/key,(sec|#num)&lt;:time shift&gt;) {#varsamp}
+
+The sample variance of collected values within the defined evaluation period. See also: [Variance](https://en.wikipedia.org/wiki/Variance).&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Supported [foreach function](/manual/appendix/functions/aggregate/foreach): *last_foreach*.
+
+Parameters: see [common parameters](#common-parameters).
+
+At least two data values are required for this function to work.
+
+Example:
+
+    varsamp(/host/key,1h) #the sample variance for the last hour until now</source>
+        <target>##### varsamp(/host/key,(sec|#num)&lt;:time shift&gt;) {#varsamp}
+
+A variância amostral dos valores coletados dentro do período de avaliação definido. Veja também: [Variance](https://en.wikipedia.org/wiki/Variance).&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+[Função foreach](/manual/appendix/functions/aggregate/foreach) suportada: *last_foreach*.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Pelo menos dois valores de dados são necessários para que esta função funcione.
+
+Exemplo:
+
+    varsamp(/host/key,1h) #a variância amostral para a última hora até agora</target>
+      </trans-unit>
+      <trans-unit id="541616fc" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

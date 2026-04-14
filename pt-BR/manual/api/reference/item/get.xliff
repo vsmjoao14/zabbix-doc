@@ -1,0 +1,1414 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/item/get.md">
+    <body>
+      <trans-unit id="58fbd3bc" xml:space="preserve">
+        <source># item.get</source>
+        <target># item.get</target>
+      </trans-unit>
+      <trans-unit id="673edf7f" xml:space="preserve">
+        <source>### Description
+
+`integer/array item.get(object parameters)`
+
+The method allows to retrieve items according to the given parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array item.get(object parameters)`
+
+O método permite recuperar items de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="cc946363" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemids|ID/array|Return only items with the given IDs.|
+|groupids|ID/array|Return only items that belong to the hosts from the given groups.|
+|templateids|ID/array|Return only items that belong to the given templates.|
+|hostids|ID/array|Return only items that belong to the given hosts.|
+|proxyids|ID/array|Return only items that are monitored by the given proxies.|
+|interfaceids|ID/array|Return only items that use the given host interfaces.|
+|graphids|ID/array|Return only items that are used in the given graphs.|
+|triggerids|ID/array|Return only items that are used in the given triggers.|
+|webitems|flag|Include web items in the result.|
+|inherited|boolean|If set to `true` return only items inherited from a template.|
+|templated|boolean|If set to `true` return only items that belong to templates.|
+|monitored|boolean|If set to `true` return only enabled items that belong to monitored hosts.|
+|group|string|Return only items that belong to a group with the given name.|
+|host|string|Return only items that belong to a host with the given name.|
+|evaltype|integer|Tag [evaluation method](/manual/web_interface/frontend_sections/data_collection/hosts/items#using-filter).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|tags|array|Return only items with the given tags.&lt;br&gt;Format: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;An empty array returns all items.&lt;br&gt;&lt;br&gt;Possible [operator](/manual/web_interface/frontend_sections/data_collection/hosts/items#using-filter) values:&lt;br&gt;0 - *(default)* Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.|
+|with\_triggers|boolean|If set to `true` return only items that are used in triggers.|
+|selectHosts|query|Return a [`hosts`](/manual/api/reference/host/object) property with an array of hosts that the item belongs to.|
+|selectInterfaces|query|Return an [`interfaces`](/manual/api/reference/hostinterface/object) property with an array of host interfaces used by the item.|
+|selectTriggers|query|Return a [`triggers`](/manual/api/reference/trigger/object) property with the triggers that the item is used in.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectGraphs|query|Return a [`graphs`](/manual/api/reference/graph/object) property with the graphs that contain the item.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|selectDiscoveryRule|query|Return a [`discoveryRule`](/manual/api/reference/discoveryrule/object) property with the LLD rule that created the item.|
+|selectItemDiscovery|query|Return an `itemDiscovery` property with the item discovery object. The item discovery object links the item to an item prototype from which it was created.&lt;br&gt;&lt;br&gt;It has the following properties:&lt;br&gt;`itemdiscoveryid` - `(string)` ID of the item discovery;&lt;br&gt;`itemid` - `(string)` ID of the discovered item;&lt;br&gt;`parent_itemid` - `(string)` ID of the item prototype from which the item has been created;&lt;br&gt;`key_` - `(string)` key of the item prototype;&lt;br&gt;`lastcheck` - `(timestamp)` time when the item was last discovered;&lt;br&gt;`status` - `(int)` item discovery status:&lt;br&gt;0 - *(default)* item is discovered,&lt;br&gt;1 - item is not discovered anymore;&lt;br&gt;`ts_delete` - `(timestamp)` time when an item that is no longer discovered will be deleted;&lt;br&gt;`ts_disable` - `(timestamp)` time when an item that is no longer discovered will be disabled;&lt;br&gt;`disable_source` - `(int)` indicator of whether item was disabled by an LLD rule or manually:&lt;br&gt;0 - *(default)* disabled automatically,&lt;br&gt;1 - disabled by an LLD rule.|
+|selectPreprocessing|query|Return a [`preprocessing`](/manual/api/reference/item/object#item-preprocessing) property with item preprocessing options.|
+|selectTags|query|Return the item tags in [`tags`](/manual/api/reference/item/object#item-tag) property.|
+|selectValueMap|query|Return a [`valuemap`](/manual/api/reference/valuemap/object) property with item value map.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Does not support properties of `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Supports additional properties:&lt;br&gt;`host` - technical name of the host that the item belongs to.|
+|limitSelects|integer|Limits the number of records returned by subselects.&lt;br&gt;&lt;br&gt;Applies to the following subselects:&lt;br&gt;`selectGraphs` - results will be sorted by `name`;&lt;br&gt;`selectTriggers` - results will be sorted by `description`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `itemid`, `name`, `key_`, `delay`, `history`, `trends`, `type`, `status`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|itemids|ID/array|Retorna apenas os items com os IDs fornecidos.|
+|groupids|ID/array|Retorna apenas os items que pertencem aos hosts dos grupos fornecidos.|
+|templateids|ID/array|Retorna apenas os items que pertencem aos templates fornecidos.|
+|hostids|ID/array|Retorna apenas os items que pertencem aos hosts fornecidos.|
+|proxyids|ID/array|Retorna apenas os items que são monitorados pelos proxies fornecidos.|
+|interfaceids|ID/array|Retorna apenas os items que usam as interfaces de host fornecidas.|
+|graphids|ID/array|Retorna apenas os items que são usados nos gráficos fornecidos.|
+|triggerids|ID/array|Retorna apenas os items que são usados nos triggers fornecidos.|
+|webitems|flag|Inclui items web no resultado.|
+|inherited|boolean|Se definido como `true`, retorna apenas os items herdados de um template.|
+|templated|boolean|Se definido como `true`, retorna apenas os items que pertencem a templates.|
+|monitored|boolean|Se definido como `true`, retorna apenas os items habilitados que pertencem a hosts monitorados.|
+|group|string|Retorna apenas os items que pertencem a um grupo com o nome fornecido.|
+|host|string|Retorna apenas os items que pertencem a um host com o nome fornecido.|
+|evaltype|integer|[Método de avaliação](/manual/web_interface/frontend_sections/data_collection/hosts/items#using-filter) da tag.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* E/OU;&lt;br&gt;2 - OU.|
+|tags|array|Retorna apenas os items com as tags fornecidas.&lt;br&gt;Formato: `[{"tag": "&lt;tag&gt;", "value": "&lt;value&gt;", "operator": "&lt;operator&gt;"}, ...]`.&lt;br&gt;Um array vazio retorna todos os items.&lt;br&gt;&lt;br&gt;Valores possíveis para [operator](/manual/web_interface/frontend_sections/data_collection/hosts/items#using-filter):&lt;br&gt;0 - *(padrão)* Contém;&lt;br&gt;1 - Igual;&lt;br&gt;2 - Não contém;&lt;br&gt;3 - Diferente;&lt;br&gt;4 - Existe;&lt;br&gt;5 - Não existe.|
+|with\_triggers|boolean|Se definido como `true`, retorna apenas os items que são usados em triggers.|
+|selectHosts|query|Retorna uma propriedade [`hosts`](/manual/api/reference/host/object) com um array de hosts aos quais o item pertence.|
+|selectInterfaces|query|Retorna uma propriedade [`interfaces`](/manual/api/reference/hostinterface/object) com um array de interfaces de host usadas pelo item.|
+|selectTriggers|query|Retorna uma propriedade [`triggers`](/manual/api/reference/trigger/object) com os triggers nos quais o item é usado.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectGraphs|query|Retorna uma propriedade [`graphs`](/manual/api/reference/graph/object) com os gráficos que contêm o item.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|selectDiscoveryRule|query|Retorna uma propriedade [`discoveryRule`](/manual/api/reference/discoveryrule/object) com a regra LLD que criou o item.|
+|selectItemDiscovery|query|Retorna uma propriedade `itemDiscovery` com o objeto de descoberta de item. O objeto de descoberta de item vincula o item ao protótipo de item a partir do qual foi criado.&lt;br&gt;&lt;br&gt;Possui as seguintes propriedades:&lt;br&gt;`itemdiscoveryid` - `(string)` ID da descoberta de item;&lt;br&gt;`itemid` - `(string)` ID do item descoberto;&lt;br&gt;`parent_itemid` - `(string)` ID do protótipo de item a partir do qual o item foi criado;&lt;br&gt;`key_` - `(string)` chave do protótipo de item;&lt;br&gt;`lastcheck` - `(timestamp)` hora em que o item foi descoberto pela última vez;&lt;br&gt;`status` - `(int)` status da descoberta de item:&lt;br&gt;0 - *(padrão)* item descoberto,&lt;br&gt;1 - item não é mais descoberto;&lt;br&gt;`ts_delete` - `(timestamp)` hora em que um item que não é mais descoberto será excluído;&lt;br&gt;`ts_disable` - `(timestamp)` hora em que um item que não é mais descoberto será desabilitado;&lt;br&gt;`disable_source` - `(int)` indicador se o item foi desabilitado por uma regra LLD ou manualmente:&lt;br&gt;0 - *(padrão)* desabilitado automaticamente,&lt;br&gt;1 - desabilitado por uma regra LLD.|
+|selectPreprocessing|query|Retorna uma propriedade [`preprocessing`](/manual/api/reference/item/object#item-preprocessing) com as opções de pré-processamento do item.|
+|selectTags|query|Retorna as tags do item na propriedade [`tags`](/manual/api/reference/item/object#item-tag).|
+|selectValueMap|query|Retorna uma propriedade [`valuemap`](/manual/api/reference/valuemap/object) com o mapa de valores do item.|
+|filter|object|Retorna apenas os resultados que correspondem exatamente ao filtro fornecido.&lt;br&gt;&lt;br&gt;Aceita um objeto, onde as chaves são nomes de propriedades e os valores são um único valor ou um array de valores para correspondência.&lt;br&gt;&lt;br&gt;Não suporta propriedades do tipo de dado `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Suporta propriedades adicionais:&lt;br&gt;`host` - nome técnico do host ao qual o item pertence.|
+|limitSelects|integer|Limita o número de registros retornados por subconsultas.&lt;br&gt;&lt;br&gt;Aplica-se às seguintes subconsultas:&lt;br&gt;`selectGraphs` - os resultados serão ordenados por `name`;&lt;br&gt;`selectTriggers` - os resultados serão ordenados por `description`.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `itemid`, `name`, `key_`, `delay`, `history`, `trends`, `type`, `status`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="59b84d93" xml:space="preserve">
+        <source>#### Finding items by key
+
+Retrieve all items used in triggers for specific host ID that have word "system.cpu" in the item key and sort results by name.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": "extend",
+        "hostids": "10084",
+        "with_triggers": true,
+        "search": {
+            "key_": "system.cpu"
+        },
+        "sortfield": "name"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "42269",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "CPU utilization",
+            "key_": "system.cpu.util",
+            "delay": "0",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "%",
+            "logtimefmt": "",
+            "templateid": "42267",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "CPU utilization in %.",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "42264",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "CPU utilization"
+        },
+        {
+            "itemid": "42259",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (15m avg)",
+            "key_": "system.cpu.load[all,avg15]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42219",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (15m avg)"
+        },
+        {
+            "itemid": "42249",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (1m avg)",
+            "key_": "system.cpu.load[all,avg1]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42209",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (1m avg)"
+        },
+        {
+            "itemid": "42257",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (5m avg)",
+            "key_": "system.cpu.load[all,avg5]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42217",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (5m avg)"
+        },
+        {
+            "itemid": "42260",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Number of CPUs",
+            "key_": "system.cpu.num",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42220",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Number of CPUs"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Encontrando items por chave
+
+Recupere todos os items usados em triggers para um ID de host específico que tenham a palavra "system.cpu" na chave do item e ordene os resultados pelo nome.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": "extend",
+        "hostids": "10084",
+        "with_triggers": true,
+        "search": {
+            "key_": "system.cpu"
+        },
+        "sortfield": "name"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "42269",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "CPU utilization",
+            "key_": "system.cpu.util",
+            "delay": "0",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "%",
+            "logtimefmt": "",
+            "templateid": "42267",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "CPU utilization in %.",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "42264",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "CPU utilization"
+        },
+        {
+            "itemid": "42259",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (15m avg)",
+            "key_": "system.cpu.load[all,avg15]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42219",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (15m avg)"
+        },
+        {
+            "itemid": "42249",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (1m avg)",
+            "key_": "system.cpu.load[all,avg1]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42209",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (1m avg)"
+        },
+        {
+            "itemid": "42257",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Load average (5m avg)",
+            "key_": "system.cpu.load[all,avg5]",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "0",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42217",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Load average (5m avg)"
+        },
+        {
+            "itemid": "42260",
+            "type": "0",
+            "snmp_oid": "",
+            "hostid": "10084",
+            "name": "Number of CPUs",
+            "key_": "system.cpu.num",
+            "delay": "1m",
+            "history": "7d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "42220",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "1",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Number of CPUs"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="674b0856" xml:space="preserve">
+        <source>#### Finding dependent items by key
+
+Retrieve all dependent items from host with ID "10116" that have the word "apache" in the key.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": "extend",
+        "hostids": "10116",
+        "search": {
+            "key_": "apache"
+        },
+        "filter": {
+            "type": 18
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "25550",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10116",
+            "name": "Days",
+            "key_": "apache.status.uptime.days",
+            "delay": "0",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "25545",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Days"
+        },
+        {
+            "itemid": "25555",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10116",
+            "name": "Hours",
+            "key_": "apache.status.uptime.hours",
+            "delay": "0",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "25545",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Hours"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Encontrando itens dependentes por chave
+
+Recupere todos os itens dependentes do host com ID "10116" que possuem a palavra "apache" na chave.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": "extend",
+        "hostids": "10116",
+        "search": {
+            "key_": "apache"
+        },
+        "filter": {
+            "type": 18
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "25550",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10116",
+            "name": "Days",
+            "key_": "apache.status.uptime.days",
+            "delay": "0",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "25545",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Days"
+        },
+        {
+            "itemid": "25555",
+            "type": "18",
+            "snmp_oid": "",
+            "hostid": "10116",
+            "name": "Hours",
+            "key_": "apache.status.uptime.hours",
+            "delay": "0",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "25545",
+            "timeout": "",
+            "url": "",
+            "query_fields": [],
+            "posts": "",
+            "status_codes": "200",
+            "follow_redirects": "1",
+            "post_type": "0",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "0",
+            "request_method": "0",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "0",
+            "prevvalue": "0",
+            "name_resolved": "Hours"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="94dc4b21" xml:space="preserve">
+        <source>#### Find HTTP agent item
+
+Find HTTP agent item with post body type XML for specific host ID.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "hostids": "10255",
+        "filter": {
+            "type": 19,
+            "post_type": 3
+        }
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "28252",
+            "type": "19",
+            "snmp_oid": "",
+            "hostid": "10255",
+            "name": "template item",
+            "key_": "ti",
+            "delay": "30s",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "localhost",
+            "query_fields": [
+                {
+                    "name": "mode",
+                    "value": "xml"
+                }
+            ],
+            "posts": "&lt;body&gt;\r\n&lt;![CDATA[{$MACRO}&lt;foo&gt;&lt;/bar&gt;]]&gt;\r\n&lt;/body&gt;",
+            "status_codes": "200",
+            "follow_redirects": "0",
+            "post_type": "3",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "1",
+            "request_method": "3",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "",
+            "prevvalue": "",
+            "name_resolved": "template item"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Encontrar item de agente HTTP
+
+Encontre o item de agente HTTP com tipo de corpo post XML para um ID de host específico.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "hostids": "10255",
+        "filter": {
+            "type": 19,
+            "post_type": 3
+        }
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "itemid": "28252",
+            "type": "19",
+            "snmp_oid": "",
+            "hostid": "10255",
+            "name": "template item",
+            "key_": "ti",
+            "delay": "30s",
+            "history": "90d",
+            "trends": "365d",
+            "status": "0",
+            "value_type": "3",
+            "trapper_hosts": "",
+            "units": "",
+            "logtimefmt": "",
+            "templateid": "0",
+            "valuemapid": "0",
+            "params": "",
+            "ipmi_sensor": "",
+            "authtype": "0",
+            "username": "",
+            "password": "",
+            "publickey": "",
+            "privatekey": "",
+            "flags": "0",
+            "interfaceid": "0",
+            "description": "",
+            "inventory_link": "0",
+            "evaltype": "0",
+            "jmx_endpoint": "",
+            "master_itemid": "0",
+            "timeout": "",
+            "url": "localhost",
+            "query_fields": [
+                {
+                    "name": "mode",
+                    "value": "xml"
+                }
+            ],
+            "posts": "&lt;body&gt;\r\n&lt;![CDATA[{$MACRO}&lt;foo&gt;&lt;/bar&gt;]]&gt;\r\n&lt;/body&gt;",
+            "status_codes": "200",
+            "follow_redirects": "0",
+            "post_type": "3",
+            "http_proxy": "",
+            "headers": [],
+            "retrieve_mode": "1",
+            "request_method": "3",
+            "output_format": "0",
+            "ssl_cert_file": "",
+            "ssl_key_file": "",
+            "ssl_key_password": "",
+            "verify_peer": "0",
+            "verify_host": "0",
+            "allow_traps": "0",
+            "uuid": "",
+            "state": "0",
+            "error": "",
+            "parameters": [],
+            "lastclock": "0",
+            "lastns": "0",
+            "lastvalue": "",
+            "prevvalue": "",
+            "name_resolved": "template item"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="f4b01bbe" xml:space="preserve">
+        <source>#### Retrieving items with preprocessing rules
+
+Retrieve all items and their preprocessing rules for specific host ID.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": ["itemid", "name", "key_"],
+        "selectPreprocessing": "extend",
+        "hostids": "10254"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemid": "23865",
+        "name": "HTTP agent example JSON",
+        "key_": "json",
+        "preprocessing": [
+            {
+                "type": "12",
+                "params": "$.random",
+                "error_handler": "1",
+                "error_handler_params": ""
+            }
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando items com regras de pré-processamento
+
+Recupere todos os items e suas regras de pré-processamento para um ID de host específico.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "item.get",
+    "params": {
+        "output": ["itemid", "name", "key_"],
+        "selectPreprocessing": "extend",
+        "hostids": "10254"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "itemid": "23865",
+        "name": "HTTP agent example JSON",
+        "key_": "json",
+        "preprocessing": [
+            {
+                "type": "12",
+                "params": "$.random",
+                "error_handler": "1",
+                "error_handler_params": ""
+            }
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="d3276b35" xml:space="preserve">
+        <source>### See also
+
+-   [Discovery rule](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Graph](/manual/api/reference/graph/object#graph)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Host interface](/manual/api/reference/hostinterface/object#host-interface)
+-   [Trigger](/manual/api/reference/trigger/object#trigger)</source>
+        <target>### Veja também
+
+-   [Regra de descoberta](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Gráfico](/manual/api/reference/graph/object#graph)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Interface de host](/manual/api/reference/hostinterface/object#host-interface)
+-   [Trigger](/manual/api/reference/trigger/object#trigger)</target>
+      </trans-unit>
+      <trans-unit id="a6ef1d0f" xml:space="preserve">
+        <source>### Source
+
+CItem::get() in *ui/include/classes/api/services/CItem.php*.</source>
+        <target>### Fonte
+
+CItem::get() em *ui/include/classes/api/services/CItem.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

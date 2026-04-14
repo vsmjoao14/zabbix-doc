@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/usergroup/update.md">
+    <body>
+      <trans-unit id="9d4a1084" xml:space="preserve">
+        <source># usergroup.update</source>
+        <target># usergroup.update</target>
+      </trans-unit>
+      <trans-unit id="9fdfde6c" xml:space="preserve">
+        <source>### Description
+
+`object usergroup.update(object/array userGroups)`
+
+This method allows to update existing user groups.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object usergroup.update(object/array userGroups)`
+
+Este método permite atualizar grupos de usuários existentes.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja
+[Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles)
+para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="93a5d635" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` User group properties to be updated.
+
+The `usrgrpid` property must be defined for each user group, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+Additionally to the [standard user group properties](object#user-group),
+the method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hostgroup_rights|object/array|Host group [permissions](/manual/api/reference/usergroup/object#permission) to replace the current permissions assigned to the user group.|
+|templategroup_rights|object/array|Template group [permissions](/manual/api/reference/usergroup/object#permission) to replace the current permissions assigned to the user group.|
+|tag\_filters|array|[Tag-based permissions](/manual/api/reference/usergroup/object#tag-based-permission) to replace the current permissions assigned to the user group.|
+|users|object/array|[Users](/manual/api/reference/user/create) to replace the current users assigned to the user group.&lt;br&gt;&lt;br&gt;The user must have only the `userid` property defined.|
+|rights&lt;br&gt;(deprecated)|object/array|This parameter is deprecated, please use `hostgroup_rights` or `templategroup_rights` instead.&lt;br&gt;[Permissions](/manual/api/reference/usergroup/object#permission) to assign to the user group.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades do grupo de usuários a serem atualizadas.
+
+A propriedade `usrgrpid` deve ser definida para cada grupo de usuários, todas as outras propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas as outras permanecerão inalteradas.
+
+Além das [propriedades padrão do grupo de usuários](object#user-group), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hostgroup_rights|object/array|[Permissões](/manual/api/reference/usergroup/object#permission) do grupo de hosts para substituir as permissões atuais atribuídas ao grupo de usuários.|
+|templategroup_rights|object/array|[Permissões](/manual/api/reference/usergroup/object#permission) do grupo de templates para substituir as permissões atuais atribuídas ao grupo de usuários.|
+|tag\_filters|array|[Permissões baseadas em tags](/manual/api/reference/usergroup/object#tag-based-permission) para substituir as permissões atuais atribuídas ao grupo de usuários.|
+|users|object/array|[Usuários](/manual/api/reference/user/create) para substituir os usuários atuais atribuídos ao grupo de usuários.&lt;br&gt;&lt;br&gt;O usuário deve ter apenas a propriedade `userid` definida.|
+|rights&lt;br&gt;(obsoleto)|object/array|Este parâmetro está obsoleto, por favor, use `hostgroup_rights` ou `templategroup_rights`.&lt;br&gt;[Permissões](/manual/api/reference/usergroup/object#permission) a serem atribuídas ao grupo de usuários.|</target>
+      </trans-unit>
+      <trans-unit id="c04afd7f" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated user
+groups under the `usrgrpids` property.</source>
+        <target>### Valores de retorno
+  
+`(object)` Retorna um objeto contendo os IDs dos grupos de usuários atualizados sob a propriedade `usrgrpids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="e1a75e7b" xml:space="preserve">
+        <source>#### Enabling a user group and updating permissions
+
+Enable a user group and provide read-write access for it to host groups "2" and "4".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "usergroup.update",
+    "params": {
+        "usrgrpid": "17",
+        "users_status": "0",
+        "hostgroup_rights": [
+            {
+                "id": "2",
+                "permission": 3
+            },
+            {
+                "id": "4",
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "usrgrpids": [
+            "17"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Habilitando um grupo de usuários e atualizando permissões
+
+Habilite um grupo de usuários e forneça acesso de leitura e gravação para ele aos grupos de hosts "2" e "4".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "usergroup.update",
+    "params": {
+        "usrgrpid": "17",
+        "users_status": "0",
+        "hostgroup_rights": [
+            {
+                "id": "2",
+                "permission": 3
+            },
+            {
+                "id": "4",
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "usrgrpids": [
+            "17"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="d5c7ed4f" xml:space="preserve">
+        <source>### See also
+
+-   [Permission](object#permission)</source>
+        <target>### Veja também
+  
+- [Permissão](object#permission)</target>
+      </trans-unit>
+      <trans-unit id="09e213c5" xml:space="preserve">
+        <source>### Source
+
+CUserGroup::update() in
+*ui/include/classes/api/services/CUserGroup.php*.</source>
+        <target>### Fonte
+
+CUserGroup::update() in
+*ui/include/classes/api/services/CUserGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

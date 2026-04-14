@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/concepts/server/ha.md">
+    <body>
+      <trans-unit id="fb8f0d5a" xml:space="preserve">
+        <source># 1 High availability</source>
+        <target># 1 Alta disponibilidade</target>
+      </trans-unit>
+      <trans-unit id="ea8bc3db" xml:space="preserve">
+        <source>### Overview
+
+High availability (HA) is typically required in critical infrastructures 
+that can afford virtually no downtime. So for any service that 
+may fail there must be a failover option in place to take over
+should the current service fail.
+
+Zabbix offers a **native** high-availability solution that is easy to 
+set up and does not require any previous HA expertise. Native Zabbix HA 
+may be useful for an extra layer of protection against software/hardware 
+failures of Zabbix server or to have less downtime due to maintenance.
+
+In the Zabbix high availability mode multiple Zabbix servers are run as 
+nodes in a cluster. While one Zabbix server in the cluster is active, 
+others are on standby, ready to take over if necessary.
+
+![](../../../../assets/en/manual/config/zabbix_ha.png)
+
+Switching to Zabbix HA is non-committal. You may switch back to standalone 
+operation at any point.
+
+See also: [Implementation details](#implementation-details)</source>
+        <target>### Visão geral
+
+Alta disponibilidade (HA) é normalmente exigida em infraestruturas críticas
+que não podem se dar ao luxo de ter praticamente nenhum tempo de inatividade. Portanto, para qualquer serviço que
+possa falhar, deve haver uma opção de failover disponível para assumir o controle
+caso o serviço atual falhe.
+
+O Zabbix oferece uma solução de alta disponibilidade **nativa** que é fácil de
+configurar e não requer nenhum conhecimento prévio de HA. A HA nativa do Zabbix
+pode ser útil como uma camada extra de proteção contra falhas de software/hardware
+do Zabbix server ou para ter menos tempo de inatividade devido à manutenção.
+
+No modo de alta disponibilidade do Zabbix, vários Zabbix servers são executados como
+nós em um cluster. Enquanto um Zabbix server no cluster está ativo,
+os outros estão em espera, prontos para assumir se necessário.
+
+![](../../../../assets/en/manual/config/zabbix_ha.png)
+
+A mudança para o Zabbix HA não é comprometedora. Você pode voltar para a operação
+autônoma a qualquer momento.
+
+Veja também: [Detalhes da implementação](#implementation-details)</target>
+      </trans-unit>
+      <trans-unit id="567d3671" xml:space="preserve">
+        <source>### Enabling high availability</source>
+        <target>### Habilitando alta disponibilidade</target>
+      </trans-unit>
+      <trans-unit id="23e81771" xml:space="preserve">
+        <source>##### Starting Zabbix server as cluster node
+
+Two parameters are required  in the server [configuration](/manual/appendix/config/zabbix_server) 
+to start a Zabbix server as cluster node:
+
+-    **HANodeName** parameter must be specified for each Zabbix server 
+that will be an HA cluster node. 
+
+This is a unique node identifier (e.g. `zabbix-node-01`) that the server will be referred to in agent 
+and proxy configurations. If you do not specify HANodeName, then the server will be 
+started in standalone mode.
+
+-    **NodeAddress** parameter must be specified for each node. 
+
+The NodeAddress parameter (address:port) will be used by Zabbix frontend to connect 
+to the active server node. NodeAddress must match the IP or FQDN name of the respective Zabbix server.
+
+Restart all Zabbix servers after making changes to the configuration files. They will 
+now be started as cluster nodes. The new status of the servers can be seen in 
+*Reports* → *[System information](/manual/web_interface/frontend_sections/reports/status_of_zabbix##high-availability-nodes)* 
+and also by running:
+
+```
+zabbix_server -R ha_status
+```
+
+This runtime command will log the current HA cluster status into the Zabbix server log (and to stdout):
+
+![](../../../../assets/en/manual/config/runtime_ha_status.png){width="600"}</source>
+        <target>##### Iniciando o Zabbix server como nó de cluster
+
+Dois parâmetros são necessários na [configuração](/manual/appendix/config/zabbix_server) do server 
+para iniciar um Zabbix server como nó de cluster:
+
+-    O parâmetro **HANodeName** deve ser especificado para cada Zabbix server 
+que será um nó de cluster HA.
+
+Este é um identificador de nó exclusivo (por exemplo, `zabbix-node-01`) pelo qual o server será referenciado nas configurações do agent 
+e do proxy. Se você não especificar o HANodeName, o server será 
+iniciado no modo standalone.
+
+-    O parâmetro **NodeAddress** deve ser especificado para cada nó.
+
+O parâmetro NodeAddress (endereço:porta) será usado pelo frontend do Zabbix para se conectar 
+ao nó ativo do server. O NodeAddress deve corresponder ao IP ou nome FQDN do respectivo Zabbix server.
+
+Reinicie todos os Zabbix servers após fazer alterações nos arquivos de configuração. Eles serão 
+agora iniciados como nós de cluster. O novo status dos servers pode ser visto em 
+*Relatórios* → *[Informações do sistema](/manual/web_interface/frontend_sections/reports/status_of_zabbix##high-availability-nodes)* 
+e também executando:
+
+```
+zabbix_server -R ha_status
+```
+
+Este comando em tempo de execução registrará o status atual do cluster HA no log do Zabbix server (e no stdout):
+
+![](../../../../assets/en/manual/config/runtime_ha_status.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="3e9035e5" xml:space="preserve">
+        <source>##### Preparing frontend
+
+Make sure that Zabbix server address:port is **not defined** in the 
+frontend configuration (found in `conf/zabbix.conf.php` of the frontend 
+files directory).
+
+![](../../../../assets/en/manual/config/frontend_conf_server_port.png){width="600"}
+
+Zabbix frontend will autodetect the active node by reading settings 
+from the nodes table in Zabbix database. Node address of the active node 
+will be used as the Zabbix server address.</source>
+        <target>##### Preparando o frontend
+
+Certifique-se de que o endereço:porta do Zabbix server **não esteja definido** na configuração do frontend (encontrada em `conf/zabbix.conf.php` no diretório de arquivos do frontend).
+
+![](../../../../assets/en/manual/config/frontend_conf_server_port.png){width="600"}
+
+O frontend do Zabbix irá detectar automaticamente o nó ativo lendo as configurações da tabela de nós no banco de dados do Zabbix. O endereço do nó ativo será usado como o endereço do Zabbix server.</target>
+      </trans-unit>
+      <trans-unit id="d47b6ef3" xml:space="preserve">
+        <source>##### Proxy configuration
+
+HA cluster nodes (servers) must be listed in the configuration of either 
+passive or active Zabbix proxy.
+
+For a passive proxy, the node names must be listed in the Server
+[parameter](/manual/appendix/config/zabbix_proxy) of the proxy, 
+separated by a **comma**.
+
+```
+Server=zabbix-node-01,zabbix-node-02
+```
+
+For an active proxy, the node names must be listed in the Server
+[parameter](/manual/appendix/config/zabbix_proxy) of the proxy, 
+separated by a **semicolon**.
+```
+Server=zabbix-node-01;zabbix-node-02
+```</source>
+        <target>##### Configuração do proxy
+
+Os nós do cluster HA (servidores) devem ser listados na configuração do 
+proxy Zabbix passivo ou ativo.
+
+Para um proxy passivo, os nomes dos nós devem ser listados no parâmetro 
+Server [parameter](/manual/appendix/config/zabbix_proxy) do proxy, 
+separados por uma **vírgula**.
+
+```
+Server=zabbix-node-01,zabbix-node-02
+```
+
+Para um proxy ativo, os nomes dos nós devem ser listados no parâmetro 
+Server [parameter](/manual/appendix/config/zabbix_proxy) do proxy, 
+separados por um **ponto e vírgula**.
+```
+Server=zabbix-node-01;zabbix-node-02
+```</target>
+      </trans-unit>
+      <trans-unit id="f2fc0e77" xml:space="preserve">
+        <source>##### Agent configuration
+
+HA cluster nodes (servers) must be listed in the configuration of 
+Zabbix agent or Zabbix agent 2.
+
+![](../../../../assets/en/manual/config/zabbix_ha_agent.png)
+
+To enable passive checks, the node names must be listed in the Server
+[parameter](/manual/appendix/config/zabbix_agentd), separated by a **comma**.
+
+```
+Server=zabbix-node-01,zabbix-node-02
+```
+
+To enable active checks, the node names must be listed in the ServerActive
+[parameter](/manual/appendix/config/zabbix_agentd). Note that for 
+active checks the nodes must be separated by a comma from any other 
+servers, while the nodes themselves must be separated by a **semicolon**, e.g.:
+
+```
+ServerActive=zabbix-node-01;zabbix-node-02
+```</source>
+        <target>##### Configuração do agent
+
+Os nós do cluster HA (servers) devem ser listados na configuração do 
+Zabbix agent ou Zabbix agent 2.
+
+![](../../../../assets/en/manual/config/zabbix_ha_agent.png)
+
+Para habilitar checagens passivas, os nomes dos nós devem ser listados no parâmetro Server
+[parameter](/manual/appendix/config/zabbix_agentd), separados por **vírgula**.
+
+```
+Server=zabbix-node-01,zabbix-node-02
+```
+
+Para habilitar checagens ativas, os nomes dos nós devem ser listados no parâmetro ServerActive
+[parameter](/manual/appendix/config/zabbix_agentd). Observe que para 
+checagens ativas os nós devem ser separados por ponto e vírgula de quaisquer outros 
+servers, enquanto os próprios nós devem ser separados por **ponto e vírgula**, por exemplo:
+
+```
+ServerActive=zabbix-node-01;zabbix-node-02
+```</target>
+      </trans-unit>
+      <trans-unit id="311341fc" xml:space="preserve">
+        <source>### Failover to standby node
+
+Zabbix will fail over to another node automatically if the active node stops. There 
+must be at least one node in standby status for the failover to happen.
+
+How fast will the failover be? All nodes update their last access time (and status, if 
+it is changed) every 5 seconds. So: 
+
+-   If the active node shuts down and manages to report its status 
+as "stopped", another node will take over within **5 seconds**.
+
+-   If the active node shuts down/becomes unavailable without being able to update 
+its status, standby nodes will wait for the **failover delay** + 5 seconds to take over
+
+The failover delay is configurable, with the supported range between 10 seconds and 15 
+minutes (one minute by default). To change the failover delay, you may run:
+
+```
+zabbix_server -R ha_set_failover_delay=5m
+```</source>
+        <target>### Failover para o nó de standby
+
+O Zabbix fará o failover para outro nó automaticamente se o nó ativo parar. 
+Deve haver pelo menos um nó em status de standby para que o failover aconteça.
+
+Quão rápido será o failover? Todos os nós atualizam seu último tempo de acesso (e status, se 
+for alterado) a cada 5 segundos. Então:
+
+-   Se o nó ativo for desligado e conseguir reportar seu status 
+como "parado", outro nó assumirá em **5 segundos**.
+
+-   Se o nó ativo for desligado/tornar-se indisponível sem conseguir atualizar 
+seu status, os nós de standby esperarão pelo **failover delay** + 5 segundos para assumir
+
+O failover delay é configurável, com o intervalo suportado entre 10 segundos e 15 
+minutos (um minuto por padrão). Para alterar o failover delay, você pode executar:
+
+```
+zabbix_server -R ha_set_failover_delay=5m
+```</target>
+      </trans-unit>
+      <trans-unit id="593144b8" xml:space="preserve">
+        <source>### Managing HA cluster
+
+The current status of the HA cluster can be managed using the dedicated
+[runtime control](/manual/concepts/server#runtime_control) options:
+
+-   `ha_status` - log HA cluster status in the Zabbix server log (and to stdout)
+-   `ha_remove_node=target` - remove an HA node identified by its
+    \&lt;target\&gt; - name or ID of the node (name/ID can be
+    obtained from the output of running ha\_status), e.g.:
+
+```
+zabbix_server -R ha_remove_node=zabbix-node-02
+```
+
+Note that active/standby nodes cannot be removed.
+
+-   `ha_set_failover_delay=delay` - set HA failover delay (between 10 seconds and 15 minutes; time
+    suffixes are supported, e.g. 10s, 1m)
+
+Node status can be monitored:
+
+-   in *Reports* → *[System
+    information](/manual/web_interface/frontend_sections/reports/status_of_zabbix#high-availability-nodes)*
+-   in the *System information* dashboard widget
+-   using the `ha_status` runtime control option of the server (see
+    above).
+
+The `zabbix[cluster,discovery,nodes]` internal item can be used for node
+discovery, as it returns a JSON with the high-availability node information.</source>
+        <target>### Gerenciando o cluster HA
+
+O status atual do cluster HA pode ser gerenciado usando as opções dedicadas de
+[controle em tempo de execução](/manual/concepts/server#runtime_control):
+
+-   `ha_status` - registra o status do cluster HA no log do Zabbix server (e no stdout)
+-   `ha_remove_node=target` - remove um nó HA identificado por seu
+    \&lt;target\&gt; - nome ou ID do nó (o nome/ID pode ser
+    obtido a partir da saída da execução do ha\_status), por exemplo:
+
+```
+zabbix_server -R ha_remove_node=zabbix-node-02
+```
+
+Observe que nós ativos/standby não podem ser removidos.
+
+-   `ha_set_failover_delay=delay` - define o atraso de failover do HA (entre 10 segundos e 15 minutos; sufixos de tempo são suportados, por exemplo, 10s, 1m)
+
+O status do nó pode ser monitorado:
+
+-   em *Relatórios* → *[Informações do sistema](/manual/web_interface/frontend_sections/reports/status_of_zabbix#high-availability-nodes)*
+-   no widget *Informações do sistema* do dashboard
+-   usando a opção de controle em tempo de execução `ha_status` do server (veja acima).
+
+O item interno `zabbix[cluster,discovery,nodes]` pode ser usado para descoberta de nós, pois retorna um JSON com as informações do nó de alta disponibilidade.</target>
+      </trans-unit>
+      <trans-unit id="82cd7e56" xml:space="preserve">
+        <source>### Disabling HA cluster
+
+To disable a high availability cluster:
+
+-   make backup copies of configuration files
+-   stop standby nodes
+-   remove the HANodeName parameter from the active primary server
+-   restart the primary server (it will start in standalone mode)</source>
+        <target>### Desabilitando o cluster HA
+
+Para desabilitar um cluster de alta disponibilidade:
+
+-   faça cópias de backup dos arquivos de configuração
+-   pare os nodes em standby
+-   remova o parâmetro HANodeName do servidor primário ativo
+-   reinicie o servidor primário (ele será iniciado no modo standalone)</target>
+      </trans-unit>
+      <trans-unit id="7d944a36" xml:space="preserve">
+        <source>### Upgrading HA cluster
+
+To perform a major version upgrade for the HA nodes:
+
+-   stop all nodes;
+-   create a full database backup;
+-   if the database uses replication make sure that all nodes are in sync and have no issues. Do not upgrade if replication is broken.
+-   select a single node that will perform database upgrade, change its configuration to standalone mode by commenting out HANodeName and [upgrade](/manual/installation/upgrade) it;
+-   make sure that database upgrade is fully completed (*System information* should display that Zabbix server is running);
+-   restart the node in HA mode;
+-   upgrade and start the rest of nodes (it is not required to change them to standalone mode as the database is already upgraded at this point).
+
+In a minor version upgrade it is sufficient to upgrade the first node, make sure it has upgraded and running, and then start upgrade on the next node.</source>
+        <target>### Atualizando o cluster HA
+
+Para realizar uma atualização de versão principal para os nós HA:
+
+-   pare todos os nós;
+-   crie um backup completo do banco de dados;
+-   se o banco de dados usar replicação, certifique-se de que todos os nós estejam sincronizados e sem problemas. Não atualize se a replicação estiver quebrada.
+-   selecione um único nó que executará a atualização do banco de dados, altere sua configuração para o modo standalone comentando HANodeName e [atualize](/manual/installation/upgrade) ele;
+-   certifique-se de que a atualização do banco de dados foi totalmente concluída (*Informações do sistema* deve exibir que o Zabbix server está em execução);
+-   reinicie o nó em modo HA;
+-   atualize e inicie o restante dos nós (não é necessário alterá-los para o modo standalone, pois o banco de dados já está atualizado neste ponto).
+
+Em uma atualização de versão secundária, basta atualizar o primeiro nó, certificar-se de que ele foi atualizado e está em execução e, em seguida, iniciar a atualização no próximo nó.</target>
+      </trans-unit>
+      <trans-unit id="f4d3143a" xml:space="preserve">
+        <source>
+### Implementation details
+
+The high availability (HA) cluster is an opt-in solution and it is
+supported for Zabbix server. The native HA solution is designed to be
+simple in use, it will work across sites and does not have specific
+requirements for the databases that Zabbix recognizes. Users are free to
+use the native Zabbix HA solution, or a third-party HA solution,
+depending on what best suits the high availability requirements in their
+environment.
+
+The solution consists of multiple zabbix\_server instances or nodes.
+Every node:
+
+-   is configured separately
+-   uses the same database
+-   may have several modes: active, standby, unavailable, stopped
+
+Only one node can be active (working) at a time. A standby node runs only one 
+process - the HA manager. A standby node does no data collection, 
+processing or other regular server activities; they do not listen 
+on ports; they have minimum database connections.
+
+Both active and standby nodes update their last access time every 5
+seconds. Each standby node monitors the last access time of the active
+node. If the last access time of the active node is over 'failover
+delay' seconds, the standby node switches itself to be the active node
+and assigns 'unavailable' status to the previously active node.
+
+The active node monitors its own database connectivity - if it is lost
+for more than `failover delay-5` seconds, it must stop all processing
+and switch to standby mode. The active node also monitors the status of
+the standby nodes - if the last access time of a standby node is over
+'failover delay' seconds, the standby node is assigned the 'unavailable'
+status.
+
+The nodes are designed to be compatible across minor Zabbix versions.</source>
+        <target>### Detalhes da implementação
+
+O cluster de alta disponibilidade (HA) é uma solução opcional e é suportado para o Zabbix server. A solução nativa de HA foi projetada para ser simples de usar, funcionará entre sites e não possui requisitos específicos para os bancos de dados que o Zabbix reconhece. Os usuários são livres para usar a solução nativa de HA do Zabbix ou uma solução de HA de terceiros, dependendo do que melhor se adapta aos requisitos de alta disponibilidade em seu ambiente.
+
+A solução consiste em várias instâncias ou nós do zabbix\_server. Cada nó:
+
+-   é configurado separadamente
+-   usa o mesmo banco de dados
+-   pode ter vários modos: ativo, standby, indisponível, parado
+
+Apenas um nó pode estar ativo (em funcionamento) por vez. Um nó standby executa apenas um processo - o gerenciador de HA. Um nó standby não faz coleta de dados, processamento ou outras atividades regulares do server; eles não escutam em portas; possuem conexões mínimas com o banco de dados.
+
+Tanto os nós ativos quanto os standby atualizam seu último tempo de acesso a cada 5 segundos. Cada nó standby monitora o último tempo de acesso do nó ativo. Se o último tempo de acesso do nó ativo ultrapassar o número de segundos definido em 'failover delay', o nó standby se torna o nó ativo e atribui o status 'indisponível' ao nó ativo anterior.
+
+O nó ativo monitora sua própria conectividade com o banco de dados - se ela for perdida por mais de `failover delay-5` segundos, ele deve parar todo o processamento e mudar para o modo standby. O nó ativo também monitora o status dos nós standby - se o último tempo de acesso de um nó standby ultrapassar o número de segundos definido em 'failover delay', o nó standby recebe o status 'indisponível'.
+
+Os nós foram projetados para serem compatíveis entre versões menores do Zabbix.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

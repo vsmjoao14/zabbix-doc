@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/config/items/itemtypes/telnet_checks.md">
+    <body>
+      <trans-unit id="9e60926e" xml:space="preserve">
+        <source># 10 Telnet checks</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/telnet_checks.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2cd46777" xml:space="preserve">
+        <source>#### Overview
+
+Telnet checks are performed as agent-less monitoring. Zabbix agent is
+not needed for Telnet checks.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/telnet_checks.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3db6c676" xml:space="preserve">
+        <source>#### Configurable fields
+
+Actual command(s) to be executed must be placed in the **Executed script** field in the item configuration.&lt;br&gt;
+Multiple commands can be executed one after another by placing them on a
+new line. In this case returned value also will be formatted as multilined.
+
+Supported characters that the shell prompt can end with:
+
+-   $
+-   \#
+-   \&gt;
+-   %
+
+::: noteclassic
+A telnet prompt line which ended with one of these
+characters will be removed from the returned value, but only for the
+first command in the commands list, i.e. only at a start of the telnet
+session.
+:::
+
+|Key|Description|
+|--|------|
+|**telnet.run\[&lt;unique short description&gt;,&lt;ip&gt;,&lt;port&gt;,&lt;encoding&gt;\]**|Run a command on a remote device using telnet connection| |
+
+::: noteimportant
+If a telnet check returns a value with non-ASCII
+characters and in non-UTF8 encoding then the *&lt;encoding&gt;*
+parameter of the key should be properly specified. See [encoding of
+returned values](/manual/appendix/items/encoding_of_values) page for
+more details.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/config/items/itemtypes/telnet_checks.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/reports/action_log.md">
+    <body>
+      <trans-unit id="7d551978" xml:space="preserve">
+        <source># 6 Action log</source>
+        <target>### 6 Log de ações</target>
+      </trans-unit>
+      <trans-unit id="8be899f9" xml:space="preserve">
+        <source>#### Overview
+
+In the *Reports → Action log* section users can view details of operations (notifications, remote commands) executed within an action.
+
+![](../../../../../assets/en/manual/web_interface/action_log2.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Time*|Timestamp of the operation.|
+|*Action*|Name of the action causing operations.|
+|*Media type*|Media type (e.g. Email, Jira, etc.) used for sending a notification.&lt;br&gt;For operations that executed remote commands, this column will be empty.|
+|*Recipient*|Information about the notification recipient - username, name and surname (in parentheses), and additional information depending on the media type (email, username, etc.).&lt;br&gt;For operations that executed remote commands, this column will be empty.|
+|*Message*|The content of the message, remote command or global script name.&lt;br&gt;A remote command is separated from the target host with a colon symbol: `&lt;host&gt;:&lt;command&gt;`. For example, if the remote command was executed on Zabbix server, then the information will have the following format: `Zabbix server:&lt;command&gt;`.|
+|*Status*|Operation status:&lt;br&gt;*In progress* - operation for sending a notification is in progress (the remaining number of times the server will try to send the notification is also displayed)&lt;br&gt;*Sent* - notification has been sent&lt;br&gt;*Executed* - remote command has been executed&lt;br&gt;*Failed* - operation has not been completed|
+|*Info*|Error information (if any) regarding the operation execution.|</source>
+        <target>#### Visão geral
+
+Na seção *Relatórios → Log de ações*, os usuários podem visualizar detalhes das operações (notificações, comandos remotos) executadas dentro de uma ação.
+
+![](../../../../../assets/en/manual/web_interface/action_log2.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Hora*|Carimbo de data/hora da operação.|
+|*Ação*|Nome da ação que causou as operações.|
+|*Tipo de mídia*|Tipo de mídia (por exemplo, Email, Jira, etc.) usado para enviar uma notificação.&lt;br&gt;Para operações que executaram comandos remotos, esta coluna ficará vazia.|
+|*Destinatário*|Informações sobre o destinatário da notificação - nome de usuário, nome e sobrenome (entre parênteses) e informações adicionais dependendo do tipo de mídia (e-mail, nome de usuário, etc.).&lt;br&gt;Para operações que executaram comandos remotos, esta coluna ficará vazia.|
+|*Mensagem*|O conteúdo da mensagem, comando remoto ou nome do script global.&lt;br&gt;Um comando remoto é separado do host de destino com dois pontos: `&lt;host&gt;:&lt;comando&gt;`. Por exemplo, se o comando remoto foi executado no Zabbix server, então a informação terá o seguinte formato: `Zabbix server:&lt;comando&gt;`.|
+|*Status*|Status da operação:&lt;br&gt;*Em andamento* - operação de envio de notificação está em andamento (o número restante de vezes que o server tentará enviar a notificação também é exibido)&lt;br&gt;*Enviado* - notificação foi enviada&lt;br&gt;*Executado* - comando remoto foi executado&lt;br&gt;*Falhou* - operação não foi concluída|
+|*Info*|Informações de erro (se houver) relacionadas à execução da operação.|</target>
+      </trans-unit>
+      <trans-unit id="d84e7bb0" xml:space="preserve">
+        <source>#### Buttons
+
+The button at the top right corner of the page offers the following option:
+
+|   |   |
+|--|--------|
+|![](../../../../../assets/en/manual/web_interface/button_csv.png)|Export action log records from the current page to a CSV file. If a filter is applied, only the filtered records will be exported.&lt;br&gt;In the exported CSV file the columns "Recipient" and "Message" are divided into several columns - "Recipient's Zabbix username", "Recipient's name", "Recipient's surname", "Recipient", and "Subject", "Message", "Command".|</source>
+        <target>#### Botões
+
+O botão no canto superior direito da página oferece a seguinte opção:
+
+|   |   |
+|--|--------|
+|![](../../../../../assets/en/manual/web_interface/button_csv.png)|Exporta os registros do log de ações da página atual para um arquivo CSV. Se um filtro for aplicado, apenas os registros filtrados serão exportados.&lt;br&gt;No arquivo CSV exportado, as colunas "Destinatário" e "Mensagem" são divididas em várias colunas - "Nome de usuário Zabbix do destinatário", "Nome do destinatário", "Sobrenome do destinatário", "Destinatário" e "Assunto", "Mensagem", "Comando".|</target>
+      </trans-unit>
+      <trans-unit id="accea306" xml:space="preserve">
+        <source>#### Using filter
+
+The filter is located below the *Action log* bar.
+It can be opened and collapsed by clicking on the *Filter* tab at the top right corner of the page.
+
+![](../../../../../assets/en/manual/web_interface/action_log_filter.png){width="600"}
+
+You may use the filter to narrow down the records by notification recipients, actions, media types, status,
+or by the message/remote command content (*Search string*).
+For better search performance, data is searched with macros unresolved.</source>
+        <target>#### Usando o filtro
+
+O filtro está localizado abaixo da barra *Log de ações*.
+Ele pode ser aberto e recolhido clicando na guia *Filtro* no canto superior direito da página.
+
+![](../../../../../assets/en/manual/web_interface/action_log_filter.png){width="600"}
+
+Você pode usar o filtro para restringir os registros por destinatários de notificações, ações, tipos de mídia, status
+ou pelo conteúdo da mensagem/comando remoto (*String de pesquisa*).
+Para melhor desempenho na pesquisa, os dados são pesquisados com macros não resolvidas.</target>
+      </trans-unit>
+      <trans-unit id="3eac5e48" xml:space="preserve">
+        <source>#### Time period selector
+
+The [*Time period* selector](/manual/web_interface/time_period_selector) allows to select often required periods with one mouse click.
+The *Time period* selector can be expanded and collapsed by clicking the *Time period* tab next to the filter.</source>
+        <target>#### Seletor de período de tempo
+
+O [seletor de *Período de tempo*](/manual/web_interface/time_period_selector) permite selecionar períodos frequentemente necessários com um clique do mouse.
+O seletor de *Período de tempo* pode ser expandido e recolhido clicando na guia *Período de tempo* ao lado do filtro.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="cloud/key_differences.md">
+    <body>
+      <trans-unit id="1878ebdb" xml:space="preserve">
+        <source># Key differences of Zabbix Cloud</source>
+        <target># Principais diferenças do Zabbix Cloud</target>
+      </trans-unit>
+      <trans-unit id="78206528" xml:space="preserve">
+        <source>## Introduction
+
+[Zabbix Cloud](https://zabbix.com/cloud) is a cloud-based platform allowing its users to run self-contained Zabbix instances in the cloud (cloud nodes).
+
+Compared to a regular, on-premise Zabbix deployment:
+
+-   No installation or maintenance is required.
+-   Cloud nodes are fully managed by Zabbix.
+-   Cloud nodes can be started within minutes.
+
+This service is offered on a pay-as-you-go basis (a **free trial** is available).</source>
+        <target>## Introdução
+
+[Zabbix Cloud](https://zabbix.com/cloud) é uma plataforma baseada em nuvem que permite aos seus usuários executar instâncias autônomas do Zabbix na nuvem (nós em nuvem).
+
+Em comparação com uma implantação regular do Zabbix no local:
+
+-   Não é necessária instalação nem manutenção.
+-   Os nós em nuvem são totalmente gerenciados pela Zabbix.
+-   Os nós em nuvem podem ser iniciados em poucos minutos.
+
+Este serviço é oferecido no modelo pay-as-you-go (há um **teste gratuito** disponível).</target>
+      </trans-unit>
+      <trans-unit id="9c880c53" xml:space="preserve">
+        <source>#### Comparison table
+
+While most of the functionality overlaps between on-premise Zabbix installations and cloud nodes, there are also differences.
+A summary comparison table is provided below. 
+Subsequent sections describe selected items in detail.
+
+|Feature / Aspect|Zabbix Cloud|Zabbix on‑premises|
+|--|----|----|
+|*Release cycle*|In step with LTS [releases](https://www.zabbix.com/life_cycle_and_release_policy)|You choose your Zabbix version (stable, beta, custom builds)|
+|*Ease of use*|Ready-to-use platform, fully managed by Zabbix|Requires [installation](/manual/installation), configuration and maintenance|
+|*Vulnerability patching*|Automatic OS/Zabbix patching|Manual patching by user|
+|*HTTPS certificate*|Valid certificate out‑of‑the‑box (no Let's Encrypt)|Self‑signed by default (Let's Encrypt or other CA can be configured)|
+|*DB performance*&lt;br&gt;(INSERT/UPDATE/SELECT)|Auto‑partitioning for max speed; no long-running DELETEs|Manual partitioning &amp; cleanup (long DELETE transactions possible)|
+|*Performance tuning*|Pre‑tuned by Zabbix Cloud team (no changelogs)|Full visibility &amp; control over tuning parameters|
+|*Firewall control*|Managed by Zabbix Cloud team; GUI/trapper ports not exposed publicly|Full control of firewall rules and port exposure|
+|*DB isolation &amp; protection*|Highly isolated, no direct DB/SSH access|Depends on your network and host [security](/manual/best_practices/security)|
+|*High availability (HA)*|Runs on a highly-available cloud platform,&lt;br&gt;Zabbix proxies can be used for higher data-collection resilience|User-managed HA|
+|*[SNMP traps](#snmp-traps)*|Only via dedicated proxy (no HA/load‑balanced trap receiver)|Direct or via proxy, HA/load‑balance possible|
+|*[SNMP polling](#snmp-polling)*|Hard without proxies (each device needs NAT/custom port)|Native [SNMP polling](/manual/config/items/itemtypes/snmp); proxy optional|
+|*[Retention settings](#retention-settings)*|[History/Trends/Audit](/cloud/node_configuration#history-tab) only via UI (no API or configuration file)|Configurable in Zabbix [server configuration file](/manual/appendix/config/zabbix_server) or via [API](/manual/api/reference#monitoring)|
+|*[Custom scripts](#custom-scripts)*|[`AlertScriptsPath`](/manual/appendix/config/zabbix_server#alertscriptspath), [`ExternalScripts`](/manual/appendix/config/zabbix_server#externalscripts), frontend &amp; community modules not supported|Fully supported ([scripts](/manual/config/notifications/media/script) path, [modules](/manual/extensions/frontendmodules), integrations)|
+|*[ODBC monitoring](#odbc-monitoring)*|Only PostgreSQL (driver `{postgresql}`); MariaDB plugin present as a placeholder|ODBC for PostgreSQL, MySQL, Oracle, etc. - fully configurable|
+|*Limiting ODBC calls*|Not possible ([`StartODBCPollers=1`]((/manual/appendix/config/zabbix_server#startodbcpollers)) only; heavy sync queries block other work)|Fully tunable poller count &amp; scheduling|
+|*[SAML certificate upload](#saml-certificate-upload)*|Not supported|Supported via UI or API|
+|*[Scheduled reports](#scheduled-reports)*|Must [create](/manual/config/notifications/media#configuring-media-type) own Email media (script media unsupported)|Supports both script and Email media out‑of‑the‑box|
+|*[Host interface for active checks](#active-checks-interface)*|Platform-issued IP address (created automatically)|Interfaces managed by you; IPs under your control|</source>
+        <target>#### Tabela de comparação
+
+Embora a maior parte da funcionalidade seja semelhante entre instalações Zabbix on-premise e nós em nuvem, também existem diferenças.
+Abaixo está uma tabela de comparação resumida.
+As seções seguintes descrevem itens selecionados em detalhes.
+
+|Recurso / Aspecto|Zabbix Cloud|Zabbix on‑premises|
+|--|----|----|
+|*Ciclo de lançamento*|Acompanha os [lançamentos](https://www.zabbix.com/life_cycle_and_release_policy) LTS|Você escolhe sua versão do Zabbix (estável, beta, builds customizados)|
+|*Facilidade de uso*|Plataforma pronta para uso, totalmente gerenciada pela Zabbix|Requer [instalação](/manual/installation), configuração e manutenção|
+|*Correção de vulnerabilidades*|Correção automática do SO/Zabbix|Correção manual pelo usuário|
+|*Certificado HTTPS*|Certificado válido pronto para uso (sem Let's Encrypt)|Autoassinado por padrão (Let's Encrypt ou outra CA pode ser configurada)|
+|*Desempenho do BD*&lt;br&gt;(INSERT/UPDATE/SELECT)|Particionamento automático para velocidade máxima; sem DELETEs de longa duração|Particionamento e limpeza manuais (transações DELETE longas são possíveis)|
+|*Ajuste de desempenho*|Pré-ajustado pela equipe Zabbix Cloud (sem changelogs)|Total visibilidade e controle sobre parâmetros de ajuste|
+|*Controle de firewall*|Gerenciado pela equipe Zabbix Cloud; portas GUI/trapper não expostas publicamente|Controle total das regras de firewall e exposição de portas|
+|*Isolamento e proteção do BD*|Altamente isolado, sem acesso direto ao BD/SSH|Depende da sua rede e [segurança](/manual/best_practices/security) do host|
+|*Alta disponibilidade (HA)*|Executado em uma plataforma de nuvem altamente disponível,&lt;br&gt;proxies Zabbix podem ser usados para maior resiliência na coleta de dados|HA gerenciada pelo usuário|
+|*[Traps SNMP](#snmp-traps)*|Apenas via proxy dedicado (sem receptor de trap HA/balanceado)|Direto ou via proxy, HA/balanceamento possível|
+|*[Polling SNMP](#snmp-polling)*|Difícil sem proxies (cada dispositivo precisa de NAT/porta customizada)|[Polling SNMP](/manual/config/items/itemtypes/snmp) nativo; proxy opcional|
+|*[Configurações de retenção](#retention-settings)*|[Histórico/Tendências/Auditoria](/cloud/node_configuration#history-tab) apenas via UI (sem API ou arquivo de configuração)|Configurável no [arquivo de configuração do server](/manual/appendix/config/zabbix_server) ou via [API](/manual/api/reference#monitoring)|
+|*[Scripts customizados](#custom-scripts)*|[`AlertScriptsPath`](/manual/appendix/config/zabbix_server#alertscriptspath), [`ExternalScripts`](/manual/appendix/config/zabbix_server#externalscripts), módulos frontend e da comunidade não suportados|Totalmente suportado (caminho de [scripts](/manual/config/notifications/media/script), [módulos](/manual/extensions/frontendmodules), integrações)|
+|*[Monitoramento ODBC](#odbc-monitoring)*|Apenas PostgreSQL (driver `{postgresql}`); plugin MariaDB presente como placeholder|ODBC para PostgreSQL, MySQL, Oracle, etc. - totalmente configurável|
+|*Limitação de chamadas ODBC*|Não é possível ([`StartODBCPollers=1`]((/manual/appendix/config/zabbix_server#startodbcpollers)) apenas; queries pesadas bloqueiam outros trabalhos)|Totalmente ajustável quantidade de pollers e agendamento|
+|*[Upload de certificado SAML](#saml-certificate-upload)*|Não suportado|Suportado via UI ou API|
+|*[Relatórios agendados](#scheduled-reports)*|Deve [criar](/manual/config/notifications/media#configuring-media-type) seu próprio Email (script não suportado)|Suporta script e Email prontos para uso|
+|*[Interface do host para checagens ativas](#active-checks-interface)*|Endereço IP emitido pela plataforma (criado automaticamente)|Interfaces gerenciadas por você; IPs sob seu controle|</target>
+      </trans-unit>
+      <trans-unit id="differences" xml:space="preserve">
+        <source>#### Feature differences</source>
+        <target>#### Diferenças de recursos</target>
+      </trans-unit>
+      <trans-unit id="traps" xml:space="preserve">
+        <source>##### SNMP traps
+
+[SNMP traps](/manual/config/items/itemtypes/snmptrap) are only supported through a dedicated Zabbix proxy.
+If SNMP trap monitoring is required, automated load balancing or high availability for the proxy cannot be used because SNMP traps must be sent to a single IP address.</source>
+        <target>##### Traps SNMP
+
+[Traps SNMP](/manual/config/items/itemtypes/snmptrap) são suportadas apenas por meio de um proxy Zabbix dedicado.
+Se o monitoramento de traps SNMP for necessário, o balanceamento de carga automatizado ou alta disponibilidade para o proxy não poderá ser usado porque as traps SNMP devem ser enviadas para um único endereço IP.</target>
+      </trans-unit>
+      <trans-unit id="polling" xml:space="preserve">
+        <source>##### SNMP polling  
+Without proxies, SNMP polling requires each device to be exposed via NAT and custom ports.</source>
+        <target>##### SNMP polling  
+Sem proxies, o SNMP polling requer que cada dispositivo seja exposto via NAT e portas personalizadas.</target>
+      </trans-unit>
+      <trans-unit id="settings" xml:space="preserve">
+        <source>##### Retention settings
+
+[History, trend, and audit log](/cloud/node_configuration#history-tab) retention periods can be configured only via the web interface in the cloud.
+These settings cannot be configured through `zabbix_server.conf` or the API.
+
+Manual per-item history overrides are not supported (partitioning is controlled globally).
+Cloud node URLs do not accept the same query parameters as an on-premise installations.</source>
+        <target>##### Configurações de retenção
+
+Os períodos de retenção de [histórico, tendências e log de auditoria](/cloud/node_configuration#history-tab) só podem ser configurados pela interface web na nuvem.
+Essas configurações não podem ser feitas através do `zabbix_server.conf` ou da API.
+
+Substituições manuais de histórico por item não são suportadas (o particionamento é controlado globalmente).
+As URLs dos nós em nuvem não aceitam os mesmos parâmetros de consulta que as instalações locais.</target>
+      </trans-unit>
+      <trans-unit id="scripts" xml:space="preserve">
+        <source>##### Custom scripts
+
+The following custom script types are not supported by Zabbix Cloud:
+
+-   Alert scripts (`AlertScriptsPath`)
+-   External scripts (`ExternalScripts`)
+-   Frontend scripts on Zabbix Server
+
+Community-developed frontend modules cannot be installed.</source>
+        <target>##### Scripts personalizados
+
+Os seguintes tipos de scripts personalizados não são suportados pelo Zabbix Cloud:
+
+-   Scripts de alerta (`AlertScriptsPath`)
+-   Scripts externos (`ExternalScripts`)
+-   Scripts de frontend no Zabbix Server
+
+Módulos de frontend desenvolvidos pela comunidade não podem ser instalados.</target>
+      </trans-unit>
+      <trans-unit id="monitoring" xml:space="preserve">
+        <source>##### ODBC monitoring
+
+Zabbix Cloud supports [ODBC monitoring](/manual/config/items/itemtypes/odbc_checks) only for PostgreSQL.
+Use the official Zabbix [ODBC template](/manual/config/templates_out_of_the_box/odbc_checks) and define the connection string in the template using:
+
+```yaml
+Driver={postgresql}
+```
+
+A MariaDB plugin is also installed but currently not functional.
+If used, define:
+
+```yaml
+Driver={mysql}
+```
+
+::: noteimportant
+There is no known working configuration for Oracle MySQL 8.0 in Zabbix Cloud.
+While simple queries (such as `SELECT 1`) may succeed, more complex queries return `SQL_ERROR`.&lt;br&gt;&lt;br&gt;
+It is not possible to limit ODBC calls (`StartODBCPollers=1` only).
+Heavy synchronous reporting may impact performance, and only a single `SELECT` can run at a time.
+:::</source>
+        <target>##### Monitoramento ODBC
+
+O Zabbix Cloud suporta o [monitoramento ODBC](/manual/config/items/itemtypes/odbc_checks) apenas para PostgreSQL.
+Use o [template ODBC](/manual/config/templates_out_of_the_box/odbc_checks) oficial do Zabbix e defina a string de conexão no template usando:
+
+```yaml
+Driver={postgresql}
+```
+
+Um plugin MariaDB também está instalado, mas atualmente não está funcional.
+Se for utilizado, defina:
+
+```yaml
+Driver={mysql}
+```
+
+::: noteimportant
+Não há configuração funcional conhecida para Oracle MySQL 8.0 no Zabbix Cloud.
+Embora consultas simples (como `SELECT 1`) possam ser bem-sucedidas, consultas mais complexas retornam `SQL_ERROR`.&lt;br&gt;&lt;br&gt;
+Não é possível limitar as chamadas ODBC (`StartODBCPollers=1` apenas).
+Relatórios síncronos pesados podem impactar o desempenho, e apenas um único `SELECT` pode ser executado por vez.
+:::</target>
+      </trans-unit>
+      <trans-unit id="access" xml:space="preserve">
+        <source>##### Infrastructure access
+
+Zabbix Cloud does not provide SSH access to the underlying nodes, nor does it permit direct database connections (for example, to port 3306).
+All configuration, monitoring, and troubleshooting activities must be carried out via the cloud UI or API, ensuring that the OS and database layers remain isolated and secured.</source>
+        <target>##### Acesso à infraestrutura
+
+O Zabbix Cloud não fornece acesso SSH aos nós subjacentes, nem permite conexões diretas ao banco de dados (por exemplo, à porta 3306).
+Todas as atividades de configuração, monitoramento e solução de problemas devem ser realizadas por meio da interface da nuvem ou da API, garantindo que as camadas do sistema operacional e do banco de dados permaneçam isoladas e seguras.</target>
+      </trans-unit>
+      <trans-unit id="checks" xml:space="preserve">
+        <source>##### Active check interface 
+
+[Active checks](/manual/appendix/items/activepassive#active-checks) in the cloud automatically create a host interface with an IP unrelated to your on-premise network.
+By default, this IP may be external.
+To maintain consistency, you can manually delete or adjust the host interface after creation.</source>
+        <target>##### Interface de verificação ativa
+
+[Verificações ativas](/manual/appendix/items/activepassive#active-checks) na nuvem criam automaticamente uma interface de host com um IP não relacionado à sua rede local.
+Por padrão, esse IP pode ser externo.
+Para manter a consistência, você pode excluir ou ajustar manualmente a interface do host após a criação.</target>
+      </trans-unit>
+      <trans-unit id="upload" xml:space="preserve">
+        <source>##### SAML certificate upload
+
+[SAML authentication](/manual/web_interface/frontend_sections/users/authentication/saml) is not supported because few providers accept unencrypted or unsigned SAML messages.</source>
+        <target>##### Upload de certificado SAML
+
+A [autenticação SAML](/manual/web_interface/frontend_sections/users/authentication/saml) não é suportada porque poucos provedores aceitam mensagens SAML não criptografadas ou não assinadas.</target>
+      </trans-unit>
+      <trans-unit id="reports" xml:space="preserve">
+        <source>##### Scheduled reports
+
+The default *Cloud Email* media type uses a script transport and cannot be used for [scheduled reports](/manual/web_interface/frontend_sections/reports/scheduled).
+To send reports by email:
+
+1. Create a new Email media type.
+2. Assign the email media to your user in *User settings &gt; Media*.
+3. Select that media type when configuring scheduled reports.</source>
+        <target>##### Relatórios agendados
+
+O tipo de mídia padrão *Cloud Email* usa um transporte de script e não pode ser usado para [relatórios agendados](/manual/web_interface/frontend_sections/reports/scheduled).
+Para enviar relatórios por e-mail:
+
+1. Crie um novo tipo de mídia Email.
+2. Atribua o e-mail à sua conta em *Configurações do usuário &gt; Mídia*.
+3. Selecione esse tipo de mídia ao configurar relatórios agendados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

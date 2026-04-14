@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_monitoring/example.md">
+    <body>
+      <trans-unit id="f34132a6" xml:space="preserve">
+        <source># 2 Real-life scenario</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d43d02d4" xml:space="preserve">
+        <source>#### Overview
+
+This section presents a step-by-step real-life example of how web monitoring can be used.
+
+Zabbix web monitoring will be used to monitor Zabbix frontend. The goal is to determine if it is available, provides the 
+right content, and how quickly it works. To achieve this, several steps are required, including checking the 
+availability of the first page, logging in with a username and password, verifying the login success, logging out, and 
+confirming the logout.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="51af514b" xml:space="preserve">
+        <source>#### Scenario</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6b72dd59" xml:space="preserve">
+        <source>##### Add a new web scenario
+
+Go to *Data collection → Hosts*, pick a host and click on *Web* in the row of that host. 
+Then click on *Create web scenario*. 
+
+![](../../../assets/en/manual/web_monitoring/new_scenario.png){width="600"}
+
+
+In the new scenario form, fill out the following fields:
+
+- **Name** - Frontend check
+- **Update interval** - 1m
+- **Attempts** - 1
+- **Agent** - Zabbix
+
+In the *Variables* section, add two variables: *{password}* and *{user}*. 
+Enter your existing Zabbix user credentials as values. 
+
+For safety reasons, it is recommended to create a separate user with minimal permissions to use for monitoring purposes.
+
+Optionally, switch to the *Tags* tab and add web scenario tags.
+
+:::notetip
+Once fully configured, this web scenario will automatically add a Zabbix trapper item to the host. 
+You can use web scenario tags to quickly identify related items and triggers or search through collected data. 
+For example, suitable tags for this tutorial are `component: web-scenario` and/or `target: frontend`. 
+::: </source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="475cbb1a" xml:space="preserve">
+        <source>##### Configure web scenario steps
+
+Switch to the *Steps* tab and define steps for the scenario. Click on *Add* button to add an individual step. </source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="d4aa4f48" xml:space="preserve">
+        <source>###### Common fields
+
+For each step described below, fill out the following fields in addition to the step-specific fields:
+
+- **URL** - the URL of Zabbix frontend
+- **Timeout** - 15s 
+- **Required status codes** - 200
+ </source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c26001e1" xml:space="preserve">
+        <source>###### Web scenario step 1
+
+Check that the first page responds correctly, returns HTTP response code 200 and contains the text "Zabbix SIA".
+
+- In the **Name** field, enter *First page*.
+- In the **Required string** field, enter *Zabbix SIA*. 
+- Fill out the [common fields](#common-fields). 
+
+When done configuring the step, press the *Add* button.
+
+![](../../../assets/en/manual/web_monitoring/scen_step1.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f896c160" xml:space="preserve">
+        <source>###### Web scenario step 2
+
+Log in to the Zabbix frontend using the macros (variables) defined at the scenario level - *{user}* and *{password}*. 
+
+- In the **Name** field, enter *Login*.
+- In the **Post fields** section, add three post fields: 
+    - *name* with value *{user}*
+    -  *password* with value *{password}*
+    -  *enter* with value *Sign in*
+- In the **Variables** section, add a new variable *{csrf_token}* with value *regex:([0-9a-z]{64})*. 
+This variable will catch the value of the assigned CSRF token to reuse in [step 4](#web-scenario-step-4).
+- Fill out the [common fields](#common-fields).
+
+![](../../../assets/en/manual/web_monitoring/scen_step2.png){width="600"}
+
+::: noteimportant
+Note that Zabbix frontend uses JavaScript redirect when logging in, so login must occur first, and logged-in features can
+be checked only in further steps. Additionally, the login step must use the full URL to **index.php** file.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1a116229" xml:space="preserve">
+        <source>###### Web scenario step 3
+
+After logging in, verify success by checking for a string visible only when logged in - for example, *Administration*.
+
+- In the **Name** field, enter *Login check*.
+- In the **Required string** field, enter *Administration*. 
+- Fill out the [common fields](#common-fields).
+
+![](../../../assets/en/manual/web_monitoring/scen_step3.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="834e4858" xml:space="preserve">
+        <source>###### Web scenario step 4
+
+Once the frontend's accessibility and login have been verified, add a logout step - otherwise the Zabbix database will 
+become cluttered with many open session records.
+
+- In the **Name** field, enter *Logout*.
+- In the **Post fields** section, add two post fields: 
+    - *reconnect* with value *1* 
+    - *\_csrf_token* with value *{csrf_token}*.
+- Fill out the [common fields](#common-fields).
+
+This step uses the variable {csrf_token} obtained in [step 2](#web-scenario-step-2)
+
+![](../../../assets/en/manual/web_monitoring/scen_step4.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cff4750f" xml:space="preserve">
+        <source>###### Web scenario step 5
+
+To confirm the logout, check for the **Username** string.
+
+- In the **Name** field, enter *Logout check*.
+- In the **Required string** field, enter *Username*. 
+- Fill out the [common fields](#common-fields). 
+
+![](../../../assets/en/manual/web_monitoring/scen_step5.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8ef2e8b2" xml:space="preserve">
+        <source>###### Full configuration of steps
+
+A complete configuration of web scenario steps should look like this:
+
+![](../../../assets/en/manual/web_monitoring/scenario_steps.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="3e213338" xml:space="preserve">
+        <source>##### Check the results
+
+Save the finished web monitoring scenario.
+
+The scenario will be added to the host. To view web scenario information go to *Monitoring → Hosts*, locate the host in 
+the list and click on the Web hyperlink in the last column.
+
+![](../../../assets/en/manual/web_interface/web_monitoring.png){width="600"}
+
+Click on the scenario name to see more detailed statistics:
+
+![](../../../assets/en/manual/web_monitoring/scenario_details2.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_monitoring/example.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

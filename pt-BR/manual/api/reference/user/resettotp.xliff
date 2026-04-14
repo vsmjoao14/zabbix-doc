@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/user/resettotp.md">
+    <body>
+      <trans-unit id="4af7a213" xml:space="preserve">
+        <source># user.resettotp</source>
+        <target># user.resettotp</target>
+      </trans-unit>
+      <trans-unit id="1d5cf984" xml:space="preserve">
+        <source>### Description
+
+`object user.resettotp(object/array users)`
+
+This method allows to reset user TOTP secrets.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object user.resettotp(object/array users)`
+
+Este método permite redefinir os segredos TOTP do usuário.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para obter mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="eed4792f" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of users for which to reset TOTP secrets.
+
+::: noteclassic
+User sessions for the specified users will also be deleted (except for the user sending the request).
+:::</source>
+        <target>### Parâmetros
+
+`(array)` IDs dos usuários para os quais redefinir os segredos TOTP.
+
+::: noteclassic
+As sessões de usuário para os usuários especificados também serão excluídas (exceto para o usuário que está enviando a solicitação).
+:::</target>
+      </trans-unit>
+      <trans-unit id="664dd395" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the users for which TOTP secrets have been reset, under the `userids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos usuários para os quais os segredos TOTP foram redefinidos, sob a propriedade `userids`.</target>
+      </trans-unit>
+      <trans-unit id="40f7edfd" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="9fb090fd" xml:space="preserve">
+        <source>#### Resetting TOTP secrets for multiple users
+
+Reset TOTP secrets for two users.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "user.resettotp",
+    "params": [
+        "1",
+        "5"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "userids": [
+            "1",
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Redefinindo segredos TOTP para vários usuários
+
+Redefina os segredos TOTP para dois usuários.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "user.resettotp",
+    "params": [
+        "1",
+        "5"
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "userids": [
+            "1",
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="0c80b38e" xml:space="preserve">
+        <source>### See also
+
+-   [MFA object](/manual/api/reference/mfa/object)</source>
+        <target>### Veja também
+
+-   [Objeto MFA](/manual/api/reference/mfa/object)</target>
+      </trans-unit>
+      <trans-unit id="5ddc468d" xml:space="preserve">
+        <source>### Source
+
+CUser::resettotp() in *ui/include/classes/api/services/CUser.php*.</source>
+        <target>### Fonte
+
+CUser::resettotp() em *ui/include/classes/api/services/CUser.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

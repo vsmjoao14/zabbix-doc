@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/graphprototype/create.md">
+    <body>
+      <trans-unit id="576421be" xml:space="preserve">
+        <source># graphprototype.create</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fc8d3493" xml:space="preserve">
+        <source>### Description
+
+`object graphprototype.create(object/array graphPrototypes)`
+
+This method allows to create new graph prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9beca929" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Graph prototypes to create.
+
+Additionally to the [standard graph prototype
+properties](object#graph-prototype), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|gitems|array|[Graph items](/manual/api/reference/graphitem/object) to be created for the graph prototypes. Graph items can reference both items and item prototypes, but at least one item prototype must be present.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f1317691" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created graph
+prototypes under the `graphids` property. The order of the returned IDs
+matches the order of the passed graph prototypes.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="24ec4c22" xml:space="preserve">
+        <source>#### Creating a graph prototype
+
+Create a graph prototype with two items.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphprototype.create",
+    "params": {
+        "name": "Disk space usage {#FSNAME}",
+        "width": 900,
+        "height": 200,
+        "gitems": [
+            {
+                "itemid": "22828",
+                "color": "00AA00"
+            },
+            {
+                "itemid": "22829",
+                "color": "3333FF"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="88266563" xml:space="preserve">
+        <source>### See also
+
+-   [Graph item](/manual/api/reference/graphitem/object#graph-item)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c4b4834a" xml:space="preserve">
+        <source>### Source
+
+CGraphPrototype::create() in
+*ui/include/classes/api/services/CGraphPrototype.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/create.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

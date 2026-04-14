@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/url.md">
+    <body>
+      <trans-unit id="8f310831" xml:space="preserve">
+        <source># 29 URL</source>
+        <target># 29 URL</target>
+      </trans-unit>
+      <trans-unit id="de63a307" xml:space="preserve">
+        <source>#### Overview
+
+This widget displays the content retrieved from the specified URL.</source>
+        <target>#### Visão geral
+
+Este widget exibe o conteúdo recuperado da URL especificada.</target>
+      </trans-unit>
+      <trans-unit id="b6837968" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *URL* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/url.png)
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*URL*|Enter the URL to display (up to 2048 characters).&lt;br&gt;External URLs must start with `http://` or `https://`.&lt;br&gt;Internal URLs support relative paths (for example, `zabbix.php?action=report.status`).&lt;br&gt;{HOST.\*} macros are supported.|
+|*Override host*|Select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+
+::: noteimportant
+Browsers might not load an HTTP page configured in
+the widget if Zabbix frontend is accessed over HTTPS.
+:::</source>
+        <target>#### Configuração
+
+Para configurar, selecione *URL* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/url.png)
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*URL*|Digite a URL a ser exibida (até 2048 caracteres).&lt;br&gt;URLs externas devem começar com `http://` ou `https://`.&lt;br&gt;URLs internas suportam caminhos relativos (por exemplo, `zabbix.php?action=report.status`).&lt;br&gt;Macros {HOST.\*} são suportadas.|
+|*Substituir host*|Selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+
+::: noteimportant
+Os navegadores podem não carregar uma página HTTP configurada no widget se o frontend do Zabbix for acessado via HTTPS.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

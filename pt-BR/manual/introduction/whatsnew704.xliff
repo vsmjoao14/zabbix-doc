@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/whatsnew704.md">
+    <body>
+      <trans-unit id="44ed62ae" xml:space="preserve">
+        <source># 9 What's new in Zabbix 7.0.4
+
+See [breaking changes](/manual/installation/upgrade_notes_704#breaking_changes) for this version.</source>
+        <target># 9 Novidades do Zabbix 7.0.4
+
+Veja as [alterações incompatíveis](/manual/installation/upgrade_notes_704#breaking_changes) para esta versão.</target>
+      </trans-unit>
+      <trans-unit id="372216e1" xml:space="preserve">
+        <source>
+## Requirements</source>
+        <target>## Requisitos</target>
+      </trans-unit>
+      <trans-unit id="2d74ffc8" xml:space="preserve">
+        <source>
+#### libevent 2.0.10 required
+
+The minimum required version of libevent has been raised to 2.0.10.</source>
+        <target>#### libevent 2.0.10 necessário
+
+A versão mínima necessária do libevent foi aumentada para 2.0.10.</target>
+      </trans-unit>
+      <trans-unit id="aa54ce08" xml:space="preserve">
+        <source>
+## Macros</source>
+        <target>## Macros</target>
+      </trans-unit>
+      <trans-unit id="c33e5cf1" xml:space="preserve">
+        <source>
+#### Macro functions
+
+New macro functions have been added:
+
+|Functions|Description|
+|---|-------|
+|regrepl|Replace a character or substring in a macro value.&lt;br&gt;*Note* that this function is only supported with the **libpcre2** library. If Zabbix server/proxy was compiled with `libpcre`, this function will return UNKNOWN.|
+|tr|Transliterate characters in a macro value.|
+|btoa|Encode macro value to Base64 format.|
+|htmlencode,htmldecode|Encode/decode macro value to/from HTML-encoded format.|
+|urlencode,urldecode|Encode/decode macro value to/from URL-encoded format.|
+|uppercase,lowercase|Transform text to uppercase, lowercase.|
+
+For more information, see [macro functions](/manual/config/macros/macro_functions).</source>
+        <target>#### Funções de macro
+
+Novas funções de macro foram adicionadas:
+
+|Funções|Descrição|
+|---|-------|
+|regrepl|Substitui um caractere ou substring em um valor de macro.&lt;br&gt;*Nota* que esta função só é suportada com a biblioteca **libpcre2**. Se o Zabbix server/proxy foi compilado com `libpcre`, esta função retornará UNKNOWN.|
+|tr|Translitera caracteres em um valor de macro.|
+|btoa|Codifica o valor da macro para o formato Base64.|
+|htmlencode,htmldecode|Codifica/decodifica o valor da macro para/de formato codificado em HTML.|
+|urlencode,urldecode|Codifica/decodifica o valor da macro para/de formato codificado em URL.|
+|uppercase,lowercase|Transforma o texto para maiúsculas ou minúsculas.|
+
+Para mais informações, consulte [funções de macro](/manual/config/macros/macro_functions).</target>
+      </trans-unit>
+      <trans-unit id="ac17e3f3" xml:space="preserve">
+        <source>
+## Items</source>
+        <target>## Items</target>
+      </trans-unit>
+      <trans-unit id="8454a9c0" xml:space="preserve">
+        <source>
+#### Retry for SNMP bulk items
+
+A retry has been added for SNMP bulk items to avoid failure if one of the packets is lost.
+
+The timeout for SNMP items with `get` and `walk` is set for whole session. If the timeout is reached then a retry will occur one time, the timeout will be reset and the last request will be resent allowing to continue the session from last request if a single packet is lost or arrived too late.</source>
+        <target>#### Nova tentativa para itens SNMP bulk
+
+Uma nova tentativa foi adicionada para itens SNMP bulk para evitar falhas caso um dos pacotes seja perdido.
+
+O timeout para itens SNMP com `get` e `walk` é definido para toda a sessão. Se o timeout for atingido, uma nova tentativa ocorrerá uma vez, o timeout será redefinido e a última solicitação será reenviada, permitindo continuar a sessão a partir da última solicitação caso um único pacote seja perdido ou chegue tarde demais.</target>
+      </trans-unit>
+      <trans-unit id="8305f586" xml:space="preserve">
+        <source>
+#### Frame selection in browser items
+
+[Browser items](/manual/config/items/itemtypes/browser) now support a new [method](/manual/config/items/preprocessing/javascript/browser_item_javascript_objects) browser.switchFrame() for switching to a specific frame specified in the method parameters. </source>
+        <target>#### Seleção de frame em items de navegador
+
+[Items de navegador](/manual/config/items/itemtypes/browser) agora suportam um novo [método](/manual/config/items/preprocessing/javascript/browser_item_javascript_objects) browser.switchFrame() para alternar para um frame específico especificado nos parâmetros do método.</target>
+      </trans-unit>
+      <trans-unit id="80030bf4" xml:space="preserve">
+        <source>
+## Web scenarios</source>
+        <target>## Cenários web</target>
+      </trans-unit>
+      <trans-unit id="b770d9af" xml:space="preserve">
+        <source>
+#### Web scenario variables enhanced
+
+Variables in [web scenarios](/manual/web_monitoring#configuring-a-web-scenario) have been enhanced by adding:
+
+-   support of macro functions, e.g., `{newVar}={{myVar}.btoa()}`
+-   JSONPath support, e.g., `{url}=jsonpath:$.host_url`
+-   XML Xpath support, e.g., `{status}=xmlxpath://host/response/status`</source>
+        <target>#### Variáveis de cenário web aprimoradas
+
+As variáveis em [cenários web](/manual/web_monitoring#configuring-a-web-scenario) foram aprimoradas com a adição de:
+
+-   suporte a funções de macro, por exemplo, `{newVar}={{myVar}.btoa()}`
+-   suporte a JSONPath, por exemplo, `{url}=jsonpath:$.host_url`
+-   suporte a XML Xpath, por exemplo, `{status}=xmlxpath://host/response/status`</target>
+      </trans-unit>
+      <trans-unit id="4f8c0270" xml:space="preserve">
+        <source>## Databases</source>
+        <target>## Bancos de dados</target>
+      </trans-unit>
+      <trans-unit id="6f1e922b" xml:space="preserve">
+        <source>#### TimescaleDB 2.16 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.16.X.</source>
+        <target>#### Suporte ao TimescaleDB 2.16
+
+A [versão máxima suportada](/manual/installation/requirements#third-party-external-surrounding-software) para o TimescaleDB agora é 2.16.X.</target>
+      </trans-unit>
+      <trans-unit id="268f52f1" xml:space="preserve">
+        <source>#### MariaDB 11.5 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MariaDB is now 11.5.X.</source>
+        <target>#### Suporte ao MariaDB 11.5
+
+A [versão suportada](/manual/installation/requirements#third-party-external-surrounding-software) máxima para o MariaDB agora é 11.5.X.</target>
+      </trans-unit>
+      <trans-unit id="e15d930e" xml:space="preserve">
+        <source>## Notifications</source>
+        <target>## Notificações</target>
+      </trans-unit>
+      <trans-unit id="21abfe37" xml:space="preserve">
+        <source>#### Webhook integrations
+
+A new integration is available that allows to integrate Zabbix with the [MS Teams workflow feature](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams-workflow?at=refs%2Fheads%2Frelease%2F7.0) using the Zabbix [webhook](/manual/config/notifications/media/webhook) media type.</source>
+        <target>#### Integrações de webhook
+
+Uma nova integração está disponível que permite integrar o Zabbix com o [recurso de fluxo de trabalho do MS Teams](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/msteams-workflow?at=refs%2Fheads%2Frelease%2F7.0) usando o tipo de mídia [webhook](/manual/config/notifications/media/webhook) do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="2041d39f" xml:space="preserve">
+        <source>## Templates</source>
+        <target>## Templates</target>
+      </trans-unit>
+      <trans-unit id="96a1b0a4" xml:space="preserve">
+        <source>
+For new templates and changes to existing templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.4).</source>
+        <target>Para novos templates e alterações em templates existentes, consulte [Alterações em templates](/manual/installation/template_changes#changes-in-7.0.4).</target>
+      </trans-unit>
+      <trans-unit id="1cb54cb4" xml:space="preserve">
+        <source>## Frontend</source>
+        <target>## Frontend</target>
+      </trans-unit>
+      <trans-unit id="b6536953" xml:space="preserve">
+        <source>#### TAB key in scripts
+
+Pressing the TAB key in the modal JavaScript editor now inserts a tab character (equivalent to 4 spaces) instead of shifting focus to another element.
+This applies to the *Script* parameter in [Browser items](/manual/config/items/itemtypes/browser#configuration), [Script items](/manual/config/items/itemtypes/script#configuration),
+[Webhooks](/manual/config/notifications/media/webhook#configuration), and the [JavaScript preprocessing step](/manual/config/items/preprocessing#javascript).</source>
+        <target>#### Tecla TAB em scripts
+
+Pressionar a tecla TAB no editor modal de JavaScript agora insere um caractere de tabulação (equivalente a 4 espaços) em vez de mover o foco para outro elemento.
+Isso se aplica ao parâmetro *Script* em [itens Browser](/manual/config/items/itemtypes/browser#configuration), [itens Script](/manual/config/items/itemtypes/script#configuration),
+[Webhooks](/manual/config/notifications/media/webhook#configuration) e à etapa de pré-processamento [JavaScript](/manual/config/items/preprocessing#javascript).</target>
+      </trans-unit>
+      <trans-unit id="bdc1ac5d" xml:space="preserve">
+        <source>#### Quick access to host or template configuration
+
+In *Data collection &gt; Hosts* as well as *Data collection &gt; Templates* subsections (such as [*Items*](/manual/web_interface/frontend_sections/data_collection/hosts/items) or [*Discovery rules*](/manual/web_interface/frontend_sections/data_collection/hosts/discovery)), you can now click on the host or template name to open their configuration form.
+
+Additionally, the [item menu](/manual/web_interface/menu/item_menu) now includes the *Host* or *Template* option, allowing you to quickly access and configure the host or template that the item belongs to.</source>
+        <target>#### Acesso rápido à configuração de host ou template
+
+Nas subseções *Coleta de dados &gt; Hosts* e *Coleta de dados &gt; Templates* (como [*Itens*](/manual/web_interface/frontend_sections/data_collection/hosts/items) ou [*Regras de descoberta*](/manual/web_interface/frontend_sections/data_collection/hosts/discovery)), agora você pode clicar no nome do host ou template para abrir seu formulário de configuração.
+
+Além disso, o [menu de item](/manual/web_interface/menu/item_menu) agora inclui a opção *Host* ou *Template*, permitindo que você acesse e configure rapidamente o host ou template ao qual o item pertence.</target>
+      </trans-unit>
+      <trans-unit id="c416a08d" xml:space="preserve">
+        <source>#### Filter audit log by IP
+
+The IP option has been added to the [audit log](/manual/web_interface/frontend_sections/reports/audit_log) filter. You may now filter the audit log by the IP from which activity was initiated.
+
+Additionally, IPs in the list are now clickable. Clicking on the hyperlink will filter records by the respective IP.</source>
+        <target>#### Filtrar o log de auditoria por IP
+
+A opção IP foi adicionada ao filtro do [log de auditoria](/manual/web_interface/frontend_sections/reports/audit_log). Agora você pode filtrar o log de auditoria pelo IP de onde a atividade foi iniciada.
+
+Além disso, os IPs na lista agora são clicáveis. Clicar no hiperlink filtrará os registros pelo respectivo IP.</target>
+      </trans-unit>
+      <trans-unit id="12bbc3b5" xml:space="preserve">
+        <source>#### Actions numbered where media type/script is used
+
+The actions where a media type/script is used are now preceded by a number indicating the total number of such actions. See [Media types](/manual/web_interface/frontend_sections/alerts/mediatypes)/[Scripts](/manual/web_interface/frontend_sections/alerts/scripts).</source>
+        <target>#### Ações numeradas onde o tipo de mídia/script é usado
+
+As ações onde um tipo de mídia/script é usado agora são precedidas por um número indicando o total de tais ações. Veja [Tipos de mídia](/manual/web_interface/frontend_sections/alerts/mediatypes)/[Scripts](/manual/web_interface/frontend_sections/alerts/scripts).</target>
+      </trans-unit>
+      <trans-unit id="7372c960" xml:space="preserve">
+        <source>
+## Encryption</source>
+        <target>## Criptografia</target>
+      </trans-unit>
+      <trans-unit id="03b0681b" xml:space="preserve">
+        <source>
+#### TLS cipher options in Zabbix agent 2
+
+TLS cipher options have been added to [Zabbix agent 2](/manual/appendix/config/zabbix_agent2) and [Windows agent 2](/manual/appendix/config/zabbix_agent2_win) configuration.
+
+|Option|Zabbix agent 2|Windows agent 2|
+|----|---|---|
+|TLSCipherCert|yes|-|
+|TLSCipherCert13|yes|yes|
+|TLSCipherPSK|yes|-|
+|TLSCipherPSK13|yes|yes|
+|TLSCipherAll|yes|-|
+|TLSCipherAll13|yes|yes|</source>
+        <target>#### Opções de cifra TLS no Zabbix agent 2
+
+Opções de cifra TLS foram adicionadas à configuração do [Zabbix agent 2](/manual/appendix/config/zabbix_agent2) e do [agent 2 para Windows](/manual/appendix/config/zabbix_agent2_win).
+
+|Opção|Zabbix agent 2|Agent 2 para Windows|
+|----|---|---|
+|TLSCipherCert|sim|-|
+|TLSCipherCert13|sim|sim|
+|TLSCipherPSK|sim|-|
+|TLSCipherPSK13|sim|sim|
+|TLSCipherAll|sim|-|
+|TLSCipherAll13|sim|sim|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

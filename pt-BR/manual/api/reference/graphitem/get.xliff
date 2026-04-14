@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graphitem/get.md">
+    <body>
+      <trans-unit id="43e64f56" xml:space="preserve">
+        <source># graphitem.get</source>
+        <target>## graphitem.get</target>
+      </trans-unit>
+      <trans-unit id="fe22ea70" xml:space="preserve">
+        <source>### Description
+
+`integer/array graphitem.get(object parameters)`
+
+The method allows to retrieve graph items according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array graphitem.get(object parameters)`
+
+O método permite recuperar itens de gráficos de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="d30698ba" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|graphids|ID/array|Return only graph items that belong to the given graphs.|
+|itemids|ID/array|Return only graph items with the given item IDs.|
+|type|integer|Return only graph items with the given type.&lt;br&gt;&lt;br&gt;Refer to the [graph item object page](object#graph-item) for a list of supported graph item types.|
+|selectGraphs|query|Return a [`graphs`](/manual/api/reference/graph/object) property with an array of graphs that the item belongs to.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `gitemid`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|sortorder|string/array|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|graphids|ID/array|Retorna apenas os itens de gráfico que pertencem aos gráficos fornecidos.|
+|itemids|ID/array|Retorna apenas os itens de gráfico com os IDs de item fornecidos.|
+|type|integer|Retorna apenas os itens de gráfico com o tipo fornecido.&lt;br&gt;&lt;br&gt;Consulte a [página do objeto de item de gráfico](object#graph-item) para obter uma lista dos tipos de itens de gráfico suportados.|
+|selectGraphs|query|Retorna uma propriedade [`graphs`](/manual/api/reference/graph/object) com um array de gráficos aos quais o item pertence.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `gitemid`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|sortorder|string/array|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="37da5f20" xml:space="preserve">
+        <source>#### Retrieving graph items from a graph
+
+Retrieve all graph items used in a graph with additional information
+about the item and the host.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphitem.get",
+    "params": {
+        "output": "extend",
+        "graphids": "387"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "gitemid": "1242",
+            "graphid": "387",
+            "itemid": "22665",
+            "drawtype": "1",
+            "sortorder": "1",
+            "color": "FF5555",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        },
+        {
+            "gitemid": "1243",
+            "graphid": "387",
+            "itemid": "22668",
+            "drawtype": "1",
+            "sortorder": "2",
+            "color": "55FF55",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        },
+        {
+            "gitemid": "1244",
+            "graphid": "387",
+            "itemid": "22671",
+            "drawtype": "1",
+            "sortorder": "3",
+            "color": "009999",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando itens de gráfico de um gráfico
+
+Recupere todos os itens de gráfico usados em um gráfico com informações adicionais
+sobre o item e o host.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphitem.get",
+    "params": {
+        "output": "extend",
+        "graphids": "387"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "gitemid": "1242",
+            "graphid": "387",
+            "itemid": "22665",
+            "drawtype": "1",
+            "sortorder": "1",
+            "color": "FF5555",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        },
+        {
+            "gitemid": "1243",
+            "graphid": "387",
+            "itemid": "22668",
+            "drawtype": "1",
+            "sortorder": "2",
+            "color": "55FF55",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        },
+        {
+            "gitemid": "1244",
+            "graphid": "387",
+            "itemid": "22671",
+            "drawtype": "1",
+            "sortorder": "3",
+            "color": "009999",
+            "yaxisside": "0",
+            "calc_fnc": "2",
+            "type": "0"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="09a26e71" xml:space="preserve">
+        <source>### See also
+
+-   [Graph](/manual/api/reference/graph/object#graph)</source>
+        <target>### Veja também
+
+- [Gráfico](/manual/api/reference/graph/object#graph)</target>
+      </trans-unit>
+      <trans-unit id="8d13cada" xml:space="preserve">
+        <source>### Source
+
+CGraphItem::get() in *ui/include/classes/api/services/CGraphItem.php*.</source>
+        <target>### Fonte
+
+CGraphItem::get() em *ui/include/classes/api/services/CGraphItem.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

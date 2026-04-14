@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/visualization/graphs/simple.md">
+    <body>
+      <trans-unit id="8834ae11" xml:space="preserve">
+        <source># 1 Simple graphs</source>
+        <target># 1 Gráficos simples</target>
+      </trans-unit>
+      <trans-unit id="ee01df62" xml:space="preserve">
+        <source>#### Overview
+
+Simple graphs are provided for the visualization of data gathered by items.
+
+No configuration effort is required on the user part to view simple graphs.
+They are freely made available by Zabbix.
+
+Just go to *Monitoring &gt; Latest data* and click on the Graph link for the respective item and a graph will be displayed.
+
+![](../../../../../assets/en/manual/config/simple_graph.png){width="600"}
+
+::: noteclassic
+Simple graphs are provided for all numeric items.
+For textual items, a link to History is available in *Monitoring &gt; Latest data*.
+:::</source>
+        <target>#### Visão geral
+
+Gráficos simples são fornecidos para a visualização dos dados coletados pelos items.
+
+Nenhum esforço de configuração é necessário por parte do usuário para visualizar gráficos simples.
+Eles são disponibilizados livremente pelo Zabbix.
+
+Basta ir em *Monitoramento &gt; Últimos dados* e clicar no link Gráfico para o respectivo item e um gráfico será exibido.
+
+![](../../../../../assets/en/manual/config/simple_graph.png){width="600"}
+
+::: noteclassic
+Gráficos simples são fornecidos para todos os items numéricos.
+Para items textuais, um link para o Histórico está disponível em *Monitoramento &gt; Últimos dados*.
+:::</target>
+      </trans-unit>
+      <trans-unit id="efbcf065" xml:space="preserve">
+        <source>#### Time period selector
+
+The *Time period* selector above the graph allows to select often required periods with one mouse click.
+For more information, see [*Time period selector*](/manual/web_interface/time_period_selector).</source>
+        <target>#### Seletor de período de tempo
+
+O seletor *Período de tempo* acima do gráfico permite selecionar períodos frequentemente necessários com um clique do mouse.
+Para mais informações, consulte [*Seletor de período de tempo*](/manual/web_interface/time_period_selector).</target>
+      </trans-unit>
+      <trans-unit id="ed81d3b9" xml:space="preserve">
+        <source>#### Recent data vs longer periods
+
+For very recent data a **single** line is drawn connecting each received value.
+The single line is drawn as long as there is at least one horizontal pixel available for one value.
+
+For data that show a longer period **three lines** are drawn - a dark green one shows the average, while a light pink and a light green line shows the maximum and minimum values at that point in time.
+The space between the highs and the lows is filled with yellow background.
+
+Working time (working days) is displayed in graphs as a white background, while non-working time is displayed in gray (with the *Original blue* default frontend theme).
+
+![](../../../../../assets/en/manual/config/graph_working_time.png){width="550"}
+
+Working time is always displayed in simple graphs, whereas displaying it in [custom graphs](custom#configuring_custom_graphs) is a user preference.
+
+Working time is not displayed if the graph shows more than 3 months.</source>
+        <target>#### Dados recentes vs períodos mais longos
+
+Para dados muito recentes, uma **única** linha é desenhada conectando cada valor recebido.
+A linha única é desenhada enquanto houver pelo menos um pixel horizontal disponível para um valor.
+
+Para dados que mostram um período mais longo, **três linhas** são desenhadas - uma verde escura mostra a média, enquanto uma linha rosa clara e uma linha verde clara mostram os valores máximos e mínimos naquele momento.
+O espaço entre os máximos e mínimos é preenchido com fundo amarelo.
+
+O tempo de trabalho (dias úteis) é exibido nos gráficos como fundo branco, enquanto o tempo não útil é exibido em cinza (com o tema padrão *Original blue* do frontend).
+
+![](../../../../../assets/en/manual/config/graph_working_time.png){width="550"}
+
+O tempo de trabalho é sempre exibido em gráficos simples, enquanto exibi-lo em [gráficos personalizados](custom#configuring_custom_graphs) é uma preferência do usuário.
+
+O tempo de trabalho não é exibido se o gráfico mostrar mais de 3 meses.</target>
+      </trans-unit>
+      <trans-unit id="68e23d3c" xml:space="preserve">
+        <source>##### Trigger lines
+
+[Simple triggers](/manual/web_interface/frontend_sections/dashboards/widgets/graph#displaying-options) are displayed as lines with black dashes over trigger severity color - take note of the blue line on the graph and the trigger information displayed in the legend.
+Up to 3 trigger lines can be displayed on the graph; if there are more triggers then the triggers with lower severity are prioritized.
+Triggers are always displayed in simple graphs, whereas displaying them in [custom graphs](custom#configuring_custom_graphs) is a user preference.
+
+![simple\_graph\_trigger.png](../../../../../assets/en/manual/config/simple_graph_trigger.png)</source>
+        <target>##### Linhas de trigger
+
+[Triggers simples](/manual/web_interface/frontend_sections/dashboards/widgets/graph#displaying-options) são exibidas como linhas com traços pretos sobre a cor de severidade do trigger - observe a linha azul no gráfico e as informações do trigger exibidas na legenda.
+Até 3 linhas de trigger podem ser exibidas no gráfico; se houver mais triggers, os triggers com menor severidade terão prioridade.
+Triggers são sempre exibidas em gráficos simples, enquanto a exibição delas em [gráficos personalizados](custom#configuring_custom_graphs) é uma preferência do usuário.
+
+![simple\_graph\_trigger.png](../../../../../assets/en/manual/config/simple_graph_trigger.png)</target>
+      </trans-unit>
+      <trans-unit id="73844604" xml:space="preserve">
+        <source>##### Generating from history/trends
+
+Graphs can be drawn based on either item [history or trends](/manual/config/items/history_and_trends).
+
+For the users who have frontend [debug mode](/manual/web_interface/debug_mode) activated, a gray, vertical caption is displayed at the bottom right of a graph indicating where the
+data come from.
+
+Several factors influence whether history of trends is used:
+
+-   longevity of item history.
+    For example, item history can be kept for 14 days.
+    In that case, any data older than the fourteen days will be coming from trends.
+-   data congestion in the graph.
+    If the amount of seconds to display in a horizontal graph pixel exceeds 3600/16, trend data are displayed (even if item history is still available for the same period).
+-   if trends are disabled, item history is used for graph building - if
+    available for that period.</source>
+        <target>##### Gerando a partir de histórico/tendências
+
+Os gráficos podem ser desenhados com base no [histórico ou tendências](/manual/config/items/history_and_trends) do item.
+
+Para os usuários que têm o [modo de depuração](/manual/web_interface/debug_mode) do frontend ativado, uma legenda vertical cinza é exibida no canto inferior direito de um gráfico indicando de onde vêm os dados.
+
+Vários fatores influenciam se o histórico ou as tendências do item são usados:
+
+-   longevidade do histórico do item.
+    Por exemplo, o histórico do item pode ser mantido por 14 dias.
+    Nesse caso, quaisquer dados mais antigos do que os quatorze dias virão das tendências.
+-   congestionamento de dados no gráfico.
+    Se a quantidade de segundos a serem exibidos em um pixel horizontal do gráfico exceder 3600/16, os dados de tendências são exibidos (mesmo que o histórico do item ainda esteja disponível para o mesmo período).
+-   se as tendências estiverem desativadas, o histórico do item é usado para a construção do gráfico - se
+    disponível para esse período.</target>
+      </trans-unit>
+      <trans-unit id="6c7528e4" xml:space="preserve">
+        <source>#### Absence of data
+
+For items with a regular update interval, nothing is displayed in the graph if item data are not collected.
+
+However, for trapper items and items with a scheduled update interval (and regular update interval set to 0), a straight line is drawn leading up to the first collected value and from the last collected value to the end of graph; the line is on the level of the first/last value respectively.</source>
+        <target>#### Ausência de dados
+
+Para items com um intervalo de atualização regular, nada é exibido no gráfico se os dados do item não forem coletados.
+
+No entanto, para items trapper e items com um intervalo de atualização agendado (e intervalo de atualização regular definido como 0), uma linha reta é desenhada levando até o primeiro valor coletado e do último valor coletado até o final do gráfico; a linha está no nível do primeiro/último valor, respectivamente.</target>
+      </trans-unit>
+      <trans-unit id="2cc477ad" xml:space="preserve">
+        <source>#### Switching to raw values
+
+A dropdown on the upper right allows to switch from the simple graph to the *Values/500 latest values* listings.
+This can be useful for viewing the numeric values making up the graph.
+
+The values represented here are raw, i.e. no units or postprocessing of values is used.
+Value mapping, however, is applied.</source>
+        <target>#### Alternando para valores brutos
+
+Um menu suspenso no canto superior direito permite alternar do gráfico simples para as listagens *Valores/500 valores mais recentes*.
+Isso pode ser útil para visualizar os valores numéricos que compõem o gráfico.
+
+Os valores representados aqui são brutos, ou seja, nenhuma unidade ou pós-processamento de valores é usado.
+No entanto, o mapeamento de valores é aplicado.</target>
+      </trans-unit>
+      <trans-unit id="8625ab6d" xml:space="preserve">
+        <source>#### Known issues
+
+See [known issues](/manual/installation/known_issues#graphs) for graphs.</source>
+        <target>#### Problemas conhecidos
+
+Consulte [problemas conhecidos](/manual/installation/known_issues#graphs) para obter gráficos.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

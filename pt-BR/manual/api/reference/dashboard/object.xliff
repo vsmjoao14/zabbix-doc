@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/object.md">
+    <body>
+      <trans-unit id="a79e0e24" xml:space="preserve">
+        <source># Dashboard object
+
+The following objects are directly related to the `dashboard` API.</source>
+        <target># Objeto do painel
+
+Os objetos a seguir estão diretamente relacionados à API `dashboard`.</target>
+      </trans-unit>
+      <trans-unit id="63e4049e" xml:space="preserve">
+        <source>### Dashboard
+
+The dashboard object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dashboardid|ID|ID of the dashboard.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the dashboard.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|userid|ID|ID of the user that is the owner of the dashboard.|
+|private|integer|Type of dashboard sharing.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - public dashboard;&lt;br&gt;1 - *(default)* private dashboard.|
+|display\_period|integer|Default page display period (in seconds).&lt;br&gt;&lt;br&gt;Possible values: 10, 30, 60, 120, 600, 1800, 3600.&lt;br&gt;&lt;br&gt;Default: 30.|
+|auto\_start|integer|Auto start slideshow.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - do not auto start slideshow;&lt;br&gt;1 - *(default)* auto start slideshow.|</source>
+        <target>### Dashboard
+
+O objeto dashboard possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dashboardid|ID|ID do dashboard.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome do dashboard.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|userid|ID|ID do usuário que é o proprietário do dashboard.|
+|private|integer|Tipo de compartilhamento do dashboard.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - dashboard público;&lt;br&gt;1 - *(padrão)* dashboard privado.|
+|display\_period|integer|Período padrão de exibição da página (em segundos).&lt;br&gt;&lt;br&gt;Valores possíveis: 10, 30, 60, 120, 600, 1800, 3600.&lt;br&gt;&lt;br&gt;Padrão: 30.|
+|auto\_start|integer|Iniciar apresentação de slides automaticamente.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não iniciar apresentação de slides automaticamente;&lt;br&gt;1 - *(padrão)* iniciar apresentação de slides automaticamente.|</target>
+      </trans-unit>
+      <trans-unit id="b88f0a6a" xml:space="preserve">
+        <source>### Dashboard page
+
+The dashboard page object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dashboard\_pageid|ID|ID of the dashboard page.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|name|string|Dashboard page name.&lt;br&gt;&lt;br&gt;Default: empty string.|
+|display\_period|integer|Dashboard page display period (in seconds).&lt;br&gt;&lt;br&gt;Possible values: 0, 10, 30, 60, 120, 600, 1800, 3600.&lt;br&gt;&lt;br&gt;Default: 0 (will use the default page display period).|
+|widgets|array|Array of the [dashboard widget](object#dashboard-widget) objects.|</source>
+        <target>### Página do dashboard
+
+O objeto de página do dashboard possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dashboard\_pageid|ID|ID da página do dashboard.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|name|string|Nome da página do dashboard.&lt;br&gt;&lt;br&gt;Padrão: string vazia.|
+|display\_period|integer|Período de exibição da página do dashboard (em segundos).&lt;br&gt;&lt;br&gt;Valores possíveis: 0, 10, 30, 60, 120, 600, 1800, 3600.&lt;br&gt;&lt;br&gt;Padrão: 0 (usará o período de exibição padrão da página).|
+|widgets|array|Array de objetos [dashboard widget](object#dashboard-widget).|</target>
+      </trans-unit>
+      <trans-unit id="2938b685" xml:space="preserve">
+        <source>#### Dashboard widget
+
+The dashboard widget object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|widgetid|ID|ID of the dashboard widget.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|type|string|Type of the dashboard widget.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;actionlog - Action log;&lt;br&gt;clock - Clock;&lt;br&gt;*(deprecated)* dataover - Data overview;&lt;br&gt;discovery - Discovery status;&lt;br&gt;favgraphs - Favorite graphs;&lt;br&gt;favmaps - Favorite maps;&lt;br&gt;gauge - Gauge;&lt;br&gt;geomap - Geomap;&lt;br&gt;graph - Graph (classic);&lt;br&gt;graphprototype - Graph prototype;&lt;br&gt;honeycomb - Honeycomb;&lt;br&gt;hostavail - Host availability;&lt;br&gt;hostnavigator - Host navigator;&lt;br&gt;itemhistory - Item history;&lt;br&gt;itemnavigator - Item navigator;&lt;br&gt;item - Item value;&lt;br&gt;map - Map;&lt;br&gt;navtree - Map Navigation Tree;&lt;br&gt;piechart - Pie chart;&lt;br&gt;problemhosts - Problem hosts;&lt;br&gt;problems - Problems;&lt;br&gt;problemsbysv - Problems by severity;&lt;br&gt;slareport - SLA report;&lt;br&gt;svggraph - Graph;&lt;br&gt;systeminfo - System information;&lt;br&gt;tophosts - Top hosts;&lt;br&gt;toptriggers - Top triggers;&lt;br&gt;trigover - Trigger overview;&lt;br&gt;url - URL;&lt;br&gt;web - Web monitoring.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|name|string|Custom widget name.|
+|x|integer|A horizontal position from the left side of the dashboard.&lt;br&gt;&lt;br&gt;Possible values range from 0 to 71.|
+|y|integer|A vertical position from the top of the dashboard.&lt;br&gt;&lt;br&gt;Possible values range from 0 to 63.|
+|width|integer|The widget width.&lt;br&gt;&lt;br&gt;Possible values range from 1 to 72.|
+|height|integer|The widget height.&lt;br&gt;&lt;br&gt;Possible values range from 1 to 64.|
+|view\_mode|integer|The widget view mode.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* default widget view;&lt;br&gt;1 - with hidden header;|
+|fields|array|Array of the [dashboard widget field](object#dashboard-widget-field) objects.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- see individual widgets in [Dashboard widget fields](/manual/api/reference/dashboard/widget_fields)|</source>
+        <target>#### Widget do dashboard
+
+O objeto widget do dashboard possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|widgetid|ID|ID do widget do dashboard.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|type|string|Tipo do widget do dashboard.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;actionlog - Log de ações;&lt;br&gt;clock - Relógio;&lt;br&gt;*(obsoleto)* dataover - Visão geral dos dados;&lt;br&gt;discovery - Status da descoberta;&lt;br&gt;favgraphs - Gráficos favoritos;&lt;br&gt;favmaps - Mapas favoritos;&lt;br&gt;gauge - Medidor;&lt;br&gt;geomap - Geomapa;&lt;br&gt;graph - Gráfico (clássico);&lt;br&gt;graphprototype - Protótipo de gráfico;&lt;br&gt;honeycomb - Colmeia;&lt;br&gt;hostavail - Disponibilidade do host;&lt;br&gt;hostnavigator - Navegador de host;&lt;br&gt;itemhistory - Histórico do item;&lt;br&gt;itemnavigator - Navegador de item;&lt;br&gt;item - Valor do item;&lt;br&gt;map - Mapa;&lt;br&gt;navtree - Árvore de navegação do mapa;&lt;br&gt;piechart - Gráfico de pizza;&lt;br&gt;problemhosts - Hosts com problemas;&lt;br&gt;problems - Problemas;&lt;br&gt;problemsbysv - Problemas por severidade;&lt;br&gt;slareport - Relatório de SLA;&lt;br&gt;svggraph - Gráfico;&lt;br&gt;systeminfo - Informações do sistema;&lt;br&gt;tophosts - Principais hosts;&lt;br&gt;toptriggers - Principais triggers;&lt;br&gt;trigover - Visão geral das triggers;&lt;br&gt;url - URL;&lt;br&gt;web - Monitoramento web.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|name|string|Nome personalizado do widget.|
+|x|integer|Posição horizontal a partir do lado esquerdo do dashboard.&lt;br&gt;&lt;br&gt;Os valores possíveis variam de 0 a 71.|
+|y|integer|Posição vertical a partir do topo do dashboard.&lt;br&gt;&lt;br&gt;Os valores possíveis variam de 0 a 63.|
+|width|integer|A largura do widget.&lt;br&gt;&lt;br&gt;Os valores possíveis variam de 1 a 72.|
+|height|integer|A altura do widget.&lt;br&gt;&lt;br&gt;Os valores possíveis variam de 1 a 64.|
+|view\_mode|integer|O modo de visualização do widget.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* visualização padrão do widget;&lt;br&gt;1 - com cabeçalho oculto;|
+|fields|array|Array de objetos [campo do widget do dashboard](object#dashboard-widget-field).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- veja widgets individuais em [Campos do widget do dashboard](/manual/api/reference/dashboard/widget_fields)|</target>
+      </trans-unit>
+      <trans-unit id="5b20bc04" xml:space="preserve">
+        <source>##### Dashboard widget field
+
+The dashboard widget field object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|Type of the widget field.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Integer;&lt;br&gt;1 - String;&lt;br&gt;2 - Host group;&lt;br&gt;3 - Host;&lt;br&gt;4 - Item;&lt;br&gt;5 - Item prototype;&lt;br&gt;6 - Graph;&lt;br&gt;7 - Graph prototype;&lt;br&gt;8 - Map;&lt;br&gt;9 - Service;&lt;br&gt;10 - SLA;&lt;br&gt;11 - User;&lt;br&gt;12 - Action;&lt;br&gt;13 - Media type.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|name|string|Widget field name.&lt;br&gt;&lt;br&gt;Possible values: see [Dashboard widget fields](/manual/api/reference/dashboard/widget_fields).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|mixed|Widget field value depending on the type.&lt;br&gt;&lt;br&gt;Possible values: see [Dashboard widget fields](/manual/api/reference/dashboard/widget_fields).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>##### Campo do widget do dashboard
+
+O objeto de campo do widget do dashboard possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|Tipo do campo do widget.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Inteiro;&lt;br&gt;1 - String;&lt;br&gt;2 - Grupo de hosts;&lt;br&gt;3 - Host;&lt;br&gt;4 - Item;&lt;br&gt;5 - Protótipo de item;&lt;br&gt;6 - Gráfico;&lt;br&gt;7 - Protótipo de gráfico;&lt;br&gt;8 - Mapa;&lt;br&gt;9 - Serviço;&lt;br&gt;10 - SLA;&lt;br&gt;11 - Usuário;&lt;br&gt;12 - Ação;&lt;br&gt;13 - Tipo de mídia.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|name|string|Nome do campo do widget.&lt;br&gt;&lt;br&gt;Valores possíveis: veja [Campos do widget do dashboard](/manual/api/reference/dashboard/widget_fields).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|mixed|Valor do campo do widget dependendo do tipo.&lt;br&gt;&lt;br&gt;Valores possíveis: veja [Campos do widget do dashboard](/manual/api/reference/dashboard/widget_fields).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="5c8b3411" xml:space="preserve">
+        <source>### Dashboard user group
+
+List of dashboard permissions based on user groups. It has the following
+properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|usrgrpid|ID|ID of the user group.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|permission|integer|Type of permission level.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;2 - read only;&lt;br&gt;3 - read-write.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Grupo de usuários do dashboard
+
+Lista de permissões do dashboard com base nos grupos de usuários. Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|usrgrpid|ID|ID do grupo de usuários.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|permission|integer|Tipo de nível de permissão.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;2 - somente leitura;&lt;br&gt;3 - leitura e gravação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="d34afa0c" xml:space="preserve">
+        <source>### Dashboard user
+
+List of dashboard permissions based on users. It has the following
+properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|userid|ID|ID of the user.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|permission|integer|Type of permission level.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;2 - read only;&lt;br&gt;3 - read-write.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Usuário do dashboard
+
+Lista de permissões do dashboard com base nos usuários. Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|userid|ID|ID do usuário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|permission|integer|Tipo de nível de permissão.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;2 - somente leitura;&lt;br&gt;3 - leitura e gravação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

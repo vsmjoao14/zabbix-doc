@@ -1,0 +1,888 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/functions/history.md">
+    <body>
+      <trans-unit id="7da5ea1c" xml:space="preserve">
+        <source># 4 History functions
+
+All functions listed here are supported in:
+
+-   [Trigger expressions](/manual/config/triggers/expression)
+-   [Calculated items](/manual/config/items/itemtypes/calculated)
+-   [Expression macros](/manual/config/macros/expression_macros)
+
+The functions are listed without additional information.
+Click on the function to see the full details.
+
+|Function|Description|
+|--|--------|
+|[change](#change)|The amount of difference between the previous and latest value.|
+|[changecount](#changecount)|The number of changes between adjacent values within the defined evaluation period.|
+|[count](#count)|The number of values within the defined evaluation period.|
+|[countunique](#countunique)|The number of unique values within the defined evaluation period.|
+|[find](#find)|Find a value match within the defined evaluation period.|
+|[first](#first)|The first (the oldest) value within the defined evaluation period.|
+|[fuzzytime](#fuzzytime)|Check how much the passive agent time differs from the Zabbix server/proxy time.|
+|[last](#last)|The most recent value.|
+|[logeventid](#logeventid)|Check if the event ID of the last log entry matches a regular expression.|
+|[logseverity](#logseverity)|The log severity of the last log entry.|
+|[logsource](#logsource)|Check if log source of the last log entry matches a regular expression.|
+|[monodec](#monodec)|Check if there has been a monotonous decrease in values.|
+|[monoinc](#monoinc)|Check if there has been a monotonous increase in values.|
+|[nodata](#nodata)|Check for no data received.|
+|[percentile](#percentile)|The P-th percentile of a period, where P (percentage) is specified by the third parameter.|
+|[rate](#rate)|The per-second average rate of the increase in a monotonically increasing counter within the defined time period.|</source>
+        <target># 4 Funções de histórico
+
+Todas as funções listadas aqui são suportadas em:
+
+-   [Expressões de trigger](/manual/config/triggers/expression)
+-   [Itens calculados](/manual/config/items/itemtypes/calculated)
+-   [Macros de expressão](/manual/config/macros/expression_macros)
+
+As funções são listadas sem informações adicionais.
+Clique na função para ver os detalhes completos.
+
+|Função|Descrição|
+|--|--------|
+|[change](#change)|A quantidade de diferença entre o valor anterior e o mais recente.|
+|[changecount](#changecount)|O número de mudanças entre valores adjacentes dentro do período de avaliação definido.|
+|[count](#count)|O número de valores dentro do período de avaliação definido.|
+|[countunique](#countunique)|O número de valores únicos dentro do período de avaliação definido.|
+|[find](#find)|Encontra uma correspondência de valor dentro do período de avaliação definido.|
+|[first](#first)|O primeiro (mais antigo) valor dentro do período de avaliação definido.|
+|[fuzzytime](#fuzzytime)|Verifica quanto o tempo do agent passivo difere do tempo do Zabbix server/proxy.|
+|[last](#last)|O valor mais recente.|
+|[logeventid](#logeventid)|Verifica se o ID do evento da última entrada de log corresponde a uma expressão regular.|
+|[logseverity](#logseverity)|A severidade do log da última entrada de log.|
+|[logsource](#logsource)|Verifica se a origem do log da última entrada de log corresponde a uma expressão regular.|
+|[monodec](#monodec)|Verifica se houve uma diminuição monótona nos valores.|
+|[monoinc](#monoinc)|Verifica se houve um aumento monótono nos valores.|
+|[nodata](#nodata)|Verifica se não há dados recebidos.|
+|[percentile](#percentile)|O percentil P de um período, onde P (percentual) é especificado pelo terceiro parâmetro.|
+|[rate](#rate)|A taxa média por segundo do aumento em um contador monótono dentro do período de tempo definido.|</target>
+      </trans-unit>
+      <trans-unit id="4d343eb8" xml:space="preserve">
+        <source>##### Common parameters
+
+-   `/host/key` is a common mandatory first parameter for the functions referencing the host item history
+-   `(sec|#num)&lt;:time shift&gt;` is a common second parameter for the functions referencing the host item history, where:
+    -   **sec** - maximum [evaluation period](/manual/config/triggers#evaluation-period) in seconds (time [suffixes](/manual/appendix/suffixes) can be used), or
+    -   **\#num** - maximum [evaluation range](/manual/config/triggers#evaluation-period) in latest collected values (if preceded by a hash mark)
+    -   **time shift** (optional) allows to move the evaluation point back in time.
+    See [more details](/manual/config/triggers/expression#time-shift) on specifying time shift.</source>
+        <target>##### Parâmetros comuns
+
+-   `/host/key` é um parâmetro obrigatório comum para as funções que referenciam o histórico do item do host
+-   `(sec|#num)&lt;:deslocamento de tempo&gt;` é um parâmetro comum para as funções que referenciam o histórico do item do host, onde:
+    -   **sec** - [período de avaliação](/manual/config/triggers#evaluation-period) máximo em segundos (sufixos de [tempo](/manual/appendix/suffixes) podem ser usados), ou
+    -   **\#num** - [intervalo de avaliação](/manual/config/triggers#evaluation-period) máximo nos últimos valores coletados (se precedido por um símbolo de hash)
+    -   **deslocamento de tempo** (opcional) permite mover o ponto de avaliação para trás no tempo.
+    Veja [mais detalhes](/manual/config/triggers/expression#time-shift) sobre como especificar o deslocamento de tempo.</target>
+      </trans-unit>
+      <trans-unit id="8f3a0028" xml:space="preserve">
+        <source>### Function details
+
+Some general notes on function parameters:
+
+-   Function parameters are separated by a comma
+-   Optional function parameters (or parameter parts) are indicated by `&lt;` `&gt;`
+-   Function-specific parameters are described with each function
+-   `/host/key` and `(sec|#num)&lt;:time shift&gt;` parameters must never be quoted</source>
+        <target>### Detalhes da função
+
+Algumas observações gerais sobre os parâmetros da função:
+
+-   Os parâmetros da função são separados por uma vírgula
+-   Parâmetros opcionais da função (ou partes do parâmetro) são indicados por `&lt;` `&gt;`
+-   Parâmetros específicos da função são descritos com cada função
+-   Os parâmetros `/host/key` e `(sec|#num)&lt;:deslocamento de tempo&gt;` nunca devem ser colocados entre aspas</target>
+      </trans-unit>
+      <trans-unit id="4afc9a02" xml:space="preserve">
+        <source>
+##### change(/host/key) {#change}
+
+The amount of difference between the previous and latest value.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.&lt;br&gt;
+For strings returns: 0 - values are equal; 1 - values differ.
+
+Parameters: see [common parameters](#common-parameters).
+
+Comments:
+
+-   Numeric difference will be calculated, as seen with these incoming example values ('previous' and 'latest' value = difference):&lt;br&gt;'1' and '5' = `+4`&lt;br&gt;'3' and '1' = `-2`&lt;br&gt;'0' and '-2.5' = `-2.5`.&lt;br&gt;
+-   See also: [abs](/manual/appendix/functions/math#abs) for comparison.
+
+Examples:
+
+```default
+change(/host/system.uptime)&lt;0 #system uptime change has been negative since the last value (indicating a reboot)
+change(/host/system.cpu.load[all,avg1])&gt;2 #CPU load (for one minute) has jumped by more than 2 since the last value
+change(/host/vfs.fs.size[/,free])&lt;-1G #free disk space has dropped by more than 1 GB between checks
+```</source>
+        <target>##### change(/host/key) {#change}
+
+A quantidade de diferença entre o valor anterior e o mais recente.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*, *String*, *Text*, *Log*.&lt;br&gt;
+Para strings retorna: 0 - valores são iguais; 1 - valores diferem.
+
+Parâmetros: veja [parâmetros comuns](#common-parameters).
+
+Comentários:
+
+-   A diferença numérica será calculada, conforme visto nestes valores de exemplo recebidos ('valor anterior' e 'valor mais recente' = diferença):&lt;br&gt;'1' e '5' = `+4`&lt;br&gt;'3' e '1' = `-2`&lt;br&gt;'0' e '-2.5' = `-2.5`.&lt;br&gt;
+-   Veja também: [abs](/manual/appendix/functions/math#abs) para comparação.
+
+Exemplos:
+
+```default
+change(/host/system.uptime)&lt;0 #a alteração no tempo de atividade do sistema foi negativa desde o último valor (indicando uma reinicialização)
+change(/host/system.cpu.load[all,avg1])&gt;2 #a carga da CPU (por um minuto) aumentou em mais de 2 desde o último valor
+change(/host/vfs.fs.size[/,free])&lt;-1G #o espaço livre em disco caiu mais de 1 GB entre as verificações
+```</target>
+      </trans-unit>
+      <trans-unit id="57458a90" xml:space="preserve">
+        <source>
+##### changecount(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#changecount}
+
+The number of changes between adjacent values within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **mode** (must be double-quoted) - possible values: *all* - count all changes (default); *dec* - count decreases; *inc* - count increases
+
+For non-numeric value types, the *mode* parameter is ignored.
+
+Examples:
+
+```default
+changecount(/host/icmpping,10m)&gt;5 #ping status has changed more than 5 times in 10 minutes
+changecount(/host/vfs.file.contents["/sys/class/net/eth0/operstate"],1h)&gt;5 #operational state of eth0 has changed more than 5 times in an hour
+changecount(/host/proc.num[httpd],15m)&gt;10 #the number of httpd processes has changed more than 10 times in 15 minutes
+changecount(/host/key,#10,"inc") #the number of value increases (relative to the adjacent value) among the last 10 values
+changecount(/host/key,24h,"dec") #the number of value decreases (relative to the adjacent value) for the last 24 hours until now
+```</source>
+        <target>##### changecount(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#changecount}
+
+O número de alterações entre valores adjacentes dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valor suportados: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **mode** (deve ser entre aspas duplas) - valores possíveis: *all* - conta todas as alterações (padrão); *dec* - conta diminuições; *inc* - conta aumentos
+
+Para tipos de valor não numéricos, o parâmetro *mode* é ignorado.
+
+Exemplos:
+
+```default
+changecount(/host/icmpping,10m)&gt;5 #o status do ping mudou mais de 5 vezes em 10 minutos
+changecount(/host/vfs.file.contents["/sys/class/net/eth0/operstate"],1h)&gt;5 #o estado operacional da eth0 mudou mais de 5 vezes em uma hora
+changecount(/host/proc.num[httpd],15m)&gt;10 #o número de processos httpd mudou mais de 10 vezes em 15 minutos
+changecount(/host/key,#10,"inc") #o número de aumentos de valor (em relação ao valor adjacente) entre os últimos 10 valores
+changecount(/host/key,24h,"dec") #o número de diminuições de valor (em relação ao valor adjacente) nas últimas 24 horas até agora
+```</target>
+      </trans-unit>
+      <trans-unit id="f9ce5dd9" xml:space="preserve">
+        <source>
+##### count(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#count}
+
+The number of values within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **operator** (must be double-quoted)
+Supported `operators`:&lt;br&gt;*eq* - equal (default for integer, float)&lt;br&gt;*ne* - not equal&lt;br&gt;*gt* - greater&lt;br&gt;*ge* - greater or equal&lt;br&gt;*lt* - less&lt;br&gt;*le* - less or equal&lt;br&gt;*like* (default for string, text, log) - matches if contains pattern (case-sensitive)&lt;br&gt;*bitand* - bitwise AND&lt;br&gt;*regexp* - case-sensitive match of the regular expression given in `pattern`&lt;br&gt;*iregexp* - case-insensitive match of the regular expression given in `pattern`&lt;br&gt;
+-   **pattern** - the required pattern (string arguments must be double-quoted)
+
+Comments:
+
+-   Float items match with the precision of 2.22e-16.
+-   *like* is not supported as operator for integer values.
+-   *like* and *bitand* are not supported as operators for float values.
+-   For string, text, and log values only *eq*, *ne*, *like*, *regexp* and *iregexp* operators are supported.
+-   With *bitand* as operator, the fourth `pattern` parameter can be specified as two numbers, separated by '/': **number_to_compare_with/mask**.
+count() calculates "bitwise AND" from the value and the *mask* and compares the result to *number_to_compare_with*.
+If the result of "bitwise AND" is equal to *number_to_compare_with*, the value is counted.&lt;br&gt;If *number_to_compare_with* and *mask* are equal, only the *mask* need be specified (without '/').
+-   With *regexp* or *iregexp* as operator, the fourth `pattern` parameter can be an ordinary or [global](/manual/regular_expressions#global-regular-expressions) (starting with '@') regular expression.
+In case of global regular expressions case sensitivity is inherited from global regular expression settings.
+For the purpose of regexp matching, float values will always be represented with 4 decimal digits after '.'.
+Also note that for large numbers difference in decimal (stored in database) and binary (used by Zabbix server) representation may affect the 4th decimal digit.
+
+Examples:
+
+```default
+count(/host/icmpping,30m,,"0")&gt;5 #ping has failed more than 5 times in 30 minutes
+count(/host/key,10m,"like","error") #the number of values for the last 10 minutes until now that contain 'error'
+count(/host/key,10m,,12) #the number of values for the last 10 minutes until now that equal '12'
+count(/host/key,10m,"gt",12) #the number of values for the last 10 minutes until now that are over '12'
+count(/host/key,#10,"gt",12) #the number of values within the last 10 values until now that are over '12'
+count(/host/key,10m:now-1d,"gt",12) #the number of values between 24 hours and 10 minutes and 24 hours ago from now that were over '12'
+count(/host/key,10m,"bitand","6/7") #the number of values for the last 10 minutes until now having '110' (in binary) in the 3 least significant bits
+count(/host/key,10m:now-1d) #the number of values between 24 hours and 10 minutes and 24 hours ago from now
+```</source>
+        <target>##### count(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#count}
+
+O número de valores dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parâmetros: 
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **operator** (deve ser colocado entre aspas duplas)
+`operators` suportados:&lt;br&gt;*eq* - igual (padrão para integer, float)&lt;br&gt;*ne* - diferente&lt;br&gt;*gt* - maior&lt;br&gt;*ge* - maior ou igual&lt;br&gt;*lt* - menor&lt;br&gt;*le* - menor ou igual&lt;br&gt;*like* (padrão para string, text, log) - corresponde se contiver o padrão (case-sensitive)&lt;br&gt;*bitand* - AND bit a bit&lt;br&gt;*regexp* - correspondência case-sensitive da expressão regular fornecida em `pattern`&lt;br&gt;*iregexp* - correspondência case-insensitive da expressão regular fornecida em `pattern`&lt;br&gt;
+-   **pattern** - o padrão necessário (argumentos de string devem ser colocados entre aspas duplas)
+
+Comentários:
+
+-   Itens do tipo float correspondem com a precisão de 2.22e-16.
+-   *like* não é suportado como operador para valores inteiros.
+-   *like* e *bitand* não são suportados como operadores para valores float.
+-   Para valores string, text e log, apenas os operadores *eq*, *ne*, *like*, *regexp* e *iregexp* são suportados.
+-   Com *bitand* como operador, o quarto parâmetro `pattern` pode ser especificado como dois números, separados por '/': **number_to_compare_with/mask**.
+count() calcula o "AND bit a bit" do valor e da *mask* e compara o resultado com *number_to_compare_with*.
+Se o resultado do "AND bit a bit" for igual a *number_to_compare_with*, o valor é contado.&lt;br&gt;Se *number_to_compare_with* e *mask* forem iguais, apenas a *mask* precisa ser especificada (sem '/').
+-   Com *regexp* ou *iregexp* como operador, o quarto parâmetro `pattern` pode ser uma expressão regular comum ou [global](/manual/regular_expressions#global-regular-expressions) (começando com '@').
+No caso de expressões regulares globais, a sensibilidade a maiúsculas e minúsculas é herdada das configurações da expressão regular global.
+Para fins de correspondência regexp, valores float sempre serão representados com 4 dígitos decimais após o '.'.
+Observe também que, para números grandes, a diferença na representação decimal (armazenada no banco de dados) e binária (usada pelo Zabbix server) pode afetar o 4º dígito decimal.
+
+Exemplos:
+
+```default
+count(/host/icmpping,30m,,"0")&gt;5 #ping falhou mais de 5 vezes em 30 minutos
+count(/host/key,10m,"like","error") #o número de valores nos últimos 10 minutos até agora que contêm 'error'
+count(/host/key,10m,,12) #o número de valores nos últimos 10 minutos até agora que são iguais a '12'
+count(/host/key,10m,"gt",12) #o número de valores nos últimos 10 minutos até agora que são maiores que '12'
+count(/host/key,#10,"gt",12) #o número de valores entre os últimos 10 valores até agora que são maiores que '12'
+count(/host/key,10m:now-1d,"gt",12) #o número de valores entre 24 horas e 10 minutos e 24 horas atrás a partir de agora que foram maiores que '12'
+count(/host/key,10m,"bitand","6/7") #o número de valores nos últimos 10 minutos até agora que têm '110' (em binário) nos 3 bits menos significativos
+count(/host/key,10m:now-1d) #o número de valores entre 24 horas e 10 minutos e 24 horas atrás a partir de agora
+```</target>
+      </trans-unit>
+      <trans-unit id="bf8dc20c" xml:space="preserve">
+        <source>
+##### countunique(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#countunique}
+
+The number of unique values within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **operator** (must be double-quoted).
+Supported `operators`:&lt;br&gt;*eq* - equal (default for integer, float)&lt;br&gt;*ne* - not equal&lt;br&gt;*gt* - greater&lt;br&gt;*ge* - greater or equal&lt;br&gt;*lt* - less&lt;br&gt;*le* - less or equal&lt;br&gt;*like* (default for string, text, log) - matches if contains pattern (case-sensitive)&lt;br&gt;*bitand* - bitwise AND&lt;br&gt;*regexp* - case-sensitive match of the regular expression given in `pattern`&lt;br&gt;*iregexp* - case-insensitive match of the regular expression given in `pattern`&lt;br&gt;
+-   **pattern** - the required pattern (string arguments must be double-quoted)
+
+Comments:
+
+-   Float items match with the precision of 2.22e-16.
+-   *like* is not supported as operator for integer values.
+-   *like* and *bitand* are not supported as operators for float values.
+-   For string, text, and log values only *eq*, *ne*, *like*, *regexp* and *iregexp* operators are supported.
+-   With *bitand* as operator, the fourth `pattern` parameter can be specified as two numbers, separated by '/': **number_to_compare_with/mask**. countunique() calculates "bitwise AND" from the value and the *mask* and compares the result to *number_to_compare_with*.
+If the result of "bitwise AND" is equal to *number_to_compare_with*, the value is counted.&lt;br&gt;If *number_to_compare_with* and *mask* are equal, only the *mask* need be specified (without '/').
+-   With *regexp* or *iregexp* as operator, the fourth `pattern` parameter can be an ordinary or [global](/manual/regular_expressions#global-regular-expressions) (starting with '@') regular expression.
+In case of global regular expressions case sensitivity is inherited from global regular expression settings.
+For the purpose of regexp matching, float values will always be represented with 4 decimal digits after '.'.
+Also note that for large numbers difference in decimal (stored in database) and binary (used by Zabbix server) representation may affect the 4th decimal digit.
+
+Examples:
+
+```default
+countunique(/host/key,10m) #the number of unique values for the last 10 minutes until now
+countunique(/host/key,10m,"like","error") #the number of unique values for the last 10 minutes until now that contain 'error'
+countunique(/host/key,10m,,12) #the number of unique values for the last 10 minutes until now that equal '12'
+countunique(/host/key,10m,"gt",12) #the number of unique values for the last 10 minutes until now that are over '12'
+countunique(/host/key,#10,"gt",12) #the number of unique values within the last 10 values until now that are over '12'
+countunique(/host/key,10m:now-1d,"gt",12) #the number of unique values between 24 hours and 10 minutes and 24 hours ago from now that were over '12'
+countunique(/host/key,10m,"bitand","6/7") #the number of unique values for the last 10 minutes until now having '110' (in binary) in the 3 least significant bits
+countunique(/host/key,10m:now-1d) #the number of unique values between 24 hours and 10 minutes and 24 hours ago from now
+```</source>
+        <target>##### countunique(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#countunique}
+
+O número de valores únicos dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **operator** (deve ser colocado entre aspas duplas).
+`operators` suportados:&lt;br&gt;*eq* - igual (padrão para integer, float)&lt;br&gt;*ne* - diferente&lt;br&gt;*gt* - maior&lt;br&gt;*ge* - maior ou igual&lt;br&gt;*lt* - menor&lt;br&gt;*le* - menor ou igual&lt;br&gt;*like* (padrão para string, text, log) - corresponde se contiver o padrão (case-sensitive)&lt;br&gt;*bitand* - AND bit a bit&lt;br&gt;*regexp* - correspondência case-sensitive da expressão regular fornecida em `pattern`&lt;br&gt;*iregexp* - correspondência case-insensitive da expressão regular fornecida em `pattern`&lt;br&gt;
+-   **pattern** - o padrão necessário (argumentos de string devem ser colocados entre aspas duplas)
+
+Comentários:
+
+-   Itens do tipo float correspondem com a precisão de 2.22e-16.
+-   *like* não é suportado como operador para valores integer.
+-   *like* e *bitand* não são suportados como operadores para valores float.
+-   Para valores string, text e log, apenas os operadores *eq*, *ne*, *like*, *regexp* e *iregexp* são suportados.
+-   Com *bitand* como operador, o quarto parâmetro `pattern` pode ser especificado como dois números, separados por '/': **number_to_compare_with/mask**. countunique() calcula o "AND bit a bit" do valor e da *mask* e compara o resultado com *number_to_compare_with*.
+Se o resultado do "AND bit a bit" for igual a *number_to_compare_with*, o valor é contado.&lt;br&gt;Se *number_to_compare_with* e *mask* forem iguais, apenas a *mask* precisa ser especificada (sem '/').
+-   Com *regexp* ou *iregexp* como operador, o quarto parâmetro `pattern` pode ser uma expressão regular comum ou [global](/manual/regular_expressions#global-regular-expressions) (começando com '@').
+No caso de expressões regulares globais, a sensibilidade a maiúsculas e minúsculas é herdada das configurações da expressão regular global.
+Para fins de correspondência regexp, valores float sempre serão representados com 4 dígitos decimais após o '.'.
+Observe também que, para números grandes, a diferença na representação decimal (armazenada no banco de dados) e binária (usada pelo Zabbix server) pode afetar o 4º dígito decimal.
+
+Exemplos:
+
+```default
+countunique(/host/key,10m) #o número de valores únicos nos últimos 10 minutos até agora
+countunique(/host/key,10m,"like","error") #o número de valores únicos nos últimos 10 minutos até agora que contêm 'error'
+countunique(/host/key,10m,,12) #o número de valores únicos nos últimos 10 minutos até agora que são iguais a '12'
+countunique(/host/key,10m,"gt",12) #o número de valores únicos nos últimos 10 minutos até agora que são maiores que '12'
+countunique(/host/key,#10,"gt",12) #o número de valores únicos nos últimos 10 valores até agora que são maiores que '12'
+countunique(/host/key,10m:now-1d,"gt",12) #o número de valores únicos entre 24 horas e 10 minutos e 24 horas atrás a partir de agora que eram maiores que '12'
+countunique(/host/key,10m,"bitand","6/7") #o número de valores únicos nos últimos 10 minutos até agora que possuem '110' (em binário) nos 3 bits menos significativos
+countunique(/host/key,10m:now-1d) #o número de valores únicos entre 24 horas e 10 minutos e 24 horas atrás a partir de agora
+```</target>
+      </trans-unit>
+      <trans-unit id="148d7d16" xml:space="preserve">
+        <source>
+##### find(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#find}
+
+Find a value match within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.&lt;br&gt;
+Returns: 1 - found; 0 - otherwise.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **sec** or **#num** (optional) - defaults to the latest value if not specified
+-   **operator** (must be double-quoted)
+Supported `operators`:&lt;br&gt;*eq* - equal (default for integer, float)&lt;br&gt;*ne* - not equal&lt;br&gt;*gt* - greater&lt;br&gt;*ge* - greater or equal&lt;br&gt;*lt* - less&lt;br&gt;*le* - less or equal&lt;br&gt;*like* (default for string, text, log) - matches if contains the string given in `pattern` (case-sensitive)&lt;br&gt;*bitand* - bitwise AND&lt;br&gt;*regexp* - case-sensitive match of the regular expression given in `pattern`&lt;br&gt;*iregexp* - case-insensitive match of the regular expression given in `pattern`&lt;br&gt;
+-   **pattern** - the required pattern (string arguments must be double-quoted); [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) regular expression if `operator` is *regexp*, *iregexp*
+
+Comments:
+
+-   If more than one value is processed, '1' is returned if there is at least one matching value.
+-   *like* is not supported as operator for integer values.
+-   *like* and *bitand* are not supported as operators for float values.
+-   For string, text, and log values only *eq*, *ne*, *like*, *regexp* and *iregexp* operators are supported.
+-   With *regexp* or *iregexp* as operator, the fourth `pattern` parameter can be an ordinary or [global](/manual/regular_expressions#global-regular-expressions) (starting with '@') regular expression.
+In case of global regular expressions case sensitivity is inherited from the global regular expression settings.
+
+Examples:
+
+```default
+find(/host/key,10m,"like","error") #find a value that contains 'error' within the last 10 minutes until now
+find(/host/agent.version,,"like","beta")=1 #Zabbix agent has beta version, must be upgraded
+find(/host/log[/var/log/nginx/access.log],,"regexp"," 500 ")=1 #internal web server error has been found
+```</source>
+        <target>##### find(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;operator&gt;,&lt;pattern&gt;) {#find}
+
+Encontra uma correspondência de valor dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valor suportados: *Float*, *Integer*, *String*, *Text*, *Log*.&lt;br&gt;
+Retorna: 1 - encontrado; 0 - caso contrário.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **sec** ou **#num** (opcional) - por padrão, usa o valor mais recente se não especificado
+-   **operator** (deve ser entre aspas duplas)
+`operators` suportados:&lt;br&gt;*eq* - igual (padrão para integer, float)&lt;br&gt;*ne* - diferente&lt;br&gt;*gt* - maior&lt;br&gt;*ge* - maior ou igual&lt;br&gt;*lt* - menor&lt;br&gt;*le* - menor ou igual&lt;br&gt;*like* (padrão para string, text, log) - corresponde se contiver a string fornecida em `pattern` (case-sensitive)&lt;br&gt;*bitand* - AND bit a bit&lt;br&gt;*regexp* - correspondência case-sensitive da expressão regular fornecida em `pattern`&lt;br&gt;*iregexp* - correspondência case-insensitive da expressão regular fornecida em `pattern`&lt;br&gt;
+-   **pattern** - o padrão necessário (argumentos de string devem estar entre aspas duplas); expressão regular [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) se `operator` for *regexp*, *iregexp*
+
+Comentários:
+
+-   Se mais de um valor for processado, '1' será retornado se houver pelo menos um valor correspondente.
+-   *like* não é suportado como operador para valores inteiros.
+-   *like* e *bitand* não são suportados como operadores para valores float.
+-   Para valores string, text e log, apenas os operadores *eq*, *ne*, *like*, *regexp* e *iregexp* são suportados.
+-   Com *regexp* ou *iregexp* como operador, o quarto parâmetro `pattern` pode ser uma expressão regular comum ou [global](/manual/regular_expressions#global-regular-expressions) (começando com '@').
+No caso de expressões regulares globais, a sensibilidade a maiúsculas e minúsculas é herdada das configurações da expressão regular global.
+
+Exemplos:
+
+```default
+find(/host/key,10m,"like","error") #encontra um valor que contenha 'error' nos últimos 10 minutos até agora
+find(/host/agent.version,,"like","beta")=1 #O agent Zabbix está em versão beta, deve ser atualizado
+find(/host/log[/var/log/nginx/access.log],,"regexp"," 500 ")=1 #foi encontrado erro interno do servidor web
+```</target>
+      </trans-unit>
+      <trans-unit id="0ae5f587" xml:space="preserve">
+        <source>
+##### first(/host/key,sec&lt;:time shift&gt;) {#first}
+
+The first (the oldest) value within the defined evaluation period.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)
+
+See also [last()](#last).
+
+Example:
+
+```default
+first(/host/key,1h) #retrieve the oldest value within the last hour until now
+```</source>
+        <target>##### first(/host/key,sec&lt;:time shift&gt;) {#first}
+
+O primeiro (mais antigo) valor dentro do período de avaliação definido.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)
+
+Veja também [last()](#last).
+
+Exemplo:
+
+```default
+first(/host/key,1h) #recupera o valor mais antigo dentro da última hora até agora
+```</target>
+      </trans-unit>
+      <trans-unit id="1c3609f8" xml:space="preserve">
+        <source>
+##### fuzzytime(/host/key,sec) {#fuzzytime}
+
+Check how much the passive agent time differs from the Zabbix server/proxy time.&lt;br&gt;
+Supported value types: *Float*, *Integer*.&lt;br&gt;
+Returns: 1 - difference between the passive item value (as timestamp) and Zabbix server/proxy timestamp (the clock of value collection) is less than or equal to *sec* seconds; 0 - otherwise.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters).
+
+Comments:
+
+-   Usually used with the 'system.localtime' item to check that local time is in sync with the local time of Zabbix server.
+*Note* that 'system.localtime' must be configured as a [passive check](/manual/appendix/items/activepassive#passive-checks) for Zabbix agent; on Zabbix agent 2 it may be configured as an active check.
+-   Can be used also with the `vfs.file.time[/path/file,modify]` key to check that the file did not get updates for long time.
+-   This function is not recommended for use in complex trigger expressions (with multiple items involved), because it may cause unexpected results (time difference will be measured with the most recent metric), e.g. in `fuzzytime(/Host/system.localtime,60s)=0 or last(/Host/trap)&lt;&gt;0`.
+
+Examples:
+
+```default
+fuzzytime(/host/system.localtime,5m)=0 #client local time differs from Zabbix server/proxy time by more than 5 minutes
+fuzzytime(/host/system.localtime,5m)=0 and nodata(/host/system.localtime,10m)=0 #client local time differs from Zabbix server/proxy time by more than 5 minutes (while making sure the item has not stopped reporting data)
+```</source>
+        <target>##### fuzzytime(/host/key,sec) {#fuzzytime}
+
+Verifica quanto o tempo do agent passivo difere do tempo do Zabbix server/proxy.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*.&lt;br&gt;
+Retorna: 1 - a diferença entre o valor do item passivo (como timestamp) e o timestamp do Zabbix server/proxy (o relógio da coleta do valor) é menor ou igual a *sec* segundos; 0 - caso contrário.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters).
+
+Comentários:
+
+-   Normalmente usado com o item 'system.localtime' para verificar se o horário local está sincronizado com o horário local do Zabbix server.
+*Nota* que 'system.localtime' deve ser configurado como um [cheque passivo](/manual/appendix/items/activepassive#passive-checks) para o Zabbix agent; no Zabbix agent 2 pode ser configurado como um cheque ativo.
+-   Também pode ser usado com a chave `vfs.file.time[/path/file,modify]` para verificar se o arquivo não recebeu atualizações por muito tempo.
+-   Esta função não é recomendada para uso em expressões de trigger complexas (com múltiplos items envolvidos), pois pode causar resultados inesperados (a diferença de tempo será medida com a métrica mais recente), por exemplo, em `fuzzytime(/Host/system.localtime,60s)=0 or last(/Host/trap)&lt;&gt;0`.
+
+Exemplos:
+
+```default
+fuzzytime(/host/system.localtime,5m)=0 #o horário local do cliente difere do horário do Zabbix server/proxy em mais de 5 minutos
+fuzzytime(/host/system.localtime,5m)=0 and nodata(/host/system.localtime,10m)=0 #o horário local do cliente difere do horário do Zabbix server/proxy em mais de 5 minutos (garantindo que o item não parou de reportar dados)
+```</target>
+      </trans-unit>
+      <trans-unit id="8059d345" xml:space="preserve">
+        <source>
+##### last(/host/key,&lt;#num&lt;:time shift&gt;&gt;) {#last}
+
+The most recent value.&lt;br&gt;
+Supported value types: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **#num** (optional) - the Nth most recent value
+
+Comments:
+
+-   Take note that a hash-tagged time period (#N) works differently here than with many other functions.
+For example: `last(/host/key)` is always equal to `last(/host/key,#1)`; `last(/host/key,#3)` - the third most recent value (*not* three latest values).
+-   Zabbix does not guarantee the exact order of values if more than two values exist within one second in history.
+-   See also [first()](#first).
+
+Examples:
+
+```default
+last(/host/key) #retrieve the last value
+last(/host/key,#2) #retrieve the previous value
+last(/host/key,#1) &lt;&gt; last(/host/key,#2) #the last and previous values differ
+```</source>
+        <target>##### last(/host/key,&lt;#num&lt;:time shift&gt;&gt;) {#last}
+
+O valor mais recente.&lt;br&gt;
+Tipos de valores suportados: *Float*, *Integer*, *String*, *Text*, *Log*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **#num** (opcional) - o N-ésimo valor mais recente
+
+Comentários:
+
+-   Observe que um período de tempo com hashtag (#N) funciona de forma diferente aqui do que com muitas outras funções.
+Por exemplo: `last(/host/key)` é sempre igual a `last(/host/key,#1)`; `last(/host/key,#3)` - o terceiro valor mais recente (*não* os três valores mais recentes).
+-   O Zabbix não garante a ordem exata dos valores se mais de dois valores existirem dentro de um segundo no histórico.
+-   Veja também [first()](#first).
+
+Exemplos:
+
+```default
+last(/host/key) #recupera o último valor
+last(/host/key,#2) #recupera o valor anterior
+last(/host/key,#1) &lt;&gt; last(/host/key,#2) #os valores atual e anterior são diferentes
+```</target>
+      </trans-unit>
+      <trans-unit id="ff5dcd5e" xml:space="preserve">
+        <source>
+##### logeventid(/host/key,&lt;#num&lt;:time shift&gt;&gt;,&lt;pattern&gt;) {#logeventid}
+
+Check if the event ID of the last log entry matches a regular expression.&lt;br&gt;
+Supported value types: *Log*.&lt;br&gt;
+Returns: 0 - does not match; 1 - matches.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **#num** (optional) - the Nth most recent value&lt;br&gt;
+-   **pattern** (optional) - the regular expression describing the required pattern, [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) style (string arguments must be double-quoted)
+
+Examples:
+
+```default
+logeventid(/host/eventlog[Security],,"4625")=1 #a log entry with ID matching "4625" (failed authentication) found
+logeventid(/host/eventlog[System],,"6008|41")=1 #a log entry with ID matching "6008" or "41" found
+```</source>
+        <target>##### logeventid(/host/key,&lt;#num&lt;:time shift&gt;&gt;,&lt;pattern&gt;) {#logeventid}
+
+Verifica se o ID do evento da última entrada de log corresponde a uma expressão regular.&lt;br&gt;
+Tipos de valor suportados: *Log*.&lt;br&gt;
+Retorna: 0 - não corresponde; 1 - corresponde.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **#num** (opcional) - o N-ésimo valor mais recente&lt;br&gt;
+-   **pattern** (opcional) - a expressão regular que descreve o padrão necessário, no estilo [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) (argumentos de string devem estar entre aspas duplas)
+
+Exemplos:
+
+```default
+logeventid(/host/eventlog[Security],,"4625")=1 #uma entrada de log com ID correspondente a "4625" (autenticação falha) encontrada
+logeventid(/host/eventlog[System],,"6008|41")=1 #uma entrada de log com ID correspondente a "6008" ou "41" encontrada
+```</target>
+      </trans-unit>
+      <trans-unit id="5053b990" xml:space="preserve">
+        <source>
+##### logseverity(/host/key,&lt;#num&lt;:time shift&gt;&gt;) {#logseverity}
+
+Log severity of the last log entry.&lt;br&gt;
+Supported value types: *Log*.&lt;br&gt;
+Returns: 0 - default severity; N - severity (integer, useful for Windows event logs: 1 - Information, 2 - Warning, 4 - Error, 7 - Failure Audit, 8 - Success Audit, 9 - Critical, 10 - Verbose).
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **#num** (optional) - the Nth most recent value
+
+Zabbix takes log severity from the **Information** field of Windows event log.
+
+Examples:
+
+```default
+logseverity(/host/log[/var/log/syslog],10m)&gt;3 #a log entry with severity above "3" found
+logseverity(/host/eventlog[System],10m)=4 #a log entry with severity equaling "Error" found
+```</source>
+        <target>##### logseverity(/host/key,&lt;#num&lt;:time shift&gt;&gt;) {#logseverity}
+
+Gravidade do log da última entrada de log.&lt;br&gt;
+Tipos de valor suportados: *Log*.&lt;br&gt;
+Retorna: 0 - gravidade padrão; N - gravidade (inteiro, útil para logs de eventos do Windows: 1 - Informação, 2 - Aviso, 4 - Erro, 7 - Falha de Auditoria, 8 - Sucesso de Auditoria, 9 - Crítico, 10 - Detalhado).
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **#num** (opcional) - o N-ésimo valor mais recente
+
+O Zabbix obtém a gravidade do log a partir do campo **Information** do log de eventos do Windows.
+
+Exemplos:
+
+```default
+logseverity(/host/log[/var/log/syslog],10m)&gt;3 #uma entrada de log com gravidade acima de "3" encontrada
+logseverity(/host/eventlog[System],10m)=4 #uma entrada de log com gravidade igual a "Erro" encontrada
+```</target>
+      </trans-unit>
+      <trans-unit id="a9148f5c" xml:space="preserve">
+        <source>
+##### logsource(/host/key,&lt;#num&lt;:time shift&gt;&gt;,&lt;pattern&gt;) {#logsource}
+
+Check if log source of the last log entry matches a regular expression.&lt;br&gt;
+Supported value types: *Log*.&lt;br&gt;
+Returns: 0 - does not match; 1 - matches.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **#num** (optional) - the Nth most recent value&lt;br&gt;
+-   **pattern** (optional) - the regular expression describing the required pattern, [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) style (string arguments must be double-quoted)
+
+Normally used for Windows event logs.
+
+Examples:
+
+```default
+logsource(/host/eventlog[Application],,"MSSQLSERVER")=1 #a log entry with source matching "MSSQLSERVER" found
+logsource(/host/eventlog[System],,"Service Control Manager")=1 #a log entry with source matching "Service Control Manager" found
+logsource(/host/eventlog[System],,"Service Control Manager")=1 and logeventid(/host/eventlog[System],,"7031")=1 #a log entry with source matching "Service Control Manager" and event ID matching "7031" found
+```</source>
+        <target>##### logsource(/host/key,&lt;#num&lt;:time shift&gt;&gt;,&lt;pattern&gt;) {#logsource}
+
+Verifica se a fonte do último registro de log corresponde a uma expressão regular.&lt;br&gt;
+Tipos de valor suportados: *Log*.&lt;br&gt;
+Retorna: 0 - não corresponde; 1 - corresponde.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **#num** (opcional) - o N-ésimo valor mais recente&lt;br&gt;
+-   **pattern** (opcional) - a expressão regular que descreve o padrão necessário, no estilo [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) (argumentos de string devem estar entre aspas duplas)
+
+Normalmente usado para logs de eventos do Windows.
+
+Exemplos:
+
+```default
+logsource(/host/eventlog[Application],,"MSSQLSERVER")=1 #um registro de log com fonte correspondente a "MSSQLSERVER" foi encontrado
+logsource(/host/eventlog[System],,"Service Control Manager")=1 #um registro de log com fonte correspondente a "Service Control Manager" foi encontrado
+logsource(/host/eventlog[System],,"Service Control Manager")=1 and logeventid(/host/eventlog[System],,"7031")=1 #um registro de log com fonte correspondente a "Service Control Manager" e ID de evento correspondente a "7031" foi encontrado
+```</target>
+      </trans-unit>
+      <trans-unit id="6a63b5c8" xml:space="preserve">
+        <source>
+##### monodec(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#monodec}
+
+Check if there has been a monotonous decrease in values.&lt;br&gt;
+Supported value types: *Integer*.&lt;br&gt;
+Returns: 1 - if all elements in the time period continuously decrease; 0 - otherwise.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **mode** (must be double-quoted) - *weak* (every value is smaller or the same as the previous one; default) or *strict* (every value has decreased)
+
+Examples:
+
+```default
+monodec(/host/system.swap.size[all,free],60s) + monodec(/host2/system.swap.size[all,free],60s) + monodec(/host3/system.swap.size[all,free],60s) #calculate in how many hosts there has been a decrease in free swap size
+monodec(/host/proc.num[nginx],10m,"strict")=1 #the number of nginx processes has monotonously decreased over 10 minutes
+```</source>
+        <target>##### monodec(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#monodec}
+
+Verifica se houve uma diminuição monótona nos valores.&lt;br&gt;
+Tipos de valores suportados: *Integer*.&lt;br&gt;
+Retorna: 1 - se todos os elementos no período de tempo diminuírem continuamente; 0 - caso contrário.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **mode** (deve estar entre aspas duplas) - *weak* (cada valor é menor ou igual ao anterior; padrão) ou *strict* (cada valor diminuiu)
+
+Exemplos:
+
+```default
+monodec(/host/system.swap.size[all,free],60s) + monodec(/host2/system.swap.size[all,free],60s) + monodec(/host3/system.swap.size[all,free],60s) #calcula em quantos hosts houve uma diminuição no tamanho da swap livre
+monodec(/host/proc.num[nginx],10m,"strict")=1 #o número de processos nginx diminuiu monotonamente em 10 minutos
+```</target>
+      </trans-unit>
+      <trans-unit id="755c1821" xml:space="preserve">
+        <source>
+##### monoinc(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#monoinc}
+
+Check if there has been a monotonous increase in values.&lt;br&gt;
+Supported value types: *Integer*.&lt;br&gt;
+Returns: 1 - if all elements in the time period continuously increase; 0 - otherwise.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **mode** (must be double-quoted) - *weak* (every value is bigger or the same as the previous one; default) or *strict* (every value has increased)
+
+Examples:
+
+```default
+monoinc(/host/system.localtime,#3,"strict")=0 #the system local time has not been increasing consistently
+monoinc(/host/vfs.dir.count[/mnt/data/logs],24h,"weak")=0 #trigger if the file count has stagnated over 24 hours (expected to grow)
+```</source>
+        <target>##### monoinc(/host/key,(sec|#num)&lt;:time shift&gt;,&lt;mode&gt;) {#monoinc}
+
+Verifica se houve um aumento monótono nos valores.&lt;br&gt;
+Tipos de valores suportados: *Integer*.&lt;br&gt;
+Retorna: 1 - se todos os elementos no período de tempo aumentarem continuamente; 0 - caso contrário.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **mode** (deve ser colocado entre aspas duplas) - *weak* (todo valor é maior ou igual ao anterior; padrão) ou *strict* (todo valor aumentou)
+
+Exemplos:
+
+```default
+monoinc(/host/system.localtime,#3,"strict")=0 #o horário local do sistema não aumentou consistentemente
+monoinc(/host/vfs.dir.count[/mnt/data/logs],24h,"weak")=0 #dispara se a contagem de arquivos estagnar por 24 horas (espera-se que cresça)
+```</target>
+      </trans-unit>
+      <trans-unit id="178e3950" xml:space="preserve">
+        <source>
+##### nodata(/host/key,sec,&lt;mode&gt;) {#nodata}
+
+Check for no data received.&lt;br&gt;
+Supported value types: *Integer*, *Float*, *Character*, *Text*, *Log*.&lt;br&gt;
+Returns: 1 - if no data received during the defined period of time; 0 - otherwise.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **sec** - the period should not be less than 30 seconds because the history syncer process calculates this function only every 30 seconds; `nodata(/host/key,0)` is disallowed
+-   **mode** - if set to *strict* (double-quoted), this function will be insensitive to proxy availability (see comments for details)
+
+Comments:
+
+-   the 'nodata' triggers monitored by proxy are, by default, sensitive to proxy availability - if proxy becomes unavailable, the 'nodata' triggers will not fire immediately after a restored connection, but will skip the data for the delayed period.
+Note that for passive proxies suppression is activated if connection is restored more than 15 seconds and no less than 2 seconds later.
+For active proxies suppression is activated if connection is restored more than 15 seconds later.
+To turn off sensitiveness to proxy availability, use the third parameter, e.g.: `nodata(/host/key,5m,"strict")`; in this case the function will fire as soon as the evaluation period (five minutes) without data has past.&lt;br&gt;
+-   This function will display an error if, within the period of the 1st parameter:&lt;br&gt;- there's no data and Zabbix server was restarted&lt;br&gt;- there's no data and maintenance was completed&lt;br&gt;- there's no data and the item was added or re-enabled.&lt;br&gt;
+-   Errors are displayed in the *Info* column in trigger [configuration](/manual/web_interface/frontend_sections/data_collection/hosts/triggers).&lt;br&gt;
+-   This function may not work properly if there are time differences between Zabbix server, proxy and agent.
+See also: [Time synchronization requirement](/manual/installation/requirements#time-synchronization).
+
+Example:
+
+```default
+nodata(/host/agent.ping,5m)=1 #trigger if no data has been received from Zabbix agent for 5 minutes
+```</source>
+        <target>##### nodata(/host/key,sec,&lt;mode&gt;) {#nodata}
+
+Verifica se não há dados recebidos.&lt;br&gt;
+Tipos de valores suportados: *Integer*, *Float*, *Character*, *Text*, *Log*.&lt;br&gt;
+Retorna: 1 - se nenhum dado for recebido durante o período de tempo definido; 0 - caso contrário.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **sec** - o período não deve ser inferior a 30 segundos porque o processo history syncer calcula esta função apenas a cada 30 segundos; `nodata(/host/key,0)` não é permitido
+-   **mode** - se definido como *strict* (entre aspas duplas), esta função será insensível à disponibilidade do proxy (veja os comentários para detalhes)
+
+Comentários:
+
+-   os triggers 'nodata' monitorados por proxy são, por padrão, sensíveis à disponibilidade do proxy - se o proxy ficar indisponível, os triggers 'nodata' não serão disparados imediatamente após a restauração da conexão, mas pularão os dados pelo período de atraso.
+Observe que para proxies passivos a supressão é ativada se a conexão for restaurada mais de 15 segundos e não menos de 2 segundos depois.
+Para proxies ativos, a supressão é ativada se a conexão for restaurada mais de 15 segundos depois.
+Para desativar a sensibilidade à disponibilidade do proxy, use o terceiro parâmetro, por exemplo: `nodata(/host/key,5m,"strict")`; neste caso, a função será disparada assim que o período de avaliação (cinco minutos) sem dados tiver passado.&lt;br&gt;
+-   Esta função exibirá um erro se, dentro do período do 1º parâmetro:&lt;br&gt;- não houver dados e o Zabbix server for reiniciado&lt;br&gt;- não houver dados e a manutenção for concluída&lt;br&gt;- não houver dados e o item for adicionado ou reativado.&lt;br&gt;
+-   Os erros são exibidos na coluna *Info* na [configuração](/manual/web_interface/frontend_sections/data_collection/hosts/triggers) do trigger.&lt;br&gt;
+-   Esta função pode não funcionar corretamente se houver diferenças de horário entre o Zabbix server, proxy e agent.
+Veja também: [Requisito de sincronização de horário](/manual/installation/requirements#time-synchronization).
+
+Exemplo:
+
+```default
+nodata(/host/agent.ping,5m)=1 #trigger se nenhum dado for recebido do Zabbix agent por 5 minutos
+```</target>
+      </trans-unit>
+      <trans-unit id="e8041c00" xml:space="preserve">
+        <source>
+##### percentile(/host/key,(sec|#num)&lt;:time shift&gt;,percentage) {#percentile}
+
+The P-th percentile of a period, where P (percentage) is specified by the third parameter.&lt;br&gt;
+Supported value types: *Float*, *Integer*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)&lt;br&gt;
+-   **percentage** - a floating-point number between 0 and 100 (inclusive) with up to 4 digits after the decimal point
+
+Examples:
+
+```default
+percentile(/host/net.if.in[eth0,bytes],1h,95)&gt;1000000 #95th percentile network input (bytes/sec) over 1 hour has gone beyond a threshold (e.g., 1 MB/s)
+percentile(/host/system.cpu.util,5m,95)&gt;80 #95th percentile of CPU utilization user-time percentage has gone above 80
+percentile(/host/icmppingsec[192.168.0.2],15m,95)&gt;0.15 #most latency measurements are below 150 ms but the higher-end tail (top 5%) implies regular lag
+percentile(/host/net.if.in[eth0,bytes],1h,50) #calculate the 50th percentile (the median value) of incoming network traffic for an hour; this yields a different result from avg() (the average), as percentile does not consider outlier values
+(percentile(/host/net.if.in[eth0,bytes],1h,50)+percentile(/host/net.if.in[eth0,bytes],1h,51))/2 #calculate precise median value with an even number of values for an hour
+```</source>
+        <target>##### percentile(/host/key,(sec|#num)&lt;:time shift&gt;,percentage) {#percentile}
+
+O percentil P de um período, onde P (percentual) é especificado pelo terceiro parâmetro.&lt;br&gt;
+Tipos de valor suportados: *Float*, *Integer*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)&lt;br&gt;
+-   **percentage** - um número de ponto flutuante entre 0 e 100 (inclusive) com até 4 dígitos após o ponto decimal
+
+Exemplos:
+
+```default
+percentile(/host/net.if.in[eth0,bytes],1h,95)&gt;1000000 #o percentil 95 da entrada de rede (bytes/seg) em 1 hora ultrapassou um limite (por exemplo, 1 MB/s)
+percentile(/host/system.cpu.util,5m,95)&gt;80 #o percentil 95 da porcentagem de tempo de usuário da utilização da CPU ultrapassou 80
+percentile(/host/icmppingsec[192.168.0.2],15m,95)&gt;0.15 #a maioria das medições de latência está abaixo de 150 ms, mas a cauda superior (5% superiores) implica em lentidão regular
+percentile(/host/net.if.in[eth0,bytes],1h,50) #calcula o percentil 50 (o valor mediano) do tráfego de rede de entrada por uma hora; isso gera um resultado diferente de avg() (a média), pois percentile não considera valores discrepantes
+(percentile(/host/net.if.in[eth0,bytes],1h,50)+percentile(/host/net.if.in[eth0,bytes],1h,51))/2 #calcula o valor mediano preciso com um número par de valores por uma hora
+```</target>
+      </trans-unit>
+      <trans-unit id="3b1de601" xml:space="preserve">
+        <source>
+##### rate(/host/key,sec&lt;:time shift&gt;) {#rate}
+
+The per-second average rate of the increase in a monotonically increasing counter within the defined time period.&lt;br&gt;
+Supported value types: *Float*, *Integer*.
+
+Parameters: 
+
+-   See [common parameters](#common-parameters)
+
+Functionally corresponds to '[rate](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate)' of PromQL.
+
+Examples:
+
+```default
+rate(/host/key,30s) #if the monotonic increase over 30 seconds is 20, this function returns 0.67.
+rate(/host/net.if.in[eth0,bytes],5m)&gt;500000 #the incoming interface traffic rate on eth0 has exceeded 500 KB/s over the past 5 minutes
+rate(/host/app.requests.count,1m)&gt;100 #the request count counter has risen at &gt;100 requests per second in the last minute
+```</source>
+        <target>##### rate(/host/key,sec&lt;:time shift&gt;) {#rate}
+
+A taxa média por segundo do aumento em um contador monotonicamente crescente dentro do período de tempo definido.&lt;br&gt;
+Tipos de valor suportados: *Float*, *Integer*.
+
+Parâmetros:
+
+-   Veja [parâmetros comuns](#common-parameters)
+
+Corresponde funcionalmente ao '[rate](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate)' do PromQL.
+
+Exemplos:
+
+```default
+rate(/host/key,30s) #se o aumento monotônico em 30 segundos for 20, esta função retorna 0,67.
+rate(/host/net.if.in[eth0,bytes],5m)&gt;500000 #a taxa de tráfego de entrada na interface eth0 excedeu 500 KB/s nos últimos 5 minutos
+rate(/host/app.requests.count,1m)&gt;100 #o contador de solicitações aumentou em &gt;100 solicitações por segundo no último minuto
+```</target>
+      </trans-unit>
+      <trans-unit id="ce01d749" xml:space="preserve">
+        <source>
+See [all supported functions](/manual/appendix/functions).</source>
+        <target>Veja [todas as funções suportadas](/manual/appendix/functions).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

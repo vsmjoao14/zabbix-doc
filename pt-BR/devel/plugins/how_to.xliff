@@ -1,0 +1,756 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/plugins/how_to.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># Create a plugin (tutorial)
+
+This is a step-by-step tutorial on how to create a simple loadable plugin for Zabbix agent 2.
+
+You can also use the [example repository](https://git.zabbix.com/projects/AP/repos/example/browse) as a template or guide for creating your own plugins.  </source>
+        <target># Criar um plugin (tutorial)
+
+Este é um tutorial passo a passo sobre como criar um plugin carregável simples para o agente Zabbix 2.
+
+Você também pode usar o [repositório de exemplo](https://git.zabbix.com/projects/AP/repos/example/browse) como modelo ou guia para criar seus próprios plugins.</target>
+      </trans-unit>
+      <trans-unit id="3b9b2b36" xml:space="preserve">
+        <source>### What you'll create
+
+This tutorial demonstrates how to create a new loadable plugin **MyIP**.
+The plugin will implement a single item key, **myip**, which returns the external IP address of the host where Zabbix agent 2 is running.</source>
+        <target>
+### O que você criará
+
+Durante este tutorial, você adicionará um novo plug-in carregável **MyIP**. O plug-in implementará uma métrica chamada **myip**, que retorna o endereço IP externo do host em que o Zabbix Agent 2 está sendo executado.</target>
+      </trans-unit>
+      <trans-unit id="47915903" xml:space="preserve">
+        <source>### Step 1: Setup
+
+
+1. A plugin is a standard Go module.
+Start by initializing the `go.mod` file in the plugin directory to track plugin dependencies: 
+
+```sh
+cd path/to/plugins/myip # Switch to your plugin directory
+go mod init myip
+```
+
+2. Install the mandatory dependency Zabbix Go SDK (`golang.zabbix.com/sdk`):
+
+```sh
+go get golang.zabbix.com/sdk@$LATEST_COMMIT_HASH
+```
+
+Replace `$LATEST_COMMIT_HASH` with the latest `HEAD` commit hash from the `golang.zabbix.com/sdk` [repository](https://git.zabbix.com/projects/AP/repos/plugin-support/commits) in the appropriate release branch.
+For example:
+
+```sh
+go get golang.zabbix.com/sdk@af85407
+```
+
+Note that `golang.zabbix.com/sdk` versioning is currently not supported, but this may change in the future.
+
+Additional dependencies can be installed as needed using `go get`.
+
+3. Create an empty `main.go` file for the plugin source code:
+
+```sh
+touch main.go
+```
+
+Now the initial setup is complete, and the plugin is ready for development.</source>
+        <target>### Etapa 1: Configuração
+
+1. Um plugin é um módulo Go padrão.
+Comece inicializando o arquivo `go.mod` no diretório do plugin para rastrear as dependências do plugin:
+
+```sh
+cd caminho/para/plugins/myip # Mude para o diretório do seu plugin
+go mod init myip
+```
+
+2. Instale a dependência obrigatória do Zabbix Go SDK (`golang.zabbix.com/sdk`):
+
+```sh
+go get golang.zabbix.com/sdk@$LATEST_COMMIT_HASH
+```
+
+Substitua `$LATEST_COMMIT_HASH` pelo hash de commit `HEAD` mais recente do `golang.zabbix.com/sdk` [repositório](https://git.zabbix.com/projects/AP/repos/plugin-support/commits) na ramificação de lançamento apropriada.
+
+Por exemplo:
+
+```sh
+go get golang.zabbix.com/sdk@af85407
+```
+
+Observe que o versionamento `golang.zabbix.com/sdk` não é suportado atualmente, mas isso pode mudar no futuro.
+
+Dependências adicionais podem ser instaladas conforme necessário usando `go get`.
+
+3. Crie um arquivo `main.go` vazio para o código-fonte do plugin:
+
+```sh
+touch main.go
+```
+
+Agora a configuração inicial está concluída e o plugin está pronto para desenvolvimento.</target>
+      </trans-unit>
+      <trans-unit id="a76d6ea7" xml:space="preserve">
+        <source>### Step 2: Plugin structure
+
+The `golang.zabbix.com/sdk` module, installed in the previous step, provides the necessary framework for plugin development and ensures all plugins have a consistent structure.
+
+1. Set up basic execution flow.
+
+Start by defining the main execution flow of the plugin. Add the following code to `main.go`:
+
+```go
+package main
+
+func main() {
+	err := run()
+	if err != nil {
+		panic(err)
+	}
+}
+
+func run() error {
+	return nil
+}
+```
+
+This establishes the basic execution flow for the plugin.
+The run function will later contain the core logic of the plugin.
+
+2. Explore the plugin interfaces.
+
+A Zabbix agent 2 plugin shall be represented by a struct that implements interfaces from the `golang.zabbix.com/sdk/plugin` package:
+
+- *Accessor* - defines essential methods all plugins must implement, such as setting the plugin name and handling item key timeouts.
+- One or more of the following functional plugin interfaces:
+	- *Exporter* - performs a poll and returns a value (or values), nothing, or an error; often used alongside the *Collector* interface.
+	- *Collector* - manages the periodic collection of data.
+	- *Runner* - defines plugin startup and shutdown procedures.
+	- *Watcher* - allows to implement independent metric polling, bypassing the agent's internal scheduler; useful for trap-based or event-driven monitoring.
+	- *Configurator* - defines how the plugin reads and applies its configuration settings.
+
+You can either implement these interfaces yourself or use the default ones provided by the Zabbix Go SDK, modifying them as needed. 
+This tutorial uses the default implementations.
+
+3. Create the plugin struct.
+
+Now, import the *plugin* package and create a `myIP` struct that embeds the `plugin.Base` struct:
+
+```go
+import "golang.zabbix.com/sdk/plugin"
+
+type myIP struct {
+	plugin.Base
+}
+```
+
+The myIP struct currently satisfies the Accessor interface. 
+A method for implementing one of the functional plugin interfaces, the `Exporter`, will be added later in the tutorial.</source>
+        <target>### Etapa 2: Estrutura do plugin
+
+O módulo `golang.zabbix.com/sdk`, instalado na etapa anterior, fornece a estrutura necessária para o desenvolvimento de plugins e garante que todos tenham uma estrutura consistente.
+
+1. Configure o fluxo de execução básico.
+
+Comece definindo o fluxo de execução principal do plugin. Adicione o seguinte código a `main.go`:
+
+```go
+package main
+
+func main() {
+err := run()
+if err != nil {
+panic(err)
+}
+}
+
+func run() error {
+return nil
+}
+```
+
+Isso estabelece o fluxo de execução básico para o plugin.
+A função run conterá posteriormente a lógica central do plugin.
+
+2. Explore as interfaces do plugin.
+
+Um plugin do agente Zabbix 2 deve ser representado por uma estrutura que implementa interfaces do pacote `golang.zabbix.com/sdk/plugin`:
+
+- *Assessor* - define métodos essenciais que todos os plugins devem implementar, como definir o nome do plugin e lidar com timeouts de chaves de itens.
+- Uma ou mais das seguintes interfaces funcionais de plugin:
+- *Exportador* - realiza uma consulta e retorna um valor (ou valores), nada ou um erro; frequentemente usado em conjunto com a interface *Coletor*.
+- *Coletor* - gerencia a coleta periódica de dados.
+- *Executor* - define os procedimentos de inicialização e desligamento do plugin.
+- *Observador* - permite implementar consultas de métricas independentes, ignorando o agendador interno do agente; útil para monitoramento baseado em traps ou eventos.
+- *Configurador* - define como o plugin lê e aplica suas configurações.
+
+Você pode implementar essas interfaces você mesmo ou usar as interfaces padrão fornecidas pelo Zabbix Go SDK, modificando-as conforme necessário.
+Este tutorial usa as implementações padrão.
+
+3. Crie a estrutura do plugin.
+
+Agora, importe o pacote *plugin* e crie uma estrutura `myIP` que incorpore a estrutura `plugin.Base`:
+
+```go
+import "golang.zabbix.com/sdk/plugin"
+
+type myIP struct {
+plugin.Base
+}
+```
+
+A estrutura myIP atualmente atende à interface Accessor.
+Um método para implementar uma das interfaces funcionais do plugin, o `Exporter`, será adicionado posteriormente neste tutorial.</target>
+      </trans-unit>
+      <trans-unit id="4c521593" xml:space="preserve">
+        <source>### Step 3: Define item keys
+
+Your plugin needs the item keys to collect data and provide it to Zabbix server or proxy.
+
+1. Import *errs* package for error handling:
+
+```go
+import "golang.zabbix.com/sdk/errs"
+```
+
+2. Register item keys using the `plugin.RegisterMetrics()` function within the `run()` function:
+
+```go
+func run() error {
+	p := &amp;myIP{}
+
+	// Register the `myip` item key.
+	err := plugin.RegisterMetrics(
+		p,
+		"MyIP",                           // Plugin name
+		"myip",                           // Item key name
+		"Returns the host's IP address.", // Item key description
+	)
+	if err != nil {
+		return errs.Wrap(err, "failed to register metrics")
+	}
+
+	return nil
+}
+```
+
+To register several item keys, repeat the parameters *metric name* and *description* for each metric. 
+For example:
+
+```go
+plugin.RegisterMetrics(&amp;impl, "Myip", "metric.one", "Metric one description.", "metric.two", "Metric two description.")
+```</source>
+        <target>### Etapa 3: Definir chaves de item
+
+Seu plugin precisa das chaves de item para coletar dados e fornecê-los ao servidor ou proxy Zabbix.
+
+1. Importe o pacote *errs* para tratamento de erros:
+
+```go
+import "golang.zabbix.com/sdk/errs"
+```
+
+2. Registre as chaves de item usando a função `plugin.RegisterMetrics()` dentro da função `run()`:
+
+```go
+func run() error {
+p := &amp;myIP{}
+
+// Registre a chave de item `myip`.
+err := plugin.RegisterMetrics(
+p,
+"MyIP", // Nome do plugin
+"myip", // Nome da chave do item
+"Retorna o endereço IP do host.", // Descrição da chave do item
+)
+if err != nil {
+return errs.Wrap(err, "falha ao registrar métricas")
+}
+
+return nil
+}
+```
+
+Para registrar várias chaves de item, repita os parâmetros *nome da métrica* e *descrição* para cada métrica.
+Por exemplo:
+
+```go
+plugin.RegisterMetrics(&amp;impl, "Myip", "metric.one", "Descrição da métrica um.", "metric.two", "Descrição da métrica dois.")
+```</target>
+      </trans-unit>
+      <trans-unit id="b7f436a7" xml:space="preserve">
+        <source>### Step 4: Set up the handler
+
+The handler facilitates communication between the agent and the plugin.
+
+1. Import the *container* package:
+
+```go
+import "golang.zabbix.com/sdk/plugin/container"
+```
+
+2. Indise the `run()` function add code to create and set up a handler:
+
+```go
+func run() error {
+	p := &amp;myIP{}
+
+	// Register the `myip` item key.
+	err := plugin.RegisterMetrics(
+		p,
+		"MyIP",                           // Plugin name
+		"myip",                           // Item key name
+		"Returns the host's IP address.", // Item key description
+	)
+	if err != nil {
+		return errs.Wrap(err, "failed to register metrics")
+	}
+
+	// Create a new handler.
+	h, err := container.NewHandler("MyIP") // Plugin name
+	if err != nil {
+		return errs.Wrap(err, "failed to create new handler")
+	}
+
+	// Setup logging to forward logs from the plugin to the agent.
+	// Available via p.Logger.Infof, p.Logger.Debugf, etc.
+	p.Logger = h
+
+	// Start plugin execution.
+	// Blocks until a termination request is received from the agent.
+	err = h.Execute()
+	if err != nil {
+		return errs.Wrap(err, "failed to execute plugin handler")
+	}
+
+	return nil
+}
+```</source>
+        <target>### Etapa 4: Configurar o manipulador
+
+O manipulador facilita a comunicação entre o agente e o plugin.
+
+1. Importe o pacote *container*:
+
+```go
+import "golang.zabbix.com/sdk/plugin/container"
+```
+
+2. Insira o código da função `run()` para criar e configurar um manipulador:
+
+```go
+func run() error {
+p := &amp;myIP{}
+
+// Registre a chave de item `myip`.
+err := plugin.RegisterMetrics(
+p,
+"MyIP", // Nome do plugin
+"myip", // Nome da chave do item
+"Retorna o endereço IP do host.", // Descrição da chave do item
+)
+if err != nil {
+return errs.Wrap(err, "falha ao registrar métricas")
+}
+
+// Crie um novo manipulador.
+h, err := container.NewHandler("MyIP") // Nome do plugin
+if err != nil {
+return errs.Wrap(err, "falha ao criar novo manipulador")
+}
+
+// Configura o registro para encaminhar logs do plugin para o agente.
+// Disponível via p.Logger.Infof, p.Logger.Debugf, etc.
+p.Logger = h
+
+// Inicia a execução do plugin.
+// Bloqueia até que uma solicitação de término seja recebida do agente.
+err = h.Execute()
+if err != nil {
+return errs.Wrap(err, "falha ao executar o manipulador do plugin")
+}
+
+return nil
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c7541684" xml:space="preserve">
+        <source>### Step 5: Implement data collection
+
+Data collection is done via the Exporter interface, which describes the `Export` method:
+
+```go
+func Export(
+  key string,             // The item key to collect.
+  params []string,        // Arguments passed to the item key (`myip[arg1, arg2]`).
+  context ContextProvider // Metadata about the item key data collection.
+) (any, error)
+```
+
+1. Import the required packages for HTTP requests and response reading:
+
+```
+import (
+	"io"
+	"net/http"
+)
+```
+
+2. Implement the `Export` method for the `myIP` struct:
+
+```go
+func (p *myIP) Export(
+	key string, params []string, context plugin.ContextProvider,
+) (any, error) {
+	// The plugin can use different data collection logic based on the `key` parameter.
+    // This implementation only verifies that the provided `key` is supported.
+	if key != "myip" {
+		return nil, errs.Errorf("unknown item key %q", key)
+	}
+
+	// The log will get forwarded to the agent 2 log.
+	p.Infof(
+		"received request to handle %q key with %d parameters",
+		key,
+		len(params),
+	)
+
+	// Collect the data and return it.
+
+	resp, err := http.Get("https://api.ipify.org")
+	if err != nil {
+		return nil, errs.Wrap(err, "failed to get IP address")
+	}
+
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errs.Wrap(err, "failed to read response body")
+	}
+
+	return string(body), nil
+}
+```</source>
+        <target>### Etapa 5: Implementar a coleta de dados
+
+A coleta de dados é feita por meio da interface Exporter, que descreve o método `Export`:
+
+```go
+func Export(
+key string, // A chave do item a ser coletada.
+params []string, // Argumentos passados para a chave do item (`myip[arg1, arg2]`).
+context ContextProvider // Metadados sobre a coleta de dados da chave do item.
+) (any, error)
+```
+
+1. Importe os pacotes necessários para solicitações HTTP e leitura de respostas:
+
+```
+import(
+"io"
+"net/http"
+)
+```
+
+2. Implemente o método `Export` para a estrutura `myIP`:
+
+```go
+func (p *myIP) Export(
+key string, params []string, context plugin.ContextProvider,
+) (any, error) {
+// O plugin pode usar diferentes lógicas de coleta de dados com base no parâmetro `key`.
+// Esta implementação apenas verifica se a `chave` fornecida é suportada.
+if key != "myip" {
+return nil, errs.Errorf("chave de item desconhecida %q", key)
+}
+
+// O log será encaminhado para o log do agente 2.
+p.Infof(
+"solicitação recebida para manipular a chave %q com %d parâmetros",
+key,
+len(params),
+)
+
+// Coleta os dados e os retorna.
+
+resp, err := http.Get("https://api.ipify.org")
+if err != nil {
+return nil, errs.Wrap(err, "falha ao obter o endereço IP")
+}
+
+defer resp.Body.Close()
+
+body, err := io.ReadAll(resp.Body)
+if err != nil {
+return nil, errs.Wrap(err, "falha ao ler o corpo da resposta")
+}
+
+return string(body), nil
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="f9325698" xml:space="preserve">
+        <source>### Step 6: Build and configure the plugin
+
+1. To build the plugin, run:
+
+```bash
+go mod tidy
+go build
+```
+
+This should create an executable `myip` in the current directory.
+
+2. Configure Zabbix agent 2 to use the plugin:
+
+```sh
+echo "Plugins.MyIP.System.Path=$PATH_TO_THE_MYIP_PLUGIN_EXECUTABLE" &gt; /etc/zabbix_agent2.d/plugins.d/myip.conf
+```
+
+Replace `$PATH_TO_THE_MYIP_PLUGIN_EXECUTABLE` with the path to the `myip` created in step 5.
+
+The plugin name in the configuration parameter name (_MyIP_ in this tutorial) must match the plugin name defined in the _plugin.RegisterMetrics()_ function.
+
+3. To test the plugin and its `myip` item, run:
+
+```sh
+zabbix_agent2 -c /etc/zabbix_agent2.conf -t myip
+```
+
+The output should contain an external IP address of your host and look similar to this:
+
+```
+myip                                          [s|192.0.2.0]
+```
+
+With that, you have created a simple loadable plugin for Zabbix agent 2.
+Congrats!</source>
+        <target>### Etapa 6: Compilar e configurar o plugin
+
+1. Para compilar o plugin, execute:
+
+```bash
+go mod tidy
+go build
+```
+
+Isso deve criar um executável `myip` no diretório atual.
+
+2. Configure o agente Zabbix 2 para usar o plugin:
+
+```sh
+echo "Plugins.MyIP.System.Path=$PATH_TO_THE_MYIP_PLUGIN_EXECUTABLE" &gt; /etc/zabbix_agent2.d/plugins.d/myip.conf
+```
+
+Substitua `$PATH_TO_THE_MYIP_PLUGIN_EXECUTABLE` pelo caminho para o `myip` criado na etapa 5.
+
+O nome do plugin no parâmetro de configuração name (_MyIP_ neste tutorial) deve corresponder ao nome do plugin definido na função _plugin.RegisterMetrics()_.
+
+3. Para testar o plugin e seu item `myip`, execute:
+
+```sh
+zabbix_agent2 -c /etc/zabbix_agent2.conf -t myip
+```
+
+A saída deve conter um endereço IP externo do seu host e ser semelhante a este:
+
+```
+myip [s|192.0.2.0]
+```
+
+Com isso, você criou um plugin carregável simples para o agente Zabbix 2.
+Parabéns!</target>
+      </trans-unit>
+      <trans-unit id="38f17bf9" xml:space="preserve">
+        <source>### Complete source code
+
+```go
+package main
+
+import (
+	"io"
+	"net/http"
+
+	"golang.zabbix.com/sdk/errs"
+	"golang.zabbix.com/sdk/plugin"
+	"golang.zabbix.com/sdk/plugin/container"
+)
+
+var _ plugin.Exporter = (*myIP)(nil)
+
+type myIP struct {
+	plugin.Base
+}
+
+func main() {
+	err := run()
+	if err != nil {
+		panic(err)
+	}
+}
+
+func run() error {
+	p := &amp;myIP{}
+
+	// Register the `myip` item key.
+	err := plugin.RegisterMetrics(
+		p,
+		"MyIP",                           // Plugin name
+		"myip",                           // Item key name
+		"Returns the host's IP address.", // Item key description
+	)
+	if err != nil {
+		return errs.Wrap(err, "failed to register metrics")
+	}
+
+	// Create a new handler.
+	h, err := container.NewHandler("MyIP") // Plugin name
+	if err != nil {
+		return errs.Wrap(err, "failed to create new handler")
+	}
+
+	// Setup logging to forward logs from the plugin to the agent.
+	// Available via p.Logger.Infof, p.Logger.Debugf, etc.
+	p.Logger = h
+
+	// Start plugin execution.
+	// Blocks until a termination request from the agent is received.
+	err = h.Execute()
+	if err != nil {
+		return errs.Wrap(err, "failed to execute plugin handler")
+	}
+
+	return nil
+}
+
+func (p *myIP) Export(
+	key string, params []string, context plugin.ContextProvider,
+) (any, error) {
+	// The plugin can use different data collection logic based on the `key` parameter.  
+    // This implementation only verifies that the provided `key` is supported. 
+	if key != "myip" {
+		return nil, errs.Errorf("unknown item key %q", key)
+	}
+
+	// The log will get forwarded to the agent 2 log.
+	p.Infof(
+		"received request to handle %q key with %d parameters",
+		key,
+		len(params),
+	)
+
+	// Collect the data and return it.
+
+	resp, err := http.Get("https://api.ipify.org")
+	if err != nil {
+		return nil, errs.Wrap(err, "failed to get IP address")
+	}
+
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, errs.Wrap(err, "failed to read response body")
+	}
+
+	return string(body), nil
+}
+```</source>
+        <target>### Código-fonte completo
+
+```go
+package main 
+
+import (
+    "io"
+    "net/http"
+    "golang.zabbix.com/sdk/errs"
+    "golang.zabbix.com/sdk/plugin"
+    "golang.zabbix.com/sdk/plugin/container"
+)
+var _ plugin.Exporter = (*myIP)(nil)
+type myIP struct {
+    plugin.Base
+}
+
+func main() {
+    err := run()
+    if err != nil {
+        panic(err)
+    }
+}
+func run() error {
+    p := &amp;myIP{}
+
+    // Registra a chave do item `myip`.
+    err := plugin.RegisterMetrics(
+        p,
+        "MyIP",   // Nome do plugin
+        "myip",   // Nome da chave do item
+        "Retorna o endereço IP do host.", // Descrição da chave do item
+    )
+    if err != nil {
+        return errs.Wrap(err, "falha ao registrar métricas")
+    }
+    // Cria um novo manipulador.
+    h, err := container.NewHandler("MyIP") // Nome do plugin
+    if err != nil {
+        return errs.Wrap(err, "falha ao criar novo manipulador")
+    }
+
+    // Configura o registro para encaminhar logs do plugin para o agente.
+    // Disponível via p.Logger.Infof, p.Logger.Debugf, etc.
+    p.Logger = h
+
+    // Inicia a execução do plugin.
+    // Bloqueia até que uma solicitação de encerramento do agente seja recebida.
+    err = h.Execute()
+    if err != nil {
+        return errs.Wrap(err, "falha ao executar o manipulador do plugin")
+    }
+    return nil
+}
+
+func (p *myIP) Export(
+    key string, params []string, context plugin.ContextProvider,
+) (any, error) {
+    // O plugin pode usar uma lógica de coleta de dados diferente com base no parâmetro `key`.  
+    // Esta implementação verifica apenas se a`key` fornecida é suportada. 
+    if key != "myip" {
+        return nil, errs.Errorf("unknown item key %q", key)
+    }
+
+    // O log será encaminhado para o log do agente 2.
+    p.Infof(
+        "received request to handle %q key with %d parameters",
+        key,
+        len(params),
+    )
+
+    // Coleta os dados e os retorna.
+    resp, err := http.Get("https://api.ipify.org")
+    if err != nil {
+        return nil, errs.Wrap(err, "falha ao obter o endereço IP")
+    }
+
+    defer resp.Body.Close()
+
+    body, err := io.ReadAll(resp.Body)
+    if err != nil {
+        return nil, errs.Wrap(err, "falha ao ler o corpo da resposta")
+    }
+
+    return string(body), nil
+}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

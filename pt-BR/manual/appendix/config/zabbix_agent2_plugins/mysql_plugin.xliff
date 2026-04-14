@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/mysql_plugin.md">
+    <body>
+      <trans-unit id="f957ad95" xml:space="preserve">
+        <source># 9 MySQL plugin</source>
+        <target># 9 Plugin MySQL</target>
+      </trans-unit>
+      <trans-unit id="7e8aa5c3" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the MySQL Zabbix agent 2
+plugin configuration file (mysql.conf). 
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração
+do MySQL para o Zabbix Agent 2 (mysql.conf). Note que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores
+    nos arquivos de configuração transportados;
+-   O Zabbix suporta apenas arquivos de configuração codificados em UTF-8
+    sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários começando com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="b9c98913" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.Mysql.CallTimeout|no|1-30|global timeout|The maximum amount of time in seconds to wait for a request to be done.|
+|Plugins.Mysql.CustomQueriesPath|no| |empty|Full path to the directory used for storing custom queries.|
+|Plugins.Mysql.Default.Password|no| | |Default password for connecting to MySQL; used if no value is specified in an item key or named session.|
+|Plugins.Mysql.Default.TLSCAFile|no&lt;br&gt;(yes, if Plugins.Mysql.Default.TLSConnect is set to *verify_ca* or *verify_full*)| | |Full pathname of a file containing the top-level CA(s) certificates for peer certificate verification for encrypted communications between Zabbix agent 2 and monitored databases; used if no value is specified in a named session.|
+|Plugins.Mysql.Default.TLSCertFile|no&lt;br&gt;(yes, if Plugins.Mysql.Default.TLSConnect is set to *verify_ca* or *verify_full*)| | |Full pathname of a file containing the agent certificate or certificate chain for encrypted communications between Zabbix agent 2 and monitored databases; used if no value is specified in a named session.|
+|Plugins.Mysql.Default.TLSConnect|no| | |Encryption type for communications between Zabbix agent 2 and monitored databases; used if no value is specified in a named session.&lt;br&gt;&lt;br&gt;Supported values:&lt;br&gt;*required* - require TLS connection;&lt;br&gt;*verify\_ca* - verify certificates;&lt;br&gt;*verify\_full* - verify certificates and IP address.|
+|Plugins.Mysql.Default.TLSKeyFile|no&lt;br&gt;(yes, if Plugins.Mysql.Default.TLSConnect is set to *verify_ca* or *verify_full*)| | |Full pathname of a file containing the database private key for encrypted communications between Zabbix agent 2 and monitored databases; used if no value is specified in a named session.|
+|Plugins.Mysql.Default.Uri|no| |tcp://localhost:3306|Default URI for connecting to MySQL; used if no value is specified in an item key or named session. &lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Supported schemes: `tcp`, `unix`; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=3306).&lt;br&gt;Examples: `tcp://localhost:3306`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/mysql.sock`|
+|Plugins.Mysql.Default.User|no| | |Default username for connecting to MySQL; used if no value is specified in an item key or named session.|
+|Plugins.Mysql.KeepAlive|no|60-900|300|The maximum time of waiting (in seconds) before unused plugin connections are closed.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.Password|no| | |Named session password.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCAFile|no&lt;br&gt;(yes, if Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSConnect is set to *verify_ca* or *verify_full*)| | |Full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCertFile|yes, if Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSKeyFile is specified| | |Full pathname of a file containing the agent certificate or certificate chain, used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSConnect|no| | |Encryption type for communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;&lt;br&gt;Supported values:&lt;br&gt;*required* - require TLS connection;&lt;br&gt;*verify\_ca* - verify certificates;&lt;br&gt;*verify\_full* - verify certificates and IP address.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSKeyFile|yes, if Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCertFile is specified| | |Full pathname of a file containing the database private key used for encrypted communications between Zabbix agent 2 and monitored databases.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.Uri|no| | |Connection string of a named session.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.&lt;br&gt;&lt;br&gt;Should not include embedded credentials (they will be ignored).&lt;br&gt;Must match the URI format.&lt;br&gt;Supported schemes: `tcp`, `unix`; a scheme can be omitted.&lt;br&gt;A port can be omitted (default=3306).&lt;br&gt;Examples: `tcp://localhost:3306`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/mysql.sock`|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.User|no| | |Named session username.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.Mysql.Timeout|no|1-30|global timeout|The maximum time in seconds for waiting when a connection has to be established.|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.Mysql.CallTimeout|não|1-30|timeout global|Tempo máximo em segundos para aguardar a conclusão de uma solicitação.|
+|Plugins.Mysql.CustomQueriesPath|não| |vazio|Caminho completo para o diretório usado para armazenar consultas personalizadas.|
+|Plugins.Mysql.Default.Password|não| | |Senha padrão para conectar ao MySQL; usada se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.Mysql.Default.TLSCAFile|não&lt;br&gt;(sim, se Plugins.Mysql.Default.TLSConnect estiver definido como *verify_ca* ou *verify_full*)| | |Caminho completo para um arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do par para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados; usado se nenhum valor for especificado em uma sessão nomeada.|
+|Plugins.Mysql.Default.TLSCertFile|não&lt;br&gt;(sim, se Plugins.Mysql.Default.TLSConnect estiver definido como *verify_ca* ou *verify_full*)| | |Caminho completo para um arquivo contendo o certificado do agent ou cadeia de certificados para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados; usado se nenhum valor for especificado em uma sessão nomeada.|
+|Plugins.Mysql.Default.TLSConnect|não| | |Tipo de criptografia para comunicações entre o Zabbix agent 2 e os bancos de dados monitorados; usado se nenhum valor for especificado em uma sessão nomeada.&lt;br&gt;&lt;br&gt;Valores suportados:&lt;br&gt;*required* - requer conexão TLS;&lt;br&gt;*verify\_ca* - verifica certificados;&lt;br&gt;*verify\_full* - verifica certificados e endereço IP.|
+|Plugins.Mysql.Default.TLSKeyFile|não&lt;br&gt;(sim, se Plugins.Mysql.Default.TLSConnect estiver definido como *verify_ca* ou *verify_full*)| | |Caminho completo para um arquivo contendo a chave privada do banco de dados para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados; usado se nenhum valor for especificado em uma sessão nomeada.|
+|Plugins.Mysql.Default.Uri|não| |tcp://localhost:3306|URI padrão para conectar ao MySQL; usado se nenhum valor for especificado na chave do item ou na sessão nomeada.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais incorporadas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Esquemas suportados: `tcp`, `unix`; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=3306).&lt;br&gt;Exemplos: `tcp://localhost:3306`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/mysql.sock`|
+|Plugins.Mysql.Default.User|não| | |Nome de usuário padrão para conectar ao MySQL; usado se nenhum valor for especificado na chave do item ou na sessão nomeada.|
+|Plugins.Mysql.KeepAlive|não|60-900|300|Tempo máximo de espera (em segundos) antes que conexões de plugin não utilizadas sejam fechadas.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.Password|não| | |Senha da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCAFile|não&lt;br&gt;(sim, se Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSConnect estiver definido como *verify_ca* ou *verify_full*)| | |Caminho completo para um arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do par, usado para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCertFile|sim, se Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSKeyFile for especificado| | |Caminho completo para um arquivo contendo o certificado do agent ou cadeia de certificados, usado para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSConnect|não| | |Tipo de criptografia para comunicações entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.&lt;br&gt;&lt;br&gt;Valores suportados:&lt;br&gt;*required* - requer conexão TLS;&lt;br&gt;*verify\_ca* - verifica certificados;&lt;br&gt;*verify\_full* - verifica certificados e endereço IP.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSKeyFile|sim, se Plugins.Mysql.Sessions.&lt;SessionName&gt;.TLSCertFile for especificado| | |Caminho completo para um arquivo contendo a chave privada do banco de dados usada para comunicações criptografadas entre o Zabbix agent 2 e os bancos de dados monitorados.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.Uri|não| | |String de conexão de uma sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.&lt;br&gt;&lt;br&gt;Não deve incluir credenciais incorporadas (serão ignoradas).&lt;br&gt;Deve corresponder ao formato URI.&lt;br&gt;Esquemas suportados: `tcp`, `unix`; um esquema pode ser omitido.&lt;br&gt;Uma porta pode ser omitida (padrão=3306).&lt;br&gt;Exemplos: `tcp://localhost:3306`&lt;br&gt;`localhost`&lt;br&gt;`unix:/var/run/mysql.sock`|
+|Plugins.Mysql.Sessions.&lt;SessionName&gt;.User|não| | |Nome de usuário da sessão nomeada.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.Mysql.Timeout|não|1-30|timeout global|Tempo máximo em segundos para aguardar o estabelecimento de uma conexão.|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2:
+    [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) /
+    [Zabbix agent 2
+    (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

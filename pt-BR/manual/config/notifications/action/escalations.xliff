@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/escalations.md">
+    <body>
+      <trans-unit id="bbb0e074" xml:space="preserve">
+        <source># 5 Escalations</source>
+        <target># 5 Escalações</target>
+      </trans-unit>
+      <trans-unit id="3bb564c1" xml:space="preserve">
+        <source>#### Overview
+
+With escalations you can create custom scenarios for sending
+notifications or executing remote commands.
+
+In practical terms it means that:
+
+-   Users can be informed about new problems immediately.
+-   Notifications can be repeated until the problem is resolved.
+-   Sending a notification can be delayed.
+-   Notifications can be escalated to another "higher" user group.
+-   Remote commands can be executed immediately or when a problem is not
+    resolved for a lengthy period.
+
+Actions are escalated based on the **escalation step**. Each step has a
+duration in time.
+
+You can define both the default duration and a custom duration of an
+individual step. The minimum duration of one escalation step is 60
+seconds.
+
+You can start actions, such as sending notifications or executing
+commands, from any step. Step one is for immediate actions. If you want
+to delay an action, you can assign it to a later step. For each step,
+several actions can be defined.
+
+The number of escalation steps is not limited.
+
+Escalations are defined when [configuring an
+operation](operation#configuring_an_operation). Escalations are
+supported for problem operations only, not recovery.</source>
+        <target>#### Visão geral
+
+Com os escalonamentos, você pode criar cenários personalizados para envio
+notificações ou execução de comandos remotos.
+
+Em termos práticos significa que:
+
+- Os usuários podem ser informados sobre novos problemas imediatamente
+- As notificações podem ser repetidas até que o problema seja resolvido
+- O envio de uma notificação pode ser atrasado
+- As notificações podem ser escaladas para outro grupo de usuários "superior"
+- Comandos remotos podem ser executados imediatamente ou quando um problema não é
+    resolvido por um longo período
+
+As ações são escalonadas com base na **etapa de escalonamento**. Cada passo tem um
+duração no tempo.
+
+Você pode definir a duração padrão e uma duração personalizada de um
+passo individual. A duração mínima de uma etapa de escalonamento é de 60
+segundos.
+
+Você pode iniciar ações, como enviar notificações ou executar
+comandos, a partir de qualquer etapa. O primeiro passo é para ações imediatas. Se você quiser
+para atrasar uma ação, você pode atribuí-la a uma etapa posterior. Para cada passo,
+várias ações podem ser definidas.
+
+O número de etapas de escalonamento não é limitado.
+
+Os escalonamentos são definidos ao [configurar um
+operação](operação#configuração_an_operação). As escalações são
+suportado apenas para operações problemáticas, não para recuperação.</target>
+      </trans-unit>
+      <trans-unit id="362c7cc2" xml:space="preserve">
+        <source>##### Miscellaneous aspects of escalation behavior
+
+Let's consider what happens in different circumstances if an action
+contains several escalation steps.
+
+|Situation|Behavior|
+|---------|--------|
+|*The host in question goes into maintenance after the initial problem notification is sent*|Depending on the *Pause operations for suppressed problems* setting in action [configuration](/manual/config/notifications/action/operation#configuring_an_operation), all remaining escalation steps are executed either with a delay caused by the maintenance period or without delay. A maintenance period does not cancel operations.|
+|*The time period defined in the **Time period** action condition ends after the initial notification is sent*|All remaining escalation steps are executed. The *Time period* condition cannot stop operations; it has effect with regard to when actions are started/not started, not operations.|
+|*A problem starts during maintenance and continues (is not resolved) after maintenance ends*|Depending on the *Pause operations for suppressed problems* setting in action [configuration](/manual/config/notifications/action/operation#configuring_an_operation), all escalation steps are executed either from the moment maintenance ends or immediately.|
+|*A problem starts during a no-data maintenance and continues (is not resolved) after maintenance ends*|It must wait for the trigger to fire, before all escalation steps are executed.|
+|*Different escalations follow in close succession and overlap*|The execution of each new escalation supersedes the previous escalation, but for at least one escalation step that is always executed on the previous escalation. This behavior is relevant in actions upon events that are created with EVERY problem evaluation of the trigger.|
+|*During an escalation in progress (like a message being sent), based on any type of event:&lt;br&gt;- the action is disabled&lt;br&gt;Based on trigger event:&lt;br&gt;- the trigger is disabled&lt;br&gt;- the host or item is disabled&lt;br&gt;Based on internal event about triggers:&lt;br&gt;- the trigger is disabled&lt;br&gt;Based on internal event about items/low-level discovery rules:&lt;br&gt;- the item is disabled&lt;br&gt;- the host is disabled*|The message in progress is sent and then one more message on the escalation is sent. The follow-up message will have the cancellation text at the beginning of the message body (*NOTE: Escalation canceled*) naming the reason (for example, *NOTE: Escalation canceled: action '&lt;Action name&gt;' disabled*). This way the recipient is informed that the escalation is canceled and no more steps will be executed. This message is sent to all who received the notifications before. The reason of cancellation is also logged to the server log file (starting from [Debug Level](/manual/appendix/config/zabbix_server) 3=Warning).&lt;br&gt;&lt;br&gt;Note that the *Escalation canceled* message is also sent if operations are finished, but recovery operations are configured and are not executed yet.|
+|*During an escalation in progress (like a message being sent) the action is deleted*|No more messages are sent. The information is logged to the server log file (starting from [Debug Level](/manual/appendix/config/zabbix_server) 3=Warning), for example: `escalation canceled: action id:334 deleted`|</source>
+        <target>##### Aspectos diversos do comportamento de escalação
+
+Vamos considerar o que acontece em diferentes circunstâncias se uma ação
+contém várias etapas de escalonamento.
+
+|Situação|Comportamento|
+|---------|--------|
+|*O host em questão entra em manutenção após o envio da notificação inicial do problema*|Dependendo da configuração *Pausar operações para problemas suprimidos* na ação [configuração](/manual/config/notifications/action/operation#configuring_an_operation), todos as etapas de escalonamento restantes são executadas com um atraso causado pelo período de manutenção ou sem atraso. Um período de manutenção não cancela as operações.|
+|*O período de tempo definido na condição de ação **Período de tempo** termina após o envio da notificação inicial*|Todas as etapas de escalonamento restantes são executadas. A condição *Período de tempo* não pode interromper as operações; tem efeito em relação a quando as ações são iniciadas/não iniciadas, não as operações.|
+|*Um problema começa durante a manutenção e continua (não é resolvido) após o término da manutenção*|Dependendo da configuração *Pausar operações para problemas suprimidos* na ação [configuração](/manual/config/notifications/action/operation#configuring_an_operation), todas as etapas de escalonamento são executadas a partir do momento em que a manutenção termina ou imediatamente.|
+|*Um problema começa durante uma manutenção sem dados e continua (não é resolvido) após o término da manutenção*|Ele deve aguardar o disparo do gatilho, antes que todas as etapas de escalonamento sejam executadas.|
+|*Diferentes escalações seguem em sucessão e sobreposição*|A execução de cada nova escalação substitui a escalação anterior, mas para pelo menos uma etapa de escalação que é sempre executada na escalação anterior. Esse comportamento é relevante em ações em eventos que são criados com TODA avaliação de problema do gatilho.|
+|*Durante um escalonamento em andamento (como uma mensagem sendo enviada), com base em qualquer tipo de evento:&lt;br&gt;- a ação é desativada&lt;br&gt;Com base no evento acionador:&lt;br&gt;- o acionador é desabilitado&lt;br&gt;- o host ou item está desabilitado&lt;br&gt;Com base no evento interno sobre gatilhos:&lt;br&gt;- o gatilho está desabilitado&lt;br&gt;Com base no evento interno sobre itens/regras de descoberta de baixo nível:&lt;br&gt;- o item está desabilitado&lt;br&gt; &gt;- o host está desabilitado*|A mensagem em andamento é enviada e mais uma mensagem no escalonamento é enviada. A mensagem de acompanhamento terá o texto de cancelamento no início do corpo da mensagem (*NOTA: Escalação cancelada*) nomeando o motivo (por exemplo, *NOTA: Escalação cancelada: ação '&lt;Nome da ação&gt;' desabilitada*). Desta forma o destinatário é informado que o escalonamento foi cancelado e não serão executadas mais etapas. Esta mensagem é enviada para todos que receberam as notificações anteriormente. O motivo do cancelamento também é registrado no arquivo de log do servidor (começando em [Debug Level](/manual/appendix/config/zabbix_server) 3=Aviso).&lt;br&gt;&lt;br&gt;Observe que a mensagem *Escalação cancelada* também é enviado se as operações forem concluídas, mas as operações de recuperação estiverem configuradas e ainda não forem executadas.|
+|*Durante uma escalação em andamento (como uma mensagem sendo enviada), a ação é excluída*|Não são enviadas mais mensagens. As informações são registradas no arquivo de log do servidor (começando em [Debug Level](/manual/appendix/config/zabbix_server) 3=Aviso), por exemplo: `escalação cancelada: ação id:334 excluído`|</target>
+      </trans-unit>
+      <trans-unit id="187988b1" xml:space="preserve">
+        <source>#### Escalation examples</source>
+        <target>#### Exemplos de escalonamento</target>
+      </trans-unit>
+      <trans-unit id="0e2a0e62" xml:space="preserve">
+        <source>##### Example 1
+
+Sending a repeated notification once every 30 minutes (5 times in total)
+to a "MySQL Administrators" group. To configure:
+
+-   In *Operations* tab, set the *Default operation step duration* to "30m" (30 minutes).
+-   Set the escalation *Steps* to be from "1" to "5".
+-   Select the "MySQL Administrators" group as the recipients of the message.
+
+![](../../../../../assets/en/manual/config/escalations_a.png){width="600"}
+
+Notifications will be sent at 0:00, 0:30, 1:00, 1:30, 2:00 hours after
+the problem starts (unless, of course, the problem is resolved sooner).
+
+If the problem is resolved and a recovery message is configured, it will
+be sent to those who received at least one problem message within this
+escalation scenario.
+
+::: noteclassic
+If the trigger that generated an active escalation is
+disabled, Zabbix sends an informative message about it to all those that
+have already received notifications.
+:::</source>
+        <target>##### Exemplo 1
+
+Enviando uma notificação repetida a cada 30 minutos (5 vezes no total)
+para um grupo "Administradores MySQL". Para configurar:
+
+-   Na aba *Operações*, defina a *Duração padrão do passo da operação* como "30m" (30 minutos).
+-   Defina os *Passos* da escalonamento de "1" a "5".
+-   Selecione o grupo "Administradores MySQL" como destinatário da mensagem.
+
+![](../../../../../assets/en/manual/config/escalations_a.png){width="600"}
+
+As notificações serão enviadas às 0:00, 0:30, 1:00, 1:30, 2:00 horas após
+o início do problema (a menos, é claro, que o problema seja resolvido antes).
+
+Se o problema for resolvido e uma mensagem de recuperação estiver configurada, ela será
+enviada para aqueles que receberam pelo menos uma mensagem de problema dentro deste
+cenário de escalonamento.
+
+::: noteclassic
+Se o trigger que gerou um escalonamento ativo for
+desabilitado, o Zabbix envia uma mensagem informativa sobre isso para todos que
+já receberam notificações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="9f5d0fb5" xml:space="preserve">
+        <source>##### Example 2
+
+Sending a delayed notification about a long-standing problem. To
+configure:
+
+-   In *Operations* tab, set the *Default operation step duration* to "10h" (10 hours).
+-   Set the escalation *Steps* to be from "2" to "2".
+
+![](../../../../../assets/en/manual/config/escalations_b.png){width="600"}
+
+A notification will only be sent at Step 2 of the escalation scenario,
+or 10 hours after the problem starts.
+
+You can customize the message text to something like "The problem is more than 10 hours old".</source>
+        <target>##### Exemplo 2
+
+Enviando uma notificação atrasada sobre um problema de longa duração. Para configurar:
+
+-   Na guia *Operações*, defina a *Duração padrão da etapa de operação* como "10h" (10 horas).
+-   Defina as *Etapas* da escalonamento de "2" a "2".
+
+![](../../../../../assets/en/manual/config/escalations_b.png){width="600"}
+
+Uma notificação só será enviada na Etapa 2 do cenário de escalonamento, ou 10 horas após o início do problema.
+
+Você pode personalizar o texto da mensagem para algo como "O problema tem mais de 10 horas".</target>
+      </trans-unit>
+      <trans-unit id="2f4800fa" xml:space="preserve">
+        <source>##### Example 3
+
+Escalating the problem to the Boss.
+
+In the first example above we configured periodical sending of messages
+to MySQL administrators. In this case, the administrators will get four
+messages before the problem will be escalated to the Database manager.
+Note that the manager will get a message only in case the problem is not
+acknowledged yet, supposedly no one is working on it.
+
+![](../../../../../assets/en/manual/config/escalations_c.png){width="600"}
+
+Details of Operation 2:
+
+![](../../../../../assets/en/manual/config/escalations_cc.png){width="600"}
+
+Note the use of {ESC.HISTORY} macro in the customized message. The macro
+will contain information about all previously executed steps on this
+escalation, such as notifications sent and commands executed.</source>
+        <target>##### Exemplo 3
+
+Escalando o problema para o Chefe.
+
+No primeiro exemplo acima, configuramos o envio periódico de mensagens
+para os administradores do MySQL. Neste caso, os administradores receberão quatro
+mensagens antes que o problema seja escalado para o Gerente de Banco de Dados.
+Observe que o gerente receberá uma mensagem apenas se o problema ainda não tiver sido
+reconhecido, presumivelmente ninguém está trabalhando nele.
+
+![](../../../../../assets/en/manual/config/escalations_c.png){width="600"}
+
+Detalhes da Operação 2:
+
+![](../../../../../assets/en/manual/config/escalations_cc.png){width="600"}
+
+Observe o uso da macro {ESC.HISTORY} na mensagem personalizada. A macro
+conterá informações sobre todas as etapas executadas anteriormente nesta
+escalação, como notificações enviadas e comandos executados.</target>
+      </trans-unit>
+      <trans-unit id="aba91a40" xml:space="preserve">
+        <source>##### Example 4
+
+A more complex scenario. After multiple messages to MySQL administrators
+and escalation to the manager, Zabbix will try to restart the MySQL
+database. It will happen if the problem exists for 2:30 hours and it
+hasn't been acknowledged.
+
+If the problem still exists, after another 30 minutes Zabbix will send a
+message to all guest users.
+
+If this does not help, after another hour Zabbix will reboot server with
+the MySQL database (second remote command) using IPMI commands.
+
+![](../../../../../assets/en/manual/config/escalations_d.png){width="600"}</source>
+        <target>##### Exemplo 4
+
+Um cenário mais complexo. Após várias mensagens para administradores do MySQL
+e escalação para o gerente, o Zabbix tentará reiniciar o MySQL
+base de dados. Isso acontecerá se o problema persistir por 2:30 horas e
+não foi reconhecido.
+
+Se o problema persistir, após mais 30 minutos o Zabbix enviará um
+mensagem para todos os usuários convidados.
+
+Se isso não ajudar, depois de mais uma hora o Zabbix irá reiniciar o servidor com
+o banco de dados MySQL (segundo comando remoto) usando comandos IPMI.
+
+![](../../../../../assets/en/manual/config/escalations_d.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="919f413f" xml:space="preserve">
+        <source>##### Example 5
+
+An escalation with several operations that have overlapping step ranges and custom intervals. The default operation step duration is 30 minutes.
+
+![](../../../../../assets/en/manual/config/escalations_e.png){width="600"}
+
+Notifications will be sent as follows:
+
+-   To MySQL administrators at 0:00, 0:30, 1:00, and 1:30 after the problem starts.
+-   To Database manager at 2:00 and 2:10 (the shorter custom step duration of 10 minutes defined in the subsequent operation overrides the longer step duration of 1 hour configured here, as outlined in [Operation details](/manual/config/notifications/action/operation#operation-details) for *Step duration* when steps overlap).
+-   To Zabbix administrators at 2:00, 2:10, and 2:20 after the problem starts (the custom step duration of 10 minutes is applied).
+-   To guest users at 4:00 after the problem starts (the default step duration of 30 minutes takes effect between steps 8 and 11).</source>
+        <target>##### Exemplo 5
+
+Uma escalada com várias operações que possuem intervalos de etapas sobrepostos e intervalos personalizados. A duração padrão da etapa da operação é de 30 minutos.
+
+![](../../../../../assets/en/manual/config/escalations_e.png){width="600"}
+
+As notificações serão enviadas da seguinte forma:
+
+-   Para os administradores do MySQL às 0:00, 0:30, 1:00 e 1:30 após o início do problema.
+-   Para o gerente do banco de dados às 2:00 e 2:10 (a duração da etapa personalizada mais curta de 10 minutos definida na operação subsequente substitui a duração da etapa mais longa de 1 hora configurada aqui, conforme descrito em [Detalhes da operação](/manual/config/notifications/action/operation#operation-details) para *Duração da etapa* quando as etapas se sobrepõem).
+-   Para os administradores do Zabbix às 2:00, 2:10 e 2:20 após o início do problema (a duração da etapa personalizada de 10 minutos é aplicada).
+-   Para usuários convidados às 4:00 após o início do problema (a duração padrão da etapa de 30 minutos entra em vigor entre as etapas 8 e 11).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

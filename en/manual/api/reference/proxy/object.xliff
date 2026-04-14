@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/proxy/object.md">
+    <body>
+      <trans-unit id="7b0425dd" xml:space="preserve">
+        <source># Proxy object
+
+The following objects are directly related to the `proxy` API.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/proxy/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="52ccb0be" xml:space="preserve">
+        <source>### Proxy
+
+The proxy object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|proxyid|ID|ID of the proxy.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the proxy.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|proxy_groupid|ID|ID of the proxy group.&lt;br&gt;&lt;br&gt;0 - proxy is not assigned to any proxy group.|
+|local_address|string|Address for active agents. IP address or DNS name to connect to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `proxy_groupid` is not `0`|
+|local_port|string|Local proxy port number to connect to.&lt;br&gt;&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Default: 10051.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `proxy_groupid` is not `0`|
+|operating_mode|integer|Type of proxy.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - active proxy;&lt;br&gt;1 - passive proxy.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|description|text|Description of the proxy.|
+|lastaccess|timestamp|Time when the proxy last connected to the server.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|address|string|IP address or DNS name to connect to.&lt;br&gt;&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if the Zabbix proxy operating mode is passive|
+|port|string|Port number to connect to.&lt;br&gt;&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;Default: 10051.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the Zabbix proxy operating mode is passive|
+|allowed_addresses|string|Comma-delimited IP addresses or DNS names of active Zabbix proxy.|
+|tls\_connect|integer|Connections to host.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - *(default)* No encryption;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificate.|
+|tls\_accept|integer|Connections from host.&lt;br&gt;&lt;br&gt;Possible bitmap values:&lt;br&gt;1 - *(default)* No encryption;&lt;br&gt;2 - PSK;&lt;br&gt;4 - certificate.&lt;br&gt;&lt;br&gt;This is a bitmask field; any sum of possible bitmap values is acceptable (for example, 6 for PSK and certificate).|
+|tls\_issuer|string|Certificate issuer.|
+|tls\_subject|string|Certificate subject.|
+|tls\_psk\_identity|string|PSK identity; must be paired with only one PSK (across [autoregistration](/manual/api/reference/autoregistration/object), [hosts](/manual/api/reference/host/object), and [proxies](/manual/api/reference/proxy/object)).&lt;br&gt;&lt;br&gt;Do not include sensitive information in the PSK identity, as it is sent unencrypted over the network to inform the receiver which PSK to use.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*&lt;br&gt;- *required* if `tls_connect` is set to "PSK", or `tls_accept` contains the "PSK" bit|
+|tls\_psk|string|Pre-shared key (PSK); must be at least 32 hex digits.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *write-only*&lt;br&gt;- *required* if `tls_connect` is set to "PSK", or `tls_accept` contains the "PSK" bit|
+|custom\_timeouts|integer|Whether to override global item timeouts on the proxy level.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* use global settings;&lt;br&gt;1 - override timeouts.|
+|timeout\_zabbix\_agent|string|Spend no more than `timeout_*` seconds on processing.&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m). Also accepts user macros.&lt;br&gt;&lt;br&gt;Possible values range: 1-600s.&lt;br&gt;&lt;br&gt;Default: "".&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `custom_timeouts` is set to `1`.|
+|timeout\_simple\_check|^|^|
+|timeout\_snmp\_agent|^|^|
+|timeout\_external\_check|^|^|
+|timeout\_db\_monitor|^|^|
+|timeout\_http\_agent|^|^|
+|timeout\_ssh\_agent|^|^|
+|timeout\_telnet\_agent|^|^|
+|timeout\_script|^|^|
+|timeout\_browser|^|^|
+|version|integer|Version of proxy.&lt;br&gt;&lt;br&gt;Three-part Zabbix version number, where two decimal digits are used for each part, e.g., 60401 for version 6.4.1, 70002 for version 7.0.2, etc.&lt;br&gt;0 - Unknown proxy version.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|compatibility|integer|Version of proxy compared to Zabbix server version.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Undefined;&lt;br&gt;1 - Current version (proxy and server have the same major version);&lt;br&gt;2 - Outdated version (proxy version is older than server version, but is partially supported);&lt;br&gt;3 - Unsupported version (proxy version is older than server previous LTS release version or server major version is older than proxy major version).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|state|integer|State of the proxy.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Unknown;&lt;br&gt;1 - Offline;&lt;br&gt;2 - Online.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/proxy/object.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

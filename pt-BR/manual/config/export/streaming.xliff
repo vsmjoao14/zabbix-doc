@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/export/streaming.md">
+    <body>
+      <trans-unit id="b45624e8" xml:space="preserve">
+        <source># 2 Streaming to external systems</source>
+        <target># 2 Transmitindo para sistemas externos</target>
+      </trans-unit>
+      <trans-unit id="c479d2fd" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to stream item values and events from Zabbix to external systems over HTTP (see [protocol details](#protocol)).
+
+The tag filter can be used to stream subsets of item values or events.
+
+Two Zabbix server processes are responsible for data streaming: `connector manager` and `connector worker`.
+A Zabbix internal item `zabbix[connector_queue]` allows to monitor the count of values enqueued in the connector queue.</source>
+        <target>#### Visão geral
+
+É possível transmitir valores de item e eventos do Zabbix para sistemas externos via HTTP (veja [detalhes do protocolo](#protocol)).
+
+O filtro de tags pode ser usado para transmitir subconjuntos de valores de item ou eventos.
+
+Dois processos do Zabbix server são responsáveis pelo streaming de dados: `connector manager` e `connector worker`.
+Um item interno do Zabbix `zabbix[connector_queue]` permite monitorar a contagem de valores enfileirados na fila do conector.</target>
+      </trans-unit>
+      <trans-unit id="cfad3c2f" xml:space="preserve">
+        <source>#### Configuration
+
+The following steps are required to configure data streaming to an external system:
+
+1\. Have a remote system set up for receiving data from Zabbix.
+For this purpose, the following tools are available:
+
+-   An example of a simple [receiver](https://git.zabbix.com/projects/ZT/repos/receiver/browse) that logs the received information in `events.ndjson` and `history.ndjson` files.
+-   [Kafka connector for Zabbix server](https://git.zabbix.com/projects/ZT/repos/kafka-connector/browse) - a lightweight server written in Go, designed to forward item values and events from a Zabbix server to a Kafka broker.
+
+2\. Set the required number of connector workers in Zabbix by adjusting the [`StartConnectors`](/manual/appendix/config/zabbix_server#startconnectors) parameter in `zabbix_server.conf`.
+The number of connector workers should match (or exceed if concurrent sessions are more than 1) the configured connector count in Zabbix frontend.
+Then, restart Zabbix server.
+
+3\. Configure a new connector in Zabbix frontend (*Administration* &gt; *General* &gt; *Connectors*) and reload the server cache with the `zabbix_server -R config_cache_reload` command.
+
+![](../../../../assets/en/manual/config/connector.png){width="600"}
+
+Mandatory fields are marked by an asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Enter the connector name.|
+|*Data type*|Select the data type to stream:&lt;br&gt;**Item values** - stream item values from Zabbix to external systems;&lt;br&gt;**Events** - stream events from Zabbix to external systems.|
+|*URL*|Enter the receiver URL. User macros are supported.|
+|*Tag filter*|Export only item values or events matching the tag filter. If not set, then export everything.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.|
+|*Type of information*|Select the type of information (numeric (unsigned), numeric (float), character, etc.), by which to filter the item values that the connector should stream.&lt;br&gt;This field is available if *Data type* is set to "Item values".|
+|*HTTP authentication*|Select the authentication option:&lt;br&gt;**None** - no authentication used;&lt;br&gt;**Basic** - basic authentication is used;&lt;br&gt;**NTLM** - NTLM ([Windows NT LAN Manager](http://en.wikipedia.org/wiki/NTLM)) authentication is used;&lt;br&gt;**Kerberos** - Kerberos authentication is used (see also: [Configuring Kerberos with Zabbix](/manual/appendix/items/kerberos));&lt;br&gt;**Digest** - Digest authentication is used;&lt;br&gt;**Bearer** - Bearer authentication is used.|
+|*Username*|Enter the user name (up to 255 characters). User macros are supported.&lt;br&gt;This field is available if *HTTP authentication* is set to "Basic", "NTLM", "Kerberos", or "Digest".|
+|*Password*|Enter the user password (up to 255 characters). User macros are supported.&lt;br&gt;This field is available if *HTTP authentication* is set to "Basic", "NTLM", "Kerberos", or "Digest".|
+|*Bearer token*|Enter the Bearer token. User macros are supported.&lt;br&gt;This field is available and required if *HTTP authentication* is set to "Bearer".|
+|*Advanced configuration*|Click the *Advanced configuration* label to display advanced configuration options (see below).|
+|*Max records per message*|Specify the maximum number of values or events that can be streamed within one message.|
+|*Concurrent sessions*|Select the number of sender processes to run for this connector. Up to 100 sessions can be specified; the default value is "1".|
+|*Attempts*|Number of attempts for streaming data. Up to 5 attempts can be specified; the default value is "1".|
+|*Attempt interval*|Specify how long the connector should wait after an unsuccessful attempt to stream data. Up to 10s can be specified; the default value is "5s".&lt;br&gt;This field is available if *Attempts* is set to "2" or more.&lt;br&gt;Unsuccessful attempts are those where establishing a connection has failed, or where the HTTP response code is not 200, 201, 202, 203, 204. Retries are **triggered** in case of communication errors or when the HTTP response code is not 200, 201, 202, 203, 204, 400, 401, 403, 404, 405, 415, 422. Redirects are followed, so 302 -&gt; 200 is a positive response; whereas 302 -&gt; 503 will trigger a retry.|
+|*Timeout*|Specify the message timeout (1-60 seconds, default - 5 seconds).&lt;br&gt;Time suffixes are supported, e.g., 30s, 1m. User macros are supported.|
+|*HTTP proxy*|You can specify an HTTP proxy to use in the following format:&lt;br&gt;`[protocol://][username[:password]@]proxy.example.com[:port]`&lt;br&gt;User macros are supported.&lt;br&gt;&lt;br&gt;The optional `protocol://` prefix may be used to specify alternative proxy protocols (the protocol prefix support was added in cURL 7.21.7). With no protocol specified, the proxy will be treated as an HTTP proxy. By default, 1080 port will be used.&lt;br&gt;&lt;br&gt;If *HTTP proxy* is specified, the proxy will overwrite proxy related environment variables like `http_proxy`, `HTTPS_PROXY`. If not specified, the proxy will not overwrite proxy-related environment variables. The entered value is passed on as is, no sanity checking takes place.&lt;br&gt;You may also enter a SOCKS proxy address. If you specify the wrong protocol, the connection will fail and the item will become unsupported.&lt;br&gt;&lt;br&gt;Note that only simple authentication is supported with HTTP proxy.|
+|*SSL verify peer*|Mark the checkbox to verify the SSL certificate of the web server.&lt;br&gt;The server certificate will be automatically taken from system-wide certificate authority (CA) location. You can override the location of CA files using Zabbix server or proxy configuration parameter [`SSLCALocation`](/manual/appendix/config/zabbix_server#sslcalocation).|
+|*SSL verify host*|Mark the checkbox to verify that the *Common Name* field or the *Subject Alternate Name* field of the web server certificate matches.&lt;br&gt;This sets the [`CURLOPT_SSL_VERIFYHOST`](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html) cURL option.|
+|*SSL certificate file*|Name of the SSL certificate file used for client authentication. The certificate file must be in PEM^1^ format. User macros are supported.&lt;br&gt;If the certificate file also contains the private key, leave the *SSL key file* field empty. If the key is encrypted, specify the password in the *SSL key password* field. The directory containing this file is specified by Zabbix server or proxy configuration parameter [`SSLCertLocation`](/manual/appendix/config/zabbix_server#sslcertlocation).|
+|*SSL key file*|Name of the SSL private key file used for client authentication. The private key file must be in PEM^1^ format. User macros are supported.&lt;br&gt;The directory containing this file is specified by Zabbix server or proxy configuration parameter [`SSLKeyLocation`](/manual/appendix/config/zabbix_server#sslkeylocation).|
+|*SSL key password*|SSL private key file password. User macros are supported.|
+|*Description*|Enter the connector description.|
+|*Enabled*|Mark the checkbox to enable the connector.|
+
+When the Kafka connector is configured with a comma-separated list of bootstrap broker addresses (for example `Kafka.URL=kafka1.example.com:9093,kafka2.example.com:9093`), the Kafka client connects to the broker(s) that respond first and uses their cluster metadata.
+If the list contains addresses from different Kafka clusters, only the fastest-responding cluster will be used and other addresses will be logged as unavailable; as a result, startup warnings such as the following may appear even though the connector is connected:
+
+```default
+kafka cluster connected, but broker(s) "kafka1.example.com:9093, kafka2.example.com:9093" unavailable; will retry on message send if active brokers fail 
+```
+
+In some environments (private networks, container networks or non-standard DNS/hosts setups) hostnames or IPs may resolve to loopback addresses (for example `127.0.0.1`/`localhost`) or be normalized by the client, which can make such warnings misleading.
+To reduce confusion, ensure all `Kafka.URL` addresses belong to the same Kafka cluster, verify DNS resolution from the connector host and the brokers' `advertised.listeners`, and prefer addresses that resolve to the broker's advertised address.</source>
+        <target>#### Configuração
+
+As seguintes etapas são necessárias para configurar o streaming de dados para um sistema externo:
+
+1\. Tenha um sistema remoto configurado para receber dados do Zabbix.
+Para este propósito, as seguintes ferramentas estão disponíveis:
+
+-   Um exemplo de [receiver](https://git.zabbix.com/projects/ZT/repos/receiver/browse) simples que registra as informações recebidas nos arquivos `events.ndjson` e `history.ndjson`.
+-   [Conector Kafka para o Zabbix server](https://git.zabbix.com/projects/ZT/repos/kafka-connector/browse) - um servidor leve escrito em Go, projetado para encaminhar valores de item e eventos de um Zabbix server para um broker Kafka.
+
+2\. Defina o número necessário de workers de conector no Zabbix ajustando o parâmetro [`StartConnectors`](/manual/appendix/config/zabbix_server#startconnectors) em `zabbix_server.conf`.
+O número de workers de conector deve corresponder (ou exceder, se sessões concorrentes forem mais de 1) à contagem de conectores configurada no frontend do Zabbix.
+Em seguida, reinicie o Zabbix server.
+
+3\. Configure um novo conector no frontend do Zabbix (*Administração* &gt; *Geral* &gt; *Conectores*) e recarregue o cache do server com o comando `zabbix_server -R config_cache_reload`.
+
+![](../../../../assets/en/manual/config/connector.png){width="600"}
+
+Os campos obrigatórios são marcados com um asterisco.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Insira o nome do conector.|
+|*Tipo de dado*|Selecione o tipo de dado para streaming:&lt;br&gt;**Valores de item** - faz streaming dos valores de item do Zabbix para sistemas externos;&lt;br&gt;**Eventos** - faz streaming de eventos do Zabbix para sistemas externos.|
+|*URL*|Insira a URL do receiver. Macros de usuário são suportadas.|
+|*Filtro de tag*|Exporte apenas valores de item ou eventos que correspondam ao filtro de tag. Se não definido, exporta tudo.&lt;br&gt;É possível incluir e também excluir tags e valores de tag específicos. Várias condições podem ser definidas. A correspondência do nome da tag é sempre sensível a maiúsculas e minúsculas.&lt;br&gt;&lt;br&gt;Há vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tag especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tag especificados (sensível a maiúsculas e minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tag especificados onde os valores de tag contêm a string inserida (correspondência de substring, insensível a maiúsculas e minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tag especificados;&lt;br&gt;**Não é igual** - exclui os nomes e valores de tag especificados (sensível a maiúsculas e minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tag especificados onde os valores de tag contêm a string inserida (correspondência de substring, insensível a maiúsculas e minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou;&lt;br&gt;**Ou** - basta que uma condição seja atendida.|
+|*Tipo de informação*|Selecione o tipo de informação (numérico (sem sinal), numérico (float), caractere, etc.), pelo qual filtrar os valores de item que o conector deve transmitir.&lt;br&gt;Este campo está disponível se o *Tipo de dado* estiver definido como "Valores de item".|
+|*Autenticação HTTP*|Selecione a opção de autenticação:&lt;br&gt;**Nenhuma** - nenhuma autenticação usada;&lt;br&gt;**Básica** - autenticação básica é usada;&lt;br&gt;**NTLM** - autenticação NTLM ([Windows NT LAN Manager](http://en.wikipedia.org/wiki/NTLM)) é usada;&lt;br&gt;**Kerberos** - autenticação Kerberos é usada (veja também: [Configurando Kerberos com Zabbix](/manual/appendix/items/kerberos));&lt;br&gt;**Digest** - autenticação Digest é usada;&lt;br&gt;**Bearer** - autenticação Bearer é usada.|
+|*Nome de usuário*|Insira o nome do usuário (até 255 caracteres). Macros de usuário são suportadas.&lt;br&gt;Este campo está disponível se *Autenticação HTTP* estiver definido como "Básica", "NTLM", "Kerberos" ou "Digest".|
+|*Senha*|Insira a senha do usuário (até 255 caracteres). Macros de usuário são suportadas.&lt;br&gt;Este campo está disponível se *Autenticação HTTP* estiver definido como "Básica", "NTLM", "Kerberos" ou "Digest".|
+|*Token Bearer*|Insira o token Bearer. Macros de usuário são suportadas.&lt;br&gt;Este campo está disponível e é obrigatório se *Autenticação HTTP* estiver definido como "Bearer".|
+|*Configuração avançada*|Clique no rótulo *Configuração avançada* para exibir as opções de configuração avançada (veja abaixo).|
+|*Máx. registros por mensagem*|Especifique o número máximo de valores ou eventos que podem ser transmitidos em uma mensagem.|
+|*Sessões concorrentes*|Selecione o número de processos de envio a serem executados para este conector. Até 100 sessões podem ser especificadas; o valor padrão é "1".|
+|*Tentativas*|Número de tentativas para transmitir dados. Até 5 tentativas podem ser especificadas; o valor padrão é "1".|
+|*Intervalo de tentativas*|Especifique quanto tempo o conector deve aguardar após uma tentativa malsucedida de transmitir dados. Até 10s podem ser especificados; o valor padrão é "5s".&lt;br&gt;Este campo está disponível se *Tentativas* estiver definido como "2" ou mais.&lt;br&gt;Tentativas malsucedidas são aquelas em que o estabelecimento de uma conexão falhou ou em que o código de resposta HTTP não é 200, 201, 202, 203, 204. As novas tentativas são **acionadas** em caso de erros de comunicação ou quando o código de resposta HTTP não é 200, 201, 202, 203, 204, 400, 401, 403, 404, 405, 415, 422. Redirecionamentos são seguidos, então 302 -&gt; 200 é uma resposta positiva; enquanto 302 -&gt; 503 acionará uma nova tentativa.|
+|*Timeout*|Especifique o timeout da mensagem (1-60 segundos, padrão - 5 segundos).&lt;br&gt;Sufixos de tempo são suportados, por exemplo, 30s, 1m. Macros de usuário são suportadas.|
+|*Proxy HTTP*|Você pode especificar um proxy HTTP para usar no seguinte formato:&lt;br&gt;`[protocol://][username[:password]@]proxy.example.com[:port]`&lt;br&gt;Macros de usuário são suportadas.&lt;br&gt;&lt;br&gt;O prefixo opcional `protocol://` pode ser usado para especificar protocolos de proxy alternativos (o suporte ao prefixo de protocolo foi adicionado no cURL 7.21.7). Sem protocolo especificado, o proxy será tratado como um proxy HTTP. Por padrão, a porta 1080 será usada.&lt;br&gt;&lt;br&gt;Se *Proxy HTTP* for especificado, o proxy substituirá as variáveis de ambiente relacionadas ao proxy, como `http_proxy`, `HTTPS_PROXY`. Se não for especificado, o proxy não substituirá as variáveis de ambiente relacionadas ao proxy. O valor inserido é passado como está, sem verificação de sanidade.&lt;br&gt;Você também pode inserir um endereço de proxy SOCKS. Se você especificar o protocolo errado, a conexão falhará e o item se tornará não suportado.&lt;br&gt;&lt;br&gt;Observe que apenas autenticação simples é suportada com proxy HTTP.|
+|*Verificar SSL peer*|Marque a caixa de seleção para verificar o certificado SSL do servidor web.&lt;br&gt;O certificado do servidor será automaticamente obtido do local da autoridade certificadora (CA) do sistema. Você pode substituir o local dos arquivos CA usando o parâmetro de configuração do Zabbix server ou proxy [`SSLCALocation`](/manual/appendix/config/zabbix_server#sslcalocation).|
+|*Verificar host SSL*|Marque a caixa de seleção para verificar se o campo *Common Name* ou o campo *Subject Alternate Name* do certificado do servidor web corresponde.&lt;br&gt;Isso define a opção cURL [`CURLOPT_SSL_VERIFYHOST`](http://curl.haxx.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html).|
+|*Arquivo de certificado SSL*|Nome do arquivo de certificado SSL usado para autenticação do cliente. O arquivo de certificado deve estar no formato PEM^1^. Macros de usuário são suportadas.&lt;br&gt;Se o arquivo de certificado também contiver a chave privada, deixe o campo *Arquivo de chave SSL* vazio. Se a chave estiver criptografada, especifique a senha no campo *Senha da chave SSL*. O diretório que contém este arquivo é especificado pelo parâmetro de configuração do Zabbix server ou proxy [`SSLCertLocation`](/manual/appendix/config/zabbix_server#sslcertlocation).|
+|*Arquivo de chave SSL*|Nome do arquivo de chave privada SSL usado para autenticação do cliente. O arquivo de chave privada deve estar no formato PEM^1^. Macros de usuário são suportadas.&lt;br&gt;O diretório que contém este arquivo é especificado pelo parâmetro de configuração do Zabbix server ou proxy [`SSLKeyLocation`](/manual/appendix/config/zabbix_server#sslkeylocation).|
+|*Senha da chave SSL*|Senha do arquivo de chave privada SSL. Macros de usuário são suportadas.|
+|*Descrição*|Insira a descrição do conector.|
+|*Habilitado*|Marque a caixa de seleção para habilitar o conector.|
+
+Quando o conector Kafka é configurado com uma lista separada por vírgulas de endereços de bootstrap broker (por exemplo, `Kafka.URL=kafka1.example.com:9093,kafka2.example.com:9093`), o cliente Kafka se conecta ao(s) broker(s) que respondem primeiro e usa seus metadados de cluster.
+Se a lista contiver endereços de diferentes clusters Kafka, apenas o cluster que responder mais rápido será usado e outros endereços serão registrados como indisponíveis; como resultado, avisos de inicialização como o seguinte podem aparecer mesmo que o conector esteja conectado:
+
+```default
+kafka cluster connected, but broker(s) "kafka1.example.com:9093, kafka2.example.com:9093" unavailable; will retry on message send if active brokers fail 
+```
+
+Em alguns ambientes (redes privadas, redes de contêineres ou configurações DNS/hosts não padrão), nomes de host ou IPs podem ser resolvidos para endereços de loopback (por exemplo, `127.0.0.1`/`localhost`) ou serem normalizados pelo cliente, o que pode tornar esses avisos enganosos.
+Para reduzir a confusão, certifique-se de que todos os endereços `Kafka.URL` pertençam ao mesmo cluster Kafka, verifique a resolução DNS a partir do host do conector e os `advertised.listeners` dos brokers, e prefira endereços que resolvam para o endereço anunciado do broker.</target>
+      </trans-unit>
+      <trans-unit id="b67df609" xml:space="preserve">
+        <source>#### Protocol
+
+Communication between the server and the receiver is done over HTTP using REST API, NDJSON, "Content-Type: application/x-ndjson".
+
+For more details, see [Newline-delimited JSON export protocol](/manual/appendix/protocols/real_time_export).</source>
+        <target>#### Protocolo
+
+A comunicação entre o server e o receptor é feita via HTTP usando REST API, NDJSON, "Content-Type: application/x-ndjson".
+
+Para mais detalhes, consulte [Protocolo de exportação de JSON delimitado por nova linha](/manual/appendix/protocols/real_time_export).</target>
+      </trans-unit>
+      <trans-unit id="ae5d9204" xml:space="preserve">
+        <source>##### Server request
+
+Example of streaming item values:
+
+```json
+POST /v1/history HTTP/1.1
+Host: localhost:8080
+Accept: */*
+Accept-Encoding: deflate, gzip, br, zstd
+Content-Length: 628
+Content-Type: application/x-ndjson
+ 
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"foo","value":"test"}],"itemid":44457,"name":"foo","clock":1673454303,"ns":800155804,"value":0,"type":3}
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"foo","value":"test"}],"itemid":44457,"name":"foo","clock":1673454303,"ns":832290669,"value":1,"type":3}
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"bar","value":"test"}],"itemid":44458,"name":"bar","clock":1673454303,"ns":867770366,"value":123,"type":3}
+```
+
+Example of streaming events:
+
+```json
+POST /v1/events HTTP/1.1
+Host: localhost:8080
+Accept: */*
+Accept-Encoding: deflate, gzip, br, zstd
+Content-Length: 333
+Content-Type: application/x-ndjson
+ 
+{"clock":1673454303,"ns":800155804,"value":1,"eventid":5,"name":"trigger for foo being 0","severity":0,"hosts":[{"host":"Zabbix server","name":"Zabbix server"}],"groups":["Zabbix servers"],"tags":[{"tag":"foo_trig","value":"test"},{"tag":"foo","value":"test"}]}
+{"clock":1673454303,"ns":832290669,"value":0,"eventid":6,"p_eventid":5}
+```</source>
+        <target>##### Solicitação do servidor
+
+Exemplo de valores de item em streaming:
+
+```json
+POST /v1/history HTTP/1.1
+Host: localhost:8080
+Accept: */*
+Accept-Encoding: deflate, gzip, br, zstd
+Content-Length: 628
+Content-Type: application/x-ndjson
+ 
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"foo","value":"test"}],"itemid":44457,"name":"foo","clock":1673454303,"ns":800155804,"value":0,"type":3}
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"foo","value":"test"}],"itemid":44457,"name":"foo","clock":1673454303,"ns":832290669,"value":1,"type":3}
+{"host":{"host":"Zabbix server","name":"Zabbix server"},"groups":["Zabbix servers"],"item_tags":[{"tag":"bar","value":"test"}],"itemid":44458,"name":"bar","clock":1673454303,"ns":867770366,"value":123,"type":3}
+```
+
+Exemplo de eventos em streaming:
+
+```json
+POST /v1/events HTTP/1.1
+Host: localhost:8080
+Accept: */*
+Accept-Encoding: deflate, gzip, br, zstd
+Content-Length: 333
+Content-Type: application/x-ndjson
+ 
+{"clock":1673454303,"ns":800155804,"value":1,"eventid":5,"name":"trigger for foo being 0","severity":0,"hosts":[{"host":"Zabbix server","name":"Zabbix server"}],"groups":["Zabbix servers"],"tags":[{"tag":"foo_trig","value":"test"},{"tag":"foo","value":"test"}]}
+{"clock":1673454303,"ns":832290669,"value":0,"eventid":6,"p_eventid":5}
+```</target>
+      </trans-unit>
+      <trans-unit id="89101d44" xml:space="preserve">
+        <source>##### Receiver response
+
+The response consists of the HTTP response status code and the JSON payload.
+The HTTP response status code must be "200", "201", "202", "203", or "204" for requests that were handled successfully, other for failed requests.
+
+Example of success:
+
+```json
+localhost:8080/v1/history": HTTP/1.1 200 OK
+Date: Wed, 11 Jan 2023 16:40:30 GMT
+Content-Length: 0
+```
+
+Example with errors:
+
+```json
+localhost:8080/v1/history": HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+Date: Wed, 11 Jan 2023 17:07:36 GMT
+Content-Length: 55
+ 
+{"error":"invalid character '{' after top-level value"}
+```</source>
+        <target>##### Resposta do receptor
+
+A resposta consiste no código de status da resposta HTTP e no payload JSON.
+O código de status da resposta HTTP deve ser "200", "201", "202", "203" ou "204" para solicitações que foram tratadas com sucesso, outros para solicitações com falha.
+
+Exemplo de sucesso:
+
+```json
+localhost:8080/v1/history": HTTP/1.1 200 OK
+Date: Wed, 11 Jan 2023 16:40:30 GMT
+Content-Length: 0
+```
+
+Exemplo com erros:
+
+```json
+localhost:8080/v1/history": HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json
+Date: Wed, 11 Jan 2023 17:07:36 GMT
+Content-Length: 55
+ 
+{"error":"invalid character '{' after top-level value"}
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

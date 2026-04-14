@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/best_practices/security/access_control/mysql.md">
+    <body>
+      <trans-unit id="9d5fef8b" xml:space="preserve">
+        <source># 1 Securing MySQL/MariaDB</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/access_control/mysql.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b13c92bf" xml:space="preserve">
+        <source>#### Overview
+
+This section contains best practices for securing a MySQL/MariaDB database.
+
+::: noteclassic
+For a basic setup, see the default [MySQL/MariaDB database creation](/manual/appendix/install/db_scripts#mysqlmariadb) instructions, which include creating the 'zabbix' user with full privileges on the Zabbix database.
+This user is the database owner that also has the necessary privileges for modifying the database structure when [upgrading](/manual/installation/upgrade) Zabbix.
+:::
+
+To improve security, creating additional database roles and users with minimal privileges is recommended.
+These roles and users should be configured based on the [principle of least privilege](/manual/best_practices/security/access_control#principle-of-least-privilege),
+that is, they should only have privileges that are essential for performing the intended functions.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/access_control/mysql.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4286041a" xml:space="preserve">
+        <source>#### Creating user roles
+
+Create the following roles with the corresponding privileges:
+
+-   **zbx_srv** - role for running Zabbix server and proxy:
+
+```sql
+CREATE ROLE 'zbx_srv';
+GRANT DELETE, INSERT, SELECT, UPDATE ON zabbix.* TO 'zbx_srv';
+FLUSH PRIVILEGES;
+```
+
+-   **zbx_web** - role for running Zabbix frontend and API:
+
+```sql
+CREATE ROLE 'zbx_web';
+GRANT DELETE, INSERT, SELECT, UPDATE ON zabbix.* TO 'zbx_web';
+FLUSH PRIVILEGES;
+```
+
+-   **zbx_bckp** - role for table backup:
+
+```sql
+CREATE ROLE 'zbx_bckp';
+GRANT LOCK TABLES, TRIGGER, SELECT ON zabbix.* TO 'zbx_bckp';
+GRANT process ON *.* TO 'zbx_bckp';
+FLUSH PRIVILEGES;
+```
+
+::: noteclassic
+Table restoration and upgrade should be performed by the database owner.
+:::
+
+-   **zbx_part** - role with a reduced set of privileges for database partitioning;
+    note that this role can be created only after the database has been created, as it grants privileges on specific database tables:
+
+```sql
+CREATE ROLE 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.history TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.history_uint TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.history_str TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.history_text TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.history_log TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.trends TO 'zbx_part';
+GRANT SELECT, ALTER, DROP ON zabbix.trends_uint TO 'zbx_part';
+-- For MariaDB: skip the next line (GRANT session_variables_admin ON *.* TO 'zbx_part';)
+GRANT session_variables_admin ON *.* TO 'zbx_part';
+GRANT SELECT ON zabbix.dbversion TO 'zbx_part';
+GRANT SELECT, DELETE ON zabbix.housekeeper TO 'zbx_part';
+FLUSH PRIVILEGES;
+```
+
+After creating roles, they can be assigned to users.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/access_control/mysql.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bf4c15fa" xml:space="preserve">
+        <source>#### Assigning user roles
+
+To assign the created user roles, create users and assign the relevant roles to them.
+Replace `&lt;user&gt;`, `&lt;host&gt;`, `&lt;role&gt;`, and `&lt;password&gt;` as necessary.
+
+```sql
+CREATE USER '&lt;user&gt;'@'&lt;host&gt;' IDENTIFIED BY '&lt;password&gt;';
+GRANT '&lt;role&gt;' TO '&lt;user&gt;'@'&lt;host&gt;';
+SET DEFAULT ROLE '&lt;role&gt;' TO '&lt;user&gt;'@'&lt;host&gt;';
+-- For MariaDB: SET DEFAULT ROLE '&lt;role&gt;' FOR '&lt;user&gt;'@'&lt;host&gt;'
+FLUSH PRIVILEGES;
+```
+
+For example, to create and assign the role for running Zabbix server and proxy:
+
+```sql
+CREATE USER 'usr_srv'@'localhost' IDENTIFIED BY 'password';
+GRANT 'zbx_srv' TO 'usr_srv'@'localhost';
+SET DEFAULT ROLE ALL TO 'usr_srv'@'localhost';
+FLUSH PRIVILEGES;
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/access_control/mysql.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

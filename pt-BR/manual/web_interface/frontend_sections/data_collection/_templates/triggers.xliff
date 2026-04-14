@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/data_collection/_templates/triggers.md">
+    <body>
+      <trans-unit id="41736fb0" xml:space="preserve">
+        <source># 2 Triggers</source>
+        <target># 2 Triggers</target>
+      </trans-unit>
+      <trans-unit id="6da73e9a" xml:space="preserve">
+        <source>#### Overview
+
+The trigger list for a template can be accessed from *Data collection →
+Templates* by clicking on *Triggers* for the respective template.
+
+![](../../../../../../assets/en/manual/web_interface/template_triggers.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Severity*|Severity of the trigger is displayed by both name and cell background color.|
+|*Template*|Template the trigger belongs to.&lt;br&gt;Since Zabbix 7.0.4, clicking on the template name opens the template [configuration form](/manual/config/templates/template#creating_a_template).&lt;br&gt;This column is displayed only if multiple templates or no templates are selected in the filter.|
+|*Name*|Name of the trigger displayed as a blue link to trigger details.&lt;br&gt;Clicking on the trigger name link opens the trigger [configuration form](/manual/config/triggers/trigger#configuration).&lt;br&gt;If the trigger is inherited from another template, the template name is displayed before the trigger name as a gray link. Clicking on the template link opens the trigger list on that template level.|
+|*Operational data*|Operational data definition of the trigger, containing arbitrary strings and macros that will resolve dynamically in *Monitoring* → *Problems*.|
+|*Expression*|Trigger expression is displayed. The template-item part of the expression is displayed as a link, leading to the item configuration form.|
+|*Status*|Trigger status is displayed - *Enabled* or *Disabled*. By clicking on the status you can change it - from Enabled to Disabled (and back).|
+|*Tags*|If a trigger contains tags, tag name and value are displayed in this column.|
+
+To configure a new trigger, click on the *Create trigger* button at the
+top right corner.</source>
+        <target>#### Visão geral
+
+A lista de triggers de um template pode ser acessada em *Coleta de dados → Templates* clicando em *Triggers* para o respectivo template.
+
+![](../../../../../../assets/en/manual/web_interface/template_triggers.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Severidade*|A severidade do trigger é exibida tanto pelo nome quanto pela cor de fundo da célula.|
+|*Template*|Template ao qual o trigger pertence.&lt;br&gt;Desde o Zabbix 7.0.4, clicar no nome do template abre o [formulário de configuração](/manual/config/templates/template#creating_a_template) do template.&lt;br&gt;Esta coluna é exibida apenas se vários templates ou nenhum template estiverem selecionados no filtro.|
+|*Nome*|Nome do trigger exibido como um link azul para os detalhes do trigger.&lt;br&gt;Clicar no nome do trigger abre o [formulário de configuração](/manual/config/triggers/trigger#configuration) do trigger.&lt;br&gt;Se o trigger for herdado de outro template, o nome do template é exibido antes do nome do trigger como um link cinza. Clicar no link do template abre a lista de triggers no nível daquele template.|
+|*Dados operacionais*|Definição dos dados operacionais do trigger, contendo strings arbitrárias e macros que serão resolvidas dinamicamente em *Monitoramento* → *Problemas*.|
+|*Expressão*|A expressão do trigger é exibida. A parte template-item da expressão é exibida como um link, levando ao formulário de configuração do item.|
+|*Status*|O status do trigger é exibido - *Habilitado* ou *Desabilitado*. Clicando no status você pode alterá-lo - de Habilitado para Desabilitado (e vice-versa).|
+|*Tags*|Se um trigger contiver tags, o nome e o valor da tag serão exibidos nesta coluna.|
+
+Para configurar um novo trigger, clique no botão *Criar trigger* no canto superior direito.</target>
+      </trans-unit>
+      <trans-unit id="4829e943" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Enable* - change trigger status to *Enabled*
+-   *Disable* - change trigger status to *Disabled*
+-   *Copy* - copy the triggers to other hosts or templates
+-   *Mass update* - update several properties for a number of triggers
+    at once
+-   *Delete* - delete the triggers
+
+To use these options, mark the checkboxes before the respective
+triggers, then click on the required button.</source>
+        <target>##### Opções de edição em massa
+
+Os botões abaixo da lista oferecem algumas opções de edição em massa:
+
+- *Ativar* - altera o status do gatilho para *Ativado*
+- *Desativar* - altera o status do gatilho para *Desativado*
+- *Copiar* - copia os gatilhos para outros hosts ou modelos
+- *Atualização em massa* - atualiza várias propriedades para vários gatilhos
+    de uma vez só
+- *Excluir* - exclui os gatilhos
+
+Para usar essas opções, marque as caixas de seleção antes do respectivo
+acionadores e, em seguida, clique no botão necessário.</target>
+      </trans-unit>
+      <trans-unit id="4b90c6e1" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the triggers you are interested
+in. For better search performance, data is searched with macros
+unresolved.
+
+The *Filter* icon is available at the top right corner. Clicking on it
+will open a filter where you can specify the desired filtering criteria.
+
+![](../../../../../../assets/en/manual/web_interface/template_trigger_filter.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Template groups*|Filter by one or more template groups.&lt;br&gt;Specifying a parent template group implicitly selects all nested groups.|
+|*Templates*|Filter by one or more templates.&lt;br&gt;If template groups are already selected above, template selection is limited to those groups.|
+|*Name*|Filter by trigger name.|
+|*Severity*|Select to filter by one or several trigger severities.|
+|*Status*|Filter by trigger status.|
+|*Tags*|Filter by trigger tag name and value. It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive)&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive)&lt;br&gt;**Does not exist** - exclude the specified tag names&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive)&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive)&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition&lt;br&gt;**Or** - enough if one condition is met&lt;br&gt;Macros and [macro functions](/manual/config/macros/macro_functions) are supported in tag name and tag value fields.|
+|*Inherited*|Filter triggers inherited (or not inherited) from linked templates.|
+|*With dependencies*|Filter triggers with (or without) dependencies.|</source>
+        <target>##### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os triggers do seu interesse.
+Para melhor desempenho na pesquisa, os dados são pesquisados com macros
+não resolvidas.
+
+O ícone *Filtro* está disponível no canto superior direito. Clicando nele,
+será aberto um filtro onde você pode especificar os critérios de filtragem desejados.
+
+![](../../../../../../assets/en/manual/web_interface/template_trigger_filter.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Grupos de template*|Filtrar por um ou mais grupos de template.&lt;br&gt;Ao especificar um grupo de template pai, todos os grupos aninhados são implicitamente selecionados.|
+|*Templates*|Filtrar por um ou mais templates.&lt;br&gt;Se grupos de template já estiverem selecionados acima, a seleção de template será limitada a esses grupos.|
+|*Nome*|Filtrar por nome do trigger.|
+|*Severidade*|Selecione para filtrar por uma ou várias severidades de trigger.|
+|*Status*|Filtrar por status do trigger.|
+|*Tags*|Filtrar por nome e valor da tag do trigger. É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;Existem vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tag especificados&lt;br&gt;**Igual** - inclui os nomes e valores de tag especificados (diferencia maiúsculas de minúsculas)&lt;br&gt;**Contém** - inclui os nomes de tag especificados onde os valores de tag contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas)&lt;br&gt;**Não existe** - exclui os nomes de tag especificados&lt;br&gt;**Diferente** - exclui os nomes e valores de tag especificados (diferencia maiúsculas de minúsculas)&lt;br&gt;**Não contém** - exclui os nomes de tag especificados onde os valores de tag contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas)&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou&lt;br&gt;**Ou** - basta que uma condição seja atendida&lt;br&gt;Macros e [funções de macro](/manual/config/macros/macro_functions) são suportadas nos campos de nome e valor da tag.|
+|*Herdado*|Filtrar triggers herdados (ou não herdados) de templates vinculados.|
+|*Com dependências*|Filtrar triggers com (ou sem) dependências.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/templates_out_of_the_box/vmware.md">
+    <body>
+      <trans-unit id="7a74b291" xml:space="preserve">
+        <source># 8 VMware template operation</source>
+        <target># 8 Operação de template VMware</target>
+      </trans-unit>
+      <trans-unit id="98ef1d55" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix includes a range of ready-to-use templates for [virtual machine monitoring](/manual/vm_monitoring), designed for VMware vCenter and ESXi hypervisors. The available templates are contained in two separate template sets:
+
+-   [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=refs%2Fheads%2Frelease%2F7.0) - uses UUID data for corresponding macros
+-   [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=refs%2Fheads%2Frelease%2F7.0) - uses FQDN data for corresponding macros
+
+The templates designed for monitoring VMware vCenter or ESXi hypervisors contain pre-configured low-level discovery rules along with various built-in checks for monitoring virtual installations.
+
+::: noteclassic
+For the correct functioning of the *VMware FQDN* template, each monitored virtual machine should have a unique OS name adhering to FQDN rules.
+Additionally, VMware Tools/Open Virtual Machine tools must be installed on every machine.
+If these prerequisites are met, using the *VMware FQDN* template is recommended.
+The *VMware FQDN* template has been available since Zabbix 5.2 with the introduction of the ability to create hosts with custom interfaces.
+&lt;br&gt;&lt;br&gt;
+A classic *VMware* template is also available and can be used if FQDN requirements are unmet.
+However, the *VMware* template has a known issue.
+Hosts for discovered virtual machines are created with names that are saved in vCenter (for example, "VM1", "VM2", etc.).
+If Zabbix agent is installed on these hosts, and active Zabbix agent autoregistration is enabled,
+the autoregistration process will read host names as they were registered during launch (for example, "vm1.example.com", "vm2.example.com", etc.).
+This can lead to the creation of new hosts for existing virtual machines (since no name matches have been found), resulting in duplicate hosts with different names.
+:::
+
+Please note:
+
+-   The template *VMware Hypervisor* can be manually linked to a host as well as used in discovery;
+-   The template *VMware Guest* should not be manually linked to a host and can only be used in discovery.</source>
+        <target>#### Visão geral
+
+O Zabbix inclui uma variedade de templates prontos para uso para [monitoramento de máquinas virtuais](/manual/vm_monitoring), projetados para os hipervisores VMware vCenter e ESXi. Os templates disponíveis estão contidos em dois conjuntos de templates separados:
+
+-   [VMware](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware/README.md?at=refs%2Fheads%2Frelease%2F7.0) - usa dados de UUID para as macros correspondentes
+-   [VMware FQDN](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/vmware_fqdn/README.md?at=refs%2Fheads%2Frelease%2F7.0) - usa dados de FQDN para as macros correspondentes
+
+Os templates projetados para monitorar hipervisores VMware vCenter ou ESXi contêm regras de descoberta de baixo nível pré-configuradas juntamente com várias verificações integradas para monitorar instalações virtuais.
+
+::: noteclassic
+Para o funcionamento correto do template *VMware FQDN*, cada máquina virtual monitorada deve ter um nome de SO exclusivo que siga as regras de FQDN.
+Além disso, o VMware Tools/Open Virtual Machine tools deve ser instalado em cada máquina.
+Se esses pré-requisitos forem atendidos, recomenda-se o uso do template *VMware FQDN*.
+O template *VMware FQDN* está disponível desde o Zabbix 5.2 com a introdução da capacidade de criar hosts com interfaces personalizadas.
+&lt;br&gt;&lt;br&gt;
+Um template clássico *VMware* também está disponível e pode ser usado se os requisitos de FQDN não forem atendidos.
+No entanto, o template *VMware* possui um problema conhecido.
+Hosts para máquinas virtuais descobertas são criados com nomes que são salvos no vCenter (por exemplo, "VM1", "VM2", etc.).
+Se o agent Zabbix estiver instalado nesses hosts e a autoregistration ativa do agent Zabbix estiver habilitada,
+o processo de autoregistration lerá os nomes dos hosts conforme foram registrados durante o lançamento (por exemplo, "vm1.example.com", "vm2.example.com", etc.).
+Isso pode levar à criação de novos hosts para máquinas virtuais existentes (já que nenhuma correspondência de nome foi encontrada), resultando em hosts duplicados com nomes diferentes.
+:::
+
+Observe:
+
+-   O template *VMware Hypervisor* pode ser vinculado manualmente a um host, bem como usado na descoberta;
+-   O template *VMware Guest* não deve ser vinculado manualmente a um host e só pode ser usado na descoberta.</target>
+      </trans-unit>
+      <trans-unit id="dd46551f" xml:space="preserve">
+        <source>#### Host macro configuration
+
+To use VMware simple checks, the host must have the following user macros defined:
+
+- {$VMWARE.URL} - VMware service (vCenter or ESXi hypervisor) SDK URL (https://servername/sdk)
+- {$VMWARE.USERNAME} - VMware service user name
+- {$VMWARE.PASSWORD} - VMware service {$VMWARE.USERNAME} user password</source>
+        <target>#### Configuração de macro de host
+
+Para usar verificações simples do VMware, o host deve ter as seguintes macros de usuário definidas:
+
+- {$VMWARE.URL} - URL do SDK do serviço VMware (vCenter ou hipervisor ESXi) (https://servername/sdk)
+- {$VMWARE.USERNAME} - Nome de usuário do serviço VMware
+- {$VMWARE.PASSWORD} - Senha do usuário {$VMWARE.USERNAME} do serviço VMware</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

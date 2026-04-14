@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/media/sms.md">
+    <body>
+      <trans-unit id="adbf1c90" xml:space="preserve">
+        <source># 2 SMS</source>
+        <target># 2 SMS</target>
+      </trans-unit>
+      <trans-unit id="657f31be" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix supports the sending of SMS messages using a serial GSM modem
+connected to Zabbix server's serial port.
+
+Make sure that:
+
+-   The speed of the serial device (normally /dev/ttyS0 under Linux)
+    matches that of the GSM modem. Zabbix does not set the speed of the
+    serial link. It uses default settings.
+-   The 'zabbix' user has read/write access to the serial device. Run
+    the command ls –l /dev/ttyS0 to see current permissions of the
+    serial device.
+-   The GSM modem has PIN entered and it preserves it after power reset.
+    Alternatively you may disable PIN on the SIM card. PIN can be
+    entered by issuing command AT+CPIN="NNNN" (NNNN is your PIN number,
+    the quotes must be present) in a terminal software, such as Unix
+    minicom or Windows HyperTerminal.
+
+Zabbix has been tested with these GSM modems:
+
+-   Siemens MC35
+-   Teltonika ModemCOM/G10
+
+To configure SMS as the delivery channel for messages, you also need to
+configure SMS as the media type and enter the respective phone numbers
+for the users.</source>
+        <target>#### Visão geral
+
+O Zabbix suporta o envio de mensagens SMS usando um modem GSM serial conectado à porta serial do servidor Zabbix.
+
+Certifique-se de que:
+
+-   A velocidade do dispositivo serial (normalmente /dev/ttyS0 no Linux) corresponde à do modem GSM. O Zabbix não define a velocidade do link serial. Ele usa as configurações padrão.
+-   O usuário 'zabbix' tem acesso de leitura/gravação ao dispositivo serial. Execute o comando ls –l /dev/ttyS0 para ver as permissões atuais do dispositivo serial.
+-   O modem GSM tem o PIN inserido e o preserva após o reset de energia. Alternativamente, você pode desabilitar o PIN no cartão SIM. O PIN pode ser inserido emitindo o comando AT+CPIN="NNNN" (NNNN é o seu número PIN, as aspas devem estar presentes) em um software de terminal, como o minicom do Unix ou o HyperTerminal do Windows.
+
+O Zabbix foi testado com estes modems GSM:
+
+-   Siemens MC35
+-   Teltonika ModemCOM/G10
+
+Para configurar o SMS como canal de entrega de mensagens, você também precisa configurar o SMS como tipo de mídia e inserir os respectivos números de telefone para os usuários.</target>
+      </trans-unit>
+      <trans-unit id="e7ed9491" xml:space="preserve">
+        <source>#### Configuration
+
+To configure SMS as the media type:
+
+-   Go to *Alerts → Media types*
+-   Click on *Create media type* (or click on *SMS* in the list of
+    pre-defined media types).
+
+The following parameters are specific for the SMS media type:
+
+|Parameter|Description|
+|--|--------|
+|*GSM modem*|Set the serial device name of the GSM modem.&lt;br&gt;The path entered here will be validated against the [SMSDevices](/manual/appendix/config/zabbix_server#smsdevices) server parameter (if specified).|
+
+See [common media type
+parameters](/manual/config/notifications/media#common_parameters) for
+details on how to configure default messages and alert processing
+options. Note that parallel processing of sending SMS notifications is
+not possible.</source>
+        <target>#### Configuração
+
+Para configurar SMS como o tipo de mídia:
+
+-   Vá para *Alertas → Tipos de mídia*
+-   Clique em *Criar tipo de mídia* (ou clique em *SMS* na lista de tipos de mídia pré-definidos).
+
+Os seguintes parâmetros são específicos para o tipo de mídia SMS:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*GSM modem*|Defina o nome do dispositivo serial do modem GSM.&lt;br&gt;O caminho inserido aqui será validado em relação ao parâmetro do servidor [SMSDevices](/manual/appendix/config/zabbix_server#smsdevices) (se especificado).|
+
+Veja [parâmetros comuns do tipo de mídia](/manual/config/notifications/media#common_parameters) para detalhes sobre como configurar mensagens padrão e opções de processamento de alertas. Observe que o processamento paralelo do envio de notificações SMS não é possível.</target>
+      </trans-unit>
+      <trans-unit id="84a44424" xml:space="preserve">
+        <source>#### User media
+
+Once the SMS media type is configured, go to the *Users →
+Users* section and edit user profile to assign SMS media to the user.
+Steps for setting up user media, being common for all media types, are
+described on the [Media
+types](/manual/config/notifications/media#user_media) page.</source>
+        <target>#### Mídia do usuário
+
+Depois que o tipo de mídia SMS estiver configurado, vá para a seção *Usuários → Usuários* e edite o perfil do usuário para atribuir a mídia SMS ao usuário. As etapas para configurar a mídia do usuário, comuns a todos os tipos de mídia, estão descritas na página [Tipos de mídia](/manual/config/notifications/media#user_media).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

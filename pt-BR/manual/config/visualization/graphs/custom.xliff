@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/visualization/graphs/custom.md">
+    <body>
+      <trans-unit id="11452be8" xml:space="preserve">
+        <source># 2 Custom graphs</source>
+        <target># 2 Gráficos personalizados</target>
+      </trans-unit>
+      <trans-unit id="12dcf0a4" xml:space="preserve">
+        <source>#### Overview
+
+Custom graphs, as the name suggests, offer customization capabilities.
+
+While simple graphs are good for viewing data of a single item, they do not offer configuration capabilities.
+
+Thus, if you want to change graph style or the way lines are displayed or compare several items, for example, incoming and outgoing traffic in a single graph, you need a custom graph.
+
+Custom graphs are configured manually.
+
+They can be created for a host or several hosts or for a single template.</source>
+        <target>#### Visão geral
+
+Gráficos personalizados, como o nome sugere, oferecem capacidades de personalização.
+
+Enquanto gráficos simples são bons para visualizar dados de um único item, eles não oferecem capacidades de configuração.
+
+Assim, se você quiser alterar o estilo do gráfico ou a forma como as linhas são exibidas ou comparar vários items, por exemplo, tráfego de entrada e saída em um único gráfico, você precisa de um gráfico personalizado.
+
+Gráficos personalizados são configurados manualmente.
+
+Eles podem ser criados para um host ou vários hosts ou para um único template.</target>
+      </trans-unit>
+      <trans-unit id="96c61306" xml:space="preserve">
+        <source>#### Configuring custom graphs
+
+To create a custom graph, do the following:
+
+-   Go to *Data collection &gt; Hosts (or Templates)*
+-   Click on *Graphs* in the row next to the desired host or template
+-   In the Graphs screen click on *Create graph*
+-   Edit graph attributes
+
+![](../../../../../assets/en/manual/config/visualization/graph2.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+Graph attributes:
+
+|Parameter|&lt;|Description|
+|-|----------|----------------------------------------|
+|*Name*|&lt;|Unique graph name.&lt;br&gt;Expression [macros](/manual/appendix/macros/supported_by_location) are supported in this field, but only with `avg`, `last`, `min` and `max` functions, with time as parameter (for example, `{?avg(/host/key,1h)}`).&lt;br&gt;{HOST.HOST&lt;1-9&gt;} macros are supported for the use within this macro, referencing the first, second, third, etc. host in the graph, for example `{?avg(/{HOST.HOST2}/key,1h)}`. Note that referencing the first host with this macro is redundant, as the first host can be referenced implicitly, for example `{?avg(//key,1h)}`.|
+|*Width*|&lt;|Graph width in pixels (for preview and pie/exploded graphs only).|
+|*Height*|&lt;|Graph height in pixels.|
+|*Graph type*|&lt;|Graph type:&lt;br&gt;**Normal** - normal graph, values displayed as lines&lt;br&gt;**Stacked** - stacked graph, filled areas displayed&lt;br&gt;**Pie** - pie graph&lt;br&gt;**Exploded** - "exploded" pie graph, portions displayed as "cut out" of the pie|
+|*Show legend*|&lt;|Checking this box will set to display the graph legend.|
+|*Show working time*|&lt;|If selected, non-working hours will be shown with a gray background. This parameter is not available for pie and exploded pie graphs.|
+|*Show triggers*|&lt;|If selected, [simple triggers](/manual/web_interface/frontend_sections/dashboards/widgets/graph#displaying-options) will be displayed as lines with black dashes over trigger severity color. This parameter is not available for pie and exploded pie graphs.|
+|*Percentile line (left)*|&lt;|Display percentile for left Y-axis. If, for example, 95% percentile is set, then the percentile line will be at the level where 95 percent of the values fall under. Displayed as a bright green line. Only available for normal graphs.|
+|*Percentile line (right)*|&lt;|Display percentile for right Y-axis. If, for example, 95% percentile is set, then the percentile line will be at the level where 95 percent of the values fall under. Displayed as a bright red line. Only available for normal graphs.|
+|*Y axis MIN value*|&lt;|Minimum value of Y-axis:&lt;br&gt;**Calculated** - Y axis minimum value will be automatically calculated.&lt;br&gt;**Fixed** - fixed minimum value for Y-axis. &lt;br&gt;**Item** - last value of the selected item will be the minimum value.&lt;br&gt;&lt;br&gt; This parameter is not available for pie and exploded pie graphs.|
+|*Y axis MAX value*|&lt;|Maximum value of Y-axis:&lt;br&gt;**Calculated** - Y axis maximum value will be automatically calculated.&lt;br&gt;**Fixed** - fixed maximum value for Y-axis. &lt;br&gt;**Item** - last value of the selected item will be the maximum value&lt;br&gt;&lt;br&gt; This parameter is not available for pie and exploded pie graphs.|
+|*3D view*|&lt;|Enable 3D style. For pie and exploded pie graphs only.|
+|*Items*|&lt;|Items, data of which are to be displayed in this graph. Click on *Add* to select items. You can also select various displaying options (function, draw style, left/right axis display, color).|
+|&lt;|*Sort order (0→100)*|Draw order. 0 will be processed first. Can be used to draw lines or regions behind (or in front of) another.&lt;br&gt;You can drag and drop items using the icon at the beginning of a line to set the sort order or which item is displayed in front of the other.|
+|^|*Name*|Name of the selected item is displayed as a link. Clicking on the link opens the list of other available items.|
+|^|*Type*|Type (only available for pie and exploded pie graphs):&lt;br&gt;**Simple** - the value of the item is represented proportionally on the pie&lt;br&gt;**Graph sum** - the value of the item represents the whole pie&lt;br&gt;Note that coloring of the "graph sum" item will only be visible to the extent that it is not taken up by "proportional" items.|
+|^|*Function*|Select what values will be displayed when more than one value exists per vertical graph pixel for an item:&lt;br&gt;**all** - display all possible values (minimum, maximum, average) in the graph. Note that for shorter periods this setting has no effect; only for longer periods, when data congestion in a vertical graph pixel increases, 'all' starts displaying minimum, maximum, and average values. This function is only available for *Normal* graph type. See also: Generating graphs [from history/trends](/manual/config/visualization/graphs/simple#generating_from_historytrends).&lt;br&gt;**avg** - display the average values&lt;br&gt;**last** - display the latest values. This function is only available if either *Pie/Exploded pie* is selected as graph type.&lt;br&gt;**max** - display the maximum values&lt;br&gt;**min** - display the minimum values|
+|^|*Draw style*|Select the draw style (only available for normal graphs; for stacked graphs filled region is always used) to apply to the item data - *Line*, *Bold line*, *Filled region*, *Dot*, *Dashed line*, *Gradient line*.|
+|^|*Y axis side*|Select the Y axis side to show the item data - *Left*, *Right*.|
+|^|*Color*|Select the color to apply to the item data.|</source>
+        <target>#### Configurando gráficos personalizados
+
+Para criar um gráfico personalizado, faça o seguinte:
+
+-   Vá para *Coleta de dados &gt; Hosts (ou Templates)*
+-   Clique em *Gráficos* na linha ao lado do host ou template desejado
+-   Na tela de Gráficos, clique em *Criar gráfico*
+-   Edite os atributos do gráfico
+
+![](../../../../../assets/en/manual/config/visualization/graph2.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Atributos do gráfico:
+
+|Parâmetro|&lt;|Descrição|
+|-|----------|----------------------------------------|
+|*Nome*|&lt;|Nome único do gráfico.&lt;br&gt;Expressões [macros](/manual/appendix/macros/supported_by_location) são suportadas neste campo, mas apenas com as funções `avg`, `last`, `min` e `max`, com o tempo como parâmetro (por exemplo, `{?avg(/host/key,1h)}`).&lt;br&gt;As macros {HOST.HOST&lt;1-9&gt;} são suportadas para uso dentro desta macro, referenciando o primeiro, segundo, terceiro, etc. host no gráfico, por exemplo `{?avg(/{HOST.HOST2}/key,1h)}`. Observe que referenciar o primeiro host com esta macro é redundante, pois o primeiro host pode ser referenciado implicitamente, por exemplo `{?avg(//key,1h)}`.|
+|*Largura*|&lt;|Largura do gráfico em pixels (apenas para visualização e gráficos de pizza/explodidos).|
+|*Altura*|&lt;|Altura do gráfico em pixels.|
+|*Tipo de gráfico*|&lt;|Tipo de gráfico:&lt;br&gt;**Normal** - gráfico normal, valores exibidos como linhas&lt;br&gt;**Empilhado** - gráfico empilhado, áreas preenchidas exibidas&lt;br&gt;**Pizza** - gráfico de pizza&lt;br&gt;**Explodido** - gráfico de pizza "explodido", porções exibidas como "recortadas" da pizza|
+|*Mostrar legenda*|&lt;|Marcar esta caixa exibirá a legenda do gráfico.|
+|*Mostrar horário de trabalho*|&lt;|Se selecionado, as horas não trabalhadas serão mostradas com um fundo cinza. Este parâmetro não está disponível para gráficos de pizza e pizza explodida.|
+|*Mostrar triggers*|&lt;|Se selecionado, [triggers simples](/manual/web_interface/frontend_sections/dashboards/widgets/graph#displaying-options) serão exibidos como linhas com traços pretos sobre a cor de severidade do trigger. Este parâmetro não está disponível para gráficos de pizza e pizza explodida.|
+|*Linha percentil (esquerda)*|&lt;|Exibe o percentil para o eixo Y esquerdo. Se, por exemplo, o percentil de 95% for definido, a linha do percentil estará no nível onde 95 por cento dos valores ficam abaixo. Exibido como uma linha verde brilhante. Disponível apenas para gráficos normais.|
+|*Linha percentil (direita)*|&lt;|Exibe o percentil para o eixo Y direito. Se, por exemplo, o percentil de 95% for definido, a linha do percentil estará no nível onde 95 por cento dos valores ficam abaixo. Exibido como uma linha vermelha brilhante. Disponível apenas para gráficos normais.|
+|*Valor MÍN do eixo Y*|&lt;|Valor mínimo do eixo Y:&lt;br&gt;**Calculado** - o valor mínimo do eixo Y será calculado automaticamente.&lt;br&gt;**Fixo** - valor mínimo fixo para o eixo Y.&lt;br&gt;**Item** - o último valor do item selecionado será o valor mínimo.&lt;br&gt;&lt;br&gt; Este parâmetro não está disponível para gráficos de pizza e pizza explodida.|
+|*Valor MÁX do eixo Y*|&lt;|Valor máximo do eixo Y:&lt;br&gt;**Calculado** - o valor máximo do eixo Y será calculado automaticamente.&lt;br&gt;**Fixo** - valor máximo fixo para o eixo Y.&lt;br&gt;**Item** - o último valor do item selecionado será o valor máximo&lt;br&gt;&lt;br&gt; Este parâmetro não está disponível para gráficos de pizza e pizza explodida.|
+|*Visualização 3D*|&lt;|Habilita o estilo 3D. Apenas para gráficos de pizza e pizza explodida.|
+|*Itens*|&lt;|Itens, cujos dados serão exibidos neste gráfico. Clique em *Adicionar* para selecionar os itens. Você também pode selecionar várias opções de exibição (função, estilo de desenho, exibição do eixo esquerdo/direito, cor).|
+|&lt;|*Ordem de classificação (0→100)*|Ordem de desenho. 0 será processado primeiro. Pode ser usado para desenhar linhas ou regiões atrás (ou na frente) de outra.&lt;br&gt;Você pode arrastar e soltar os itens usando o ícone no início de uma linha para definir a ordem de classificação ou qual item é exibido na frente do outro.|
+|^|*Nome*|O nome do item selecionado é exibido como um link. Clicar no link abre a lista de outros itens disponíveis.|
+|^|*Tipo*|Tipo (disponível apenas para gráficos de pizza e pizza explodida):&lt;br&gt;**Simples** - o valor do item é representado proporcionalmente na pizza&lt;br&gt;**Soma do gráfico** - o valor do item representa toda a pizza&lt;br&gt;Observe que a coloração do item "soma do gráfico" só será visível na medida em que não for ocupada por itens "proporcionais".|
+|^|*Função*|Selecione quais valores serão exibidos quando mais de um valor existir por pixel vertical do gráfico para um item:&lt;br&gt;**all** - exibe todos os valores possíveis (mínimo, máximo, média) no gráfico. Observe que, para períodos mais curtos, esta configuração não tem efeito; apenas para períodos mais longos, quando a congestão de dados em um pixel vertical do gráfico aumenta, 'all' começa a exibir valores mínimos, máximos e médios. Esta função está disponível apenas para o tipo de gráfico *Normal*. Veja também: Gerando gráficos [a partir de histórico/tendências](/manual/config/visualization/graphs/simple#generating_from_historytrends).&lt;br&gt;**avg** - exibe os valores médios&lt;br&gt;**last** - exibe os valores mais recentes. Esta função está disponível apenas se *Pizza/Pizza explodida* for selecionado como tipo de gráfico.&lt;br&gt;**max** - exibe os valores máximos&lt;br&gt;**min** - exibe os valores mínimos|
+|^|*Estilo de desenho*|Selecione o estilo de desenho (disponível apenas para gráficos normais; para gráficos empilhados, a região preenchida é sempre usada) a ser aplicado aos dados do item - *Linha*, *Linha em negrito*, *Região preenchida*, *Ponto*, *Linha tracejada*, *Linha gradiente*.|
+|^|*Lado do eixo Y*|Selecione o lado do eixo Y para mostrar os dados do item - *Esquerda*, *Direita*.|
+|^|*Cor*|Selecione a cor a ser aplicada aos dados do item.|</target>
+      </trans-unit>
+      <trans-unit id="f02a35a5" xml:space="preserve">
+        <source>##### Graph preview
+
+In the *Preview* tab, a preview of the graph is displayed so you can immediately see what you are creating.
+
+![](../../../../../assets/en/manual/config/visualization/graph_preview.png){width="600"}
+
+Note that the preview will not show any data for template items.
+
+![](../../../../../assets/en/manual/config/visualization/graph_preview2.png){width="600"}
+
+In this example, pay attention to the dashed bold line displaying the trigger level and the trigger information displayed in the legend.
+
+::: noteclassic
+No more than 3 trigger lines can be displayed.
+If there are more triggers then the triggers with lower severity are prioritized for display.&lt;br&gt;&lt;br&gt;
+If graph height is set as less than 120 pixels, no trigger will be displayed in the legend.
+:::</source>
+        <target>##### Pré-visualização do gráfico
+
+Na aba *Pré-visualização*, uma pré-visualização do gráfico é exibida para que você possa ver imediatamente o que está criando.
+
+![](../../../../../assets/en/manual/config/visualization/graph_preview.png){width="600"}
+
+Observe que a pré-visualização não mostrará nenhum dado para items de template.
+
+![](../../../../../assets/en/manual/config/visualization/graph_preview2.png){width="600"}
+
+Neste exemplo, preste atenção à linha tracejada em negrito exibindo o nível do trigger e as informações do trigger exibidas na legenda.
+
+::: noteclassic
+Não mais do que 3 linhas de trigger podem ser exibidas.
+Se houver mais triggers, os triggers com menor severidade terão prioridade para exibição.&lt;br&gt;&lt;br&gt;
+Se a altura do gráfico for definida como menor que 120 pixels, nenhum trigger será exibido na legenda.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

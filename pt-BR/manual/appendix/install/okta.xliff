@@ -1,0 +1,301 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/okta.md">
+    <body>
+      <trans-unit id="e09cf279" xml:space="preserve">
+        <source># 12 SAML setup with Okta
+
+This section provides guidelines for configuring [Okta](https://okta.com) to enable SAML 2.0
+authentication and user provisioning for Zabbix.</source>
+        <target># 12 Configuração do SAML com Okta
+
+Esta seção fornece diretrizes para configurar o [Okta](https://okta.com) para habilitar a autenticação SAML 2.0 e o provisionamento de usuários para o Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="c8df5f13" xml:space="preserve">
+        <source>#### Okta configuration
+
+1\. Go to &lt;https://developer.okta.com/signup/&gt; and register/sign into your account.
+
+2\. In the Okta web interface navigate to *Applications → Applications*.
+
+3\. Click on *Create App Integration*.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_create.png){width="600"}
+
+Select "SAML 2.0" as the sign-in method and click on *Next*.
+
+4\. In general settings, fill in the app name and click on *Next*.
+
+5\. In SAML configuration, enter the values provided below, then
+click on *Next*.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_conf.png){width="600"}
+
+-   In **General** add:
+    -   *Single sign-on URL*:
+        `http://&lt;your-zabbix-url&gt;/zabbix/index_sso.php?acs`&lt;br&gt;
+        Note the use of "http", and not "https", so that the `acs` parameter is not cut out in the request. The *Use this for Recipient URL and Destination URL* checkbox should also be marked.
+    -   *Audience URI (SP Entity ID)*: `zabbix`&lt;br&gt;
+        Note that this value will be used within the SAML assertion as
+        a unique service provider identifier (if not matching, the
+        operation will be rejected). It is possible to specify a URL or
+        any string of data in this field.
+    -   *Default RelayState*:&lt;br&gt;
+        Leave this field blank; if a custom redirect is required, it can
+        be added in Zabbix in the *Users → Users* settings.
+    -   Fill in other fields according to your preferences.
+
+-   In **Attribute Statements/Group Attribute Statements** add:
+
+![](../../../../assets/en/manual/appendix/install/okta_app_conf2.png){width="600"}
+
+These attribute statements are inserted into the SAML assertions shared with Zabbix. 
+
+The attribute names used here are arbitrary examples. You may use different attribute names, however, it is required that they match the respective field value in Zabbix SAML settings.
+
+If you want to configure SAML sign-in into Zabbix *without* JIT user provisioning, then only the email attribute is required.
+
+::: noteclassic
+ If planning to use an encrypted connection, generate the private
+and public encryption certificates, then upload the public certificate to
+Okta. The certificate upload form appears when *Assertion Encryption* is 
+set to "Encrypted" (click *Show Advanced Settings* to find this parameter).
+:::
+
+6\. In the next tab, select "I'm a software vendor. I'd like to
+integrate my app with Okta" and press "Finish".
+
+7\. Navigate to the "Assignments" tab of the newly-created application 
+and click on the *Assign* button, then select "Assign to People" from the drop-down.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_assign.png)
+
+8\. In a popup that appears, assign the app to people that will use
+SAML 2.0 to authenticate with Zabbix, then click on *Save and go back*.
+
+9\. Navigate to the "Sign On" tab and click on the *View Setup
+Instructions* button. 
+
+Setup **instructions** will be opened in a new tab; keep this tab open while configuring Zabbix.</source>
+        <target>#### Configuração do Okta
+
+1\. Acesse &lt;https://developer.okta.com/signup/&gt; e registre-se/entre em sua conta.
+
+2\. Na interface web do Okta, navegue até *Applications → Applications*.
+
+3\. Clique em *Create App Integration*.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_create.png){width="600"}
+
+Selecione "SAML 2.0" como método de login e clique em *Next*.
+
+4\. Em configurações gerais, preencha o nome do aplicativo e clique em *Next*.
+
+5\. Na configuração SAML, insira os valores fornecidos abaixo e clique em *Next*.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_conf.png){width="600"}
+
+-   Em **General** adicione:
+    -   *Single sign-on URL*:
+        `http://&lt;your-zabbix-url&gt;/zabbix/index_sso.php?acs`&lt;br&gt;
+        Observe o uso de "http", e não "https", para que o parâmetro `acs` não seja cortado na requisição. A caixa *Use this for Recipient URL and Destination URL* também deve ser marcada.
+    -   *Audience URI (SP Entity ID)*: `zabbix`&lt;br&gt;
+        Observe que este valor será usado dentro da asserção SAML como um identificador exclusivo do provedor de serviço (se não corresponder, a operação será rejeitada). É possível especificar uma URL ou qualquer string de dados neste campo.
+    -   *Default RelayState*:&lt;br&gt;
+        Deixe este campo em branco; se um redirecionamento personalizado for necessário, ele pode ser adicionado no Zabbix em *Users → Users*.
+    -   Preencha outros campos de acordo com suas preferências.
+
+-   Em **Attribute Statements/Group Attribute Statements** adicione:
+
+![](../../../../assets/en/manual/appendix/install/okta_app_conf2.png){width="600"}
+
+Essas declarações de atributos são inseridas nas asserções SAML compartilhadas com o Zabbix.
+
+Os nomes dos atributos usados aqui são exemplos arbitrários. Você pode usar nomes de atributos diferentes, no entanto, é necessário que eles correspondam ao valor do campo respectivo nas configurações SAML do Zabbix.
+
+Se você deseja configurar o login SAML no Zabbix *sem* provisionamento de usuário JIT, apenas o atributo de e-mail é necessário.
+
+::: noteclassic
+ Se planeja usar uma conexão criptografada, gere os certificados de criptografia privados e públicos e faça o upload do certificado público para o Okta. O formulário de upload do certificado aparece quando *Assertion Encryption* está definido como "Encrypted" (clique em *Show Advanced Settings* para encontrar este parâmetro).
+:::
+
+6\. Na próxima aba, selecione "I'm a software vendor. I'd like to integrate my app with Okta" e pressione "Finish".
+
+7\. Navegue até a aba "Assignments" do aplicativo recém-criado e clique no botão *Assign*, depois selecione "Assign to People" no menu suspenso.
+
+![](../../../../assets/en/manual/appendix/install/okta_app_assign.png)
+
+8\. Em um pop-up que aparecer, atribua o aplicativo às pessoas que usarão o SAML 2.0 para autenticar com o Zabbix e clique em *Save and go back*.
+
+9\. Navegue até a aba "Sign On" e clique no botão *View Setup Instructions*.
+
+As **instruções** de configuração serão abertas em uma nova aba; mantenha esta aba aberta enquanto configura o Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="bdad4ea8" xml:space="preserve">
+        <source>#### Zabbix configuration
+
+1\. In Zabbix, go to the [SAML settings](/manual/web_interface/frontend_sections/users/authentication/saml#setting-up-zabbix) 
+and fill the configuration options based on setup instructions from Okta:
+
+![](../../../../assets/en/manual/appendix/install/okta_zabbix_saml.png){width="600"}
+
+|Zabbix field|Setup field in Okta|Sample value|
+|----|----|--|
+|*IdP entity ID*|Identity Provider Issuer| |
+|*SSO service URL*|Identity Provider Single Sign-On URL| |
+|*Username attribute*|Attribute name|`usrEmail`|
+|*SP entity ID*|Audience URI|`zabbix`|
+|*Group name attribute*|Attribute name|`groups`|
+|*User name attribute*|Attribute name|`user_name`|
+|*User last name attribute*|Attribute name|`user_lastname`|
+
+It is also required to configure user group and media mapping.
+
+2\. Download the certificate provided in the Okta SAML setup instructions
+into *ui/conf/certs* folder as idp.crt. 
+
+Set 644 permissions to it by running:
+
+    chmod 644 idp.crt
+
+3\. If *Assertion Encryption* has been set to "Encrypted" in Okta, the
+"Assertions" checkbox of the *Encrypt* parameter should be marked in
+Zabbix as well.
+
+4\. Press the "Update" button to save these settings.</source>
+        <target>#### Configuração do Zabbix
+
+1\. No Zabbix, acesse as [configurações SAML](/manual/web_interface/frontend_sections/users/authentication/saml#setting-up-zabbix) 
+e preencha as opções de configuração com base nas instruções de configuração do Okta:
+
+![](../../../../assets/en/manual/appendix/install/okta_zabbix_saml.png){width="600"}
+
+|Campo do Zabbix|Campo de configuração no Okta|Valor de exemplo|
+|----|----|--|
+|*IdP entity ID*|Identity Provider Issuer| |
+|*SSO service URL*|Identity Provider Single Sign-On URL| |
+|*Username attribute*|Attribute name|`usrEmail`|
+|*SP entity ID*|Audience URI|`zabbix`|
+|*Group name attribute*|Attribute name|`groups`|
+|*User name attribute*|Attribute name|`user_name`|
+|*User last name attribute*|Attribute name|`user_lastname`|
+
+Também é necessário configurar o mapeamento de grupo de usuários e de mídia.
+
+2\. Baixe o certificado fornecido nas instruções de configuração SAML do Okta
+na pasta *ui/conf/certs* como idp.crt.
+
+Defina as permissões 644 para ele executando:
+
+    chmod 644 idp.crt
+
+3\. Se *Assertion Encryption* foi definido como "Encrypted" no Okta, a
+caixa de seleção "Assertions" do parâmetro *Encrypt* também deve ser marcada no
+Zabbix.
+
+4\. Pressione o botão "Atualizar" para salvar essas configurações.</target>
+      </trans-unit>
+      <trans-unit id="ff17ddca" xml:space="preserve">
+        <source>
+#### SCIM provisioning
+
+1\. To turn on SCIM provisioning, go to "General" -&gt; "App Settings" of the application in Okta. 
+
+Mark the *Enable SCIM provisioning* checkbox. As a result, a new *Provisioning* tab appears.
+
+2\. Go to the "Provisioning" tab to set up a SCIM connection:
+
+-   In *SCIM connector base URL* specify the path to the Zabbix frontend and append `api_scim.php` to it, i.e.:&lt;br&gt;
+    `https://&lt;your-zabbix-url&gt;/zabbix/api_scim.php`
+-   *Unique identifier field for users*: `email`
+-   *Authentication mode*: `HTTP header`
+-   In *Authorization* enter a valid API token with Super admin rights
+
+![](../../../../assets/en/manual/appendix/install/okta_scim_conn.png){width="600"}
+
+::: noteimportant
+If you are experiencing authentication issues, see [Authorization header forwarding](/manual/installation/known_issues#authorization-header-forwarding).
+:::
+
+3\. Click on *Test Connector Configuration* to test the connection. If all is correct a success message will be displayed.
+
+4\. In "Provisioning" -&gt; "To App", make sure to mark the following checkboxes:
+
+-    Create Users
+-    Update User Attributes
+-    Deactivate Users
+
+This will make sure that these request types will be sent to Zabbix.
+
+5\. Make sure that all attributes defined in SAML are defined in SCIM. You can access the profile editor for your app in "Provisioning" -&gt; "To App", by clicking on *Go to Profile Editor*.
+
+Click on *Add Attribute*. Fill the values for *Display name*, *Variable name*, *External name* with the SAML attribute name, for example, `user_name`.
+
+![](../../../../assets/en/manual/appendix/install/okta_add_attr.png)
+
+*External namespace* should be the same as user schema: `urn:ietf:params:scim:schemas:core:2.0:User`
+
+6\. Go to "Provisioning" -&gt; "To App" -&gt; "Attribute Mappings" of your application. Click on *Show Unmapped Attributes* at the bottom. Newly added attributes appear.
+
+7\. Map each added attribute.
+
+![](../../../../assets/en/manual/appendix/install/okta_map_attr.png)
+
+8\. Add users in the "Assignments" tab. The users previously need to be added in *Directory* -&gt; *People*. All these assignments will be sent as requests to Zabbix.
+
+9\. Add groups in the "Push Groups" tab. The user group mapping pattern in Zabbix SAML settings must match a group specified here. If there is no match, the user cannot be created in Zabbix.
+
+Information about group members is sent every time when some change is made.</source>
+        <target>#### Provisionamento SCIM
+
+1\. Para ativar o provisionamento SCIM, vá para "General" -&gt; "App Settings" do aplicativo no Okta.
+
+Marque a caixa *Enable SCIM provisioning*. Como resultado, uma nova aba *Provisioning* aparecerá.
+
+2\. Vá para a aba "Provisioning" para configurar uma conexão SCIM:
+
+-   Em *SCIM connector base URL* especifique o caminho para o frontend do Zabbix e adicione `api_scim.php` ao final, ou seja:&lt;br&gt;
+    `https://&lt;your-zabbix-url&gt;/zabbix/api_scim.php`
+-   *Unique identifier field for users*: `email`
+-   *Authentication mode*: `HTTP header`
+-   Em *Authorization* insira um token de API válido com direitos de Super admin
+
+![](../../../../assets/en/manual/appendix/install/okta_scim_conn.png){width="600"}
+
+::: noteimportant
+Se você estiver enfrentando problemas de autenticação, veja [Encaminhamento do cabeçalho de autorização](/manual/installation/known_issues#authorization-header-forwarding).
+:::
+
+3\. Clique em *Test Connector Configuration* para testar a conexão. Se tudo estiver correto, uma mensagem de sucesso será exibida.
+
+4\. Em "Provisioning" -&gt; "To App", certifique-se de marcar as seguintes caixas:
+
+-    Create Users
+-    Update User Attributes
+-    Deactivate Users
+
+Isso garantirá que esses tipos de requisições sejam enviados para o Zabbix.
+
+5\. Certifique-se de que todos os atributos definidos no SAML estejam definidos no SCIM. Você pode acessar o editor de perfil do seu aplicativo em "Provisioning" -&gt; "To App", clicando em *Go to Profile Editor*.
+
+Clique em *Add Attribute*. Preencha os valores para *Display name*, *Variable name*, *External name* com o nome do atributo SAML, por exemplo, `user_name`.
+
+![](../../../../assets/en/manual/appendix/install/okta_add_attr.png)
+
+*External namespace* deve ser o mesmo do esquema de usuário: `urn:ietf:params:scim:schemas:core:2.0:User`
+
+6\. Vá para "Provisioning" -&gt; "To App" -&gt; "Attribute Mappings" do seu aplicativo. Clique em *Show Unmapped Attributes* na parte inferior. Os atributos recém-adicionados aparecerão.
+
+7\. Mapeie cada atributo adicionado.
+
+![](../../../../assets/en/manual/appendix/install/okta_map_attr.png)
+
+8\. Adicione usuários na aba "Assignments". Os usuários precisam ser previamente adicionados em *Directory* -&gt; *People*. Todas essas atribuições serão enviadas como requisições para o Zabbix.
+
+9\. Adicione grupos na aba "Push Groups". O padrão de mapeamento de grupos de usuários nas configurações SAML do Zabbix deve corresponder a um grupo especificado aqui. Se não houver correspondência, o usuário não poderá ser criado no Zabbix.
+
+As informações sobre os membros do grupo são enviadas toda vez que alguma alteração é feita.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

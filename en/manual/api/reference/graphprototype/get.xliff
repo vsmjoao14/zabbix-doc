@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/graphprototype/get.md">
+    <body>
+      <trans-unit id="6a93039d" xml:space="preserve">
+        <source># graphprototype.get</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="27b69e53" xml:space="preserve">
+        <source>### Description
+
+`integer/array graphprototype.get(object parameters)`
+
+The method allows to retrieve graph prototypes according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="de0f74af" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|discoveryids|ID/array|Return only graph prototypes that belong to the given discovery rules.|
+|graphids|ID/array|Return only graph prototypes with the given IDs.|
+|groupids|ID/array|Return only graph prototypes that belong to hosts or templates in the given host groups or template groups.|
+|hostids|ID/array|Return only graph prototypes that belong to the given hosts.|
+|inherited|boolean|If set to `true` return only graph prototypes inherited from a template.|
+|itemids|ID/array|Return only graph prototypes that contain the given item prototypes.|
+|templated|boolean|If set to `true` return only graph prototypes that belong to templates.|
+|templateids|ID/array|Return only graph prototypes that belong to the given templates.|
+|selectDiscoveryRule|query|Return a [`discoveryRule`](/manual/api/reference/discoveryrule/object#lld-rule) property with the LLD rule that the graph prototype belongs to.|
+|selectGraphItems|query|Return a [`gitems`](/manual/api/reference/graphitem/object) property with the graph items used in the graph prototype.|
+|selectHostGroups|query|Return a [`hostgroups`](/manual/api/reference/hostgroup/object) property with the host groups that the graph prototype belongs to.|
+|selectHosts|query|Return a [`hosts`](/manual/api/reference/host/object) property with the hosts that the graph prototype belongs to.|
+|selectItems|query|Return an `items` property with the [items](/manual/api/reference/item/object) and [item prototypes](/manual/api/reference/itemprototype/object) used in the graph prototype.|
+|selectTemplateGroups|query|Return a [`templategroups`](/manual/api/reference/templategroup/object) property with the template groups that the graph prototype belongs to.|
+|selectTemplates|query|Return a [`templates`](/manual/api/reference/template/object) property with the templates that the graph prototype belongs to.|
+|filter|object|Return only those results that exactly match the given filter.&lt;br&gt;&lt;br&gt;Accepts an object, where the keys are property names, and the values are either a single value or an array of values to match against.&lt;br&gt;&lt;br&gt;Does not support properties of `text` [data type](/manual/api/reference_commentary#data-types).&lt;br&gt;&lt;br&gt;Supports additional properties:&lt;br&gt;`host` - technical name of the host that the graph prototype belongs to;&lt;br&gt;`hostid` - ID of the host that the graph prototype belongs to.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `graphid`, `name`, `graphtype`, `discovered`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectGroups&lt;br&gt;(deprecated)|query|This parameter is deprecated, please use `selectHostGroups` or `selectTemplateGroups` instead.&lt;br&gt;Return a `groups` property with the host groups and template groups that the graph prototype belongs to.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="62edff03" xml:space="preserve">
+        <source>#### Retrieving graph prototypes from an LLD rule
+
+Retrieve all graph prototypes from an LLD rule.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphprototype.get",
+    "params": {
+        "output": "extend",
+        "discoveryids": "27426"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "graphid": "1017",
+            "name": "Disk space usage {#FSNAME}",
+            "width": "600",
+            "height": "340",
+            "yaxismin": "0.0000",
+            "yaxismax": "0.0000",
+            "templateid": "442",
+            "show_work_period": "0",
+            "show_triggers": "0",
+            "graphtype": "2",
+            "show_legend": "1",
+            "show_3d": "1",
+            "percent_left": "0.0000",
+            "percent_right": "0.0000",
+            "ymin_type": "0",
+            "ymax_type": "0",
+            "ymin_itemid": "0",
+            "ymax_itemid": "0",
+            "discover": "0"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e4f96e80" xml:space="preserve">
+        <source>### See also
+
+-   [Discovery
+    rule](/manual/api/reference/discoveryrule/object#discovery-rule)
+-   [Graph item](/manual/api/reference/graphitem/object#graph-item)
+-   [Item](/manual/api/reference/item/object#item)
+-   [Host](/manual/api/reference/host/object#host)
+-   [Host group](/manual/api/reference/hostgroup/object#host-group)
+-   [Template](/manual/api/reference/template/object#template)
+-   [Template group](/manual/api/reference/templategroup/object#template-group)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="fc80fda8" xml:space="preserve">
+        <source>### Source
+
+CGraphPrototype::get() in
+*ui/include/classes/api/services/CGraphPrototype.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/graphprototype/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

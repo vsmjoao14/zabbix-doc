@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/hosts/hostupdate.md">
+    <body>
+      <trans-unit id="1c6301ba" xml:space="preserve">
+        <source># 4 Mass update</source>
+        <target># 4 Atualização em massa</target>
+      </trans-unit>
+      <trans-unit id="7205743f" xml:space="preserve">
+        <source>#### Overview
+
+Sometimes you may want to change some attribute for a number of hosts at
+once. Instead of opening each individual host for editing, you may use
+the mass update function for that.</source>
+        <target>#### Visão geral
+
+Às vezes, você pode querer alterar algum atributo para vários hosts de uma só vez. Em vez de abrir cada host individualmente para edição, você pode usar a função de atualização em massa para isso.</target>
+      </trans-unit>
+      <trans-unit id="929367ac" xml:space="preserve">
+        <source>#### Using mass update
+
+To mass-update some hosts, do the following:
+
+-   Mark the checkboxes before the hosts you want to update in the [host
+    list](/manual/web_interface/frontend_sections/data_collection/hosts)
+-   Click on *Mass update* below the list
+-   Navigate to the tab with required attributes (*Host*, *IPMI*,
+    *Tags*, *Macros*, *Inventory*, *Encryption* or *Value mapping*)
+-   Mark the checkboxes of any attribute to update and enter a new value
+    for them
+
+![](../../../../assets/en/manual/config/hosts/host_mass.png){width="600"}
+
+The following options are available when selecting the respective button
+for **template** linkage update:
+
+-   *Link* - specify which additional templates to link
+-   *Replace* - specify which templates to link while unlinking any
+    template that was linked to the hosts before
+-   *Unlink* - specify which templates to unlink
+
+To specify the templates to link/unlink start typing the template name
+in the auto-complete field until a dropdown appears offering the
+matching templates. Just scroll down to select the required template.
+
+The *Clear when unlinking* option will allow to not only unlink any
+previously linked templates, but also remove all elements inherited from
+them (items, triggers, etc.).
+
+The following options are available when selecting the respective button
+for **host group** update:
+
+-   *Add* - allows to specify additional host groups from the existing
+    ones or enter completely new host groups for the hosts
+-   *Replace* - will remove the host from any existing host groups and
+    replace them with the one(s) specified in this field (existing or
+    new host groups)
+-   *Remove* - will remove specific host groups from hosts
+
+These fields are auto-complete - starting to type in them offers a
+dropdown of matching host groups. If the host group is new, it also
+appears in the dropdown and it is indicated by *(new)* after the string.
+Just scroll down to select.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_c.png)
+
+![](../../../../assets/en/manual/config/hosts/host_mass_d.png)
+
+User macros, {INVENTORY.\*} macros, {HOST.HOST}, {HOST.NAME}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} and {HOST.ID} macros are supported in [tags](/manual/config/tagging).
+Note that tags with the same name but different values are not considered 'duplicates' and can be added to the same host.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_e.png)
+
+The following options are available when selecting the respective button
+for macros update:
+
+-   *Add* - allows to specify additional user macros for the hosts. If
+    *Update existing* checkbox is checked, value, type and description
+    for the specified macro name will be updated. If unchecked, if a
+    macro with that name already exist on the host(s), it will not be
+    updated.
+-   *Update* - will replace values, types and descriptions of macros
+    specified in this list. If *Add missing* checkbox is checked, macro
+    that didn't previously exist on a host will be added as new macro.
+    If unchecked, only macros that already exist on a host will be
+    updated.
+-   *Remove* - will remove specified macros from hosts. If *Except
+    selected* box is checked, all macros except specified in the list
+    will be removed. If unchecked, only macros specified in the list
+    will be removed.
+-   *Remove all* - will remove all user macros from hosts. If *I confirm
+    to remove all macros* checkbox is not checked, a new popup window
+    will open asking to confirm removal of all macros.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_f.png)
+
+To be able to mass update inventory fields, the *Inventory mode* should
+be set to 'Manual' or 'Automatic'.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_g.png)
+
+![](../../../../assets/en/manual/config/hosts/host_mass_h.png)
+
+Buttons with the following options are available for value map update:
+
+-   *Add* - add value maps to the hosts. If you mark *Update existing*,
+    all properties of the value map with this name will be updated.
+    Otherwise, if a value map with that name already exists, it will not
+    be updated.
+-   *Update* - update existing value maps. If you mark *Add missing*, a
+    value map that didn't previously exist on a host will be added as a
+    new value map. Otherwise only the value maps that already exist on a
+    host will be updated.
+-   *Rename* - give new name to an existing value map
+-   *Remove* - remove the specified value maps from the hosts. If you
+    mark *Except selected*, all value maps will be removed **except**
+    the ones that are specified.
+-   *Remove all* - remove all value maps from the hosts. If the *I
+    confirm to remove all value maps* checkbox is not marked, a new
+    popup window will open asking to confirm the removal.
+
+When done with all required changes, click on *Update*. The attributes
+will be updated accordingly for all the selected hosts.</source>
+        <target>#### Usando atualização em massa
+
+Para atualizar em massa alguns hosts, faça o seguinte:
+
+-   Marque as caixas de seleção antes dos hosts que deseja atualizar na [lista de hosts](/manual/web_interface/frontend_sections/data_collection/hosts)
+-   Clique em *Atualizar em massa* abaixo da lista
+-   Navegue até a aba com os atributos necessários (*Host*, *IPMI*, *Tags*, *Macros*, *Inventário*, *Criptografia* ou *Mapeamento de valores*)
+-   Marque as caixas de seleção de qualquer atributo a ser atualizado e insira um novo valor para eles
+
+![](../../../../assets/en/manual/config/hosts/host_mass.png){width="600"}
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão para atualização de vínculo de **template**:
+
+-   *Vincular* - especifique quais templates adicionais vincular
+-   *Substituir* - especifique quais templates vincular, desvinculando qualquer template que estava vinculado aos hosts anteriormente
+-   *Desvincular* - especifique quais templates desvincular
+
+Para especificar os templates a serem vinculados/desvinculados, comece a digitar o nome do template no campo de auto-completar até que um menu suspenso apareça oferecendo os templates correspondentes. Basta rolar para baixo para selecionar o template desejado.
+
+A opção *Limpar ao desvincular* permitirá não apenas desvincular quaisquer templates vinculados anteriormente, mas também remover todos os elementos herdados deles (items, triggers, etc.).
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão para atualização de **grupo de hosts**:
+
+-   *Adicionar* - permite especificar grupos de hosts adicionais dos existentes ou inserir grupos de hosts completamente novos para os hosts
+-   *Substituir* - removerá o host de quaisquer grupos de hosts existentes e os substituirá pelos especificados neste campo (grupos de hosts existentes ou novos)
+-   *Remover* - removerá grupos de hosts específicos dos hosts
+
+Esses campos são de auto-completar - ao começar a digitar neles, é exibido um menu suspenso com grupos de hosts correspondentes. Se o grupo de hosts for novo, ele também aparecerá no menu suspenso e será indicado por *(novo)* após a string. Basta rolar para baixo para selecionar.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_c.png)
+
+![](../../../../assets/en/manual/config/hosts/host_mass_d.png)
+
+Macros de usuário, macros {INVENTORY.\*}, {HOST.HOST}, {HOST.NAME}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {HOST.PORT} e {HOST.ID} são suportadas em [tags](/manual/config/tagging).
+Observe que tags com o mesmo nome, mas valores diferentes, não são consideradas 'duplicadas' e podem ser adicionadas ao mesmo host.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_e.png)
+
+As seguintes opções estão disponíveis ao selecionar o respectivo botão para atualização de macros:
+
+-   *Adicionar* - permite especificar macros de usuário adicionais para os hosts. Se a caixa *Atualizar existentes* estiver marcada, o valor, tipo e descrição para o nome da macro especificada serão atualizados. Se desmarcada, se uma macro com esse nome já existir no(s) host(s), ela não será atualizada.
+-   *Atualizar* - substituirá valores, tipos e descrições das macros especificadas nesta lista. Se a caixa *Adicionar ausentes* estiver marcada, a macro que não existia anteriormente em um host será adicionada como nova macro. Se desmarcada, apenas macros que já existem em um host serão atualizadas.
+-   *Remover* - removerá as macros especificadas dos hosts. Se a caixa *Exceto selecionadas* estiver marcada, todas as macros, exceto as especificadas na lista, serão removidas. Se desmarcada, apenas as macros especificadas na lista serão removidas.
+-   *Remover todas* - removerá todas as macros de usuário dos hosts. Se a caixa *Confirmo a remoção de todas as macros* não estiver marcada, uma nova janela pop-up será aberta solicitando a confirmação da remoção de todas as macros.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_f.png)
+
+Para poder atualizar em massa os campos de inventário, o *Modo de inventário* deve ser definido como 'Manual' ou 'Automático'.
+
+![](../../../../assets/en/manual/config/hosts/host_mass_g.png)
+
+![](../../../../assets/en/manual/config/hosts/host_mass_h.png)
+
+Botões com as seguintes opções estão disponíveis para atualização de mapeamento de valores:
+
+-   *Adicionar* - adiciona mapeamentos de valores aos hosts. Se você marcar *Atualizar existentes*, todas as propriedades do mapeamento de valores com esse nome serão atualizadas. Caso contrário, se um mapeamento de valores com esse nome já existir, ele não será atualizado.
+-   *Atualizar* - atualiza mapeamentos de valores existentes. Se você marcar *Adicionar ausentes*, um mapeamento de valores que não existia anteriormente em um host será adicionado como novo mapeamento de valores. Caso contrário, apenas os mapeamentos de valores que já existem em um host serão atualizados.
+-   *Renomear* - atribui um novo nome a um mapeamento de valores existente
+-   *Remover* - remove os mapeamentos de valores especificados dos hosts. Se você marcar *Exceto selecionados*, todos os mapeamentos de valores serão removidos **exceto** os que estão especificados.
+-   *Remover todos* - remove todos os mapeamentos de valores dos hosts. Se a caixa *Confirmo a remoção de todos os mapeamentos de valores* não estiver marcada, uma nova janela pop-up será aberta solicitando a confirmação da remoção.
+
+Quando terminar todas as alterações necessárias, clique em *Atualizar*. Os atributos serão atualizados de acordo para todos os hosts selecionados.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

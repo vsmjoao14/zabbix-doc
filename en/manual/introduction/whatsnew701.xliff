@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/introduction/whatsnew701.md">
+    <body>
+      <trans-unit id="5ec0c7f0" xml:space="preserve">
+        <source># 6 What's new in Zabbix 7.0.1
+
+See [breaking changes](/manual/installation/upgrade_notes_701#breaking_changes) for this version.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b189cf87" xml:space="preserve">
+        <source>## Items</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4aa20d72" xml:space="preserve">
+        <source>#### VMware event log monitoring
+
+The [vmware.eventlog](/manual/vm_monitoring/vmware_keys#vmware.eventlog) item now also returns user information.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eb3b2d28" xml:space="preserve">
+        <source>#### DNS service performance
+
+The [net.dns.perf](/manual/config/items/itemtypes/zabbix_agent/#net.dns.perf) item now returns a response time instead of `0` when the DNS server responds with an error code (for example, `NXDOMAIN` or `SERVFAIL`).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="398808fd" xml:space="preserve">
+        <source>#### More secure JavaScript preprocessing
+
+The JavaScript function [atob](/manual/config/items/preprocessing/javascript/javascript_objects#global-javscript-functions) now returns an array of 8-bit unsigned integers instead of a decoded string.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="a6fc8de0" xml:space="preserve">
+        <source>## Frontend</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="21772542" xml:space="preserve">
+        <source>#### Pie chart visual options
+
+With the [*Pie chart*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#displaying-options) widget set to display a doughnut chart, you can now configure the *Stroke width* parameter - the width of the chart sector border.
+
+Additionally, when hovering over a sector, it now enlarges outward for a smoother visual effect, replacing the previous pop-out behavior.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="70fb0ad8" xml:space="preserve">
+        <source>#### Pie chart and Graph data source options
+
+The "Item list" type data sets for [*Graph*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set) and [*Pie chart*](/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart#data-set) widgets now support selecting compatible widgets as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for items.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="27c969c8" xml:space="preserve">
+        <source>## Templates</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7566f5b7" xml:space="preserve">
+        <source>
+For new templates and changes to existing templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.1).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="77b04b84" xml:space="preserve">
+        <source>## Databases</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ee4d11aa" xml:space="preserve">
+        <source>#### MySQL 8.4 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MySQL is now 8.4.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="12e5bf66" xml:space="preserve">
+        <source>#### MariaDB 11.4 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for MariaDB is now 11.4.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1883ad86" xml:space="preserve">
+        <source>#### TimescaleDB 2.15 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.15.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew701.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

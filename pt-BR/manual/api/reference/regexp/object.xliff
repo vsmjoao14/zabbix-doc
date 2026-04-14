@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/regexp/object.md">
+    <body>
+      <trans-unit id="da0b13a3" xml:space="preserve">
+        <source># Regular expression object
+
+The following objects are directly related to the `regexp` API.</source>
+        <target># Objeto de expressão regular
+
+Os seguintes objetos estão diretamente relacionados à API `regexp`.</target>
+      </trans-unit>
+      <trans-unit id="37784778" xml:space="preserve">
+        <source>### Regular expression
+
+The global regular expression object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|regexpid|ID|ID of the regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|test\_string|string|Test string.|</source>
+        <target>### Expressão regular
+
+O objeto de expressão regular global possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|regexpid|ID|ID da expressão regular.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome da expressão regular.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|test\_string|string|String de teste.|</target>
+      </trans-unit>
+      <trans-unit id="ecdb1dfd" xml:space="preserve">
+        <source>### Expressions
+
+The expressions object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|expression|string|Regular expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|expression\_type|integer|Type of Regular expression.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Character string included;&lt;br&gt;1 - Any character string included;&lt;br&gt;2 - Character string not included;&lt;br&gt;3 - Result is TRUE;&lt;br&gt;4 - Result is FALSE.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|exp\_delimiter|string|Expression delimiter.&lt;br&gt;&lt;br&gt;Default value: `","`.&lt;br&gt;&lt;br&gt;Possible values: `","` or `"."`, or `"/"`.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `expression_type` is set to "Any character string included"|
+|case\_sensitive|integer|Case sensitivity.&lt;br&gt;&lt;br&gt;Default value: `0`.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Case insensitive;&lt;br&gt;1 - Case sensitive.|</source>
+        <target>### Expressões
+
+O objeto de expressões possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|expression|string|Expressão regular.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|expression\_type|integer|Tipo de expressão regular.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - String de caracteres incluída;&lt;br&gt;1 - Qualquer string de caracteres incluída;&lt;br&gt;2 - String de caracteres não incluída;&lt;br&gt;3 - Resultado é VERDADEIRO;&lt;br&gt;4 - Resultado é FALSO.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|exp\_delimiter|string|Delimitador de expressão.&lt;br&gt;&lt;br&gt;Valor padrão: `","`.&lt;br&gt;&lt;br&gt;Valores possíveis: `","` ou `"."`, ou `"/"`.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `expression_type` estiver definido como "Qualquer string de caracteres incluída"|
+|case\_sensitive|integer|Sensibilidade a maiúsculas/minúsculas.&lt;br&gt;&lt;br&gt;Valor padrão: `0`.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não diferencia maiúsculas de minúsculas;&lt;br&gt;1 - Diferencia maiúsculas de minúsculas.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

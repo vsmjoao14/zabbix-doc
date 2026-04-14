@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/file_structure.md">
+    <body>
+      <trans-unit id="7b40086b" xml:space="preserve">
+        <source>
+# Module file structure
+
+All code related to a module is stored in a single directory inside the **modules** directory of your Zabbix frontend installation (for example, *zabbix/ui/modules*).</source>
+        <target># Estrutura do arquivo do módulo
+
+Todo o código relacionado a um módulo é armazenado em um único diretório dentro de **modules** do seu Zabbix frontend (por exemplo, *zabbix/ui/modules*).</target>
+      </trans-unit>
+      <trans-unit id="dffd3e26" xml:space="preserve">
+        <source>### Module file tree
+
+````yaml
+example_module_directory/          (required)
+   manifest.json                   (required)  Metadata and action definition.
+   Module.php                                  Module initialization and event handling.
+   actions/                                    Action controller files.
+       SomethingView.php
+       SomethingCreate.php
+       SomethingDelete.php
+       data_export/
+           ExportAsXml.php
+           ExportAsExcel.php
+   views/                                      View files.
+       example.something.view.php
+       example.something.delete.php
+   assets/                                     Any additional files to be used in views. Must be specified in manifest.json.
+       js/                                     JavaScript files used in views.
+           example.something.view.js.php
+       css/                                    CSS files used in views.
+           example.something.css
+        image.png                              Images used in views.
+        example.something.file                 Any file for using in views.
+````</source>
+        <target>### Árvore de arquivos do módulo
+
+````yaml
+example_module_directory/ (required)
+   manifest.json (required) Metadados e definição de ação.
+   Module.php Inicialização do módulo e tratamento de eventos.
+   actions/ Arquivos do controlador de ação.
+   SomethingView.php
+   SomethingCreate.php
+   SomethingDelete.php
+   data_export/
+   ExportAsXml.php
+   ExportAsExcel.php
+   views/ Visualizar arquivos.
+   example.something.view.php
+   example.something.delete.php
+   assets/ Quaisquer arquivos adicionais a serem usados nas visualizações. Deve ser especificado em manifest.json.
+   js/ Arquivos JavaScript usados nas exibições.
+   example.something.view.js.php
+   css/ Arquivos CSS usados em visualizações.
+   example.something.css
+   image.png Imagens usadas nas exibições.
+   example.something.file Qualquer arquivo para uso em visualizações.
+````</target>
+      </trans-unit>
+      <trans-unit id="1d438d3e" xml:space="preserve">
+        <source>### Writing a module
+
+A sample module writing process consists of the following steps (where available, click on the file or folder name to view additional details about the step):
+
+1. Create a new directory for the module inside **zabbix/ui/modules/**.
+2. Add [manifest.json](/devel/modules/file_structure/manifest) file with module metadata.
+3. Create *[views](/devel/modules/file_structure/views)* folder and define a module view(s).
+4. Create *[actions](/devel/modules/file_structure/actions)* folder and define a module action(s).
+5. Create Module.php (or Widget.php for dashboard widgets) file and define initialization and event handling rules.
+6. Create *[assets](/devel/modules/file_structure/assets)* folder for JavaScript files (place into *assets/js*), CSS styles (place into *assets/css*), or any other additional files.
+7. Make sure to specify required views, actions and asset files in the manifest.json.
+8. [Register](/devel/modules/file_structure/register) the module in Zabbix frontend and start using it.
+
+:::notetip
+You can register and enable a module as soon as you create manifest.json file.
+Once the module is enabled, you can preview all changes made to module files immediately by refreshing Zabbix frontend.
+:::</source>
+        <target>### Escrevendo um módulo
+
+Um exemplo do processo de escrita de módulo consiste nas seguintes etapas (quando disponível, clique no nome do arquivo ou da pasta para exibir detalhes adicionais sobre a etapa):
+
+1. Crie um novo diretório para o módulo dentro de **zabbix/ui/modules/**.
+2. Adicione o arquivo [manifest.json](/devel/modules/file_structure/manifest) com os metadados do módulo.
+3. Crie a pasta *[views](/devel/modules/file_structure/views)* e defina uma ou mais visualizações do módulo.
+4. Crie a pasta *[actions](/devel/modules/file_structure/actions)* e defina uma ou mais ações do módulo.
+5. Crie o arquivo Module.php (ou Widget.php para widgets do dashboard) e defina as regras de inicialização e de tratamento de eventos.
+6. Crie a pasta *[assets](/devel/modules/file_structure/assets)* para arquivos JavaScript (coloque em *assets/js*), estilos CSS (coloque em *assets/css*) ou quaisquer outros arquivos adicionais.
+7. Certifique-se de especificar as exibições, ações e arquivos de ativos necessários no manifest.json.
+8. [Registre](/devel/modules/file_structure/register) o módulo no front-end do Zabbix e comece a usá-lo.
+
+:::Observação
+Você pode registrar e ativar um módulo assim que criar o arquivo manifest.json.
+Quando o módulo estiver habilitado, você poderá visualizar todas as alterações feitas nos arquivos do módulo imediatamente, atualizando o front-end do Zabbix.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

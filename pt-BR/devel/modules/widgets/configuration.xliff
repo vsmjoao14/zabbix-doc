@@ -1,0 +1,460 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/widgets/configuration.md">
+    <body>
+      <trans-unit id="f7477fb0" xml:space="preserve">
+        <source># Configuration
+
+This page describes classes that can be used to create a widget configuration view with custom configuration fields.
+The widget configuration view is the part of the widget that allows the user to configure widget parameters for [presentation](/presentation).</source>
+        <target># Configuração
+
+Esta página descreve as classes que podem ser usadas para criar uma visualização de configuração do widget com campos de configuração personalizados.
+A exibição de configuração do widget é a parte do widget que permite ao usuário configurar os parâmetros do widget para [presentation](/presentation).</target>
+      </trans-unit>
+      <trans-unit id="adf59b13" xml:space="preserve">
+        <source>### Widget
+
+Primary widget class, extends the base class of all dashboard widgets - *CWidget*.
+Required for overriding the default widget behavior.
+
+The *Widget* class should be located in the root directory of the widget (for example, *zabbix/ui/modules/my_custom_widget*).
+
+**Widget.php example**
+
+```php
+&lt;?php
+
+namespace Modules\MyCustomWidget;
+
+use Zabbix\Core\CWidget;
+
+class Widget extends CWidget {
+
+    public const MY_CONSTANT = 0;
+
+    public function getTranslationStrings(): array {
+        return [
+            'class.widget.js' =&gt; [
+                'No data' =&gt; _('No data')
+            ]
+        ];
+    }
+}
+```</source>
+        <target>### Widget
+
+Classe primária de widget, estende a classe base de todos os widgets do painel - *CWidget*.
+Necessário para substituir o comportamento padrão do widget.
+
+A classe *Widget* deve estar localizada no diretório raiz do widget (por exemplo, *ui/modules/my_custom_widget*).
+
+Exemplo de **Widget.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyCustomWidget;
+
+use Zabbix\Core\CWidget;
+
+class Widget extends CWidget {
+
+    public const MY_CONSTANT = 0;
+
+    função pública getTranslationStrings(): array {
+        retorna [
+            'class.widget.js' =&gt; [
+                'Sem dados' =&gt; _('Sem dados')
+            ]
+        ];
+    }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="1ff26877" xml:space="preserve">
+        <source>### WidgetForm
+
+The *WidgetForm* class extends the default class *CWidgetForm* and contains a set of [*CWidgetField*](#cwidgetfield) fields
+that are required for defining widget configuration storage structure in the database and handling input validation.
+
+The *WidgetForm* class should be located in the *includes* directory.
+If the class has a different name, the name should be specified in the [*widget/form_class*](/devel/modules/file_structure/manifest#widget) parameter in the *manifest.json* file.
+
+**includes/WidgetForm.php example**
+
+```php
+&lt;?php
+
+namespace Modules\MyCustomWidget\Includes;
+
+use Modules\MyCustomWidget\Widget;
+
+use Zabbix\Widgets\{
+    CWidgetField,
+    CWidgetForm
+};
+
+use Zabbix\Widgets\Fields\{
+    CWidgetFieldMultiSelectItem,
+    CWidgetFieldTextBox,
+    CWidgetFieldColor
+};
+
+
+class WidgetForm extends CWidgetForm {
+
+    public const DEFAULT_COLOR_PALETTE = [
+        'FF465C', 'B0AF07', '0EC9AC', '524BBC', 'ED1248', 'D1E754', '2AB5FF', '385CC7', 'EC1594', 'BAE37D',
+        '6AC8FF', 'EE2B29', '3CA20D', '6F4BBC', '00A1FF', 'F3601B', '1CAE59', '45CFDB', '894BBC', '6D6D6D'
+    ];
+
+    public function addFields(): self {
+        return $this
+            -&gt;addField(
+                (new CWidgetFieldMultiSelectItem('itemid', _('Item')))
+                    -&gt;setFlags(CWidgetField::FLAG_NOT_EMPTY | CWidgetField::FLAG_LABEL_ASTERISK)
+                    -&gt;setMultiple(false)
+            )
+            -&gt;addField(
+                new CWidgetFieldTextBox('description', _('Description'))
+            )
+            -&gt;addField(
+                (new CWidgetFieldColor('chart_color', _('Color')))-&gt;setDefault('FF0000')
+            );
+    }
+}
+```</source>
+        <target>### WidgetForm
+
+A classe *WidgetForm* estende a classe padrão *CWidgetForm* e contém um conjunto de campos [*CWidgetField*](#cwidgetfield) que são necessários para definir a estrutura de armazenamento da configuração do widget no banco de dados e manipular a validação de entrada.
+
+A classe *WidgetForm* deve estar localizada no diretório *includes*.
+Se a classe tiver um nome diferente, o nome deverá ser especificado no parâmetro [*widget/form_class*](/devel/modules/file_structure/manifest#widget) no arquivo *manifest.json*.
+
+Exemplo de **includes/WidgetForm.php**
+
+```php
+&lt;?php
+
+namespace Modules\MyCustomWidget\Includes;
+
+use Modules\MyCustomWidget\Widget;
+
+use Zabbix\Widgets\{
+    CWidgetField,
+    CWidgetForm
+};
+
+use Zabbix\Widgets\Fields\{
+    CWidgetFieldMultiSelectItem,
+    CWidgetFieldTextBox,
+    CWidgetFieldColor
+};
+
+class WidgetForm extends CWidgetForm {
+
+    função pública addFields(): self {
+        return $this
+            -&gt;addField(
+                (novo CWidgetFieldMultiSelectItem('itemid', _('Item')))
+                    -&gt;setFlags(CWidgetField::FLAG_NOT_EMPTY | CWidgetField::FLAG_LABEL_ASTERISK)
+                    -&gt;setMultiple(false)
+                    -&gt;setFilterParameter('numeric', true)
+            )
+            -&gt;addField(
+                new CWidgetFieldTextBox('description', _('Description'))
+            )
+            -&gt;addField(
+                (new CWidgetFieldColor('chart_color', _('Color')))-&gt;setDefault('FF0000')
+            );
+    }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="61f06fc3" xml:space="preserve">
+        <source>### CWidgetFormView
+
+The *CWidgetFormView* class is required for specifying the presentation logic of the fields defined in the *WidgetForm* class,
+determining their appearance and behavior when rendered in the configuration view.
+
+The *CWidgetFormView* class supports the following methods:
+
+-   *addField()* - receives an instance of the *CWidgetFieldView* class as a parameter;
+    each [*CWidgetField*](#cwidgetfield) class, has a respective *CWidgetFieldView* class for using in the widget configuration view.
+-   *addFieldset()* - receives an instance of the *CWidgetFieldsGroupView* class that combines fields into a collapsible container.
+-   *addFieldsGroup()* - receives an instance of *CWidgetFormFieldsetCollapsibleView* that visually (with a border) combines fields into a group.
+-   *includeJsFile()* - allows to add a JavaScript file to the widget configuration view.
+-   *addJavaScript()* - allows to add inline JavaScript that will be executed as soon as the widget configuration view is loaded.
+
+The *CWidgetFormView* class should be located in the *views* directory.
+
+**views/widget.edit.php example**
+
+```php
+&lt;?php
+
+/**
+ * My custom widget form view.
+ *
+ * @var CView $this
+ * @var array $data
+ */
+
+use Modules\MyCustomWidget\Includes\WidgetForm;
+
+(new CWidgetFormView($data))
+    -&gt;addField(
+        (new CWidgetFieldMultiSelectItemView($data['fields']['itemid']))-&gt;setPopupParameter('numeric', true)
+    )
+    -&gt;addFieldset(
+        (new CWidgetFormFieldsetCollapsibleView(_('Advanced configuration')))
+            -&gt;addField(
+                new CWidgetFieldTextBoxView($data['fields']['description'])
+            )
+            -&gt;addField(
+                new CWidgetFieldColorView($data['fields']['chart_color'])
+            )
+    )
+    -&gt;includeJsFile('widget.edit.js.php')
+    -&gt;addJavaScript('my_custom_widget_form.init('.json_encode([
+        'color_palette' =&gt; WidgetForm::DEFAULT_COLOR_PALETTE
+    ]).');')
+    -&gt;show();
+```</source>
+        <target>### CWidgetFormView
+
+A classe *CWidgetFormView* é necessária para especificar a lógica de apresentação dos campos definidos na classe *WidgetForm*,
+determinando sua aparência e comportamento quando renderizados na exibição de configuração.
+
+A classe *CWidgetFormView* é compatível com os seguintes métodos:
+
+- *addField()* - recebe uma instância da classe *CWidgetFieldView* como parâmetro;
+    Cada classe [*CWidgetField*](#cwidgetfield) tem uma respectiva classe *CWidgetFieldView* para uso na exibição de configuração do widget.
+- *includeJsFile()* - permite adicionar um arquivo JavaScript à visualização de configuração do widget.
+- *addJavaScript()* - permite adicionar JavaScript em linha que será executado assim que a visualização de configuração do widget for carregada.
+
+A classe *CWidgetFormView* deve estar localizada no diretório *views*.
+
+Exemplo de **views/widget.edit.php**
+
+```php
+&lt;?php
+    
+/**
+ * Minha visualização de formulário de widget personalizado.
+ *
+ * @var CView $this
+ * @var array $data
+ */
+
+use Zabbix\Widgets\Fields\CWidgetFieldGraphDataSet;
+
+(novo CWidgetFormView($data))
+    -&gt;addField(
+        new CWidgetFieldMultiSelectItemView($data['fields']['itemid'], $data['captions']['items']['itemid'])
+    )
+    -&gt;addField(
+        new CWidgetFieldTextBoxView($data['fields']['description']),
+        'js-advanced-configuration'
+    )
+    -&gt;addField(
+        new CWidgetFieldColorView($data['fields']['chart_color']),
+        'js-advanced-configuration'
+    )
+    -&gt;includeJsFile('widget.edit.js.php')
+    -&gt;addJavaScript('my_widget_form.init('.json_encode([
+        'color_palette' =&gt; CWidgetFieldGraphDataSet::DEFAULT_COLOR_PALETTE
+    ], JSON_THROW_ON_ERROR).');')
+    -&gt;show();
+```</target>
+      </trans-unit>
+      <trans-unit id="d1c62429" xml:space="preserve">
+        <source>### JavaScript
+
+A JavaScript class can be used to add dynamic behavior and interactivity to the widget configuration view.
+For example, you can initialize a color picker, defined in the [*CWidgetFormView*](#cwidgetformview) class.
+
+The JavaScript class should be loaded with the form, therefore it should be referenced in the [*CWidgetFormView*](#cwidgetformview) class by using the methods *includeJsFile()* and *addJavaScript()*.
+
+In the example below, a singleton class instance is immediately created and stored under the *window.my_custom_widget_form* name.
+Thus, opening the form for the second time will re-create the instance.
+
+The JavaScript class should be located in the *views* directory.
+
+**views/widget.edit.js.php example**
+
+```php
+&lt;?php
+
+use Modules\MyCustomWidget\Widget;
+
+?&gt;
+
+window.my_custom_widget_form = new class {
+
+    init({color_palette}) {
+        colorPalette.setThemeColors(color_palette);
+
+        for (const colorpicker of jQuery('.&lt;?= ZBX_STYLE_COLOR_PICKER ?&gt; input')) {
+            jQuery(colorpicker).colorpicker();
+        }
+
+        const overlay = overlays_stack.getById('widget_properties');
+
+        for (const event of ['overlay.reload', 'overlay.close']) {
+            overlay.$dialogue[0].addEventListener(event, () =&gt; { jQuery.colorpicker('hide'); });
+        }
+    }
+};
+```</source>
+        <target>### JavaScript
+
+Uma classe JavaScript pode ser usada para adicionar comportamento dinâmico e interatividade à visualização de configuração do widget.
+Por exemplo, você pode inicializar um seletor de cores, definido na classe [*CWidgetFormView*](#cwidgetformview).
+
+A classe JavaScript deve ser carregada com o formulário, portanto, deve ser referenciada na classe [*CWidgetFormView*](#cwidgetformview) usando os métodos *includeJsFile()* e *addJavaScript()*.
+
+No exemplo abaixo, uma instância de classe singleton é imediatamente criada e armazenada sob o nome *window.my_custom_widget_form*.
+Assim, abrir o formulário pela segunda vez recriará a instância.
+
+A classe JavaScript deve estar localizada no diretório *views*.
+
+**Exemplo de views/widget.edit.js.php**
+
+```php
+&lt;?php
+
+use Modules\MyCustomWidget\Widget;
+
+?&gt;
+
+window.my_custom_widget_form = new class {
+
+init({color_palette}) {
+colorPalette.setThemeColors(color_palette);
+
+for (const colorpicker de jQuery('.&lt;?= ZBX_STYLE_COLOR_PICKER ?&gt; input')) {
+jQuery(colorpicker).colorpicker();
+}
+
+const overlay = overlays_stack.getById('widget_properties');
+
+for (const event de ['overlay.reload', 'overlay.close']) {
+overlay.$dialogue[0].addEventListener(event, () =&gt; { jQuery.colorpicker('hide'); });
+}
+}
+};
+```</target>
+      </trans-unit>
+      <trans-unit id="708ecb6b" xml:space="preserve">
+        <source>### CWidgetField
+
+The *CWidgetField* class is a base class from which all form field classes (*CWidgetFieldCheckBox*, *CWidgetFieldTextArea*, *CWidgetFieldRadioButtonList*, etc.) are inherited.
+Classes extending *CWidgetField* are responsible for receiving, saving, and validating widget configuration values.
+
+The following *CWidgetField* classes are available.
+
+|CWidgetField class|Database field type|Description|
+|----|----|----------|
+|*CWidgetFieldCheckBox*|int32|Single checkbox.|
+|*CWidgetFieldCheckBoxList*|array of int32|Multiple checkboxes under a single configuration field.|
+|*CWidgetFieldColor*|string|Color selection field.|
+|*CWidgetFieldColumnsList*|array of (multiple mixed)|Stores a table with custom columns of allowed types for use in the *Top hosts* widget.|
+|*CWidgetFieldDatePicker*|string|Date selection field.|
+|*CWidgetFieldIntegerBox*|int32|Field to enter an integer. Can be used to configure minimum and maximum values.|
+|*CWidgetFieldLatLng*|string|Text box that allows to enter comma-separated latitude, longitude, and map zoom level.|
+|*CWidgetFieldMultiSelect*|-|Base class for multiselect fields, extended by all *CWidgetFieldMultiSelect\** classes.|
+|*CWidgetFieldMultiSelectAction*|ID|Multiselect field for selecting actions from the list of actions defined in *Alerts → Actions*.|
+|*CWidgetFieldMultiSelectGraph*|ID|Multiselect field for selecting custom graphs.|
+|*CWidgetFieldMultiSelectGraphPrototype*|ID|Multiselect field for selecting custom graph prototypes.|
+|*CWidgetFieldMultiSelectGroup*|ID|Multiselect field for selecting host groups.|
+|*CWidgetFieldMultiSelectHost*|ID|Multiselect field for selecting hosts.|
+|*CWidgetFieldMultiSelectItem*|ID|Multiselect field for selecting items.|
+|*CWidgetFieldMultiSelectItemPrototype*|ID|Multiselect field for selecting item prototypes.|
+|*CWidgetFieldMultiSelectMap*|ID|Multiselect field for selecting maps.|
+|*CWidgetFieldMultiSelectMediaType*|ID|Multiselect field for selecting media types.|
+|*CWidgetFieldMultiSelectOverrideHost*|ID|Multiselect field for selecting a data source for hosts from a dashboard or another widget.|
+|*CWidgetFieldMultiSelectService*|ID|Multiselect field for selecting services.|
+|*CWidgetFieldMultiSelectSla*|ID|Multiselect field for selecting SLAs.|
+|*CWidgetFieldMultiSelectUser*|ID|Multiselect field for selecting users.|
+|*CWidgetFieldNavTree*|array of (multiple mixed)|Stores a navigation tree structure of maps for use in the *Map navigation tree* widget.|
+|*CWidgetFieldNumericBox*|string|Field to enter a float number.|
+|*CWidgetFieldPatternSelect*|-|Base class for pattern select fields, extended by all *CWidgetPatternSelect\** classes.|
+|*CWidgetFieldPatternSelectHost*|string|Multiselect field for selecting hosts. Supports host name patterns.|
+|*CWidgetFieldPatternSelectItem*|string|Multiselect field for selecting items. Supports item name patterns.|
+|*CWidgetFieldRadioButtonList*|int32|Radio box group that consists of one or more radio boxes.|
+|*CWidgetFieldRangeControl*|int32|Slider to select an integer type value.|
+|*CWidgetFieldReference*|string|Stores a unique identifier for this widget on the dashboard; used for widget communication.|
+|*CWidgetFieldSelect*|int32|Dropdown select box.|
+|*CWidgetFieldSeverities*|array of int32|*CWidgetFieldCheckBoxList* preset with trigger severities.|
+|*CWidgetFieldTags*|array of (string, int32, string)|Allows to configure one or more tag filter rows.|
+|*CWidgetFieldTextArea*|string|Text area for entering multi-line text.|
+|*CWidgetFieldTextBox*|string|Text box for entering single-line text.|
+|*CWidgetFieldThresholds*|array of (string, string)|Allows configuring color and number pairs.|
+|*CWidgetFieldTimePeriod*|array of string|Time period selecting field.|
+|*CWidgetFieldTimeZone*|string|Dropdown with timezones.|
+|*CWidgetFieldUrl*|string|Text box that allows to enter URLs.|
+
+::: noteclassic
+The maximum length for `int32` fields is 10 characters, `ID` fields 20 characters, and `string` fields 2048 characters.
+For composite types (e.g., `array of (string, int32, string)`), the limit applies to each element individually.
+Field-specific length restrictions can be set using methods such as `setMaxLength()`.
+:::</source>
+        <target>### CWidgetField
+
+A classe *CWidgetField* é uma classe base da qual todas as classes de campos de formulário (*CWidgetFieldCheckBox*, *CWidgetFieldTextArea*, *CWidgetFieldRadioButtonList* etc.) herdam.
+As classes que estendem *CWidgetField* são responsáveis por receber, salvar e validar os valores de configuração do widget.
+
+As seguintes classes *CWidgetField* estão disponíveis.
+
+|Classe CWidgetField|Tipo de campo no banco de dados|Descrição|
+|----|----|----------|
+|*CWidgetFieldCheckBox*|int32|Caixa de seleção única.|
+|*CWidgetFieldCheckBoxList*|array of int32|Múltiplas caixas de seleção em um único campo de configuração.|
+|*CWidgetFieldColor*|string|Campo de seleção de cor.|
+|*CWidgetFieldColumnsList*|array of (multiple mixed)|Armazena uma tabela com colunas personalizadas dos tipos permitidos para uso no widget *Top hosts*.|
+|*CWidgetFieldDatePicker*|string|Campo de seleção de data.|
+|*CWidgetFieldIntegerBox*|int32|Campo para inserir um número inteiro. Pode ser usado para configurar valores mínimo e máximo.|
+|*CWidgetFieldLatLng*|string|Caixa de texto que permite inserir latitude, longitude e nível de zoom do mapa separados por vírgula.|
+|*CWidgetFieldMultiSelect*|-|Classe base para campos de multisseleção, estendida por todas as classes *CWidgetFieldMultiSelect\**.|
+|*CWidgetFieldMultiSelectAction*|ID|Campo de multisseleção para selecionar ações da lista de ações definidas em *Alerts → Actions*.|
+|*CWidgetFieldMultiSelectGraph*|ID|Campo de multisseleção para selecionar gráficos personalizados.|
+|*CWidgetFieldMultiSelectGraphPrototype*|ID|Campo de multisseleção para selecionar protótipos de gráfico personalizados.|
+|*CWidgetFieldMultiSelectGroup*|ID|Campo de multisseleção para selecionar grupos de hosts.|
+|*CWidgetFieldMultiSelectHost*|ID|Campo de multisseleção para selecionar hosts.|
+|*CWidgetFieldMultiSelectItem*|ID|Campo de multisseleção para selecionar itens.|
+|*CWidgetFieldMultiSelectItemPrototype*|ID|Campo de multisseleção para selecionar protótipos de item.|
+|*CWidgetFieldMultiSelectMap*|ID|Campo de multisseleção para selecionar mapas.|
+|*CWidgetFieldMultiSelectMediaType*|ID|Campo de multisseleção para selecionar tipos de mídia.|
+|*CWidgetFieldMultiSelectOverrideHost*|ID|Campo de multisseleção para selecionar uma fonte de dados para hosts a partir de um dashboard ou de outro widget.|
+|*CWidgetFieldMultiSelectService*|ID|Campo de multisseleção para selecionar serviços.|
+|*CWidgetFieldMultiSelectSla*|ID|Campo de multisseleção para selecionar SLAs.|
+|*CWidgetFieldMultiSelectUser*|ID|Campo de multisseleção para selecionar usuários.|
+|*CWidgetFieldNavTree*|array of (multiple mixed)|Armazena uma estrutura de árvore de navegação de mapas para uso no widget *Map navigation tree*.|
+|*CWidgetFieldNumericBox*|string|Campo para inserir um número de ponto flutuante.|
+|*CWidgetFieldPatternSelect*|-|Classe base para campos de seleção por padrão, estendida por todas as classes *CWidgetPatternSelect\**.|
+|*CWidgetFieldPatternSelectHost*|string|Campo de multisseleção para selecionar hosts. Suporta padrões de nome de host.|
+|*CWidgetFieldPatternSelectItem*|string|Campo de multisseleção para selecionar itens. Suporta padrões de nome de item.|
+|*CWidgetFieldRadioButtonList*|int32|Grupo de botões de opção composto por um ou mais botões de opção.|
+|*CWidgetFieldRangeControl*|int32|Controle deslizante para selecionar um valor do tipo inteiro.|
+|*CWidgetFieldReference*|string|Armazena um identificador único para este widget no dashboard; usado para comunicação entre widgets.|
+|*CWidgetFieldSelect*|int32|Caixa de seleção suspensa.|
+|*CWidgetFieldSeverities*|array of int32|*CWidgetFieldCheckBoxList* predefinido com severidades de trigger.|
+|*CWidgetFieldTags*|array of (string, int32, string)|Permite configurar uma ou mais linhas de filtro de tags.|
+|*CWidgetFieldTextArea*|string|Área de texto para inserir texto em várias linhas.|
+|*CWidgetFieldTextBox*|string|Caixa de texto para inserir texto em uma única linha.|
+|*CWidgetFieldThresholds*|array of (string, string)|Permite configurar pares de cor e número.|
+|*CWidgetFieldTimePeriod*|array of string|Campo de seleção de período de tempo.|
+|*CWidgetFieldTimeZone*|string|Lista suspensa com fusos horários.|
+|*CWidgetFieldUrl*|string|Caixa de texto que permite inserir URLs.|
+
+::: noteclassic
+O comprimento máximo para campos `int32` é de 10 caracteres, para campos `ID` é de 20 caracteres e para campos `string` é de 2048 caracteres.
+Para tipos compostos (por exemplo, `array of (string, int32, string)`), o limite se aplica a cada elemento individualmente.
+Restrições de comprimento específicas do campo podem ser definidas usando métodos como `setMaxLength()`.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,413 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manpages/zabbix_server.md">
+    <body>
+      <trans-unit id="fdbd84bb" xml:space="preserve">
+        <source># zabbix\_server
+
+Section: Maintenance Commands (8)\
+Updated: 2020-09-04\
+[Index](#index) [Return to Main Contents](/manpages)
+
+------------------------------------------------------------------------
+
+[ ]{#lbAB}</source>
+        <target># zabbix\_server
+
+Seção: Comandos de Manutenção (8)\
+Atualizado: 2020-09-04\
+[Índice](#index) [Retornar ao conteúdo principal](/manpages)
+
+------------------------------------------------------------------------
+
+[ ]{#lbAB}</target>
+      </trans-unit>
+      <trans-unit id="1090a00e" xml:space="preserve">
+        <source>## NAME
+
+zabbix\_server - Zabbix server daemon [ ]{#lbAC}</source>
+        <target>## NOME
+
+zabbix\_sender - servidor Zabbix.  [ ]{#lbAC}</target>
+      </trans-unit>
+      <trans-unit id="2a5507db" xml:space="preserve">
+        <source>## SYNOPSIS
+
+**zabbix\_server** \[**-c** *config-file*\]\
+**zabbix\_server** \[**-c** *config-file*\] **-R** *runtime-option*\
+**zabbix\_server** \[**-c** *config-file*\] **-T**\
+**zabbix\_server -h**\
+**zabbix\_server -V** [ ]{#lbAD}</source>
+        <target>## SINOPSE
+
+**zabbix\_server** \[**-c** *arquivo-config*\]\
+**zabbix\_server** \[**-c** *arquivo-config*\] **-R** *runtime-option*\
+**zabbix\_server** \[**-c** *arquivo-config*\] **-T**\
+**zabbix\_server -h**\
+**zabbix\_server -V** [ ]{#lbAD}</target>
+      </trans-unit>
+      <trans-unit id="f39aa640" xml:space="preserve">
+        <source>## DESCRIPTION
+
+**zabbix\_server** is the core daemon of Zabbix software. [ ]{#lbAE}</source>
+        <target>## DESCRIÇÃO
+
+**zabbix\_server** é o daemon principal do software Zabbix. [ ]{#lbAE}</target>
+      </trans-unit>
+      <trans-unit id="455125db" xml:space="preserve">
+        <source>## OPTIONS
+
+**-c**, **--config** *config-file*  
+Use the alternate *config-file* instead of the default one.
+
+**-f**, **--foreground**  
+Run Zabbix server in foreground.
+
+**-R**, **--runtime-control** *runtime-option*  
+Perform administrative functions according to *runtime-option*.
+
+**-T**, **--test-config**  
+Validate configuration file and exit.
+
+**-h**, **--help**  
+Display this help and exit.
+
+**-V**, **--version**  
+Output version information and exit.
+
+
+Examples of running Zabbix server with command line parameters:
+```yaml
+zabbix_server -c /usr/local/etc/zabbix_server.conf
+zabbix_server --help
+zabbix_server -V
+```
+
+[ ]{#lbAF}</source>
+        <target>## OPÇÕES
+
+**-c**, **--config** *arquivo-config*  
+Use o *arquivo-config* alternativo em vez do padrão.
+
+**-f**, **--foreground**  
+Execute o servidor Zabbix em primeiro plano.
+
+**-R**, **--runtime-control** *runtime-option*  
+Execute funções administrativas de acordo com a opção de tempo de execução *runtime-option*.
+
+[ ]{#lbAF}</target>
+      </trans-unit>
+      <trans-unit id="d7d7f728" xml:space="preserve">
+        <source>
+##### RUNTIME CONTROL  
+Runtime control options:
+  
+**config\_cache\_reload**  
+Reload configuration cache. Ignored if cache is being currently loaded.
+Default configuration file (unless **-c** option is specified) will be
+used to find PID file and signal will be sent to process, listed in PID
+file.
+
+**snmp\_cache\_reload**  
+Reload SNMP cache, clear the SNMP properties (engine time, engine boots, engine id, credentials) for all hosts.
+
+**housekeeper\_execute**  
+Execute the housekeeper. Ignored if housekeeper is being currently
+executed.
+
+**trigger_housekeeper\_execute**  
+Execute the trigger housekeeper (remove problems for deleted triggers). Ignored if trigger housekeeper for services is being currently executed.
+  
+**diaginfo**\[=*section*\]  
+Log internal diagnostic information of the specified section. Section
+can be *historycache*, *preprocessing*, *alerting*, *lld*, *valuecache*, *locks*, and *connector*.
+By default diagnostic information of all sections is logged.
+
+**ha_status**  
+Log high availability (HA) cluster status.</source>
+        <target>##### CONTROLE DE EXECUÇÃO  
+Opções de controle de execução:
+  
+**config\_cache\_reload**  
+Recarrega o cache de configuração. Ignorado se o cache estiver sendo carregado no momento.
+O arquivo de configuração padrão (a menos que a opção **-c** seja especificada) será
+usado para localizar o arquivo PID e o sinal será enviado ao processo listado no arquivo
+PID.
+
+**snmp\_cache\_reload**  
+Recarrega o cache SNMP, limpa as propriedades SNMP (tempo do mecanismo, inicializações do mecanismo, ID do mecanismo, credenciais) para todos os hosts.
+
+**housekeeper\_execute**  
+Executa o housekeeper. Ignorado se o housekeeper estiver sendo executado no momento.
+
+**trigger_housekeeper\_execute**  
+Executa o housekeeper de trigger (remove problemas de triggers excluídos). Ignorado se o housekeeper de trigger para serviços estiver sendo executado no momento.
+  
+**diaginfo**\[=*section*\]  
+Registra informações internas de diagnóstico da seção especificada. A seção
+pode ser *historycache*, *preprocessing*, *alerting*, *lld*, *valuecache*, *locks* e *connector*.
+Por padrão, as informações de diagnóstico de todas as seções são registradas.
+
+**ha_status**  
+Registra o status do cluster de alta disponibilidade (HA).</target>
+      </trans-unit>
+      <trans-unit id="800a1525" xml:space="preserve">
+        <source>
+**ha\_remove\_node**\[=*target*\]  
+Remove the high availability (HA) node specified by its name or ID.
+Note that active/standby nodes cannot be removed.
+
+**ha\_set\_failover\_delay**\[=*delay*\]  
+Set high availability (HA) failover delay.
+Time suffixes are supported, e.g. 10s, 1m.
+
+**proxy\_config\_cache\_reload**\[=*target*\]
+Reload proxy configuration cache.
+
+**secrets\_reload**  
+Reload secrets from Vault.
+
+**service\_cache\_reload**  
+Reload the service manager cache.
+
+**prof\_enable**\[=*target*\]  
+Enable profiling.
+Affects all processes if target is not specified.
+Enabled profiling provides details of all rwlocks/mutexes by function name.
+
+**prof\_disable**\[=*target*\]  
+Disable profiling.
+Affects all processes if target is not specified.
+  
+**log\_level\_increase**\[=*target*\]  
+Increase log level, affects all processes if target is not specified
+
+  
+**log\_level\_decrease**\[=*target*\]  
+Decrease log level, affects all processes if target is not specified
+
+[ ]{#lbAG}</source>
+        <target>
+**ha\_remove\_node**\[=*alvo*\]  
+Remove o nó de alta disponibilidade (HA) especificado pelo seu nome ou ID.
+Note que nós ativos ou em espera não podem ser removidos.
+
+**ha\_set\_failover\_delay**\[=*atraso*\]  
+Configura um atraso para falha de alta disponibilidade (HA).
+Sufixos de tempo são suportados, p.e. 10s, 1m.
+
+**proxy\_config\_cache\_reload**\[=*alvo*\]
+Recarrega cache de configuração de proxy.
+
+**secrets\_reload**  
+Recarrega segredos do Vault.
+
+**service\_cache\_reload**  
+Recarrega o cache do gerenciador de serviço.
+
+**prof\_enable**\[=*alvo*\]  
+Habilita perfilamento.
+Afeta todos os processos se um alvo não for especificado.
+Perfilamento habilitado fornece detalhes de todos os rwlocks/mutexes por nome de função.
+
+**prof\_disable**\[=*alvo*\]  
+Desabilita perfilamento.
+Afeta todos os processos se um alvo não for especificado.
+  
+**log\_level\_increase**\[=*alvo*\]  
+Aumenta o nível de log, afeta todos os processos se um alvo não for especificado
+  
+**log\_level\_decrease**\[=*alvo*\]  
+Diminui o nível de log, afeta todos os processos se um alvo não for especificado
+
+[ ]{#lbAG}</target>
+      </trans-unit>
+      <trans-unit id="858c64d1" xml:space="preserve">
+        <source>### 
+
+
+Log level control targets
+
+  
+*process-type*  
+All processes of specified type (alerter, alert manager, availability manager, browser poller, 
+configuration syncer, configuration syncer worker, connector manager, connector worker, discovery manager, escalator, ha manager, history poller, history syncer,
+housekeeper, http poller, icmp pinger, internal poller, ipmi manager, ipmi poller,
+java poller, odbc poller, poller, agent poller, http agent poller, snmp poller, preprocessing manager,
+proxy group manager, proxy poller, self-monitoring, service manager, snmp trapper,
+task manager, timer, trapper, unreachable poller, vmware collector)
+
+  
+*process-type,N*  
+Process type and number (e.g., poller,3)
+
+  
+*pid*  
+Process identifier, up to 65535. For larger values specify target as
+"process-type,N"
+
+
+Profiling control targets
+
+  
+*process-type*  
+All processes of specified type (alerter, alert manager, availability manager, browser poller, 
+configuration syncer, configuration syncer worker, connector manager, connector worker, discovery manager, escalator, ha manager, history poller, history syncer,
+housekeeper, http poller, icmp pinger, internal poller, ipmi manager, ipmi poller,
+java poller, odbc poller, poller, agent poller, http agent poller, snmp poller, preprocessing manager,
+proxy group manager, proxy poller, self-monitoring, service manager, snmp trapper,
+task manager, timer, trapper, unreachable poller, vmware collector)
+
+  
+*process-type,N*  
+Process type and number (e.g., history syncer,1)
+
+  
+*pid*  
+Process identifier, up to 65535. For larger values specify target as
+"process-type,N"
+
+  
+*scope*  
+Profiling scope (rwlock, mutex, processing) can be used with process type (e.g., history syncer,1,processing)
+
+
+[ ]{#lbAH}</source>
+        <target>### 
+
+
+Alvos de controle de nível de log
+
+  
+*process-type*  
+Todos os processos do tipo especificado (alerter, alert manager, availability manager, browser poller, 
+configuration syncer, configuration syncer worker, connector manager, connector worker, discovery manager, escalator, ha manager, history poller, history syncer,
+housekeeper, http poller, icmp pinger, internal poller, ipmi manager, ipmi poller,
+java poller, odbc poller, poller, agent poller, http agent poller, snmp poller, preprocessing manager,
+proxy group manager, proxy poller, self-monitoring, service manager, snmp trapper,
+task manager, timer, trapper, unreachable poller, vmware collector)
+
+  
+*process-type,N*  
+Tipo e número do processo (p.e., poller,3)
+
+  
+*pid*  
+Identificador do processo, até 65535. Para valores maiores especificar alvo como "process-type,N"
+
+
+Perfilamento de alvos de controle
+
+  
+*process-type*  
+Todos os processos do tipo especificado (alerter, alert manager, availability manager, browser poller, 
+configuration syncer, configuration syncer worker, connector manager, connector worker, discovery manager, escalator, ha manager, history poller, history syncer,
+housekeeper, http poller, icmp pinger, internal poller, ipmi manager, ipmi poller,
+java poller, odbc poller, poller, agent poller, http agent poller, snmp poller, preprocessing manager,
+proxy group manager, proxy poller, self-monitoring, service manager, snmp trapper,
+task manager, timer, trapper, unreachable poller, vmware collector)
+
+  
+*process-type,N*  
+Tipo e número do processo (p.e., history syncer,1)
+
+  
+*pid*  
+Identificador do processo, até 65535. Para valores maiores especificar alvo como "process-type,N"
+
+  
+*scope*  
+Escopo de perfilamento (rwlock, mutex, processing) pode ser usado com tipo de processo (p.e., history syncer,1,processing)
+
+
+[ ]{#lbAH}</target>
+      </trans-unit>
+      <trans-unit id="00ee0d1e" xml:space="preserve">
+        <source>## FILES
+
+*/usr/local/etc/zabbix\_server.conf*  
+Default location of Zabbix server configuration file (if not modified
+during compile time).
+
+[ ]{#lbAI}</source>
+        <target>## ARQUIVOS
+
+*/usr/local/etc/zabbix\_server.conf*.  
+Localização padrão do arquivo de configuração do Zabbix Server (se não for modificado
+durante a compilação).
+
+[ ]{#lbAI}</target>
+      </trans-unit>
+      <trans-unit id="d095490c" xml:space="preserve">
+        <source>## SEE ALSO
+
+Documentation &lt;https://www.zabbix.com/manuals&gt;
+
+**[zabbix\_agentd](zabbix_agentd)**(8),
+**[zabbix\_get](zabbix_get)**(1), **[zabbix\_proxy](zabbix_proxy)**(8),
+**[zabbix\_sender](zabbix_sender)**(1), **[zabbix\_js](zabbix_js)**(1),
+**[zabbix\_agent2](zabbix_agent2)**(8) [ ]{#lbAJ}</source>
+        <target>## VEJA TAMBÉM
+
+Documentação &lt;https://www.zabbix.com/manuals&gt;
+
+**[zabbix\_agentd](zabbix_agentd)**(8),
+**[zabbix\_get](zabbix_get)**(1), **[zabbix\_proxy](zabbix_proxy)**(8),
+**[zabbix\_sender](zabbix_sender)**(1), **[zabbix\_js](zabbix_js)**(1),
+**[zabbix\_agent2](zabbix_agent2)**(8) [ ]{#lbAJ}</target>
+      </trans-unit>
+      <trans-unit id="b105a0f1" xml:space="preserve">
+        <source>## Index
+
+[NAME](#lbAB)
+
+[SYNOPSIS](#lbAC)
+
+[DESCRIPTION](#lbAD)
+
+[OPTIONS](#lbAE)
+
+[](#lbAF)
+
+[](#lbAG)
+
+  
+
+[FILES](#lbAH)
+
+[SEE ALSO](#lbAI)
+
+[AUTHOR](#lbAJ)
+
+------------------------------------------------------------------------
+
+This document was created on: 16:12:14 GMT, September 04, 2020</source>
+        <target>## Índice
+
+[NOME](#lbAB)
+
+[SINOPSE](#lbAC)
+
+[DESCRIÇÃO](#lbAD)
+
+[OPÇÕES](#lbAE)
+
+[](#lbAF)
+
+[](#lbAG)
+
+  
+
+[ARQUIVOS](#lbAH)
+
+[VEJA TAMBÉM](#lbAI)
+
+[AUTOR](#lbAJ)
+
+------------------------------------------------------------------------
+
+Esse documento foi criado em: 16:12:14 GMT, 04 de setembro de 2020</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

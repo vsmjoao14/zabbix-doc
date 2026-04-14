@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/item_prototypes.md">
+    <body>
+      <trans-unit id="806f98ad" xml:space="preserve">
+        <source># 1 Item prototypes
+
+Once a [rule is created](/manual/discovery/low_level_discovery#configuring-low-level-discovery), go to the items for that rule and press "Create item prototype" to create an item prototype.
+
+Note how the {\#FSNAME} macro is used where a file system name is required.
+The use of a low-level discovery macro is mandatory in the item key to make sure that the discovery is processed correctly.
+When the discovery rule is processed, this macro will be substituted with the discovered file system.
+
+![](../../../../assets/en/manual/discovery/low_level_discovery/item_prototype_fs.png){width="600"}
+
+::: noteclassic
+When [item key](/manual/config/items/item/key) parameters are not used, place the LLD macro inside the item key brackets `[...]` (for example `v_[{#MACRO}]`).
+:::
+
+Low-level discovery [macros](/manual/config/macros/lld_macros) and user [macros](/manual/appendix/macros/supported_by_location_user) are supported in item prototype configuration and item value preprocessing [parameters](/manual/config/items/item#item_value_preprocessing).Note that when used in update intervals, a single macro has to fill the whole field.
+Multiple macros in one field or macros mixed with text are not supported.
+
+::: noteclassic
+Context-specific escaping of low-level discovery macros is performed for safe use in regular expression and XPath preprocessing parameters.
+:::
+
+Attributes that are specific for item prototypes:
+
+|Parameter|Description|
+|--|--------|
+|*Create enabled*|If checked the item will be added in an enabled state.&lt;br&gt;If unchecked, the item will be added to a discovered entity, but in a disabled state.|
+|*Discover*|If checked (default) the item will be added to a discovered entity.&lt;br&gt;If unchecked, the item will not be added to a discovered entity, unless this setting is [overridden](/manual/discovery/low_level_discovery#override) in the discovery rule.|
+
+We can create several item prototypes for each file system metric we are interested in:
+
+![](../../../../assets/en/manual/discovery/low_level_discovery/item_prototypes_fs.png)
+
+Click on the three-dot icon to open the menu for the specific item prototype with these options:
+
+- *Create trigger prototype* - create a trigger prototype based on this item prototype
+- *Trigger prototypes* - click to see a list with links to already-configured trigger prototypes of this item prototype
+- *Create dependent item* - create a dependent item for this item prototype
+
+*[Mass update](/manual/config/items/itemupdate#using_mass_update)* option is available if you want to update properties of several item prototypes at once.</source>
+        <target># 1 Protótipos de item
+
+Uma vez que uma [regra é criada](/manual/discovery/low_level_discovery#configuring-low-level-discovery), vá para os itens dessa regra e pressione "Criar protótipo de item" para criar um protótipo de item.
+
+Observe como a macro {\#FSNAME} é usada onde um nome de sistema de arquivos é necessário.
+O uso de uma macro de descoberta de baixo nível é obrigatório na chave do item para garantir que a descoberta seja processada corretamente.
+Quando a regra de descoberta for processada, essa macro será substituída pelo sistema de arquivos descoberto.
+
+![](../../../../assets/pt/manual/discovery/low_level_discovery/item_prototype_fs.png){width="600"}
+
+::: noteclassic
+Quando os parâmetros da [chave do item](/manual/config/items/item/key) não são usados, coloque a macro LLD dentro dos colchetes da chave do item `[...]` (por exemplo, `v_[{#MACRO}]`).
+:::
+
+[Macros](/manual/config/macros/lld_macros) de descoberta de baixo nível e [macros](/manual/appendix/macros/supported_by_location_user) de usuário são suportadas na configuração do protótipo de item e nos [parâmetros](/manual/config/items/item#item_value_preprocessing) de pré-processamento do valor do item. Observe que, quando usadas em intervalos de atualização, uma única macro deve preencher todo o campo.
+Múltiplas macros em um campo ou macros misturadas com texto não são suportadas.
+
+::: noteclassic
+O escape específico para o contexto de macros de descoberta de baixo nível é realizado para uso seguro em parâmetros de pré-processamento de expressões regulares e XPath.
+:::
+
+Atributos específicos para protótipos de item:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Criar habilitado*|Se marcado, o item será adicionado em estado habilitado.&lt;br&gt;Se desmarcado, o item será adicionado a uma entidade descoberta, mas em estado desabilitado.|
+|*Descobrir*|Se marcado (padrão), o item será adicionado a uma entidade descoberta.&lt;br&gt;Se desmarcado, o item não será adicionado a uma entidade descoberta, a menos que essa configuração seja [substituída](/manual/discovery/low_level_discovery#override) na regra de descoberta.|
+
+Podemos criar vários protótipos de item para cada métrica de sistema de arquivos que nos interessa:
+
+![](../../../../assets/pt/manual/discovery/low_level_discovery/item_prototypes_fs.png)
+
+Clique no ícone de três pontos para abrir o menu para o protótipo de item específico com estas opções:
+
+- *Criar protótipo de trigger* - criar um protótipo de trigger com base neste protótipo de item
+- *Protótipos de trigger* - clique para ver uma lista com links para protótipos de trigger já configurados deste protótipo de item
+- *Criar item dependente* - criar um item dependente para este protótipo de item
+
+A opção de *[Atualização em massa](/manual/config/items/itemupdate#using_mass_update)* está disponível se você quiser atualizar as propriedades de vários protótipos de item de uma só vez.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

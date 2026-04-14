@@ -1,0 +1,523 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/concepts/server.md">
+    <body>
+      <trans-unit id="cbb57ea2" xml:space="preserve">
+        <source># 1 Server</source>
+        <target># 1 Server</target>
+      </trans-unit>
+      <trans-unit id="0e549571" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix server is the central process of Zabbix software.
+
+The server performs the polling and trapping of data, it calculates triggers, sends notifications to users.
+It is the central component to which Zabbix agents and proxies report data on availability and integrity of systems.
+The server can itself remotely check networked services (such as web servers and mail servers) using simple service checks.
+
+The server is the central repository in which all configuration, statistical and operational data is stored, and it is the entity in Zabbix that will actively alert administrators when problems arise in any of the monitored systems.
+
+The functioning of a basic Zabbix server is broken into three distinct
+components; they are: Zabbix server, web frontend and database storage.
+
+All of the configuration information for Zabbix is stored in the database, which both the server and the web frontend interact with.
+For example, when you create a new item using the web frontend (or API) it is added to the items table in the database.
+Then, about once a minute Zabbix server will query the items table for a list of the items which are active that is then stored in a cache within the Zabbix server.
+This is why it can take up to two minutes for any changes made in Zabbix frontend to show up in the latest data section.</source>
+        <target>#### Visão geral
+
+O Zabbix server é o processo central do software Zabbix.
+
+O server realiza a coleta e o recebimento de dados, calcula triggers e envia notificações aos usuários.
+É o componente central para o qual os agents e proxies do Zabbix reportam dados sobre a disponibilidade e integridade dos sistemas.
+O server pode, ele mesmo, verificar remotamente serviços em rede (como servidores web e servidores de e-mail) usando verificações simples de serviço.
+
+O server é o repositório central no qual todas as informações de configuração, dados estatísticos e operacionais são armazenados, e é a entidade no Zabbix que irá alertar ativamente os administradores quando surgirem problemas em qualquer um dos sistemas monitorados.
+
+O funcionamento de um Zabbix server básico é dividido em três componentes distintos: são eles: Zabbix server, web frontend e armazenamento de banco de dados.
+
+Todas as informações de configuração do Zabbix são armazenadas no banco de dados, com o qual tanto o server quanto o frontend web interagem.
+Por exemplo, quando você cria um novo item usando o frontend web (ou API), ele é adicionado à tabela de items no banco de dados.
+Então, cerca de uma vez por minuto, o Zabbix server consulta a tabela de items para obter uma lista dos items que estão ativos, que é então armazenada em um cache dentro do Zabbix server.
+É por isso que pode levar até dois minutos para que quaisquer alterações feitas no frontend do Zabbix apareçam na seção de dados mais recentes.</target>
+      </trans-unit>
+      <trans-unit id="c20247df" xml:space="preserve">
+        <source>#### Running server</source>
+        <target>#### Executando o server</target>
+      </trans-unit>
+      <trans-unit id="1314fd6f" xml:space="preserve">
+        <source>##### If installed as package
+
+Zabbix server runs as a daemon process.
+The server can be started by executing:
+
+```bash
+systemctl start zabbix-server
+```
+
+This will work on most of GNU/Linux systems.
+On other systems you may need to run:
+
+```bash
+/etc/init.d/zabbix-server start
+```
+
+Similarly, for stopping/restarting/viewing status, use the following commands:
+
+    systemctl stop zabbix-server
+    systemctl restart zabbix-server
+    systemctl status zabbix-server</source>
+        <target>##### Se instalado como pacote
+
+O Zabbix server é executado como um processo daemon.
+O server pode ser iniciado executando:
+
+```bash
+systemctl start zabbix-server
+```
+
+Isso funcionará na maioria dos sistemas GNU/Linux.
+Em outros sistemas, pode ser necessário executar:
+
+```bash
+/etc/init.d/zabbix-server start
+```
+
+Da mesma forma, para parar/reiniciar/ver o status, use os seguintes comandos:
+
+    systemctl stop zabbix-server
+    systemctl restart zabbix-server
+    systemctl status zabbix-server</target>
+      </trans-unit>
+      <trans-unit id="bbb4c5d8" xml:space="preserve">
+        <source>##### Start up manually
+
+If the above does not work you have to start it manually.
+Find the path to the zabbix\_server binary and execute:
+
+```bash
+zabbix_server
+```
+
+You can use the following command-line parameters with Zabbix server:
+
+```bash
+-c --config &lt;file&gt;              path to the configuration file (default is /usr/local/etc/zabbix_server.conf)
+-f --foreground                 run Zabbix server in foreground
+-R --runtime-control &lt;option&gt;   perform administrative functions
+-T --test-config                validate configuration file and exit
+-h --help                       give this help
+-V --version                    display version number
+```
+
+Examples of running Zabbix server with command-line parameters:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf
+zabbix_server --help
+zabbix_server -V
+```</source>
+        <target>##### Iniciar manualmente
+
+Se o acima não funcionar, você terá que iniciá-lo manualmente.
+Encontre o caminho para o binário zabbix\_server e execute:
+
+```bash
+zabbix_server
+```
+
+Você pode usar os seguintes parâmetros de linha de comando com o Zabbix server:
+
+```bash
+-c --config &lt;file&gt;              caminho para o arquivo de configuração (o padrão é /usr/local/etc/zabbix_server.conf)
+-f --foreground                 executa o Zabbix server em primeiro plano
+-R --runtime-control &lt;option&gt;   executa funções administrativas
+-T --test-config                valida o arquivo de configuração e sai
+-h --help                       exibe esta ajuda
+-V --version                    exibe o número da versão
+```
+
+Exemplos de execução do Zabbix server com parâmetros de linha de comando:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf
+zabbix_server --help
+zabbix_server -V
+```</target>
+      </trans-unit>
+      <trans-unit id="a339702b" xml:space="preserve">
+        <source>##### Runtime control
+
+Runtime control options:
+
+|Option|Description|Target|
+|--|------|------|
+|config\_cache\_reload|Reload configuration cache. Ignored if cache is being currently loaded.| |
+|diaginfo\[=&lt;**section**&gt;\]|Gather diagnostic information in the server log file.|**historycache** - history cache statistics&lt;br&gt;**valuecache** - value cache statistics&lt;br&gt;**preprocessing** - preprocessing manager statistics&lt;br&gt;**alerting** - alert manager statistics&lt;br&gt;**lld** - LLD manager statistics&lt;br&gt;**locks** - list of mutexes (is empty on *BSD* systems)&lt;br&gt;**connector** - statistics for connectors with the largest queue|
+|ha\_status|Log high availability (HA) cluster status.| |
+|ha\_remove\_node=target|Remove the high availability (HA) node specified by its name or ID.&lt;br&gt;Note that active/standby nodes cannot be removed.|**target** - name or ID of the node (can be obtained by running ha\_status)|
+|ha\_set\_failover\_delay=delay|Set high availability (HA) failover delay.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes) are supported, e.g. 10s, 1m.| |
+|proxy\_config\_cache\_reload[=&lt;**target**&gt;]|Reload proxy configuration cache.|**target** - comma-delimited list of proxy names&lt;br&gt;If no target is specified, reload configuration for all proxies|
+|secrets\_reload|Reload secrets from Vault.| |
+|service\_cache\_reload|Reload the service manager cache.| |
+|snmp\_cache\_reload|Reload SNMP cache — clear SNMP engine properties (engine time, engine boots, engine id, credentials) for all hosts. Use to force a global cache clear when troubleshooting SNMP issues.| |
+|housekeeper\_execute|Start the [housekeeping](/manual/web_interface/frontend_sections/administration/housekeeping) procedure.&lt;br&gt;Ignored if the housekeeping procedure is currently in progress.| |
+|trigger\_housekeeper\_execute|Start the trigger housekeeping procedure.&lt;br&gt;Ignored if the trigger housekeeping procedure is currently in progress.&lt;br&gt;Until the trigger housekeeping procedure is started, problems caused by triggers that have since been deleted might still generate service problems and assign them to services. If your setup involves many service [status calculation rules](/manual/it_services/service_tree#service-configuration) based on frequently discovered/undiscovered triggers, consider increasing the frequency of the housekeeping procedure by adjusting the [`ProblemHousekeepingFrequency`](/manual/appendix/config/zabbix_server#problemhousekeepingfrequency) server configuration parameter.| |
+|log\_level\_increase\[=&lt;**target**&gt;\]|Increase log level, affects all processes if target is not specified.&lt;br&gt;Not supported on *BSD* systems.|**process type** - All processes of specified type (e.g., poller)&lt;br&gt;See all [server process types](#server_process_types_and_threads).&lt;br&gt;**process type,N** - Process type and number (e.g., poller,3)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.|
+|log\_level\_decrease\[=&lt;**target**&gt;\]|Decrease log level, affects all processes if target is not specified.&lt;br&gt;Not supported on *BSD* systems.|^|
+|prof\_enable\[=&lt;**target**&gt;\]|Enable profiling.&lt;br&gt;Affects all processes if target is not specified.&lt;br&gt;Enabled profiling provides details of all rwlocks/mutexes by function name.|**process type** - All processes of specified type (e.g. history syncer)&lt;br&gt;Supported process types as profiling targets: alerter, alert manager, availability manager, configuration syncer, discovery manager, escalator, history poller, history syncer, housekeeper, http poller, icmp pinger, ipmi manager, ipmi poller, java poller, lld manager, lld worker, odbc poller, poller, preprocessing manager, preprocessing worker, proxy poller, self-monitoring, service manager, snmp trapper, task manager, timer, trapper, unreachable poller, vmware collector&lt;br&gt;**process type,N** - Process type and number (e.g., history syncer,1)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.&lt;br&gt;**scope** - `rwlock`, `mutex`, `processing` can be used with the process type and number (e.g., history syncer,1,processing) or all processes of type (e.g., history syncer,rwlock)|
+|prof\_disable\[=&lt;**target**&gt;\]|Disable profiling.&lt;br&gt;Affects all processes if target is not specified.|**process type** - All processes of specified type (e.g. history syncer)&lt;br&gt;Supported process types as profiling targets: see `prof_enable`&lt;br&gt;**process type,N** - Process type and number (e.g., history syncer,1)&lt;br&gt;**pid** - Process identifier (1 to 65535). For larger values specify target as 'process type,N'.|</source>
+        <target>##### Controle de tempo de execução
+
+Opções de controle de tempo de execução:
+
+|Opção|Descrição|Alvo|
+|--|------|------|
+|config\_cache\_reload|Recarrega o cache de configuração. Ignorado se o cache estiver sendo carregado atualmente.| |
+|diaginfo\[=&lt;**section**&gt;\]|Coleta informações de diagnóstico no arquivo de log do server.|**historycache** - estatísticas do cache de histórico&lt;br&gt;**valuecache** - estatísticas do cache de valores&lt;br&gt;**preprocessing** - estatísticas do gerenciador de pré-processamento&lt;br&gt;**alerting** - estatísticas do gerenciador de alertas&lt;br&gt;**lld** - estatísticas do gerenciador de LLD&lt;br&gt;**locks** - lista de mutexes (fica vazia em sistemas *BSD*)&lt;br&gt;**connector** - estatísticas para conectores com a maior fila|
+|ha\_status|Registra o status do cluster de alta disponibilidade (HA).| |
+|ha\_remove\_node=target|Remove o nó de alta disponibilidade (HA) especificado pelo nome ou ID.&lt;br&gt;Observe que nós ativos/standby não podem ser removidos.|**target** - nome ou ID do nó (pode ser obtido executando ha\_status)|
+|ha\_set\_failover\_delay=delay|Define o atraso de failover de alta disponibilidade (HA).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes) são suportados, por exemplo, 10s, 1m.| |
+|proxy\_config\_cache\_reload[=&lt;**target**&gt;]|Recarrega o cache de configuração do proxy.|**target** - lista de nomes de proxies separados por vírgula&lt;br&gt;Se nenhum alvo for especificado, recarrega a configuração de todos os proxies|
+|secrets\_reload|Recarrega segredos do Vault.| |
+|service\_cache\_reload|Recarrega o cache do gerenciador de serviços.| |
+|snmp\_cache\_reload|Recarrega o cache SNMP — limpa as propriedades do mecanismo SNMP (engine time, engine boots, engine id, credenciais) para todos os hosts. Use para forçar uma limpeza global do cache ao solucionar problemas de SNMP.| |
+|housekeeper\_execute|Inicia o procedimento de [housekeeping](/manual/web_interface/frontend_sections/administration/housekeeping).&lt;br&gt;Ignorado se o procedimento de housekeeping estiver em andamento.| |
+|trigger\_housekeeper\_execute|Inicia o procedimento de housekeeping de trigger.&lt;br&gt;Ignorado se o procedimento de housekeeping de trigger estiver em andamento.&lt;br&gt;Até que o procedimento de housekeeping de trigger seja iniciado, problemas causados por triggers que foram excluídos ainda podem gerar problemas de serviço e atribuí-los a serviços. Se sua configuração envolver muitas [regras de cálculo de status](/manual/it_services/service_tree#service-configuration) de serviço baseadas em triggers frequentemente descobertos/não descobertos, considere aumentar a frequência do procedimento de housekeeping ajustando o parâmetro de configuração do server [`ProblemHousekeepingFrequency`](/manual/appendix/config/zabbix_server#problemhousekeepingfrequency).| |
+|log\_level\_increase\[=&lt;**target**&gt;\]|Aumenta o nível de log, afeta todos os processos se o alvo não for especificado.&lt;br&gt;Não suportado em sistemas *BSD*.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, poller)&lt;br&gt;Veja todos os [tipos de processos do server](#server_process_types_and_threads).&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, poller,3)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o alvo como 'tipo de processo,N'.|
+|log\_level\_decrease\[=&lt;**target**&gt;\]|Diminui o nível de log, afeta todos os processos se o alvo não for especificado.&lt;br&gt;Não suportado em sistemas *BSD*.|^|
+|prof\_enable\[=&lt;**target**&gt;\]|Habilita o profiling.&lt;br&gt;Afeta todos os processos se o alvo não for especificado.&lt;br&gt;O profiling habilitado fornece detalhes de todos os rwlocks/mutexes por nome de função.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, history syncer)&lt;br&gt;Tipos de processo suportados como alvos de profiling: alerter, alert manager, availability manager, configuration syncer, discovery manager, escalator, history poller, history syncer, housekeeper, http poller, icmp pinger, ipmi manager, ipmi poller, java poller, lld manager, lld worker, odbc poller, poller, preprocessing manager, preprocessing worker, proxy poller, self-monitoring, service manager, snmp trapper, task manager, timer, trapper, unreachable poller, vmware collector&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, history syncer,1)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o alvo como 'tipo de processo,N'.&lt;br&gt;**scope** - `rwlock`, `mutex`, `processing` podem ser usados com o tipo de processo e número (por exemplo, history syncer,1,processing) ou todos os processos do tipo (por exemplo, history syncer,rwlock)|
+|prof\_disable\[=&lt;**target**&gt;\]|Desabilita o profiling.&lt;br&gt;Afeta todos os processos se o alvo não for especificado.|**tipo de processo** - Todos os processos do tipo especificado (por exemplo, history syncer)&lt;br&gt;Tipos de processo suportados como alvos de profiling: veja `prof_enable`&lt;br&gt;**tipo de processo,N** - Tipo de processo e número (por exemplo, history syncer,1)&lt;br&gt;**pid** - Identificador do processo (1 a 65535). Para valores maiores, especifique o alvo como 'tipo de processo,N'.|</target>
+      </trans-unit>
+      <trans-unit id="1cb7f51c" xml:space="preserve">
+        <source>
+Example of using runtime control to reload the server configuration cache:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R config_cache_reload
+```
+
+Examples of using runtime control to reload the proxy configuration:
+
+```bash
+# Reload configuration of all proxies:
+zabbix_server -R proxy_config_cache_reload
+    
+# Reload configuration of Proxy1 and Proxy2:
+zabbix_server -R proxy_config_cache_reload=Proxy1,Proxy2
+```
+
+Examples of using runtime control to gather diagnostic information:
+
+```bash
+# Gather all available diagnostic information in the server log file:
+zabbix_server -R diaginfo
+
+# Gather history cache statistics in the server log file:
+zabbix_server -R diaginfo=historycache
+```
+
+Example of using runtime control to reload the SNMP cache:
+
+```bash
+zabbix_server -R snmp_cache_reload
+```
+
+::: noteimportant
+When an SNMPv3 interface is updated via the Zabbix UI, Zabbix will automatically reload the new SNMPv3 credentials for that interface in most cases; use `-R snmp_cache_reload` only if polling still fails after credential changes (for example, due to engineBoots/engineID inconsistencies or non-RFC devices), or when you need to force a global SNMP cache clear for troubleshooting.
+:::
+
+Example of using runtime control to trigger execution of housekeeper:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R housekeeper_execute
+```
+
+Examples of using runtime control to change log level:
+
+```bash
+# Increase log level of all processes:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase
+
+# Increase log level of second poller process:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase=poller,2
+
+# Increase log level of process with PID 1234:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase=1234
+
+# Decrease log level of all http poller processes:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_decrease="http poller"
+```
+
+Example of setting the HA failover delay to the minimum of 10 seconds:
+
+```bash
+zabbix_server -R ha_set_failover_delay=10s
+```</source>
+        <target>Exemplo de uso do controle em tempo de execução para recarregar o cache de configuração do server:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R config_cache_reload
+```
+
+Exemplos de uso do controle em tempo de execução para recarregar a configuração do proxy:
+
+```bash
+# Recarregar a configuração de todos os proxies:
+zabbix_server -R proxy_config_cache_reload
+    
+# Recarregar a configuração do Proxy1 e Proxy2:
+zabbix_server -R proxy_config_cache_reload=Proxy1,Proxy2
+```
+
+Exemplos de uso do controle em tempo de execução para coletar informações de diagnóstico:
+
+```bash
+# Coletar todas as informações de diagnóstico disponíveis no arquivo de log do server:
+zabbix_server -R diaginfo
+
+# Coletar estatísticas do cache de histórico no arquivo de log do server:
+zabbix_server -R diaginfo=historycache
+```
+
+Exemplo de uso do controle em tempo de execução para recarregar o cache SNMP:
+
+```bash
+zabbix_server -R snmp_cache_reload
+```
+
+::: noteimportant
+Quando uma interface SNMPv3 é atualizada pela interface web do Zabbix, o Zabbix recarregará automaticamente as novas credenciais SNMPv3 para essa interface na maioria dos casos; use `-R snmp_cache_reload` apenas se a coleta ainda falhar após alterações de credenciais (por exemplo, devido a inconsistências de engineBoots/engineID ou dispositivos que não seguem o RFC), ou quando você precisar forçar uma limpeza global do cache SNMP para fins de troubleshooting.
+:::
+
+Exemplo de uso do controle em tempo de execução para acionar a execução do housekeeper:
+
+```bash
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R housekeeper_execute
+```
+
+Exemplos de uso do controle em tempo de execução para alterar o nível de log:
+
+```bash
+# Aumentar o nível de log de todos os processos:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase
+
+# Aumentar o nível de log do segundo processo poller:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase=poller,2
+
+# Aumentar o nível de log do processo com PID 1234:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_increase=1234
+
+# Diminuir o nível de log de todos os processos http poller:
+zabbix_server -c /usr/local/etc/zabbix_server.conf -R log_level_decrease="http poller"
+```
+
+Exemplo de definição do atraso de failover do HA para o mínimo de 10 segundos:
+
+```bash
+zabbix_server -R ha_set_failover_delay=10s
+```</target>
+      </trans-unit>
+      <trans-unit id="b4f10179" xml:space="preserve">
+        <source>##### Process user
+
+Zabbix server is designed to run as a non-root user.
+It will run as whatever non-root user it is started as.
+So you can run server as any non-root user without any issues.
+
+If you will try to run it as 'root', it will switch to a hardcoded 'zabbix' user, which must be [present](/manual/installation/install) on your system.
+You can only run server as 'root' if you modify the 'AllowRoot' parameter in the server configuration file accordingly.
+
+If Zabbix server and [agent](agent) are run on the same machine it is recommended to use a different user for running the server than for running the agent.
+Otherwise, if both are run as the same user, the agent can access the server configuration file and any Admin level user in Zabbix can quite easily retrieve, for example, the database password.</source>
+        <target>##### Processo do usuário
+
+O Zabbix server foi projetado para ser executado como um usuário não-root.
+Ele será executado como qualquer usuário não-root que for iniciado.
+Portanto, você pode executar o server como qualquer usuário não-root sem problemas.
+
+Se você tentar executá-lo como 'root', ele mudará para o usuário 'zabbix' codificado, que deve estar [presente](/manual/installation/install) em seu sistema.
+Você só pode executar o server como 'root' se modificar o parâmetro 'AllowRoot' no arquivo de configuração do server de acordo.
+
+Se o Zabbix server e o [agent](agent) forem executados na mesma máquina, é recomendável usar um usuário diferente para executar o server do que para executar o agent.
+Caso contrário, se ambos forem executados como o mesmo usuário, o agent poderá acessar o arquivo de configuração do server e qualquer usuário com nível de Admin no Zabbix poderá recuperar facilmente, por exemplo, a senha do banco de dados.</target>
+      </trans-unit>
+      <trans-unit id="0a81f475" xml:space="preserve">
+        <source>##### Configuration file
+
+See the [configuration file](/manual/appendix/config/zabbix_server) options for details on configuring zabbix\_server.</source>
+        <target>##### Arquivo de configuração
+
+Veja as opções do [arquivo de configuração](/manual/appendix/config/zabbix_server) para detalhes sobre a configuração do zabbix\_server.</target>
+      </trans-unit>
+      <trans-unit id="49247ffc" xml:space="preserve">
+        <source>##### Start-up scripts
+
+The scripts are used to automatically start/stop Zabbix processes during system's start-up/shutdown.
+The scripts are located under directory misc/init.d.</source>
+        <target>##### Scripts de inicialização
+
+Os scripts são usados para iniciar/parar automaticamente os processos do Zabbix durante a inicialização/desligamento do sistema.
+Os scripts estão localizados no diretório misc/init.d.</target>
+      </trans-unit>
+      <trans-unit id="9f05badb" xml:space="preserve">
+        <source>#### Server process types and threads
+
+-   `agent poller` - asynchronous poller process for passive checks with a worker thread
+-   `alert manager` - alert queue manager
+-   `alert syncer` - alert DB writer
+-   `alerter` - process for sending notifications
+-   `availability manager` - process for host availability updates
+-   `browser poller` - poller for browser item checks
+-   `configuration syncer` - process for managing in-memory cache of configuration data
+-   `configuration syncer worker` - process for resolving and synchronizing user macro values in item names
+-   `connector manager` - manager process for connectors
+-   `connector worker` - process for handling requests from the connector manager
+-   `discovery manager` - manager process for discovery of devices
+-   `discovery worker` - process for handling discovery tasks from the discovery manager
+-   `escalator` - process for escalation of actions
+-   `ha manager` - process for managing high availability
+-   `history poller` - process for handling calculated checks requiring a database connection
+-   `history syncer` - history DB writer
+-   `housekeeper` - process for removing outdated data (item history and trends, user sessions, events, etc.), as well as data left behind by deleted objects
+-   `http agent poller` - asynchronous poller process for HTTP checks with a worker thread
+-   `http poller` - web monitoring poller
+-   `icmp pinger` - poller for icmpping checks
+-   `internal poller` - poller for internal checks
+-   `ipmi manager` - IPMI poller manager
+-   `ipmi poller` - poller for IPMI checks
+-   `java poller` - poller for Java checks
+-   `lld manager` - manager process of low-level discovery tasks
+-   `lld worker` - worker process of low-level discovery tasks
+-   `odbc poller` - poller for ODBC checks
+-   `poller` - normal poller for passive checks
+-   `preprocessing manager` - manager of preprocessing tasks with preprocessing worker threads
+-   `preprocessing worker` - thread for data preprocessing
+-   `proxy poller` - poller for passive proxies
+-   `proxy group manager` - manager of proxy load balancing and high availability
+-   `report manager`- manager of scheduled report generation tasks
+-   `report writer` - process for generating scheduled reports
+-   `self-monitoring` - process for collecting internal server statistics
+-   `service manager` - process for managing services by receiving information about problems, problem tags, and problem recovery from history syncer, task manager, and alert manager
+-   `snmp poller` - asynchronous poller process for SNMP checks with a worker thread (`walk[OID]` and `get[OID]` items only)
+-   `snmp trapper` - trapper for SNMP traps
+-   `task manager` - process for remote execution of tasks requested by other components (e.g., close problem, acknowledge problem, check item value now, remote command functionality)
+-   `timer` - timer for processing maintenances
+-   `trapper` - trapper for active checks, traps, proxy communication
+-   `trigger housekeeper` - process for removing problems and events generated by triggers that have since been deleted
+-   `unreachable poller` - poller for unreachable devices
+-   `vmware collector` - VMware data collector responsible for data gathering from VMware services
+
+The server log file can be used to observe these process types.
+
+Since Zabbix 7.0.22, the server log file is created with read-write permissions for the file owner only. Additionally the file is readable by the owner group. All other permissions are denied.
+
+Various types of Zabbix server processes can be monitored using the **zabbix\[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;\]** internal [item](/manual/config/items/itemtypes/internal).</source>
+        <target>#### Tipos de processos e threads do servidor
+
+-   `agent poller` - processo de poller assíncrono para verificações passivas com uma thread de trabalho
+-   `alert manager` - gerenciador da fila de alertas
+-   `alert syncer` - gravador de alertas no banco de dados
+-   `alerter` - processo para envio de notificações
+-   `availability manager` - processo para atualizações de disponibilidade de host
+-   `browser poller` - poller para verificações de item de navegador
+-   `configuration syncer` - processo para gerenciar o cache em memória dos dados de configuração
+-   `configuration syncer worker` - processo para resolver e sincronizar valores de macros de usuário em nomes de item
+-   `connector manager` - processo gerenciador de conectores
+-   `connector worker` - processo para lidar com solicitações do gerenciador de conectores
+-   `discovery manager` - processo gerenciador de descoberta de dispositivos
+-   `discovery worker` - processo para lidar com tarefas de descoberta do discovery manager
+-   `escalator` - processo para escalonamento de ações
+-   `ha manager` - processo para gerenciamento de alta disponibilidade
+-   `history poller` - processo para lidar com verificações calculadas que exigem conexão com o banco de dados
+-   `history syncer` - gravador de histórico no banco de dados
+-   `housekeeper` - processo para remoção de dados desatualizados (histórico e tendências de item, sessões de usuário, eventos, etc.), bem como dados deixados por objetos excluídos
+-   `http agent poller` - processo de poller assíncrono para verificações HTTP com uma thread de trabalho
+-   `http poller` - poller de monitoramento web
+-   `icmp pinger` - poller para verificações icmpping
+-   `internal poller` - poller para verificações internas
+-   `ipmi manager` - gerenciador de poller IPMI
+-   `ipmi poller` - poller para verificações IPMI
+-   `java poller` - poller para verificações Java
+-   `lld manager` - processo gerenciador de tarefas de descoberta de baixo nível
+-   `lld worker` - processo de trabalho de tarefas de descoberta de baixo nível
+-   `odbc poller` - poller para verificações ODBC
+-   `poller` - poller normal para verificações passivas
+-   `preprocessing manager` - gerenciador de tarefas de pré-processamento com threads de trabalho de pré-processamento
+-   `preprocessing worker` - thread para pré-processamento de dados
+-   `proxy poller` - poller para proxies passivos
+-   `proxy group manager` - gerenciador de balanceamento de carga e alta disponibilidade de proxy
+-   `report manager`- gerenciador de tarefas de geração de relatórios agendados
+-   `report writer` - processo para geração de relatórios agendados
+-   `self-monitoring` - processo para coleta de estatísticas internas do servidor
+-   `service manager` - processo para gerenciar serviços recebendo informações sobre problemas, tags de problemas e recuperação de problemas do history syncer, task manager e alert manager
+-   `snmp poller` - processo de poller assíncrono para verificações SNMP com uma thread de trabalho (apenas itens `walk[OID]` e `get[OID]`)
+-   `snmp trapper` - trapper para traps SNMP
+-   `task manager` - processo para execução remota de tarefas solicitadas por outros componentes (por exemplo, fechar problema, reconhecer problema, verificar valor de item agora, funcionalidade de comando remoto)
+-   `timer` - temporizador para processamento de manutenções
+-   `trapper` - trapper para verificações ativas, traps, comunicação com proxy
+-   `trigger housekeeper` - processo para remoção de problemas e eventos gerados por triggers que foram excluídos posteriormente
+-   `unreachable poller` - poller para dispositivos inacessíveis
+-   `vmware collector` - coletor de dados VMware responsável pela coleta de dados de serviços VMware
+
+O arquivo de log do servidor pode ser usado para observar esses tipos de processos.
+
+Desde o Zabbix 7.0.22, o arquivo de log do servidor é criado com permissões de leitura e gravação apenas para o proprietário do arquivo. Além disso, o arquivo é legível pelo grupo do proprietário. Todas as outras permissões são negadas.
+
+Vários tipos de processos do servidor Zabbix podem ser monitorados usando o [item](/manual/config/items/itemtypes/internal) interno **zabbix\[process,&lt;type&gt;,&lt;mode&gt;,&lt;state&gt;\]**.</target>
+      </trans-unit>
+      <trans-unit id="cdd68340" xml:space="preserve">
+        <source>#### Supported platforms
+
+Due to the security requirements and mission-critical nature of server operation, UNIX is the only operating system that can consistently deliver the necessary performance, fault tolerance and resilience.
+Zabbix operates on market leading versions.
+
+Zabbix server is tested on the following platforms:
+
+-   Linux
+-   Solaris
+-   AIX
+-   HP-UX
+-   Mac OS X
+-   FreeBSD
+-   OpenBSD
+-   NetBSD
+-   SCO Open Server
+
+::: noteclassic
+Zabbix may work on other Unix-like operating systems as well.
+:::</source>
+        <target>#### Plataformas suportadas
+
+Devido aos requisitos de segurança e à natureza crítica da operação do server, o UNIX é o único sistema operacional que pode fornecer consistentemente o desempenho, a tolerância a falhas e a resiliência necessários.
+O Zabbix opera nas versões líderes de mercado.
+
+O server Zabbix é testado nas seguintes plataformas:
+
+-   Linux
+-   Solaris
+-   AIX
+-   HP-UX
+-   Mac OS X
+-   FreeBSD
+-   OpenBSD
+-   NetBSD
+-   SCO Open Server
+
+::: noteclassic
+O Zabbix também pode funcionar em outros sistemas operacionais semelhantes ao Unix.
+:::</target>
+      </trans-unit>
+      <trans-unit id="982e2546" xml:space="preserve">
+        <source>#### Locale
+
+Note that the server requires a UTF-8 locale so that some textual items can be interpreted correctly.
+Most modern Unix-like systems have a UTF-8 locale as default, however, there are some systems where that may need to be set specifically.</source>
+        <target>#### Localidade
+
+Observe que o server requer uma localidade UTF-8 para que alguns itens textuais possam ser interpretados corretamente.
+A maioria dos sistemas modernos semelhantes ao Unix tem uma localidade UTF-8 como padrão, no entanto, há alguns sistemas em que isso pode precisar ser definido especificamente.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

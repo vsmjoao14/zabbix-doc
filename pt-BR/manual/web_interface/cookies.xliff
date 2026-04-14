@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/cookies.md">
+    <body>
+      <trans-unit id="faf2deb0" xml:space="preserve">
+        <source># 10 Cookies used by Zabbix</source>
+        <target># 10 Cookies usados pelo Zabbix</target>
+      </trans-unit>
+      <trans-unit id="50a6addc" xml:space="preserve">
+        <source>#### Overview
+
+This page provides a list of cookies used by Zabbix.
+
+|Name|Description|Values|Expires/Max-Age|HttpOnly^[1](#footnotes)^|Secure^[2](#footnotes)^|
+|--|------|--|------|--|--|
+|ZBX\_SESSION\_NAME|Zabbix frontend session data, stored as JSON encoded by Base64| |Session (expires when the browsing session ends)|\+|\+ (only if HTTPS is enabled on a web server)|
+|tab|Active tab number; this cookie is only used on pages with multiple tabs (e.g. *Host*, *Trigger* or *Action* configuration page) and is created, when a user navigates from a primary tab to another tab (such as *Tags* or *Dependencies* tab).&lt;br&gt;&lt;br&gt;0 is used for the primary tab.|Example: 1|Session (expires when the browsing session ends)|\-|\-|
+|browserwarning\_ignore|Whether a warning about using an outdated browser should be ignored.|yes|Session (expires when the browsing session ends)|\-|\-|
+|system-message-ok|A message to show as soon as page is reloaded.|Plain text message|Session (expires when the browsing session ends) or as soon as page is reloaded|\+|\-|
+|system-message-error|An error message to show as soon as page is reloaded.|Plain text message|Session (expires when the browsing session ends) or as soon as page is reloaded|\+|\-|
+
+::: noteclassic
+ Forcing 'HttpOnly' flag on Zabbix cookies by a webserver
+directive is not supported. 
+:::
+
+#### Footnotes
+
+^**1**^ When `HttpOnly` is 'true' the cookie will be made accessible only
+    through the HTTP protocol. This means that the cookie won't be
+    accessible by scripting languages, such as JavaScript. This setting
+    can effectively help to reduce identity theft through XSS attacks
+    (although it is not supported by all browsers).
+
+^**2**^ `Secure` indicates that the cookie should only be transmitted over
+    a secure HTTPS connection from the client. When set to 'true', the
+    cookie will only be set if a secure connection exists.</source>
+        <target>#### Visão geral
+
+Esta página fornece uma lista de cookies usados pelo Zabbix.
+
+|Nome|Descrição|Valores|Expira/Max-Age|HttpOnly^[1](#footnotes)^|Secure^[2](#footnotes)^|
+|--|------|--|------|--|--|
+|ZBX\_SESSION\_NAME|Dados de sessão do frontend do Zabbix, armazenados como JSON codificado em Base64| |Sessão (expira quando a sessão de navegação termina)|\+|\+ (somente se HTTPS estiver habilitado no servidor web)|
+|tab|Número da aba ativa; este cookie é usado apenas em páginas com várias abas (por exemplo, página de configuração de *Host*, *Trigger* ou *Ação*) e é criado quando um usuário navega de uma aba primária para outra aba (como a aba *Tags* ou *Dependências*).&lt;br&gt;&lt;br&gt;0 é usado para a aba primária.|Exemplo: 1|Sessão (expira quando a sessão de navegação termina)|\-|\-|
+|browserwarning\_ignore|Indica se um aviso sobre o uso de um navegador desatualizado deve ser ignorado.|yes|Sessão (expira quando a sessão de navegação termina)|\-|\-|
+|system-message-ok|Uma mensagem para mostrar assim que a página for recarregada.|Mensagem em texto simples|Sessão (expira quando a sessão de navegação termina) ou assim que a página for recarregada|\+|\-|
+|system-message-error|Uma mensagem de erro para mostrar assim que a página for recarregada.|Mensagem em texto simples|Sessão (expira quando a sessão de navegação termina) ou assim que a página for recarregada|\+|\-|
+
+::: noteclassic
+ Forçar o flag 'HttpOnly' nos cookies do Zabbix por uma diretiva do servidor web não é suportado.
+:::
+
+#### Notas de rodapé
+
+^**1**^ Quando `HttpOnly` é 'true', o cookie será acessível apenas pelo protocolo HTTP. Isso significa que o cookie não estará acessível por linguagens de script, como JavaScript. Esta configuração pode ajudar efetivamente a reduzir o roubo de identidade por meio de ataques XSS (embora não seja suportada por todos os navegadores).
+
+^**2**^ `Secure` indica que o cookie deve ser transmitido apenas por uma conexão HTTPS segura a partir do cliente. Quando definido como 'true', o cookie só será definido se existir uma conexão segura.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

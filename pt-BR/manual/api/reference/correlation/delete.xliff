@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/correlation/delete.md">
+    <body>
+      <trans-unit id="89029829" xml:space="preserve">
+        <source># correlation.delete</source>
+        <target>Método correlation.delete</target>
+      </trans-unit>
+      <trans-unit id="4922e104" xml:space="preserve">
+        <source>### Description
+
+`object correlation.delete(array correlationids)`
+
+This method allows to delete correlations.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings. See
+[User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`correlação de objeto.delete(ids de correlação de matriz)`
+
+Este método permite excluir correlações.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Ver
+[Do utilizador
+funções](/manual/web_interface/frontend_sections/administration/user_roles)
+Para maiores informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="b445698c" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of the correlations to delete.</source>
+        <target>### Parâmetros
+
+`(array)` IDs das correlações a serem excluídas.</target>
+      </trans-unit>
+      <trans-unit id="855af217" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the deleted
+correlations under the `correlationids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do
+correlações sob a propriedade `correlationids`.</target>
+      </trans-unit>
+      <trans-unit id="c9f65268" xml:space="preserve">
+        <source>### Example</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="bfc49991" xml:space="preserve">
+        <source>#### Delete multiple correlations
+
+Delete two correlations.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "correlation.delete",
+    "params": [
+        "1",
+        "2"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "correlationids": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Excluir várias correlações
+
+Delete duas correlações.
+
+Solicitação:
+
+``` {.java}
+{
+    "jsonrpc": "2.0",
+    "método": "correlação.excluir",
+    "parâmetros": [
+        "1",
+        "2"
+    ],
+    "auth": "343baad4f88b4106b9b5961e77437688",
+    "id": 1
+}
+```
+
+Resposta:
+
+``` {.java}
+{
+    "jsonrpc": "2.0",
+    "resultado": {
+        "correlaionídeos": [
+            "1",
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="b0713c0f" xml:space="preserve">
+        <source>### Source
+
+CCorrelation::delete() in
+*ui/include/classes/api/services/CCorrelation.php*.</source>
+        <target>### Fonte
+
+CCorrelation::delete() em
+*ui/include/classes/api/services/CCorrelation.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

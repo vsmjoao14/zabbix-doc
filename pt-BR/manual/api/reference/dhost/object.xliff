@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dhost/object.md">
+    <body>
+      <trans-unit id="854803de" xml:space="preserve">
+        <source># Discovered host object
+
+The following objects are directly related to the `dhost` API.</source>
+        <target># Objeto host descoberto
+
+Os seguintes objetos estão diretamente relacionados à API `dhost`.</target>
+      </trans-unit>
+      <trans-unit id="236628fe" xml:space="preserve">
+        <source>### Discovered host
+
+::: noteclassic
+Discovered host are created by the Zabbix server and cannot
+be modified via the API.
+:::
+
+The discovered host object contains information about a host discovered
+by a network discovery rule. It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dhostid|ID|ID of the discovered host.|
+|druleid|ID|ID of the discovery rule that detected the host.|
+|lastdown|timestamp|Time when the discovered host last went down.|
+|lastup|timestamp|Time when the discovered host last went up.|
+|status|integer|Whether the discovered host is up or down. A host is up if it has at least one active discovered service.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - host up;&lt;br&gt;1 - host down.|</source>
+        <target>### Host descoberto
+
+::: noteclassic
+Hosts descobertos são criados pelo Zabbix server e não podem
+ser modificados via API.
+:::
+
+O objeto host descoberto contém informações sobre um host descoberto
+por uma regra de descoberta de rede. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dhostid|ID|ID do host descoberto.|
+|druleid|ID|ID da regra de descoberta que detectou o host.|
+|lastdown|timestamp|Hora em que o host descoberto ficou inativo pela última vez.|
+|lastup|timestamp|Hora em que o host descoberto ficou ativo pela última vez.|
+|status|integer|Se o host descoberto está ativo ou inativo. Um host está ativo se tiver pelo menos um serviço descoberto ativo.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - host ativo;&lt;br&gt;1 - host inativo.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

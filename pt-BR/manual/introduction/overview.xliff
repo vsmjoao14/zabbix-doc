@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/introduction/overview.md">
+    <body>
+      <trans-unit id="bade5a47" xml:space="preserve">
+        <source># 4 Zabbix overview</source>
+        <target># 4 Visão geral do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="b4d6d531" xml:space="preserve">
+        <source>#### Architecture
+
+Zabbix consists of several major software components. Their
+responsibilities are outlined below.</source>
+        <target>#### Arquitetura
+
+O Zabbix consiste de vários componentes de software importantes.
+Suas responsabilidades estão resumidas abaixo.</target>
+      </trans-unit>
+      <trans-unit id="5957a1ba" xml:space="preserve">
+        <source>##### Server
+
+[Zabbix server](/manual/concepts/server) is the central component to
+which agents report availability and integrity information and
+statistics. The server is the central repository in which all
+configuration, statistical and operational data are stored.</source>
+        <target>##### Server
+
+O [Zabbix server](/manual/concepts/server) é o componente central para o
+qual os agentes reportam informações de disponibilidade e integridade e
+estatísticas. O Server é o repositório central no qual todas as configurações,
+estatísticas e dados operacionais são armazenados.</target>
+      </trans-unit>
+      <trans-unit id="494fb840" xml:space="preserve">
+        <source>##### Database storage
+
+All configuration information as well as the data gathered by Zabbix is
+stored in a database.</source>
+        <target>##### Armazenamento banco de dados
+
+Todas as informações de configuração assim como os dados coletados pelo
+Zabbix são armazenados em um banco de dados.</target>
+      </trans-unit>
+      <trans-unit id="bd637ffa" xml:space="preserve">
+        <source>##### Web interface
+
+For an easy access to Zabbix from anywhere and from any platform, the
+web-based interface is provided. The interface is part of Zabbix server,
+and usually (but not necessarily) runs on the same physical machine as
+the one running the server.</source>
+        <target>##### Interface web
+
+Para fácil acesso ao Zabbix de qualquer lugar e de qualquer plataforma,
+a interface baseada em web é oferecida. A interface é parte do Zabbix Server,
+e usualmente (mas não necessariamente) é executada na mesma máquina física
+na qual está sendo executado o Server.</target>
+      </trans-unit>
+      <trans-unit id="bfd730af" xml:space="preserve">
+        <source>##### Proxy
+
+[Zabbix proxy](/manual/concepts/proxy) can collect performance and
+availability data on behalf of Zabbix server. A proxy is an optional
+part of Zabbix deployment; however, it may be very beneficial to
+distribute the load of a single Zabbix server.</source>
+        <target>##### Proxy
+
+O [Zabbix proxy](/manual/concepts/proxy) pode coletar dados de performance e
+disponibilidade em nome do Zabbix Server. Um proxy é uma parte opcional da
+implementação do Zabbix; no entanto, ele pode ser de grande benefício para
+distribuir a carga de um único Zabbix Server.</target>
+      </trans-unit>
+      <trans-unit id="b9991630" xml:space="preserve">
+        <source>##### Agent
+
+Zabbix agents are deployed on monitoring targets to actively monitor
+local resources and applications and report the gathered data to Zabbix
+server. Since Zabbix 4.4, there are two types of agents available: the
+[Zabbix agent](/manual/concepts/agent) (lightweight, supported on many
+platforms, written in C) and the [Zabbix agent 2](/manual/concepts/agent2)
+(extra-flexible, easily extendable with plugins, written in Go).</source>
+        <target>##### Agente
+
+Os agentes do Zabbix são implantados em alvos de monitoramento para monitorar ativamente recursos e aplicativos locais e relatar os dados coletados ao Zabbix server. Desde o Zabbix 4.4, há dois tipos de agentes disponíveis: o [Zabbix agent](/manual/concepts/agent) (leve, suportado em muitas plataformas, escrito em C) e o [Zabbix agent 2](/manual/concepts/agent2) (extra-flexível, facilmente extensível com plug-ins, escrito em Go).</target>
+      </trans-unit>
+      <trans-unit id="9ec23332" xml:space="preserve">
+        <source>#### Data flow
+
+In addition it is important to take a step back and have a look at the
+overall data flow within Zabbix. In order to create an item that gathers
+data you must first create a host. Moving to the other end of the Zabbix
+spectrum you must first have an item to create a trigger. You must have
+a trigger to create an action. Thus if you want to receive an alert that
+your CPU load is too high on *Server X* you must first create a host
+entry for *Server X* followed by an item for monitoring its CPU, then a
+trigger which activates if the CPU is too high, followed by an action
+which sends you an email. While that may seem like a lot of steps, with
+the use of templating it really isn't. However, due to this design it is
+possible to create a very flexible setup.</source>
+        <target>#### Fluxo de dados
+
+Em adição é importante voltar um passo atrás e dar uma olhada geral no
+fluxo de dados dentro do Zabbix. De modo a criar um item que colete dados
+você deve primeiro criar um host. Indo para o outro lado do espectro do
+Zabbix você deve primeiro ter um item para criar um gatilho. Você deve ter
+um gatilho para criar uma ação. Portanto se você quiser receber um alerta
+de que sua carga de CPU está muito alta no *Servidor X* você deve primeiro
+criar uma entrada de host para o *Servidor X* seguido por um item para
+monitoramento de sua CPU, e então um gatilho que é ativado se a CPU estiver
+muito alta, seguida de uma ação que envia um e-mail para você. Ainda que
+isto possa parecer um monte de passos, com o uso de modelos realmente não
+é. No entanto, devido a este desenho é possível criar uma configuração muito
+flexível.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/itemprototype/object.md">
+    <body>
+      <trans-unit id="dbb7dd13" xml:space="preserve">
+        <source># Item prototype object
+
+The following objects are directly related to the `itemprototype` API.</source>
+        <target># Objeto de protótipo de item
+
+Os seguintes objetos estão diretamente relacionados à API `itemprototype`.</target>
+      </trans-unit>
+      <trans-unit id="36a2631c" xml:space="preserve">
+        <source>### Item prototype
+
+The item prototype object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|itemid|ID|ID of the item prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|delay|string|Update interval of the item prototype.&lt;br&gt;&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m, 2h, 1d) and, optionally, one or more [custom intervals](/manual/config/items/item/custom_intervals), all separated by semicolons. Custom intervals can be a mix of flexible and scheduling intervals.&lt;br&gt;&lt;br&gt;Accepts user macros and LLD macros. If used, the value must be a single macro. Multiple macros or macros mixed with text are not supported. Flexible intervals may be written as two macros separated by a forward slash (e.g., `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Example:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Zabbix agent" (0), "Simple check" (3), "Zabbix internal" (5), "External check" (10), "Database monitor" (11), "IPMI agent" (12), "SSH agent" (13), "TELNET agent" (14), "Calculated" (15), "JMX agent" (16), "HTTP agent" (19), "SNMP agent" (20), "Script" (21), "Browser" (22), or if `type` is set to "Zabbix agent (active)" (7) and `key_` does not contain "mqtt.get"|
+|hostid|ID|ID of the host that the item prototype belongs to.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*&lt;br&gt;- *required* for create operations|
+|interfaceid|ID|ID of the item prototype's host interface.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if item prototype belongs to host and `type` is set to "Zabbix agent", "IPMI agent", "JMX agent", "SNMP trap", or "SNMP agent"&lt;br&gt;- *supported* if item prototype belongs to host and `type` is set to "Simple check", "External check", "SSH agent", "TELNET agent", or "HTTP agent"|
+|key\_|string|Item prototype key.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|name|string|Name of the item prototype.&lt;br&gt;Supports user macros.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|type|integer|Type of the item prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Zabbix agent;&lt;br&gt;2 - Zabbix trapper;&lt;br&gt;3 - Simple check;&lt;br&gt;5 - Zabbix internal;&lt;br&gt;7 - Zabbix agent (active);&lt;br&gt;10 - External check;&lt;br&gt;11 - Database monitor;&lt;br&gt;12 - IPMI agent;&lt;br&gt;13 - SSH agent;&lt;br&gt;14 - TELNET agent;&lt;br&gt;15 - Calculated;&lt;br&gt;16 - JMX agent;&lt;br&gt;17 - SNMP trap;&lt;br&gt;18 - Dependent item;&lt;br&gt;19 - HTTP agent;&lt;br&gt;20 - SNMP agent;&lt;br&gt;21 - Script;&lt;br&gt;22 - Browser.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|url|string|URL string.&lt;br&gt;Supports LLD macros, user macros, {HOST.IP}, {HOST.CONN}, {HOST.DNS}, {HOST.HOST}, {HOST.NAME}, {ITEM.ID}, {ITEM.KEY}.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|value\_type|integer|Type of information of the item prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - numeric float;&lt;br&gt;1 - character;&lt;br&gt;2 - log;&lt;br&gt;3 - numeric unsigned;&lt;br&gt;4 - text;&lt;br&gt;5 - binary.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations&lt;br&gt;- *read-only* for inherited objects|
+|allow\_traps|integer|Allow to populate value similarly to the trapper item.&lt;br&gt;&lt;br&gt;0 - *(default)* Do not allow to accept incoming data;&lt;br&gt;1 - Allow to accept incoming data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"|
+|authtype|integer|Authentication method.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "SSH agent":&lt;br&gt;0 - *(default)* password;&lt;br&gt;1 - public key.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "HTTP agent":&lt;br&gt;0 - *(default)* none;&lt;br&gt;1 - basic;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "SSH agent" or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|description|string|Description of the item prototype.|
+|follow\_redirects|integer|Follow response redirects while polling data.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not follow redirects;&lt;br&gt;1 - *(default)* Follow redirects.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|headers|array|Array of [headers](#http-header) that will be sent when performing an HTTP request.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|history|string|A time unit of how long the history data should be stored.&lt;br&gt;Also accepts user macro and LLD macro.&lt;br&gt;&lt;br&gt;Default: 31d.|
+|http\_proxy|string|HTTP(S) proxy connection string.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ipmi\_sensor|string|IPMI sensor.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "IPMI agent" and `key_` is not set to "ipmi.get"&lt;br&gt;- *supported* if `type` is set to "IPMI agent"&lt;br&gt;- *read-only* for inherited objects|
+|jmx\_endpoint|string|JMX agent custom connection string.&lt;br&gt;&lt;br&gt;Default: service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "JMX agent"|
+|logtimefmt|string|Format of the time in log entries.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `value_type` is set to "log"&lt;br&gt;- *read-only* for inherited objects|
+|master\_itemid|ID|ID of the master item.&lt;br&gt;Recursion up to 3 dependent items and item prototypes and maximum count of dependent items and item prototypes equal to 29999 are allowed.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Dependent item"&lt;br&gt;- *read-only* for inherited objects|
+|output\_format|integer|Should the response be converted to JSON.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Store raw;&lt;br&gt;1 - Convert to JSON.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|params|string|Additional parameters depending on the type of the item prototype:&lt;br&gt;- executed script for SSH agent and TELNET agent item prototypes;&lt;br&gt;- SQL query for database monitor item prototypes;&lt;br&gt;- formula for calculated item prototypes;&lt;br&gt;- the script for script and browser item prototypes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Database monitor", "SSH agent", "TELNET agent", "Calculated", "Script", or "Browser"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "Script" or "Browser")|
+|parameters|object/array|Additional parameters if `type` is set to "Script" or "Browser". Array of objects with `name` and `value` properties, where `name` must be unique.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Script" or "Browser"&lt;br&gt;- *read-only* for inherited objects|
+|password|string|Password for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "JMX agent" and `username` is set&lt;br&gt;- *supported* if `type` is set to "Simple check", "SSH agent", "TELNET agent", "Database monitor", or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|post\_type|integer|Type of post data body stored in `posts` property.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Raw data.&lt;br&gt;2 - JSON data.&lt;br&gt;3 - XML data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|posts|string|HTTP(S) request body data.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "HTTP agent" and `post_type` is set to "JSON data" or "XML data"&lt;br&gt;- *supported* if `type` is set to "HTTP agent" and `post_type` is set to "Raw data"&lt;br&gt;- *read-only* for inherited objects|
+|privatekey|string|Name of the private key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent" and `authtype` is set to "public key"|
+|publickey|string|Name of the public key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent" and `authtype` is set to "public key"|
+|query\_fields|array|Array of [query fields](#http-query-field) that will be sent when performing an HTTP request.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|request\_method|integer|Type of request method.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* GET;&lt;br&gt;1 - POST;&lt;br&gt;2 - PUT;&lt;br&gt;3 - HEAD.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|retrieve\_mode|integer|What part of response should be stored.&lt;br&gt;&lt;br&gt;Possible values if `request_method` is set to "GET", "POST", or "PUT":&lt;br&gt;0 - *(default)* Body;&lt;br&gt;1 - Headers;&lt;br&gt;2 - Both body and headers will be stored.&lt;br&gt;&lt;br&gt;Possible values if `request_method` is set to "HEAD":&lt;br&gt;1 - Headers.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|snmp\_oid|string|SNMP OID.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SNMP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_cert\_file|string|Public SSL Key file path.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_key\_file|string|Private SSL Key file path.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|ssl\_key\_password|string|Password for SSL Key file.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|status|integer|Status of the item prototype.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled item prototype;&lt;br&gt;1 - disabled item prototype;&lt;br&gt;3 - unsupported item prototype.|
+|status\_codes|string|Ranges of required HTTP status codes, separated by commas.&lt;br&gt;Also supports user macros or LLD macros as part of comma separated list.&lt;br&gt;&lt;br&gt;Example: 200,200-{$M},{$M},200-400&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|templateid|ID|ID of the parent template item prototype.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|timeout|string|Item data polling request timeout.&lt;br&gt;Accepts seconds or time unit with suffix (e.g., 30s, 1m). Also accepts user macros and LLD macros.&lt;br&gt;&lt;br&gt;Possible values range: 1-600s.&lt;br&gt;&lt;br&gt;Default: "" - use proxy/global settings.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Zabbix agent" (0), "Simple check" (3) and `key_` does not start with "`vmware.`" and "`icmpping`", "Zabbix agent (active)" (7), "External check" (10), "Database monitor" (11), "SSH agent" (13), "TELNET agent" (14), "HTTP agent" (19), "SNMP agent" (20) and `snmp_oid` starts with "`walk[`" or "`get[`", "Script" (21), "Browser" (22)&lt;br&gt;- *read-only* for inherited objects|
+|trapper\_hosts|string|Allowed hosts.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "Zabbix trapper", or if `type` is set to "HTTP agent" and `allow_traps` is set to "Allow to accept incoming data"|
+|trends|string|A time unit of how long the trends data should be stored.&lt;br&gt;Also accepts user macro and LLD macro.&lt;br&gt;&lt;br&gt;Default: 365d.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `value_type` is set to "numeric float" or "numeric unsigned"|
+|units|string|Value units.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `value_type` is set to "numeric float" or "numeric unsigned"&lt;br&gt;- *read-only* for inherited objects|
+|username|string|Username for authentication.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "SSH agent" or "TELNET agent", or if `type` is set to "JMX agent" and `password` is set&lt;br&gt;- *supported* if `type` is set to "Simple check", "Database monitor", or "HTTP agent"&lt;br&gt;- *read-only* for inherited objects (if `type` is set to "HTTP agent")|
+|uuid|string|Universal unique identifier, used for linking imported item prototypes to already existing ones. Auto-generated, if not given.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if the item prototype belongs to a template|
+|valuemapid|ID|ID of the associated value map.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `value_type` is set to "numeric float", "character", or "numeric unsigned"&lt;br&gt;- *read-only* for inherited objects|
+|verify\_host|integer|Whether to validate that the host name for the connection matches the one in the host's certificate.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not validate;&lt;br&gt;1 - Validate.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|verify\_peer|integer|Whether to validate that the host's certificate is authentic.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Do not validate;&lt;br&gt;1 - Validate.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `type` is set to "HTTP agent"&lt;br&gt;- *read-only* for inherited objects|
+|discover|integer|Item prototype discovery status.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* new items will be discovered;&lt;br&gt;1 - new items will not be discovered and existing items will be marked as lost.|</source>
+        <target>### Protótipo de item
+
+O objeto protótipo de item possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|itemid|ID|ID do protótipo de item.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|delay|string|Intervalo de atualização do protótipo de item.&lt;br&gt;&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m, 2h, 1d) e, opcionalmente, um ou mais [intervalos personalizados](/manual/config/items/item/custom_intervals), todos separados por ponto e vírgula. Os intervalos personalizados podem ser uma mistura de intervalos flexíveis e de agendamento.&lt;br&gt;&lt;br&gt;Aceita macros de usuário e macros LLD. Se usado, o valor deve ser uma única macro. Múltiplas macros ou macros misturadas com texto não são suportadas. Intervalos flexíveis podem ser escritos como duas macros separadas por uma barra (por exemplo, `{$FLEX_INTERVAL}/{$FLEX_PERIOD}`).&lt;br&gt;&lt;br&gt;Exemplo:&lt;br&gt;`1h;wd1-5h9-18;{$Macro1}/1-7,00:00-24:00;0/6-7,12:00-24:00;{$Macro2}/{$Macro3}`&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Zabbix agent" (0), "Simple check" (3), "Zabbix internal" (5), "External check" (10), "Database monitor" (11), "IPMI agent" (12), "SSH agent" (13), "TELNET agent" (14), "Calculated" (15), "JMX agent" (16), "HTTP agent" (19), "SNMP agent" (20), "Script" (21), "Browser" (22), ou se `type` for definido como "Zabbix agent (active)" (7) e `key_` não contiver "mqtt.get"|
+|hostid|ID|ID do host ao qual o protótipo de item pertence.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*&lt;br&gt;- *obrigatório* para operações de criação|
+|interfaceid|ID|ID da interface do host do protótipo de item.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se o protótipo de item pertencer ao host e `type` for definido como "Zabbix agent", "IPMI agent", "JMX agent", "SNMP trap" ou "SNMP agent"&lt;br&gt;- *suportado* se o protótipo de item pertencer ao host e `type` for definido como "Simple check", "External check", "SSH agent", "TELNET agent" ou "HTTP agent"|
+|key\_|string|Chave do protótipo de item.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|name|string|Nome do protótipo de item.&lt;br&gt;Suporta macros de usuário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|type|integer|Tipo do protótipo de item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Zabbix agent;&lt;br&gt;2 - Zabbix trapper;&lt;br&gt;3 - Simple check;&lt;br&gt;5 - Zabbix internal;&lt;br&gt;7 - Zabbix agent (active);&lt;br&gt;10 - External check;&lt;br&gt;11 - Database monitor;&lt;br&gt;12 - IPMI agent;&lt;br&gt;13 - SSH agent;&lt;br&gt;14 - TELNET agent;&lt;br&gt;15 - Calculated;&lt;br&gt;16 - JMX agent;&lt;br&gt;17 - SNMP trap;&lt;br&gt;18 - Dependent item;&lt;br&gt;19 - HTTP agent;&lt;br&gt;20 - SNMP agent;&lt;br&gt;21 - Script;&lt;br&gt;22 - Browser.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|url|string|String de URL.&lt;br&gt;Suporta macros LLD, macros de usuário, {HOST.IP}, {HOST.CONN}, {HOST.DNS}, {HOST.HOST}, {HOST.NAME}, {ITEM.ID}, {ITEM.KEY}.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|value\_type|integer|Tipo de informação do protótipo de item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - numérico float;&lt;br&gt;1 - caractere;&lt;br&gt;2 - log;&lt;br&gt;3 - numérico sem sinal;&lt;br&gt;4 - texto;&lt;br&gt;5 - binário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação&lt;br&gt;- *somente leitura* para objetos herdados|
+|allow\_traps|integer|Permitir popular valor de forma semelhante ao item trapper.&lt;br&gt;&lt;br&gt;0 - *(padrão)* Não permitir aceitar dados recebidos;&lt;br&gt;1 - Permitir aceitar dados recebidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"|
+|authtype|integer|Método de autenticação.&lt;br&gt;&lt;br&gt;Valores possíveis se `type` for definido como "SSH agent":&lt;br&gt;0 - *(padrão)* senha;&lt;br&gt;1 - chave pública.&lt;br&gt;&lt;br&gt;Valores possíveis se `type` for definido como "HTTP agent":&lt;br&gt;0 - *(padrão)* nenhum;&lt;br&gt;1 - básico;&lt;br&gt;2 - NTLM;&lt;br&gt;3 - Kerberos;&lt;br&gt;4 - Digest.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "SSH agent" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|description|string|Descrição do protótipo de item.|
+|follow\_redirects|integer|Seguir redirecionamentos de resposta ao coletar dados.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não seguir redirecionamentos;&lt;br&gt;1 - *(padrão)* Seguir redirecionamentos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|headers|array|Array de [cabeçalhos](#http-header) que serão enviados ao executar uma requisição HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|history|string|Unidade de tempo de quanto tempo os dados de histórico devem ser armazenados.&lt;br&gt;Também aceita macro de usuário e macro LLD.&lt;br&gt;&lt;br&gt;Padrão: 31d.|
+|http\_proxy|string|String de conexão do proxy HTTP(S).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ipmi\_sensor|string|Sensor IPMI.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "IPMI agent" e `key_` não for definido como "ipmi.get"&lt;br&gt;- *suportado* se `type` for definido como "IPMI agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|jmx\_endpoint|string|String de conexão personalizada do JMX agent.&lt;br&gt;&lt;br&gt;Padrão: service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "JMX agent"|
+|logtimefmt|string|Formato da hora nas entradas de log.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `value_type` for definido como "log"&lt;br&gt;- *somente leitura* para objetos herdados|
+|master\_itemid|ID|ID do item mestre.&lt;br&gt;É permitida recursão de até 3 itens dependentes e protótipos de item e contagem máxima de itens dependentes e protótipos de item igual a 29999.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Dependent item"&lt;br&gt;- *somente leitura* para objetos herdados|
+|output\_format|integer|Se a resposta deve ser convertida para JSON.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Armazenar bruto;&lt;br&gt;1 - Converter para JSON.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|params|string|Parâmetros adicionais dependendo do tipo do protótipo de item:&lt;br&gt;- script executado para protótipos de item SSH agent e TELNET agent;&lt;br&gt;- consulta SQL para protótipos de item database monitor;&lt;br&gt;- fórmula para protótipos de item calculated;&lt;br&gt;- o script para protótipos de item script e browser.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "Database monitor", "SSH agent", "TELNET agent", "Calculated", "Script" ou "Browser"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "Script" ou "Browser")|
+|parameters|object/array|Parâmetros adicionais se `type` for definido como "Script" ou "Browser". Array de objetos com propriedades `name` e `value`, onde `name` deve ser único.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Script" ou "Browser"&lt;br&gt;- *somente leitura* para objetos herdados|
+|password|string|Senha para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "JMX agent" e `username` for definido&lt;br&gt;- *suportado* se `type` for definido como "Simple check", "SSH agent", "TELNET agent", "Database monitor" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|post\_type|integer|Tipo de corpo de dados postados armazenados na propriedade `posts`.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Dados brutos.&lt;br&gt;2 - Dados JSON.&lt;br&gt;3 - Dados XML.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|posts|string|Dados do corpo da requisição HTTP(S).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "HTTP agent" e `post_type` for definido como "JSON data" ou "XML data"&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent" e `post_type` for definido como "Raw data"&lt;br&gt;- *somente leitura* para objetos herdados|
+|privatekey|string|Nome do arquivo de chave privada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent" e `authtype` for definido como "public key"|
+|publickey|string|Nome do arquivo de chave pública.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent" e `authtype` for definido como "public key"|
+|query\_fields|array|Array de [campos de consulta](#http-query-field) que serão enviados ao executar uma requisição HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|request\_method|integer|Tipo de método de requisição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* GET;&lt;br&gt;1 - POST;&lt;br&gt;2 - PUT;&lt;br&gt;3 - HEAD.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|retrieve\_mode|integer|Qual parte da resposta deve ser armazenada.&lt;br&gt;&lt;br&gt;Valores possíveis se `request_method` for definido como "GET", "POST" ou "PUT":&lt;br&gt;0 - *(padrão)* Corpo;&lt;br&gt;1 - Cabeçalhos;&lt;br&gt;2 - Corpo e cabeçalhos serão armazenados.&lt;br&gt;&lt;br&gt;Valores possíveis se `request_method` for definido como "HEAD":&lt;br&gt;1 - Cabeçalhos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|snmp\_oid|string|SNMP OID.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SNMP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_cert\_file|string|Caminho do arquivo de chave pública SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_key\_file|string|Caminho do arquivo de chave privada SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|ssl\_key\_password|string|Senha para o arquivo de chave SSL.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|status|integer|Status do protótipo de item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* protótipo de item habilitado;&lt;br&gt;1 - protótipo de item desabilitado;&lt;br&gt;3 - protótipo de item não suportado.|
+|status\_codes|string|Intervalos de códigos de status HTTP necessários, separados por vírgula.&lt;br&gt;Também suporta macros de usuário ou macros LLD como parte da lista separada por vírgula.&lt;br&gt;&lt;br&gt;Exemplo: 200,200-{$M},{$M},200-400&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|templateid|ID|ID do protótipo de item do template pai.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|timeout|string|Tempo limite da requisição de coleta de dados do item.&lt;br&gt;Aceita segundos ou unidade de tempo com sufixo (por exemplo, 30s, 1m). Também aceita macros de usuário e macros LLD.&lt;br&gt;&lt;br&gt;Faixa de valores possíveis: 1-600s.&lt;br&gt;&lt;br&gt;Padrão: "" - usar configurações do proxy/global.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Zabbix agent" (0), "Simple check" (3) e `key_` não começar com "`vmware.`" e "`icmpping`", "Zabbix agent (active)" (7), "External check" (10), "Database monitor" (11), "SSH agent" (13), "TELNET agent" (14), "HTTP agent" (19), "SNMP agent" (20) e `snmp_oid` começar com "`walk[`" ou "`get[`", "Script" (21), "Browser" (22)&lt;br&gt;- *somente leitura* para objetos herdados|
+|trapper\_hosts|string|Hosts permitidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "Zabbix trapper", ou se `type` for definido como "HTTP agent" e `allow_traps` for definido como "Allow to accept incoming data"|
+|trends|string|Unidade de tempo de quanto tempo os dados de tendências devem ser armazenados.&lt;br&gt;Também aceita macro de usuário e macro LLD.&lt;br&gt;&lt;br&gt;Padrão: 365d.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `value_type` for definido como "numeric float" ou "numeric unsigned"|
+|units|string|Unidades de valor.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `value_type` for definido como "numeric float" ou "numeric unsigned"&lt;br&gt;- *somente leitura* para objetos herdados|
+|username|string|Nome de usuário para autenticação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` for definido como "SSH agent" ou "TELNET agent", ou se `type` for definido como "JMX agent" e `password` for definido&lt;br&gt;- *suportado* se `type` for definido como "Simple check", "Database monitor" ou "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados (se `type` for definido como "HTTP agent")|
+|uuid|string|Identificador único universal, usado para vincular protótipos de item importados aos já existentes. Gerado automaticamente, se não fornecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se o protótipo de item pertencer a um template|
+|valuemapid|ID|ID do mapa de valores associado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `value_type` for definido como "numeric float", "character" ou "numeric unsigned"&lt;br&gt;- *somente leitura* para objetos herdados|
+|verify\_host|integer|Se deve validar que o nome do host para a conexão corresponde ao do certificado do host.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não validar;&lt;br&gt;1 - Validar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|verify\_peer|integer|Se deve validar que o certificado do host é autêntico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não validar;&lt;br&gt;1 - Validar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `type` for definido como "HTTP agent"&lt;br&gt;- *somente leitura* para objetos herdados|
+|discover|integer|Status de descoberta do protótipo de item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* novos itens serão descobertos;&lt;br&gt;1 - novos itens não serão descobertos e itens existentes serão marcados como perdidos.|</target>
+      </trans-unit>
+      <trans-unit id="e73cfd44" xml:space="preserve">
+        <source>#### HTTP header
+
+The header object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--------|---------------------------------------------------|-----------|
+|name|string|HTTP header name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Header value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Cabeçalho HTTP
+
+O objeto header possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|-----------|---------------------------------------------------|---------|
+|name|string|Nome do cabeçalho HTTP.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do cabeçalho.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="7de2074f" xml:space="preserve">
+        <source>#### HTTP query field
+
+The query field object defines a name and value that is used to specify a URL parameter.
+It has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--------|---------------------------------------------------|-----------|
+|name|string|Name of the parameter.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Parameter value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Campo de consulta HTTP
+
+O objeto de campo de consulta define um nome e valor que é usado para especificar um parâmetro de URL.
+Ele possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--------|---------------------------------------------------|-----------|
+|name|string|Nome do parâmetro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor do parâmetro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="66f440ed" xml:space="preserve">
+        <source>### Item prototype tag
+
+The item prototype tag object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Item prototype tag name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Item prototype tag value.|</source>
+        <target>### Tag de protótipo de item
+
+O objeto de tag de protótipo de item possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag do protótipo de item.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag do protótipo de item.|</target>
+      </trans-unit>
+      <trans-unit id="ad34a8b2" xml:space="preserve">
+        <source>### Item prototype preprocessing
+
+The item prototype preprocessing object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|type|integer|The preprocessing option type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - Custom multiplier;&lt;br&gt;2 - Right trim;&lt;br&gt;3 - Left trim;&lt;br&gt;4 - Trim;&lt;br&gt;5 - Regular expression;&lt;br&gt;6 - Boolean to decimal;&lt;br&gt;7 - Octal to decimal;&lt;br&gt;8 - Hexadecimal to decimal;&lt;br&gt;9 - Simple change;&lt;br&gt;10 - Change per second;&lt;br&gt;11 - XML XPath;&lt;br&gt;12 - JSONPath;&lt;br&gt;13 - In range;&lt;br&gt;14 - Matches regular expression;&lt;br&gt;15 - Does not match regular expression;&lt;br&gt;16 - Check for error in JSON;&lt;br&gt;17 - Check for error in XML;&lt;br&gt;18 - Check for error using regular expression;&lt;br&gt;19 - Discard unchanged;&lt;br&gt;20 - Discard unchanged with heartbeat;&lt;br&gt;21 - JavaScript;&lt;br&gt;22 - Prometheus pattern;&lt;br&gt;23 - Prometheus to JSON;&lt;br&gt;24 - CSV to JSON;&lt;br&gt;25 - Replace;&lt;br&gt;26 - Check unsupported;&lt;br&gt;27 - XML to JSON;&lt;br&gt;28 - SNMP walk value;&lt;br&gt;29 - SNMP walk to JSON;&lt;br&gt;30 - SNMP get value.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|params|string|Additional parameters used by preprocessing option.&lt;br&gt;Multiple parameters are separated by the newline (\\n) character.&lt;br&gt;&lt;br&gt;If `type` is set to "Check unsupported", the parameters follow a `&lt;scope&gt;[\n&lt;pattern&gt;]` syntax, where *pattern* is a regular expression, and *scope* is one of:&lt;br&gt;-1 - match any error;&lt;br&gt;\ 0 - check if error message matches *pattern*;&lt;br&gt;\ 1 - check if error message does not match *pattern*.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Custom multiplier" (1), "Right trim" (2), "Left trim" (3), "Trim" (4), "Regular expression" (5), "XML XPath" (11), "JSONPath" (12), "In range" (13), "Matches regular expression" (14), "Does not match regular expression" (15), "Check for error in JSON" (16), "Check for error in XML" (17), "Check for error using regular expression" (18), "Discard unchanged with heartbeat" (20), "JavaScript" (21), "Prometheus pattern" (22), "Prometheus to JSON" (23), "CSV to JSON" (24), "Replace" (25), "Check unsupported" (26), "SNMP walk value" (28), "SNMP walk to JSON" (29), or "SNMP get value" (30)|
+|error\_handler|integer|Action type used in case of preprocessing step failure.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Error message is set by Zabbix server;&lt;br&gt;1 - Discard value;&lt;br&gt;2 - Set custom value;&lt;br&gt;3 - Set custom error message.&lt;br&gt;&lt;br&gt;Possible values if `type` is set to "Check unsupported":&lt;br&gt;1 - Discard value;&lt;br&gt;2 - Set custom value;&lt;br&gt;3 - Set custom error message.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `type` is set to "Custom multiplier" (1), "Regular expression" (5), "Boolean to decimal" (6), "Octal to decimal" (7), "Hexadecimal to decimal" (8), "Simple change" (9), "Change per second" (10), "XML XPath" (11), "JSONPath" (12), "In range" (13), "Matches regular expression" (14), "Does not match regular expression" (15), "Check for error in JSON" (16), "Check for error in XML" (17), "Check for error using regular expression" (18), "Prometheus pattern" (22), "Prometheus to JSON" (23), "CSV to JSON" (24), "Check unsupported" (26), "XML to JSON" (27), "SNMP walk value" (28), "SNMP walk to JSON" (29), or "SNMP get value" (30)|
+|error\_handler\_params|string|Error handler parameters.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `error_handler` is set to "Set custom value" or "Set custom error message"|
+
+The following parameters and error handlers are supported for each preprocessing type.
+
+|Preprocessing type|Name|Parameter 1|Parameter 2|Parameter 3|Supported error handlers|
+|------------------|----|-----------|-----------|-----------|------------------------|
+|1|Custom multiplier|number^1, 6^|&lt;|&lt;|0, 1, 2, 3|
+|2|Right trim|list of characters^2^|&lt;|&lt;|&lt;|
+|3|Left trim|list of characters^2^|&lt;|&lt;|&lt;|
+|4|Trim|list of characters^2^|&lt;|&lt;|&lt;|
+|5|Regular expression|pattern^3^|output^2^|&lt;|0, 1, 2, 3|
+|6|Boolean to decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|7|Octal to decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|8|Hexadecimal to decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|9|Simple change|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|10|Change per second|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|11|XML XPath|path^4^|&lt;|&lt;|0, 1, 2, 3|
+|12|JSONPath|path^4^|&lt;|&lt;|0, 1, 2, 3|
+|13|In range|min^1, 6^|max^1, 6^|&lt;|0, 1, 2, 3|
+|14|Matches regular expression|pattern^3^|&lt;|&lt;|0, 1, 2, 3|
+|15|Does not match regular expression|pattern^3^|&lt;|&lt;|0, 1, 2, 3|
+|16|Check for error in JSON|path^4^|&lt;|&lt;|0, 1, 2, 3|
+|17|Check for error in XML|path^4^|&lt;|&lt;|0, 1, 2, 3|
+|18|Check for error using regular expression|pattern^3^|output^2^|&lt;|0, 1, 2, 3|
+|19|Discard unchanged|&lt;|&lt;|&lt;|&lt;|
+|20|Discard unchanged with heartbeat|seconds^5, 6^|&lt;|&lt;|&lt;|
+|21|JavaScript|script^2^|&lt;|&lt;|&lt;|
+|22|Prometheus pattern|pattern^6, 7^|`value`, `label`, `function`|output^8, 9^|0, 1, 2, 3|
+|23|Prometheus to JSON|pattern^6, 7^|&lt;|&lt;|0, 1, 2, 3|
+|24|CSV to JSON|character^2^|character^2^|0,1|0, 1, 2, 3|
+|25|Replace|search string^2^|replacement^2^|&lt;|&lt;|
+|26|Check unsupported|scope^1^|pattern^3, 6^|&lt;|1, 2, 3|
+|27|XML to JSON|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|28|SNMP walk value|OID^2^|Format:&lt;br&gt;0 - Unchanged&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|&lt;|0, 1, 2, 3|
+|29|SNMP walk to JSON^10^|Field name^2^|OID prefix^2^|Format:&lt;br&gt;0 - Unchanged&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|0, 1, 2, 3|
+|30|SNMP get value|Format:&lt;br&gt;1 - UTF-8 from Hex-STRING&lt;br&gt;2 - MAC from Hex-STRING&lt;br&gt;3 - Integer from BITS|&lt;|&lt;|0, 1, 2, 3|
+
+^1^ integer or floating-point number&lt;br&gt;
+^2^ string&lt;br&gt;
+^3^ regular expression&lt;br&gt;
+^4^ JSONPath or XML XPath&lt;br&gt;
+^5^ positive integer (with support of time suffixes, e.g. 30s, 1m, 2h,
+1d)&lt;br&gt;
+^6^ user macro, LLD macro&lt;br&gt;
+^7^ Prometheus pattern following the syntax:
+`&lt;metric name&gt;{&lt;label name&gt;="&lt;label value&gt;", ...} == &lt;value&gt;`. Each
+Prometheus pattern component (metric, label name, label value and metric
+value) can be user macro or LLD macro.&lt;br&gt;
+^8^ Prometheus output following the syntax: `&lt;label name&gt;` (can be a user macro or an LLD macro) if `label` is selected as the
+second parameter.&lt;br&gt;
+^9^ One of the aggregation functions: `sum`, `min`, `max`, `avg`, `count` if `function` is selected as the second
+parameter.&lt;br&gt;
+^10^ Supports multiple "Field name,OID prefix,Format records" records delimited by a new line character.</source>
+        <target>### Pré-processamento de protótipo de item
+
+O objeto de pré-processamento de protótipo de item possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|type|integer|O tipo de opção de pré-processamento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - Multiplicador personalizado;&lt;br&gt;2 - Remover à direita;&lt;br&gt;3 - Remover à esquerda;&lt;br&gt;4 - Remover;&lt;br&gt;5 - Expressão regular;&lt;br&gt;6 - Booleano para decimal;&lt;br&gt;7 - Octal para decimal;&lt;br&gt;8 - Hexadecimal para decimal;&lt;br&gt;9 - Alteração simples;&lt;br&gt;10 - Alteração por segundo;&lt;br&gt;11 - XML XPath;&lt;br&gt;12 - JSONPath;&lt;br&gt;13 - No intervalo;&lt;br&gt;14 - Corresponde à expressão regular;&lt;br&gt;15 - Não corresponde à expressão regular;&lt;br&gt;16 - Verificar erro em JSON;&lt;br&gt;17 - Verificar erro em XML;&lt;br&gt;18 - Verificar erro usando expressão regular;&lt;br&gt;19 - Descartar inalterado;&lt;br&gt;20 - Descartar inalterado com heartbeat;&lt;br&gt;21 - JavaScript;&lt;br&gt;22 - Padrão Prometheus;&lt;br&gt;23 - Prometheus para JSON;&lt;br&gt;24 - CSV para JSON;&lt;br&gt;25 - Substituir;&lt;br&gt;26 - Verificar não suportado;&lt;br&gt;27 - XML para JSON;&lt;br&gt;28 - Valor SNMP walk;&lt;br&gt;29 - SNMP walk para JSON;&lt;br&gt;30 - Valor SNMP get.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|params|string|Parâmetros adicionais usados pela opção de pré-processamento.&lt;br&gt;Múltiplos parâmetros são separados pelo caractere de nova linha (\\n).&lt;br&gt;&lt;br&gt;Se `type` estiver definido como "Verificar não suportado", os parâmetros seguem a sintaxe `&lt;scope&gt;[\n&lt;pattern&gt;]`, onde *pattern* é uma expressão regular e *scope* é um dos:&lt;br&gt;-1 - corresponder a qualquer erro;&lt;br&gt;\ 0 - verificar se a mensagem de erro corresponde ao *pattern*;&lt;br&gt;\ 1 - verificar se a mensagem de erro não corresponde ao *pattern*.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "Multiplicador personalizado" (1), "Remover à direita" (2), "Remover à esquerda" (3), "Remover" (4), "Expressão regular" (5), "XML XPath" (11), "JSONPath" (12), "No intervalo" (13), "Corresponde à expressão regular" (14), "Não corresponde à expressão regular" (15), "Verificar erro em JSON" (16), "Verificar erro em XML" (17), "Verificar erro usando expressão regular" (18), "Descartar inalterado com heartbeat" (20), "JavaScript" (21), "Padrão Prometheus" (22), "Prometheus para JSON" (23), "CSV para JSON" (24), "Substituir" (25), "Verificar não suportado" (26), "Valor SNMP walk" (28), "SNMP walk para JSON" (29) ou "Valor SNMP get" (30)|
+|error\_handler|integer|Tipo de ação usada em caso de falha na etapa de pré-processamento.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Mensagem de erro definida pelo Zabbix server;&lt;br&gt;1 - Descartar valor;&lt;br&gt;2 - Definir valor personalizado;&lt;br&gt;3 - Definir mensagem de erro personalizada.&lt;br&gt;&lt;br&gt;Valores possíveis se `type` estiver definido como "Verificar não suportado":&lt;br&gt;1 - Descartar valor;&lt;br&gt;2 - Definir valor personalizado;&lt;br&gt;3 - Definir mensagem de erro personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `type` estiver definido como "Multiplicador personalizado" (1), "Expressão regular" (5), "Booleano para decimal" (6), "Octal para decimal" (7), "Hexadecimal para decimal" (8), "Alteração simples" (9), "Alteração por segundo" (10), "XML XPath" (11), "JSONPath" (12), "No intervalo" (13), "Corresponde à expressão regular" (14), "Não corresponde à expressão regular" (15), "Verificar erro em JSON" (16), "Verificar erro em XML" (17), "Verificar erro usando expressão regular" (18), "Padrão Prometheus" (22), "Prometheus para JSON" (23), "CSV para JSON" (24), "Verificar não suportado" (26), "XML para JSON" (27), "Valor SNMP walk" (28), "SNMP walk para JSON" (29) ou "Valor SNMP get" (30)|
+|error\_handler\_params|string|Parâmetros do manipulador de erro.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `error_handler` estiver definido como "Definir valor personalizado" ou "Definir mensagem de erro personalizada"|
+
+Os seguintes parâmetros e manipuladores de erro são suportados para cada tipo de pré-processamento.
+
+|Tipo de pré-processamento|Nome|Parâmetro 1|Parâmetro 2|Parâmetro 3|Manipuladores de erro suportados|
+|------------------|----|-----------|-----------|-----------|------------------------|
+|1|Multiplicador personalizado|número^1, 6^|&lt;|&lt;|0, 1, 2, 3|
+|2|Remover à direita|lista de caracteres^2^|&lt;|&lt;|&lt;|
+|3|Remover à esquerda|lista de caracteres^2^|&lt;|&lt;|&lt;|
+|4|Remover|lista de caracteres^2^|&lt;|&lt;|&lt;|
+|5|Expressão regular|padrão^3^|saída^2^|&lt;|0, 1, 2, 3|
+|6|Booleano para decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|7|Octal para decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|8|Hexadecimal para decimal|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|9|Alteração simples|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|10|Alteração por segundo|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|11|XML XPath|caminho^4^|&lt;|&lt;|0, 1, 2, 3|
+|12|JSONPath|caminho^4^|&lt;|&lt;|0, 1, 2, 3|
+|13|No intervalo|min^1, 6^|max^1, 6^|&lt;|0, 1, 2, 3|
+|14|Corresponde à expressão regular|padrão^3^|&lt;|&lt;|0, 1, 2, 3|
+|15|Não corresponde à expressão regular|padrão^3^|&lt;|&lt;|0, 1, 2, 3|
+|16|Verificar erro em JSON|caminho^4^|&lt;|&lt;|0, 1, 2, 3|
+|17|Verificar erro em XML|caminho^4^|&lt;|&lt;|0, 1, 2, 3|
+|18|Verificar erro usando expressão regular|padrão^3^|saída^2^|&lt;|0, 1, 2, 3|
+|19|Descartar inalterado|&lt;|&lt;|&lt;|&lt;|
+|20|Descartar inalterado com heartbeat|segundos^5, 6^|&lt;|&lt;|&lt;|
+|21|JavaScript|script^2^|&lt;|&lt;|&lt;|
+|22|Padrão Prometheus|padrão^6, 7^|`value`, `label`, `function`|saída^8, 9^|0, 1, 2, 3|
+|23|Prometheus para JSON|padrão^6, 7^|&lt;|&lt;|0, 1, 2, 3|
+|24|CSV para JSON|caractere^2^|caractere^2^|0,1|0, 1, 2, 3|
+|25|Substituir|string de busca^2^|substituição^2^|&lt;|&lt;|
+|26|Verificar não suportado|escopo^1^|padrão^3, 6^|&lt;|1, 2, 3|
+|27|XML para JSON|&lt;|&lt;|&lt;|0, 1, 2, 3|
+|28|Valor SNMP walk|OID^2^|Formato:&lt;br&gt;0 - Inalterado&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|&lt;|0, 1, 2, 3|
+|29|SNMP walk para JSON^10^|Nome do campo^2^|Prefixo OID^2^|Formato:&lt;br&gt;0 - Inalterado&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|0, 1, 2, 3|
+|30|Valor SNMP get|Formato:&lt;br&gt;1 - UTF-8 de Hex-STRING&lt;br&gt;2 - MAC de Hex-STRING&lt;br&gt;3 - Inteiro de BITS|&lt;|&lt;|0, 1, 2, 3|
+
+^1^ número inteiro ou de ponto flutuante&lt;br&gt;
+^2^ string&lt;br&gt;
+^3^ expressão regular&lt;br&gt;
+^4^ JSONPath ou XML XPath&lt;br&gt;
+^5^ número inteiro positivo (com suporte a sufixos de tempo, por exemplo, 30s, 1m, 2h, 1d)&lt;br&gt;
+^6^ macro de usuário, macro LLD&lt;br&gt;
+^7^ padrão Prometheus seguindo a sintaxe:
+`&lt;nome da métrica&gt;{&lt;nome do rótulo&gt;="&lt;valor do rótulo&gt;", ...} == &lt;valor&gt;`. Cada
+componente do padrão Prometheus (métrica, nome do rótulo, valor do rótulo e valor da métrica) pode ser macro de usuário ou macro LLD.&lt;br&gt;
+^8^ saída Prometheus seguindo a sintaxe: `&lt;nome do rótulo&gt;` (pode ser uma macro de usuário ou uma macro LLD) se `label` for selecionado como o
+segundo parâmetro.&lt;br&gt;
+^9^ Uma das funções de agregação: `sum`, `min`, `max`, `avg`, `count` se `function` for selecionado como o segundo
+parâmetro.&lt;br&gt;
+^10^ Suporta vários registros "Nome do campo,Prefixo OID,Formato" delimitados por um caractere de nova linha.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

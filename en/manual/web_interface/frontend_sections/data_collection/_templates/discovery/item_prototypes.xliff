@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/frontend_sections/data_collection/_templates/discovery/item_prototypes.md">
+    <body>
+      <trans-unit id="d2561446" xml:space="preserve">
+        <source># 1 Item prototypes</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/data_collection/_templates/discovery/item_prototypes.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1aa772a4" xml:space="preserve">
+        <source>#### Overview
+
+In this section the configured item prototypes of a low-level discovery rule on the template are 
+displayed.
+
+If the template is linked to the host, item prototypes will become the basis of 
+creating real host [items](/manual/web_interface/frontend_sections/data_collection/hosts/items) 
+during low-level discovery.
+
+![](../../../../../../../assets/en/manual/web_interface/template_item_prototypes.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the item prototype, displayed as a blue link.&lt;br&gt;Clicking on the name opens the item prototype [configuration form](/manual/discovery/low_level_discovery/item_prototypes).&lt;br&gt;If the item prototype belongs to a linked template, the template name is displayed before the item prototype name as a gray link. Clicking on the template link opens the item prototype list on the linked template level.&lt;br&gt;If the item prototype is of the "Dependent item" type, the master item name is displayed before the item prototype name in green (as in the case of item prototypes on the [host level](/manual/web_interface/frontend_sections/data_collection/hosts/discovery/item_prototypes)).|
+|*Key*|Key of the item prototype is displayed.|
+|*Interval*|Frequency of the check is displayed.|
+|*History*|How many days to keep item data history is displayed.|
+|*Trends*|How many days to keep item trends history is displayed.|
+|*Type*|Type of the item prototype is displayed (Zabbix agent, SNMP agent, simple check, etc).|
+|*Create enabled*|Create the item based on this prototype as:&lt;br&gt;**Yes** - enabled&lt;br&gt;**No** - disabled. You can switch between 'Yes' and 'No' by clicking on them.|
+|*Discover*|Discover the item based on this prototype:&lt;br&gt;**Yes** - discover&lt;br&gt;**No** - do not discover. You can switch between 'Yes' and 'No' by clicking on them.|
+|*Tags*|Tags of the item prototype is displayed.|
+
+To configure a new item prototype, click on the *Create
+item prototype* button at the top right corner.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/data_collection/_templates/discovery/item_prototypes.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="065ce16f" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Create enabled* - create these items as *Enabled*
+-   *Create disabled* - create these items as *Disabled*
+-   *Mass update* - mass update these item prototypes
+-   *Delete* - delete these item prototypes
+
+To use these options, mark the checkboxes before the respective
+item prototypes, then click on the required button.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/data_collection/_templates/discovery/item_prototypes.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/role/object.md">
+    <body>
+      <trans-unit id="2135842b" xml:space="preserve">
+        <source># Role object
+
+The following objects are directly related to the `role` API.</source>
+        <target># Objeto role
+
+Os seguintes objetos estão diretamente relacionados à API `role`.</target>
+      </trans-unit>
+      <trans-unit id="1708e020" xml:space="preserve">
+        <source>### Role
+
+The role object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|roleid|ID|ID of the role.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|name|string|Name of the role.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|type|integer|User type.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - *(default)* User;&lt;br&gt;2 - Admin;&lt;br&gt;3 - Super admin.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|readonly|integer|Whether the role is readonly.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* No;&lt;br&gt;1 - Yes.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|</source>
+        <target>### Role
+
+O objeto role possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|roleid|ID|ID da role.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|name|string|Nome da role.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|type|integer|Tipo de usuário.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - *(padrão)* Usuário;&lt;br&gt;2 - Admin;&lt;br&gt;3 - Super admin.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|readonly|integer|Se a role é somente leitura.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Não;&lt;br&gt;1 - Sim.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|</target>
+      </trans-unit>
+      <trans-unit id="8a9b3008" xml:space="preserve">
+        <source>### Role rules
+
+The role rules object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|ui|array|Array of the [UI element](object#ui-element) objects.|
+|ui.default\_access|integer|Whether access to new UI elements is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|services.read.mode|integer|Read-only access to services.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Read-only access to the services, specified by the `services.read.list` or matched by the `services.read.tag` properties;&lt;br&gt;1 - *(default)* Read-only access to all services.|
+|services.read.list|array|Array of [Service](object#service) objects.&lt;br&gt;&lt;br&gt;The specified services, including child services, will be granted a read-only access to the user role. Read-only access will not override read-write access to the services.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `services.read.mode` is set to "0"|
+|services.read.tag|object|Array of [Service tag](object#service-tag) objects.&lt;br&gt;&lt;br&gt;The tag matched services, including child services, will be granted a read-only access to the user role. Read-only access will not override read-write access to the services.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `services.read.mode` is set to "0"|
+|services.write.mode|integer|Read-write access to services.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Read-write access to the services, specified by the `services.write.list` or matched by the `services.write.tag` properties;&lt;br&gt;1 - Read-write access to all services.|
+|services.write.list|array|Array of [Service](object#service) objects.&lt;br&gt;&lt;br&gt;The specified services, including child services, will be granted a read-write access to the user role. Read-write access will override read-only access to the services.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `services.write.mode` is set to "0"|
+|services.write.tag|object|Array of [Service tag](object#service-tag) objects.&lt;br&gt;&lt;br&gt;The tag matched services, including child services, will be granted a read-write access to the user role. Read-write access will override read-only access to the services.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `services.write.mode` is set to "0"|
+|modules|array|Array of the [module](object#module) objects.|
+|modules.default\_access|integer|Whether access to new modules is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|api.access|integer|Whether access to API is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|
+|api.mode|integer|Mode for treating API methods listed in the `api` property.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Deny list;&lt;br&gt;1 - Allow list.|
+|api|array|Array of API methods.|
+|actions|array|Array of the [action](object#action) objects.|
+|actions.default\_access|integer|Whether access to new actions is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|</source>
+        <target>### Regras de função
+
+O objeto de regras de função possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|ui|array|Array de objetos de [elemento da interface](/manual/api/reference/role/object#ui-element).|
+|ui.default\_access|integer|Se o acesso a novos elementos da interface está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|services.read.mode|integer|Acesso somente leitura aos serviços.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Acesso somente leitura aos serviços especificados pelas propriedades `services.read.list` ou correspondentes à `services.read.tag`;&lt;br&gt;1 - *(padrão)* Acesso somente leitura a todos os serviços.|
+|services.read.list|array|Array de objetos de [Serviço](/manual/api/reference/role/object#service).&lt;br&gt;&lt;br&gt;Os serviços especificados, incluindo serviços filhos, terão acesso somente leitura concedido à função de usuário. O acesso somente leitura não substituirá o acesso de leitura e gravação aos serviços.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `services.read.mode` estiver definido como "0"|
+|services.read.tag|object|Array de objetos de [Tag de serviço](/manual/api/reference/role/object#service-tag).&lt;br&gt;&lt;br&gt;Os serviços correspondentes à tag, incluindo serviços filhos, terão acesso somente leitura concedido à função de usuário. O acesso somente leitura não substituirá o acesso de leitura e gravação aos serviços.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `services.read.mode` estiver definido como "0"|
+|services.write.mode|integer|Acesso de leitura e gravação aos serviços.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Acesso de leitura e gravação aos serviços especificados pelas propriedades `services.write.list` ou correspondentes à `services.write.tag`;&lt;br&gt;1 - Acesso de leitura e gravação a todos os serviços.|
+|services.write.list|array|Array de objetos de [Serviço](/manual/api/reference/role/object#service).&lt;br&gt;&lt;br&gt;Os serviços especificados, incluindo serviços filhos, terão acesso de leitura e gravação concedido à função de usuário. O acesso de leitura e gravação substituirá o acesso somente leitura aos serviços.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `services.write.mode` estiver definido como "0"|
+|services.write.tag|object|Array de objetos de [Tag de serviço](/manual/api/reference/role/object#service-tag).&lt;br&gt;&lt;br&gt;Os serviços correspondentes à tag, incluindo serviços filhos, terão acesso de leitura e gravação concedido à função de usuário. O acesso de leitura e gravação substituirá o acesso somente leitura aos serviços.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `services.write.mode` estiver definido como "0"|
+|modules|array|Array de objetos de [módulo](/manual/api/reference/role/object#module).|
+|modules.default\_access|integer|Se o acesso a novos módulos está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|api.access|integer|Se o acesso à API está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|
+|api.mode|integer|Modo de tratamento dos métodos da API listados na propriedade `api`.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Lista de negação;&lt;br&gt;1 - Lista de permissão.|
+|api|array|Array de métodos da API.|
+|actions|array|Array de objetos de [ação](/manual/api/reference/role/object#action).|
+|actions.default\_access|integer|Se o acesso a novas ações está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|</target>
+      </trans-unit>
+      <trans-unit id="006cdfb5" xml:space="preserve">
+        <source>#### UI element
+
+The UI element object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Name of the UI element.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "User", "Admin", or "Super admin":&lt;br&gt;`monitoring.dashboard` - *Dashboards*;&lt;br&gt;`monitoring.problems` - *Monitoring → Problems*;&lt;br&gt;`monitoring.hosts` - *Monitoring → Hosts*;&lt;br&gt;`monitoring.latest_data` - *Monitoring → Latest data*;&lt;br&gt;`monitoring.maps` - *Monitoring → Maps*;&lt;br&gt;`services.services` - *Services → Services*;&lt;br&gt;`services.sla_report` - *Services → SLA report*;&lt;br&gt;`inventory.overview` - *Inventory → Overview*;&lt;br&gt;`inventory.hosts` - *Inventory → Hosts*;&lt;br&gt;`reports.availability_report` - *Reports → Availability report*;&lt;br&gt;`reports.top_triggers` - *Reports → Triggers top 100*.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "Admin" or "Super admin":&lt;br&gt;`monitoring.discovery` - *Monitoring → Discovery*;&lt;br&gt;`services.sla` - *Services → SLA*;&lt;br&gt;`reports.scheduled_reports` - *Reports → Scheduled reports*;&lt;br&gt;`reports.notifications` - *Reports → Notifications*;&lt;br&gt;`configuration.template_groups` - *Data collection → Template groups*;&lt;br&gt;`configuration.host_groups` - *Data collection → Host groups*;&lt;br&gt;`configuration.templates` - *Data collection → Templates*;&lt;br&gt;`configuration.hosts` - *Data collection → Hosts*;&lt;br&gt;`configuration.maintenance` - *Data collection → Maintenance*;&lt;br&gt;`configuration.discovery` - *Data collection → Discovery*;&lt;br&gt;`configuration.trigger_actions` - *Alerts → Actions → Trigger actions*;&lt;br&gt;`configuration.service_actions` - *Alerts → Actions → Service actions*;&lt;br&gt;`configuration.discovery_actions` - *Alerts → Actions → Discovery actions*;&lt;br&gt;`configuration.autoregistration_actions` - *Alerts → Actions → Autoregistration actions*;&lt;br&gt;`configuration.internal_actions` - *Alerts → Actions → Internal actions*.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "Super admin":&lt;br&gt;`reports.system_info` - *Reports → System information*;&lt;br&gt;`reports.audit` - *Reports → Audit log*;&lt;br&gt;`reports.action_log` - *Reports → Action log*;&lt;br&gt;`configuration.event_correlation` - *Data collection → Event correlation*;&lt;br&gt;`administration.media_types` - *Alerts → Media types*;&lt;br&gt;`administration.scripts` - *Alerts → Scripts*;&lt;br&gt;`administration.user_groups` - *Users → User groups*;&lt;br&gt;`administration.user_roles` - *Users → User roles*;&lt;br&gt;`administration.users` - *Users → Users*;&lt;br&gt;`administration.api_tokens` - *Users → API tokens*;&lt;br&gt;`administration.authentication` - *Users → Authentication*;&lt;br&gt;`administration.general` - *Administration → General*;&lt;br&gt;`administration.audit_log` - *Administration → Audit log*;&lt;br&gt;`administration.housekeeping` - *Administration → Housekeeping*;&lt;br&gt;`administration.proxy_groups` - *Administration → Proxy groups*;&lt;br&gt;`administration.proxies` - *Administration → Proxies*;&lt;br&gt;`administration.macros` - *Administration → Macros*;&lt;br&gt;`administration.queue` - *Administration → Queue*.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|status|integer|Whether access to the UI element is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|</source>
+        <target>#### Elemento da interface do usuário
+
+O objeto de elemento da interface do usuário possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome do elemento da interface do usuário.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "User", "Admin" ou "Super admin":&lt;br&gt;`monitoring.dashboard` - *Dashboards*;&lt;br&gt;`monitoring.problems` - *Monitoramento → Problemas*;&lt;br&gt;`monitoring.hosts` - *Monitoramento → Hosts*;&lt;br&gt;`monitoring.latest_data` - *Monitoramento → Dados mais recentes*;&lt;br&gt;`monitoring.maps` - *Monitoramento → Mapas*;&lt;br&gt;`services.services` - *Serviços → Serviços*;&lt;br&gt;`services.sla_report` - *Serviços → Relatório de SLA*;&lt;br&gt;`inventory.overview` - *Inventário → Visão geral*;&lt;br&gt;`inventory.hosts` - *Inventário → Hosts*;&lt;br&gt;`reports.availability_report` - *Relatórios → Relatório de disponibilidade*;&lt;br&gt;`reports.top_triggers` - *Relatórios → Top 100 triggers*.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "Admin" ou "Super admin":&lt;br&gt;`monitoring.discovery` - *Monitoramento → Descoberta*;&lt;br&gt;`services.sla` - *Serviços → SLA*;&lt;br&gt;`reports.scheduled_reports` - *Relatórios → Relatórios agendados*;&lt;br&gt;`reports.notifications` - *Relatórios → Notificações*;&lt;br&gt;`configuration.template_groups` - *Coleta de dados → Grupos de templates*;&lt;br&gt;`configuration.host_groups` - *Coleta de dados → Grupos de hosts*;&lt;br&gt;`configuration.templates` - *Coleta de dados → Templates*;&lt;br&gt;`configuration.hosts` - *Coleta de dados → Hosts*;&lt;br&gt;`configuration.maintenance` - *Coleta de dados → Manutenção*;&lt;br&gt;`configuration.discovery` - *Coleta de dados → Descoberta*;&lt;br&gt;`configuration.trigger_actions` - *Alertas → Ações → Ações de trigger*;&lt;br&gt;`configuration.service_actions` - *Alertas → Ações → Ações de serviço*;&lt;br&gt;`configuration.discovery_actions` - *Alertas → Ações → Ações de descoberta*;&lt;br&gt;`configuration.autoregistration_actions` - *Alertas → Ações → Ações de autorregistro*;&lt;br&gt;`configuration.internal_actions` - *Alertas → Ações → Ações internas*.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "Super admin":&lt;br&gt;`reports.system_info` - *Relatórios → Informações do sistema*;&lt;br&gt;`reports.audit` - *Relatórios → Log de auditoria*;&lt;br&gt;`reports.action_log` - *Relatórios → Log de ações*;&lt;br&gt;`configuration.event_correlation` - *Coleta de dados → Correlação de eventos*;&lt;br&gt;`administration.media_types` - *Alertas → Tipos de mídia*;&lt;br&gt;`administration.scripts` - *Alertas → Scripts*;&lt;br&gt;`administration.user_groups` - *Usuários → Grupos de usuários*;&lt;br&gt;`administration.user_roles` - *Usuários → Funções de usuário*;&lt;br&gt;`administration.users` - *Usuários → Usuários*;&lt;br&gt;`administration.api_tokens` - *Usuários → Tokens de API*;&lt;br&gt;`administration.authentication` - *Usuários → Autenticação*;&lt;br&gt;`administration.general` - *Administração → Geral*;&lt;br&gt;`administration.audit_log` - *Administração → Log de auditoria*;&lt;br&gt;`administration.housekeeping` - *Administração → Limpeza*;&lt;br&gt;`administration.proxy_groups` - *Administração → Grupos de proxy*;&lt;br&gt;`administration.proxies` - *Administração → Proxies*;&lt;br&gt;`administration.macros` - *Administração → Macros*;&lt;br&gt;`administration.queue` - *Administração → Fila*.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|status|integer|Se o acesso ao elemento da interface do usuário está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|</target>
+      </trans-unit>
+      <trans-unit id="ebf4bb3a" xml:space="preserve">
+        <source>#### Service
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|serviceid|ID|ID of the Service.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|</source>
+        <target>#### Serviço
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|serviceid|ID|ID do serviço.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="300e6d5b" xml:space="preserve">
+        <source>#### Service tag
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|tag|string|Tag name.&lt;br&gt;&lt;br&gt;If empty string is specified, the service tag will not be used for service matching.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Tag value.&lt;br&gt;&lt;br&gt;If no value or empty string is specified, only the tag name will be used for service matching.|</source>
+        <target>#### Tag de serviço
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|tag|string|Nome da tag.&lt;br&gt;&lt;br&gt;Se uma string vazia for especificada, a tag de serviço não será usada para correspondência de serviço.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor da tag.&lt;br&gt;&lt;br&gt;Se nenhum valor ou uma string vazia for especificada, apenas o nome da tag será usado para correspondência de serviço.|</target>
+      </trans-unit>
+      <trans-unit id="f70e75e9" xml:space="preserve">
+        <source>#### Module
+
+The module object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|moduleid|ID|ID of the module.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|status|integer|Whether access to the module is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|</source>
+        <target>#### Módulo
+
+O objeto módulo possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|moduleid|ID|ID do módulo.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|status|integer|Se o acesso ao módulo está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|</target>
+      </trans-unit>
+      <trans-unit id="957a00bb" xml:space="preserve">
+        <source>#### Action
+
+The action object has the following properties:
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|name|string|Name of the action.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "User", "Admin", or "Super admin:&lt;br&gt;`edit_dashboards` - Create and edit dashboards;&lt;br&gt;`edit_maps` - Create and edit maps;&lt;br&gt;`add_problem_comments` - Add problem comments;&lt;br&gt;`change_severity` - Change problem severity;&lt;br&gt;`acknowledge_problems` - Acknowledge problems;&lt;br&gt;`suppress_problems` - Suppress problems;&lt;br&gt;`close_problems` - Close problems;&lt;br&gt;`execute_scripts` - Execute scripts;&lt;br&gt;`manage_api_tokens` - Manage API tokens;&lt;br&gt;`change_problem_ranking` - Change the problem ranking from cause to symptom, and vice versa.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "Admin" or "Super admin":&lt;br&gt;`edit_maintenance` - Create and edit maintenances;&lt;br&gt;`manage_scheduled_reports` - Manage scheduled reports,&lt;br&gt;`manage_sla` - Manage SLA.&lt;br&gt;&lt;br&gt;Possible values if `type` of the [Role](#role) object is set to "User" or "Admin":&lt;br&gt;`invoke_execute_now` - allows to execute item checks for users that have only read permissions on host.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|status|integer|Whether access to perform the action is enabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disabled;&lt;br&gt;1 - *(default)* Enabled.|</source>
+        <target>#### Ação
+
+O objeto action possui as seguintes propriedades:
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|name|string|Nome da ação.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "User", "Admin" ou "Super admin:&lt;br&gt;`edit_dashboards` - Criar e editar dashboards;&lt;br&gt;`edit_maps` - Criar e editar mapas;&lt;br&gt;`add_problem_comments` - Adicionar comentários de problema;&lt;br&gt;`change_severity` - Alterar a severidade do problema;&lt;br&gt;`acknowledge_problems` - Reconhecer problemas;&lt;br&gt;`suppress_problems` - Suprimir problemas;&lt;br&gt;`close_problems` - Fechar problemas;&lt;br&gt;`execute_scripts` - Executar scripts;&lt;br&gt;`manage_api_tokens` - Gerenciar tokens de API;&lt;br&gt;`change_problem_ranking` - Alterar a classificação do problema de causa para sintoma e vice-versa.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "Admin" ou "Super admin":&lt;br&gt;`edit_maintenance` - Criar e editar manutenções;&lt;br&gt;`manage_scheduled_reports` - Gerenciar relatórios agendados,&lt;br&gt;`manage_sla` - Gerenciar SLA.&lt;br&gt;&lt;br&gt;Valores possíveis se o `type` do objeto [Role](#role) estiver definido como "User" ou "Admin":&lt;br&gt;`invoke_execute_now` - permite executar verificações de item para usuários que possuem apenas permissões de leitura no host.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|status|integer|Se o acesso para executar a ação está habilitado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitado;&lt;br&gt;1 - *(padrão)* Habilitado.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

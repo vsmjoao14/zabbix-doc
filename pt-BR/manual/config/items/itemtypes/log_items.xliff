@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/log_items.md">
+    <body>
+      <trans-unit id="aed6dc97" xml:space="preserve">
+        <source># 6 Log file monitoring</source>
+        <target># 6 Monitoramento de arquivos de log</target>
+      </trans-unit>
+      <trans-unit id="8d33723f" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix can be used for centralized monitoring and analysis of log files with/without log rotation support.
+
+Notifications can be used to warn users when a log file contains certain strings or string patterns.
+
+To monitor a log file you must have:
+
+-   Zabbix agent running on the host
+-   log monitoring item set up
+
+::: noteimportant
+The size limit of a monitored log file depends on [large file support](/manual/appendix/items/large_file_support).
+:::</source>
+        <target>#### Visão geral
+
+O Zabbix pode ser usado para monitoramento centralizado e análise de arquivos de log com/sem suporte à rotação de logs.
+
+Notificações podem ser usadas para alertar os usuários quando um arquivo de log contém determinadas strings ou padrões de string.
+
+Para monitorar um arquivo de log, você deve ter:
+
+-   O agent do Zabbix em execução no host
+-   item de monitoramento de log configurado
+
+::: noteimportant
+O limite de tamanho de um arquivo de log monitorado depende do [suporte a arquivos grandes](/manual/appendix/items/large_file_support).
+:::</target>
+      </trans-unit>
+      <trans-unit id="5d32b87c" xml:space="preserve">
+        <source>#### Configuration</source>
+        <target>#### Configuração</target>
+      </trans-unit>
+      <trans-unit id="9223a947" xml:space="preserve">
+        <source>##### Verify agent parameters
+
+Make sure that in the [agent configuration file](/manual/appendix/config/zabbix_agentd):
+
+-   `Hostname` parameter matches the host name in the frontend.
+-   Servers in the `ServerActive` parameter are specified for the processing of active checks.</source>
+        <target>##### Verifique os parâmetros do agent
+
+Certifique-se de que no [arquivo de configuração do agent](/manual/appendix/config/zabbix_agentd):
+
+-   O parâmetro `Hostname` corresponde ao nome do host no frontend.
+-   Os servidores no parâmetro `ServerActive` estão especificados para o processamento de verificações ativas.</target>
+      </trans-unit>
+      <trans-unit id="e137d9c7" xml:space="preserve">
+        <source>##### Item configuration
+
+Configure a log monitoring [item](/manual/config/items/item#overview).
+
+![](../../../../../assets/en/manual/config/items/itemtypes/logfile_item.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+Specifically for log monitoring items you enter:
+
+|   |   |
+|--|--------|
+|*Type*|Select **Zabbix agent (active)** here.|
+|*Key*|Use one of the following item keys:&lt;br&gt;**log\[\]** or **logrt\[\]**:&lt;br&gt;These two item keys allow to monitor logs and filter log entries by the content regexp, if present.&lt;br&gt;For example: `log[/var/log/syslog,error]`. Make sure that the file has read permissions for the 'zabbix' user otherwise the item status will be set to 'unsupported'.&lt;br&gt;**log.count\[\]** or **logrt.count\[\]**:&lt;br&gt;These two item keys allow to return the number of matching lines only.&lt;br&gt;See supported [Zabbix agent item](zabbix_agent#supported_item_keys) key section for details on using these item keys and their parameters.|
+|*Type of information*|Prefilled automatically:&lt;br&gt;For log\[\] or logrt\[\] items - `Log`;&lt;br&gt;For log.count\[\] or logrt.count\[\] items - `Numeric (unsigned)`.&lt;br&gt;If optionally using the `output` parameter, you may manually select the appropriate type of information other than `Log`.&lt;br&gt;Note that choosing a non-Log type of information will lead to the loss of local timestamp.|
+|*Update interval (in sec)*|The parameter defines how often Zabbix agent will check for any changes in the log file. Setting it to 1 second will make sure that you get new records as soon as possible.|
+|*Log time format*|In this field you may optionally specify the pattern for parsing the log line timestamp. Supported placeholders:&lt;br&gt;\* **y**: *Year (1970-2038)*&lt;br&gt;\* **M**: *Month (01-12)*&lt;br&gt;\* **d**: *Day (01-31)*&lt;br&gt;\* **h**: *Hour (00-23)*&lt;br&gt;\* **m**: *Minute (00-59)*&lt;br&gt;\* **s**: *Second (00-59)*&lt;br&gt;If left blank, the timestamp will be set to 0 in Unix time, representing January 1, 1970.&lt;br&gt;For example, consider the following line from the Zabbix agent log file:&lt;br&gt;" 23480:20100328:154718.045 Zabbix agent started. Zabbix 1.8.2 (revision 11211)."&lt;br&gt;It begins with six character positions for PID, followed by date, time, and the rest of the message.&lt;br&gt;The log time format for this line would be "pppppp:yyyyMMdd:hhmmss".&lt;br&gt;Note that "p" and ":" characters are placeholders and can be any character except "yMdhms".|</source>
+        <target>##### Configuração do item
+
+Configure um [item](/manual/config/items/item#overview) de monitoramento de log.
+
+![](../../../../../assets/en/manual/config/items/itemtypes/logfile_item.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Especificamente para itens de monitoramento de log, você deve informar:
+
+|   |   |
+|--|--------|
+|*Tipo*|Selecione **Zabbix agent (active)** aqui.|
+|*Chave*|Use uma das seguintes chaves de item:&lt;br&gt;**log\[\]** ou **logrt\[\]**:&lt;br&gt;Essas duas chaves de item permitem monitorar logs e filtrar entradas de log pelo conteúdo da expressão regular, se presente.&lt;br&gt;Por exemplo: `log[/var/log/syslog,error]`. Certifique-se de que o arquivo tenha permissões de leitura para o usuário 'zabbix', caso contrário, o status do item será definido como 'não suportado'.&lt;br&gt;**log.count\[\]** ou **logrt.count\[\]**:&lt;br&gt;Essas duas chaves de item permitem retornar apenas o número de linhas correspondentes.&lt;br&gt;Consulte a seção de [chaves de item do Zabbix agent](zabbix_agent#supported_item_keys) suportadas para obter detalhes sobre o uso dessas chaves de item e seus parâmetros.|
+|*Tipo de informação*|Preenchido automaticamente:&lt;br&gt;Para itens log\[\] ou logrt\[\] - `Log`;&lt;br&gt;Para itens log.count\[\] ou logrt.count\[\] - `Numérico (sem sinal)`.&lt;br&gt;Se estiver usando opcionalmente o parâmetro `output`, você pode selecionar manualmente o tipo de informação apropriado diferente de `Log`.&lt;br&gt;Observe que escolher um tipo de informação diferente de Log levará à perda do timestamp local.|
+|*Intervalo de atualização (em seg)*|O parâmetro define com que frequência o Zabbix agent verificará se há alterações no arquivo de log. Definir como 1 segundo garantirá que você receba novos registros o mais rápido possível.|
+|*Formato de data/hora do log*|Neste campo, você pode especificar opcionalmente o padrão para analisar o timestamp da linha do log. Espaços reservados suportados:&lt;br&gt;\* **y**: *Ano (1970-2038)*&lt;br&gt;\* **M**: *Mês (01-12)*&lt;br&gt;\* **d**: *Dia (01-31)*&lt;br&gt;\* **h**: *Hora (00-23)*&lt;br&gt;\* **m**: *Minuto (00-59)*&lt;br&gt;\* **s**: *Segundo (00-59)*&lt;br&gt;Se deixado em branco, o timestamp será definido como 0 em tempo Unix, representando 1º de janeiro de 1970.&lt;br&gt;Por exemplo, considere a seguinte linha do arquivo de log do Zabbix agent:&lt;br&gt;" 23480:20100328:154718.045 Zabbix agent started. Zabbix 1.8.2 (revision 11211)."&lt;br&gt;Ela começa com seis posições de caracteres para o PID, seguidas por data, hora e o restante da mensagem.&lt;br&gt;O formato de data/hora do log para esta linha seria "pppppp:yyyyMMdd:hhmmss".&lt;br&gt;Observe que os caracteres "p" e ":" são espaços reservados e podem ser qualquer caractere, exceto "yMdhms".|</target>
+      </trans-unit>
+      <trans-unit id="2a661d49" xml:space="preserve">
+        <source>#### Important notes
+
+-   The server and agent keep the trace of a monitored log's size and last modification time (for logrt) in two counters.
+Additionally:
+    -   The agent also internally uses inode numbers (on UNIX/GNU/Linux), file indexes (on Microsoft Windows) and MD5 sums of the first 512 log file bytes for improving decisions when logfiles get truncated and rotated.
+    -   On UNIX/GNU/Linux systems it is assumed that the file systems where log files are stored report inode numbers, which can be used to track files.
+    -   On Microsoft Windows Zabbix agent determines the file system type the log files reside on and uses:
+        -   On NTFS file systems 64-bit file indexes.
+        -   On ReFS file systems (only from Microsoft Windows Server 2012) 128-bit file IDs.
+        -   On file systems where file indexes change (e.g. FAT32, exFAT) a fall-back algorithm is used to take a sensible approach in uncertain conditions when log file rotation results in multiple log files with the same last modification time.
+    -   The inode numbers, file indexes and MD5 sums are internally collected by Zabbix agent.
+    They are not transmitted to Zabbix server and are lost when Zabbix agent is stopped.
+    -   Do not modify a log file’s last-modified time (for example with `touch`), and do not replace a monitored log file by copying a file back to its original name (this creates a new inode).
+    In either case Zabbix may treat the file as a different file and re-read it from the start, which can produce duplicate alerts.
+    -   If there are several matching log files for `logrt[]` item and Zabbix agent is following the most recent of them and this most recent log file is deleted, a warning message `"there are no files matching "&lt;regexp mask&gt;" in "&lt;directory&gt;"` is logged.
+    Zabbix agent ignores log files with modification time less than the most recent modification time seen by the agent for the `logrt[]` item being checked.
+-   The agent starts reading the log file from the point it stopped the previous time.
+-   The number of bytes already analyzed (the size counter) and last modification time (the time counter) are stored in the Zabbix database and are sent to the agent to make sure the agent starts reading the log file from this point in cases when the agent is just started or has received items which were previously disabled or not supported.
+However, if the agent has received a non-zero size counter from server, but the logrt\[\] or logrt.count\[\] item is unable to find matching files, the size counter is reset to 0 to analyze from the start if the files appear later.
+-   Whenever the log file becomes smaller than the log size counter known by the agent, the counter is reset to zero and the agent starts reading the log file from the beginning taking the time counter into account.
+-   If there are several matching files with the same last modification time in the directory, then the agent tries to correctly analyze all log files with the same modification time and avoid skipping data or analyzing the same data twice, although it cannot be guaranteed in all situations.
+The agent does not assume any particular log file rotation scheme nor determines one.
+When presented multiple log files with the same last modification time, the agent will process them in a lexicographically descending order.
+Thus, for some rotation schemes the log files will be analyzed and reported in their original order.
+For other rotation schemes the original log file order will not be honored, which can lead to reporting matched log file records in altered order (the problem does not happen if log files have different last modification times).
+-   Zabbix agent processes new records of a log file once per *Update interval* seconds.
+-   Zabbix agent does not send more than **maxlines** of a log file per second.
+The limit prevents overloading of network and CPU resources and overrides the default value provided by **MaxLinesPerSecond** parameter in the [agent configuration file](/manual/appendix/config/zabbix_agentd).
+-   To find the required string Zabbix will process 10 times more new lines than set in MaxLinesPerSecond.
+Thus, for example, if a `log[]` or `logrt[]` item has *Update interval* of 1 second, by default the agent will analyze no more than 200 log file records and will send no more than 20 matching records to Zabbix server in one check.
+By increasing **MaxLinesPerSecond** in the agent configuration file or setting **maxlines** parameter in the item key, the limit can be increased up to 10000 analyzed log file records and 1000 matching records sent to Zabbix server in one check.
+If the *Update interval* is set to 2 seconds the limits for one check would be set 2 times higher than with *Update interval* of 1 second.
+-   Additionally, log and log.count values are always limited to 50% of the agent send buffer size, even if there are no non-log values in it.
+So for the **maxlines** values to be sent in one connection (and not in several connections), the agent [BufferSize](/manual/appendix/config/zabbix_agentd) parameter must be at least maxlines x 2.
+Zabbix agent can upload data during log gathering and thus free the buffer, whereas Zabbix agent 2 will stop log gathering until the data is uploaded and the buffer is freed, which is performed asynchronously.
+-   In the absence of log items all agent buffer size is used for non-log values.
+When log values come in they replace the older non-log values as needed, up to the designated 50%.
+-   For log file records longer than 256kB, only the first 256kB are matched against the regular expression and the rest of the record is ignored.
+However, if Zabbix agent is stopped while it is dealing with a long record the agent internal state is lost and the long record may be analyzed again and differently after the agent is started again.
+-   Special note for "\\" path separators: if file\_format is "file\\.log", then there should not be a "file" directory, since it is not possible to unambiguously define whether "." is escaped or is the first symbol of the file name.
+-   Regular expressions for `logrt` are supported in filename only, directory regular expression matching is not supported.
+-   On UNIX platforms a `logrt[]` item becomes NOTSUPPORTED if a directory where the log files are expected to be found does not exist.
+-   On Microsoft Windows, if a directory does not exist the item will not become NOTSUPPORTED (for example, if directory is misspelled in item key).
+-   An absence of log files for `logrt[]` item does not make it NOTSUPPORTED.
+Errors of reading log files for `logrt[]` item are logged as warnings into Zabbix agent log file but do not make the item NOTSUPPORTED.
+-   Zabbix agent log file can be helpful to find out why a `log[]` or `logrt[]` item became NOTSUPPORTED.
+Zabbix can monitor its agent log file, except when at DebugLevel=4 or DebugLevel=5.
+-   Searching for a question mark using a regular expression, e.g. `\?` may result in false positives if the text file contains NUL symbols, as those are replaced with "?" by Zabbix to continue processing the line until the newline character.</source>
+        <target>#### Notas importantes
+
+-   O server e o agent mantêm o controle do tamanho do log monitorado e do horário da última modificação (para logrt) em dois contadores.
+Adicionalmente:
+    -   O agent também usa internamente números de inode (em UNIX/GNU/Linux), índices de arquivo (em Microsoft Windows) e somas MD5 dos primeiros 512 bytes do arquivo de log para melhorar as decisões quando os arquivos de log são truncados e rotacionados.
+    -   Em sistemas UNIX/GNU/Linux, presume-se que os sistemas de arquivos onde os arquivos de log estão armazenados reportam números de inode, que podem ser usados para rastrear arquivos.
+    -   No Microsoft Windows, o agent do Zabbix determina o tipo de sistema de arquivos onde os arquivos de log residem e usa:
+        -   Em sistemas de arquivos NTFS, índices de arquivos de 64 bits.
+        -   Em sistemas de arquivos ReFS (apenas a partir do Microsoft Windows Server 2012), IDs de arquivos de 128 bits.
+        -   Em sistemas de arquivos onde os índices de arquivos mudam (por exemplo, FAT32, exFAT), um algoritmo alternativo é usado para adotar uma abordagem sensata em condições incertas quando a rotação do arquivo de log resulta em vários arquivos de log com o mesmo horário de última modificação.
+    -   Os números de inode, índices de arquivo e somas MD5 são coletados internamente pelo agent do Zabbix.
+    Eles não são transmitidos ao server do Zabbix e são perdidos quando o agent do Zabbix é parado.
+    -   Não modifique o horário de última modificação de um arquivo de log (por exemplo, com `touch`) e não substitua um arquivo de log monitorado copiando um arquivo de volta para seu nome original (isso cria um novo inode).
+    Em ambos os casos, o Zabbix pode tratar o arquivo como um arquivo diferente e relê-lo desde o início, o que pode produzir alertas duplicados.
+    -   Se houver vários arquivos de log correspondentes para o item `logrt[]` e o agent do Zabbix estiver seguindo o mais recente deles e este arquivo de log mais recente for excluído, uma mensagem de aviso `"there are no files matching "&lt;regexp mask&gt;" in "&lt;directory&gt;"` será registrada.
+    O agent do Zabbix ignora arquivos de log com horário de modificação menor que o horário de modificação mais recente visto pelo agent para o item `logrt[]` que está sendo verificado.
+-   O agent começa a ler o arquivo de log a partir do ponto em que parou da última vez.
+-   O número de bytes já analisados (o contador de tamanho) e o horário da última modificação (o contador de tempo) são armazenados no banco de dados do Zabbix e enviados ao agent para garantir que o agent comece a ler o arquivo de log a partir desse ponto nos casos em que o agent acabou de ser iniciado ou recebeu items que estavam anteriormente desabilitados ou não suportados.
+No entanto, se o agent recebeu um contador de tamanho diferente de zero do server, mas o item logrt\[\] ou logrt.count\[\] não consegue encontrar arquivos correspondentes, o contador de tamanho é redefinido para 0 para analisar desde o início se os arquivos aparecerem posteriormente.
+-   Sempre que o arquivo de log se torna menor que o contador de tamanho conhecido pelo agent, o contador é redefinido para zero e o agent começa a ler o arquivo de log desde o início, levando em consideração o contador de tempo.
+-   Se houver vários arquivos correspondentes com o mesmo horário de última modificação no diretório, o agent tenta analisar corretamente todos os arquivos de log com o mesmo horário de modificação e evitar pular dados ou analisar os mesmos dados duas vezes, embora isso não possa ser garantido em todas as situações.
+O agent não assume nenhum esquema específico de rotação de arquivos de log nem determina um.
+Quando apresentados vários arquivos de log com o mesmo horário de última modificação, o agent os processará em ordem lexicográfica decrescente.
+Assim, para alguns esquemas de rotação, os arquivos de log serão analisados e relatados em sua ordem original.
+Para outros esquemas de rotação, a ordem original do arquivo de log não será respeitada, o que pode levar ao relato de registros de arquivos de log correspondentes em ordem alterada (o problema não ocorre se os arquivos de log tiverem horários de última modificação diferentes).
+-   O agent do Zabbix processa novos registros de um arquivo de log uma vez a cada *Intervalo de atualização* segundos.
+-   O agent do Zabbix não envia mais do que **maxlines** de um arquivo de log por segundo.
+O limite evita a sobrecarga de recursos de rede e CPU e substitui o valor padrão fornecido pelo parâmetro **MaxLinesPerSecond** no [arquivo de configuração do agent](/manual/appendix/config/zabbix_agentd).
+-   Para encontrar a string necessária, o Zabbix processará 10 vezes mais novas linhas do que definido em MaxLinesPerSecond.
+Assim, por exemplo, se um item `log[]` ou `logrt[]` tiver *Intervalo de atualização* de 1 segundo, por padrão o agent analisará no máximo 200 registros de arquivo de log e enviará no máximo 20 registros correspondentes ao server do Zabbix em uma verificação.
+Aumentando **MaxLinesPerSecond** no arquivo de configuração do agent ou definindo o parâmetro **maxlines** na chave do item, o limite pode ser aumentado para até 10000 registros de arquivo de log analisados e 1000 registros correspondentes enviados ao server do Zabbix em uma verificação.
+Se o *Intervalo de atualização* for definido para 2 segundos, os limites para uma verificação serão definidos 2 vezes maiores do que com *Intervalo de atualização* de 1 segundo.
+-   Além disso, os valores de log e log.count são sempre limitados a 50% do tamanho do buffer de envio do agent, mesmo que não haja valores de log nele.
+Portanto, para que os valores de **maxlines** sejam enviados em uma conexão (e não em várias conexões), o parâmetro [BufferSize](/manual/appendix/config/zabbix_agentd) do agent deve ser pelo menos maxlines x 2.
+O agent do Zabbix pode fazer upload de dados durante a coleta de logs e, assim, liberar o buffer, enquanto o agent do Zabbix 2 interromperá a coleta de logs até que os dados sejam enviados e o buffer seja liberado, o que é feito de forma assíncrona.
+-   Na ausência de items de log, todo o tamanho do buffer do agent é usado para valores que não são de log.
+Quando os valores de log chegam, eles substituem os valores mais antigos que não são de log conforme necessário, até os 50% designados.
+-   Para registros de arquivo de log com mais de 256kB, apenas os primeiros 256kB são comparados com a expressão regular e o restante do registro é ignorado.
+No entanto, se o agent do Zabbix for interrompido enquanto estiver lidando com um registro longo, o estado interno do agent será perdido e o registro longo poderá ser analisado novamente e de forma diferente após o agent ser iniciado novamente.
+-   Nota especial para separadores de caminho "\\": se file\_format for "file\\.log", então não deve haver um diretório "file", pois não é possível definir de forma inequívoca se "." está escapado ou é o primeiro símbolo do nome do arquivo.
+-   Expressões regulares para `logrt` são suportadas apenas no nome do arquivo, a correspondência de expressão regular no diretório não é suportada.
+-   Em plataformas UNIX, um item `logrt[]` se torna NOTSUPPORTED se um diretório onde os arquivos de log devem ser encontrados não existir.
+-   No Microsoft Windows, se um diretório não existir, o item não se tornará NOTSUPPORTED (por exemplo, se o diretório estiver com erro de digitação na chave do item).
+-   A ausência de arquivos de log para o item `logrt[]` não o torna NOTSUPPORTED.
+Erros de leitura de arquivos de log para o item `logrt[]` são registrados como avisos no arquivo de log do agent do Zabbix, mas não tornam o item NOTSUPPORTED.
+-   O arquivo de log do agent do Zabbix pode ser útil para descobrir por que um item `log[]` ou `logrt[]` se tornou NOTSUPPORTED.
+O Zabbix pode monitorar seu arquivo de log do agent, exceto quando em DebugLevel=4 ou DebugLevel=5.
+-   Procurar um ponto de interrogação usando uma expressão regular, por exemplo, `\?` pode resultar em falsos positivos se o arquivo de texto contiver símbolos NUL, pois estes são substituídos por "?" pelo Zabbix para continuar processando a linha até o caractere de nova linha.</target>
+      </trans-unit>
+      <trans-unit id="5fc56a1f" xml:space="preserve">
+        <source>#### Extracting matching part of regular expression
+
+Sometimes we may want to extract only the interesting value from a target file instead of returning the whole line when a regular expression match is found.
+
+Log items have the ability to extract desired values from matched lines.
+This is accomplished by the additional **output** parameter in `log` and `logrt` items.
+
+Using the 'output' parameter allows to indicate the "capturing group" of the match that we may be interested in.
+
+So, for example
+
+```default
+log[/path/to/the/file,"large result buffer allocation.*Entries: ([0-9]+)",,,,\1]
+```
+
+should allow returning the entry count as found in the content of:
+
+```default
+Fr Feb 07 2014 11:07:36.6690 */ Thread Id 1400 (GLEWF) large result
+buffer allocation - /Length: 437136/Entries: 5948/Client Ver: &gt;=10/RPC
+ID: 41726453/User: AUser/Form: CFG:ServiceLevelAgreement
+```
+
+Only the number will be returned because **\\1** refers to the first and only capturing group: **(\[0-9\]+)**.
+
+And, with the ability to extract and return a number, the value can be used to define triggers.</source>
+        <target>#### Extraindo parte correspondente da expressão regular
+
+Às vezes, podemos querer extrair apenas o valor interessante de um arquivo de destino em vez de retornar toda a linha quando uma correspondência de expressão regular for encontrada.
+
+Itens de log têm a capacidade de extrair valores desejados de linhas correspondentes.
+Isso é realizado pelo parâmetro adicional **output** em itens `log` e `logrt`.
+
+Usar o parâmetro 'output' permite indicar o "grupo de captura" da correspondência que pode nos interessar.
+
+Assim, por exemplo
+
+```default
+log[/path/to/the/file,"large result buffer allocation.*Entries: ([0-9]+)",,,,\1]
+```
+
+deve permitir retornar a contagem de entradas conforme encontrada no conteúdo de:
+
+```default
+Fr Feb 07 2014 11:07:36.6690 */ Thread Id 1400 (GLEWF) large result
+buffer allocation - /Length: 437136/Entries: 5948/Client Ver: &gt;=10/RPC
+ID: 41726453/User: AUser/Form: CFG:ServiceLevelAgreement
+```
+
+Apenas o número será retornado porque **\\1** refere-se ao primeiro e único grupo de captura: **(\[0-9\]+)**.
+
+E, com a capacidade de extrair e retornar um número, o valor pode ser usado para definir triggers.</target>
+      </trans-unit>
+      <trans-unit id="32045a26" xml:space="preserve">
+        <source>#### Using maxdelay parameter
+
+The `maxdelay` parameter in log items allows ignoring some older lines from log files in order to get the most recent lines analyzed within the `maxdelay` seconds.
+
+::: notewarning
+Specifying 'maxdelay' &gt; 0 may lead to **ignoring important log file records and missed alerts**.
+Use it carefully at your own risk only when necessary.
+:::
+
+By default items for log monitoring follow all new lines appearing in
+the log files.
+However, there are applications which in some situations start writing an enormous number of messages in their log files.
+For example, if a database or a DNS server is unavailable, such applications flood log files with thousands of nearly identical error messages until normal operation is restored.
+By default, all those messages will be dutifully analyzed and matching lines sent to server as configured in `log` and `logrt` items.
+
+Built-in protection against overload consists of a configurable `maxlines` parameter (protects server from too many incoming matching log lines) and a 10\*'maxlines' limit (protects host CPU and I/O from overloading by agent in one check).
+Still, there are 2 problems with the built-in protection.
+First, a large number of potentially not-so-informative messages are reported to server and consume space in the database.
+Second, due to the limited number of lines analyzed per second the agent may lag behind the newest log records for hours.
+Quite likely, you might prefer to be sooner informed about the current situation in the log files instead of crawling through old records for hours.
+
+The solution to both problems is using the `maxdelay` parameter.
+If `maxdelay` &gt; 0 is specified, during each check the number of processed bytes, the number of remaining bytes and processing time is measured.
+From these numbers the agent calculates an estimated delay - how many seconds it would take to analyze all remaining records in a log file.
+
+If the delay does not exceed `maxdelay` then the agent proceeds with analyzing the log file as usual.
+
+If the delay is greater than `maxdelay` then the agent **ignores a chunk of a log file by "jumping" over it** to a new estimated position so that the remaining lines could be analyzed within `maxdelay` seconds.
+
+Note that agent does not even read ignored lines into buffer, but calculates an approximate position to jump to in a file.
+
+The fact of skipping log file lines is logged in the agent log file like this:
+
+```default
+14287:20160602:174344.206 item:"logrt["/home/zabbix32/test[0-9].log",ERROR,,1000,,,120.0]"
+logfile:"/home/zabbix32/test1.log" skipping 679858 bytes
+(from byte 75653115 to byte 76332973) to meet maxdelay
+```
+
+The "to byte" number is approximate because after the "jump" the agent adjusts the position in the file to the beginning of a log line which may be further in the file or earlier.
+
+Depending on how the speed of growing compares with the speed of analyzing the log file you may see no "jumps", rare or often "jumps", large or small "jumps", or even a small "jump" in every check.
+Fluctuations in the system load and network latency also affect the calculation of delay and hence, "jumping" ahead to keep up with the "maxdelay" parameter.
+
+Setting `maxdelay` &lt; `update interval` is not recommended (it may result in frequent small "jumps").</source>
+        <target>#### Usando o parâmetro maxdelay
+
+O parâmetro `maxdelay` em items de log permite ignorar algumas linhas mais antigas dos arquivos de log para que as linhas mais recentes sejam analisadas dentro dos segundos definidos em `maxdelay`.
+
+::: notewarning
+Especificar 'maxdelay' &gt; 0 pode levar a **ignorar registros importantes do arquivo de log e alertas perdidos**.
+Use com cuidado, por sua conta e risco, somente quando necessário.
+:::
+
+Por padrão, os items para monitoramento de log acompanham todas as novas linhas que aparecem nos arquivos de log.
+No entanto, existem aplicações que, em algumas situações, começam a escrever um número enorme de mensagens em seus arquivos de log.
+Por exemplo, se um banco de dados ou servidor DNS estiver indisponível, essas aplicações inundam os arquivos de log com milhares de mensagens de erro quase idênticas até que a operação normal seja restaurada.
+Por padrão, todas essas mensagens serão devidamente analisadas e as linhas correspondentes enviadas para o server conforme configurado nos items `log` e `logrt`.
+
+A proteção interna contra sobrecarga consiste em um parâmetro configurável `maxlines` (protege o server de muitas linhas de log correspondentes recebidas) e um limite de 10\*'maxlines' (protege a CPU e o I/O do host de sobrecarga pelo agent em uma verificação).
+Ainda assim, existem 2 problemas com a proteção interna.
+Primeiro, um grande número de mensagens potencialmente pouco informativas são reportadas ao server e consomem espaço no banco de dados.
+Segundo, devido ao número limitado de linhas analisadas por segundo, o agent pode ficar atrasado em relação aos registros mais recentes do log por horas.
+Muito provavelmente, você pode preferir ser informado mais rapidamente sobre a situação atual nos arquivos de log em vez de analisar registros antigos por horas.
+
+A solução para ambos os problemas é usar o parâmetro `maxdelay`.
+Se `maxdelay` &gt; 0 for especificado, durante cada verificação o número de bytes processados, o número de bytes restantes e o tempo de processamento são medidos.
+A partir desses números, o agent calcula um atraso estimado - quantos segundos levaria para analisar todos os registros restantes em um arquivo de log.
+
+Se o atraso não exceder `maxdelay`, o agent continua analisando o arquivo de log normalmente.
+
+Se o atraso for maior que `maxdelay`, o agent **ignora um trecho do arquivo de log "pulando" sobre ele** para uma nova posição estimada, de modo que as linhas restantes possam ser analisadas dentro dos segundos definidos em `maxdelay`.
+
+Observe que o agent nem mesmo lê as linhas ignoradas para o buffer, mas calcula uma posição aproximada para pular no arquivo.
+
+O fato de pular linhas do arquivo de log é registrado no arquivo de log do agent assim:
+
+```default
+14287:20160602:174344.206 item:"logrt["/home/zabbix32/test[0-9].log",ERROR,,1000,,,120.0]"
+logfile:"/home/zabbix32/test1.log" skipping 679858 bytes
+(from byte 75653115 to byte 76332973) to meet maxdelay
+```
+
+O número "to byte" é aproximado porque, após o "pulo", o agent ajusta a posição no arquivo para o início de uma linha de log, que pode estar mais à frente ou mais atrás no arquivo.
+
+Dependendo de como a velocidade de crescimento se compara com a velocidade de análise do arquivo de log, você pode não ver "pulos", ver "pulos" raros ou frequentes, grandes ou pequenos, ou até mesmo um pequeno "pulo" em cada verificação.
+Flutuações na carga do sistema e na latência da rede também afetam o cálculo do atraso e, portanto, o "pulo" à frente para acompanhar o parâmetro "maxdelay".
+
+Definir `maxdelay` &lt; `intervalo de atualização` não é recomendado (pode resultar em "pulos" pequenos e frequentes).</target>
+      </trans-unit>
+      <trans-unit id="57bbb0a9" xml:space="preserve">
+        <source>#### Notes on handling 'copytruncate' log file rotation
+
+`logrt` with the `copytruncate` option assumes that different log files have different records (at least their timestamps are different), therefore MD5 sums of initial blocks (up to the first 512 bytes) will be different.
+Two files with the same MD5 sums of initial blocks means that one of them is the original, another - a copy.
+
+`logrt` with the `copytruncate` option makes effort to correctly process log file copies without reporting duplicates.
+However, things like producing multiple log file copies with the same timestamp, log file rotation more often than logrt\[\] item update interval, frequent restarting of agent are not recommended.
+The agent tries to handle all these situations reasonably well, but good results cannot be guaranteed in all circumstances.</source>
+        <target>#### Notas sobre o tratamento da rotação de arquivos de log 'copytruncate'
+
+`logrt` com a opção `copytruncate` assume que arquivos de log diferentes possuem registros diferentes (pelo menos seus timestamps são diferentes), portanto, os hashes MD5 dos blocos iniciais (até os primeiros 512 bytes) serão diferentes.
+Dois arquivos com os mesmos hashes MD5 dos blocos iniciais significam que um deles é o original e o outro é uma cópia.
+
+`logrt` com a opção `copytruncate` faz um esforço para processar corretamente as cópias dos arquivos de log sem relatar duplicatas.
+No entanto, coisas como produzir várias cópias de arquivos de log com o mesmo timestamp, rotação de arquivos de log mais frequente do que o intervalo de atualização do item logrt\[\], reinicialização frequente do agent não são recomendadas.
+O agent tenta lidar com todas essas situações de forma razoável, mas bons resultados não podem ser garantidos em todas as circunstâncias.</target>
+      </trans-unit>
+      <trans-unit id="c5cdb98a" xml:space="preserve">
+        <source>#### Notes on persistent files for log\*\[\] items</source>
+        <target>#### Notas sobre arquivos persistentes para itens log\*\[\]</target>
+      </trans-unit>
+      <trans-unit id="99ce1d02" xml:space="preserve">
+        <source>##### Purpose of persistent files
+
+When Zabbix agent is started it receives a list of active checks from Zabbix server or proxy.
+For log\*\[\] metrics it receives the processed log size and the modification time for finding where to start log file monitoring from.
+Depending on the actual log file size and modification time reported by file system the agent decides either to continue log file monitoring from the processed log size or re\-analyze the log file from the beginning.
+
+A running agent maintains a larger set of attributes for tracking all monitored log files between checks.
+This in\-memory state is lost when the agent is stopped.
+
+The new optional parameter **persistent\_dir** specifies a directory for storing this state of log\[\], log.count\[\], logrt\[\] or logrt.count\[\] item in a file.
+The state of log item is restored from the persistent file after the Zabbix agent is restarted.
+
+The primary use\-case is monitoring of log file located on a mirrored file system.
+Until some moment in time the log file is written to both mirrors.
+Then mirrors are split.
+On the active copy the log file is still growing, getting new records.
+Zabbix agent analyzes it and sends processed logs size and modification time to server.
+On the passive copy the log file stays the same, well behind the active copy.
+Later the operating system and Zabbix agent are rebooted from the passive copy.
+The processed log size and modification time the Zabbix agent receives from server may not be valid for situation on the passive copy.
+To continue log file monitoring from the place the agent left off at the moment of file system mirror split the agent restores its state from the persistent file.</source>
+        <target>##### Objetivo dos arquivos persistentes
+
+Quando o agent Zabbix é iniciado, ele recebe uma lista de verificações ativas do server ou proxy Zabbix.
+Para as métricas log\[\], ele recebe o tamanho do log processado e o horário de modificação para determinar de onde começar o monitoramento do arquivo de log.
+Dependendo do tamanho real do arquivo de log e do horário de modificação relatados pelo sistema de arquivos, o agent decide se continua o monitoramento do arquivo de log a partir do tamanho processado ou se reanalisa o arquivo de log desde o início.
+
+Um agent em execução mantém um conjunto maior de atributos para rastrear todos os arquivos de log monitorados entre as verificações.
+Esse estado em memória é perdido quando o agent é interrompido.
+
+O novo parâmetro opcional **persistent_dir** especifica um diretório para armazenar esse estado dos itens log\[\], log.count\[\], logrt\[\] ou logrt.count\[\] em um arquivo.
+O estado do item de log é restaurado a partir do arquivo persistente após o agent Zabbix ser reiniciado.
+
+O principal caso de uso é o monitoramento de um arquivo de log localizado em um sistema de arquivos espelhado.
+Até certo momento, o arquivo de log é gravado em ambos os espelhos.
+Depois, os espelhos são separados.
+Na cópia ativa, o arquivo de log continua crescendo, recebendo novos registros.
+O agent Zabbix o analisa e envia o tamanho dos logs processados e o horário de modificação para o server.
+Na cópia passiva, o arquivo de log permanece o mesmo, bem atrás da cópia ativa.
+Posteriormente, o sistema operacional e o agent Zabbix são reiniciados a partir da cópia passiva.
+O tamanho do log processado e o horário de modificação que o agent Zabbix recebe do server podem não ser válidos para a situação na cópia passiva.
+Para continuar o monitoramento do arquivo de log a partir do ponto em que o agent parou no momento da divisão do espelho do sistema de arquivos, o agent restaura seu estado a partir do arquivo persistente.</target>
+      </trans-unit>
+      <trans-unit id="126798f0" xml:space="preserve">
+        <source>##### Agent operation with persistent file
+
+On startup Zabbix agent knows nothing about persistent files.
+Only after receiving a list of active checks from Zabbix server \(proxy\) the agent sees that some log items should be backed by persistent files under specified directories.
+
+During agent operation the persistent files are opened for writing (with fopen(filename, "w")) and overwritten with the latest data.
+The chance of losing persistent file data if the overwriting and file system mirror split happen at the same time is very small, no special handling for it.
+Writing into persistent file is NOT followed by enforced synchronization to storage media \(fsync\(\) is not called\).
+
+Overwriting with the latest data is done after successful reporting of matching log file record or metadata \(processed log size and modification time\) to Zabbix server.
+That may happen as often as every item check if log file keeps changing.
+
+No special actions during agent shutdown.</source>
+        <target>##### Operação do agent com arquivo persistente
+
+Na inicialização, o agent do Zabbix não sabe nada sobre arquivos persistentes.
+Somente após receber uma lista de verificações ativas do Zabbix server (proxy), o agent percebe que alguns itens de log devem ser respaldados por arquivos persistentes em diretórios especificados.
+
+Durante a operação do agent, os arquivos persistentes são abertos para escrita (com fopen(filename, "w")) e sobrescritos com os dados mais recentes.
+A chance de perder dados do arquivo persistente se a sobrescrita e a divisão do espelhamento do sistema de arquivos acontecerem ao mesmo tempo é muito pequena, não há tratamento especial para isso.
+A escrita no arquivo persistente NÃO é seguida por sincronização forçada com a mídia de armazenamento (fsync() não é chamado).
+
+A sobrescrita com os dados mais recentes é feita após o relatório bem-sucedido do registro correspondente do arquivo de log ou metadados (tamanho do log processado e hora da modificação) para o Zabbix server.
+Isso pode acontecer com a mesma frequência de cada verificação de item se o arquivo de log continuar mudando.
+
+Nenhuma ação especial durante o desligamento do agent.</target>
+      </trans-unit>
+      <trans-unit id="0cf19270" xml:space="preserve">
+        <source>After receiving a list of active checks the agent marks obsolete persistent files for removal.
+A persistent file becomes obsolete if:
+ -   The corresponding log item is no longer monitored; 
+-   A log item is reconfigured with a different **persistent\_dir** location than before.
+
+Removing is done with delay 24 hours because log files in NOTSUPPORTED state are not included in the list of active checks but they may become SUPPORTED later and their persistent files will be useful.
+
+If the agent is stopped before 24 hours expire, then the obsolete files will not be deleted as Zabbix agent is not getting info about their location from Zabbix server anymore.
+
+::: notewarning
+Reconfiguring a log item's **persistent\_dir** back to the old **persistent\_dir** location while the agent is stopped, without deleting the old persistent file by user - will cause restoring the agent state from the old persistent file resulting in missed messages or false alerts.
+:::</source>
+        <target>Após receber uma lista de verificações ativas, o agent marca arquivos persistentes obsoletos para remoção.
+Um arquivo persistente se torna obsoleto se:
+ - O item de log correspondente não for mais monitorado;
+- Um item de log for reconfigurado com um local **persistent\_dir** diferente do anterior.
+
+A remoção é feita com um atraso de 24 horas porque arquivos de log em estado NOTSUPPORTED não são incluídos na lista de verificações ativas, mas podem se tornar SUPPORTED posteriormente e seus arquivos persistentes serão úteis.
+
+Se o agent for parado antes de expirar as 24 horas, os arquivos obsoletos não serão excluídos, pois o agent Zabbix não está mais recebendo informações sobre sua localização do server Zabbix.
+
+::: notewarning
+Reconfigurar o **persistent\_dir** de um item de log de volta para o local antigo enquanto o agent está parado, sem excluir o arquivo persistente antigo pelo usuário - fará com que o estado do agent seja restaurado a partir do arquivo persistente antigo, resultando em mensagens perdidas ou alertas falsos.
+:::</target>
+      </trans-unit>
+      <trans-unit id="2ce6da68" xml:space="preserve">
+        <source>##### Naming and location of persistent files
+
+Zabbix agent distinguishes active checks by their keys.
+For example, logrt\[/home/zabbix/test.log\] and logrt\[/home/zabbix/test.log,\] are different items.
+Modifying the item logrt\[/home/zabbix/test.log,,,10\] in frontend to logrt\[/home/zabbix/test.log,,,20\] will result in deleting the item logrt[/home/zabbix/test.log,,,10] from the agent's list of active checks and creating logrt\[/home/zabbix/test.log,,,20\] item \(some attributes are carried across modification in frontend/server, not in agent\).
+
+The file name is composed of MD5 sum of item key with item key length appended to reduce possibility of collisions.
+For example, the state of logrt\[/home/zabbix50/test.log,,,,,,,,/home/zabbix50/agent_private\] item will be kept in persistent file c963ade4008054813bbc0a650bb8e09266.
+
+Multiple log items can use the same value of **persistent\_dir**.
+
+**persistent\_dir** is specified by taking into account specific file system layouts, mount points and mount options and storage mirroring configuration - the persistent file should be on the same mirrored filesystem as the monitored log file.
+
+If **persistent\_dir** directory cannot be created or does not exist, or access rights for Zabbix agent does not allow to create/write/read/delete files the log item becomes NOTSUPPORTED.</source>
+        <target>##### Nomeação e localização de arquivos persistentes
+
+O agent do Zabbix diferencia as verificações ativas por suas chaves.
+Por exemplo, logrt\[/home/zabbix/test.log\] e logrt\[/home/zabbix/test.log,\] são itens diferentes.
+Modificar o item logrt\[/home/zabbix/test.log,,,10\] no frontend para logrt\[/home/zabbix/test.log,,,20\] resultará na exclusão do item logrt[/home/zabbix/test.log,,,10] da lista de verificações ativas do agent e na criação do item logrt\[/home/zabbix/test.log,,,20\] \(alguns atributos são mantidos durante a modificação no frontend/server, mas não no agent\).
+
+O nome do arquivo é composto pela soma MD5 da chave do item com o comprimento da chave do item anexado para reduzir a possibilidade de colisões.
+Por exemplo, o estado do item logrt\[/home/zabbix50/test.log,,,,,,,,/home/zabbix50/agent_private\] será mantido no arquivo persistente c963ade4008054813bbc0a650bb8e09266.
+
+Vários itens de log podem usar o mesmo valor de **persistent\_dir**.
+
+**persistent\_dir** é especificado levando em consideração layouts específicos de sistema de arquivos, pontos de montagem e opções de montagem e configuração de espelhamento de armazenamento - o arquivo persistente deve estar no mesmo sistema de arquivos espelhado que o arquivo de log monitorado.
+
+Se o diretório **persistent\_dir** não puder ser criado ou não existir, ou se os direitos de acesso para o agent do Zabbix não permitirem criar/gravar/ler/excluir arquivos, o item de log se tornará NOTSUPPORTED.</target>
+      </trans-unit>
+      <trans-unit id="e74fd773" xml:space="preserve">
+        <source>If access rights to persistent storage files are removed during agent operation or other errors occur (e.g. disk full) then errors are logged into the agent log file but the log item does not become NOTSUPPORTED.</source>
+        <target>Se os direitos de acesso aos arquivos de armazenamento persistente forem removidos durante a operação do agent ou outros erros ocorrerem (por exemplo, disco cheio), os erros serão registrados no arquivo de log do agent, mas o item de log não se tornará NÃO SUPORTADO.</target>
+      </trans-unit>
+      <trans-unit id="975fe8d1" xml:space="preserve">
+        <source>##### Load on I/O
+
+Item's persistent file is updated after successful sending of every batch of data \(containing item's data\) to server.
+For example, default `BufferSize` is 100.
+If a log item has found 70 matching records then the first 50 records will be sent in one batch, persistent file will be updated, then remaining 20 records will be sent \(maybe with some delay when more data is accumulated\) in the 2nd batch, and the persistent file will be updated again.</source>
+        <target>##### Carga em I/O
+
+O arquivo persistente do item é atualizado após o envio bem-sucedido de cada lote de dados \(contendo os dados do item\) para o server.
+Por exemplo, o `BufferSize` padrão é 100.
+Se um item de log encontrou 70 registros correspondentes, os primeiros 50 registros serão enviados em um lote, o arquivo persistente será atualizado, então os 20 registros restantes serão enviados \(talvez com algum atraso quando mais dados forem acumulados\) no segundo lote, e o arquivo persistente será atualizado novamente.</target>
+      </trans-unit>
+      <trans-unit id="df734a31" xml:space="preserve">
+        <source>#### Actions if communication fails between agent and server
+
+Each matching line from `log[]` and `logrt[]` item and a result of each `log.count[]` and `logrt.count[]` item check requires a free slot in the designated 50% area in the agent send buffer.
+The buffer elements are regularly sent to server (or proxy) and the buffer slots are free again.
+
+While there are free slots in the designated log area in the agent send buffer and communication fails between agent and server (or proxy) the log monitoring results are accumulated in the send buffer.
+This helps to mitigate short communication failures.
+
+During longer communication failures all log slots get occupied and the following actions are taken:
+
+-   `log[]` and `logrt[]` item checks are stopped.
+When communication is restored and free slots in the buffer are available the checks are resumed from the previous position.
+No matching lines are lost, they are just reported later.
+-   `log.count[]` and `logrt.count[]` checks are stopped if `maxdelay = 0` (default).
+Behavior is similar to `log[]` and `logrt[]` items as described above.
+Note that this can affect `log.count[]` and `logrt.count[]` results: for example, one check counts 100 matching lines in a log file, but as there are no free slots in the buffer the check is stopped.
+When communication is restored the agent counts the same 100 matching lines and also 70 new matching lines.
+The agent now sends count = 170 as if they were found in one check.
+-   `log.count[]` and `logrt.count[]` checks with `maxdelay &gt; 0`: if there was no "jump" during the check, then behavior is similar to described above.
+If a "jump" over log file lines took place then the position after "jump" is kept and the counted result is discarded.
+So, the agent tries to keep up with a growing log file even in case of communication failure.</source>
+        <target>#### Ações se a comunicação falhar entre o agent e o server
+
+Cada linha correspondente dos itens `log[]` e `logrt[]` e o resultado de cada verificação dos itens `log.count[]` e `logrt.count[]` requerem um slot livre na área designada de 50% no buffer de envio do agent.
+Os elementos do buffer são enviados regularmente para o server (ou proxy) e os slots do buffer ficam livres novamente.
+
+Enquanto houver slots livres na área de log designada no buffer de envio do agent e a comunicação falhar entre o agent e o server (ou proxy), os resultados do monitoramento de log são acumulados no buffer de envio.
+Isso ajuda a mitigar falhas de comunicação de curta duração.
+
+Durante falhas de comunicação mais longas, todos os slots de log são ocupados e as seguintes ações são tomadas:
+
+-   As verificações dos itens `log[]` e `logrt[]` são interrompidas.
+Quando a comunicação é restabelecida e há slots livres no buffer, as verificações são retomadas a partir da posição anterior.
+Nenhuma linha correspondente é perdida, elas apenas são relatadas posteriormente.
+-   As verificações dos itens `log.count[]` e `logrt.count[]` são interrompidas se `maxdelay = 0` (padrão).
+O comportamento é semelhante aos itens `log[]` e `logrt[]` conforme descrito acima.
+Observe que isso pode afetar os resultados de `log.count[]` e `logrt.count[]`: por exemplo, uma verificação conta 100 linhas correspondentes em um arquivo de log, mas como não há slots livres no buffer, a verificação é interrompida.
+Quando a comunicação é restabelecida, o agent conta as mesmas 100 linhas correspondentes e também 70 novas linhas correspondentes.
+O agent agora envia count = 170 como se tivessem sido encontradas em uma única verificação.
+-   As verificações dos itens `log.count[]` e `logrt.count[]` com `maxdelay &gt; 0`: se não houve "salto" durante a verificação, o comportamento é semelhante ao descrito acima.
+Se ocorreu um "salto" sobre linhas do arquivo de log, então a posição após o "salto" é mantida e o resultado contado é descartado.
+Assim, o agent tenta acompanhar o crescimento do arquivo de log mesmo em caso de falha de comunicação.</target>
+      </trans-unit>
+      <trans-unit id="5233be27" xml:space="preserve">
+        <source>
+#### Handling of regular expression compilation and runtime errors
+
+If a regular expression used in `log[]`, `logrt[]`, `log.count[]` or `logrt.count[]` item cannot be compiled by PCRE or PCRE2 library then the item goes into 
+NOTSUPPORTED state with an error message.
+To continue monitoring the log item, the regular expression should be fixed.
+
+If the regular expression compiles successfully, but fails at runtime (on some or on all log records), then the log item remains supported and 
+monitoring continues.
+The runtime error is logged in the Zabbix agent log file (without the log file record).
+
+The logging rate is limited to one runtime error per check to allow Zabbix agent to monitor its own log file.
+For example, if 10 records are analyzed and 3 records fail with a regexp runtime error, one record is produced in the agent log.
+
+Exception: if `MaxLinesPerSecond=1` and update interval=1 (only 1 record is allowed to analyze per check) then regexp runtime errors are not logged.
+
+zabbix_agentd logs the item key in case of a runtime error, zabbix_agent2 logs the item ID to help identify which log item has runtime errors.
+It is recommended to redesign the regular expression in case of runtime errors.</source>
+        <target>#### Manipulação de erros de compilação e execução de expressões regulares
+
+Se uma expressão regular usada em um item `log[]`, `logrt[]`, `log.count[]` ou `logrt.count[]` não puder ser compilada pela biblioteca PCRE ou PCRE2, o item entra no estado 
+NÃO SUPORTADO com uma mensagem de erro.
+Para continuar monitorando o item de log, a expressão regular deve ser corrigida.
+
+Se a expressão regular for compilada com sucesso, mas falhar em tempo de execução (em alguns ou em todos os registros de log), o item de log permanece suportado e 
+o monitoramento continua.
+O erro de tempo de execução é registrado no arquivo de log do agent Zabbix (sem o registro do arquivo de log).
+
+A taxa de registro é limitada a um erro de tempo de execução por verificação para permitir que o agent Zabbix monitore seu próprio arquivo de log.
+Por exemplo, se 10 registros forem analisados e 3 registros falharem com um erro de tempo de execução de regexp, um registro será produzido no log do agent.
+
+Exceção: se `MaxLinesPerSecond=1` e o intervalo de atualização=1 (apenas 1 registro é permitido analisar por verificação), os erros de tempo de execução de regexp não são registrados.
+
+O zabbix_agentd registra a chave do item em caso de erro de tempo de execução, o zabbix_agent2 registra o ID do item para ajudar a identificar qual item de log possui erros de tempo de execução.
+É recomendável redesenhar a expressão regular em caso de erros de tempo de execução.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/host_navigator.md">
+    <body>
+      <trans-unit id="a33f6eaa" xml:space="preserve">
+        <source># 14 Host navigator</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/host_navigator.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b8a851ac" xml:space="preserve">
+        <source>#### Overview
+
+The host navigator widget displays hosts based on various filtering and grouping options.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/host_navigator.png)
+
+The widget also allows to control the information displayed in other widgets based on the selected host.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/host_navigator_control.png){width="600"}
+
+Groups by which hosts are organized can be expanded or collapsed.
+
+For groups, problems, and hosts in maintenance, additional details are accessible by mouseover hints.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/host_navigator.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="bdc1631f" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Host navigator* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/host_navigator_configuration.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;Selecting a parent host group implicitly selects all nested host groups; if no host groups are selected, the widget will display all hosts from all host groups.&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Host patterns*|Enter host patterns or select existing hosts as host patterns. Hosts that match the specified patterns will be displayed on the host navigator.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;If no hosts are selected, the widget will display all hosts.&lt;br&gt;&lt;br&gt;Wildcard patterns may be used for selection (for example, `*` will return hosts that match zero or more characters; `Zabbix*` will return hosts that start with "Zabbix").&lt;br&gt;To specify a wildcard pattern, enter the string manually and press *Enter*. When you start typing, a dropdown list will show matching hosts limited to those belonging to hosts within selected *Host groups*, if any.&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Host status*|Filter which hosts to display based on their status (any, enabled, disabled).&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Host tags*|Specify tags to filter the hosts displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set.&lt;br&gt;Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Severity*|Mark problem severities to filter hosts with problems to be displayed in the widget.&lt;br&gt;If no severities are marked, all hosts with all problems will be displayed.|
+|*Show hosts in maintenance*|Mark this checkbox to display hosts in maintenance (in this case, maintenance icon will be shown next to the host name).&lt;br&gt;&lt;br&gt;This parameter is labeled *Show data in maintenance* when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Show problems*|Filter which problems to display with the hosts in the widget based on their status (all, unsuppressed, none).|
+|*Group by*|Add a grouping attribute by which to group the selected hosts:&lt;br&gt;**Host group** - group hosts by their host group;&lt;br&gt;**Tag value** - enter a tag name to group hosts by the values of this tag (for example, enter "city" to group hosts by values "Riga", "Tokyo", etc.);&lt;br&gt;**Severity** - group hosts by their problem severities.&lt;br&gt;&lt;br&gt;If *Show problems* is configured to display problems, they are displayed as follows:&lt;br&gt;- for each severity group, only the corresponding problem count is displayed;&lt;br&gt;- for each host, all its problem counts are displayed.&lt;br&gt;Note that hosts will be grouped only by those severities marked in the *Severity* parameter; if no severities are marked, all hosts will be grouped by all severities.&lt;br&gt;&lt;br&gt;Grouping attributes can be reordered by dragging up or down by the handle before the group name. Note that grouping attribute order determines group nesting order. For example, specifying multiple tag names (1: color, 2: city) will result in hosts being grouped by color (red, blue, etc.) and then by city (Riga, Tokyo, etc.).&lt;br&gt;&lt;br&gt;A host may be displayed in multiple groups depending on the configured grouping attributes (for example, when grouping by host group and the host belongs to multiple host groups). Clicking such hosts selects and highlights them in all groups.&lt;br&gt;Hosts that do not match the configured grouping attributes are displayed in the *Uncategorized* group.&lt;br&gt;&lt;br&gt;Up to 10 grouping attributes can be specified, and all must be unique.&lt;br&gt;If no grouping attributes are specified, hosts will not be grouped.|
+|*Host limit*|Enter the maximum number of hosts to be displayed. Possible values range from 1-9999.&lt;br&gt;&lt;br&gt;When more hosts are available for displaying than the set limit, a corresponding message is shown below the displayed hosts (for example, "100 of 100+ hosts are shown").&lt;br&gt;Note that the configured host limit also affects the display of configured groups; for example, if host limit is set to 100 and hosts are grouped by tag values (more than 200), only the first 100 tag values with the corresponding hosts will be displayed in the widget.&lt;br&gt;&lt;br&gt;This parameter is not affected by the *Limit for search and filter results* parameter in *Administration* → *General* → [*GUI*](/manual/web_interface/frontend_sections/administration/general#gui).&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/host_navigator.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

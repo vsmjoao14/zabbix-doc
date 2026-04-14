@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/users/authentication/ldap.md">
+    <body>
+      <trans-unit id="64e71448" xml:space="preserve">
+        <source># 2 LDAP</source>
+        <target># 2 LDAP</target>
+      </trans-unit>
+      <trans-unit id="28a1e9c5" xml:space="preserve">
+        <source>#### Overview
+
+External LDAP [authentication](/manual/web_interface/frontend_sections/users/authentication) can be used to check user names and passwords.
+
+Zabbix LDAP authentication works at least with Microsoft Active Directory and OpenLDAP.
+
+If only LDAP sign-in is configured, then the user must also exist in Zabbix, however, its Zabbix password will not be used.
+If authentication is successful, then Zabbix will match a local username with the username attribute returned by LDAP.</source>
+        <target>#### Visão geral
+
+A [autenticação](/manual/web_interface/frontend_sections/users/authentication) LDAP externa pode ser usada para verificar nomes de usuário e senhas.
+
+A autenticação LDAP do Zabbix funciona pelo menos com Microsoft Active Directory e OpenLDAP.
+
+Se apenas o login LDAP estiver configurado, o usuário também deve existir no Zabbix, no entanto, sua senha do Zabbix não será usada.
+Se a autenticação for bem-sucedida, o Zabbix corresponderá um nome de usuário local com o atributo de nome de usuário retornado pelo LDAP.</target>
+      </trans-unit>
+      <trans-unit id="3654e16b" xml:space="preserve">
+        <source>
+#### User provisioning
+
+It is possible to configure JIT (just-in-time) **user provisioning** for LDAP users.
+In this case, it is not required that a user already exists in Zabbix.
+The user account can be created when the user logs into Zabbix for the first time.
+
+When an LDAP user enters their LDAP login and password, Zabbix checks the *default* LDAP server if this user exists.
+If the user exists and does not have an account in Zabbix yet, a new user is created in Zabbix and the user is able to log in.
+
+A user created via JIT provisioning is associated with the LDAP server (directory) that is set as the default at the time of creation.
+Changing the default LDAP server later does not change or update the LDAP server linked to users that were already provisioned.
+
+:::noteimportant
+If JIT provisioning is enabled, a user group for deprovisioned users must be specified in the *Authentication* tab.
+:::
+
+JIT provisioning also allows to update provisioned user accounts based on changes in LDAP.
+For example, if a user is moved from one LDAP group to another, the user will also be moved from one group to another in Zabbix; if a user is removed from an LDAP group, the user will also be removed from the group in Zabbix and, if not belonging to any other group, added to the user group for deprovisioned users.
+Provisioned user accounts are updated based on the configured [provisioning period](#configuration) or when the user logs into Zabbix.
+
+Note that background provisioning is done by Zabbix frontend when the user is interacting with it or at least has an open frontend page in the browser.
+There are no dedicated background processes to provision users.
+
+LDAP supports three ways to bind to the directory for authentication and searches:
+
+-   Anonymous binding — no *Bind DN* / *Bind password* is provided and the LDAP server allows anonymous queries.
+-   Dedicated bind user (service account) — a specific LDAP account is set in *Bind DN* / *Bind password* and is used by Zabbix for searching and provisioning.
+This is the recommended and most flexible option because Zabbix can perform searches and background provisioning without end-user credentials.
+-   Direct user binding — Zabbix performs the bind using the credentials the user enters at login (no *Bind DN* / *Bind password* configured); this is configured by including a placeholder such as `uid=%{user}` in the Base DN.
+In this mode Zabbix only has access to the user's password during the interactive login.
+As a result, provisioning actions that require authenticating to LDAP outside of the user's login session (for example, using the [*Provision now*](/manual/web_interface/frontend_sections/users/user_list#mass-editing-options) button or running background provisioning when the user is not actively logged in) cannot authenticate and therefore will not work.
+Provisioning and updates for direct user binding happen only at the moment the user logs in.</source>
+        <target>#### Provisionamento de usuários
+
+É possível configurar o **provisionamento de usuários** JIT (just-in-time) para usuários LDAP.
+Nesse caso, não é necessário que um usuário já exista no Zabbix.
+A conta do usuário pode ser criada quando o usuário faz login no Zabbix pela primeira vez.
+
+Quando um usuário LDAP insere seu login e senha LDAP, o Zabbix verifica o servidor LDAP *padrão* para saber se esse usuário existe.
+Se o usuário existir e ainda não tiver uma conta no Zabbix, um novo usuário é criado no Zabbix e o usuário pode fazer login.
+
+Um usuário criado via provisionamento JIT é associado ao servidor LDAP (diretório) que está definido como padrão no momento da criação.
+Alterar o servidor LDAP padrão posteriormente não altera ou atualiza o servidor LDAP vinculado aos usuários que já foram provisionados.
+
+:::noteimportant
+Se o provisionamento JIT estiver habilitado, um grupo de usuários para usuários desprovisionados deve ser especificado na aba *Autenticação*.
+:::
+
+O provisionamento JIT também permite atualizar contas de usuários provisionadas com base em alterações no LDAP.
+Por exemplo, se um usuário for movido de um grupo LDAP para outro, o usuário também será movido de um grupo para outro no Zabbix; se um usuário for removido de um grupo LDAP, o usuário também será removido do grupo no Zabbix e, se não pertencer a nenhum outro grupo, adicionado ao grupo de usuários para usuários desprovisionados.
+As contas de usuários provisionadas são atualizadas com base no [período de provisionamento](#configuration) configurado ou quando o usuário faz login no Zabbix.
+
+Observe que o provisionamento em segundo plano é feito pelo frontend do Zabbix quando o usuário está interagindo com ele ou pelo menos tem uma página do frontend aberta no navegador.
+Não há processos de segundo plano dedicados para provisionar usuários.
+
+O LDAP suporta três maneiras de se conectar ao diretório para autenticação e pesquisas:
+
+-   Conexão anônima — nenhum *Bind DN* / *Bind password* é fornecido e o servidor LDAP permite consultas anônimas.
+-   Usuário de conexão dedicado (conta de serviço) — uma conta LDAP específica é definida em *Bind DN* / *Bind password* e é usada pelo Zabbix para pesquisa e provisionamento.
+Esta é a opção recomendada e mais flexível porque o Zabbix pode realizar pesquisas e provisionamento em segundo plano sem as credenciais do usuário final.
+-   Conexão direta do usuário — o Zabbix realiza a conexão usando as credenciais que o usuário insere no login (nenhum *Bind DN* / *Bind password* configurado); isso é configurado incluindo um placeholder como `uid=%{user}` no Base DN.
+Neste modo, o Zabbix só tem acesso à senha do usuário durante o login interativo.
+Como resultado, ações de provisionamento que exigem autenticação no LDAP fora da sessão de login do usuário (por exemplo, usando o botão [*Provisionar agora*](/manual/web_interface/frontend_sections/users/user_list#mass-editing-options) ou executando o provisionamento em segundo plano quando o usuário não está logado ativamente) não podem autenticar e, portanto, não funcionarão.
+O provisionamento e as atualizações para a conexão direta do usuário acontecem apenas no momento em que o usuário faz login.</target>
+      </trans-unit>
+      <trans-unit id="c7234b3e" xml:space="preserve">
+        <source>
+#### Multiple servers
+
+Several LDAP servers can be defined, if necessary.
+For example, a different server can be used to authenticate a different user group.
+Once LDAP servers are configured, in [user group](/manual/config/users_and_usergroups/usergroup#configuration) configuration it becomes possible to select the required LDAP server for the respective user group.
+
+If a user is in multiple user groups and multiple LDAP servers, the first server in the list of LDAP servers sorted by name in ascending order will be used for authentication.</source>
+        <target>#### Vários servidores
+
+Vários servidores LDAP podem ser definidos, se necessário.
+Por exemplo, um servidor diferente pode ser usado para autenticar um grupo de usuários diferente.
+Uma vez que os servidores LDAP estejam configurados, na configuração do [grupo de usuários](/manual/config/users_and_usergroups/usergroup#configuration) torna-se possível selecionar o servidor LDAP necessário para o respectivo grupo de usuários.
+
+Se um usuário estiver em vários grupos de usuários e vários servidores LDAP, o primeiro servidor na lista de servidores LDAP ordenados por nome em ordem crescente será usado para autenticação.</target>
+      </trans-unit>
+      <trans-unit id="e085db50" xml:space="preserve">
+        <source>
+#### Configuration
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap.png)
+
+Configuration parameters:
+
+|Parameter|Description|
+|--|--------|
+|*Enable LDAP authentication*|Mark the checkbox to enable LDAP authentication.|
+|*Enable JIT provisioning*|Mark the checkbox to enable JIT provisioning.|
+|*Servers*|Click on *Add* to configure an LDAP server (see [LDAP server configuration](#ldap-server-configuration) below).|
+|*Case-sensitive login*|Unmark the checkbox to disable case-sensitive login for usernames (enabled by default).&lt;br&gt;Disabling case-sensitive login allows, for example, to log in as "admin" even if the Zabbix user is "Admin" or "ADMIN".&lt;br&gt;Please note that if case-sensitive login is disabled and there are multiple Zabbix users with similar usernames (e.g., Admin and admin), the login for those users will always be denied with the following error message: "Authentication failed: supplied credentials are not unique."|
+|*Provisioning period*|Set the provisioning period, i.e. how often the logged in user will be provisioned while working with the frontend.|</source>
+        <target>#### Configuração
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap.png)
+
+Parâmetros de configuração:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Habilitar autenticação LDAP*|Marque a caixa de seleção para habilitar a autenticação LDAP.|
+|*Habilitar provisionamento JIT*|Marque a caixa de seleção para habilitar o provisionamento JIT.|
+|*Servidores*|Clique em *Adicionar* para configurar um servidor LDAP (veja [Configuração do servidor LDAP](#ldap-server-configuration) abaixo).|
+|*Login com diferenciação de maiúsculas/minúsculas*|Desmarque a caixa de seleção para desabilitar o login com diferenciação de maiúsculas/minúsculas para nomes de usuário (habilitado por padrão).&lt;br&gt;Desabilitar o login com diferenciação de maiúsculas/minúsculas permite, por exemplo, fazer login como "admin" mesmo que o usuário do Zabbix seja "Admin" ou "ADMIN".&lt;br&gt;Observe que, se o login com diferenciação de maiúsculas/minúsculas estiver desabilitado e houver vários usuários do Zabbix com nomes de usuário semelhantes (por exemplo, Admin e admin), o login para esses usuários sempre será negado com a seguinte mensagem de erro: "Falha na autenticação: as credenciais fornecidas não são exclusivas."|
+|*Período de provisionamento*|Defina o período de provisionamento, ou seja, com que frequência o usuário logado será provisionado enquanto estiver trabalhando com o frontend.|</target>
+      </trans-unit>
+      <trans-unit id="9c2f07ee" xml:space="preserve">
+        <source>
+#### LDAP server configuration
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap_server.png)
+
+LDAP server configuration parameters:
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Name of the LDAP server in Zabbix configuration.|
+|*Host*|Hostname, IP or URI of the LDAP server. Examples: ldap.example.com, 127.0.0.1, ldap://ldap.example.com&lt;br&gt;For secure LDAP server, use *ldaps* protocol and hostname. Example: ldaps://ldap.example.com&lt;br&gt;With OpenLDAP 2.x.x and later, a full LDAP URI of the form ldap://hostname:port or ldaps://hostname:port may be used.|
+|*Port*|Port of the LDAP server. Default is 389.&lt;br&gt;For secure LDAP connection port number is normally 636.&lt;br&gt;Not used when using full LDAP URIs.|
+|*Base DN*|Base path to user accounts in LDAP server:&lt;br&gt;ou=Users,ou=system (for OpenLDAP),&lt;br&gt;DC=company,DC=com (for Microsoft Active Directory)&lt;br&gt; uid=%{user},dc=example,dc=com (for direct user binding, see a note below)|
+|*Search attribute*|LDAP account attribute used for search:&lt;br&gt;uid (for OpenLDAP),&lt;br&gt;sAMAccountName (for Microsoft Active Directory)|
+|*Bind DN*|LDAP account for binding and searching over the LDAP server, examples:&lt;br&gt;uid=ldap\_search,ou=system (for OpenLDAP),&lt;br&gt;CN=ldap\_search,OU=user\_group,DC=company,DC=com (for Microsoft Active Directory)&lt;br&gt;Anonymous binding is also supported. Note that anonymous binding potentially opens up domain configuration to unauthorized users (information about users, computers, servers, groups, services, etc.). For security reasons, disable anonymous binds on LDAP hosts and use authenticated access instead.|
+|*Bind password*|LDAP password of the account for binding and searching over the LDAP server.|
+|*Description*|Description of the LDAP server.|
+|*Configure JIT provisioning*|Mark this checkbox to show options related to JIT provisioning.|
+|*Group configuration*|Select the group configuration method:&lt;br&gt;**memberOf** - by searching users and their group membership attribute&lt;br&gt;**groupOfNames** - by searching groups through the member attribute&lt;br&gt;Note that memberOf is preferable as it is faster; use groupOfNames if your LDAP server does not support `memberOf` or group filtering is required.|
+|*Group name attribute*|Specify the attribute to get the group name from all objects in the `memberOf` attribute (see the *User group membership attribute* field)&lt;br&gt;The group name is necessary for user group mapping.|
+|*User group membership attribute*|Specify the attribute that contains information about the groups that the user belongs to (e.g. `memberOf`).&lt;br&gt;For example, the memberOf attribute may hold information like this: `memberOf=cn=zabbix-admin,ou=Groups,dc=example,dc=com`&lt;br&gt;This field is available only for the memberOf method.|
+|*User name attribute*|Specify the attribute that contains the user's first name.|
+|*User last name attribute*|Specify the attribute that contains the user's last name.|
+|*User group mapping*|Map an LDAP user group pattern to Zabbix user group and user role.&lt;br&gt;This is required to determine what user group/role the provisioned user will get in Zabbix.&lt;br&gt;Click on *Add* to add a mapping.&lt;br&gt;The *LDAP group pattern* field supports wildcards. The group name must match an existing group.&lt;br&gt;If an LDAP user matches several Zabbix user groups, the user becomes a member of all of them.&lt;br&gt;If a user matches several Zabbix user roles, the user will get the one with the highest permission level among them.|
+|*Media type mapping*|Map the user's LDAP [media](/manual/config/notifications/media) attributes (e.g. email) to Zabbix user media for sending notifications (the attribute value is used as the media [*Send to*](/manual/config/notifications/media#user-media) field).|
+|*Advanced configuration*|Click on the *Advanced configuration* label to display advanced configuration options (see below).|
+|*StartTLS*|Mark the checkbox to use the StartTLS operation when connecting to LDAP server. The connection will fall if the server doesn't support StartTLS.&lt;br&gt;StartTLS cannot be used with servers that use the *ldaps* protocol.|
+|*Search filter*|Define a custom string when authenticating a user in LDAP. The following placeholders are supported:&lt;br&gt;`%{attr}` - search attribute name (uid, sAMAccountName)&lt;br&gt;`%{user}` - user username value to authenticate&lt;br&gt;For example, to carry out a case-sensitive search within the case-insensitive LDAP or Microsoft Active Directory environment, the string can be defined as follows:&lt;br&gt;`(%{attr}:caseExactMatch:=%{user})`.&lt;br&gt;If the filter is not customized, LDAP will use the default: `(%{attr}=%{user})`.|
+
+::: noteclassic
+To configure an LDAP server for **direct user binding**, append an attribute uid=%{user} to the *Base DN* parameter (for example,*uid=%{user},dc=example,dc=com*) and leave *BindDN* and *Bind password* parameters empty.
+When authenticating, a placeholder %{user} will be replaced by the username entered during login.&lt;br&gt;
+With direct user binding Zabbix only has access to the user's credentials during the interactive login.
+Therefore, provisioning tasks that operate without an interactive login (for example, the *Provision now* button or the [`user.provision`](/manual/api/reference/user/provision) API method) will ignore users that authenticate using direct user binding because Zabbix cannot bind on their behalf.
+Use anonymous binding or a dedicated bind user (service account) if you need provisioning and LDAP searches to work from the frontend without requiring the end-user to be logged in.
+:::
+
+The following fields are specific to "groupOfNames" as the *Group configuration* method:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap_server2.png)
+
+|Parameter|Description|
+|--|--------|
+|*Group base DN*|Base path to the groups in LDAP server.|
+|*Group name attribute*|Specify the attribute to get the group name in the specified base path to groups.&lt;br&gt;The group name is necessary for user group mapping.|
+|*Group member attribute*|Specify the attribute that contains information about the members of the group in LDAP (e.g. `member`).|
+|*Reference attribute*|Specify the reference attribute for the group filter (see the *Group filter* field).&lt;br&gt;Then use `%{ref}` in the group filter to get values for the attribute specified here.|
+|*Group filter*|Specify the filter to retrieve the group that the user is member of.&lt;br&gt;For example, `(member=uid=%{ref},ou=Users,dc=example,dc=com)` will match "User1" if the member attribute of the group is `uid=User1,ou=Users,dc=example,dc=com` and will return the group that "User1" is a member of.|
+
+::: notewarning
+In case of trouble with certificates, to make a secure LDAP connection (ldaps) work you may need to add a `TLS_REQCERT allow` line to the /etc/openldap/ldap.conf configuration file.
+It may decrease the security of connection to the LDAP catalog.
+:::
+
+::: notetip
+It is recommended to create a separate LDAP account (*Bind DN*) to perform binding and searching over the LDAP server with minimal privileges in the LDAP instead of using real user accounts (used for logging in Zabbix frontend).&lt;br&gt;
+Such an approach provides more security and does not require changing the *Bind password* when the user changes his own password in the LDAP server.&lt;br&gt;
+In the table above it's the *ldap\_search* account name.
+:::</source>
+        <target>#### Configuração do servidor LDAP
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap_server.png)
+
+Parâmetros de configuração do servidor LDAP:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome do servidor LDAP na configuração do Zabbix.|
+|*Host*|Nome do host, IP ou URI do servidor LDAP. Exemplos: ldap.example.com, 127.0.0.1, ldap://ldap.example.com&lt;br&gt;Para servidor LDAP seguro, use o protocolo *ldaps* e o nome do host. Exemplo: ldaps://ldap.example.com&lt;br&gt;Com OpenLDAP 2.x.x e posterior, pode-se usar um URI LDAP completo no formato ldap://hostname:port ou ldaps://hostname:port.|
+|*Porta*|Porta do servidor LDAP. O padrão é 389.&lt;br&gt;Para conexão LDAP segura, normalmente o número da porta é 636.&lt;br&gt;Não é usada ao utilizar URIs LDAP completas.|
+|*Base DN*|Caminho base para contas de usuário no servidor LDAP:&lt;br&gt;ou=Users,ou=system (para OpenLDAP),&lt;br&gt;DC=company,DC=com (para Microsoft Active Directory)&lt;br&gt; uid=%{user},dc=example,dc=com (para binding direto do usuário, veja a observação abaixo)|
+|*Atributo de pesquisa*|Atributo da conta LDAP usado para pesquisa:&lt;br&gt;uid (para OpenLDAP),&lt;br&gt;sAMAccountName (para Microsoft Active Directory)|
+|*Bind DN*|Conta LDAP para binding e pesquisa no servidor LDAP, exemplos:&lt;br&gt;uid=ldap\_search,ou=system (para OpenLDAP),&lt;br&gt;CN=ldap\_search,OU=user\_group,DC=company,DC=com (para Microsoft Active Directory)&lt;br&gt;O binding anônimo também é suportado. Observe que o binding anônimo potencialmente expõe a configuração do domínio para usuários não autorizados (informações sobre usuários, computadores, servidores, grupos, serviços, etc.). Por motivos de segurança, desabilite binds anônimos nos hosts LDAP e use acesso autenticado.|
+|*Senha de binding*|Senha LDAP da conta para binding e pesquisa no servidor LDAP.|
+|*Descrição*|Descrição do servidor LDAP.|
+|*Configurar provisionamento JIT*|Marque esta caixa para exibir opções relacionadas ao provisionamento JIT.|
+|*Configuração de grupo*|Selecione o método de configuração de grupo:&lt;br&gt;**memberOf** - pesquisando usuários e seu atributo de associação a grupo&lt;br&gt;**groupOfNames** - pesquisando grupos através do atributo member&lt;br&gt;Observe que memberOf é preferível por ser mais rápido; use groupOfNames se seu servidor LDAP não suportar `memberOf` ou se for necessário filtrar grupos.|
+|*Atributo de nome do grupo*|Especifique o atributo para obter o nome do grupo de todos os objetos no atributo `memberOf` (veja o campo *Atributo de associação a grupo do usuário*)&lt;br&gt;O nome do grupo é necessário para o mapeamento de grupos de usuários.|
+|*Atributo de associação a grupo do usuário*|Especifique o atributo que contém informações sobre os grupos aos quais o usuário pertence (por exemplo, `memberOf`).&lt;br&gt;Por exemplo, o atributo memberOf pode conter informações como: `memberOf=cn=zabbix-admin,ou=Groups,dc=example,dc=com`&lt;br&gt;Este campo está disponível apenas para o método memberOf.|
+|*Atributo de nome do usuário*|Especifique o atributo que contém o primeiro nome do usuário.|
+|*Atributo de sobrenome do usuário*|Especifique o atributo que contém o sobrenome do usuário.|
+|*Mapeamento de grupo de usuários*|Mapeie um padrão de grupo de usuários LDAP para grupo de usuários e função de usuário do Zabbix.&lt;br&gt;Isto é necessário para determinar qual grupo/função de usuário o usuário provisionado receberá no Zabbix.&lt;br&gt;Clique em *Adicionar* para adicionar um mapeamento.&lt;br&gt;O campo *Padrão de grupo LDAP* suporta curingas. O nome do grupo deve corresponder a um grupo existente.&lt;br&gt;Se um usuário LDAP corresponder a vários grupos de usuários do Zabbix, o usuário se tornará membro de todos eles.&lt;br&gt;Se um usuário corresponder a várias funções de usuário do Zabbix, o usuário receberá aquela com o maior nível de permissão entre elas.|
+|*Mapeamento de tipo de mídia*|Mapeie os atributos de [mídia](/manual/config/notifications/media) LDAP do usuário (por exemplo, e-mail) para mídia de usuário do Zabbix para envio de notificações (o valor do atributo é usado como o campo [*Enviar para*](/manual/config/notifications/media#user-media) da mídia).|
+|*Configuração avançada*|Clique no rótulo *Configuração avançada* para exibir opções de configuração avançada (veja abaixo).|
+|*StartTLS*|Marque a caixa para usar a operação StartTLS ao conectar-se ao servidor LDAP. A conexão falhará se o servidor não suportar StartTLS.&lt;br&gt;StartTLS não pode ser usado com servidores que usam o protocolo *ldaps*.|
+|*Filtro de pesquisa*|Defina uma string personalizada ao autenticar um usuário no LDAP. Os seguintes placeholders são suportados:&lt;br&gt;`%{attr}` - nome do atributo de pesquisa (uid, sAMAccountName)&lt;br&gt;`%{user}` - valor do nome de usuário a ser autenticado&lt;br&gt;Por exemplo, para realizar uma pesquisa case-sensitive em um ambiente LDAP ou Microsoft Active Directory case-insensitive, a string pode ser definida da seguinte forma:&lt;br&gt;`(%{attr}:caseExactMatch:=%{user})`.&lt;br&gt;Se o filtro não for personalizado, o LDAP usará o padrão: `(%{attr}=%{user})`.|
+
+::: noteclassic
+Para configurar um servidor LDAP para **binding direto do usuário**, adicione um atributo uid=%{user} ao parâmetro *Base DN* (por exemplo, *uid=%{user},dc=example,dc=com*) e deixe os parâmetros *BindDN* e *Senha de binding* em branco.
+Ao autenticar, o placeholder %{user} será substituído pelo nome de usuário inserido durante o login.&lt;br&gt;
+Com o binding direto do usuário, o Zabbix só tem acesso às credenciais do usuário durante o login interativo.
+Portanto, tarefas de provisionamento que operam sem login interativo (por exemplo, o botão *Provisionar agora* ou o método de API [`user.provision`](/manual/api/reference/user/provision)) ignorarão usuários que se autenticam usando binding direto, pois o Zabbix não pode fazer o binding em nome deles.
+Use binding anônimo ou um usuário dedicado (conta de serviço) se precisar que o provisionamento e as pesquisas LDAP funcionem a partir do frontend sem exigir que o usuário final esteja logado.
+:::
+
+Os seguintes campos são específicos para "groupOfNames" como método de *Configuração de grupo*:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_ldap_server2.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Base DN do grupo*|Caminho base para os grupos no servidor LDAP.|
+|*Atributo de nome do grupo*|Especifique o atributo para obter o nome do grupo no caminho base especificado para grupos.&lt;br&gt;O nome do grupo é necessário para o mapeamento de grupos de usuários.|
+|*Atributo de membro do grupo*|Especifique o atributo que contém informações sobre os membros do grupo no LDAP (por exemplo, `member`).|
+|*Atributo de referência*|Especifique o atributo de referência para o filtro de grupo (veja o campo *Filtro de grupo*).&lt;br&gt;Depois, use `%{ref}` no filtro de grupo para obter valores para o atributo especificado aqui.|
+|*Filtro de grupo*|Especifique o filtro para recuperar o grupo do qual o usuário é membro.&lt;br&gt;Por exemplo, `(member=uid=%{ref},ou=Users,dc=example,dc=com)` corresponderá ao "User1" se o atributo member do grupo for `uid=User1,ou=Users,dc=example,dc=com` e retornará o grupo do qual "User1" é membro.|
+
+::: notewarning
+Em caso de problemas com certificados, para fazer uma conexão LDAP segura (ldaps) funcionar, pode ser necessário adicionar uma linha `TLS_REQCERT allow` ao arquivo de configuração /etc/openldap/ldap.conf.
+Isso pode diminuir a segurança da conexão com o catálogo LDAP.
+:::
+
+::: notetip
+Recomenda-se criar uma conta LDAP separada (*Bind DN*) para realizar binding e pesquisa no servidor LDAP com privilégios mínimos no LDAP, em vez de usar contas de usuários reais (usadas para login no frontend do Zabbix).&lt;br&gt;
+Essa abordagem oferece mais segurança e não exige alteração da *Senha de binding* quando o usuário altera sua própria senha no servidor LDAP.&lt;br&gt;
+Na tabela acima, é o nome da conta *ldap\_search*.
+:::</target>
+      </trans-unit>
+      <trans-unit id="5c3e92b7" xml:space="preserve">
+        <source>
+##### Testing access
+
+The *Test* button allows to test user access:
+
+|Parameter|Description|
+|--|--------|
+|*Login*|LDAP user name to test (prefilled with the current user name from Zabbix frontend). This user name must exist in the LDAP server.&lt;br&gt;Zabbix will not activate LDAP authentication if it is unable to authenticate the test user.|
+|*User password*|LDAP user password to test.|</source>
+        <target>##### Testando o acesso
+
+O botão *Testar* permite testar o acesso do usuário:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Login*|Nome de usuário LDAP a ser testado (preenchido com o nome de usuário atual do frontend do Zabbix). Este nome de usuário deve existir no servidor LDAP.&lt;br&gt;O Zabbix não ativará a autenticação LDAP se não for possível autenticar o usuário de teste.|
+|*Senha do usuário*|Senha do usuário LDAP a ser testada.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

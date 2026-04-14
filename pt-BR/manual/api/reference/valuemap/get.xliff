@@ -1,0 +1,329 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/valuemap/get.md">
+    <body>
+      <trans-unit id="8e685c26" xml:space="preserve">
+        <source># valuemap.get</source>
+        <target># valuemap.get</target>
+      </trans-unit>
+      <trans-unit id="3833805e" xml:space="preserve">
+        <source>### Description
+
+`integer/array valuemap.get(object parameters)`
+
+The method allows to retrieve value maps according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array valuemap.get(object parameters)`
+
+O método permite recuperar mapas de valores de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="84c56f34" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|valuemapids|ID/array|Return only value maps with the given IDs.|
+|selectMappings|query|Return the value mappings for current value map in the [`mappings`](/manual/api/reference/valuemap/object#value-mappings) property.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `valuemapid`, `name`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|valuemapids|ID/array|Retornar apenas mapas de valores com os IDs fornecidos.|
+|selectMappings|query|Retornar os mapeamentos de valores para o mapa de valores atual na propriedade [`mappings`](/manual/api/reference/valuemap/object#value-mappings).&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|sortfield|string/array|Ordenar o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `valuemapid`, `name`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+-   um array de objetos;
+-   a contagem de objetos recuperados, se o parâmetro `countOutput` foi
+    usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="864692f6" xml:space="preserve">
+        <source>#### Retrieving value maps
+
+Retrieve all configured value maps.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.get",
+    "params": {
+        "output": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "valuemapid": "4",
+            "name": "APC Battery Replacement Status"
+        },
+        {
+            "valuemapid": "5",
+            "name": "APC Battery Status"
+        },
+        {
+            "valuemapid": "7",
+            "name": "Dell Open Manage System Status"
+        }
+    ],
+    "id": 1
+}
+```
+
+Retrieve one value map with its mappings.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.get",
+    "params": {
+        "output": "extend",
+        "selectMappings": "extend",
+        "valuemapids": ["4"]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "valuemapid": "4",
+            "name": "APC Battery Replacement Status",
+            "mappings": [
+                {
+                    "type": "0",
+                    "value": "1",
+                    "newvalue": "unknown"
+                },
+                {
+                    "type": "0",
+                    "value": "2",
+                    "newvalue": "notInstalled"
+                },
+                {
+                    "type": "0",
+                    "value": "3",
+                    "newvalue": "ok"
+                },
+                {
+                    "type": "0",
+                    "value": "4",
+                    "newvalue": "failed"
+                },
+                {
+                    "type": "0",
+                    "value": "5",
+                    "newvalue": "highTemperature"
+                },
+                {
+                    "type": "0",
+                    "value": "6",
+                    "newvalue": "replaceImmediately"
+                },
+                {
+                    "type": "0",
+                    "value": "7",
+                    "newvalue": "lowCapacity"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando mapas de valores
+
+Recupere todos os mapas de valores configurados.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.get",
+    "params": {
+        "output": "extend"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "valuemapid": "4",
+            "name": "APC Battery Replacement Status"
+        },
+        {
+            "valuemapid": "5",
+            "name": "APC Battery Status"
+        },
+        {
+            "valuemapid": "7",
+            "name": "Dell Open Manage System Status"
+        }
+    ],
+    "id": 1
+}
+```
+
+Recupere um mapa de valores com seus mapeamentos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "valuemap.get",
+    "params": {
+        "output": "extend",
+        "selectMappings": "extend",
+        "valuemapids": ["4"]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "valuemapid": "4",
+            "name": "APC Battery Replacement Status",
+            "mappings": [
+                {
+                    "type": "0",
+                    "value": "1",
+                    "newvalue": "unknown"
+                },
+                {
+                    "type": "0",
+                    "value": "2",
+                    "newvalue": "notInstalled"
+                },
+                {
+                    "type": "0",
+                    "value": "3",
+                    "newvalue": "ok"
+                },
+                {
+                    "type": "0",
+                    "value": "4",
+                    "newvalue": "failed"
+                },
+                {
+                    "type": "0",
+                    "value": "5",
+                    "newvalue": "highTemperature"
+                },
+                {
+                    "type": "0",
+                    "value": "6",
+                    "newvalue": "replaceImmediately"
+                },
+                {
+                    "type": "0",
+                    "value": "7",
+                    "newvalue": "lowCapacity"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fb99bef1" xml:space="preserve">
+        <source>### Source
+
+CValueMap::get() in *ui/include/classes/api/services/CValueMap.php*.</source>
+        <target>### Fonte
+
+CValueMap::get() in *ui/include/classes/api/services/CValueMap.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

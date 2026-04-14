@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/gauge.md">
+    <body>
+      <trans-unit id="6fe0d1f1" xml:space="preserve">
+        <source># 7 Gauge</source>
+        <target># 7 Gauge</target>
+      </trans-unit>
+      <trans-unit id="822e017f" xml:space="preserve">
+        <source>#### Overview
+
+The gauge widget displays the value of a single item as a gauge.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge.png){width="600"}
+
+When configured, the widget can consist of the following elements:
+
+-   Item description (for example, "CPU utilization", "Speed")
+-   Item value (for example, "30.70", "19.80")
+-   Item value units (for example, "%", "km/h")
+-   Gauge scale (for example, "0%/100%", "0/100/180/200")
+-   Gauge arc (gauge value arc and gauge thresholds arc)
+-   Gauge needle
+
+The widget can be visually fine-tuned using the [advanced configuration](#advanced-configuration) options to create a wide variety of visual styles:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_styles.png){width="600"}
+
+The gauge widget can display only numeric values. Displaying binary values is not supported.
+
+Clicking on the gauge widget leads to a graph for the item.</source>
+        <target>#### Visão geral
+
+O widget de medidor exibe o valor de um único item como um medidor.
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge.png){width="600"}
+
+Quando configurado, o widget pode consistir nos seguintes elementos:
+
+-   Descrição do item (por exemplo, "Utilização da CPU", "Velocidade")
+-   Valor do item (por exemplo, "30.70", "19.80")
+-   Unidades do valor do item (por exemplo, "%", "km/h")
+-   Escala do medidor (por exemplo, "0%/100%", "0/100/180/200")
+-   Arco do medidor (arco do valor do medidor e arco dos limites do medidor)
+-   Ponteiro do medidor
+
+O widget pode ser ajustado visualmente usando as opções de [configuração avançada](#advanced-configuration) para criar uma grande variedade de estilos visuais:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_styles.png){width="600"}
+
+O widget de medidor pode exibir apenas valores numéricos. A exibição de valores binários não é suportada.
+
+Clicar no widget de medidor leva a um gráfico para o item.</target>
+      </trans-unit>
+      <trans-unit id="3aa15745" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Gauge* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_configuration.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Item*|Select the item.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for items.&lt;br&gt;This field is auto-complete, so starting to type the name of an item will offer a dropdown of matching items.&lt;br&gt;Note that you can select only items that return [numeric](/manual/config/items/item#configuration) data.|
+|*Min*|Enter the minimum value of the gauge.&lt;br&gt;[Suffixes](/manual/appendix/suffixes) (for example, "1d", "2w", "4K", "8G") are supported. [Value mappings](/manual/config/items/mapping) are supported.|
+|*Max*|Enter the maximum value of the gauge.&lt;br&gt;[Suffixes](/manual/appendix/suffixes) (for example, "1d", "2w", "4K", "8G") are supported. [Value mappings](/manual/config/items/mapping) are supported.|
+|*Colors*|Select the color from the color picker:&lt;br&gt;**Value arc** - select the gauge value arc color;&lt;br&gt;**Arc background** - select the gauge value arc and gauge thresholds arc background color;&lt;br&gt;**Background** - select the widget background color.&lt;br&gt;&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. If [*Thresholds*](#advanced-configuration) are set, the default color for **Value arc** depends on the threshold color. To return to the default color, click the *Use default* button in the color picker.|
+|*Show*|Mark the checkbox to display the respective gauge element - description, value, value arc, needle, scale (the minimum and maximum value of the gauge at the beginning and end of the gauge arc). Unmark to hide. At least one element must be selected.&lt;br&gt;&lt;br&gt;Note that the gauge needle and scale can be displayed if the gauge value arc or gauge thresholds arc (see [advanced configuration](#advanced-configuration) options) is displayed. Also note that if the gauge needle is displayed, the value is placed under the needle; if the needle is hidden, the value is aligned with the bottom of the gauge arc.|
+|*Override host*|Select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Advanced configuration*|Click the *Advanced configuration* label to display [advanced configuration](#advanced-configuration) options. This is also where you'll be able to adjust the gauge elements selected in the *Show* field.|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Gauge* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_configuration.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Item*|Selecione o item.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para os itens.&lt;br&gt;Este campo possui preenchimento automático, então ao começar a digitar o nome de um item será exibida uma lista suspensa com os itens correspondentes.&lt;br&gt;Observe que você só pode selecionar itens que retornam dados [numéricos](/manual/config/items/item#configuration).|
+|*Min*|Insira o valor mínimo do gauge.&lt;br&gt;[Sufixos](/manual/appendix/suffixes) (por exemplo, "1d", "2w", "4K", "8G") são suportados. [Mapeamentos de valor](/manual/config/items/mapping) são suportados.|
+|*Max*|Insira o valor máximo do gauge.&lt;br&gt;[Sufixos](/manual/appendix/suffixes) (por exemplo, "1d", "2w", "4K", "8G") são suportados. [Mapeamentos de valor](/manual/config/items/mapping) são suportados.|
+|*Cores*|Selecione a cor no seletor de cores:&lt;br&gt;**Arco de valor** - selecione a cor do arco de valor do gauge;&lt;br&gt;**Fundo do arco** - selecione a cor de fundo do arco de valor do gauge e do arco de limiares do gauge;&lt;br&gt;**Fundo** - selecione a cor de fundo do widget.&lt;br&gt;&lt;br&gt;"D" significa a cor padrão, que depende do tema do frontend. Se os [*Limiares*](#advanced-configuration) estiverem definidos, a cor padrão para **Arco de valor** depende da cor do limiar. Para retornar à cor padrão, clique no botão *Usar padrão* no seletor de cores.|
+|*Mostrar*|Marque a caixa de seleção para exibir o respectivo elemento do gauge - descrição, valor, arco de valor, ponteiro, escala (o valor mínimo e máximo do gauge no início e no final do arco do gauge). Desmarque para ocultar. Pelo menos um elemento deve ser selecionado.&lt;br&gt;&lt;br&gt;Observe que o ponteiro e a escala do gauge podem ser exibidos se o arco de valor do gauge ou o arco de limiares do gauge (veja as opções de [configuração avançada](#advanced-configuration)) estiverem exibidos. Observe também que, se o ponteiro do gauge estiver exibido, o valor será colocado sob o ponteiro; se o ponteiro estiver oculto, o valor será alinhado com a parte inferior do arco do gauge.|
+|*Substituir host*|Selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Configuração avançada*|Clique no rótulo *Configuração avançada* para exibir as opções de [configuração avançada](#advanced-configuration). É aqui também que você poderá ajustar os elementos do gauge selecionados no campo *Mostrar*.|</target>
+      </trans-unit>
+      <trans-unit id="139a1aaa" xml:space="preserve">
+        <source>##### Advanced configuration
+
+Advanced configuration options are available in the collapsible *Advanced configuration* section:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_advanced_configuration.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Angle*|Select the gauge angle (180° or 270°).|
+|***Description***|&lt;|
+|*Description*|Enter the item description. This description may override the default item name.&lt;br&gt;Multiline descriptions are supported. A combination of text and supported macros is possible.&lt;br&gt;{HOST.\*}, {ITEM.\*}, {INVENTORY.\*} and user macros are supported.|
+|*Size*|Enter the font size height for the item description (in percent, relative to the total widget height).|
+|*Vertical position*|Select the vertical position of the item description (top or bottom, relative to the gauge arc).|
+|*Bold*|Mark the checkbox to display the item description in bold.|
+|*Color*|Select the item description color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. To return to the default color, click the *Use default* button in the color picker.|
+|***Value***|&lt;|
+|*Decimal places*|Enter the number of decimal places to display with the value.&lt;br&gt;This option affects only items that return [numeric (float)](/manual/config/items/item#configuration) data.|
+|*Size*|Enter the font size height for the value (in percent, relative to the gauge arc height).|
+|*Bold*|Mark the checkbox to display the value in bold.|
+|*Color*|Select the value color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. To return to the default color, click the *Use default* button in the color picker.|
+|***Units***|&lt;|
+|*Units*|Mark the checkbox to display units with the item value.&lt;br&gt;If you enter a unit name, it will override the units set in the [item configuration](/manual/config/items/item#configuration).|
+|*Size*|Enter the font size height for the item units (in percent, relative to the gauge arc height).|
+|*Bold*|Mark the checkbox to display item units in bold.|
+|*Position*|Select the position of the item units (above, below, before or after, relative to the item value).&lt;br&gt;This option is ignored for the following [time-related units](/manual/config/items/item#configuration): unixtime, uptime, s.|
+|*Color*|Select the item units color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. To return to the default color, click the *Use default* button in the color picker.|
+|***Value arc***|&lt;|
+|*Arc size*|Enter the size height of the gauge value arc (in percent, relative to the gauge arc radius).|
+|***Needle***|&lt;|
+|*Color*|Select the gauge needle color from the color picker.&lt;br&gt;"D" stands for the default color, which depends on the frontend theme. If *Thresholds* are set, the default color for the needle depends on the threshold color. To return to the default color, click the *Use default* button in the color picker.|
+|***Scale***|&lt;|
+|*Show units*|Mark the checkbox to display units with the minimum and maximum value of the gauge.|
+|*Size*|Enter the font size height for the minimum and maximum value of the gauge (in percent, relative to the gauge arc height).|
+|*Decimal places*|Enter the number of decimal places to display with the minimum and maximum value of the gauge.&lt;br&gt;This option affects only items that return [numeric (float)](/manual/config/items/item#configuration) data.|
+|***Thresholds***|&lt;|
+|*Thresholds*|Click *Add* to add a threshold, select a threshold color from the color picker, and specify a numeric value.&lt;br&gt;The thresholds list will be sorted in ascending order when saved.&lt;br&gt;Note that the colors configured as thresholds will be displayed correctly only for numeric items.&lt;br&gt;[Suffixes](/manual/appendix/suffixes) (for example, "1d", "2w", "4K", "8G") are supported. [Value mappings](/manual/config/items/mapping) are supported.|
+|*Show labels*|Mark the checkbox to display threshold values as labels on the gauge scale.|
+|*Show arc*|Mark the checkbox to display the gauge thresholds arc.|
+|*Arc size*|Enter the size height of the gauge thresholds arc (in percent, relative to the gauge arc radius).|</source>
+        <target>##### Configuração avançada
+
+As opções de configuração avançada estão disponíveis na seção recolhível *Configuração avançada*:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_advanced_configuration.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Ângulo*|Selecione o ângulo do gauge (180° ou 270°).|
+|***Descrição***|&lt;|
+|*Descrição*|Insira a descrição do item. Esta descrição pode substituir o nome padrão do item.&lt;br&gt;Descrições multilinha são suportadas. É possível uma combinação de texto e macros suportadas.&lt;br&gt;{HOST.\*}, {ITEM.\*}, {INVENTORY.\*} e macros de usuário são suportadas.|
+|*Tamanho*|Insira a altura do tamanho da fonte para a descrição do item (em porcentagem, em relação à altura total do widget).|
+|*Posição vertical*|Selecione a posição vertical da descrição do item (superior ou inferior, em relação ao arco do gauge).|
+|*Negrito*|Marque a caixa de seleção para exibir a descrição do item em negrito.|
+|*Cor*|Selecione a cor da descrição do item no seletor de cores.&lt;br&gt;"D" significa a cor padrão, que depende do tema do frontend. Para retornar à cor padrão, clique no botão *Usar padrão* no seletor de cores.|
+|***Valor***|&lt;|
+|*Casas decimais*|Insira o número de casas decimais a serem exibidas com o valor.&lt;br&gt;Esta opção afeta apenas itens que retornam dados [numéricos (float)](/manual/config/items/item#configuration).|
+|*Tamanho*|Insira a altura do tamanho da fonte para o valor (em porcentagem, em relação à altura do arco do gauge).|
+|*Negrito*|Marque a caixa de seleção para exibir o valor em negrito.|
+|*Cor*|Selecione a cor do valor no seletor de cores.&lt;br&gt;"D" significa a cor padrão, que depende do tema do frontend. Para retornar à cor padrão, clique no botão *Usar padrão* no seletor de cores.|
+|***Unidades***|&lt;|
+|*Unidades*|Marque a caixa de seleção para exibir as unidades com o valor do item.&lt;br&gt;Se você inserir um nome de unidade, ele substituirá as unidades definidas na [configuração do item](/manual/config/items/item#configuration).|
+|*Tamanho*|Insira a altura do tamanho da fonte para as unidades do item (em porcentagem, em relação à altura do arco do gauge).|
+|*Negrito*|Marque a caixa de seleção para exibir as unidades do item em negrito.|
+|*Posição*|Selecione a posição das unidades do item (acima, abaixo, antes ou depois, em relação ao valor do item).&lt;br&gt;Esta opção é ignorada para as seguintes [unidades relacionadas ao tempo](/manual/config/items/item#configuration): unixtime, uptime, s.|
+|*Cor*|Selecione a cor das unidades do item no seletor de cores.&lt;br&gt;"D" significa a cor padrão, que depende do tema do frontend. Para retornar à cor padrão, clique no botão *Usar padrão* no seletor de cores.|
+|***Arco de valor***|&lt;|
+|*Tamanho do arco*|Insira a altura do tamanho do arco de valor do gauge (em porcentagem, em relação ao raio do arco do gauge).|
+|***Agulha***|&lt;|
+|*Cor*|Selecione a cor da agulha do gauge no seletor de cores.&lt;br&gt;"D" significa a cor padrão, que depende do tema do frontend. Se *Limiares* estiverem definidos, a cor padrão da agulha depende da cor do limiar. Para retornar à cor padrão, clique no botão *Usar padrão* no seletor de cores.|
+|***Escala***|&lt;|
+|*Exibir unidades*|Marque a caixa de seleção para exibir as unidades com o valor mínimo e máximo do gauge.|
+|*Tamanho*|Insira a altura do tamanho da fonte para o valor mínimo e máximo do gauge (em porcentagem, em relação à altura do arco do gauge).|
+|*Casas decimais*|Insira o número de casas decimais a serem exibidas com o valor mínimo e máximo do gauge.&lt;br&gt;Esta opção afeta apenas itens que retornam dados [numéricos (float)](/manual/config/items/item#configuration).|
+|***Limiares***|&lt;|
+|*Limiares*|Clique em *Adicionar* para adicionar um limiar, selecione uma cor de limiar no seletor de cores e especifique um valor numérico.&lt;br&gt;A lista de limiares será classificada em ordem crescente ao salvar.&lt;br&gt;Observe que as cores configuradas como limiares serão exibidas corretamente apenas para itens numéricos.&lt;br&gt;[Sufixos](/manual/appendix/suffixes) (por exemplo, "1d", "2w", "4K", "8G") são suportados. [Mapeamentos de valores](/manual/config/items/mapping) são suportados.|
+|*Exibir rótulos*|Marque a caixa de seleção para exibir os valores dos limiares como rótulos na escala do gauge.|
+|*Exibir arco*|Marque a caixa de seleção para exibir o arco de limiares do gauge.|
+|*Tamanho do arco*|Insira a altura do tamanho do arco de limiares do gauge (em porcentagem, em relação ao raio do arco do gauge).|</target>
+      </trans-unit>
+      <trans-unit id="c98c271c" xml:space="preserve">
+        <source>
+The information displayed by the gauge widget can be downloaded as a *.png* image using the [widget menu](/manual/web_interface/frontend_sections/dashboards#widget_menu):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widgets/gauge_download.png){width="600"}
+
+A screenshot of the widget will be saved to the *Downloads* folder.</source>
+        <target>As informações exibidas pelo widget de medidor podem ser baixadas como uma imagem *.png* usando o [menu do widget](/manual/web_interface/frontend_sections/dashboards#widget_menu):
+
+![](../../../../../../assets/pt/manual/web_interface/frontend_sections/dashboards/widgets/gauge_download.png){width="600"}
+
+Uma captura de tela do widget será salva na pasta *Downloads*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

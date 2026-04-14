@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/notifications/action/recovery_operations.md">
+    <body>
+      <trans-unit id="10ba847f" xml:space="preserve">
+        <source># 3 Recovery operations</source>
+        <target># 3 Operações de recuperação</target>
+      </trans-unit>
+      <trans-unit id="e5432fa9" xml:space="preserve">
+        <source>### Overview
+
+Recovery operations allow you to be notified when problems are resolved.
+
+Both messages and remote commands are supported in recovery operations.
+While several operations can be added, escalation is not supported - all
+operations are assigned to a single step and therefore will be performed
+simultaneously.</source>
+        <target>### Visão geral
+
+As operações de recuperação permitem que você seja notificado quando os problemas forem resolvidos.
+
+Tanto mensagens quanto comandos remotos são suportados em operações de recuperação.
+Embora várias operações possam ser adicionadas, a escalonamento não é suportada - todas as operações são atribuídas a uma única etapa e, portanto, serão executadas simultaneamente.</target>
+      </trans-unit>
+      <trans-unit id="960d3247" xml:space="preserve">
+        <source>### Use cases
+
+Some use cases for recovery operations are as follows:
+
+1.  Notify on a recovery all users that were notified on the problem:
+    -  Select *Notify all involved* as operation type.
+
+2.  Have multiple operations upon recovery: send a notification and execute a remote command:
+    -  Add operation types for sending a message and executing a command.
+
+3.  Open a ticket in external helpdesk/ticketing system and close it when the problem is resolved:
+    -  Create an external script that communicates with the helpdesk system.
+    -  Create an action having operation that executes this script and thus opens a ticket.
+    -  Have a recovery operation that executes this script with other parameters and closes the ticket.
+    -  Use the {EVENT.ID} macro to reference the original problem.</source>
+        <target>### Casos de uso
+
+Alguns casos de uso para operações de recuperação são os seguintes:
+
+1.  Notificar na recuperação todos os usuários que foram notificados sobre o problema:
+    -  Selecione *Notificar todos os envolvidos* como tipo de operação.
+
+2.  Ter várias operações na recuperação: enviar uma notificação e executar um comando remoto:
+    -  Adicione tipos de operação para enviar uma mensagem e executar um comando.
+
+3.  Abrir um ticket em um sistema externo de helpdesk/ticket e fechá-lo quando o problema for resolvido:
+    -  Crie um script externo que se comunique com o sistema de helpdesk.
+    -  Crie uma ação com uma operação que execute esse script e, assim, abra um ticket.
+    -  Tenha uma operação de recuperação que execute esse script com outros parâmetros e feche o ticket.
+    -  Use a macro {EVENT.ID} para referenciar o problema original.</target>
+      </trans-unit>
+      <trans-unit id="82501aec" xml:space="preserve">
+        <source>### Configuring a recovery operation
+
+To configure a recovery operation, follow these steps:
+
+1.  Go to the *Operations* tab in the [action configuration](/manual/config/notifications/action#configuring-an-action) form.
+
+2.  To configure a new recovery operation, click *Add* in the *Recovery operations* section.
+To edit an existing operation, click *Edit* next to the operation.
+
+3.  Configure the [operation details](/manual/config/notifications/action/recovery_operations#recovery-operation-details).
+
+![](../../../../../assets/en/manual/config/notifications/action_operation.png){width="600"}</source>
+        <target>### Configurando uma operação de recuperação
+
+Para configurar uma operação de recuperação, siga estas etapas:
+
+1.  Vá para a guia *Operações* no formulário de [configuração de ação](/manual/config/notifications/action#configuring-an-action).
+
+2.  Para configurar uma nova operação de recuperação, clique em *Adicionar* na seção *Operações de recuperação*.
+Para editar uma operação existente, clique em *Editar* ao lado da operação.
+
+3.  Configure os [detalhes da operação](/manual/config/notifications/action/recovery_operations#recovery-operation-details).
+
+![](../../../../../assets/pt/manual/config/notifications/action_operation.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="f2127d8b" xml:space="preserve">
+        <source>#### Recovery operation details
+
+![](../../../../../assets/en/manual/config/recovery_operation_details.png){width="600"}
+
+Three operation types are available for recovery events:
+
+-   **Send message** - send recovery message to specified user;
+-   **Notify all involved** - send recovery message to all users who were notified on the problem event;
+-   **\&lt;remote command name\&gt;** - execute a remote command. Commands are available for execution if previously defined in [global scripts](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) with *Action operation* selected as its scope.
+
+Parameters for each operation type are described below. All mandatory input fields are marked with a red asterisk.
+When done, click *Add* to add operation to the list of *Recovery operations*.
+
+::: noteclassic
+Note that if the same recipient is defined in several operation types without specified *Custom message*,
+duplicate notifications are not sent.
+:::</source>
+        <target>#### Detalhes da operação de recuperação
+
+![](../../../../../assets/en/manual/config/recovery_operation_details.png){width="600"}
+
+Três tipos de operação estão disponíveis para eventos de recuperação:
+
+-   **Enviar mensagem** - envia mensagem de recuperação para o usuário especificado;
+-   **Notificar todos os envolvidos** - envia mensagem de recuperação para todos os usuários que foram notificados no evento de problema;
+-   **\&lt;nome do comando remoto\&gt;** - executa um comando remoto. Os comandos estão disponíveis para execução se previamente definidos em [scripts globais](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) com *Operação de ação* selecionada como seu escopo.
+
+Os parâmetros para cada tipo de operação são descritos abaixo. Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+Quando terminar, clique em *Adicionar* para adicionar a operação à lista de *Operações de recuperação*.
+
+::: noteclassic
+Observe que, se o mesmo destinatário for definido em vários tipos de operação sem *Mensagem personalizada* especificada,
+notificações duplicadas não são enviadas.
+:::</target>
+      </trans-unit>
+      <trans-unit id="7dbd8d4d" xml:space="preserve">
+        <source>
+#### Operation type: [send message](/manual/config/notifications/action/operation/message)
+
+|Parameter|&lt;|Description|
+|-|--|---------------------------|
+|*Send to user groups*|&lt;|Select user groups to send the recovery message to.&lt;br&gt;The user group must have at least "read" [permissions](/manual/config/users_and_usergroups/permissions) to the host in order to be notified.|
+|*Send to users*|&lt;|Select users to send the recovery message to.&lt;br&gt;The user must have at least "read" [permissions](/manual/config/users_and_usergroups/permissions) to the host in order to be notified.|
+|*Send to media type*|&lt;|Send default recovery message to all available (configured and enabled) media types or a specific one only.&lt;br&gt;Since Zabbix 7.0.7, this parameter has been renamed from *Send only to* to *Send to media type*.|
+|*Custom message*|&lt;|If selected, a custom message can be defined.|
+| |*Subject*|Subject of the custom message. The subject may contain macros.|
+|^|*Message*|The custom message. The message may contain macros.|</source>
+        <target>#### Tipo de operação: [enviar mensagem](/manual/config/notifications/action/operation/message)
+
+|Parâmetro|&lt;|Descrição|
+|-|--|---------------------------|
+|*Enviar para grupos de usuários*|&lt;|Selecione os grupos de usuários para os quais enviar a mensagem de recuperação.&lt;br&gt;O grupo de usuários deve ter pelo menos permissão de "leitura" [permissões](/manual/config/users_and_usergroups/permissions) para o host para ser notificado.|
+|*Enviar para usuários*|&lt;|Selecione os usuários para os quais enviar a mensagem de recuperação.&lt;br&gt;O usuário deve ter pelo menos permissão de "leitura" [permissões](/manual/config/users_and_usergroups/permissions) para o host para ser notificado.|
+|*Enviar para tipo de mídia*|&lt;|Enviar mensagem de recuperação padrão para todos os tipos de mídia disponíveis (configurados e habilitados) ou apenas para um específico.&lt;br&gt;Desde o Zabbix 7.0.7, este parâmetro foi renomeado de *Enviar apenas para* para *Enviar para tipo de mídia*.|
+|*Mensagem personalizada*|&lt;|Se selecionado, uma mensagem personalizada pode ser definida.|
+| |*Assunto*|Assunto da mensagem personalizada. O assunto pode conter macros.|
+|^|*Mensagem*|A mensagem personalizada. A mensagem pode conter macros.|</target>
+      </trans-unit>
+      <trans-unit id="37fc532b" xml:space="preserve">
+        <source>
+#### Operation type: [remote command](/manual/config/notifications/action/operation/remote_command)
+
+|Parameter|Description|
+|--|--------|
+|*Target list*|Select targets to execute the command on:&lt;br&gt;**Current host** - command is executed on the host of the trigger that caused the problem event. This option will not work if there are multiple hosts in the trigger.&lt;br&gt;**Host** - select host(s) to execute the command on.&lt;br&gt;**Host group** - select host group(s) to execute the command on. Specifying a parent host group implicitly selects all nested host groups. Thus the remote command will also be executed on hosts from nested groups.&lt;br&gt;A command on a host is executed only once, even if the host matches more than once (e.g. from several host groups; individually and from a host group).&lt;br&gt;The target list is meaningless if the command is executed on Zabbix server. Selecting more targets in this case only results in the command being executed on the server more times.&lt;br&gt;Note that for global scripts, the target selection also depends on the *Host group* setting in global script [configuration](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script).|</source>
+        <target>#### Tipo de operação: [comando remoto](/manual/config/notifications/action/operation/remote_command)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Lista de destinos*|Selecione os destinos para executar o comando:&lt;br&gt;**Host atual** - o comando é executado no host do trigger que causou o evento de problema. Esta opção não funcionará se houver vários hosts no trigger.&lt;br&gt;**Host** - selecione o(s) host(s) para executar o comando.&lt;br&gt;**Grupo de hosts** - selecione o(s) grupo(s) de hosts para executar o comando. Especificar um grupo de hosts pai seleciona implicitamente todos os grupos de hosts aninhados. Assim, o comando remoto também será executado em hosts de grupos aninhados.&lt;br&gt;Um comando em um host é executado apenas uma vez, mesmo que o host corresponda mais de uma vez (por exemplo, de vários grupos de hosts; individualmente e de um grupo de hosts).&lt;br&gt;A lista de destinos é irrelevante se o comando for executado no Zabbix server. Selecionar mais destinos neste caso apenas resulta na execução do comando no server mais vezes.&lt;br&gt;Observe que, para scripts globais, a seleção de destino também depende da configuração *Grupo de hosts* na [configuração](/manual/web_interface/frontend_sections/alerts/scripts#configuring_a_global_script) do script global.|</target>
+      </trans-unit>
+      <trans-unit id="945f9a49" xml:space="preserve">
+        <source>
+#### Operation type: notify all involved
+
+|Parameter|&lt;|Description|
+|-|--|-----------------|
+|*Custom message*|&lt;|If selected, a custom message can be defined.|
+| |*Subject*|Subject of the custom message. The subject may contain macros.|
+|^|*Message*|The custom message. The message may contain macros.|</source>
+        <target>#### Tipo de operação: notificar todos os envolvidos
+
+|Parâmetro|&lt;|Descrição|
+|-|--|-----------------|
+|*Mensagem personalizada*|&lt;|Se selecionado, uma mensagem personalizada pode ser definida.|
+| |*Assunto*|Assunto da mensagem personalizada. O assunto pode conter macros.|
+|^|*Mensagem*|A mensagem personalizada. A mensagem pode conter macros.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

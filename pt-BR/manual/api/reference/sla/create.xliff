@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/sla/create.md">
+    <body>
+      <trans-unit id="f5d7e62f" xml:space="preserve">
+        <source># sla.create</source>
+        <target># sla.create</target>
+      </trans-unit>
+      <trans-unit id="c44d5a50" xml:space="preserve">
+        <source>### Description
+
+`object sla.create(object/array SLAs)`
+
+This method allows to create new SLA objects.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object sla.create(object/array SLAs)`
+
+Este método permite criar novos objetos de SLA.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="69be5e01" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` SLA objects to create.
+
+Additionally to the [standard SLA properties](object#sla), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|service_tags|array|[SLA service tags](/manual/api/reference/sla/object#sla-service-tag) to be created for the SLA.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|schedule|array|[SLA schedule](/manual/api/reference/sla/object#sla-schedule) to be created for the SLA.&lt;br&gt;Specifying an empty parameter will be interpreted as a 24x7 schedule.&lt;br&gt;Default: 24x7 schedule.|
+|excluded_downtimes|array|[SLA excluded downtimes](/manual/api/reference/sla/object#sla-excluded-downtime) to be created for the SLA.|</source>
+        <target>### Parâmetros
+
+`(object/array)` Objetos de SLA a serem criados.
+
+Além das [propriedades padrão de SLA](object#sla), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|service_tags|array|[Tags de serviço de SLA](/manual/api/reference/sla/object#sla-service-tag) a serem criadas para o SLA.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|schedule|array|[Agenda de SLA](/manual/api/reference/sla/object#sla-schedule) a ser criada para o SLA.&lt;br&gt;Especificar um parâmetro vazio será interpretado como uma agenda 24x7.&lt;br&gt;Padrão: agenda 24x7.|
+|excluded_downtimes|array|[Períodos de inatividade excluídos do SLA](/manual/api/reference/sla/object#sla-excluded-downtime) a serem criados para o SLA.|</target>
+      </trans-unit>
+      <trans-unit id="f5eb6cfd" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created SLAs
+under the `slaids` property. The order of the returned IDs matches
+the order of the passed SLAs.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos SLAs criados
+na propriedade `slaids`. A ordem dos IDs retornados corresponde
+à ordem dos SLAs passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="fc6bed3c" xml:space="preserve">
+        <source>#### Creating an SLA
+
+Instruct to create an SLA entry for:
+* tracking uptime for SQL-engine related services;
+* custom schedule of all weekdays excluding last hour on Saturday;
+* an effective date of the last day of the year 2022;
+* with 1 hour and 15 minutes long planned downtime starting at midnight on the 4th of July;
+* SLA weekly report calculation will be on;
+* the minimum acceptable SLO will be 99.9995%.</source>
+        <target>#### Criando um SLA
+
+Instrua a criar uma entrada de SLA para:
+* acompanhar o tempo de atividade dos serviços relacionados ao SQL-engine;
+* agendamento personalizado de todos os dias da semana, excluindo a última hora do sábado;
+* uma data efetiva para o último dia do ano de 2022;
+* com 1 hora e 15 minutos de tempo de inatividade planejado começando à meia-noite do dia 4 de julho;
+* o cálculo do relatório semanal de SLA estará ativado;
+* o SLO mínimo aceitável será de 99,9995%.</target>
+      </trans-unit>
+      <trans-unit id="18749288" xml:space="preserve">
+        <source>
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.create",
+    "params": [
+        {
+            "name": "Database Uptime",
+            "slo": "99.9995",
+            "period": "1",
+            "timezone": "America/Toronto",
+            "description": "Provide excellent uptime for main database engines.",
+            "effective_date": 1672444800,
+            "status": 1,
+            "schedule": [
+                {
+                    "period_from": 0,
+                    "period_to": 601200
+                }
+            ],
+            "service_tags": [
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "mysql"
+                },
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "postgresql"
+                }
+            ],
+            "excluded_downtimes": [
+                {
+                    "name": "Software version upgrade rollout",
+                    "period_from": "1648760400",
+                    "period_to": "1648764900"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "slaids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "sla.create",
+    "params": [
+        {
+            "name": "Database Uptime",
+            "slo": "99.9995",
+            "period": "1",
+            "timezone": "America/Toronto",
+            "description": "Provide excellent uptime for main database engines.",
+            "effective_date": 1672444800,
+            "status": 1,
+            "schedule": [
+                {
+                    "period_from": 0,
+                    "period_to": 601200
+                }
+            ],
+            "service_tags": [
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "mysql"
+                },
+                {
+                    "tag": "database",
+                    "operator": "0",
+                    "value": "postgresql"
+                }
+            ],
+            "excluded_downtimes": [
+                {
+                    "name": "Software version upgrade rollout",
+                    "period_from": "1648760400",
+                    "period_to": "1648764900"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "slaids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="fda6729e" xml:space="preserve">
+        <source>### Source
+
+CSla::create() in *ui/include/classes/api/services/CSla.php*.</source>
+        <target>### Fonte
+
+CSla::create() em *ui/include/classes/api/services/CSla.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

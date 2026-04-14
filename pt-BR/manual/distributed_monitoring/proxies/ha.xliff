@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/distributed_monitoring/proxies/ha.md">
+    <body>
+      <trans-unit id="150822ec" xml:space="preserve">
+        <source># 2 Proxy load balancing and high availability</source>
+        <target># 2 Balanceamento de carga e alta disponibilidade do proxy</target>
+      </trans-unit>
+      <trans-unit id="9db44722" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix proxies can be organized into proxy groups to enable proxy load balancing and high availability.
+
+Proxy load balancing and high availability is the automatic redistribution of hosts between proxies within a proxy group:
+
+-   If a proxy goes offline, its hosts will be moved to other proxies, thus maintaining high proxy availability.
+-   If a proxy has a much higher/lower number of hosts than other proxies, its hosts will be moved to other proxies to balance proxy load.
+
+Host redistribution works only between proxies in a group that meet the following conditions:
+
+-   Proxies are running Zabbix 7.0 or later.
+-   [Proxy version](/manual/appendix/compatibility#supported-zabbix-proxies) matches Zabbix server version. If using Zabbix agent (passive), proxy version must match agent version. Active agents only require Zabbix 7.0 or later.
+-   The proxy group has an [online state](/manual/web_interface/frontend_sections/administration/proxy_groups).
+-   Hosts are configured to be [monitored by](/manual/config/hosts/host#configuration) a proxy group rather than by individual proxies.
+
+::: noteclassic
+Proxy group health can be monitored with [internal checks](/manual/config/items/itemtypes/internal#proxy.group.a) by any host assigned to a proxy group.
+However, to monitor the health of a single proxy in a group, assign the host to that proxy; otherwise, results may be inconsistent.
+:::</source>
+        <target>#### Visão geral
+
+Os proxies do Zabbix podem ser organizados em grupos de proxies para permitir balanceamento de carga e alta disponibilidade de proxies.
+
+O balanceamento de carga e alta disponibilidade de proxies é a redistribuição automática de hosts entre proxies dentro de um grupo de proxies:
+
+-   Se um proxy ficar offline, seus hosts serão movidos para outros proxies, mantendo assim alta disponibilidade do proxy.
+-   Se um proxy tiver um número muito maior/menor de hosts do que outros proxies, seus hosts serão movidos para outros proxies para equilibrar a carga do proxy.
+
+A redistribuição de hosts funciona apenas entre proxies em um grupo que atendam às seguintes condições:
+
+-   Os proxies estão executando o Zabbix 7.0 ou posterior.
+-   A [versão do proxy](/manual/appendix/compatibility#supported-zabbix-proxies) corresponde à versão do Zabbix server. Se estiver usando o Zabbix agent (passivo), a versão do proxy deve corresponder à versão do agent. Agents ativos exigem apenas o Zabbix 7.0 ou posterior.
+-   O grupo de proxies possui um [estado online](/manual/web_interface/frontend_sections/administration/proxy_groups).
+-   Os hosts estão configurados para serem [monitorados por](/manual/config/hosts/host#configuration) um grupo de proxies em vez de proxies individuais.
+
+::: noteclassic
+A integridade do grupo de proxies pode ser monitorada com [verificações internas](/manual/config/items/itemtypes/internal#proxy.group.a) por qualquer host atribuído a um grupo de proxies.
+No entanto, para monitorar a integridade de um único proxy em um grupo, atribua o host a esse proxy; caso contrário, os resultados podem ser inconsistentes.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1abf84b3" xml:space="preserve">
+        <source>#### Host redistribution
+
+Proxy load balancing and high availability is managed by Zabbix server via the [proxy group manager](/manual/concepts/server#server-process-types-and-threads), which continuously monitors the state of all proxies in each proxy group and their host distribution.
+
+Proxy high availability within a group is ensured via proxy failover: when a proxy goes offline, its hosts are immediately redistributed to other proxies.
+Proxy load balancing also occurs, as hosts are reassigned to proxies with the fewest assigned hosts.
+
+Additionally, proxy load balancing is triggered when proxy host count differs from the group average by at least 10 hosts and a factor of 2 (host excess or host deficit).
+If the imbalance persists after a grace period (10 x [failover delay](#configuring-a-proxy-group)), the proxy group is queued for host redistribution.
+
+The proxy group manager redistributes hosts using the following logic:
+
+1. Calculate the average number of hosts per proxy.
+2. For proxies with host excess—move the excess hosts to the unassigned pool of proxies.
+3. For proxies with host deficit—calculate how many hosts are needed to reach balance.
+4. Remove the required number of hosts from proxies with the most hosts.
+5. Move unassigned hosts to proxies with the fewest hosts.
+
+Examples of host redistribution:
+
+|Hosts on proxy|Group average|Host reassignment|
+|-|-|-|
+|100|50|Yes|
+|60|50|No|
+|40|50|No|
+|25|50|Yes|
+|15|5|Yes|
+|10|5|No|
+
+::: noteimportant
+Having fewer than 10 hosts [monitored by](/manual/config/hosts/host#configuration) a proxy group may lead to uneven host distribution among proxies in the group.
+:::</source>
+        <target>#### Redistribuição de hosts
+
+O balanceamento de carga e alta disponibilidade do proxy é gerenciado pelo Zabbix server por meio do [gerenciador de grupo de proxy](/manual/concepts/server#server-process-types-and-threads), que monitora continuamente o estado de todos os proxies em cada grupo de proxy e sua distribuição de hosts.
+
+A alta disponibilidade do proxy dentro de um grupo é garantida por meio do failover do proxy: quando um proxy fica offline, seus hosts são imediatamente redistribuídos para outros proxies.
+O balanceamento de carga do proxy também ocorre, pois os hosts são realocados para proxies com menos hosts atribuídos.
+
+Além disso, o balanceamento de carga do proxy é acionado quando a contagem de hosts do proxy difere da média do grupo em pelo menos 10 hosts e um fator de 2 (excesso ou déficit de hosts).
+Se o desequilíbrio persistir após um período de carência (10 x [failover delay](#configuring-a-proxy-group)), o grupo de proxy é colocado na fila para redistribuição de hosts.
+
+O gerenciador de grupo de proxy redistribui os hosts usando a seguinte lógica:
+
+1. Calcule o número médio de hosts por proxy.
+2. Para proxies com excesso de hosts — mova os hosts excedentes para o pool não atribuído de proxies.
+3. Para proxies com déficit de hosts — calcule quantos hosts são necessários para atingir o equilíbrio.
+4. Remova o número necessário de hosts dos proxies com mais hosts.
+5. Mova os hosts não atribuídos para os proxies com menos hosts.
+
+Exemplos de redistribuição de hosts:
+
+|Hosts no proxy|Média do grupo|Reatribuição de hosts|
+|-|-|-|
+|100|50|Sim|
+|60|50|Não|
+|40|50|Não|
+|25|50|Sim|
+|15|5|Sim|
+|10|5|Não|
+
+::: noteimportant
+Ter menos de 10 hosts [monitorados por](/manual/config/hosts/host#configuration) um grupo de proxy pode levar a uma distribuição desigual de hosts entre os proxies do grupo.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ffeb9a46" xml:space="preserve">
+        <source>#### Configuring a proxy group
+
+To configure a proxy group in Zabbix frontend:
+
+1. Go to *Administration &gt; Proxy groups*
+2. Click *Create proxy group*
+
+![](../../../../assets/en/manual/distributed_monitoring/proxy_group.png){width="600"}
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Name of the proxy group.|
+|*Failover period*|Period in seconds during which a proxy in the proxy group must communicate with Zabbix server to be considered online (default: 1m; range: 10s–15m). If the proxy does not communicate within this period, the proxy state is changed to *Offline*, and its hosts are immediately redistributed to other proxies. Proxy load balancing begins after 10 x this period.&lt;br&gt;Supports time suffixes (e.g., 30s, 1m) and user macros.|
+|*Minimum number of proxies*|Minimum number of [online proxies](/manual/web_interface/frontend_sections/administration/proxies) required to keep the [proxy group online](/manual/web_interface/frontend_sections/administration/proxy_groups) (default: 1; range: 1–1000).&lt;br&gt;Supports user macros.&lt;br&gt;&lt;br&gt;This value should be less than the total number of proxies in the group. For example, in a group of 10 proxies, setting the minimum to 10 will cause the group to go offline if any proxy fails. Note that online proxies in an offline group continue to function normally, but load balancing/high availability will not take place.|
+|*Description*|Description of the proxy group.|
+|*Proxies*|Displays a list of up to five proxies (as links or in plain text, depending on user permissions to proxies) when editing a group with proxies.|</source>
+        <target>#### Configurando um grupo de proxies
+
+Para configurar um grupo de proxies no frontend do Zabbix:
+
+1. Vá para *Administração &gt; Grupos de proxies*
+2. Clique em *Criar grupo de proxies*
+
+![](../../../../assets/en/manual/distributed_monitoring/proxy_group.png){width="600"}
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome do grupo de proxies.|
+|*Período de failover*|Período em segundos durante o qual um proxy no grupo de proxies deve se comunicar com o Zabbix server para ser considerado online (padrão: 1m; intervalo: 10s–15m). Se o proxy não se comunicar dentro desse período, o estado do proxy será alterado para *Offline* e seus hosts serão imediatamente redistribuídos para outros proxies. O balanceamento de carga do proxy começa após 10 x esse período.&lt;br&gt;Suporta sufixos de tempo (por exemplo, 30s, 1m) e macros de usuário.|
+|*Número mínimo de proxies*|Número mínimo de [proxies online](/manual/web_interface/frontend_sections/administration/proxies) necessários para manter o [grupo de proxies online](/manual/web_interface/frontend_sections/administration/proxy_groups) (padrão: 1; intervalo: 1–1000).&lt;br&gt;Suporta macros de usuário.&lt;br&gt;&lt;br&gt;Esse valor deve ser menor que o número total de proxies no grupo. Por exemplo, em um grupo de 10 proxies, definir o mínimo para 10 fará com que o grupo fique offline se algum proxy falhar. Observe que proxies online em um grupo offline continuam funcionando normalmente, mas o balanceamento de carga/alta disponibilidade não ocorrerá.|
+|*Descrição*|Descrição do grupo de proxies.|
+|*Proxies*|Exibe uma lista de até cinco proxies (como links ou em texto simples, dependendo das permissões do usuário para proxies) ao editar um grupo com proxies.|</target>
+      </trans-unit>
+      <trans-unit id="e520307a" xml:space="preserve">
+        <source>#### Configuring proxy load balancing
+
+To use proxy load balancing, you need to configure a proxy group in Zabbix frontend (see above) and make sure that hosts are [monitored by](/manual/config/hosts/host#configuration) a proxy group, not individual proxies (you may use host [mass update](/manual/config/hosts/hostupdate) to move hosts from proxies to the proxy group).
+
+If using Zabbix agent, also configure it as follows:
+
+-   For [passive checks](/manual/appendix/items/activepassive), list all proxy group proxies in the [Server](/manual/appendix/config/zabbix_agentd#server) parameter.
+-   For [active checks](/manual/appendix/items/activepassive), it's recommended to list all proxy group proxies or Zabbix server in the [ServerActive](/manual/appendix/config/zabbix_agentd#serveractive) parameter.
+    Note that only Zabbix agent 7.0 (or later) will work with proxy groups in its active mode.
+
+If the `ServerActive` parameter includes only one proxy from a proxy group (or Zabbix server), the agent will still be able to connect to the correct proxy.
+When the agent service starts and connects to the specified proxy, the agent will receive and cache the full list of proxy IPs and their current load within the group.
+Then, active checks will be redirected to the correct online proxy for the host, based on the current proxy-host assignment within the proxy group.
+
+::: notewarning
+Having only a single proxy specified in Zabbix agent `ServerActive` parameter may lead to lost monitoring data if the agent is started/rebooted while the specified proxy is offline.
+:::
+
+::: noteclassic
+When using [Zabbix sender](/manual/concepts/sender), data requests are also redirected to the correct online proxy for the host, based on the current proxy-host assignment within the proxy group.
+However, if you're sending values of multiple hosts from an input file, use the [`-g` option](/manpages/zabbix_sender) to prevent sending data to the wrong proxy.
+:::
+
+Zabbix agent must also be able to connect to all proxies in the proxy group through the firewall.
+Otherwise, active checks may hang or fail during redirection or failover. For example:
+
+-   During active checks, a proxy may redirect the agent to another proxy. If that proxy is blocked by a firewall, the communication will hang while waiting for a response.
+-   In stable high-availability setups without recent rebalancing, agents may never contact backup proxies. If firewall rules changed and weren't tested, failover may fail.</source>
+        <target>#### Configurando o balanceamento de carga do proxy
+
+Para usar o balanceamento de carga do proxy, você precisa configurar um grupo de proxies no frontend do Zabbix (veja acima) e garantir que os hosts sejam [monitorados por](/manual/config/hosts/host#configuration) um grupo de proxies, e não por proxies individuais (você pode usar a [atualização em massa de hosts](/manual/config/hosts/hostupdate) para mover hosts de proxies para o grupo de proxies).
+
+Se estiver usando o agent Zabbix, também configure-o da seguinte forma:
+
+-   Para [cheques passivos](/manual/appendix/items/activepassive), liste todos os proxies do grupo de proxies no parâmetro [Server](/manual/appendix/config/zabbix_agentd#server).
+-   Para [cheques ativos](/manual/appendix/items/activepassive), recomenda-se listar todos os proxies do grupo de proxies ou o server Zabbix no parâmetro [ServerActive](/manual/appendix/config/zabbix_agentd#serveractive).
+    Observe que apenas o agent Zabbix 7.0 (ou posterior) funcionará com grupos de proxies em seu modo ativo.
+
+Se o parâmetro `ServerActive` incluir apenas um proxy de um grupo de proxies (ou o server Zabbix), o agent ainda poderá se conectar ao proxy correto.
+Quando o serviço do agent é iniciado e se conecta ao proxy especificado, o agent receberá e armazenará em cache a lista completa de IPs dos proxies e sua carga atual dentro do grupo.
+Em seguida, os cheques ativos serão redirecionados para o proxy online correto para o host, com base na atribuição atual de proxy-host dentro do grupo de proxies.
+
+::: notewarning
+Ter apenas um único proxy especificado no parâmetro `ServerActive` do agent Zabbix pode levar à perda de dados de monitoramento se o agent for iniciado/reiniciado enquanto o proxy especificado estiver offline.
+:::
+
+::: noteclassic
+Ao usar o [Zabbix sender](/manual/concepts/sender), as solicitações de dados também são redirecionadas para o proxy online correto para o host, com base na atribuição atual de proxy-host dentro do grupo de proxies.
+No entanto, se você estiver enviando valores de vários hosts a partir de um arquivo de entrada, use a [opção `-g`](/manpages/zabbix_sender) para evitar o envio de dados para o proxy errado.
+:::
+
+O agent Zabbix também deve ser capaz de se conectar a todos os proxies do grupo de proxies através do firewall.
+Caso contrário, os cheques ativos podem travar ou falhar durante o redirecionamento ou failover. Por exemplo:
+
+-   Durante cheques ativos, um proxy pode redirecionar o agent para outro proxy. Se esse proxy estiver bloqueado por um firewall, a comunicação ficará travada enquanto aguarda uma resposta.
+-   Em configurações de alta disponibilidade estáveis, sem rebalanceamento recente, os agents podem nunca contatar proxies de backup. Se as regras do firewall mudaram e não foram testadas, o failover pode falhar.</target>
+      </trans-unit>
+      <trans-unit id="61149717" xml:space="preserve">
+        <source>##### Testing proxy load balancing
+
+To test proxy load balancing:
+
+1. Configure a proxy group.
+2. Make sure that the proxy group has an [online state](/manual/web_interface/frontend_sections/administration/proxy_groups).
+3. Make sure that hosts are [monitored by](/manual/config/hosts/host#configuration) a proxy group, not individual proxies (you may use host [mass update](/manual/config/hosts/hostupdate) to move hosts from proxies to the proxy group).
+4. Wait a few seconds for the configuration update and host distribution among proxies in the proxy group. Observe the change by refreshing the host list in *Administration* &gt; [*Proxies*](/manual/web_interface/frontend_sections/administration/proxies).</source>
+        <target>##### Testando o balanceamento de carga do proxy
+
+Para testar o balanceamento de carga do proxy:
+
+1. Configure um grupo de proxies.
+2. Certifique-se de que o grupo de proxies está com o [estado online](/manual/web_interface/frontend_sections/administration/proxy_groups).
+3. Certifique-se de que os hosts estão sendo [monitorados por](/manual/config/hosts/host#configuration) um grupo de proxies, e não por proxies individuais (você pode usar a [atualização em massa](/manual/config/hosts/hostupdate) de hosts para mover hosts de proxies para o grupo de proxies).
+4. Aguarde alguns segundos para a atualização da configuração e distribuição dos hosts entre os proxies do grupo. Observe a alteração atualizando a lista de hosts em *Administração* &gt; [*Proxies*](/manual/web_interface/frontend_sections/administration/proxies).</target>
+      </trans-unit>
+      <trans-unit id="9e4321d3" xml:space="preserve">
+        <source>##### Important notes
+
+-   [SNMP traps](/manual/config/items/itemtypes/snmptrap) are not supported by proxies in proxy group.
+-   Checks that depend on external configuration (e.g., scripts for [external checks](/manual/config/items/itemtypes/external) or ODBC configuration for [database checks](/manual/config/items/itemtypes/odbc_checks)) must have the same configuration on all proxies in proxy group.
+-   [Database checks](/manual/config/items/itemtypes/odbc_checks) require extended permissions on the database object/server.
+-   VMware hosts [monitored by](/manual/config/hosts/host#configuration) a proxy group will be randomly spread between proxies in the group. This causes each proxy to cache all VMware data, resulting in additional load on vCenter.
+-   Hosts created based on autoregistration data from a proxy in a proxy group are set to be [monitored by](/manual/config/hosts/host#configuration) that proxy group. However, hosts created based on network discovery data from a proxy in a proxy group are set to be [monitored by](/manual/config/hosts/host#configuration) that proxy.</source>
+        <target>##### Notas importantes
+
+-   [Traps SNMP](/manual/config/items/itemtypes/snmptrap) não são suportados por proxies em um grupo de proxies.
+-   Verificações que dependem de configuração externa (por exemplo, scripts para [verificações externas](/manual/config/items/itemtypes/external) ou configuração ODBC para [verificações de banco de dados](/manual/config/items/itemtypes/odbc_checks)) devem ter a mesma configuração em todos os proxies do grupo de proxies.
+-   [Verificações de banco de dados](/manual/config/items/itemtypes/odbc_checks) requerem permissões estendidas no objeto/servidor de banco de dados.
+-   Hosts VMware [monitorados por](/manual/config/hosts/host#configuration) um grupo de proxies serão distribuídos aleatoriamente entre os proxies do grupo. Isso faz com que cada proxy armazene em cache todos os dados do VMware, resultando em carga adicional no vCenter.
+-   Hosts criados com base em dados de autorregistro de um proxy em um grupo de proxies são definidos para serem [monitorados por](/manual/config/hosts/host#configuration) aquele grupo de proxies. No entanto, hosts criados com base em dados de descoberta de rede de um proxy em um grupo de proxies são definidos para serem [monitorados por](/manual/config/hosts/host#configuration) aquele proxy.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

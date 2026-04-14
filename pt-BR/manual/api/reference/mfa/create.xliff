@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/mfa/create.md">
+    <body>
+      <trans-unit id="3ac6704c" xml:space="preserve">
+        <source># mfa.create</source>
+        <target># mfa.create</target>
+      </trans-unit>
+      <trans-unit id="b5627910" xml:space="preserve">
+        <source>### Description
+
+`object mfa.create(object/array MFA methods)`
+
+This method allows to create new MFA methods.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object mfa.create(object/array Métodos MFA)`
+
+Este método permite criar novos métodos MFA.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função do usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ea339a55" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` MFA methods to create.
+
+The method accepts MFA methods with the [standard MFA method properties](/manual/api/reference/mfa/object#mfa).</source>
+        <target>### Parâmetros
+
+`(object/array)` Métodos MFA a serem criados.
+
+O método aceita métodos MFA com as [propriedades padrão do método MFA](/manual/api/reference/mfa/object#mfa).</target>
+      </trans-unit>
+      <trans-unit id="8025b2cc" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created MFA methods under the `mfaids` property.
+The order of the returned IDs matches the order of the passed items.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos métodos MFA criados na propriedade `mfaids`.
+A ordem dos IDs retornados corresponde à ordem dos itens passados.</target>
+      </trans-unit>
+      <trans-unit id="d25cc781" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="b7ca3116" xml:space="preserve">
+        <source>#### Creating MFA methods
+
+Create a "Zabbix TOTP" MFA method utilizing time-based one-time passwords (TOTP), with the hash function for generating TOTP codes set to SHA-1 and the verification code length set to 6 digits.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.create",
+    "params": {
+        "type": 1,
+        "name": "Zabbix TOTP",
+        "hash_function": 1,
+        "code_length": 6
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "mfaids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando métodos de MFA
+
+Crie um método de MFA "Zabbix TOTP" utilizando senhas únicas baseadas em tempo (TOTP), com a função hash para gerar códigos TOTP definida como SHA-1 e o comprimento do código de verificação definido como 6 dígitos.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "mfa.create",
+    "params": {
+        "type": 1,
+        "name": "Zabbix TOTP",
+        "hash_function": 1,
+        "code_length": 6
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "mfaids": [
+            "1"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="0bb24199" xml:space="preserve">
+        <source>### Source
+
+CMfa::create() in *ui/include/classes/api/services/CMfa.php*.</source>
+        <target>### Fonte
+
+CMfa::create() em *ui/include/classes/api/services/CMfa.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

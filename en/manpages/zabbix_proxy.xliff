@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manpages/zabbix_proxy.md">
+    <body>
+      <trans-unit id="e0cabf53" xml:space="preserve">
+        <source># zabbix\_proxy
+
+Section: Maintenance Commands (8)\
+Updated: 2020-09-04\
+[Index](#index) [Return to Main Contents](/manpages)
+
+------------------------------------------------------------------------
+
+[ ]{#lbAB}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="c7ba44c5" xml:space="preserve">
+        <source>## NAME
+
+zabbix\_proxy - Zabbix proxy daemon [ ]{#lbAC}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="6590818d" xml:space="preserve">
+        <source>## SYNOPSIS
+
+**zabbix\_proxy** \[**-c** *config-file*\]\
+**zabbix\_proxy** \[**-c** *config-file*\] **-R** *runtime-option*\
+**zabbix\_proxy** \[**-c** *config-file*\] **-T**\
+**zabbix\_proxy -h**\
+**zabbix\_proxy -V** [ ]{#lbAD}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5c6b9587" xml:space="preserve">
+        <source>## DESCRIPTION
+
+**zabbix\_proxy** is a daemon that collects monitoring data from devices
+and sends it to Zabbix server. [ ]{#lbAE}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="daee5c55" xml:space="preserve">
+        <source>## OPTIONS
+
+**-c**, **--config** *config-file*  
+Use the alternate *config-file* instead of the default one.
+
+**-f**, **--foreground**  
+Run Zabbix proxy in foreground.
+
+**-R**, **--runtime-control** *runtime-option*  
+Perform administrative functions according to *runtime-option*.
+
+[ ]{#lbAF}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="045894c6" xml:space="preserve">
+        <source>### 
+
+  
+Runtime control options
+
+  
+**config\_cache\_reload**  
+Reload configuration cache. Ignored if cache is being currently loaded.
+Active Zabbix proxy will connect to the Zabbix server and request
+configuration data. Default configuration file (unless **-c** option is
+specified) will be used to find PID file and signal will be sent to
+process, listed in PID file.
+
+  
+**snmp\_cache\_reload**  
+Reload SNMP cache.
+
+  
+**housekeeper\_execute**  
+Execute the housekeeper. Ignored if housekeeper is being currently
+executed.
+
+  
+**diaginfo**\[=*section*\]  
+Log internal diagnostic information of the specified section. Section
+can be *historycache*, *preprocessing*, *locks*. By default diagnostic
+information of all sections is logged.
+
+  
+**log\_level\_increase**\[=*target*\]  
+Increase log level, affects all processes if target is not specified.
+
+  
+**log\_level\_decrease**\[=*target*\]  
+Decrease log level, affects all processes if target is not specified.
+
+[ ]{#lbAG}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b863520e" xml:space="preserve">
+        <source>### 
+
+  
+Log level control targets
+
+  
+*process-type*  
+All processes of specified type (availability manager, browser poller, configuration syncer, data sender, discovery manager, history syncer, housekeeper, http poller, icmp pinger, ipmi manager, ipmi poller, java poller, odbc poller, poller, agent poller, http agent poller, snmp poller, preprocessing manager, self-monitoring, snmp trapper, task manager, trapper, unreachable poller, vmware collector)
+
+  
+*process-type,N*  
+Process type and number (e.g., poller,3)
+
+  
+*pid*  
+Process identifier, up to 65535. For larger values specify target as
+"process-type,N"
+
+
+Profiling control targets
+
+  
+*process-type*  
+All processes of specified type (configuration syncer, data sender, discovery manager, history syncer, housekeeper, http poller, preprocessing manager, icmp pinger, ipmi manager, ipmi poller, java poller, poller, agent poller, http agent poller, snmp poller, self-monitoring, snmp trapper, task manager, trapper, unreachable poller, vmware collector, history poller, availability manager, odbc poller)
+
+  
+*process-type,N*  
+Process type and number (e.g., history syncer,1)
+
+  
+*pid*  
+Process identifier, up to 65535. For larger values specify target as
+"process-type,N"
+
+  
+*scope*  
+Profiling scope (rwlock, mutex, processing) can be used with process type (e.g., history syncer,1,processing)
+
+
+**-T**, **--test-config**  
+Validate configuration file and exit.
+
+**-h**, **--help**  
+Display this help and exit.
+
+**-V**, **--version**  
+Output version information and exit.
+
+[ ]{#lbAH}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="583a1725" xml:space="preserve">
+        <source>## FILES
+
+*/usr/local/etc/zabbix\_proxy.conf*  
+Default location of Zabbix proxy configuration file (if not modified
+during compile time).
+
+[ ]{#lbAI}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="41feb9bb" xml:space="preserve">
+        <source>## SEE ALSO
+
+Documentation &lt;https://www.zabbix.com/manuals&gt;
+
+**[zabbix\_agentd](zabbix_agentd)**(8),
+**[zabbix\_get](zabbix_get)**(1),
+**[zabbix\_sender](zabbix_sender)**(1),
+**[zabbix\_server](zabbix_server)**(8), **[zabbix\_js](zabbix_js)**(1),
+**[zabbix\_agent2](zabbix_agent2)**(8) [ ]{#lbAJ}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9f3a9d2a" xml:space="preserve">
+        <source>## Index
+
+[NAME](#lbAB)
+
+[SYNOPSIS](#lbAC)
+
+[DESCRIPTION](#lbAD)
+
+[OPTIONS](#lbAE)
+
+[](#lbAF)
+
+[](#lbAG)
+
+  
+
+[FILES](#lbAH)
+
+[SEE ALSO](#lbAI)
+
+[AUTHOR](#lbAJ)
+
+------------------------------------------------------------------------
+
+This document was created on: 16:12:22 GMT, September 04, 2020</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manpages/zabbix_proxy.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

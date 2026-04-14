@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/quickstart/item.md">
+    <body>
+      <trans-unit id="8cf8bd5f" xml:space="preserve">
+        <source># 3 New item</source>
+        <target># 3 Novo item</target>
+      </trans-unit>
+      <trans-unit id="73502ab6" xml:space="preserve">
+        <source>#### Overview
+
+In this section, you will learn how to set up an item.
+
+Items are the basis of gathering data in Zabbix. Without items, there is
+no data - because only an item defines a single metric or what kind of
+data to collect from a host.</source>
+        <target>#### Visão geral
+
+Nesta seção, você aprenderá como configurar um item.
+
+Itens são a base da coleta de dados no Zabbix. Sem os itens, não há
+dados - porque apenas um item define uma métrica ou que tipo de dado
+coletar de um host.</target>
+      </trans-unit>
+      <trans-unit id="8cca3d66" xml:space="preserve">
+        <source>#### Adding item
+
+All items are grouped around hosts.
+That is why to configure a sample item we go to *Data collection → Hosts* and find the "New host" we have created.
+
+Click on the *Items* link in the row of "New host", and then click on
+*Create item*.
+This will present us with an item configuration form.
+
+![](../../../assets/en/manual/quickstart/new_item.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+For our sample item, the essential information to enter is:
+
+***Name***
+
+-   Enter *CPU load* as the value. This will be the item name displayed
+    in lists and elsewhere.
+
+***Key***
+
+-   Manually enter *system.cpu.load* as the value. This is the technical
+    name of an item that identifies the type of information that will be
+    gathered. The particular key is just one of [pre-defined
+    keys](/manual/config/items/itemtypes/zabbix_agent) that come with
+    Zabbix agent.
+
+***Type of information***
+
+-   This attribute defines the format of the expected data. For the
+    *system.cpu.load* key, this field will be automatically set to
+    *Numeric (float)*.
+
+::: noteclassic
+You may also want to reduce the number of days [item
+history](/manual/config/items/history_and_trends) will be kept, to 7 or
+14. This is good practice to relieve the database from keeping lots of
+historical values.
+:::
+
+[Other options](/manual/config/items/item#configuration) will suit us
+with their defaults for now.
+
+When done, click *Add*. The new item should appear in the item list, and you should see a success message.
+
+![](../../../assets/en/manual/quickstart/item_created.png)</source>
+        <target>#### Adicionando um item
+
+Todos os itens são agrupados em torno de hosts.
+Por isso, para configurar um item de exemplo, vá para *Coleta de dados → Hosts* e encontre o "Novo host" que você criou.
+
+Clique no link *Itens* na linha do "Novo host" e, em seguida, clique em
+*Criar item*.
+Isso apresentará um formulário de configuração de item.
+
+![](../../../assets/en/manual/quickstart/new_item.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Para nosso item de exemplo, as informações essenciais a serem inseridas são:
+
+***Nome***
+
+-   Digite *Carga da CPU* como valor. Este será o nome do item exibido
+    em listas e outros locais.
+
+***Chave***
+
+-   Digite manualmente *system.cpu.load* como valor. Este é o nome técnico
+    de um item que identifica o tipo de informação que será
+    coletada. Esta chave em particular é apenas uma das [chaves
+    predefinidas](/manual/config/items/itemtypes/zabbix_agent) que vêm com
+    o agent Zabbix.
+
+***Tipo de informação***
+
+-   Este atributo define o formato dos dados esperados. Para a
+    chave *system.cpu.load*, este campo será definido automaticamente como
+    *Numérico (float)*.
+
+::: noteclassic
+Você também pode querer reduzir o número de dias que o [histórico do
+item](/manual/config/items/history_and_trends) será mantido, para 7 ou
+14. Esta é uma boa prática para aliviar o banco de dados de manter muitos
+valores históricos.
+:::
+
+[Outras opções](/manual/config/items/item#configuration) serão adequadas
+com seus valores padrão por enquanto.
+
+Quando terminar, clique em *Adicionar*. O novo item deve aparecer na lista de itens e você verá uma mensagem de sucesso.
+
+![](../../../assets/en/manual/quickstart/item_created.png)</target>
+      </trans-unit>
+      <trans-unit id="c33e07f1" xml:space="preserve">
+        <source>#### Viewing data
+
+With an item defined, you might be curious if it is actually gathering
+data. For that, go to *Monitoring → Latest data*, select 'New host' in
+the filter and click on *Apply*.
+
+![](../../../assets/en/manual/quickstart/latest_data.png){width="600"}
+
+With that said, it may take up to 60 seconds for the first data to
+arrive. That, by default, is how often the server reads configuration
+changes and picks up new items to execute.
+
+If you see no value in the 'Change' column, maybe only one value has
+been received so far. Wait 30 seconds for another value to arrive.
+
+If you do not see information about the item as in the screenshot, make
+sure that:
+
+-   you have filled out the item 'Key' and 'Type of information' fields exactly as in the screenshot;
+-   both the agent and the server are running;
+-   host status is 'Monitored' and its availability icon is green;
+-   the host selected in the host filter is correct; 
+-   the item is enabled.</source>
+        <target>#### Visualizando dados
+
+Com um item definido, você pode estar curioso para saber se ele está realmente coletando dados. Para isso, vá em *Monitoramento → Últimos dados*, selecione 'Novo host' no filtro e clique em *Aplicar*.
+
+![](../../../assets/en/manual/quickstart/latest_data.png){width="600"}
+
+Dito isso, pode levar até 60 segundos para que os primeiros dados cheguem. Esse é, por padrão, o intervalo em que o server lê as alterações de configuração e coleta novos itens para executar.
+
+Se você não vir nenhum valor na coluna 'Alteração', talvez apenas um valor tenha sido recebido até agora. Aguarde 30 segundos para que outro valor chegue.
+
+Se você não vir informações sobre o item como na captura de tela, certifique-se de que:
+
+-   você preencheu os campos 'Chave' e 'Tipo de informação' do item exatamente como na captura de tela;
+-   tanto o agent quanto o server estão em execução;
+-   o status do host está como 'Monitorado' e seu ícone de disponibilidade está verde;
+-   o host selecionado no filtro de host está correto;
+-   o item está habilitado.</target>
+      </trans-unit>
+      <trans-unit id="7e0cbbcd" xml:space="preserve">
+        <source>##### Graphs
+
+With the item working for a while, it might be time to see something
+visual. [Simple graphs](/manual/config/visualization/graphs/simple) are
+available for any monitored numeric item without any additional
+configuration. These graphs are generated on runtime.
+
+To view the graph, go to *Monitoring → Latest data* and click on the
+'Graph' link next to the item.
+
+![](../../../assets/en/manual/quickstart/simple_graph.png){width="600"}</source>
+        <target>##### Gráficos
+
+Com o item funcionando por um tempo, deve ser tempo de visualizar alguma
+coisa visual. [Gráficos simples](/manual/config/visualization/graphs/simple) estão
+disponíveis para qualquer item numérico monitorado sem qualquer configuração
+adicional. Estes gráficos são gerados em tempo de execução.
+
+Para visualizar o gráfico, vá até *Monitoramento → Últimos dados* e clique no link
+'Gráfico' próximo ao item.
+
+![](../../../assets/en/manual/quickstart/simple_graph.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

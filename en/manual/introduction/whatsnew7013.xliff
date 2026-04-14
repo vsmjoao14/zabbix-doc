@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/introduction/whatsnew7013.md">
+    <body>
+      <trans-unit id="e03ef403" xml:space="preserve">
+        <source># 18 What's new in Zabbix 7.0.13</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="8b3f0169" xml:space="preserve">
+        <source>#### TimescaleDB 2.19 support
+
+The maximum [supported version](/manual/installation/requirements#third-party-external-surrounding-software) for TimescaleDB is now 2.19.X.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f7a478e4" xml:space="preserve">
+        <source>#### PostgreSQL plugin for Zabbix agent 2 updated
+
+The [PostgreSQL Zabbix agent 2 plugin](https://git.zabbix.com/projects/AP/repos/postgresql/browse/README.md?at=refs%2Fheads%2Frelease%2F7.0) has been updated for compatibility with PostgreSQL 17 and now uses the new `pg_stat_checkpointer` system view for checkpoint statistics (previously `pg_stat_bgwriter`).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4c0a600f" xml:space="preserve">
+        <source>#### VMware datastore discovery
+
+The item [vmware.datastore.discovery[]](/manual/vm_monitoring/vmware_keys#vmware.datastore.discovery) now supports filtering by hypervisor or virtual machine unique ID. </source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f1a2331e" xml:space="preserve">
+        <source>#### Secret macro resolution
+
+[Secret user macro](/manual/config/macros/secret_macros) values will now remain masked in [locations](/manual/config/macros/secret_macros#unmasked-locations) that support secret macro resolution if they are referenced indirectly.
+For example, {ITEM.KEY}, {ITEM.KEY&lt;1-9&gt;}, {LLDRULE.KEY} built-in macros used in media types (Script or Webhook parameters) will resolve to item keys containing masked secret macros, such as `net.tcp.port[******,******]` instead of `net.tcp.port[192.0.2.0,80]`.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="2f79ea93" xml:space="preserve">
+        <source>#### Templates
+
+For changes to existing templates and information on new templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.13).</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/introduction/whatsnew7013.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

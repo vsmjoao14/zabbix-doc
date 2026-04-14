@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/telnet_checks.md">
+    <body>
+      <trans-unit id="9e60926e" xml:space="preserve">
+        <source># 10 Telnet checks</source>
+        <target># 10 Verificações Telnet</target>
+      </trans-unit>
+      <trans-unit id="2cd46777" xml:space="preserve">
+        <source>#### Overview
+
+Telnet checks are performed as agent-less monitoring. Zabbix agent is
+not needed for Telnet checks.</source>
+        <target>#### Visão geral
+
+As verificações Telnet são realizadas como monitoramento sem agent. O agent Zabbix não é necessário para verificações Telnet.</target>
+      </trans-unit>
+      <trans-unit id="3db6c676" xml:space="preserve">
+        <source>#### Configurable fields
+
+Actual command(s) to be executed must be placed in the **Executed script** field in the item configuration.&lt;br&gt;
+Multiple commands can be executed one after another by placing them on a
+new line. In this case returned value also will be formatted as multilined.
+
+Supported characters that the shell prompt can end with:
+
+-   $
+-   \#
+-   \&gt;
+-   %
+
+::: noteclassic
+A telnet prompt line which ended with one of these
+characters will be removed from the returned value, but only for the
+first command in the commands list, i.e. only at a start of the telnet
+session.
+:::
+
+|Key|Description|
+|--|------|
+|**telnet.run\[&lt;unique short description&gt;,&lt;ip&gt;,&lt;port&gt;,&lt;encoding&gt;\]**|Run a command on a remote device using telnet connection| |
+
+::: noteimportant
+If a telnet check returns a value with non-ASCII
+characters and in non-UTF8 encoding then the *&lt;encoding&gt;*
+parameter of the key should be properly specified. See [encoding of
+returned values](/manual/appendix/items/encoding_of_values) page for
+more details.
+:::</source>
+        <target>#### Campos configuráveis
+
+O(s) comando(s) real(is) a ser(em) executado(s) devem ser colocados no campo **Script executado** na configuração do item.&lt;br&gt;
+Vários comandos podem ser executados um após o outro, colocando-os em uma nova linha.
+Neste caso, o valor retornado também será formatado como multilinhas.
+
+Caracteres suportados com os quais o prompt do shell pode terminar:
+
+-   $
+-   \#
+-   \&gt;
+-   %
+
+::: noteclassic
+Uma linha de prompt do telnet que termina com um desses
+caracteres será removida do valor retornado, mas apenas para o
+primeiro comando na lista de comandos, ou seja, apenas no início da sessão telnet.
+:::
+
+|Chave|Descrição|
+|--|------|
+|**telnet.run\[&lt;descrição curta única&gt;,&lt;ip&gt;,&lt;porta&gt;,&lt;codificação&gt;\]**|Executa um comando em um dispositivo remoto usando conexão telnet| |
+
+::: noteimportant
+Se uma verificação telnet retornar um valor com caracteres não-ASCII
+e em codificação diferente de UTF8, então o parâmetro *&lt;codificação&gt;*
+da chave deve ser especificado corretamente. Veja a página [codificação dos valores retornados](/manual/appendix/items/encoding_of_values) para mais detalhes.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

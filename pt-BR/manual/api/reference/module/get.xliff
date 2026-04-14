@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/module/get.md">
+    <body>
+      <trans-unit id="1c702cf9" xml:space="preserve">
+        <source># module.get</source>
+        <target># module.get</target>
+      </trans-unit>
+      <trans-unit id="55f8403c" xml:space="preserve">
+        <source>### Description
+
+`integer/array module.get(object parameters)`
+
+The method allows to retrieve modules according to the given parameters.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array module.get(object parameters)`
+
+O método permite recuperar módulos de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*.
+As permissões para chamar o método podem ser revogadas nas configurações de função de usuário.
+Consulte [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="c81b6507" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|moduleids|ID/array|Return only modules with the given IDs.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `moduleid`, `relative_path`.|
+|countOutput|boolean|These parameters are described in the [Reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|moduleids|ID/array|Retorna apenas os módulos com os IDs fornecidos.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `moduleid`, `relative_path`.|
+|countOutput|boolean|Estes parâmetros são descritos em [Comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="46698515" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+-   um array de objetos;
+-   a contagem de objetos recuperados, se o parâmetro `countOutput` tiver sido usado.</target>
+      </trans-unit>
+      <trans-unit id="0d9fe9e7" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="8cbe68b4" xml:space="preserve">
+        <source>#### Retrieving a module by ID
+
+Retrieve all data about modules "1", "2", and "25".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "module.get",
+    "params": {
+        "output": "extend",
+        "moduleids": [
+            "1",
+            "2",
+            "25"
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "moduleid": "1",
+            "id": "actionlog",
+            "relative_path": "widgets/actionlog",
+            "status": "1",
+            "config": []
+        },
+        {
+            "moduleid": "2",
+            "id": "clock",
+            "relative_path": "widgets/clock",
+            "status": "1",
+            "config": []
+        },
+        {
+            "moduleid": "25",
+            "id": "example",
+            "relative_path": "modules/example_module",
+            "status": "1",
+            "config": []
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperando um módulo pelo ID
+
+Recupere todos os dados sobre os módulos "1", "2" e "25".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "module.get",
+    "params": {
+        "output": "extend",
+        "moduleids": [
+            "1",
+            "2",
+            "25"
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "moduleid": "1",
+            "id": "actionlog",
+            "relative_path": "widgets/actionlog",
+            "status": "1",
+            "config": []
+        },
+        {
+            "moduleid": "2",
+            "id": "clock",
+            "relative_path": "widgets/clock",
+            "status": "1",
+            "config": []
+        },
+        {
+            "moduleid": "25",
+            "id": "example",
+            "relative_path": "modules/example_module",
+            "status": "1",
+            "config": []
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="77300f42" xml:space="preserve">
+        <source>### See also
+
+-   [Module](object#module)
+-   [Dashboard widget](/manual/api/reference/dashboard/object#dashboard-widget)
+-   [Frontend modules](/manual/extensions/frontendmodules)</source>
+        <target>### Veja também
+
+-   [Módulo](object#module)
+-   [Widget de dashboard](/manual/api/reference/dashboard/object#dashboard-widget)
+-   [Módulos do frontend](/manual/extensions/frontendmodules)</target>
+      </trans-unit>
+      <trans-unit id="c9c85790" xml:space="preserve">
+        <source>### Source
+
+CModule::get() in *ui/include/classes/api/services/CModule.php*.</source>
+        <target>### Fonte
+
+CModule::get() em *ui/include/classes/api/services/CModule.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

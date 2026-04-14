@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/items/itemtypes/script.md">
+    <body>
+      <trans-unit id="1a1e2756" xml:space="preserve">
+        <source># 18 Script items</source>
+        <target># 18 Itens de script</target>
+      </trans-unit>
+      <trans-unit id="cb89bc38" xml:space="preserve">
+        <source>### Overview
+
+Script items can be used to collect data by executing a user-defined
+JavaScript code with the ability to retrieve data over HTTP/HTTPS. In
+addition to the script, an optional list of parameters (pairs of name
+and value) and timeout can be specified.
+
+This item type may be useful in data collection scenarios that require
+multiple steps or complex logic. As an example, a Script item can be
+configured to make an HTTP call, then process the data received in the
+first step in some way, and pass transformed value to the second HTTP
+call.
+
+Script items are processed by Zabbix server or proxy pollers.</source>
+        <target>### Visão geral
+
+Itens de script podem ser usados para coletar dados executando um código JavaScript definido pelo usuário com a capacidade de recuperar dados via HTTP/HTTPS. Além do script, uma lista opcional de parâmetros (pares de nome e valor) e um tempo limite podem ser especificados.
+
+Esse tipo de item pode ser útil em cenários de coleta de dados que exigem várias etapas ou lógica complexa. Como exemplo, um item de Script pode ser configurado para fazer uma chamada HTTP, processar os dados recebidos na primeira etapa de alguma forma e passar o valor transformado para a segunda chamada HTTP.
+
+Itens de script são processados por pollers do Zabbix server ou proxy.</target>
+      </trans-unit>
+      <trans-unit id="7ed55e87" xml:space="preserve">
+        <source>### Configuration
+
+In the *Type* field of [item configuration
+form](/manual/config/items/item) select Script then fill out required
+fields.
+
+![script\_item.png](../../../../../assets/en/manual/config/items/itemtypes/script_item.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+The fields that require specific information for Script items are:
+
+|Field|Description|
+|--|--------|
+|*Key*|Enter a unique key that will be used to identify the item.|
+|*Parameters*|Specify the variables to be passed to the script as the attribute and value pairs.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported. To see which built-in macros are supported, do a search for "Script-type item" in the [supported macro](/manual/appendix/macros/supported_by_location) table.|
+|*Script*|Enter JavaScript code in the modal editor that opens when clicking in the parameter field or on the pencil icon next to it. This code must provide the logic for returning the metric value.&lt;br&gt;The code has access to all parameters and all [additional JavaScript objects](/manual/config/items/preprocessing/javascript/javascript_objects) added by Zabbix.&lt;br&gt;See also: [JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).|
+|*Timeout*|JavaScript execution timeout (1-600s; exceeding it will return an error).&lt;br&gt;Note that depending on the script, it might take longer for the timeout to trigger.&lt;br&gt;For more information on the *Timeout* parameter, see [general item attributes](/manual/config/items/item#configuration).|</source>
+        <target>### Configuração
+
+No campo *Tipo* do [formulário de configuração do item](/manual/config/items/item), selecione Script e preencha os campos obrigatórios.
+
+![script\_item.png](../../../../../assets/en/manual/config/items/itemtypes/script_item.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Os campos que exigem informações específicas para itens do tipo Script são:
+
+|Campo|Descrição|
+|--|--------|
+|*Chave*|Insira uma chave única que será usada para identificar o item.|
+|*Parâmetros*|Especifique as variáveis a serem passadas para o script como pares de atributo e valor.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas. Para ver quais macros internas são suportadas, faça uma busca por "Script-type item" na tabela de [macros suportadas](/manual/appendix/macros/supported_by_location).|
+|*Script*|Insira o código JavaScript no editor modal que é aberto ao clicar no campo de parâmetro ou no ícone de lápis ao lado dele. Este código deve fornecer a lógica para retornar o valor da métrica.&lt;br&gt;O código tem acesso a todos os parâmetros e a todos os [objetos JavaScript adicionais](/manual/config/items/preprocessing/javascript/javascript_objects) adicionados pelo Zabbix.&lt;br&gt;Veja também: [Guia JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).|
+|*Timeout*|Tempo limite de execução do JavaScript (1-600s; se excedido, retornará um erro).&lt;br&gt;Observe que, dependendo do script, pode levar mais tempo para o timeout ser acionado.&lt;br&gt;Para mais informações sobre o parâmetro *Timeout*, consulte [atributos gerais do item](/manual/config/items/item#configuration).|</target>
+      </trans-unit>
+      <trans-unit id="4c860844" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="9c6c78ee" xml:space="preserve">
+        <source>##### Simple data collection
+
+Collect the content of *https://www.example.com/release\_notes*:
+
+-   Create an item with type "Script".
+-   In the *Script* field, enter:
+
+```javascript
+var request = new HttpRequest();
+return request.get("https://www.example.com/release_notes");
+```</source>
+        <target>##### Coleta de dados simples
+
+Colete o conteúdo de *https://www.example.com/release\_notes*:
+
+-   Crie um item com o tipo "Script".
+-   No campo *Script*, insira:
+
+```javascript
+var request = new HttpRequest();
+return request.get("https://www.example.com/release_notes");
+```</target>
+      </trans-unit>
+      <trans-unit id="7115c5ef" xml:space="preserve">
+        <source>##### Data collection with parameters
+
+Collect the content of a specific page and make use of parameters: 
+
+- Create an item with type "Script" and two parameters:
+    - **url : {$DOMAIN}** (the user macro {$DOMAIN} should be defined, preferably on the host level)
+    - **subpage : /release_notes**
+
+![](../../../../../assets/en/manual/config/items/itemtypes/script_example1.png){width=600}
+
+- In the *Script* field, enter: 
+
+```javascript
+var obj = JSON.parse(value);
+var url = obj.url;
+var subpage = obj.subpage;
+var request = new HttpRequest();
+return request.get(url + subpage);
+```</source>
+        <target>##### Coleta de dados com parâmetros
+
+Colete o conteúdo de uma página específica e faça uso de parâmetros:
+
+- Crie um item com o tipo "Script" e dois parâmetros:
+    - **url : {$DOMAIN}** (a macro de usuário {$DOMAIN} deve ser definida, preferencialmente no nível do host)
+    - **subpage : /release_notes**
+
+![](../../../../../assets/en/manual/config/items/itemtypes/script_example1.png){width=600}
+
+- No campo *Script*, insira:
+
+```javascript
+var obj = JSON.parse(value);
+var url = obj.url;
+var subpage = obj.subpage;
+var request = new HttpRequest();
+return request.get(url + subpage);
+```</target>
+      </trans-unit>
+      <trans-unit id="18a089f4" xml:space="preserve">
+        <source>##### Multiple HTTP requests
+
+Collect the content of both *https://www.example.com* and
+*https://www.example.com/release\_notes*:
+
+-   Create an item with type "Script".
+-   In the *Script* field, enter:
+
+```javascript
+var request = new HttpRequest();
+return request.get("https://www.example.com") + request.get("https://www.example.com/release_notes");
+```</source>
+        <target>##### Várias requisições HTTP
+
+Coletar o conteúdo de *https://www.example.com* e
+*https://www.example.com/release\_notes*:
+
+-   Crie um item com o tipo "Script".
+-   No campo *Script*, insira:
+
+```javascript
+var request = new HttpRequest();
+return request.get("https://www.example.com") + request.get("https://www.example.com/release_notes");
+```</target>
+      </trans-unit>
+      <trans-unit id="d837bcdd" xml:space="preserve">
+        <source>##### Logging
+
+Add the "Log test" entry to the Zabbix server log and receive the item
+value "1" in return:
+
+-   Create an item with type "Script".
+-   In the *Script* field, enter:
+
+```javascript
+Zabbix.log(3, 'Log test');
+return 1;
+```</source>
+        <target>##### Registro em log
+
+Adicione a entrada "Log test" ao log do Zabbix server e receba o valor do item "1" como retorno:
+
+-   Crie um item com o tipo "Script".
+-   No campo *Script*, insira:
+
+```javascript
+Zabbix.log(3, 'Log test');
+return 1;
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

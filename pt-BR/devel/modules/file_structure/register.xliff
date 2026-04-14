@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/file_structure/register.md">
+    <body>
+      <trans-unit id="8ac5649a" xml:space="preserve">
+        <source># Register a new module
+
+This section explains how to add a new module to Zabbix frontend.</source>
+        <target># Registrar um novo módulo
+
+Esta seção explica como adicionar um novo módulo no Zabbix frontend.</target>
+      </trans-unit>
+      <trans-unit id="cfc878a8" xml:space="preserve">
+        <source>## Pre-requisites
+
+Before proceeding make sure, that:
+
+- The module is located inside the *modules* directory of your Zabbix frontend installation (for example, *zabbix/ui/modules*).
+- The module has at least a basic version of [manifest.json](/devel/modules/file_structure/manifest) file.
+- You have access to the Administration menu section in Zabbix (requires Super admin user role type).
+
+:::notetip
+The frontend will not install or even recognize incompatible modules.
+:::</source>
+        <target>## Pré-requisitos
+
+Antes de prosseguir, certifique-se de que:
+
+- O módulo está localizado dentro do diretório *modules* no seu Zabbix frontend (por exemplo, *zabbix/ui/modules*).
+- O módulo tem pelo menos uma versão básica do arquivo [manifest.json] (/devel/modules/file_structure/manifest).
+- Você tem acesso à seção do menu Administração no Zabbix (requer o tipo de função de usuário Super admin).
+
+:::Dica
+O front-end não instalará nem reconhecerá módulos incompatíveis.
+:::</target>
+      </trans-unit>
+      <trans-unit id="65ec7200" xml:space="preserve">
+        <source>## Adding a module
+
+Open *Administration→General→Modules* page and press *Scan directory*.
+
+![](../../../../assets/en/devel/modules/tutorials/widget/scan_dir.png)
+
+Locate your module in the list and activate it.
+
+To activate a module, press on the *Disabled* hyperlink - the module's state will change to *Enabled*.
+
+Press on the module name to view additional information about the module, such as author, version, or short description (if defined in the manifest).</source>
+        <target>## Adição de um módulo
+
+Abra a página *Administration→General→Modules* e pressione *Scan directory*.
+
+![](../../../../../assets/en/devel/modules/tutorials/widget/scan_dir.png)
+
+Localize seu módulo na lista e ative-o.
+
+Para ativar um módulo, pressione o hiperlink *Disabled* - o estado do módulo mudará para *Enabled*.
+
+Pressione o nome do módulo para exibir informações adicionais sobre o módulo, como autor, versão ou descrição curta (se definida no manifesto).</target>
+      </trans-unit>
+      <trans-unit id="b30bf9b8" xml:space="preserve">
+        <source>## Widget preview
+
+Widget modules, once added, become immediately visible in the dashboard widget list.
+
+You can open a dashboard, switch to the edit mode and add the widget to the dashboard as usual.
+
+When you make some changes to the widget, refresh the dashboard to view how the widget looks with the most recent updates.</source>
+        <target>## Visualização do widget
+
+Os módulos de widget, uma vez adicionados, tornam-se imediatamente visíveis na lista de widgets do painel.
+
+Você pode abrir um painel, alternar para o modo de edição e adicionar o widget ao painel como de costume.
+
+Quando você fizer algumas alterações no widget, atualize o painel para ver a aparência do widget com as atualizações mais recentes.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

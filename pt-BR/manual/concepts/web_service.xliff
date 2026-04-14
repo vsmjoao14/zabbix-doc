@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/concepts/web_service.md">
+    <body>
+      <trans-unit id="8e572e45" xml:space="preserve">
+        <source># 9 Web service</source>
+        <target># 9 Serviço da Web</target>
+      </trans-unit>
+      <trans-unit id="cac50ff6" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix web service is a process that is used for communication with external web services.
+Currently, Zabbix web service is used for generating and sending [scheduled reports](/manual/config/reports) with plans to add additional functionality in the future.
+
+Zabbix server connects to the web service via HTTP(S).
+Zabbix web service requires [Google Chrome](/manual/installation/requirements#web-service) to be installed on the same host;
+on some distributions the service may also work with Chromium (see [known issues](/manual/installation/known_issues#chromium_for_zabbix_web_service_on_ubuntu_20)).</source>
+        <target>#### Visão geral
+
+O serviço web do Zabbix é um processo utilizado para comunicação com serviços web externos.
+Atualmente, o serviço web do Zabbix é utilizado para gerar e enviar [relatórios agendados](/manual/config/reports), com planos para adicionar funcionalidades adicionais no futuro.
+
+O servidor Zabbix conecta-se ao serviço web via HTTP(S).
+O serviço web do Zabbix requer que o [Google Chrome](/manual/installation/requirements#web-service) esteja instalado no mesmo host;
+em algumas distribuições, o serviço também pode funcionar com o Chromium (consulte [problemas conhecidos](/manual/installation/known_issues#chromium_for_zabbix_web_service_on_ubuntu_20)).</target>
+      </trans-unit>
+      <trans-unit id="704910f2" xml:space="preserve">
+        <source>#### Installation
+
+The official zabbix-web-service package is available in the [Zabbix repository](https://repo.zabbix.com/zabbix/).
+
+To compile Zabbix web service [from sources](/manual/installation/install#installing_zabbix_web_service), specify the `--enable-webservice` configure option.
+
+To configure Zabbix web service, update the [`zabbix_web_service.conf`](/manual/appendix/config/zabbix_web_service) configuration file parameters.
+
+::: noteimportant
+It is strongly recommended to set up encryption between Zabbix server and Zabbix web service [using certificates](/manual/encryption/using_certificates).
+By default, data transmitted between Zabbix server and Zabbix web service is not encrypted, which can lead to unauthorized access.
+:::</source>
+        <target>#### Instalação
+
+O pacote oficial zabbix-web-service está disponível no [repositório Zabbix](https://repo.zabbix.com/zabbix/).
+
+Para compilar o Zabbix web service [a partir do código-fonte](/manual/installation/install#installing_zabbix_web_service), especifique a opção de configuração `--enable-webservice`.
+
+Para configurar o Zabbix web service, atualize os parâmetros do arquivo de configuração [`zabbix_web_service.conf`](/manual/appendix/config/zabbix_web_service).
+
+::: noteimportant
+É altamente recomendável configurar a criptografia entre o Zabbix server e o Zabbix web service [usando certificados](/manual/encryption/using_certificates).
+Por padrão, os dados transmitidos entre o Zabbix server e o Zabbix web service não são criptografados, o que pode levar ao acesso não autorizado.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

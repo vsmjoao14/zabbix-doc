@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/top_hosts.md">
+    <body>
+      <trans-unit id="11ceac39" xml:space="preserve">
+        <source># 26 Top hosts</source>
+        <target># 26 Principais hosts</target>
+      </trans-unit>
+      <trans-unit id="00820133" xml:space="preserve">
+        <source>#### Overview
+
+This widget provides a way to create custom tables for displaying the data situation, 
+allowing to display *Top N*-like reports and progress-bar reports useful for capacity planning. 
+
+The maximum number of hosts that can be displayed is 1000 (100 before Zabbix 7.0.6).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.png){width="600"}
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts2.png){width="600"}</source>
+        <target>#### Visão geral
+
+Este widget fornece uma maneira de criar tabelas personalizadas para exibir a situação dos dados,
+permitindo exibir relatórios do tipo *Top N* e relatórios de barra de progresso úteis para planejamento de capacidade.
+
+O número máximo de hosts que podem ser exibidos é 1000 (100 antes do Zabbix 7.0.6).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.png){width="600"}
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts2.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="1a44cc5c" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Top hosts* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.1.png){width="600"}</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Top hosts* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.1.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="de161855" xml:space="preserve">
+        <source>In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups to display in the widget.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Select hosts to display in the widget.&lt;br&gt;Alternatively, select a compatible widget or the dashboard as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for hosts.&lt;br&gt;This field is auto-complete, so starting to type the name of a host will offer a dropdown of matching hosts.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Host tags*|Specify tags to limit the number of hosts displayed in the widget.&lt;br&gt;It is possible to include as well as exclude specific tags and tag values. Several conditions can be set. Tag name matching is always case-sensitive.&lt;br&gt;&lt;br&gt;There are several operators available for each condition:&lt;br&gt;**Exists** - include the specified tag names;&lt;br&gt;**Equals** - include the specified tag names and values (case-sensitive);&lt;br&gt;**Contains** - include the specified tag names where the tag values contain the entered string (substring match, case-insensitive);&lt;br&gt;**Does not exist** - exclude the specified tag names;&lt;br&gt;**Does not equal** - exclude the specified tag names and values (case-sensitive);&lt;br&gt;**Does not contain** - exclude the specified tag names where the tag values contain the entered string (substring match, case-insensitive).&lt;br&gt;&lt;br&gt;There are two calculation types for conditions:&lt;br&gt;**And/Or** - all conditions must be met, conditions having the same tag name will be grouped by the Or condition;&lt;br&gt;**Or** - enough if one condition is met.&lt;br&gt;&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Show hosts in maintenance*|Mark this checkbox for hosts in maintenance to be displayed as well (in this case, maintenance icon will be shown next to the host name). Unmarked by default.|
+|*Columns*|Add data [columns](#column-configuration) to display.&lt;br&gt;The column order determines their display from left to right.&lt;br&gt;Columns can be reordered by dragging up and down by the handle before the column name.|
+|*Order by*|Specify the column from the defined *Columns* list to use for *Top N* or *Bottom N* ordering.|
+|*Order*|Specify the ordering of rows:&lt;br&gt;**Top N** - in descending order according to the *Order by* aggregated value;&lt;br&gt;**Bottom N** - in ascending order according to the *Order by* aggregated value.|
+|*Host limit*|Number of host rows to be shown (1-1000; 1-100 before Zabbix 7.0.6).&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|</source>
+        <target>Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Grupos de hosts*|Selecione os grupos de hosts a serem exibidos no widget.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para grupos de hosts.&lt;br&gt;Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um grupo, será exibida uma lista suspensa com os grupos correspondentes.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Hosts*|Selecione os hosts a serem exibidos no widget.&lt;br&gt;Como alternativa, selecione um widget compatível ou o dashboard como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para hosts.&lt;br&gt;Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um host, será exibida uma lista suspensa com os hosts correspondentes.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Tags de host*|Especifique tags para limitar o número de hosts exibidos no widget.&lt;br&gt;É possível incluir ou excluir tags e valores de tags específicos. Várias condições podem ser definidas. A correspondência do nome da tag diferencia maiúsculas de minúsculas.&lt;br&gt;&lt;br&gt;Há vários operadores disponíveis para cada condição:&lt;br&gt;**Existe** - inclui os nomes de tags especificados;&lt;br&gt;**Igual** - inclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Contém** - inclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas);&lt;br&gt;**Não existe** - exclui os nomes de tags especificados;&lt;br&gt;**Não é igual** - exclui os nomes e valores de tags especificados (diferencia maiúsculas de minúsculas);&lt;br&gt;**Não contém** - exclui os nomes de tags especificados onde os valores das tags contêm a string inserida (correspondência de substring, não diferencia maiúsculas de minúsculas).&lt;br&gt;&lt;br&gt;Existem dois tipos de cálculo para as condições:&lt;br&gt;**E/Ou** - todas as condições devem ser atendidas, condições com o mesmo nome de tag serão agrupadas pela condição Ou;&lt;br&gt;**Ou** - basta que uma condição seja atendida.&lt;br&gt;&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Exibir hosts em manutenção*|Marque esta caixa para que os hosts em manutenção também sejam exibidos (neste caso, o ícone de manutenção será mostrado ao lado do nome do host). Desmarcado por padrão.|
+|*Colunas*|Adicione [colunas](#column-configuration) de dados para exibição.&lt;br&gt;A ordem das colunas determina sua exibição da esquerda para a direita.&lt;br&gt;As colunas podem ser reordenadas arrastando para cima e para baixo pela alça antes do nome da coluna.|
+|*Ordenar por*|Especifique a coluna da lista de *Colunas* definida para usar na ordenação *Top N* ou *Bottom N*.|
+|*Ordem*|Especifique a ordenação das linhas:&lt;br&gt;**Top N** - em ordem decrescente de acordo com o valor agregado de *Ordenar por*;&lt;br&gt;**Bottom N** - em ordem crescente de acordo com o valor agregado de *Ordenar por*.|
+|*Limite de hosts*|Número de linhas de hosts a serem exibidas (1-1000; 1-100 antes do Zabbix 7.0.6).&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|</target>
+      </trans-unit>
+      <trans-unit id="54c7e604" xml:space="preserve">
+        <source>##### Column configuration
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.2.png){width="600"}</source>
+        <target>##### Configuração de colunas
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/top_hosts.2.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="ded10671" xml:space="preserve">
+        <source>Common column parameters:
+
+|   |   |
+|--|--------|
+|*Name*|Name of the column.|
+|*Data*|Data type to display in the column:&lt;br&gt;**Item value** - value of the specified item;&lt;br&gt;**Host name** - name of the host;&lt;br&gt;**Text** - static text string.|
+|*Base color*|Background color of the column; fill color if *Item value* data is displayed as bar/indicators.&lt;br&gt;For *Item value* data the default color can be overridden by custom color, if the item value is over one of the specified thresholds.|</source>
+        <target>Parâmetros comuns da coluna:
+
+|   |   |
+|--|--------|
+|*Nome*|Nome da coluna.|
+|*Dados*|Tipo de dado a ser exibido na coluna:&lt;br&gt;**Valor do item** - valor do item especificado;&lt;br&gt;**Nome do host** - nome do host;&lt;br&gt;**Texto** - string de texto estática.|
+|*Cor base*|Cor de fundo da coluna; cor de preenchimento se os *Valores do item* forem exibidos como barra/indicadores.&lt;br&gt;Para os *Valores do item*, a cor padrão pode ser substituída por uma cor personalizada, se o valor do item ultrapassar um dos limites especificados.|</target>
+      </trans-unit>
+      <trans-unit id="c994be1c" xml:space="preserve">
+        <source>Specific parameters for item value columns:
+
+|   |   |
+|--|--------|
+|*Item*|Select an item; its name is used to match and display items with the same name on all selected hosts. If a host has multiple such items, the widget displays the item whose key is first alphabetically (e.g., *CPU utilization* with key `proc.cpu.util` instead of `system.cpu.util`).&lt;br&gt;When configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards), only [items configured on the template](/manual/config/templates/template#adding-items-triggers-graphs) can be selected.&lt;br&gt;Selecting items with binary values is not supported.|
+|*Display*|Define how the value should be displayed:&lt;br&gt;**As is** - as regular text;&lt;br&gt;**Bar** - as solid, color-filled bar;&lt;br&gt;**Indicators** - as segmented, color-filled bar.&lt;br&gt;&lt;br&gt;Note that only numeric items can be displayed in this column if this setting is not "as is".|
+|*Min*|Minimum value for bar/indicators.|
+|*Max*|Maximum value for bar/indicators.|
+|*Thresholds*|Specify threshold values when the background/fill color should change.&lt;br&gt;The list will be sorted in ascending order when saved.&lt;br&gt;Note that only numeric items can be displayed in this column if thresholds are used.|
+|*Decimal places*|Specify how many decimal places will be displayed with the value.&lt;br&gt;This setting applies only to numeric data.|
+|*Aggregation function*|Specify which aggregation function to use within the selected *Time period*:&lt;br&gt;**min** - display the smallest value;&lt;br&gt;**max** - display the largest value;&lt;br&gt;**avg** - display the average value;&lt;br&gt;**count** - display the count of values;&lt;br&gt;**sum** - display the sum of values;&lt;br&gt;**first** - display the first value;&lt;br&gt;**last** - display the last value.&lt;br&gt;If **not used** is selected, the most recent value is displayed (no aggregation).&lt;br&gt;&lt;br&gt;Aggregation allows to display an aggregated value for the chosen interval (5 minutes, an hour, a day), instead of the most recent value.&lt;br&gt;Only numeric data can be displayed for *min*, *max*, *avg* and *sum*. For *count*, non-numeric data will be changed to numeric.|
+|*Time period*|Specify the time period to use for aggregating values:&lt;br&gt;**Dashboard** - use time period of the dashboard;&lt;br&gt;**Widget** - use time period of the specified widget;&lt;br&gt;**Custom** - use a custom time period.&lt;br&gt;This parameter will not be displayed if *Aggregation function* is set to "not used". |
+|*Widget*|Select the widget.&lt;br&gt;This parameter will only be displayed if *Time period* is set to "Widget".|
+|*From*|Select the time period from (default value `now-1h`). See [relative time syntax](/manual/web_interface/time_period_selector).&lt;br&gt;This parameter will only be displayed if *Time period* is set to "Custom".|
+|*To*|Select the time period to (default value `now`). See [relative time syntax](/manual/web_interface/time_period_selector).&lt;br&gt;This parameter will only be displayed if *Time period* is set to "Custom".|
+|*History data*|Take data from history or trends:&lt;br&gt;**Auto** - automatic selection;&lt;br&gt;**History** - take history data;&lt;br&gt;**Trends** - take trend data.&lt;br&gt;This setting applies only to numeric data. Non-numeric data will always be taken from history.|</source>
+        <target>Parâmetros específicos para colunas de valor de item:
+
+|   |   |
+|--|--------|
+|*Item*|Selecione um item; seu nome é usado para corresponder e exibir itens com o mesmo nome em todos os hosts selecionados. Se um host tiver vários desses itens, o widget exibirá o item cuja chave vier primeiro em ordem alfabética (por exemplo, *CPU utilization* com a chave `proc.cpu.util` em vez de `system.cpu.util`).&lt;br&gt;Ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards), somente [itens configurados no template](/manual/config/templates/template#adding-items-triggers-graphs) podem ser selecionados.&lt;br&gt;A seleção de itens com valores binários não é suportada.|
+|*Display*|Defina como o valor deve ser exibido:&lt;br&gt;**As is** - como texto normal;&lt;br&gt;**Bar** - como uma barra sólida preenchida com cor;&lt;br&gt;**Indicators** - como uma barra segmentada preenchida com cor.&lt;br&gt;&lt;br&gt;Observe que somente itens numéricos podem ser exibidos nesta coluna se esta configuração não for "as is".|
+|*Min*|Valor mínimo para barra/indicadores.|
+|*Max*|Valor máximo para barra/indicadores.|
+|*Thresholds*|Especifique valores de limite nos quais a cor de fundo/preenchimento deve mudar.&lt;br&gt;A lista será ordenada em ordem crescente ao salvar.&lt;br&gt;Observe que somente itens numéricos podem ser exibidos nesta coluna se limites forem usados.|
+|*Decimal places*|Especifique quantas casas decimais serão exibidas com o valor.&lt;br&gt;Esta configuração se aplica somente a dados numéricos.|
+|*Aggregation function*|Especifique qual função de agregação usar dentro do *Time period* selecionado:&lt;br&gt;**min** - exibir o menor valor;&lt;br&gt;**max** - exibir o maior valor;&lt;br&gt;**avg** - exibir o valor médio;&lt;br&gt;**count** - exibir a contagem de valores;&lt;br&gt;**sum** - exibir a soma dos valores;&lt;br&gt;**first** - exibir o primeiro valor;&lt;br&gt;**last** - exibir o último valor.&lt;br&gt;Se **not used** for selecionado, o valor mais recente será exibido (sem agregação).&lt;br&gt;&lt;br&gt;A agregação permite exibir um valor agregado para o intervalo escolhido (5 minutos, uma hora, um dia), em vez do valor mais recente.&lt;br&gt;Somente dados numéricos podem ser exibidos para *min*, *max*, *avg* e *sum*. Para *count*, dados não numéricos serão convertidos em numéricos.|
+|*Time period*|Especifique o período de tempo a ser usado para agregar valores:&lt;br&gt;**Dashboard** - usar o período de tempo do dashboard;&lt;br&gt;**Widget** - usar o período de tempo do widget especificado;&lt;br&gt;**Custom** - usar um período de tempo personalizado.&lt;br&gt;Este parâmetro não será exibido se *Aggregation function* estiver definido como "not used". |
+|*Widget*|Selecione o widget.&lt;br&gt;Este parâmetro será exibido somente se *Time period* estiver definido como "Widget".|
+|*From*|Selecione o período de tempo inicial (valor padrão `now-1h`). Consulte a [sintaxe de tempo relativo](/manual/web_interface/time_period_selector).&lt;br&gt;Este parâmetro será exibido somente se *Time period* estiver definido como "Custom".|
+|*To*|Selecione o período de tempo final (valor padrão `now`). Consulte a [sintaxe de tempo relativo](/manual/web_interface/time_period_selector).&lt;br&gt;Este parâmetro será exibido somente se *Time period* estiver definido como "Custom".|
+|*History data*|Obtenha dados do histórico ou de tendências:&lt;br&gt;**Auto** - seleção automática;&lt;br&gt;**History** - obter dados do histórico;&lt;br&gt;**Trends** - obter dados de tendências.&lt;br&gt;Esta configuração se aplica somente a dados numéricos. Dados não numéricos sempre serão obtidos do histórico.|</target>
+      </trans-unit>
+      <trans-unit id="b7e22215" xml:space="preserve">
+        <source>Specific parameters for text columns:
+
+|   |   |
+|--|--------|
+|*Text*|Enter the string to display.&lt;br&gt;May contain host and inventory [macros](/manual/appendix/macros/supported_by_location).|</source>
+        <target>Parâmetros específicos para colunas de texto:
+
+|   |   |
+|--|--------|
+|*Texto*|Insira a string a ser exibida.&lt;br&gt;Pode conter macros de host e inventário [macros](/manual/appendix/macros/supported_by_location).|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

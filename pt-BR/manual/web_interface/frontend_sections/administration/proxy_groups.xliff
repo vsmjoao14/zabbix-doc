@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/administration/proxy_groups.md">
+    <body>
+      <trans-unit id="3322f1ca" xml:space="preserve">
+        <source># 5 Proxy groups</source>
+        <target># 5 Grupos de proxy</target>
+      </trans-unit>
+      <trans-unit id="5a7cf3b0" xml:space="preserve">
+        <source>#### Overview
+
+In *Administration → Proxy groups* it is possible to configure proxy groups.
+
+Proxy groups are used in [proxy load balancing](/manual/distributed_monitoring/proxies/ha) with automated distribution of hosts between proxies and high availability between proxies.</source>
+        <target>#### Visão geral
+
+Em *Administração → Grupos de proxy* é possível configurar grupos de proxy.
+
+Os grupos de proxy são usados no [balanceamento de carga de proxy](/manual/distributed_monitoring/proxies/ha) com distribuição automatizada de hosts entre proxies e alta disponibilidade entre proxies.</target>
+      </trans-unit>
+      <trans-unit id="435e52f2" xml:space="preserve">
+        <source>#### Proxy groups
+
+A listing of existing proxy groups with their details is displayed.
+
+![](../../../../../assets/en/manual/web_interface/proxy_groups.png){width="600"}
+
+Displayed data:
+
+|Column|Description|
+|--|--------|
+|*Name*|Name of the proxy group. Clicking on the proxy group name opens the proxy group [configuration form](/manual/distributed_monitoring/proxies/ha#configuring-a-proxy-group).|
+|*State*|State of the proxy group (displayed if group contains at least one proxy):&lt;br&gt;**Unknown** - group was created while Zabbix server was down, or server has not yet updated the state;&lt;br&gt;**Online** - minimum number of proxies have communicated with Zabbix server within the failover period;&lt;br&gt;**Degrading** - group is going offline shortly due to online proxies falling below the *Minimum proxies* threshold;&lt;br&gt;**Offline** - fewer than minimum number of proxies have communicated with Zabbix server within the failover period;&lt;br&gt;**Recovering** - group is coming back online shortly due to online proxies reaching the *Minimum proxies* threshold.&lt;br&gt;Proxy group state can be monitored with [zabbix[proxy group,&lt;name&gt;,state]](/manual/config/items/itemtypes/internal#proxy.group.d) and [zabbix[proxy group,discovery]](/manual/config/items/itemtypes/internal#proxy.group.e) items.|
+|*Failover period*|Period during which a proxy in the proxy group must communicate with Zabbix server to be considered online.|
+|*Online proxies*|Number of online proxies (displayed in red if below the group minimum).|
+|*Minimum proxies*|Minimum number of [online proxies](/manual/web_interface/frontend_sections/administration/proxies) required to keep the proxy group online.|
+|*Proxies*|Count of proxies in the group and a list of proxies in the group, with links to the proxy configuration form.&lt;br&gt;The maximum number of listed proxies is limited by the *[Max count of elements to show inside table cell](/manual/web_interface/frontend_sections/administration/general#gui)* value.|
+
+To configure a new proxy group, click on the *Create proxy groups* button in the top right-hand corner.</source>
+        <target>#### Grupos de proxy
+
+Uma lista dos grupos de proxy existentes com seus detalhes é exibida.
+
+![](../../../../../assets/en/manual/web_interface/proxy_groups.png){width="600"}
+
+Dados exibidos:
+
+|Coluna|Descrição|
+|--|--------|
+|*Nome*|Nome do grupo de proxy. Clicar no nome do grupo de proxy abre o [formulário de configuração](/manual/distributed_monitoring/proxies/ha#configuring-a-proxy-group) do grupo de proxy.|
+|*Estado*|Estado do grupo de proxy (exibido se o grupo contiver pelo menos um proxy):&lt;br&gt;**Desconhecido** - o grupo foi criado enquanto o Zabbix server estava desligado, ou o server ainda não atualizou o estado;&lt;br&gt;**Online** - o número mínimo de proxies comunicou-se com o Zabbix server dentro do período de failover;&lt;br&gt;**Degradando** - o grupo ficará offline em breve devido ao número de proxies online estar abaixo do limite *Mínimo de proxies*;&lt;br&gt;**Offline** - menos do que o número mínimo de proxies comunicou-se com o Zabbix server dentro do período de failover;&lt;br&gt;**Recuperando** - o grupo ficará online em breve devido ao número de proxies online atingir o limite *Mínimo de proxies*.&lt;br&gt;O estado do grupo de proxy pode ser monitorado com os itens [zabbix[proxy group,&lt;name&gt;,state]](/manual/config/items/itemtypes/internal#proxy.group.d) e [zabbix[proxy group,discovery]](/manual/config/items/itemtypes/internal#proxy.group.e).|
+|*Período de failover*|Período durante o qual um proxy no grupo de proxy deve se comunicar com o Zabbix server para ser considerado online.|
+|*Proxies online*|Número de proxies online (exibido em vermelho se estiver abaixo do mínimo do grupo).|
+|*Mínimo de proxies*|Número mínimo de [proxies online](/manual/web_interface/frontend_sections/administration/proxies) necessários para manter o grupo de proxy online.|
+|*Proxies*|Contagem de proxies no grupo e uma lista de proxies no grupo, com links para o formulário de configuração do proxy.&lt;br&gt;O número máximo de proxies listados é limitado pelo valor *[Contagem máxima de elementos a serem exibidos dentro da célula da tabela](/manual/web_interface/frontend_sections/administration/general#gui)*.|
+
+Para configurar um novo grupo de proxy, clique no botão *Criar grupos de proxy* no canto superior direito.</target>
+      </trans-unit>
+      <trans-unit id="069d3ef3" xml:space="preserve">
+        <source>##### Mass editing options
+
+Buttons below the list offer some mass-editing options:
+
+-   *Delete* - delete the proxy groups.
+
+To use these options, mark the checkboxes before the respective proxy groups, then click on the required button.</source>
+        <target>##### Opções de edição em massa
+
+Os botões abaixo da lista oferecem algumas opções de edição em massa:
+
+-   *Excluir* - exclui os grupos de proxy.
+
+Para usar essas opções, marque as caixas de seleção antes dos respectivos grupos de proxy e clique no botão necessário.</target>
+      </trans-unit>
+      <trans-unit id="4336cff9" xml:space="preserve">
+        <source>##### Using filter
+
+You can use the filter to display only the proxy groups you are interested in. For better search performance, data is searched with macros unresolved.
+
+The *Filter* link is available above the list of proxy groups. If you click on it, a filter becomes available where you can filter proxy groups by name and status.
+
+![](../../../../../assets/en/manual/web_interface/proxy_group_filter.png){width="600"}</source>
+        <target>##### Usando o filtro
+
+Você pode usar o filtro para exibir apenas os grupos de proxy que lhe interessam. Para melhor desempenho na pesquisa, os dados são pesquisados com macros não resolvidas.
+
+O link *Filtro* está disponível acima da lista de grupos de proxy. Se você clicar nele, um filtro ficará disponível onde você pode filtrar grupos de proxy por nome e status.
+
+![](../../../../../assets/en/manual/web_interface/proxy_group_filter.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

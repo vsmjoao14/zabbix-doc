@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dhost/get.md">
+    <body>
+      <trans-unit id="37c3aad7" xml:space="preserve">
+        <source># dhost.get</source>
+        <target>#dhost.get</target>
+      </trans-unit>
+      <trans-unit id="1309d6bb" xml:space="preserve">
+        <source>### Description
+
+`integer/array dhost.get(object parameters)`
+
+The method allows to retrieve discovered hosts according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array dhost.get(object parameters)`
+
+O método permite recuperar hosts descobertos de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="061d7cf0" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|dhostids|ID/array|Return only discovered hosts with the given IDs.|
+|druleids|ID/array|Return only discovered hosts that have been created by the given discovery rules.|
+|dserviceids|ID/array|Return only discovered hosts that are running the given services.|
+|selectDRules|query|Return a [`drules`](/manual/api/reference/drule/object) property with an array of the discovery rules that detected the host.|
+|selectDServices|query|Return a [`dservices`](/manual/api/reference/dservice/object) property with the discovered services running on the host.&lt;br&gt;&lt;br&gt;Supports `count`.|
+|limitSelects|integer|Limits the number of records returned by subselects.&lt;br&gt;&lt;br&gt;Applies to the following subselects:&lt;br&gt;`selectDServices` - results will be sorted by `dserviceid`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `dhostid`, `druleid`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|dhostids|ID/array|Retorna apenas hosts descobertos com os IDs fornecidos.|
+|druleids|ID/array|Retorna apenas hosts descobertos que foram criados pelas regras de descoberta fornecidas.|
+|dserviceids|ID/array|Retorna apenas hosts descobertos que estão executando os serviços fornecidos.|
+|selectDRules|query|Retorna uma propriedade [`drules`](/manual/api/reference/drule/object) com um array das regras de descoberta que detectaram o host.|
+|selectDServices|query|Retorna uma propriedade [`dservices`](/manual/api/reference/dservice/object) com os serviços descobertos em execução no host.&lt;br&gt;&lt;br&gt;Suporta `count`.|
+|limitSelects|integer|Limita o número de registros retornados por subconsultas.&lt;br&gt;&lt;br&gt;Aplica-se às seguintes subconsultas:&lt;br&gt;`selectDServices` - os resultados serão ordenados por `dserviceid`.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `dhostid`, `druleid`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>#### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="4b9c1e99" xml:space="preserve">
+        <source>#### Retrieve discovered hosts by discovery rule
+
+Retrieve all hosts and the discovered services they are running that
+have been detected by discovery rule "4".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dhost.get",
+    "params": {
+        "output": "extend",
+        "selectDServices": "extend",
+        "druleids": "4"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "dservices": [
+                {
+                    "dserviceid": "1",
+                    "dhostid": "1",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697227",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.1",
+                    "dns": "station.company.lan"
+                }
+            ],
+            "dhostid": "1",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697227",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "2",
+                    "dhostid": "2",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.4",
+                    "dns": "john.company.lan"
+                }
+            ],
+            "dhostid": "2",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "3",
+                    "dhostid": "3",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.26",
+                    "dns": "printer.company.lan"
+                }
+            ],
+            "dhostid": "3",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "4",
+                    "dhostid": "4",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.7",
+                    "dns": "mail.company.lan"
+                }
+            ],
+            "dhostid": "4",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperar hosts descobertos por regra de descoberta
+
+Recupere todos os hosts e os serviços descobertos que estão sendo executados e que foram detectados pela regra de descoberta "4".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dhost.get",
+    "params": {
+        "output": "extend",
+        "selectDServices": "extend",
+        "druleids": "4"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "dservices": [
+                {
+                    "dserviceid": "1",
+                    "dhostid": "1",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697227",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.1",
+                    "dns": "station.company.lan"
+                }
+            ],
+            "dhostid": "1",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697227",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "2",
+                    "dhostid": "2",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.4",
+                    "dns": "john.company.lan"
+                }
+            ],
+            "dhostid": "2",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "3",
+                    "dhostid": "3",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.26",
+                    "dns": "printer.company.lan"
+                }
+            ],
+            "dhostid": "3",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        },
+        {
+            "dservices": [
+                {
+                    "dserviceid": "4",
+                    "dhostid": "4",
+                    "type": "4",
+                    "key_": "",
+                    "value": "",
+                    "port": "80",
+                    "status": "0",
+                    "lastup": "1337697234",
+                    "lastdown": "0",
+                    "dcheckid": "5",
+                    "ip": "192.168.1.7",
+                    "dns": "mail.company.lan"
+                }
+            ],
+            "dhostid": "4",
+            "druleid": "4",
+            "status": "0",
+            "lastup": "1337697234",
+            "lastdown": "0"
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e6b09247" xml:space="preserve">
+        <source>### See also
+
+-   [Discovered
+    service](/manual/api/reference/dservice/object#discovered-service)
+-   [Discovery rule](/manual/api/reference/drule/object#discovery-rule)</source>
+        <target>### Veja também
+
+-   [Serviço descoberto](/manual/api/reference/dservice/object#discovered-service)
+-   [Regra de descoberta](/manual/api/reference/drule/object#discovery-rule)</target>
+      </trans-unit>
+      <trans-unit id="8dc0c01a" xml:space="preserve">
+        <source>### Source
+
+CDHost::get() in *ui/include/classes/api/services/CDHost.php*.</source>
+        <target>### Fonte
+
+CDHost::get() em *ui/include/classes/api/services/CDHost.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

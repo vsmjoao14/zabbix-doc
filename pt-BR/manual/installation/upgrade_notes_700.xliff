@@ -1,0 +1,796 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade_notes_700.md">
+    <body>
+      <trans-unit id="2ef2416e" xml:space="preserve">
+        <source># 11 Upgrade notes for 7.0.0
+
+These notes are for upgrading from Zabbix 6.4.x to Zabbix 7.0.0. 
+
+All notes are grouped into:
+
+-   **Breaking changes** - changes that may break existing installations and other 
+    critical information related to the upgrade process
+-   **Other** - all remaining information describing the changes
+    in Zabbix functionality
+
+See also: 
+
+-   [Upgrade procedure](/manual/installation/upgrade) for all relevant information about upgrading from versions before Zabbix 6.4.0;
+-   [Upgrading HA cluster](/manual/concepts/server/ha#upgrading-ha-cluster) for instructions on upgrading servers in a **high-availability** (HA) cluster.</source>
+        <target># 11 Notas de atualização para 7.0.0
+
+Estas notas são para atualização do Zabbix 6.4.x para o Zabbix 7.0.0.
+
+Todas as notas estão agrupadas em:
+
+-   **Alterações incompatíveis** - alterações que podem quebrar instalações existentes e outras
+    informações críticas relacionadas ao processo de atualização
+-   **Outras** - todas as demais informações descrevendo as mudanças
+    na funcionalidade do Zabbix
+
+Veja também:
+
+-   [Procedimento de atualização](/manual/installation/upgrade) para todas as informações relevantes sobre atualização a partir de versões anteriores ao Zabbix 6.4.0;
+-   [Atualizando cluster HA](/manual/concepts/server/ha#upgrading-ha-cluster) para instruções sobre atualização de servers em um cluster de **alta disponibilidade** (HA).</target>
+      </trans-unit>
+      <trans-unit id="6f14cd5e" xml:space="preserve">
+        <source>
+#### Upgrade process
+
+To complete a successful Zabbix server upgrade on MySQL/MariaDB, you may require to set `GLOBAL log_bin_trust_function_creators = 1` in MySQL 
+if binary logging is enabled, there are no superuser privileges and `log_bin_trust_function_creators = 1` is not set in MySQL configuration file. 
+
+To set the variable using the MySQL console, run:
+
+    mysql&gt; SET GLOBAL log_bin_trust_function_creators = 1;
+
+Once the upgrade has been successfully completed, this option can be disabled:
+
+    mysql&gt; SET GLOBAL log_bin_trust_function_creators = 0;</source>
+        <target>#### Processo de atualização
+
+Para concluir uma atualização bem-sucedida do Zabbix server no MySQL/MariaDB, pode ser necessário definir `GLOBAL log_bin_trust_function_creators = 1` no MySQL 
+se o log binário estiver ativado, não houver privilégios de superusuário e `log_bin_trust_function_creators = 1` não estiver definido no arquivo de configuração do MySQL.
+
+Para definir a variável usando o console do MySQL, execute:
+
+    mysql&gt; SET GLOBAL log_bin_trust_function_creators = 1;
+
+Após a conclusão bem-sucedida da atualização, esta opção pode ser desativada:
+
+    mysql&gt; SET GLOBAL log_bin_trust_function_creators = 0;</target>
+      </trans-unit>
+      <trans-unit id="2a68033f" xml:space="preserve">
+        <source>## Breaking changes</source>
+        <target>## Mudanças incompatíveis</target>
+      </trans-unit>
+      <trans-unit id="cdcdb920" xml:space="preserve">
+        <source>#### Server crash with TimescaleDB after upgrade to 7.0.1 from 7.0.0
+
+Upgrading to Zabbix 7.0.1 (or later) from Zabbix 7.0.0 with TimescaleDB results in a server crash.
+This issue is caused by a workaround to a compression job issue in the auditlog table in Zabbix 7.0 that irreversibly changes the compression policy of the auditlog table.
+
+See [known issues](/manual/installation/known_issues#server-crash-with-timescaledb-after-upgrade-from-7.0) for details of fixing the auditlog table manually.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.1.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <target>#### Falha do servidor com TimescaleDB após atualização para 7.0.1 a partir de 7.0.0
+
+Atualizar para o Zabbix 7.0.1 (ou posterior) a partir do Zabbix 7.0.0 com TimescaleDB resulta em uma falha do servidor.
+Esse problema é causado por uma solução alternativa para um problema de job de compressão na tabela auditlog no Zabbix 7.0 que altera irreversivelmente a política de compressão da tabela auditlog.
+
+Veja [problemas conhecidos](/manual/installation/known_issues#server-crash-with-timescaledb-after-upgrade-from-7.0) para detalhes de como corrigir manualmente a tabela auditlog.
+
+Se você ainda não atualizou para o Zabbix 7.0.0, observe que não deve haver tais problemas para atualizações de versões do Zabbix anteriores à 7.0 para a 7.0.1.
+Para instruções de atualização, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</target>
+      </trans-unit>
+      <trans-unit id="4bb98944" xml:space="preserve">
+        <source>#### Database restore error with PostgreSQL/TimescaleDB after upgrade from 7.0.0-7.0.4
+
+Using [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) to restore a PostgreSQL or TimescaleDB backup created in Zabbix 7.0.0-7.0.4 will result in a missing `base36_decode` function error, causing the restore to fail.
+This error occurs when restoring a backup created with [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+See [known issues](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) for details on fixing this issue manually **before** creating the backup.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.5.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <target>#### Erro de restauração do banco de dados com PostgreSQL/TimescaleDB após atualização da versão 7.0.0-7.0.4
+
+Usar o [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) para restaurar um backup do PostgreSQL ou TimescaleDB criado no Zabbix 7.0.0-7.0.4 resultará em um erro de função `base36_decode` ausente, fazendo com que a restauração falhe.
+Esse erro ocorre ao restaurar um backup criado com [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+Veja [problemas conhecidos](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) para detalhes sobre como corrigir esse problema manualmente **antes** de criar o backup.
+
+Se você ainda não atualizou para o Zabbix 7.0.0, observe que não deve haver tais problemas para atualizações de versões anteriores ao Zabbix 7.0 para a 7.0.5.
+Para instruções de atualização, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</target>
+      </trans-unit>
+      <trans-unit id="a197aafd" xml:space="preserve">
+        <source>#### Minimum required PHP version
+
+The minimum required PHP version has been raised from 7.4.0 to 8.0.0.</source>
+        <target>#### Versão mínima do PHP necessária
+
+A versão mínima do PHP necessária foi alterada de 7.4.0 para 8.0.0.</target>
+      </trans-unit>
+      <trans-unit id="219ac1d4" xml:space="preserve">
+        <source>
+#### Remote commands on active agents
+
+Remote commands now can also be executed on a 7.0 agent that is operating in active mode only.
+
+Note that for scripts that are executed on an active agent only, it is likely that the default [server](/manual/appendix/config/zabbix_server#timeout) or [proxy](/manual/appendix/config/zabbix_proxy#timeout) timeout must be raised. 
+The server/proxy timeout must be higher than the active check refresh frequency, otherwise the server/proxy timeout may be exceeded before the active agent even receives the script.</source>
+        <target>#### Comandos remotos em agents ativos
+
+Comandos remotos agora também podem ser executados em um agent 7.0 que está operando apenas no modo ativo.
+
+Observe que, para scripts que são executados apenas em um agent ativo, é provável que o [timeout](/manual/appendix/config/zabbix_server#timeout) padrão do [server](/manual/appendix/config/zabbix_server#timeout) ou do [proxy](/manual/appendix/config/zabbix_proxy#timeout) precise ser aumentado.
+O timeout do server/proxy deve ser maior do que a frequência de atualização da verificação ativa, caso contrário, o timeout do server/proxy pode ser excedido antes mesmo que o agent ativo receba o script.</target>
+      </trans-unit>
+      <trans-unit id="9f3d525c" xml:space="preserve">
+        <source>#### Escaping of backslashes in history function parameters
+
+Proper escaping of backslashes has been added in history function string parameters. 
+
+As additional backslashes are added during the upgrade from pre-7.0 Zabbix versions, this leads to longer parameters which may result in broken trigger functions if the parameter length exceeds the maximum data size of 255 characters. 
+
+To avoid this problem it is suggested to manually move long parameters into user macros before the upgrade.
+
+Note that since Zabbix 7.0.11 additional checks for the resulting parameter length have been added for upgrades from pre-7.0 Zabbix versions. If the resulting length exceeds the maximum size, such parameters are **not upgraded** while printing a warning in the logs asking users to fix the listed parameters manually. 
+
+See also [escaping-related upgrade issues](/manual/installation/known_issues/db_upgrade_escaping).</source>
+        <target>#### Escape de barras invertidas nos parâmetros da função de histórico
+
+O escape adequado de barras invertidas foi adicionado nos parâmetros de string da função de histórico.
+
+Como barras invertidas adicionais são adicionadas durante a atualização de versões do Zabbix anteriores à 7.0, isso leva a parâmetros mais longos, o que pode resultar em funções de trigger quebradas se o comprimento do parâmetro exceder o tamanho máximo de dados de 255 caracteres.
+
+Para evitar esse problema, sugere-se mover manualmente parâmetros longos para macros de usuário antes da atualização.
+
+Observe que, desde o Zabbix 7.0.11, verificações adicionais para o comprimento do parâmetro resultante foram adicionadas para atualizações de versões do Zabbix anteriores à 7.0. Se o comprimento resultante exceder o tamanho máximo, tais parâmetros **não são atualizados**, enquanto uma mensagem de aviso é impressa nos logs pedindo aos usuários que corrijam manualmente os parâmetros listados.
+
+Veja também [problemas de atualização relacionados ao escape](/manual/installation/known_issues/db_upgrade_escaping).</target>
+      </trans-unit>
+      <trans-unit id="9d29bbc1" xml:space="preserve">
+        <source>
+#### Default location for Windows agent configuration file
+
+The default location where Zabbix agent on Windows looks for the configuration file 
+has been changed. Now the agent searches for it in the directory where the agent binary 
+zabbix_agentd.exe is located (instead of `C:\zabbix_agentd.conf`, as previously).
+
+Zabbix agent 2 on Windows already searched for the default configuration file in the 
+directory where the binary zabbix_agent2.exe is located. However, in the new version 
+the agent 2 expects the configuration file to be named `zabbix_agent2.conf` (instead of 
+`zabbix_agent2.win.conf`)
+
+See also: [Installing Zabbix agent on Windows](/manual/appendix/install/windows_agent).</source>
+        <target>#### Local padrão para o arquivo de configuração do agent no Windows
+
+O local padrão onde o agent do Zabbix no Windows procura o arquivo de configuração 
+foi alterado. Agora o agent o procura no diretório onde o binário do agent 
+zabbix_agentd.exe está localizado (em vez de `C:\zabbix_agentd.conf`, como anteriormente).
+
+O agent 2 do Zabbix no Windows já procurava o arquivo de configuração padrão no 
+diretório onde o binário zabbix_agent2.exe está localizado. No entanto, na nova versão 
+o agent 2 espera que o arquivo de configuração seja nomeado como `zabbix_agent2.conf` (em vez de 
+`zabbix_agent2.win.conf`)
+
+Veja também: [Instalando o agent do Zabbix no Windows](/manual/appendix/install/windows_agent).</target>
+      </trans-unit>
+      <trans-unit id="c498c55b" xml:space="preserve">
+        <source>
+#### Empty values allowed in agent 2 plugin configuration
+
+Empty values are now allowed in plugin-related configuration parameters on Zabbix agent 2.</source>
+        <target>#### Valores vazios permitidos na configuração do plugin do agent 2
+
+Agora, valores vazios são permitidos nos parâmetros de configuração relacionados ao plugin no agent 2 do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="190db5e1" xml:space="preserve">
+        <source>#### TimescaleDB 1.x no longer supported
+
+Support of TimescaleDB 1.x has been removed.</source>
+        <target>#### TimescaleDB 1.x não é mais suportado
+
+O suporte ao TimescaleDB 1.x foi removido.</target>
+      </trans-unit>
+      <trans-unit id="4eea0f2d" xml:space="preserve">
+        <source>#### Double precision data types on TimescaleDB
+
+Before upgrading to Zabbix 7.0.0, it is necessary to manually upgrade TimescaleDB to use double precision data types if TimescaleDB is used with compression.
+You can tell if TimescaleDB is not using double precision data types by the warning in the [System information](/manual/web_interface/frontend_sections/reports/status_of_zabbix) frontend section or Zabbix server log:
+"Database is not upgraded to use double precision values. Support for the old numeric type will be removed in future versions."
+
+For more information, see [Upgrading to numeric values of extended range](/manual/appendix/install/db_float_range).</source>
+        <target>#### Tipos de dados de precisão dupla no TimescaleDB
+
+Antes de atualizar para o Zabbix 7.0.0, é necessário atualizar manualmente o TimescaleDB para usar tipos de dados de precisão dupla se o TimescaleDB for usado com compressão.
+Você pode saber se o TimescaleDB não está usando tipos de dados de precisão dupla pelo aviso na seção [Informações do sistema](/manual/web_interface/frontend_sections/reports/status_of_zabbix) do frontend ou no log do server do Zabbix:
+"O banco de dados não foi atualizado para usar valores de precisão dupla. O suporte para o tipo numérico antigo será removido em versões futuras."
+
+Para mais informações, consulte [Atualizando para valores numéricos de faixa estendida](/manual/appendix/install/db_float_range).</target>
+      </trans-unit>
+      <trans-unit id="65428198" xml:space="preserve">
+        <source>#### Auditlog converted to hypertable on TimescaleDB
+
+The `auditlog` table has been converted to hypertable on TimescaleDB in new installations to benefit from automatic partitioning on time (7 days by default) and better performance.
+
+To successfully upgrade existing installations, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).
+
+See also: [Supported TimescaleDB versions](/manual/installation/requirements#third-party-external-surrounding-software)</source>
+        <target>#### Auditlog convertido em hypertable no TimescaleDB
+
+A tabela `auditlog` foi convertida em hypertable no TimescaleDB em novas instalações para se beneficiar do particionamento automático por tempo (7 dias por padrão) e melhor desempenho.
+
+Para atualizar com sucesso instalações existentes, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).
+
+Veja também: [Versões do TimescaleDB suportadas](/manual/installation/requirements#third-party-external-surrounding-software)</target>
+      </trans-unit>
+      <trans-unit id="0e322c4a" xml:space="preserve">
+        <source>
+#### Separate database table for proxies
+
+Proxy records have been moved out of the `hosts` table and are now stored in the new `proxy` table. 
+
+Also, operational data of proxies (such as last access, version, compatibility) have been moved out of the `host_rtdata` table and is now stored in the new `proxy_rtdata` table.
+
+There is also a new **proxy** object in API. All operations with proxies should be updated to be done via this new proxy object.</source>
+        <target>#### Tabela de banco de dados separada para proxies
+
+Os registros de proxy foram movidos da tabela `hosts` e agora são armazenados na nova tabela `proxy`.
+
+Além disso, os dados operacionais dos proxies (como último acesso, versão, compatibilidade) foram movidos da tabela `host_rtdata` e agora são armazenados na nova tabela `proxy_rtdata`.
+
+Há também um novo objeto **proxy** na API. Todas as operações com proxies devem ser atualizadas para serem feitas por meio desse novo objeto proxy.</target>
+      </trans-unit>
+      <trans-unit id="d88d45c1" xml:space="preserve">
+        <source>#### Query execution timeout for database monitor items
+
+Based on the changes to [item timeout configuration](#item-timeout-configuration-changes), both ODBC login timeout and query execution timeout for [database monitor](/manual/config/items/itemtypes/odbc_checks#item-configuration-in-zabbix-frontend) items are now limited to the *Timeout* parameter value set in the [item configuration](/manual/config/items/item#configuration) form.</source>
+        <target>#### Tempo limite de execução da consulta para itens de monitoramento de banco de dados
+
+Com base nas alterações na [configuração de tempo limite do item](#item-timeout-configuration-changes), tanto o tempo limite de login ODBC quanto o tempo limite de execução da consulta para itens de [monitoramento de banco de dados](/manual/config/items/itemtypes/odbc_checks#item-configuration-in-zabbix-frontend) agora são limitados ao valor do parâmetro *Timeout* definido no formulário de [configuração do item](/manual/config/items/item#configuration).</target>
+      </trans-unit>
+      <trans-unit id="176664ec" xml:space="preserve">
+        <source>
+#### Updated agent/agent2 items
+
+-   [`wmi.get`](/manual/config/items/itemtypes/zabbix_agent/win_keys#wmi-get) and [`wmi.getall`](/manual/config/items/itemtypes/zabbix_agent/win_keys#wmi-getall), 
+when used with Zabbix agent 2, now return a JSON with boolean values represented as strings (for example, `"RealTimeProtectionEnabled": "True"` 
+instead of `"RealTimeProtectionEnabled": true` returned previously) to match the output format of these items on Zabbix agent;
+-   [`oracle.ts.stats`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#oracle.ts.stats) has a new **conname** parameter to specify the 
+target container name. The JSON format of the returned data has been updated. When no **tablespace**, **type**, or **conname** is specified in the key parameters, 
+the returned data will include an additional JSON level with the container name, allowing differentiation between containers.
+-   [`net.dns.*`](/manual/config/items/itemtypes/zabbix_agent#net.dns) items can no longer be configured without the **name** parameter.
+    Although always listed as mandatory, the **name** parameter, if omitted, would previously resolve to a default value (zabbix.com), which is no longer the case.
+
+For the list of item changes that do no break compatibility, see [What's new in Zabbix 7.0.0](/manual/introduction/whatsnew700#items).</source>
+        <target>#### Itens de agent/agent2 atualizados
+
+-   [`wmi.get`](/manual/config/items/itemtypes/zabbix_agent/win_keys#wmi-get) e [`wmi.getall`](/manual/config/items/itemtypes/zabbix_agent/win_keys#wmi-getall), 
+quando usados com o Zabbix agent 2, agora retornam um JSON com valores booleanos representados como strings (por exemplo, `"RealTimeProtectionEnabled": "True"` 
+em vez de `"RealTimeProtectionEnabled": true` retornado anteriormente) para corresponder ao formato de saída desses itens no Zabbix agent;
+-   [`oracle.ts.stats`](/manual/config/items/itemtypes/zabbix_agent/zabbix_agent2#oracle.ts.stats) possui um novo parâmetro **conname** para especificar o 
+nome do container de destino. O formato JSON dos dados retornados foi atualizado. Quando nenhum **tablespace**, **type** ou **conname** for especificado nos parâmetros da chave, 
+os dados retornados incluirão um nível adicional de JSON com o nome do container, permitindo a diferenciação entre containers.
+-   Itens [`net.dns.*`](/manual/config/items/itemtypes/zabbix_agent#net.dns) não podem mais ser configurados sem o parâmetro **name**.
+    Embora sempre listado como obrigatório, o parâmetro **name**, se omitido, anteriormente era resolvido para um valor padrão (zabbix.com), o que não é mais o caso.
+
+Para a lista de alterações de itens que não quebram a compatibilidade, consulte [Novidades no Zabbix 7.0.0](/manual/introduction/whatsnew700#items).</target>
+      </trans-unit>
+      <trans-unit id="c8718bc7" xml:space="preserve">
+        <source>#### SNMP traps with Zabbix high availability
+
+Zabbix now can read SNMP trap files from the correct place in case the active node is switched in a high-availability setup.
+
+However, for this functionality to work it is required to update the time format in any bash, perl and SNMPTT scripts to "%Y-%m-%dT%H:%M:%S%z" (i.e. `2024-01-10T11:56:14+0300`).</source>
+        <target>#### Traps SNMP com alta disponibilidade do Zabbix
+
+O Zabbix agora pode ler arquivos de trap SNMP do local correto caso o nó ativo seja alternado em uma configuração de alta disponibilidade.
+
+No entanto, para que essa funcionalidade funcione, é necessário atualizar o formato de data/hora em todos os scripts bash, perl e SNMPTT para "%Y-%m-%dT%H:%M:%S%z" (ou seja, `2024-01-10T11:56:14+0300`).</target>
+      </trans-unit>
+      <trans-unit id="138b2aea" xml:space="preserve">
+        <source>#### Increased maximum size and number of dashboard widgets
+
+The default width has been increased 3 times for all widgets. Note that if you are using custom widgets, you may have to update the respective [parameters](/manual/api/changes#dashboard) of the *manifest.json* file (for example, when configuring a customized [*Clock*](/manual/api/reference/dashboard/widget_fields/clock#configuring-a-clock-widget) widget, `width` is to be changed from `4` to `12`).
+
+A widget may now be up to 72 columns in width (previously 24) and 1 to 64 rows in height (previously 2 to 32). The dashboard can therefore now hold up to 72 widgets horizontally.</source>
+        <target>#### Tamanho máximo e número de widgets do dashboard aumentados
+
+A largura padrão foi aumentada 3 vezes para todos os widgets. Observe que, se você estiver usando widgets personalizados, talvez seja necessário atualizar os respectivos [parâmetros](/manual/api/changes#dashboard) do arquivo *manifest.json* (por exemplo, ao configurar um widget [*Clock*](/manual/api/reference/dashboard/widget_fields/clock#configuring-a-clock-widget) personalizado, o parâmetro `width` deve ser alterado de `4` para `12`).
+
+Agora, um widget pode ter até 72 colunas de largura (anteriormente 24) e de 1 a 64 linhas de altura (anteriormente de 2 a 32). Portanto, o dashboard agora pode conter até 72 widgets horizontalmente.</target>
+      </trans-unit>
+      <trans-unit id="bc34d016" xml:space="preserve">
+        <source>#### Item history and Plain text widgets
+
+The new [*Item history*](/manual/web_interface/frontend_sections/dashboards/widgets/item_history) dashboard widget has replaced the *Plain text* widget, offering several improvements.
+
+Unlike the *Plain Text* widget, which only displayed the latest item data in plain text, the *Item History* widget supports various display options for multiple item types (numeric, character, log, text, and binary).
+For example, it can show progress bars or indicators, images for binary data types (useful for [browser items](/manual/config/items/itemtypes/browser)), and highlight text values (useful for [log file monitoring](/manual/config/items/itemtypes/log_items)).
+
+After the upgrade, all previously configured *Plain text* widgets will be automatically replaced with *Item history* widgets, retaining the same configuration settings.
+However, any API scripts [referencing the *Plain Text*](/manual/api/changes#dashboard) widget must be updated manually.</source>
+        <target>#### Histórico de item e widgets de Texto simples
+
+O novo widget de dashboard [*Histórico de item*](/manual/web_interface/frontend_sections/dashboards/widgets/item_history) substituiu o widget *Texto simples*, oferecendo várias melhorias.
+
+Ao contrário do widget *Texto simples*, que exibia apenas o dado mais recente do item em texto simples, o widget *Histórico de item* suporta várias opções de exibição para múltiplos tipos de item (numérico, caractere, log, texto e binário).
+Por exemplo, ele pode mostrar barras de progresso ou indicadores, imagens para tipos de dados binários (útil para [itens de navegador](/manual/config/items/itemtypes/browser)) e destacar valores de texto (útil para [monitoramento de arquivos de log](/manual/config/items/itemtypes/log_items)).
+
+Após a atualização, todos os widgets *Texto simples* previamente configurados serão automaticamente substituídos por widgets *Histórico de item*, mantendo as mesmas configurações.
+No entanto, quaisquer scripts de API que [referenciem o widget *Texto simples*](/manual/api/changes#dashboard) devem ser atualizados manualmente.</target>
+      </trans-unit>
+      <trans-unit id="c445e263" xml:space="preserve">
+        <source>#### Changes in the resolution of certain built-in macros after upgrade to 7.0.4
+
+In Zabbix 7.0.4, the behavior of resolving the macros `{HOST.CONN}`, `{HOST.DNS}`, `{HOST.IP}`, `{EVENT.CAUSE.*}`, `{EVENT.TAGS.*}`, and `{EVENT.SYMPTOMS}` has been corrected for consistency with other built-in macros. Now, they will resolve to `*UNKNOWN*` if an error occurs while evaluating their value.
+
+As a result of this change, to ensure proper functionality, it is necessary to update the media types for the following integrations: [iTop](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/itop?at=refs%2Fheads%2Frelease%2F7.0), [Jira Service Desk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira_servicedesk?at=refs%2Fheads%2Frelease%2F7.0), [ManageEngine ServiceDesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/manageengine_servicedesk?at=refs%2Fheads%2Frelease%2F7.0), [SolarWinds Service Desk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/solarwinds?at=refs%2Fheads%2Frelease%2F7.0).
+
+This change may also affect any custom scripts or integrations using the abovementioned macros.</source>
+        <target>#### Alterações na resolução de certas macros internas após a atualização para 7.0.4
+
+No Zabbix 7.0.4, o comportamento de resolução das macros `{HOST.CONN}`, `{HOST.DNS}`, `{HOST.IP}`, `{EVENT.CAUSE.*}`, `{EVENT.TAGS.*}` e `{EVENT.SYMPTOMS}` foi corrigido para garantir consistência com outras macros internas. Agora, elas serão resolvidas como `*UNKNOWN*` se ocorrer um erro ao avaliar seu valor.
+
+Como resultado dessa alteração, para garantir o funcionamento adequado, é necessário atualizar os tipos de mídia para as seguintes integrações: [iTop](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/itop?at=refs%2Fheads%2Frelease%2F7.0), [Jira Service Desk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/jira_servicedesk?at=refs%2Fheads%2Frelease%2F7.0), [ManageEngine ServiceDesk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/manageengine_servicedesk?at=refs%2Fheads%2Frelease%2F7.0), [SolarWinds Service Desk](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/media/solarwinds?at=refs%2Fheads%2Frelease%2F7.0).
+
+Essa alteração também pode afetar quaisquer scripts personalizados ou integrações que utilizem as macros mencionadas acima.</target>
+      </trans-unit>
+      <trans-unit id="8e8f1e49" xml:space="preserve">
+        <source>#### API changes
+
+See the list of [API changes](/manual/api/changes) in Zabbix 7.0.0.</source>
+        <target>#### Mudanças na API
+
+Veja a lista de [mudanças na API](/manual/api/changes) no Zabbix 7.0.0.</target>
+      </trans-unit>
+      <trans-unit id="57e1557d" xml:space="preserve">
+        <source>## Other</source>
+        <target>## Outros</target>
+      </trans-unit>
+      <trans-unit id="44c1c727" xml:space="preserve">
+        <source>
+#### Oracle DB deprecated
+
+The support for Oracle as a backend database has been deprecated since Zabbix 7.0 
+and is expected to be completely removed in future versions.</source>
+        <target>#### Oracle DB obsoleto
+
+O suporte ao Oracle como banco de dados backend está obsoleto desde o Zabbix 7.0 
+e espera-se que seja completamente removido em versões futuras.</target>
+      </trans-unit>
+      <trans-unit id="f9952ef3" xml:space="preserve">
+        <source>
+#### Software update check
+
+A software update check is now added by default to new and existing installations - Zabbix frontend will communicate to the public Zabbix endpoint to check for updates. 
+
+You can disable this check by setting AllowSoftwareUpdateCheck=0 in server [configuration](/manual/appendix/config/zabbix_server#allowsoftwareupdatecheck).</source>
+        <target>#### Verificação de atualização de software
+
+Uma verificação de atualização de software agora é adicionada por padrão a novas instalações e instalações existentes - o frontend do Zabbix se comunicará com o endpoint público do Zabbix para verificar atualizações.
+
+Você pode desabilitar essa verificação definindo AllowSoftwareUpdateCheck=0 na [configuração](/manual/appendix/config/zabbix_server#allowsoftwareupdatecheck) do server.</target>
+      </trans-unit>
+      <trans-unit id="48fce5e4" xml:space="preserve">
+        <source>
+#### Floating point values trimmed for integer items
+
+Now, if a floating point value is received for an unsigned integer item, 
+the value will be trimmed from the decimal part and saved as an integer. 
+Previously a floating point value would make an integer item unsupported.</source>
+        <target>#### Valores de ponto flutuante truncados para itens inteiros
+
+Agora, se um valor de ponto flutuante for recebido para um item inteiro sem sinal,
+o valor será truncado da parte decimal e salvo como um inteiro.
+Anteriormente, um valor de ponto flutuante tornava um item inteiro não suportado.</target>
+      </trans-unit>
+      <trans-unit id="a5652cca" xml:space="preserve">
+        <source>#### US time format
+
+Time and date displays in the frontend now conform to the US standard time/date display 
+when the default (en_US) frontend language is used.
+
+|Before|Now|
+|-----|-----|
+|![](../../../assets/en/manual/introduction/time_before.png)|![](../../../assets/en/manual/introduction/us_time_now.png)|</source>
+        <target>#### Formato de hora dos EUA
+
+As exibições de hora e data no frontend agora estão em conformidade com o padrão de exibição de hora/data dos EUA quando o idioma padrão (en_US) do frontend é usado.
+
+|Antes|Agora|
+|-----|-----|
+|![](../../../assets/en/manual/introduction/time_before.png)|![](../../../assets/en/manual/introduction/us_time_now.png)|</target>
+      </trans-unit>
+      <trans-unit id="75f79e6e" xml:space="preserve">
+        <source>
+#### Asynchronous pollers
+
+After the upgrade all agent, HTTP agent and `walk[OID]` SNMP checks will be moved to [asynchronous pollers](/manual/introduction/whatsnew700#asynchronous-pollers). Newly added `get[OID]` items use asynchronous pollers by default.</source>
+        <target>#### Pollers assíncronos
+
+Após a atualização, todas as verificações de agent, HTTP agent e SNMP `walk[OID]` serão movidas para [pollers assíncronos](/manual/introduction/whatsnew700#asynchronous-pollers). Os itens `get[OID]` recém-adicionados usam pollers assíncronos por padrão.</target>
+      </trans-unit>
+      <trans-unit id="613d692d" xml:space="preserve">
+        <source>
+#### Detecting cURL library features at runtime
+
+Previously cURL library features were detected at build time of Zabbix server, proxy or agent. If cURL features were upgraded, to make use of them the respective Zabbix component had to be recompiled.
+
+Now only a restart is required for upgraded cURL library features to become available in Zabbix. Recompilation is no longer required. This is true for Zabbix server, proxy or agent.
+
+In addition:
+
+- Minimum required build-time cURL version was raised to 7.19.1;
+- When being built Zabbix just checks if the cURL library is available (if requested) and satisfies the version requirement;
+- When issuing a runtime cURL library error the version being in use will be added (e.g. "cURL library does not support SSL/TLS (using version 7.88.1)");
+- When Zabbix server is started and SMTP authentication is logged it will write the availability of SMTP authentication of cURL library being used.</source>
+        <target>#### Detectando recursos da biblioteca cURL em tempo de execução
+
+Anteriormente, os recursos da biblioteca cURL eram detectados no momento da compilação do Zabbix server, proxy ou agent. Se os recursos do cURL fossem atualizados, para utilizá-los, o respectivo componente do Zabbix precisava ser recompilado.
+
+Agora, apenas um reinício é necessário para que os recursos atualizados da biblioteca cURL fiquem disponíveis no Zabbix. A recompilação não é mais necessária. Isso é válido para o Zabbix server, proxy ou agent.
+
+Além disso:
+
+- A versão mínima exigida do cURL em tempo de compilação foi elevada para 7.19.1;
+- Ao ser compilado, o Zabbix apenas verifica se a biblioteca cURL está disponível (se solicitado) e atende ao requisito de versão;
+- Ao emitir um erro da biblioteca cURL em tempo de execução, a versão em uso será adicionada (por exemplo, "A biblioteca cURL não suporta SSL/TLS (usando a versão 7.88.1)");
+- Quando o Zabbix server é iniciado e a autenticação SMTP é registrada, ele escreverá a disponibilidade da autenticação SMTP da biblioteca cURL em uso.</target>
+      </trans-unit>
+      <trans-unit id="6b4bbd0e" xml:space="preserve">
+        <source>#### Item timeout configuration changes
+
+Upon upgrade, [global timeouts](/manual/web_interface/frontend_sections/administration/general#timeouts) for all supported item types will be set based on the [`Timeout`](/manual/appendix/config/zabbix_server#timeout) parameter value from the server configuration file.
+If a proxy is configured, then, by default, it will use the server's global timeout settings.
+
+When using an upgraded server (version 7.0.0 or newer) with an older proxy or agent, the proxy or agent will work as before:
+
+- the proxy will use the [`Timeout`](/manual/appendix/config/zabbix_proxy#timeout) parameter from the proxy configuration file;
+- the agent will use the [`Timeout`](/manual/appendix/config/zabbix_agentd#timeout) parameter from the agent configuration file.
+
+The timeout parameters have been removed from the configuration files of [Modbus](/manual/appendix/config/zabbix_agent2_plugins/modbus_plugin) and [MQTT](/manual/appendix/config/zabbix_agent2_plugins/mqtt_plugin) plugins.
+The request execution timeouts can now be set using the [item configuration](/manual/config/items/item#configuration) form.</source>
+        <target>#### Alterações na configuração do timeout do item
+
+Após a atualização, os [timeouts globais](/manual/web_interface/frontend_sections/administration/general#timeouts) para todos os tipos de item suportados serão definidos com base no valor do parâmetro [`Timeout`](/manual/appendix/config/zabbix_server#timeout) do arquivo de configuração do server.
+Se um proxy estiver configurado, por padrão, ele usará as configurações globais de timeout do server.
+
+Ao usar um server atualizado (versão 7.0.0 ou mais recente) com um proxy ou agent mais antigo, o proxy ou agent funcionará como antes:
+
+- o proxy usará o parâmetro [`Timeout`](/manual/appendix/config/zabbix_proxy#timeout) do arquivo de configuração do proxy;
+- o agent usará o parâmetro [`Timeout`](/manual/appendix/config/zabbix_agentd#timeout) do arquivo de configuração do agent.
+
+Os parâmetros de timeout foram removidos dos arquivos de configuração dos plugins [Modbus](/manual/appendix/config/zabbix_agent2_plugins/modbus_plugin) e [MQTT](/manual/appendix/config/zabbix_agent2_plugins/mqtt_plugin).
+Os timeouts de execução das requisições agora podem ser definidos usando o formulário de [configuração do item](/manual/config/items/item#configuration).</target>
+      </trans-unit>
+      <trans-unit id="72d926a0" xml:space="preserve">
+        <source>#### Browser items
+
+A new item type - [Browser item](/manual/config/items/itemtypes/browser) - has been added to Zabbix, enabling the monitoring of complex websites and web applications using a browser.
+Browser items allow the execution of user-defined JavaScript code to simulate browser-related actions such as clicking, entering text, navigating through web pages, etc.
+
+Additionally, this feature adds the following changes:
+
+-   [Website by Browser](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/website_browser) template has been added to [templates out of the box](/manual/config/templates_out_of_the_box);
+-   ITEM\_TYPE\_BROWSER (22) item type has been added to [template](/manual/xml_export_import/templates) or [host](/manual/xml_export_import/hosts) item, low-level discovery rule, and item prototype configuration export/import;
+-   `StartBrowserPollers` and `WebDriverURL` Zabbix [server](/manual/appendix/config/zabbix_server#webdriverurl)/[proxy](/manual/appendix/config/zabbix_proxy#webdriverurl) configuration file parameters have been added;
+-   Browser item timeout has been added to [proxy](/manual/distributed_monitoring/proxies#configuration) timeouts or [global](/manual/web_interface/frontend_sections/administration/general#timeouts) timeouts (if a proxy is not used);
+-   `-w &lt;webdriver url&gt;` command-line parameter for enabling browser monitoring has been added to the [`zabbix_js` command-line utility](/manual/concepts/js).</source>
+        <target>#### Itens de navegador
+
+Um novo tipo de item - [Item de navegador](/manual/config/items/itemtypes/browser) - foi adicionado ao Zabbix, permitindo o monitoramento de sites e aplicações web complexas usando um navegador.
+Itens de navegador permitem a execução de código JavaScript definido pelo usuário para simular ações relacionadas ao navegador, como clicar, inserir texto, navegar por páginas da web, etc.
+
+Além disso, este recurso adiciona as seguintes alterações:
+
+-   O template [Website by Browser](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/app/website_browser) foi adicionado aos [templates prontos para uso](/manual/config/templates_out_of_the_box);
+-   O tipo de item ITEM\_TYPE\_BROWSER (22) foi adicionado à exportação/importação de configuração de item, regra de descoberta de baixo nível e protótipo de item de [template](/manual/xml_export_import/templates) ou [host](/manual/xml_export_import/hosts);
+-   Os parâmetros de arquivo de configuração do Zabbix [server](/manual/appendix/config/zabbix_server#webdriverurl)/[proxy](/manual/appendix/config/zabbix_proxy#webdriverurl) `StartBrowserPollers` e `WebDriverURL` foram adicionados;
+-   O timeout do item de navegador foi adicionado aos timeouts do [proxy](/manual/distributed_monitoring/proxies#configuration) ou aos [timeouts globais](/manual/web_interface/frontend_sections/administration/general#timeouts) (se um proxy não for usado);
+-   O parâmetro de linha de comando `-w &lt;webdriver url&gt;` para habilitar o monitoramento de navegador foi adicionado à [utilidade de linha de comando `zabbix_js`](/manual/concepts/js).</target>
+      </trans-unit>
+      <trans-unit id="31ba4eba" xml:space="preserve">
+        <source>
+#### Concurrency in network discovery
+
+In the new version the network discovery process has been reworked to allow concurrency between service checks. 
+A new discovery manager process has been added along with a configurable number of discovery workers (or threads). The discovery manager 
+processes discovery rules and creates a discovery job per each rule with tasks (service checks). The service checks are picked up and 
+performed by the discovery workers.
+
+The [StartDiscoverers](/manual/appendix/config/zabbix_server#startdiscoverers) parameter now determines the total number of available discovery workers for discovery. 
+The default number of StartDiscoverers has been upped from 1 to 5, and the range from 0-250 to 0-1000. The `discoverer` processes from previous Zabbix versions have been dropped.
+
+Additionally, the number of available workers per each rule is now configurable in the frontend. This parameter is optional. 
+During the upgrade it will be set to "One" as in previous Zabbix versions. </source>
+        <target>#### Concorrência na descoberta de rede
+
+Na nova versão, o processo de descoberta de rede foi reformulado para permitir a concorrência entre as verificações de serviço.
+Um novo processo de gerenciador de descoberta foi adicionado juntamente com um número configurável de workers de descoberta (ou threads). O gerenciador de descoberta
+processa as regras de descoberta e cria um job de descoberta para cada regra com tarefas (verificações de serviço). As verificações de serviço são coletadas e
+executadas pelos workers de descoberta.
+
+O parâmetro [StartDiscoverers](/manual/appendix/config/zabbix_server#startdiscoverers) agora determina o número total de workers de descoberta disponíveis para a descoberta.
+O número padrão de StartDiscoverers foi aumentado de 1 para 5, e o intervalo de 0-250 para 0-1000. Os processos `discoverer` das versões anteriores do Zabbix foram removidos.
+
+Além disso, o número de workers disponíveis para cada regra agora é configurável no frontend. Este parâmetro é opcional.
+Durante a atualização, ele será definido como "Um", como nas versões anteriores do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="62464d3d" xml:space="preserve">
+        <source>#### Icons replaced by fonts
+
+All icons in the frontend have been switched from icon image sheets to fonts.</source>
+        <target>#### Ícones substituídos por fontes
+
+Todos os ícones no frontend foram trocados de imagens para fontes.</target>
+      </trans-unit>
+      <trans-unit id="f0c57a0b" xml:space="preserve">
+        <source>#### Latest data filter
+
+In *Monitoring* → [*Latest data*](/manual/web_interface/frontend_sections/monitoring/latest_data), the subfilter and data are no longer displayed by default if the filter is not set.
+Note, however, that previously [saved filters](/manual/web_interface/frontend_sections/monitoring/latest_data#saving-filter) that were set using only the subfilter remain unaffected.
+In such cases, the subfilter will remain visible, and data will be displayed even without the main filter being set.</source>
+        <target>#### Filtro de dados mais recentes
+
+Em *Monitoramento* → [*Dados mais recentes*](/manual/web_interface/frontend_sections/monitoring/latest_data), o subfiltro e os dados não são mais exibidos por padrão se o filtro não estiver definido.
+Observe, no entanto, que os [filtros salvos](/manual/web_interface/frontend_sections/monitoring/latest_data#saving-filter) anteriormente que foram definidos usando apenas o subfiltro permanecem inalterados.
+Nesses casos, o subfiltro permanecerá visível e os dados serão exibidos mesmo sem que o filtro principal seja definido.</target>
+      </trans-unit>
+      <trans-unit id="c483ec8d" xml:space="preserve">
+        <source>#### Configuration parameters
+
+The default value for several configuration parameters has been changed:
+
+-    [BufferSize](/manual/appendix/config/zabbix_agent2#buffersize) configuration parameter for Zabbix agent 2 has been increased from 100 to 1000;
+-    [Plugins.&lt;PluginName&gt;.System.Capacity](/manual/appendix/config/zabbix_agent2#plugins.systemcapacity) configuration parameter for Zabbix agent 2 has been increased from 100 to 1000 (maximum). Note that the parameter `Plugins.&lt;PluginName&gt;.Capacity`, deprecated in Zabbix 6.0, has been removed completely;
+-    [StartAgents](/manual/appendix/config/zabbix_agentd#startagents) configuration parameter for Zabbix agent has been increased from 3 to 10. Note in packaging that for smaller systems (i.e. Raspberry Pi) the default value may remain 3.
+
+These changes do not affect existing installations where these parameters are explicitly set.</source>
+        <target>#### Parâmetros de configuração
+
+O valor padrão de vários parâmetros de configuração foi alterado:
+
+-    O parâmetro de configuração [BufferSize](/manual/appendix/config/zabbix_agent2#buffersize) para o Zabbix agent 2 foi aumentado de 100 para 1000;
+-    O parâmetro de configuração [Plugins.&lt;PluginName&gt;.System.Capacity](/manual/appendix/config/zabbix_agent2#plugins.systemcapacity) para o Zabbix agent 2 foi aumentado de 100 para 1000 (máximo). Observe que o parâmetro `Plugins.&lt;PluginName&gt;.Capacity`, obsoleto no Zabbix 6.0, foi removido completamente;
+-    O parâmetro de configuração [StartAgents](/manual/appendix/config/zabbix_agentd#startagents) para o Zabbix agent foi aumentado de 3 para 10. Observe que, para sistemas menores (ou seja, Raspberry Pi), o valor padrão pode permanecer 3.
+
+Essas alterações não afetam instalações existentes onde esses parâmetros estão definidos explicitamente.</target>
+      </trans-unit>
+      <trans-unit id="cf88e75a" xml:space="preserve">
+        <source>#### Aggregate calculations
+
+Several aggregate functions have been updated. Now:
+
+-   Aggregate functions now also support non-numeric types for calculation. This may be useful, for example, with the [count](/manual/appendix/functions/aggregate#count) and [count_foreach](/manual/appendix/functions/aggregate/foreach#additional-parameters) functions.
+-   The [count](/manual/appendix/functions/aggregate#count) and [count_foreach](/manual/appendix/functions/aggregate/foreach#additional-parameters) aggregate functions support optional parameters *operator* and *pattern*, which can be used to fine-tune item filtering and only count values that match given criteria.
+-   All [foreach functions](/manual/appendix/functions/aggregate/foreach) no longer include unsupported items in the count.
+-   The function **[last_foreach](/manual/appendix/functions/aggregate/foreach#time-period)**, previously configured to ignore the time period argument, accepts it as an optional parameter.</source>
+        <target>#### Cálculos agregados
+
+Várias funções agregadas foram atualizadas. Agora:
+
+-   As funções agregadas agora também suportam tipos não numéricos para cálculo. Isso pode ser útil, por exemplo, com as funções [count](/manual/appendix/functions/aggregate#count) e [count_foreach](/manual/appendix/functions/aggregate/foreach#additional-parameters).
+-   As funções agregadas [count](/manual/appendix/functions/aggregate#count) e [count_foreach](/manual/appendix/functions/aggregate/foreach#additional-parameters) suportam os parâmetros opcionais *operator* e *pattern*, que podem ser usados para ajustar a filtragem de items e contar apenas valores que correspondam a determinados critérios.
+-   Todas as [funções foreach](/manual/appendix/functions/aggregate/foreach) não incluem mais items não suportados na contagem.
+-   A função **[last_foreach](/manual/appendix/functions/aggregate/foreach#time-period)**, anteriormente configurada para ignorar o argumento de período de tempo, agora o aceita como parâmetro opcional.</target>
+      </trans-unit>
+      <trans-unit id="e970b3e1" xml:space="preserve">
+        <source>#### Old numeric (float) value type dropped
+
+Since Zabbix 5.0, numeric (float) data type supports precision of approximately 15 digits and range from approximately -1.79E+308 to 1.79E+308.
+The old numeric type was disabled but still supported. As of Zabbix 6.4, it was deprecated, and starting with Zabbix 7.0, it has been fully removed.
+
+If your installation has not been upgraded to use numeric values of extended range, the following warning is displayed in *Reports* → [*System information*](/manual/web_interface/frontend_sections/reports/status_of_zabbix):
+"Database history tables upgraded: No. Support for the old numeric type is deprecated. Please upgrade to numeric values of extended range".
+
+When upgrading to Zabbix 7.0, the following databases are upgraded **automatically**:
+
+-   MySQL
+-   PostgreSQL/TimescaleDB (without compression)
+-   Oracle
+
+However, for Oracle, older MySQL versions, and large installations, it is recommended to upgrade the data type manually before upgrading to Zabbix 7.0.
+
+For TimescaleDB with compression, the database must be upgraded **manually**.
+
+For upgrade details, see [Upgrading to numeric values of extended range](/manual/appendix/install/db_float_range).</source>
+        <target>#### Tipo de valor numérico antigo (float) removido
+
+Desde o Zabbix 5.0, o tipo de dado numérico (float) suporta precisão de aproximadamente 15 dígitos e intervalo de aproximadamente -1,79E+308 a 1,79E+308.
+O tipo numérico antigo foi desabilitado, mas ainda era suportado. A partir do Zabbix 6.4, ele foi depreciado e, a partir do Zabbix 7.0, foi totalmente removido.
+
+Se sua instalação não foi atualizada para usar valores numéricos de intervalo estendido, o seguinte aviso é exibido em *Relatórios* → [*Informações do sistema*](/manual/web_interface/frontend_sections/reports/status_of_zabbix):
+"Tabelas de histórico do banco de dados atualizadas: Não. O suporte ao tipo numérico antigo está depreciado. Atualize para valores numéricos de intervalo estendido".
+
+Ao atualizar para o Zabbix 7.0, os seguintes bancos de dados são atualizados **automaticamente**:
+
+-   MySQL
+-   PostgreSQL/TimescaleDB (sem compressão)
+-   Oracle
+
+No entanto, para Oracle, versões antigas do MySQL e instalações grandes, recomenda-se atualizar o tipo de dado manualmente antes de atualizar para o Zabbix 7.0.
+
+Para TimescaleDB com compressão, o banco de dados deve ser atualizado **manualmente**.
+
+Para detalhes sobre a atualização, consulte [Atualizando para valores numéricos de intervalo estendido](/manual/appendix/install/db_float_range).</target>
+      </trans-unit>
+      <trans-unit id="c9c41e36" xml:space="preserve">
+        <source>#### Setting Windows agent service startup type
+
+The option to set the startup type of the Zabbix [agent](/manual/concepts/agent#options)/[agent 2](/manual/concepts/agent2#options) Windows service (`-S --startup-type`) has been added.
+This option allows configuring the agent/agent 2 service to start automatically at Windows startup (`automatic`), after the automatically started services have completed startup (`delayed`), when started manually by a user or application (`manual`) or to disable the service entirely (`disabled`).
+
+When performing [Windows agent installation from MSI](/manual/installation/install_from_packages/win_msi), the default startup type on Windows Server 2008/Vista and later versions is now `delayed` if not specified otherwise in the `STARTUPTYPE` [command-line parameter](/manual/installation/install_from_packages/win_msi#installation-from-command-line).
+This improves the reliability and performance of the Zabbix agent/agent 2 Windows service, particularly during system restarts.</source>
+        <target>#### Definindo o tipo de inicialização do serviço do agent no Windows
+
+A opção para definir o tipo de inicialização do serviço do [agent](/manual/concepts/agent#options)/[agent 2](/manual/concepts/agent2#options) do Zabbix no Windows (`-S --startup-type`) foi adicionada.
+Esta opção permite configurar o serviço do agent/agent 2 para iniciar automaticamente na inicialização do Windows (`automatic`), após a inicialização dos serviços iniciados automaticamente ter sido concluída (`delayed`), quando iniciado manualmente por um usuário ou aplicativo (`manual`) ou para desabilitar o serviço completamente (`disabled`).
+
+Ao realizar a [instalação do agent do Windows a partir do MSI](/manual/installation/install_from_packages/win_msi), o tipo de inicialização padrão no Windows Server 2008/Vista e versões posteriores agora é `delayed` se não for especificado de outra forma no parâmetro de linha de comando `STARTUPTYPE` [parâmetro de linha de comando](/manual/installation/install_from_packages/win_msi#installation-from-command-line).
+Isso melhora a confiabilidade e o desempenho do serviço do agent/agent 2 do Zabbix no Windows, especialmente durante reinicializações do sistema.</target>
+      </trans-unit>
+      <trans-unit id="560b5bde" xml:space="preserve">
+        <source>#### Templates
+
+For new templates and changes to existing templates, see [Template changes](/manual/installation/template_changes#changes-in-7.0.0).</source>
+        <target>#### Templates
+
+Para novos templates e alterações em templates existentes, consulte [Alterações em templates](/manual/installation/template_changes#changes-in-7.0.0).</target>
+      </trans-unit>
+      <trans-unit id="b676e1e0" xml:space="preserve">
+        <source>#### New directory structure for database-related files
+
+When [installing Zabbix from packages](/manual/installation/install_from_packages) and preparing the database schema, the location of database-related files has changed to better correspond to the file structure in the sources:
+
+-   **Base initialization files** (`schema.sql`, `data.sql`, `images.sql`) are located at the root of the database directory.
+-   **Optional files/patches** for [upgrading database tables](/manual/appendix/install/db_primary_keys) are located in the `option-patches` directory.
+-   **Database extensions and addons** are now subdirectories, named after the extension and located in the respective database directory.
+-   **TimescaleDB-specific changes:**
+    -   The abbreviation `tsdb` has been replaced by `timescaledb`.
+    -   The `option-patches` directory includes `with-compression` and `without-compression` subdirectories;
+        these contain optional files/patches for [upgrading database tables](/manual/appendix/install/db_primary_keys#postgresql-timescaledb) depending on [TimescaleDB compression](/manual/appendix/install/timescaledb#timescaledb-compression) settings.
+    -   The hypertable schema creation file for TimescaleDB has been moved to `database/postgresql/timescaledb/schema.sql`.
+
+Additionally, please note the following changes:
+
+-   All `history_pk_*.sql` files have been renamed to `history_upgrade_*.sql`, and a `trends_upgrade.sql` file has been added to improve database upgrade scripts.
+-   The `double.sql` file has been removed due to the [removal of old numeric (float) value type](#old-numeric-float-value-type-dropped).
+
+Below is a comparison of the previous and current directory structure for MySQL and PostgreSQL databases.
+
+```ini
+# Previous:                                         # Current:
+
+database                                            database
+├── mysql                                           ├── mysql
+│  ├── data.sql                                     │  ├── option-patches
+│  ├── double.sql                                   │  │  └── history_upgrade_prepare.sql
+│  ├── history_pk_prepare.sql                       │  ├── data.sql
+│  ├── images.sql                                   │  ├── images.sql
+│  └── schema.sql                                   │  └── schema.sql
+│                                                   │
+│                                                   │
+├── postgresql                                      ├── postgresql
+│  ├── tsdb_history_pk_upgrade_no_compression       │  ├── option-patches
+│  │  ├── history_pk.sql                            │  │  └── history_upgrade_prepare.sql
+│  │  ├── history_pk_log.sql                        │  ├── timescaledb
+│  │  ├── history_pk_str.sql                        │  │  ├── option-patches
+│  │  ├── history_pk_text.sql                       │  │  │  ├── with-compression
+│  │  └── history_pk_uint.sql                       │  │  │  │  ├── history_upgrade.sql
+│  ├── tsdb_history_pk_upgrade_with_compression     │  │  │  │  ├── history_upgrade_log.sql
+│  │  ├── history_pk.sql                            │  │  │  │  ├── history_upgrade_str.sql
+│  │  ├── history_pk_log.sql                        │  │  │  │  ├── history_upgrade_text.sql
+│  │  ├── history_pk_str.sql                        │  │  │  │  ├── history_upgrade_uint.sql
+│  │  ├── history_pk_text.sql                       │  │  │  │  └── trends_upgrade.sql
+│  │  └── history_pk_uint.sql                       │  │  │  └── without-compression
+│  ├── data.sql                                     │  │  │     ├── history_upgrade.sql
+│  ├── double.sql                                   │  │  │     ├── history_upgrade_log.sql
+│  ├── history_pk_prepare.sql                       │  │  │     ├── history_upgrade_str.sql
+│  ├── images.sql                                   │  │  │     ├── history_upgrade_text.sql
+│  ├── schema.sql                                   │  │  │     ├── history_upgrade_uint.sql
+│  └── timescaledb.sql                              │  │  │     └── trends_upgrade.sql
+│                                                   │  │  └── schema.sql
+│                                                   │  ├── data.sql
+│                                                   │  ├── images.sql
+│                                                   │  └── schema.sql
+├── ...                                             ├── ...
+```
+
+Please update your scripts, if any, containing references to the previous directory structure or files.</source>
+        <target>#### Nova estrutura de diretórios para arquivos relacionados ao banco de dados
+
+Ao [instalar o Zabbix a partir de pacotes](/manual/installation/install_from_packages) e preparar o schema do banco de dados, a localização dos arquivos relacionados ao banco de dados foi alterada para corresponder melhor à estrutura de arquivos nas fontes:
+
+-   **Arquivos de inicialização base** (`schema.sql`, `data.sql`, `images.sql`) estão localizados na raiz do diretório do banco de dados.
+-   **Arquivos/patches opcionais** para [atualização de tabelas do banco de dados](/manual/appendix/install/db_primary_keys) estão localizados no diretório `option-patches`.
+-   **Extensões e complementos do banco de dados** agora são subdiretórios, nomeados de acordo com a extensão e localizados no respectivo diretório do banco de dados.
+-   **Alterações específicas do TimescaleDB:**
+    -   A abreviação `tsdb` foi substituída por `timescaledb`.
+    -   O diretório `option-patches` inclui os subdiretórios `with-compression` e `without-compression`;
+        estes contêm arquivos/patches opcionais para [atualização de tabelas do banco de dados](/manual/appendix/install/db_primary_keys#postgresql-timescaledb) dependendo das configurações de [compressão do TimescaleDB](/manual/appendix/install/timescaledb#timescaledb-compression).
+    -   O arquivo de criação do schema hypertable para o TimescaleDB foi movido para `database/postgresql/timescaledb/schema.sql`.
+
+Além disso, observe as seguintes alterações:
+
+-   Todos os arquivos `history_pk_*.sql` foram renomeados para `history_upgrade_*.sql`, e um arquivo `trends_upgrade.sql` foi adicionado para melhorar os scripts de atualização do banco de dados.
+-   O arquivo `double.sql` foi removido devido à [remoção do antigo tipo de valor numérico (float)](#old-numeric-float-value-type-dropped).
+
+Abaixo está uma comparação da estrutura de diretórios anterior e atual para os bancos de dados MySQL e PostgreSQL.
+
+```ini
+# Anterior:                                         # Atual:
+
+database                                            database
+├── mysql                                           ├── mysql
+│  ├── data.sql                                     │  ├── option-patches
+│  ├── double.sql                                   │  │  └── history_upgrade_prepare.sql
+│  ├── history_pk_prepare.sql                       │  ├── data.sql
+│  ├── images.sql                                   │  ├── images.sql
+│  └── schema.sql                                   │  └── schema.sql
+│                                                   │
+│                                                   │
+├── postgresql                                      ├── postgresql
+│  ├── tsdb_history_pk_upgrade_no_compression       │  ├── option-patches
+│  │  ├── history_pk.sql                            │  │  └── history_upgrade_prepare.sql
+│  │  ├── history_pk_log.sql                        │  ├── timescaledb
+│  │  ├── history_pk_str.sql                        │  │  ├── option-patches
+│  │  ├── history_pk_text.sql                       │  │  │  ├── with-compression
+│  │  └── history_pk_uint.sql                       │  │  │  │  ├── history_upgrade.sql
+│  ├── tsdb_history_pk_upgrade_with_compression     │  │  │  │  ├── history_upgrade_log.sql
+│  │  ├── history_pk.sql                            │  │  │  │  ├── history_upgrade_str.sql
+│  │  ├── history_pk_log.sql                        │  │  │  │  ├── history_upgrade_text.sql
+│  │  ├── history_pk_str.sql                        │  │  │  │  ├── history_upgrade_uint.sql
+│  │  ├── history_pk_text.sql                       │  │  │  │  └── trends_upgrade.sql
+│  │  └── history_pk_uint.sql                       │  │  │  └── without-compression
+│  ├── data.sql                                     │  │  │     ├── history_upgrade.sql
+│  ├── double.sql                                   │  │  │     ├── history_upgrade_log.sql
+│  ├── history_pk_prepare.sql                       │  │  │     ├── history_upgrade_str.sql
+│  ├── images.sql                                   │  │  │     ├── history_upgrade_text.sql
+│  ├── schema.sql                                   │  │  │     ├── history_upgrade_uint.sql
+│  └── timescaledb.sql                              │  │  │     └── trends_upgrade.sql
+│                                                   │  │  └── schema.sql
+│                                                   │  ├── data.sql
+│                                                   │  ├── images.sql
+│                                                   │  └── schema.sql
+├── ...                                             ├── ...
+```
+
+Atualize seus scripts, se houver, que contenham referências à estrutura de diretórios ou arquivos anteriores.</target>
+      </trans-unit>
+      <trans-unit id="dcc966d6" xml:space="preserve">
+        <source>#### JSON protocol for passive agent checks
+
+A JSON-based protocol for [passive agent checks](/manual/appendix/items/activepassive#passive-checks) has been implemented. 
+
+For compatibility with older agents, a failover to the old plaintext protocol has been added. If the agent returns "ZBX_NOTSUPPORTED", Zabbix will cache the interface as old protocol and retry the check by sending only the plaintext item key.
+
+[Zabbix get](/manual/concepts/get) can now be run with a new option `-P --protocol &lt;value&gt;` where "value" is either: 
+
+-   auto - connect using JSON protocol, fall back and retry with plaintext protocol (default); 
+-   json - connect using JSON protocol key; 
+-   plaintext - connect using plaintext protocol where just the item key is sent.
+
+If an item key is not supported, Zabbix get will now return the exit code `1` instead of `0`.</source>
+        <target>#### Protocolo JSON para verificações passivas do agent
+
+Um protocolo baseado em JSON para [verificações passivas do agent](/manual/appendix/items/activepassive#passive-checks) foi implementado.
+
+Para compatibilidade com agents mais antigos, foi adicionado um failover para o antigo protocolo de texto simples. Se o agent retornar "ZBX_NOTSUPPORTED", o Zabbix irá armazenar em cache a interface como protocolo antigo e tentar novamente a verificação enviando apenas a chave do item em texto simples.
+
+O [Zabbix get](/manual/concepts/get) agora pode ser executado com uma nova opção `-P --protocol &lt;valor&gt;`, onde "valor" pode ser:
+
+-   auto - conecta usando o protocolo JSON, faz fallback e tenta novamente com o protocolo de texto simples (padrão);
+-   json - conecta usando a chave do protocolo JSON;
+-   plaintext - conecta usando o protocolo de texto simples, onde apenas a chave do item é enviada.
+
+Se uma chave de item não for suportada, o Zabbix get agora retornará o código de saída `1` em vez de `0`.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

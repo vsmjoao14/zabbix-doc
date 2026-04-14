@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/guides/monitor_mysql.md">
+    <body>
+      <trans-unit id="b4128477" xml:space="preserve">
+        <source># 4 Monitor MySQL with Zabbix agent 2</source>
+        <target># 4 Monitorar MySQL com o Zabbix agent 2</target>
+      </trans-unit>
+      <trans-unit id="2185307b" xml:space="preserve">
+        <source>#### Introduction
+
+This page walks you through the steps required to start basic monitoring of a MySQL server.
+
+To monitor a MySQL server, there are several approaches: Zabbix agent, Zabbix agent 2, or the Open Database Connectivity (ODBC) standard.
+The primary focus of this guide is on monitoring a MySQL server with Zabbix agent 2, which is the **recommended** approach due to its seamless configuration across various setups.
+However, this page also offers instructions for the [other approaches](#other-approaches-to-monitor-mysql), so feel free to choose the one that best suits your requirements.</source>
+        <target>#### Introdução
+
+Esta página orienta você nas etapas necessárias para iniciar o monitoramento básico de um servidor MySQL.
+
+Para monitorar um servidor MySQL, existem várias abordagens: agent Zabbix, agent Zabbix 2 ou o padrão Open Database Connectivity (ODBC).
+O foco principal deste guia é o monitoramento de um servidor MySQL com o agent Zabbix 2, que é a abordagem **recomendada** devido à sua configuração simplificada em diferentes ambientes.
+No entanto, esta página também oferece instruções para as [outras abordagens](#outras-abordagens-para-monitorar-o-mysql), portanto, fique à vontade para escolher a que melhor se adapta às suas necessidades.</target>
+      </trans-unit>
+      <trans-unit id="831aae47" xml:space="preserve">
+        <source>**Who this guide is for**
+
+This guide is designed for new Zabbix users and contains the minimum set of steps required to enable basic monitoring of a MySQL server.
+If you are looking for deep customization options or require more advanced configuration, see the [Configuration](/manual/config) section of Zabbix manual.</source>
+        <target>**Para quem é este guia**
+
+Este guia foi desenvolvido para novos usuários do Zabbix e contém o conjunto mínimo de etapas necessárias para habilitar o monitoramento básico de um servidor MySQL.
+Se você procura opções de personalização avançadas ou precisa de uma configuração mais avançada, consulte a seção [Configuração](/manual/config) do manual do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="2fd1df9d" xml:space="preserve">
+        <source>**Prerequisites**
+
+Before proceeding with this guide, you need to [download and install](https://www.zabbix.com/download) Zabbix server, Zabbix frontend and Zabbix agent 2 according to the instructions for your OS.
+
+Depending on your environment, some steps in this guide may slightly differ.
+This guide is based on an environment running Ubuntu.</source>
+        <target>**Pré-requisitos**
+
+Antes de prosseguir com este guia, você precisa [baixar e instalar](https://www.zabbix.com/download) o Zabbix server, o Zabbix frontend e o Zabbix agent 2 de acordo com as instruções para o seu sistema operacional.
+
+Dependendo do seu ambiente, algumas etapas deste guia podem ser ligeiramente diferentes.
+Este guia é baseado em um ambiente rodando Ubuntu.</target>
+      </trans-unit>
+      <trans-unit id="ae0ef261" xml:space="preserve">
+        <source>#### Create MySQL user
+
+To monitor a MySQL server, Zabbix requires access to it and its processes.
+Your MySQL installation already has a user with the required level of access (the user "zabbix" that was created when installing Zabbix),
+however, this user has more privileges than necessary for simple monitoring (privileges to DROP databases, DELETE entries from tables, etc.).
+Therefore, a MySQL user for the purpose of *only* monitoring the MySQL server needs to be created.
+
+1\. Connect to the MySQL client, create a "zbx_monitor" user (replace *&lt;password&gt;* for the "zbx_monitor" user with a password of your choice),
+and [GRANT](https://dev.mysql.com/doc/refman/8.0/en/grant.html) the necessary privileges to the user:
+
+    mysql -u root -p
+    # Enter password:
+
+    mysql&gt; CREATE USER 'zbx_monitor'@'%' IDENTIFIED BY '&lt;password&gt;';
+    mysql&gt; GRANT REPLICATION CLIENT,PROCESS,SHOW DATABASES,SHOW VIEW ON *.* TO 'zbx_monitor'@'%';
+    mysql&gt; quit;
+
+Once the user is created, you can move on to the next step.</source>
+        <target>#### Criar usuário MySQL
+
+Para monitorar um servidor MySQL, o Zabbix requer acesso a ele e seus processos.
+Sua instalação do MySQL já possui um usuário com o nível de acesso necessário (o usuário "zabbix" que foi criado ao instalar o Zabbix),
+no entanto, este usuário possui mais privilégios do que o necessário para uma simples monitoração (privilégios para DROP de bancos de dados, DELETE de entradas de tabelas, etc.).
+Portanto, um usuário MySQL para o propósito de *apenas* monitorar o servidor MySQL precisa ser criado.
+
+1\. Conecte-se ao cliente MySQL, crie um usuário "zbx_monitor" (substitua *&lt;password&gt;* para o usuário "zbx_monitor" por uma senha de sua escolha),
+e [GRANT](https://dev.mysql.com/doc/refman/8.0/en/grant.html) os privilégios necessários ao usuário:
+
+    mysql -u root -p
+    # Digite a senha:
+
+    mysql&gt; CREATE USER 'zbx_monitor'@'%' IDENTIFIED BY '&lt;password&gt;';
+    mysql&gt; GRANT REPLICATION CLIENT,PROCESS,SHOW DATABASES,SHOW VIEW ON *.* TO 'zbx_monitor'@'%';
+    mysql&gt; quit;
+
+Depois que o usuário for criado, você pode passar para o próximo passo.</target>
+      </trans-unit>
+      <trans-unit id="e6607c21" xml:space="preserve">
+        <source>#### Configure Zabbix frontend
+
+1\. Log into Zabbix frontend.
+
+2\. [Create a host](/manual/config/hosts/host) in Zabbix web interface:
+
+-   In the *Host name* field, enter a host name (e.g., "MySQL server").
+-   In the *Templates* field, type or select the template "MySQL by Zabbix agent 2" that will be [linked](/manual/config/templates/linking) to the host.
+-   In the *Host groups* field, type or select a host group (e.g., "Databases").
+-   In the *Interfaces* field, add an interface of type "Agent" and specify your MySQL server IP address.
+    This guide uses "127.0.0.1" (localhost) for monitoring a MySQL server that is installed on the same machine as Zabbix server and Zabbix agent 2.
+
+![](../../../assets/en/manual/guides/mysql_host.png){width="600"}
+
+-   In the *Macros* tab, switch to *Inherited and host macros*, look for the following macros and click on *Change* next to the macro value to update it:
+    -   {$MYSQL.DSN} - set the data source of the MySQL server (the [connection string of a named session](/manual/appendix/config/zabbix_agent2_plugins/mysql_plugin#parameters) from the MySQL Zabbix agent 2 plugin configuration file).
+        This guide uses the default data source "tcp://localhost:3306" for monitoring a MySQL server that is installed on the same machine as Zabbix server and Zabbix agent 2.
+    -   {$MYSQL.PASSWORD} - set the password of the previously [created MySQL user](#create-mysql-user) "zbx_monitor".
+    -   {$MYSQL.USER} - set the name of the previously [created MySQL user](#create-mysql-user) "zbx_monitor".
+
+![](../../../assets/en/manual/guides/mysql_macros.png){width="600"}
+
+3\. Click on *Add* to add the host. This host will represent your MySQL server.</source>
+        <target>#### Configure o frontend do Zabbix
+
+1\. Faça login no frontend do Zabbix.
+
+2\. [Crie um host](/manual/config/hosts/host) na interface web do Zabbix:
+
+-   No campo *Nome do host*, insira um nome de host (por exemplo, "Servidor MySQL").
+-   No campo *Templates*, digite ou selecione o template "MySQL by Zabbix agent 2" que será [vinculado](/manual/config/templates/linking) ao host.
+-   No campo *Grupos de hosts*, digite ou selecione um grupo de hosts (por exemplo, "Databases").
+-   No campo *Interfaces*, adicione uma interface do tipo "Agent" e especifique o endereço IP do seu servidor MySQL.
+    Este guia usa "127.0.0.1" (localhost) para monitorar um servidor MySQL que está instalado na mesma máquina que o Zabbix server e o Zabbix agent 2.
+
+![](../../../assets/en/manual/guides/mysql_host.png){width="600"}
+
+-   Na guia *Macros*, alterne para *Macros herdadas e do host*, procure as seguintes macros e clique em *Alterar* ao lado do valor da macro para atualizá-lo:
+    -   {$MYSQL.DSN} - defina a fonte de dados do servidor MySQL (a [string de conexão de uma sessão nomeada](/manual/appendix/config/zabbix_agent2_plugins/mysql_plugin#parameters) do arquivo de configuração do plugin MySQL do Zabbix agent 2).
+        Este guia usa a fonte de dados padrão "tcp://localhost:3306" para monitorar um servidor MySQL que está instalado na mesma máquina que o Zabbix server e o Zabbix agent 2.
+    -   {$MYSQL.PASSWORD} - defina a senha do [usuário MySQL criado anteriormente](#create-mysql-user) "zbx_monitor".
+    -   {$MYSQL.USER} - defina o nome do [usuário MySQL criado anteriormente](#create-mysql-user) "zbx_monitor".
+
+![](../../../assets/en/manual/guides/mysql_macros.png){width="600"}
+
+3\. Clique em *Adicionar* para adicionar o host. Este host representará seu servidor MySQL.</target>
+      </trans-unit>
+      <trans-unit id="339fa505" xml:space="preserve">
+        <source>#### View collected metrics
+
+Congratulations! At this point, Zabbix is already monitoring your MySQL server.
+
+To view collected metrics, navigate to the [*Monitoring → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) menu section and click on *Dashboards* next to the host.
+
+![](../../../assets/en/manual/guides/mysql_hosts.png){width="600"}
+
+This action will take you to the host dashboard (configured on the template level) with the most important metrics collected from the MySQL server.
+
+![](../../../assets/en/manual/guides/mysql_dashboard.png){width="600"}
+
+Alternatively, from the [*Monitoring → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) menu section, you can click on [*Latest data*](/manual/web_interface/frontend_sections/monitoring/latest_data) to view all the latest collected metrics in a list.
+Note that the item *MySQL: Calculated value of innodb_log_file_size* is expected to have no data, as the value will be calculated from data in the last hour.
+
+![](../../../assets/en/manual/guides/mysql_latestdata.png){width="600"}</source>
+        <target>#### Visualizar métricas coletadas
+
+Parabéns! Neste ponto, o Zabbix já está monitorando seu servidor MySQL.
+
+Para visualizar as métricas coletadas, navegue até a seção de menu [*Monitoramento → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts) e clique em *Dashboards* ao lado do host.
+
+![](../../../assets/en/manual/guides/mysql_hosts.png){width="600"}
+
+Esta ação o levará ao dashboard do host (configurado no nível do template) com as métricas mais importantes coletadas do servidor MySQL.
+
+![](../../../assets/en/manual/guides/mysql_dashboard.png){width="600"}
+
+Alternativamente, na seção de menu [*Monitoramento → Hosts*](/manual/web_interface/frontend_sections/monitoring/hosts), você pode clicar em [*Últimos dados*](/manual/web_interface/frontend_sections/monitoring/latest_data) para visualizar todas as métricas coletadas mais recentes em uma lista.
+Observe que o item *MySQL: Calculated value of innodb_log_file_size* deve estar sem dados, pois o valor será calculado a partir dos dados da última hora.
+
+![](../../../assets/en/manual/guides/mysql_latestdata.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="91c440fc" xml:space="preserve">
+        <source>#### Set up problem alerts
+
+Zabbix can notify you about a problem with your infrastructure using a variety of methods.
+This guide provides basic configuration steps for sending email alerts.
+
+1\. Navigate to [*User settings → Profile*](/manual/web_interface/user_profile), switch to the *Media* tab and [add your email](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Follow the guide for [Receiving a problem notification](/manual/quickstart/notification).
+
+Next time, when Zabbix detects a problem, you should receive an alert via email.</source>
+        <target>#### Configure alertas de problemas
+
+O Zabbix pode notificá-lo sobre um problema em sua infraestrutura usando uma variedade de métodos.
+Este guia fornece etapas básicas de configuração para o envio de alertas por e-mail.
+
+1\. Navegue até [*Configurações do usuário → Perfil*](/manual/web_interface/user_profile), alterne para a guia *Mídia* e [adicione seu e-mail](/manual/quickstart/login#adding-user).
+
+![](../../../assets/en/manual/quickstart/new_media.png){width="600"}
+
+2\. Siga o guia para [Receber uma notificação de problema](/manual/quickstart/notification).
+
+Da próxima vez que o Zabbix detectar um problema, você deverá receber um alerta por e-mail.</target>
+      </trans-unit>
+      <trans-unit id="3e5fc0d5" xml:space="preserve">
+        <source>#### Test your configuration
+
+To test your configuration, we can simulate a real problem by updating the host configuration in Zabbix frontend.
+
+1\. Open your MySQL server host configuration in Zabbix.
+
+2\. Switch to the *Macros* tab and select *Inherited and host macros*.
+
+3\. Click on *Change* next to, for example, the [previously configured](#configure-zabbix-frontend) {$MYSQL.USER} macro value and set a different MySQL user name.
+
+4\. Click on *Update* to update the host configuration.
+
+5\. In a few moments, Zabbix will detect the problem "MySQL: Service is down", because it will not be able to connect to the MySQL server.
+The problem will appear in [*Monitoring → Problems*](/manual/web_interface/frontend_sections/monitoring/problems).
+
+![](../../../assets/en/manual/guides/mysql_problem.png){width="600"}
+
+If alerts are [configured](#set-up-problem-alerts), you will also receive the problem notification.
+
+6\. Change the macro value back to its previous value to resolve the problem and continue monitoring the MySQL server.</source>
+        <target>#### Teste sua configuração
+
+Para testar sua configuração, podemos simular um problema real atualizando a configuração do host no frontend do Zabbix.
+
+1\. Abra a configuração do host do seu servidor MySQL no Zabbix.
+
+2\. Mude para a aba *Macros* e selecione *Macros herdadas e do host*.
+
+3\. Clique em *Alterar* ao lado, por exemplo, do valor da macro {$MYSQL.USER} [configurada anteriormente](#configure-zabbix-frontend) e defina um nome de usuário MySQL diferente.
+
+4\. Clique em *Atualizar* para atualizar a configuração do host.
+
+5\. Em alguns instantes, o Zabbix detectará o problema "MySQL: Service is down", pois não conseguirá se conectar ao servidor MySQL.
+O problema aparecerá em [*Monitoramento → Problemas*](/manual/web_interface/frontend_sections/monitoring/problems).
+
+![](../../../assets/pt/manual/guides/mysql_problem.png){width="600"}
+
+Se os alertas estiverem [configurados](#set-up-problem-alerts), você também receberá a notificação do problema.
+
+6\. Altere o valor da macro de volta ao valor anterior para resolver o problema e continuar monitorando o servidor MySQL.</target>
+      </trans-unit>
+      <trans-unit id="69f193e9" xml:space="preserve">
+        <source>#### Other approaches to monitor MySQL
+
+Instead of monitoring a MySQL server with Zabbix agent 2, you could also use Zabbix agent or the Open Database Connectivity (ODBC) standard.
+While using Zabbix agent 2 is recommended, there might be some setups that do not support Zabbix agent 2 or require a custom approach.
+
+The key difference between Zabbix agent and ODBC lies in the data collection method - Zabbix agent is installed directly on the MySQL server and collects data using its built-in functionality,
+while ODBC relies on an ODBC driver to establish a connection to the MySQL server and retrieve data using SQL queries.
+
+Although many of the configuration steps are similar to monitoring a MySQL server with Zabbix agent 2, there are some significant differences - you need to configure Zabbix agent or ODBC to be able to monitor a MySQL server.
+The following instructions walk you through these **differences**.</source>
+        <target>#### Outras abordagens para monitorar o MySQL
+
+Em vez de monitorar um servidor MySQL com o Zabbix agent 2, você também pode usar o Zabbix agent ou o padrão Open Database Connectivity (ODBC).
+Embora o uso do Zabbix agent 2 seja recomendado, pode haver algumas configurações que não suportam o Zabbix agent 2 ou que exigem uma abordagem personalizada.
+
+A principal diferença entre o Zabbix agent e o ODBC está no método de coleta de dados - o Zabbix agent é instalado diretamente no servidor MySQL e coleta dados usando sua funcionalidade interna,
+enquanto o ODBC depende de um driver ODBC para estabelecer uma conexão com o servidor MySQL e recuperar dados usando consultas SQL.
+
+Embora muitas das etapas de configuração sejam semelhantes ao monitoramento de um servidor MySQL com o Zabbix agent 2, existem algumas diferenças significativas - você precisa configurar o Zabbix agent ou o ODBC para poder monitorar um servidor MySQL.
+As instruções a seguir orientam você por essas **diferenças**.</target>
+      </trans-unit>
+      <trans-unit id="c7da6279" xml:space="preserve">
+        <source>##### Monitor MySQL with Zabbix agent
+
+To monitor a MySQL server with Zabbix agent, you need to [download and install](https://www.zabbix.com/download) Zabbix server, Zabbix frontend and Zabbix agent according to the instructions for your OS.
+
+Once you have successfully installed the required Zabbix components, you need to create a MySQL user as described in the [*Create MySQL user*](#create-mysql-user) section.
+
+After you have created the MySQL user, you need to configure Zabbix agent to be able to establish a connection with the MySQL server and monitor it.
+This includes configuring multiple [user parameters](/manual/config/items/userparameters) for executing custom agent checks,
+as well as providing Zabbix agent with the necessary credentials for connecting to the MySQL server as the [previously created](#create-mysql-user) "zbx_monitor" user.</source>
+        <target>##### Monitorar o MySQL com o agent Zabbix
+
+Para monitorar um servidor MySQL com o agent Zabbix, você precisa [baixar e instalar](https://www.zabbix.com/download) o server Zabbix, o frontend Zabbix e o agent Zabbix de acordo com as instruções para o seu sistema operacional.
+
+Depois de instalar com sucesso os componentes necessários do Zabbix, você precisa criar um usuário MySQL conforme descrito na seção [*Criar usuário MySQL*](#create-mysql-user).
+
+Depois de criar o usuário MySQL, você precisa configurar o agent Zabbix para poder estabelecer uma conexão com o servidor MySQL e monitorá-lo.
+Isso inclui configurar vários [parâmetros de usuário](/manual/config/items/userparameters) para executar verificações personalizadas do agent,
+bem como fornecer ao agent Zabbix as credenciais necessárias para conectar-se ao servidor MySQL como o usuário "zbx_monitor" [criado anteriormente](#create-mysql-user).</target>
+      </trans-unit>
+      <trans-unit id="81cd968b" xml:space="preserve">
+        <source>**Configure Zabbix agent**
+
+1\. Navigate to the Zabbix agent additional configurations directory.
+
+    cd /usr/local/etc/zabbix/zabbix_agentd.d
+
+::: noteimportant
+The Zabbix agent additional configurations directory should be located in the same directory as your Zabbix agent configuration file (*zabbix_agentd.conf*).
+Depending on your OS and Zabbix installation, this directory can have a different location than specified in this guide.
+For default locations, check the [`Include`](/manual/appendix/config/zabbix_agentd#include) parameter in the Zabbix agent configuration file.
+:::
+
+Instead of defining all of the necessary user parameters for monitoring the MySQL server in the Zabbix agent configuration file,
+these parameters will be defined in a separate file in the additional configurations directory.
+
+2\. Create a *template_db_mysql.conf* file in the Zabbix agent additional configurations directory.
+
+    vi template_db_mysql.conf
+
+3\. Copy the contents from the [*template_db_mysql.conf*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/template_db_mysql.conf) file (located in the Zabbix repository) to the *template_db_mysql.conf* file you created, and save.
+
+4\. Restart Zabbix agent to update its configuration.
+
+    systemctl restart zabbix-agent
+
+Once you have configured Zabbix agent user parameters, you can move on to configure the credentials that will allow Zabbix agent to access the MySQL server.</source>
+        <target>**Configure o agent Zabbix**
+
+1\. Navegue até o diretório de configurações adicionais do agent Zabbix.
+
+    cd /usr/local/etc/zabbix/zabbix_agentd.d
+
+::: noteimportant
+O diretório de configurações adicionais do agent Zabbix deve estar localizado no mesmo diretório que o arquivo de configuração do agent Zabbix (*zabbix_agentd.conf*).
+Dependendo do seu sistema operacional e da instalação do Zabbix, este diretório pode ter um local diferente do especificado neste guia.
+Para locais padrão, verifique o parâmetro [`Include`](/manual/appendix/config/zabbix_agentd#include) no arquivo de configuração do agent Zabbix.
+:::
+
+Em vez de definir todos os parâmetros de usuário necessários para monitorar o servidor MySQL no arquivo de configuração do agent Zabbix,
+esses parâmetros serão definidos em um arquivo separado no diretório de configurações adicionais.
+
+2\. Crie um arquivo *template_db_mysql.conf* no diretório de configurações adicionais do agent Zabbix.
+
+    vi template_db_mysql.conf
+
+3\. Copie o conteúdo do arquivo [*template_db_mysql.conf*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent/template_db_mysql.conf) (localizado no repositório do Zabbix) para o arquivo *template_db_mysql.conf* que você criou e salve.
+
+4\. Reinicie o agent Zabbix para atualizar sua configuração.
+
+    systemctl restart zabbix-agent
+
+Depois de configurar os parâmetros de usuário do agent Zabbix, você pode prosseguir para configurar as credenciais que permitirão que o agent Zabbix acesse o servidor MySQL.</target>
+      </trans-unit>
+      <trans-unit id="98d0d0b4" xml:space="preserve">
+        <source>
+5\. Navigate to the Zabbix agent home directory (if it does not exist on your system, you need to create it; default: */var/lib/zabbix*).
+
+    cd /var/lib/zabbix
+
+6\. Create a *.my.cnf* file in the Zabbix agent home directory.
+
+    vi .my.cnf
+
+7\. Copy the following contents to the *.my.cnf* file (replace *&lt;password&gt;* with the password of the "zbx_monitor" user).
+
+    [client]
+    user='zbx_monitor'
+    password='&lt;password&gt;'</source>
+        <target>5\. Navegue até o diretório inicial do agent Zabbix (se não existir em seu sistema, você precisa criá-lo; padrão: */var/lib/zabbix*).
+
+    cd /var/lib/zabbix
+
+6\. Crie um arquivo *.my.cnf* no diretório inicial do agent Zabbix.
+
+    vi .my.cnf
+
+7\. Copie o seguinte conteúdo para o arquivo *.my.cnf* (substitua *&lt;password&gt;* pela senha do usuário "zbx_monitor").
+
+    [client]
+    user='zbx_monitor'
+    password='&lt;password&gt;'</target>
+      </trans-unit>
+      <trans-unit id="3d796e6b" xml:space="preserve">
+        <source>**Configure Zabbix frontend and test your configuration**
+
+To configure Zabbix frontend, follow the instructions in the [*Configure Zabbix frontend*](#configure-zabbix-frontend) section with the following adjustments:
+
+-   In the *Templates* field, type or select the template "MySQL by Zabbix agent" that will be [linked](/manual/config/templates/linking) to the host.
+-   Configuring *Macros* is not required.
+
+Once you have configured Zabbix frontend, you can [view collected metrics](#view-collected-metrics) and [set up problem alerts](#set-up-problem-alerts).
+
+To test your configuration, follow the instructions in the [*Test your configuration*](#test-your-configuration) section with the following adjustments:
+
+-   In the *Inherited and host macros* section of the MySQL server host configuration, click on *Change* next to the {$MYSQL.PORT} macro value and set a different port (e.g., "6033").
+
+![](../../../assets/en/manual/guides/mysql_port.png){width="600"}</source>
+        <target>**Configure o frontend do Zabbix e teste sua configuração**
+
+Para configurar o frontend do Zabbix, siga as instruções na seção [*Configure o frontend do Zabbix*](#configure-zabbix-frontend) com os seguintes ajustes:
+
+-   No campo *Templates*, digite ou selecione o template "MySQL by Zabbix agent" que será [vinculado](/manual/config/templates/linking) ao host.
+-   Não é necessário configurar *Macros*.
+
+Depois de configurar o frontend do Zabbix, você pode [visualizar as métricas coletadas](#view-collected-metrics) e [configurar alertas de problemas](#set-up-problem-alerts).
+
+Para testar sua configuração, siga as instruções na seção [*Teste sua configuração*](#test-your-configuration) com os seguintes ajustes:
+
+-   Na seção *Macros herdadas e do host* da configuração do host do servidor MySQL, clique em *Alterar* ao lado do valor da macro {$MYSQL.PORT} e defina uma porta diferente (por exemplo, "6033").
+
+![](../../../assets/en/manual/guides/mysql_port.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="876f1a94" xml:space="preserve">
+        <source>##### Monitor MySQL with ODBC
+
+To monitor a MySQL server with ODBC, you need to [download and install](https://www.zabbix.com/download) Zabbix server and Zabbix frontend.
+
+Once you have successfully installed the required Zabbix components, you need to create a MySQL user as described in the [*Create MySQL user*](#create-mysql-user) section.
+
+After you have created the MySQL user, you need to setup ODBC.
+This includes installing one of the most commonly used open source ODBC API implementations - [unixODBC](https://www.unixodbc.org/) - and a unixODBC driver, as well as editing the ODBC driver configuration file.</source>
+        <target>##### Monitorar MySQL com ODBC
+
+Para monitorar um servidor MySQL com ODBC, você precisa [baixar e instalar](https://www.zabbix.com/download) o Zabbix server e o Zabbix frontend.
+
+Depois de instalar com sucesso os componentes necessários do Zabbix, você precisa criar um usuário MySQL conforme descrito na seção [*Criar usuário MySQL*](#create-mysql-user).
+
+Após criar o usuário MySQL, é necessário configurar o ODBC.
+Isso inclui instalar uma das implementações de API ODBC de código aberto mais utilizadas - [unixODBC](https://www.unixodbc.org/) - e um driver unixODBC, além de editar o arquivo de configuração do driver ODBC.</target>
+      </trans-unit>
+      <trans-unit id="445fc52a" xml:space="preserve">
+        <source>**Configure ODBC**
+
+1\. Install unixODBC. The suggested way of installing unixODBC is to use the Linux operating system default package repositories.
+
+    apt install unixodbc
+
+2\. Install the MariaDB unixODBC database driver. Although you have a MySQL database, the MariaDB unixODBC driver is used for compatibility issues.
+
+    apt install odbc-mariadb
+
+3\. Check the location of the ODBC configuration files *odbcinst.ini* and *odbc.ini*.
+
+    odbcinst -j
+
+The result of executing this command should be similar to the following.
+
+    unixODBC 2.3.9
+    DRIVERS............: /etc/odbcinst.ini
+    SYSTEM DATA SOURCES: /etc/odbc.ini
+    FILE DATA SOURCES..: /etc/ODBCDataSources
+    ...
+
+4\. To configure the ODBC driver for monitoring a MySQL database, you need the driver name, which is located in the *odbcinst.ini* file.
+In the following *odbcinst.ini* file example, the driver name is "MariaDB Unicode".
+
+    [MariaDB Unicode]
+    Driver=libmaodbc.so
+    Description=MariaDB Connector/ODBC(Unicode)
+    Threading=0
+    UsageCount=1
+
+5\. Copy the following contents to the *odbc.ini* file (replace *&lt;password&gt;* with the password of the "zbx_monitor" user).
+This guide uses "127.0.0.1" (localhost) as the MySQL server address for monitoring a MySQL server that is installed on the same machine as the ODBC driver.
+Note the data source name (DSN) "test", which will be required when [configure Zabbix frontend](#configure-zabbix-frontend).
+
+    [test]
+    Driver=MariaDB Unicode
+    Server=127.0.0.1
+    User=zbx_monitor
+    Password=&lt;password&gt;
+    Port=3306
+    Database=zabbix</source>
+        <target>**Configurar ODBC**
+
+1\. Instale o unixODBC. A maneira sugerida de instalar o unixODBC é usar os repositórios de pacotes padrão do sistema operacional Linux.
+
+    apt install unixodbc
+
+2\. Instale o driver de banco de dados unixODBC do MariaDB. Embora você tenha um banco de dados MySQL, o driver unixODBC do MariaDB é usado por questões de compatibilidade.
+
+    apt install odbc-mariadb
+
+3\. Verifique a localização dos arquivos de configuração ODBC *odbcinst.ini* e *odbc.ini*.
+
+    odbcinst -j
+
+O resultado da execução deste comando deve ser semelhante ao seguinte.
+
+    unixODBC 2.3.9
+    DRIVERS............: /etc/odbcinst.ini
+    SYSTEM DATA SOURCES: /etc/odbc.ini
+    FILE DATA SOURCES..: /etc/ODBCDataSources
+    ...
+
+4\. Para configurar o driver ODBC para monitorar um banco de dados MySQL, você precisa do nome do driver, que está localizado no arquivo *odbcinst.ini*.
+No exemplo de arquivo *odbcinst.ini* a seguir, o nome do driver é "MariaDB Unicode".
+
+    [MariaDB Unicode]
+    Driver=libmaodbc.so
+    Description=MariaDB Connector/ODBC(Unicode)
+    Threading=0
+    UsageCount=1
+
+5\. Copie o seguinte conteúdo para o arquivo *odbc.ini* (substitua *&lt;password&gt;* pela senha do usuário "zbx_monitor").
+Este guia usa "127.0.0.1" (localhost) como o endereço do servidor MySQL para monitorar um servidor MySQL que está instalado na mesma máquina que o driver ODBC.
+Observe o nome da fonte de dados (DSN) "test", que será necessário ao [configurar o frontend do Zabbix](#configure-zabbix-frontend).
+
+    [test]
+    Driver=MariaDB Unicode
+    Server=127.0.0.1
+    User=zbx_monitor
+    Password=&lt;password&gt;
+    Port=3306
+    Database=zabbix</target>
+      </trans-unit>
+      <trans-unit id="062f32d6" xml:space="preserve">
+        <source>**Configure Zabbix frontend and test your configuration**
+
+To configure Zabbix frontend, follow the instructions in the [*Configure Zabbix frontend*](#configure-zabbix-frontend) section with the following adjustments:
+
+-   In the *Templates* field, type or select the template "MySQL by ODBC" that will be [linked](/manual/config/templates/linking) to the host.
+-   Configuring *Interfaces* is not required.
+-   The {$MYSQL.DSN} macro value In the *Inherited and host macros* section of the MySQL server host configuration should be set to the DSN name from the *odbc.ini* file.
+
+Once you have configured Zabbix frontend, you can [view collected metrics](#view-collected-metrics), [set up problem alerts](#set-up-problem-alerts) and [test your configuration](#test-your-configuration).</source>
+        <target>**Configure o frontend do Zabbix e teste sua configuração**
+
+Para configurar o frontend do Zabbix, siga as instruções da seção [*Configure o frontend do Zabbix*](#configure-zabbix-frontend) com os seguintes ajustes:
+
+-   No campo *Templates*, digite ou selecione o template "MySQL by ODBC" que será [vinculado](/manual/config/templates/linking) ao host.
+-   Não é necessário configurar *Interfaces*.
+-   O valor da macro {$MYSQL.DSN} na seção *Macros herdadas e do host* da configuração do host do servidor MySQL deve ser definido para o nome DSN do arquivo *odbc.ini*.
+
+Depois de configurar o frontend do Zabbix, você pode [visualizar as métricas coletadas](#view-collected-metrics), [configurar alertas de problemas](#set-up-problem-alerts) e [testar sua configuração](#test-your-configuration).</target>
+      </trans-unit>
+      <trans-unit id="123e0265" xml:space="preserve">
+        <source>#### See also
+
+-   [Creating an item](/manual/config/items/item) - how to start monitoring additional metrics.
+-   [Problem escalations](/manual/config/notifications/action/escalations) - how to create multi-step alert scenarios
+    (e.g., first send message to the system administrator, then, if a problem is not resolved in 45 minutes, send message to the data center manager).
+-   [ODBC monitoring](/manual/config/items/itemtypes/odbc_checks) - how to set up ODBC on other Linux distributions, and how to start monitoring additional database-related metrics with ODBC.
+-   Template [*MySQL by Zabbix agent*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent) - additional information about the *MySQL by Zabbix agent* template.
+-   Template [*MySQL by Zabbix agent 2*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2) - additional information about the *MySQL by Zabbix agent 2* template.
+-   Template [*MySQL by ODBC*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc) - additional information about the *MySQL by ODBC* template.</source>
+        <target>#### Veja também
+
+-   [Criando um item](/manual/config/items/item) - como começar a monitorar métricas adicionais.
+-   [Escalonamento de problemas](/manual/config/notifications/action/escalations) - como criar cenários de alerta em várias etapas
+    (por exemplo, primeiro enviar mensagem para o administrador do sistema, depois, se o problema não for resolvido em 45 minutos, enviar mensagem para o gerente do data center).
+-   [Monitoramento ODBC](/manual/config/items/itemtypes/odbc_checks) - como configurar ODBC em outras distribuições Linux e como começar a monitorar métricas adicionais relacionadas ao banco de dados com ODBC.
+-   Template [*MySQL por Zabbix agent*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent) - informações adicionais sobre o template *MySQL por Zabbix agent*.
+-   Template [*MySQL por Zabbix agent 2*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent2) - informações adicionais sobre o template *MySQL por Zabbix agent 2*.
+-   Template [*MySQL por ODBC*](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_odbc) - informações adicionais sobre o template *MySQL por ODBC*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

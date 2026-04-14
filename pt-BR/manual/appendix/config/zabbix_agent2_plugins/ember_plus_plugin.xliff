@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_agent2_plugins/ember_plus_plugin.md">
+    <body>
+      <trans-unit id="931d97d5" xml:space="preserve">
+        <source># 3 Ember+ plugin</source>
+        <target># 3 Plugin Ember+</target>
+      </trans-unit>
+      <trans-unit id="38b6ee97" xml:space="preserve">
+        <source>#### Overview
+
+This section lists parameters supported in the Ember+ Zabbix agent 2 plugin configuration file (ember.conf).
+
+The Ember+ plugin is a loadable plugin and is available and fully described in the [Ember+ plugin repository](https://git.zabbix.com/projects/AP/repos/ember-plus/browse).
+
+This plugin is currently only available to be built from the source (for both Unix and Windows).
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the shipped configuration files.
+-   Zabbix supports configuration files only in UTF-8 encoding without [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comments starting with "\#" are only supported at the beginning of the line.</source>
+        <target>#### Visão geral
+
+Esta seção lista os parâmetros suportados no arquivo de configuração do plugin Ember+ Zabbix agent 2 (ember.conf).
+
+O plugin Ember+ é um plugin carregável e está disponível e totalmente descrito no [repositório do plugin Ember+](https://git.zabbix.com/projects/AP/repos/ember-plus/browse).
+
+Este plugin atualmente está disponível apenas para ser compilado a partir do código-fonte (tanto para Unix quanto para Windows).
+
+Observe que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores nos arquivos de configuração fornecidos.
+-   O Zabbix suporta arquivos de configuração apenas na codificação UTF-8 sem [BOM](https://en.wikipedia.org/wiki/Byte_order_mark).
+-   Comentários iniciados com "\#" são suportados apenas no início da linha.</target>
+      </trans-unit>
+      <trans-unit id="eaba6cbf" xml:space="preserve">
+        <source>
+#### Options
+
+|Parameter|Description|
+|---------|-----------|
+|-V --version|Print the plugin version and license information.|
+|-h --help|Print help information (shorthand).|</source>
+        <target>#### Opções
+
+|Parâmetro|Descrição|
+|---------|---------|
+|-V --version|Imprime a versão do plugin e informações de licença.|
+|-h --help|Imprime informações de ajuda (abreviação).|</target>
+      </trans-unit>
+      <trans-unit id="836e31f8" xml:space="preserve">
+        <source>#### Parameters
+
+|Parameter|Mandatory|Range|Default|Description|
+|--|--|--|--|----------|
+|Plugins.EmberPlus.Default.Uri|no| |tcp://localhost:9998|The default URI to connect. The only supported schema is `tcp://`. A schema can be omitted. Embedded credentials will be ignored.|
+|Plugins.EmberPlus.KeepAlive|no|60-900|300|The maximum time of waiting (in seconds) before unused plugin connections are closed.|
+|Plugins.EmberPlus.Sessions.&lt;SessionName&gt;.Uri|no| |tcp://localhost:9998|The URI to connect, for the named session. The only supported schema is `tcp://`. A schema can be omitted. Embedded credentials will be ignored.&lt;br&gt;**&lt;SessionName&gt;** - define name of a session for using in item keys.|
+|Plugins.EmberPlus.System.Path|no| | |Path to the Ember+ plugin executable.&lt;br&gt;Example usage: `Plugins.EmberPlus.System.Path=/usr/sbin/zabbix-agent2-plugin/zabbix-agent2-plugin-ember`|
+|Plugins.EmberPlus.Timeout|no|1-30|global timeout|The duration, in seconds, to wait for a server to respond when first connecting and on follow-up operations in the session.|
+
+See also:
+
+-   Description of general Zabbix agent 2 configuration parameters: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instructions for configuring [plugins](/manual/extensions/plugins)</source>
+        <target>#### Parâmetros
+
+|Parâmetro|Obrigatório|Intervalo|Padrão|Descrição|
+|--|--|--|--|----------|
+|Plugins.EmberPlus.Default.Uri|não| |tcp://localhost:9998|O URI padrão para conectar. O único esquema suportado é `tcp://`. Um esquema pode ser omitido. Credenciais embutidas serão ignoradas.|
+|Plugins.EmberPlus.KeepAlive|não|60-900|300|O tempo máximo de espera (em segundos) antes que conexões de plugin não utilizadas sejam fechadas.|
+|Plugins.EmberPlus.Sessions.&lt;SessionName&gt;.Uri|não| |tcp://localhost:9998|O URI para conectar, para a sessão nomeada. O único esquema suportado é `tcp://`. Um esquema pode ser omitido. Credenciais embutidas serão ignoradas.&lt;br&gt;**&lt;SessionName&gt;** - define o nome de uma sessão para uso nas chaves de item.|
+|Plugins.EmberPlus.System.Path|não| | |Caminho para o executável do plugin Ember+.&lt;br&gt;Exemplo de uso: `Plugins.EmberPlus.System.Path=/usr/sbin/zabbix-agent2-plugin/zabbix-agent2-plugin-ember`|
+|Plugins.EmberPlus.Timeout|não|1-30|timeout global|A duração, em segundos, para aguardar a resposta de um servidor ao conectar pela primeira vez e em operações subsequentes na sessão.|
+
+Veja também:
+
+-   Descrição dos parâmetros gerais de configuração do Zabbix agent 2: [Zabbix agent 2 (UNIX)](/manual/appendix/config/zabbix_agent2) / [Zabbix agent 2 (Windows)](/manual/appendix/config/zabbix_agent2_win)
+-   Instruções para configurar [plugins](/manual/extensions/plugins)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

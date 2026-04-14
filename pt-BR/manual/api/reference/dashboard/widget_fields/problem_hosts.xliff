@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/dashboard/widget_fields/problem_hosts.md">
+    <body>
+      <trans-unit id="516a6885" xml:space="preserve">
+        <source># 21 Problem hosts</source>
+        <target># 21 Hosts com problemas</target>
+      </trans-unit>
+      <trans-unit id="1ee1c5af" xml:space="preserve">
+        <source>### Description
+
+These parameters and the possible property values for the respective dashboard widget field objects allow to configure
+the [*Problem hosts*](/manual/web_interface/frontend_sections/dashboards/widgets/problem_hosts) widget in `dashboard.create` and `dashboard.update` methods.
+
+::: noteimportant
+Widget `fields` properties are not validated during the creation or update of a dashboard.
+This allows users to modify [built-in widgets](/manual/web_interface/frontend_sections/dashboards/widgets) and create [custom widgets](/devel/modules/tutorials/widget), but also introduces the risk of creating or updating widgets incorrectly.
+To ensure the successful creation or update of the *Problem hosts* widget, please refer to the parameter behavior outlined in the tables below.
+:::</source>
+        <target>### Descrição
+
+Esses parâmetros e os possíveis valores de propriedade para os respectivos objetos de campo do widget de dashboard permitem configurar o widget [*Hosts com problemas*](/manual/web_interface/frontend_sections/dashboards/widgets/problem_hosts) nos métodos `dashboard.create` e `dashboard.update`.
+
+::: noteimportant
+As propriedades `fields` do widget não são validadas durante a criação ou atualização de um dashboard.
+Isso permite que os usuários modifiquem [widgets internos](/manual/web_interface/frontend_sections/dashboards/widgets) e criem [widgets personalizados](/devel/modules/tutorials/widget), mas também introduz o risco de criar ou atualizar widgets incorretamente.
+Para garantir a criação ou atualização bem-sucedida do widget *Hosts com problemas*, consulte o comportamento dos parâmetros descrito nas tabelas abaixo.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e1337d2e" xml:space="preserve">
+        <source>### Parameters
+
+The following parameters are supported for the *Problem hosts* widget.
+
+|Parameter|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Refresh interval*|&lt;|0|rf_rate|0 - No refresh;&lt;br&gt;10 - 10 seconds;&lt;br&gt;30 - 30 seconds;&lt;br&gt;60 - *(default)* 1 minute;&lt;br&gt;120 - 2 minutes;&lt;br&gt;600 - 10 minutes;&lt;br&gt;900 - 15 minutes.|
+|*Host groups*|&lt;|2|groupids.0|[Host group](/manual/api/reference/hostgroup/get) ID.&lt;br&gt;&lt;br&gt;Note: To configure multiple host groups, create a dashboard widget field object for each host group with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Host groups (Widget)*|1|groupids.\_reference|Instead of [Host group](/manual/api/reference/hostgroup/get) ID:&lt;br&gt;`ABCDE._hostgroupids` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for host groups.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Exclude host groups*|&lt;|2|exclude_groupids.0|[Host group](/manual/api/reference/hostgroup/get) ID.&lt;br&gt;&lt;br&gt;Note: To exclude multiple host groups, create a dashboard widget field object for each host group with an incremented number in the property name.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Hosts*|&lt;|3|hostids.0|[Host](/manual/api/reference/host/get) ID.&lt;br&gt;&lt;br&gt;Note: To configure multiple hosts, create a dashboard widget field object for each host with an incremented number in the property name. For multiple hosts, the parameter *Host groups* must either be not configured at all or configured with at least one host group that the configured hosts belong to.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Hosts (Widget/Dashboard)*|1|hostids.\_reference|Instead of [Host](/manual/api/reference/host/get) ID:&lt;br&gt;`DASHBOARD.hostids` - set the [*Host* selector](/manual/web_interface/frontend_sections/dashboards/widgets#override-host) as the data source for hosts;&lt;br&gt;`ABCDE._hostids` - set a [compatible widget](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (with its *Reference* parameter set to "`ABCDE`") as the data source for hosts.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Problem*|&lt;|1|problem|Problem [event name](/manual/config/triggers/trigger#configuration) (case insensitive, full name or part of it).|
+|*Severity*|&lt;|0|severities.0|0 - Not classified;&lt;br&gt;1 - Information;&lt;br&gt;2 - Warning;&lt;br&gt;3 - Average;&lt;br&gt;4 - High;&lt;br&gt;5 - Disaster.&lt;br&gt;&lt;br&gt;Default: empty (all enabled).&lt;br&gt;&lt;br&gt;Note: To configure multiple values, create a dashboard widget field object for each value with an incremented number in the property name.|
+|*Problem tags*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Evaluation type*|0|evaltype|0 - *(default)* And/Or;&lt;br&gt;2 - Or.|
+|^|*Tag name*|1|tags.0.tag|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|
+|^|*Operator*|0|tags.0.operator|0 - Contains;&lt;br&gt;1 - Equals;&lt;br&gt;2 - Does not contain;&lt;br&gt;3 - Does not equal;&lt;br&gt;4 - Exists;&lt;br&gt;5 - Does not exist.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|
+|^|*Tag value*|1|tags.0.value|Any string value.&lt;br&gt;&lt;br&gt;Note: The number in the property name references tag order in the tag evaluation list.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required* if configuring *Problem tags*|
+|*Show suppressed problems*|&lt;|0|show_suppressed|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.|
+|*Hide groups without problems*|&lt;|0|hide_empty_groups|0 - *(default)* Disabled;&lt;br&gt;1 - Enabled.&lt;br&gt;&lt;br&gt;This parameter is not supported if configuring the widget on a [template dashboard](/manual/api/reference/templatedashboard/object).|
+|*Problem display*|&lt;|0|ext_ack|0 - *(default)* All;&lt;br&gt;1 - Unacknowledged only;&lt;br&gt;2 - Separated.|
+|*Reference*|&lt;|1|reference|Any string value consisting of 5 characters (e.g., `ABCDE` or `JBPNL`). This value must be unique within the dashboard to which the widget belongs.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+Os seguintes parâmetros são suportados para o widget *Hosts com problemas*.
+
+|Parâmetro|&lt;|[type](/manual/api/reference/dashboard/object#dashboard-widget-field)|name|value|
+|-|--------|--|--------|-------------------------------|
+|*Intervalo de atualização*|&lt;|0|rf_rate|0 - Sem atualização;&lt;br&gt;10 - 10 segundos;&lt;br&gt;30 - 30 segundos;&lt;br&gt;60 - *(padrão)* 1 minuto;&lt;br&gt;120 - 2 minutos;&lt;br&gt;600 - 10 minutos;&lt;br&gt;900 - 15 minutos.|
+|*Grupos de hosts*|&lt;|2|groupids.0|ID do [Grupo de hosts](/manual/api/reference/hostgroup/get).&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos grupos de hosts, crie um objeto de campo de widget de dashboard para cada grupo de hosts com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Grupos de hosts (Widget)*|1|groupids.\_reference|Em vez do ID do [Grupo de hosts](/manual/api/reference/hostgroup/get):&lt;br&gt;`ABCDE._hostgroupids` - defina um [widget compatível](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (com seu parâmetro *Referência* definido como "`ABCDE`") como fonte de dados para grupos de hosts.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Excluir grupos de hosts*|&lt;|2|exclude_groupids.0|ID do [Grupo de hosts](/manual/api/reference/hostgroup/get).&lt;br&gt;&lt;br&gt;Nota: Para excluir múltiplos grupos de hosts, crie um objeto de campo de widget de dashboard para cada grupo de hosts com um número incrementado no nome da propriedade.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Hosts*|&lt;|3|hostids.0|ID do [Host](/manual/api/reference/host/get).&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos hosts, crie um objeto de campo de widget de dashboard para cada host com um número incrementado no nome da propriedade. Para múltiplos hosts, o parâmetro *Grupos de hosts* deve não estar configurado ou estar configurado com pelo menos um grupo de hosts ao qual os hosts configurados pertencem.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|&lt;|*Hosts (Widget/Dashboard)*|1|hostids.\_reference|Em vez do ID do [Host](/manual/api/reference/host/get):&lt;br&gt;`DASHBOARD.hostids` - defina o [seletor *Host*](/manual/web_interface/frontend_sections/dashboards/widgets#override-host) como fonte de dados para hosts;&lt;br&gt;`ABCDE._hostids` - defina um [widget compatível](/manual/web_interface/frontend_sections/dashboards/widgets#widget-compatibility) (com seu parâmetro *Referência* definido como "`ABCDE`") como fonte de dados para hosts.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Problema*|&lt;|1|problem|[Nome do evento](/manual/config/triggers/trigger#configuration) do problema (não diferencia maiúsculas de minúsculas, nome completo ou parte dele).|
+|*Gravidade*|&lt;|0|severities.0|0 - Não classificado;&lt;br&gt;1 - Informação;&lt;br&gt;2 - Aviso;&lt;br&gt;3 - Médio;&lt;br&gt;4 - Alto;&lt;br&gt;5 - Desastre.&lt;br&gt;&lt;br&gt;Padrão: vazio (todos habilitados).&lt;br&gt;&lt;br&gt;Nota: Para configurar múltiplos valores, crie um objeto de campo de widget de dashboard para cada valor com um número incrementado no nome da propriedade.|
+|*Tags do problema*|&lt;|&lt;|&lt;|&lt;|
+|&lt;|*Tipo de avaliação*|0|evaltype|0 - *(padrão)* E/Ou;&lt;br&gt;2 - Ou.|
+|^|*Nome da tag*|1|tags.0.tag|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags do problema*|
+|^|*Operador*|0|tags.0.operator|0 - Contém;&lt;br&gt;1 - Igual;&lt;br&gt;2 - Não contém;&lt;br&gt;3 - Diferente;&lt;br&gt;4 - Existe;&lt;br&gt;5 - Não existe.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags do problema*|
+|^|*Valor da tag*|1|tags.0.value|Qualquer valor de string.&lt;br&gt;&lt;br&gt;Nota: O número no nome da propriedade faz referência à ordem da tag na lista de avaliação de tags.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório* se estiver configurando *Tags do problema*|
+|*Exibir problemas suprimidos*|&lt;|0|show_suppressed|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.|
+|*Ocultar grupos sem problemas*|&lt;|0|hide_empty_groups|0 - *(padrão)* Desabilitado;&lt;br&gt;1 - Habilitado.&lt;br&gt;&lt;br&gt;Este parâmetro não é suportado se o widget estiver sendo configurado em um [dashboard de template](/manual/api/reference/templatedashboard/object).|
+|*Exibição do problema*|&lt;|0|ext_ack|0 - *(padrão)* Todos;&lt;br&gt;1 - Apenas não reconhecidos;&lt;br&gt;2 - Separados.|
+|*Referência*|&lt;|1|reference|Qualquer valor de string composto por 5 caracteres (por exemplo, `ABCDE` ou `JBPNL`). Este valor deve ser exclusivo dentro do dashboard ao qual o widget pertence.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="67b6ab01" xml:space="preserve">
+        <source>### Examples
+
+The following examples aim to only describe the configuration of the dashboard widget field objects for the *Problem hosts* widget.
+For more information on configuring a dashboard, see [`dashboard.create`](/manual/api/reference/dashboard/create).</source>
+        <target>### Exemplos
+
+Os exemplos a seguir têm como objetivo apenas descrever a configuração dos objetos de campo do widget de dashboard para o widget *Hosts com problemas*.
+Para obter mais informações sobre como configurar um dashboard, consulte [`dashboard.create`](/manual/api/reference/dashboard/create).</target>
+      </trans-unit>
+      <trans-unit id="581163e0" xml:space="preserve">
+        <source>#### Configuring a *Problem hosts* widget
+
+Configure a *Problem hosts* widget that displays hosts from host groups "2" and "4"
+that have problems with a name that includes the string "CPU" and that have the following severities: "Warning", "Average", "High", "Disaster".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "problemhosts",
+                        "name": "Problem hosts",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 2,
+                                "name": "groupids.0",
+                                "value": 2
+                            },
+                            {
+                                "type": 2,
+                                "name": "groupids.1",
+                                "value": 4
+                            },
+                            {
+                                "type": 1,
+                                "name": "problem",
+                                "value": "cpu"
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.0",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.1",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.2",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.3",
+                                "value": 5
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Configurando um widget *Problem hosts*
+
+Configure um widget *Problem hosts* que exibe hosts dos grupos de hosts "2" e "4"
+que possuem problemas com um nome que inclua a string "CPU" e que tenham as seguintes severidades: "Warning", "Average", "High", "Disaster".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "dashboard.create",
+    "params": {
+        "name": "My dashboard",
+        "display_period": 30,
+        "auto_start": 1,
+        "pages": [
+            {
+                "widgets": [
+                    {
+                        "type": "problemhosts",
+                        "name": "Problem hosts",
+                        "x": 0,
+                        "y": 0,
+                        "width": 36,
+                        "height": 5,
+                        "view_mode": 0,
+                        "fields": [
+                            {
+                                "type": 2,
+                                "name": "groupids.0",
+                                "value": 2
+                            },
+                            {
+                                "type": 2,
+                                "name": "groupids.1",
+                                "value": 4
+                            },
+                            {
+                                "type": 1,
+                                "name": "problem",
+                                "value": "cpu"
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.0",
+                                "value": 2
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.1",
+                                "value": 3
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.2",
+                                "value": 4
+                            },
+                            {
+                                "type": 0,
+                                "name": "severities.3",
+                                "value": 5
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "userGroups": [
+            {
+                "usrgrpid": 7,
+                "permission": 2
+            }
+        ],
+        "users": [
+            {
+                "userid": 1,
+                "permission": 3
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "dashboardids": [
+            "3"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="2c4b70f3" xml:space="preserve">
+        <source>### See also
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</source>
+        <target>### Consulte também
+
+-   [Dashboard widget field](/manual/api/reference/dashboard/object#dashboard-widget-field)
+-   [`dashboard.create`](/manual/api/reference/dashboard/create)
+-   [`dashboard.update`](/manual/api/reference/dashboard/update)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

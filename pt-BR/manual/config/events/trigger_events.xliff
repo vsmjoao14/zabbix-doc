@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/events/trigger_events.md">
+    <body>
+      <trans-unit id="e0e52cee" xml:space="preserve">
+        <source># 1 Trigger event generation</source>
+        <target># 1 Geração de evento de trigger</target>
+      </trans-unit>
+      <trans-unit id="5a424184" xml:space="preserve">
+        <source>#### Overview
+
+Change of trigger status is the most frequent and most important source
+of events. Each time the trigger changes its state, an event is
+generated. The event contains details of the trigger state's change -
+when it happened and what the new state is.
+
+Two types of events are created by triggers - Problem and OK.</source>
+        <target>#### Visão geral
+
+A alteração do status do trigger é a fonte mais frequente e importante de eventos. Cada vez que o trigger muda seu estado, um evento é gerado. O evento contém detalhes da alteração do estado do trigger - quando ocorreu e qual é o novo estado.
+
+Dois tipos de eventos são criados por triggers - Problema e OK.</target>
+      </trans-unit>
+      <trans-unit id="b13ee7a9" xml:space="preserve">
+        <source>#### Problem events
+
+A problem event is created:
+
+-   when a trigger expression evaluates to TRUE if the trigger is in OK
+    state;
+-   each time a trigger expression evaluates to TRUE if multiple problem
+    event generation is enabled for the trigger.</source>
+        <target>#### Eventos de problema
+
+Um evento de problema é criado:
+
+-   quando uma expressão de trigger é avaliada como VERDADEIRA se o trigger estiver no estado OK;
+-   cada vez que uma expressão de trigger é avaliada como VERDADEIRA se a geração de múltiplos eventos de problema estiver habilitada para o trigger.</target>
+      </trans-unit>
+      <trans-unit id="6f89a5a0" xml:space="preserve">
+        <source>#### OK events
+
+An OK event closes the related problem event(s) and may be created by 3
+components:
+
+-   triggers - based on 'OK event generation' and 'OK event closes'
+    settings;
+-   event correlation
+-   task manager – when an event is [manually
+    closed](/manual/config/events/manual_close)</source>
+        <target>#### Eventos OK
+
+Um evento OK fecha o(s) evento(s) de problema relacionado(s) e pode ser criado por 3
+componentes:
+
+-   triggers - com base nas configurações de 'Geração de evento OK' e 'Evento OK fecha'
+-   correlação de eventos
+-   gerenciador de tarefas – quando um evento é [fechado manualmente](/manual/config/events/manual_close)</target>
+      </trans-unit>
+      <trans-unit id="8e1a9fc3" xml:space="preserve">
+        <source>##### Triggers
+
+Triggers have an 'OK event generation' setting that controls how OK
+events are generated:
+
+-   *Expression* - an OK event is generated for a trigger in problem
+    state when its expression evaluates to FALSE. This is the simplest
+    setting, enabled by default.
+-   *Recovery expression* - an OK event is generated for a trigger in
+    problem state when its expression evaluates to FALSE and the
+    recovery expression evaluates to TRUE. This can be used if trigger
+    recovery criteria is different from problem criteria.
+-   *None* - an OK event is never generated. This can be used in
+    conjunction with multiple problem event generation to simply send a
+    notification when something happens.
+
+Additionally triggers have an 'OK event closes' setting that controls
+which problem events are closed:
+
+-   *All problems* - an OK event will close all open problems created by
+    the trigger
+-   *All problems if tag values match* - an OK event will close open
+    problems created by the trigger and having at least one matching tag
+    value. The tag is defined by 'Tag for matching' trigger setting. If
+    there are no problem events to close then OK event is not generated.
+    This is often called trigger level event correlation.</source>
+        <target>##### Triggers
+
+Os triggers possuem uma configuração de 'Geração de evento OK' que controla como os eventos OK são gerados:
+
+-   *Expressão* - um evento OK é gerado para um trigger em estado de problema quando sua expressão é avaliada como FALSO. Esta é a configuração mais simples, habilitada por padrão.
+-   *Expressão de recuperação* - um evento OK é gerado para um trigger em estado de problema quando sua expressão é avaliada como FALSO e a expressão de recuperação é avaliada como VERDADEIRO. Isso pode ser usado se os critérios de recuperação do trigger forem diferentes dos critérios de problema.
+-   *Nenhum* - um evento OK nunca é gerado. Isso pode ser usado em conjunto com a geração de múltiplos eventos de problema para simplesmente enviar uma notificação quando algo acontecer.
+
+Além disso, os triggers possuem uma configuração 'Evento OK fecha' que controla quais eventos de problema são fechados:
+
+-   *Todos os problemas* - um evento OK fechará todos os problemas abertos criados pelo trigger
+-   *Todos os problemas se os valores das tags coincidirem* - um evento OK fechará os problemas abertos criados pelo trigger e que tenham pelo menos um valor de tag correspondente. A tag é definida pela configuração 'Tag para correspondência' do trigger. Se não houver eventos de problema para fechar, o evento OK não será gerado. Isso é frequentemente chamado de correlação de eventos em nível de trigger.</target>
+      </trans-unit>
+      <trans-unit id="ad7b6e93" xml:space="preserve">
+        <source>##### Event correlation
+
+Event correlation (also called global event correlation) is a way to set
+up custom event closing (resulting in OK event generation) rules.
+
+The rules define how the new problem events are paired with existing
+problem events and allow to close the new event or the matched events by
+generating corresponding OK events.
+
+However, event correlation must be configured very carefully, as it can
+negatively affect event processing performance or, if misconfigured,
+close more events than intended (in the worst case even all problem
+events could be closed). A few configuration tips:
+
+1.  always reduce the correlation scope by setting a unique tag for the
+    control event (the event that is paired with old events) and use the
+    'new event tag' correlation condition
+2.  don't forget to add a condition based on the old event when using
+    'close old event' operation, or all existing problems could be
+    closed
+3.  avoid using common tag names used by different correlation
+    configurations</source>
+        <target>##### Correlação de eventos
+
+A correlação de eventos (também chamada de correlação de eventos global) é uma forma de configurar regras personalizadas de fechamento de eventos (resultando na geração de eventos OK).
+
+As regras definem como os novos eventos de problema são pareados com eventos de problema existentes e permitem fechar o novo evento ou os eventos correspondentes, gerando os respectivos eventos OK.
+
+No entanto, a correlação de eventos deve ser configurada com muito cuidado, pois pode afetar negativamente o desempenho do processamento de eventos ou, se mal configurada, fechar mais eventos do que o pretendido (no pior dos casos, até mesmo todos os eventos de problema podem ser fechados). Algumas dicas de configuração:
+
+1. sempre reduza o escopo da correlação definindo uma tag exclusiva para o evento de controle (o evento que é pareado com eventos antigos) e use a condição de correlação 'nova tag de evento'
+2. não se esqueça de adicionar uma condição baseada no evento antigo ao usar a operação 'fechar evento antigo', ou todos os problemas existentes poderão ser fechados
+3. evite usar nomes de tags comuns usados por diferentes configurações de correlação</target>
+      </trans-unit>
+      <trans-unit id="00be2f5b" xml:space="preserve">
+        <source>##### Task manager
+
+If the 'Allow manual close' setting is enabled for trigger, then it's
+possible to manually close problem events generated by the trigger. This
+is done in the frontend when [updating a
+problem](/manual/acknowledgment#updating_problems). The event is not
+closed directly – instead a 'close event' task is created, which is
+handled by the task manager shortly. The task manager will generate a
+corresponding OK event and the problem event will be closed.</source>
+        <target>##### Gerenciador de tarefas
+
+Se a configuração 'Permitir fechamento manual' estiver ativada para o trigger, então é possível fechar manualmente eventos de problema gerados pelo trigger. Isso é feito no frontend ao [atualizar um problema](/manual/acknowledgment#updating_problems). O evento não é fechado diretamente – em vez disso, uma tarefa de 'fechar evento' é criada, que é tratada pelo gerenciador de tarefas em breve. O gerenciador de tarefas irá gerar um evento OK correspondente e o evento de problema será fechado.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

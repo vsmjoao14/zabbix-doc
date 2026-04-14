@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md">
+    <body>
+      <trans-unit id="168e8cde" xml:space="preserve">
+        <source># 20 Pie chart</source>
+        <target># 20 Gráfico de pizza</target>
+      </trans-unit>
+      <trans-unit id="5cc3e4a5" xml:space="preserve">
+        <source>#### Overview
+
+The pie chart widget allows to display values of selected items as a **pie** or **doughnut** chart.
+
+|  |
+|-|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_chart.png){width="400"}&lt;br&gt;Pie chart.|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/doughnut_chart.png){width="400"}&lt;br&gt;Doughnut chart.|
+
+On mouseover, the focused sector enlarges outwards and the legend for this sector is displayed.
+Clicking on the focused sector makes the pop-out effect permanent, until closed with "x".
+
+The charts are drawn using a vector image drawing technique.</source>
+        <target>#### Visão geral
+
+O widget de gráfico de pizza permite exibir valores de itens selecionados como um gráfico de **pizza** ou **rosca**.
+
+|  |
+|-|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_chart.png){width="400"}&lt;br&gt;Gráfico de pizza.|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/doughnut_chart.png){width="400"}&lt;br&gt;Gráfico de rosca.|
+
+Ao passar o mouse, o setor em foco se expande para fora e a legenda desse setor é exibida.
+Clicar no setor em foco torna o efeito de destaque permanente, até ser fechado com "x".
+
+Os gráficos são desenhados usando uma técnica de desenho de imagem vetorial.</target>
+      </trans-unit>
+      <trans-unit id="93b70ac4" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Pie chart* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_dataset.png){width="600"}</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Gráfico de pizza* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_dataset.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="013fdb30" xml:space="preserve">
+        <source>#### Data set
+
+The **Data set** tab allows selecting data for the pie chart by adding data sets.
+Two types of data sets can be added:
+
+-   *Item patterns* - data from matching items is displayed. The chart is drawn using different shades of single color for each item.
+-   *Item list* - data from selected items is displayed. The chart is drawn using different colors for each item.
+
+By default, an *Item patterns* data set is added.
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|*Data set*|&lt;|For **Item patterns** data set:&lt;br&gt;Select or enter host and item patterns; data of items that match the entered patterns will be displayed on the pie chart; up to 50 items may be displayed.&lt;br&gt;Wildcard patterns may be used for selection (for example, `*` will return results that match zero or more characters).&lt;br&gt;To specify a wildcard pattern, enter the string manually and press *Enter*.&lt;br&gt;The wildcard symbol is always interpreted, so it is not possible to add, for example, an item named *item\** individually if there are other matching items (for example, *item2*, *item3*).&lt;br&gt;Specifying host and item patterns is mandatory for "Item patterns" data sets.&lt;br&gt;See also: [Data set configuration details](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;For **Item list** data set:&lt;br&gt;Select items for the pie chart by clicking on the *Add item* button.&lt;br&gt;The *Type* dropdown after the item name allows to select the display type for each item:&lt;br&gt;**Normal** - item value is represented proportionally on the pie chart (default);&lt;br&gt;**Total** - item value takes up the whole pie chart. Note that only one "Total" item can exist per pie chart, and it will be placed first on the pie chart legend. If an item is set to "Total", the *Data set aggregation* parameter (see below) will be disabled and set to "not used".&lt;br&gt;Since Zabbix 7.0.1, you may also select compatible widgets as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for items by clicking on the *Add widget* button. The same options apply to widgets as to individual items.&lt;br&gt;Specifying items or widgets is mandatory for "Item list" data sets.&lt;br&gt;See also: [Data set configuration details](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;Note that only numeric item types are allowed.&lt;br&gt;&lt;br&gt;When configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards), the parameter for specifying host patterns is not available, and the parameter for specifying an item list allows to select only the [items configured on the template](/manual/config/templates/template#adding-items-triggers-graphs).|
+| |*Aggregation function*|Specify which aggregation function to use for each item in the data set within the selected [*Time period*](#time-period):&lt;br&gt;**min** - display the smallest value;&lt;br&gt;**max** - display the largest value;&lt;br&gt;**avg** - display the average value;&lt;br&gt;**sum** - display the sum of values;&lt;br&gt;**count** - display the count of values;&lt;br&gt;**first** - display the first value;&lt;br&gt;**last** - display the last value (default).&lt;br&gt;&lt;br&gt;Aggregation allows to display an aggregated value for the chosen interval (5 minutes, an hour, a day).&lt;br&gt;Only numeric data can be displayed for *min*, *max*, *avg* and *sum*. For *count*, non-numeric data will be changed to numeric.|
+|^|*Data set aggregation*|Specify which aggregation function to use for the whole data set:&lt;br&gt;**not used** - no aggregation, items are displayed separately (default);&lt;br&gt;**min** - display the smallest value;&lt;br&gt;**max** - display the largest value;&lt;br&gt;**avg** - display the average value;&lt;br&gt;**sum** - display the sum of values;&lt;br&gt;**count** - display the count of values.&lt;br&gt;&lt;br&gt;Aggregation allows to display an aggregated value for the interval (5 minutes, an hour, a day) selected in the *Time period* tab or used for the whole dashboard.|
+|^|*Data set label*|Specify a custom label for the data set.&lt;br&gt;The label is displayed in the data set configuration and the pie chart legend (for aggregated data sets).&lt;br&gt;All data sets are numbered including those with a specified *Data set label*. If no label is specified, the data set will be labeled automatically according to its number (e.g. "Data set #2", "Data set #3", etc.). Data set numbering is recalculated after reordering/dragging data sets.&lt;br&gt;Data set labels that are too long will be shortened to fit where displayed (e.g. "Number of proc...").|</source>
+        <target>#### Conjunto de dados
+
+A aba **Conjunto de dados** permite selecionar dados para o gráfico de pizza adicionando conjuntos de dados.
+Dois tipos de conjuntos de dados podem ser adicionados:
+
+-   *Padrões de item* - os dados dos itens correspondentes são exibidos. O gráfico é desenhado usando diferentes tons de uma única cor para cada item.
+-   *Lista de itens* - os dados dos itens selecionados são exibidos. O gráfico é desenhado usando cores diferentes para cada item.
+
+Por padrão, um conjunto de dados do tipo *Padrões de item* é adicionado.
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|*Conjunto de dados*|&lt;|Para o conjunto de dados **Padrões de item**:&lt;br&gt;Selecione ou insira padrões de host e item; os dados dos itens que corresponderem aos padrões informados serão exibidos no gráfico de pizza; até 50 itens podem ser exibidos.&lt;br&gt;Padrões curinga podem ser usados para seleção (por exemplo, `*` retornará resultados que correspondam a zero ou mais caracteres).&lt;br&gt;Para especificar um padrão curinga, insira a string manualmente e pressione *Enter*.&lt;br&gt;O símbolo curinga é sempre interpretado, portanto não é possível adicionar, por exemplo, um item chamado *item\** individualmente se houver outros itens correspondentes (por exemplo, *item2*, *item3*).&lt;br&gt;É obrigatório especificar padrões de host e item para conjuntos de dados do tipo "Padrões de item".&lt;br&gt;Veja também: [Detalhes da configuração do conjunto de dados](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;Para o conjunto de dados **Lista de itens**:&lt;br&gt;Selecione itens para o gráfico de pizza clicando no botão *Adicionar item*.&lt;br&gt;A lista suspensa *Tipo* após o nome do item permite selecionar o tipo de exibição para cada item:&lt;br&gt;**Normal** - o valor do item é representado proporcionalmente no gráfico de pizza (padrão);&lt;br&gt;**Total** - o valor do item ocupa todo o gráfico de pizza. Observe que apenas um item "Total" pode existir por gráfico de pizza, e ele será colocado primeiro na legenda do gráfico de pizza. Se um item for definido como "Total", o parâmetro *Agregação do conjunto de dados* (veja abaixo) será desabilitado e definido como "não usado".&lt;br&gt;Desde o Zabbix 7.0.1, você também pode selecionar widgets compatíveis como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para itens clicando no botão *Adicionar widget*. As mesmas opções se aplicam aos widgets e aos itens individuais.&lt;br&gt;É obrigatório especificar itens ou widgets para conjuntos de dados do tipo "Lista de itens".&lt;br&gt;Veja também: [Detalhes da configuração do conjunto de dados](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;Observe que somente tipos de item numéricos são permitidos.&lt;br&gt;&lt;br&gt;Ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards), o parâmetro para especificar padrões de host não está disponível, e o parâmetro para especificar uma lista de itens permite selecionar apenas os [itens configurados no template](/manual/config/templates/template#adding-items-triggers-graphs).|
+| |*Função de agregação*|Especifique qual função de agregação usar para cada item no conjunto de dados dentro do [*Período*](#time-period) selecionado:&lt;br&gt;**min** - exibir o menor valor;&lt;br&gt;**max** - exibir o maior valor;&lt;br&gt;**avg** - exibir o valor médio;&lt;br&gt;**sum** - exibir a soma dos valores;&lt;br&gt;**count** - exibir a contagem de valores;&lt;br&gt;**first** - exibir o primeiro valor;&lt;br&gt;**last** - exibir o último valor (padrão).&lt;br&gt;&lt;br&gt;A agregação permite exibir um valor agregado para o intervalo escolhido (5 minutos, uma hora, um dia).&lt;br&gt;Somente dados numéricos podem ser exibidos para *min*, *max*, *avg* e *sum*. Para *count*, dados não numéricos serão convertidos em numéricos.|
+|^|*Agregação do conjunto de dados*|Especifique qual função de agregação usar para todo o conjunto de dados:&lt;br&gt;**not used** - sem agregação, os itens são exibidos separadamente (padrão);&lt;br&gt;**min** - exibir o menor valor;&lt;br&gt;**max** - exibir o maior valor;&lt;br&gt;**avg** - exibir o valor médio;&lt;br&gt;**sum** - exibir a soma dos valores;&lt;br&gt;**count** - exibir a contagem de valores.&lt;br&gt;&lt;br&gt;A agregação permite exibir um valor agregado para o intervalo (5 minutos, uma hora, um dia) selecionado na aba *Período* ou usado para todo o dashboard.|
+|^|*Rótulo do conjunto de dados*|Especifique um rótulo personalizado para o conjunto de dados.&lt;br&gt;O rótulo é exibido na configuração do conjunto de dados e na legenda do gráfico de pizza (para conjuntos de dados agregados).&lt;br&gt;Todos os conjuntos de dados são numerados, inclusive aqueles com um *Rótulo do conjunto de dados* especificado. Se nenhum rótulo for especificado, o conjunto de dados será rotulado automaticamente de acordo com seu número (por exemplo, "Conjunto de dados #2", "Conjunto de dados #3" etc.). A numeração dos conjuntos de dados é recalculada após reordenar/arrastar os conjuntos de dados.&lt;br&gt;Rótulos de conjunto de dados muito longos serão encurtados para caber onde forem exibidos (por exemplo, "Número de proc...").|</target>
+      </trans-unit>
+      <trans-unit id="b4dbf802" xml:space="preserve">
+        <source>##### Data set configuration details
+
+Existing data sets are displayed in a list. You can rearrange, expand/collapse, change colors, and clone these data sets.
+
+For more information, see data set configuration details in the [*Graph*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set-configuration-details) widget.
+These details also apply to the *Pie chart* widget.</source>
+        <target>##### Detalhes da configuração do conjunto de dados
+
+Os conjuntos de dados existentes são exibidos em uma lista. Você pode reorganizar, expandir/recolher, alterar cores e clonar esses conjuntos de dados.
+
+Para mais informações, consulte detalhes da configuração do conjunto de dados no widget [*Gráfico*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set-configuration-details).
+Esses detalhes também se aplicam ao widget *Gráfico de pizza*.</target>
+      </trans-unit>
+      <trans-unit id="1febaa4b" xml:space="preserve">
+        <source>#### Displaying options
+
+The **Displaying options** tab allows to define history data selection and visualization options for the pie chart:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_displaying_options.png){width="600"}
+
+|   |   |   |   |
+|-|-|----------|----------------------------------------|
+|*History data selection*|&lt;|&lt;|Select the data source:&lt;br&gt;**Auto** - data are sourced according to the classic [algorithm](/manual/config/visualization/graphs/simple#generating_from_historytrends) (default);&lt;br&gt;**History** - data from history;&lt;br&gt;**Trends** - data from trends.|
+|*Draw*|&lt;|&lt;|Select the visualization style of the pie chart:&lt;br&gt;**Pie** - a full pie (sectors take up 100% of the radius);&lt;br&gt;**Doughnut** - a pie with empty circle in the middle (sectors use up to 50% of radius).|
+|*Space between sectors*|&lt;|&lt;|Select the space size (in units of 0-10) between sectors (default is "1").|
+|*Merge sectors smaller than N%*|&lt;|&lt;|Mark the checkbox to merge sectors smaller than the N%.&lt;br&gt;If enabled, select the color for the merged sectors and the percentage threshold (N) for merging small sectors.|
+|*Draw style: **Doughnut*** |&lt;|&lt;|&lt;|
+| |*Width*|&lt;|Select the doughnut width: 20, 30, 40 or 50% (default) of the radius.|
+|^|*Stroke width*|&lt;|Select the width of the doughnut sector border (0-10).&lt;br&gt;Supported since Zabbix 7.0.1.|
+|^|*Show total value*|&lt;|Mark the checkbox to show the total value in the middle of the doughnut chart.|
+|^| |*Size*|Select the size option for the total value:&lt;br&gt;**Auto** - the text is sized automatically to fit the doughnut middle readably;&lt;br&gt;**Custom** - specify the text size as height percentage from the total widget height.|
+|^|^|*Decimal places*|Specify the number of decimal places for the total value (0-6).|
+|^|^|*Units*|Specify the units for the total value.|
+|^|^|*Bold*|Mark the checkbox to display the total value in bold.|
+|^|^|*Color*|Select the color for the total value.|</source>
+        <target>#### Opções de exibição
+
+A aba **Opções de exibição** permite definir as opções de seleção e visualização dos dados históricos para o gráfico de pizza:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_displaying_options.png){width="600"}
+
+|   |   |   |   |
+|-|-|----------|----------------------------------------|
+|*Seleção de dados históricos*|&lt;|&lt;|Selecione a fonte de dados:&lt;br&gt;**Auto** - os dados são obtidos de acordo com o [algoritmo](/manual/config/visualization/graphs/simple#generating_from_historytrends) clássico (padrão);&lt;br&gt;**Histórico** - dados do histórico;&lt;br&gt;**Tendências** - dados das tendências.|
+|*Desenhar*|&lt;|&lt;|Selecione o estilo de visualização do gráfico de pizza:&lt;br&gt;**Pizza** - uma pizza completa (os setores ocupam 100% do raio);&lt;br&gt;**Rosquinha** - uma pizza com círculo vazio no meio (os setores usam até 50% do raio).|
+|*Espaço entre setores*|&lt;|&lt;|Selecione o tamanho do espaço (em unidades de 0-10) entre os setores (o padrão é "1").|
+|*Mesclar setores menores que N%*|&lt;|&lt;|Marque a caixa de seleção para mesclar setores menores que N%.&lt;br&gt;Se ativado, selecione a cor para os setores mesclados e o limite percentual (N) para mesclar pequenos setores.|
+|*Estilo de desenho: **Rosquinha*** |&lt;|&lt;|&lt;|
+| |*Largura*|&lt;|Selecione a largura da rosquinha: 20, 30, 40 ou 50% (padrão) do raio.|
+|^|*Largura da borda*|&lt;|Selecione a largura da borda do setor da rosquinha (0-10).&lt;br&gt;Suportado desde o Zabbix 7.0.1.|
+|^|*Mostrar valor total*|&lt;|Marque a caixa de seleção para mostrar o valor total no meio do gráfico de rosquinha.|
+|^| |*Tamanho*|Selecione a opção de tamanho para o valor total:&lt;br&gt;**Auto** - o texto é dimensionado automaticamente para caber no meio da rosquinha de forma legível;&lt;br&gt;**Personalizado** - especifique o tamanho do texto como porcentagem da altura total do widget.|
+|^|^|*Casas decimais*|Especifique o número de casas decimais para o valor total (0-6).|
+|^|^|*Unidades*|Especifique as unidades para o valor total.|
+|^|^|*Negrito*|Marque a caixa de seleção para exibir o valor total em negrito.|
+|^|^|*Cor*|Selecione a cor para o valor total.|</target>
+      </trans-unit>
+      <trans-unit id="dbd84beb" xml:space="preserve">
+        <source>#### Time period
+
+The **Time period** tab allows to set a custom time period for the aggregation settings of the pie chart:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_time_period.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Time period*|Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget (*Graph*, *Graph (classic)*, *Graph prototype*) as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|</source>
+        <target>#### Período de tempo
+
+A guia **Período de tempo** permite definir um período de tempo personalizado para as configurações de agregação do gráfico de pizza:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_time_period.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Período de tempo*|Selecione a [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) para o período de tempo:&lt;br&gt;**Dashboard** - define o seletor *Período de tempo* como fonte de dados;&lt;br&gt;**Widget** - define um widget compatível especificado no parâmetro *Widget* como fonte de dados;&lt;br&gt;**Personalizado** - define o período de tempo especificado nos parâmetros *De* e *Até* como fonte de dados; se definido, um ícone de relógio será exibido no canto superior direito do widget, indicando o tempo definido ao passar o mouse.|
+|*Widget*|Digite ou selecione um widget compatível (*Gráfico*, *Gráfico (clássico)*, *Protótipo de gráfico*) como fonte de dados para o período de tempo.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Widget".|
+|*De*|Digite ou selecione o início do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|
+|*Até*|Digite ou selecione o final do período de tempo.&lt;br&gt;[Sintaxe de tempo relativo](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) é suportada.&lt;br&gt;Este parâmetro está disponível se *Período de tempo* estiver definido como "Personalizado".|</target>
+      </trans-unit>
+      <trans-unit id="5d3f87b1" xml:space="preserve">
+        <source>#### Legend
+
+The **Legend** tab allows to customize the pie chart legend:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_legend.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Show legend*|Unmark this checkbox to hide the legend on the pie chart (marked by default).|
+|*Show value*|Mark this checkbox to show the value of the item in the legend.|
+|*Show aggregation function*|Mark this checkbox to show the aggregation function in the legend.|
+|*Rows*|Select the display mode for legend rows:&lt;br&gt;**Fixed** - the number of rows displayed is determined by the *Number of rows* parameter value;&lt;br&gt;**Variable** - the number of rows displayed is determined by the amount of configured items while not exceeding the *Maximum number of rows* parameter value.|
+|*Number of rows/*&lt;br&gt;*Maximum number of rows*|If *Rows* is set to "Fixed", set the number of legend rows to be displayed (1-10).&lt;br&gt;If *Rows* is set to "Variable", set the maximum number of legend rows to be displayed (1-10).|
+|*Number of columns*|Set the number of legend columns to be displayed (1-4).&lt;br&gt;This parameter is available if *Show value* is unmarked.|</source>
+        <target>#### Legenda
+
+A aba **Legenda** permite personalizar a legenda do gráfico de pizza:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_legend.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Mostrar legenda*|Desmarque esta caixa de seleção para ocultar a legenda no gráfico de pizza (marcada por padrão).|
+|*Mostrar valor*|Marque esta caixa de seleção para mostrar o valor do item na legenda.|
+|*Mostrar função de agregação*|Marque esta caixa de seleção para mostrar a função de agregação na legenda.|
+|*Linhas*|Selecione o modo de exibição para as linhas da legenda:&lt;br&gt;**Fixo** - o número de linhas exibidas é determinado pelo valor do parâmetro *Número de linhas*;&lt;br&gt;**Variável** - o número de linhas exibidas é determinado pela quantidade de items configurados, sem exceder o valor do parâmetro *Número máximo de linhas*.|
+|*Número de linhas/*&lt;br&gt;*Número máximo de linhas*|Se *Linhas* estiver definido como "Fixo", defina o número de linhas da legenda a serem exibidas (1-10).&lt;br&gt;Se *Linhas* estiver definido como "Variável", defina o número máximo de linhas da legenda a serem exibidas (1-10).|
+|*Número de colunas*|Defina o número de colunas da legenda a serem exibidas (1-4).&lt;br&gt;Este parâmetro está disponível se *Mostrar valor* estiver desmarcado.|</target>
+      </trans-unit>
+      <trans-unit id="78868e0a" xml:space="preserve">
+        <source>
+The information displayed by the pie chart widget can be downloaded as a *.png* image using the [widget menu](/manual/web_interface/frontend_sections/dashboards#widget_menu).
+
+A screenshot of the widget will be saved to the *Downloads* folder.</source>
+        <target>As informações exibidas pelo widget de gráfico de pizza podem ser baixadas como uma imagem *.png* usando o [menu do widget](/manual/web_interface/frontend_sections/dashboards#widget_menu).
+
+Uma captura de tela do widget será salva na pasta *Downloads*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,614 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/modules/file_structure/manifest.md">
+    <body>
+      <trans-unit id="0ea8ed60" xml:space="preserve">
+        <source>
+# manifest.json
+
+Any module needs the manifest.json file.
+The file must be located in the module's primary directory (for example, *zabbix/ui/modules/module_name/manifest.json*).
+
+As a bare minimum, manifest.json should specify these fields:
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my_ip_address",
+    "name": "My IP Address",
+    "namespace": "MyIPAddress",
+    "version": "1.0"
+}
+```
+
+Parameters supported in **manifest.json** (press on the parameter name for a detailed description):
+
+|Parameter |Description |Required |
+|--|--------|--|
+|[manifest_version](#manifest-version)|Manifest version of the module.| Yes |
+|[id](#id) |Unique module ID. |^|
+|[name](#name) |Module name that will be displayed in the Administration section. |^|
+|[namespace](#namespace) |PHP namespace for module classes.|^|
+|[version](#version) |Module version. |^|
+|[type](#type) |Type of the module. For widget must be set to *widget* | Yes for widgets, otherwise no |
+|[widget](#widget) |Widget configuration. Used for widgets only. |^|
+|[actions](#actions) | Actions to register with the module. |^|
+|[assets](#assets) | CSS styles and JavaScript files to include. | No |
+|[author](#author) |Module author. |^|
+|[config](#config) |Default values for custom module options. |^|
+|[description](#description) |Module description.|^|
+|[url](#url) |A link to the module description. |^|</source>
+        <target>
+# manifest.json
+
+Qualquer módulo precisa do arquivo manifest.json.
+O arquivo deve estar localizado no diretório principal do módulo (por exemplo, *zabbix/ui/modules/module_name/manifest.json*).
+
+No mínimo, o manifest.json deve especificar estes campos:
+
+```json
+{
+    "manifest_version": 2.0,
+    "id": "my_ip_address",
+    "name": "Meu endereço IP",
+    "namespace": "MyIPAddress",
+    "version": "1.0"
+}
+```
+
+Parâmetros suportados em **manifest.json** (pressione o nome do parâmetro para obter uma descrição detalhada):
+
+|Parâmetro |Descrição |Requerido |
+|--|--------|--|
+|[manifest_version](#manifest-version)|Versão do manifesto do módulo.| Sim |
+|[id](#id) |ID exclusivo do módulo. |^|
+|[name](#name) |Nome do módulo que será exibido na seção Administração. |^|
+|[namespace](#namespace) |Espaço de nomes PHP para classes de módulo. |^|
+|[version](#version) |Versão do módulo. |^|
+|[type](#type) |Tipo do módulo. Para widget deve ser definido como *widget* | Sim para widgets, caso contrário, não |^|
+|[widget](#widget) |Configuração do widget. Usado somente para widgets. |^|
+|[actions](#actions) | Ações a serem registradas no módulo. |^|
+|[assets](#assets) | Estilos CSS e arquivos JavaScript a serem incluídos. | Não |
+|[author](#author) |Autor do módulo. |^|
+|[config](#config) |Valores padrão para opções personalizadas do módulo. |^|
+|[description](#description) |Descrição do módulo. |^|
+|[url](#url) |Um link para a descrição do módulo. |^|</target>
+      </trans-unit>
+      <trans-unit id="7863337e" xml:space="preserve">
+        <source>
+### manifest_version {#manifest-version}
+
+Manifest version of the module. Currently, supported version is **2.0**.
+
+*Type*: Double
+
+*Example*: 
+
+```json
+"manifest_version": 2.0
+```</source>
+        <target>
+### manifest_version {#manifest-version}
+
+Versão do manifesto do módulo. Atualmente, a versão compatível é **2.0**.
+
+*Tipo*: Double
+
+*Exemplo*: 
+
+```json
+"manifest_version": 2.0
+```</target>
+      </trans-unit>
+      <trans-unit id="40db7411" xml:space="preserve">
+        <source>
+### id
+
+Module ID. Must be unique. To avoid future naming conflicts, it is recommended to use prefix for modules (author or company name, or any other).
+For example, if a module is an example for lessons and the module name is "My module", then the ID will be "example_my_module".
+
+*Type*: String
+
+*Example*:
+
+```json
+"id": "example_my_module"
+```</source>
+        <target>
+### id
+
+ID do módulo. Deve ser exclusivo. Para evitar futuros conflitos de nomes, recomenda-se usar o prefixo para os módulos (nome do autor ou da empresa, ou qualquer outro).
+Por exemplo, se um módulo for um exemplo de aula e o nome do módulo for "My module", o ID será "example_my_module".
+
+*Type*: String
+
+*Exemplo*:
+
+```json
+"id": "example_my_module"
+```</target>
+      </trans-unit>
+      <trans-unit id="1d94ce43" xml:space="preserve">
+        <source>
+### name
+
+Module name that will be displayed in the Administration section.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"name": "My module"
+```</source>
+        <target>
+### nome
+
+Nome do módulo que será exibido na seção Administração.
+
+*Type*: String
+
+*Exemplo*: 
+
+```json
+"name": "My module"
+```</target>
+      </trans-unit>
+      <trans-unit id="b1e94eb0" xml:space="preserve">
+        <source>
+### namespace
+
+PHP namespace for module classes.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"namespace": "ClockWidget"
+```</source>
+        <target>
+### Espaço de nomes
+
+Espaço de nome PHP para classes de módulo.
+
+*Type*: String
+
+*Exemplo*: 
+
+```json
+"namespace": "ClockWidget"
+```</target>
+      </trans-unit>
+      <trans-unit id="6669130f" xml:space="preserve">
+        <source>
+### version
+
+Module version. The version will be displayed in the Administration section.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"version": "1.0"
+```</source>
+        <target>
+### versão
+
+Versão do módulo. A versão será exibida na seção Administração.
+
+*Tipo*: String
+
+*Exemplo*: 
+
+```json
+"version": "1.0"
+```</target>
+      </trans-unit>
+      <trans-unit id="2f2ecfb4" xml:space="preserve">
+        <source>
+### type
+
+Type of the module. Required for widgets and must equal "widget".
+
+*Type*: String
+
+*Default*: "module"
+
+*Example*:
+
+```json
+"type": "widget"
+```</source>
+        <target>
+### tipo
+
+Tipo do módulo. Obrigatório para widgets e deve ser igual a "widget".
+
+*Type*: String
+
+*Padrão*: "module"
+
+*Exemplo*:
+
+```json
+"type": "widget"
+```</target>
+      </trans-unit>
+      <trans-unit id="85cbb8b0" xml:space="preserve">
+        <source>
+### actions
+
+Actions to register with the module.
+Defining *class* object key for each action is required, other action keys are optional.
+
+*Type*: Object
+
+Supported object keys if *[type](#type)* is *module*:
+
+-   **write.your.action.name** (object) - action name, should be written in lowercase [a-z], separating words with dots.
+    Supports the keys:
+    - **class** (string; required) - action class name.
+    - **layout** (string) - action layout. Supported values: *layout.json*, *layout.htmlpage* (default), *null*.
+    - **view** (string) - action view.
+
+*Example*:
+
+```json
+"actions": {
+    "module.example.list": {
+        "class": "ExampleList",
+        "view": "example.list",
+        "layout": "layout.htmlpage"
+        }
+    }
+```
+
+Supported object keys if *[type](#type)* is *widget*:
+
+-   **widget.{id}.view** (object) - file and class name for widget view. Replace **{id}** with the widget's [id](#id) value (for example, *widget.example_clock.view*).
+    Supports the keys:
+    - **class** (string; required) - action class name for widget view mode to extend the default CControllerDashboardWidgetView class.
+      The class source file must be located in the *actions* directory.
+    - **view** (string) - widget view. Must be located in the *views* directory.
+      If the view file is *widget.view.php*, which is expected by default, this parameter maybe omitted.
+      If using a different name, specify it here.
+-   **widget.{id}.edit** (object) - file name for widget configuration view. Replace **{id}** with the widget's [id](#id) value (for example, *widget.example_clock.edit*).
+    Supports the keys:
+    - **class** (string; required) - action class name for widget configuration view mode. The class source file must be located in the *actions* directory.
+    - **view** (string) - widget configuration view. Must be located in the *views* directory.
+      If the view file is *widget.edit.php*, which is expected by default, this parameter maybe omitted.
+      If using a different name, specify it here.
+
+*Example*: 
+
+```json
+"actions": {
+    "widget.tophosts.view": {
+        "class": "WidgetView"
+    },
+    "widget.tophosts.column.edit": {
+        "class": "ColumnEdit",
+        "view": "column.edit",
+        "layout": "layout.json"
+    }
+}
+```</source>
+        <target>
+### ações
+
+Ações a serem registradas no módulo.
+É necessário definir a chave de objeto *class* para cada ação; outras chaves de ação são opcionais.
+
+*Type*: Object
+
+Chaves de objeto compatíveis se *[type](#type)* for *module*:
+
+-**write.your.action.name** (object) - nome da ação, deve ser escrito em letras minúsculas [a-z], separando as palavras com pontos.
+    Suporta as chaves:
+    - **class** (string; obrigatório) - nome da classe da ação.
+    - **layout** (string) - layout da ação. Valores suportados: *layout.json*, *layout.htmlpage* (padrão), *null*.
+    - **view** (string) - visualização da ação.
+
+*Exemplo*:
+
+```json
+"actions": {
+    "module.example.list": {
+        "class": "ExampleList",
+        "view": "example.list",
+        "layout": "layout.htmlpage"
+        }
+    }
+```
+
+Chaves de objeto compatíveis se *[type](#type)* for *widget*:
+
+-   **widget.{id}.view** (objeto) - nome do arquivo e da classe para a exibição do widget. Substitua **{id}** pelo valor [id](#id) do widget (por exemplo, *widget.example_clock.view*).
+    Suporta as chaves:
+    - **class** (string; obrigatório) - nome da classe de ação para o modo de exibição do widget para estender a classe padrão CControllerDashboardWidgetView.
+      O arquivo de origem da classe deve estar localizado no diretório *actions*.
+    - **view** (string) - visualização do widget. Deve estar localizada no diretório *views*.
+      Se o arquivo de visualização for *widget.view.php*, o que é esperado por padrão, esse parâmetro poderá ser omitido.
+      Se estiver usando um nome diferente, especifique-o aqui.
+-   **widget.{id}.edit** (objeto) - nome do arquivo da visualização de configuração do widget. Substitua **{id}** pelo valor [id](#id) do widget (por exemplo, *widget.example_clock.edit*).
+    Suporta as chaves:
+    - **class** (string; obrigatório) - nome da classe de ação para o modo de exibição de configuração do widget. O arquivo de origem da classe deve estar localizado no diretório *actions*.
+    - **view** (string) - visualização de configuração do widget. Deve estar localizada no diretório *views*.
+      Se o arquivo de visualização for *widget.edit.php*, o que é esperado por padrão, esse parâmetro poderá ser omitido.
+      Se estiver usando um nome diferente, especifique-o aqui.
+
+*Exemplo: 
+
+```json
+"actions": {
+    "widget.tophosts.view": {
+        "class": "WidgetView"
+    },
+    "widget.tophosts.column.edit": {
+        "class": "ColumnEdit",
+        "view": "column.edit",
+        "layout": "layout.json"
+    }
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="a0998fce" xml:space="preserve">
+        <source>
+### assets
+
+CSS styles and JavaScript files to include.
+
+*Type*: Object
+
+*Supported object keys:*
+
+-   **css** (array) - CSS files to include. The files must be located in the *assets/css*.
+-   **js** (array) - JavaScript files to include. The files must be located in the *assets/js*.
+
+*Example*: 
+
+```json
+"assets": {
+    "css": ["widget.css"],
+    "js": ["class.widget.js"]
+}
+```</source>
+        <target>
+### ativos
+
+Estilos CSS e arquivos JavaScript a serem incluídos.
+
+*Type*: Object
+
+*Supported object keys:*
+
+- **css** (array) - Arquivos CSS a serem incluídos. Os arquivos devem estar localizados em *assets/css*.
+- **js** (array) - Arquivos JavaScript a serem incluídos. Os arquivos devem estar localizados em *assets/js*.
+
+*Exemplo*: 
+
+```json
+"assets": {
+    "css": ["widget.css"],
+    "js": ["class.widget.js"]
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="0a7c568c" xml:space="preserve">
+        <source>
+### author
+
+Module author. The author will be displayed in the Administration section.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"author": "John Smith"
+```</source>
+        <target>
+### autor
+
+Autor do módulo. O autor será exibido na seção Administração.
+
+*Type*: String
+
+*Exemplo*: 
+
+```json
+"autor": "John Smith"
+```</target>
+      </trans-unit>
+      <trans-unit id="1" xml:space="preserve">
+        <source>
+### config
+
+Default values for the module options. The object may contain any custom keys.
+If specified, these values will be written into the database during module registration.
+New variables added later will be written upon the first call.
+Afterwards, the variable values can only be changed directly in the database.
+
+*Type*: Object
+
+*Example*:
+
+```json
+"config": {
+    "username": "Admin",
+    "password": "",
+    "auth_url": "https://example.com/auth"
+}
+```</source>
+        <target>
+### config
+
+Valores padrão para as opções do módulo. O objeto pode conter quaisquer chaves personalizadas.
+Se especificado, esses valores serão gravados no banco de dados durante o registro do módulo.
+Novas variáveis adicionadas posteriormente serão gravadas na primeira chamada.
+Depois disso, os valores das variáveis só poderão ser alterados diretamente no banco de dados.
+
+*Type* Object
+
+*Exemplo*:
+
+```json
+"config": {
+    "username" (nome de usuário): "Admin",
+    "password" (senha): "",
+    "auth_url": "https://example.com/auth"
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="6a167d9e" xml:space="preserve">
+        <source>
+### description
+
+Module description.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"description": "This is a clock widget."
+```</source>
+        <target>
+### descrição
+
+Descrição do módulo.
+
+*Type*: String
+
+*Exemplo*: 
+
+```json
+"description": "This is a clock widget."
+```</target>
+      </trans-unit>
+      <trans-unit id="cb9c7cd8" xml:space="preserve">
+        <source>
+### widget
+
+Widget configuration. Used, if *[type](#type)* is set to *widget*.
+
+*Type*: Object
+
+*Supported object keys:*
+
+-   **name** (string) - used in the widget list and as default header. If empty, "name" parameter from the module will be used.
+
+-   **size** (object) - default widget dimensions. Supports keys:
+    - *width* (integer) - default widget width.
+    - *height* (integer) - default widget height.
+
+-   **form_class** (string) - class with widget fields form. Must be located in the *includes* directory.
+    If the class is *WidgetForm.php*, which is expected by default, this parameter maybe omitted.
+    If using a different name, specify it here.
+
+-   **js_class** (string) - name of a JavaScript class for widget view mode to extend the default CWidget class.
+    The class will be loaded with the dashboard.
+    The class source file must be located in the assets/js directory. See also: [assets](#assets).
+
+-   **use_time_selector** (boolean) - determines whether the widget requires dashboard time selector.
+    Supported values: *true*, *false* (default).
+
+-   **refresh_rate** (integer) - widget refresh rate in seconds (default: 60).
+
+*Example*: 
+
+```json
+"widget": {
+    "name": "",
+    "size": {
+        "width": 12,
+        "height": 5
+    },
+    "form_class": "WidgetForm",
+    "js_class": "CWidget",
+    "use_time_selector": false,
+    "refresh_rate": 60
+}
+```</source>
+        <target>
+### Widget
+
+Configuração do widget. Usado se *[tipo](#type)* estiver definido como *widget*.
+
+*Tipo*: Object
+
+*Chaves de objeto suportadas:*
+
+-**name** (string) - usado na lista de widgets e como cabeçalho padrão. Se estiver vazio, será usado o parâmetro "name" do módulo.
+
+- **size** (object) - dimensões do widget. Chaves compatíveis:
+    - *width* (integer) - largura padrão do widget.
+    - *height* (integer) - altura padrão do widget.
+
+- **form_class** (string) - classe com os campos de formulário do widget. Deve estar localizada no diretório *includes*.
+    Se a classe for *WidgetForm.php*, o que é esperado por padrão, esse parâmetro poderá ser omitido.
+    Se estiver usando um nome diferente, especifique-o aqui.
+
+- **js_class** (string) - nome de uma classe JavaScript para o modo de exibição do widget para estender a classe padrão CWidget.
+    A classe será carregada com o dashboard.
+    O arquivo de origem da classe deve estar localizado no diretório assets/js. Veja também: [assets](#assets).
+
+- **use_time_selector** (boolean) - determina se o widget requer o seletor de periodo de tempo do dashboard.
+    Valores suportados: *true*, *false* (padrão).
+
+- **refresh_rate** (integer) - taxa de atualização do widget em segundos (padrão: 60).
+
+*Exemplo*: 
+
+```json
+"widget": {
+"name": "",
+"size": {
+"width": 12,
+"height": 5
+},
+"form_class": "WidgetForm",
+"js_class": "CWidget",
+"use_time_selector": false,
+"refresh_rate": 60
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="ee0f6140" xml:space="preserve">
+        <source>
+### url
+
+A link to the module description. For widgets, this link will be opened when clicking on the help icon ![](../../../../assets/en/manual/web_interface/help_link.png){class="nozoom"}
+in the [*Add widget*](/manual/web_interface/frontend_sections/dashboards#adding-widgets) or
+[*Edit widget*](/manual/web_interface/frontend_sections/dashboards#widgets) window.
+If **url** is not specified, clicking on the help icon will open the general
+[Dashboard widgets](/manual/web_interface/frontend_sections/dashboards/widgets) page.
+
+*Type*: String
+
+*Example*: 
+
+```json
+"url": "http://example.com"
+```</source>
+        <target>
+### url
+
+Um link para a descrição do módulo. Para widgets, esse link será aberto quando o ícone de ajuda for clicado ![](../../../../assets/en/manual/web_interface/help_link.png){class="nozoom"}
+na janelas [*Adicionar widget*](/manual/web_interface/frontend_sections/dashboards#adding-widgets) ou
+[*Editar widget*](/manual/web_interface/frontend_sections/dashboards#widgets).
+Se a **url** não for especificada, ícone de ajuda irá  abrir a página geral de [widgets de Dashboard](/manual/web_interface/frontend_sections/dashboards/widgets).
+
+*Tipo*: String
+
+*Exemplo*: 
+
+```json
+"url": "http://example.com"
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

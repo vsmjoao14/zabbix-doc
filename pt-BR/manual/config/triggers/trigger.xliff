@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/triggers/trigger.md">
+    <body>
+      <trans-unit id="29480506" xml:space="preserve">
+        <source># 1 Configuring a trigger</source>
+        <target># 1 Configurando um trigger</target>
+      </trans-unit>
+      <trans-unit id="ea19cfe1" xml:space="preserve">
+        <source>#### Overview
+
+To configure a trigger, do the following:
+
+-   Go to: *Data collection* &gt; *Hosts*
+-   Click on *Triggers* in the row of the host
+-   Click on *Create trigger* to the right (or on the trigger name to
+    edit an existing trigger)
+-   Enter parameters of the trigger in the form
+
+See also [general information](/manual/config/triggers) on triggers and
+their calculation times.</source>
+        <target>#### Visão geral
+
+Para configurar um trigger, faça o seguinte:
+
+-   Vá para: *Coleta de dados* &gt; *Hosts*
+-   Clique em *Triggers* na linha do host
+-   Clique em *Criar trigger* à direita (ou no nome do trigger para
+    editar um trigger existente)
+-   Insira os parâmetros do trigger no formulário
+
+Veja também [informações gerais](/manual/config/triggers) sobre triggers e
+seus tempos de cálculo.</target>
+      </trans-unit>
+      <trans-unit id="f29d794b" xml:space="preserve">
+        <source>#### Configuration
+
+The **Trigger** tab contains all the essential trigger attributes.
+
+![](../../../../assets/en/manual/config/triggers/trigger.png){width="600"}
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Trigger name.&lt;br&gt;Supported [macros](/manual/appendix/macros/supported_by_location) are: {HOST.HOST}, {HOST.NAME}, {HOST.PORT}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {ITEM.VALUE}, {ITEM.LASTVALUE}, {ITEM.LOG.\*}, and {$MACRO} user macros.&lt;br&gt;**$1, $2...$9** macros can be used to refer to the first, second...ninth constant of the expression.&lt;br&gt;*Note*: $1-$9 macros will resolve correctly if referring to constants in relatively simple, straightforward expressions. For example, the name "Processor load above $1 on {HOST.NAME}" will automatically change to "Processor load above 5 on New host" if the expression is last(/New host/system.cpu.load\[percpu,avg1\])&gt;5.|
+|*Event name*|When defined, this name will be used to create the problem event name. By default, the event name is the same as the trigger name.&lt;br&gt;The event name may be used to build meaningful alerts containing problem data (see [example](/manual/config/triggers/expression#example-18)).&lt;br&gt;The same set of macros is supported as in the trigger name, plus {TIME} and {?EXPRESSION} expression macros.|
+|*Operational data*|Operational data allow to define arbitrary strings along with macros. The macros will resolve dynamically to real time data in *Monitoring* &gt; *[Problems](/manual/web_interface/frontend_sections/monitoring/problems)*. While macros in the trigger name (see above) will resolve to their values at the moment of a problem happening and will become the basis of a static problem name, the macros in the operational data maintain the ability to display the very latest information dynamically. If no operational data is configured on a trigger level, the latest values of all items from the expression will be displayed.&lt;br&gt;The same set of macros is supported as in the trigger name.|
+|*Severity*|Set the required trigger [severity](severity) by clicking the buttons.|
+|*Expression*|Logical [expression](expression) used to define the conditions of a problem.&lt;br&gt;[Time suffixes](/manual/appendix/suffixes#time-suffixes) and [memory size suffixes](/manual/appendix/suffixes#memory-size-suffixes) are supported.&lt;br&gt;A problem is created after all the conditions included in the expression are met, i.e. the expression evaluates to TRUE. The problem will be resolved as soon as the expression evaluates to FALSE, unless additional recovery conditions are specified in *Recovery expression*.|
+|*OK event generation*|OK event generation options:&lt;br&gt;**Expression** - OK events are generated based on the same expression as problem events;&lt;br&gt;**Recovery expression** - OK events are generated if the problem expression evaluates to FALSE and the recovery expression evaluates to TRUE;&lt;br&gt;**None** - in this case the trigger will never return to an OK state on its own.|
+|*Recovery expression*|Logical [expression](expression) (optional) defining additional conditions that have to be met before the problem is resolved, after the original problem expression has already been evaluated as FALSE.&lt;br&gt;Recovery expression is useful for trigger [hysteresis](/manual/config/triggers/expression#hysteresis). It is **not** possible to resolve a problem by recovery expression alone if the problem expression is still TRUE.&lt;br&gt;This field is only available if 'Recovery expression' is selected for *OK event generation*.|
+|*PROBLEM event generation mode*|Mode for generating problem events:&lt;br&gt;**Single** - a single event is generated when a trigger goes into the 'Problem' state for the first time;&lt;br&gt;**Multiple** - an event is generated upon *every* 'Problem' evaluation of the trigger.|
+|*OK event closes*|Select if OK event closes:&lt;br&gt;**All problems** - all problems of this trigger;&lt;br&gt;**All problems if tag values match** - only those trigger problems with matching event tag values.|
+|*Tag for matching*|Enter event tag name to use for event correlation.&lt;br&gt;This field is displayed if 'All problems if tag values match' is selected for the *OK event closes* property and is mandatory in this case.|
+|*Allow manual close*|Check to allow [manual closing](/manual/config/events/manual_close) of problem events generated by this trigger. Manual closing is possible when acknowledging problem events.|
+|*Menu entry name*|If not empty, the name entered here (up to 64 characters) is used in several frontend locations as a label for the trigger URL specified in the *Menu entry URL* parameter. If empty, the default name *Trigger URL* is used.&lt;br&gt;The same set of macros is supported as in the trigger name, plus {EVENT.ID}, {HOST.ID}, and {TRIGGER.ID}.|
+|*Menu entry URL*|If not empty, the URL entered here (up to 2048 characters) is available as a link in the [event menu](/manual/web_interface/menu/event_menu) in several frontend locations, for example, when clicking on the problem name in *Monitoring &gt; [Problems](/manual/web_interface/frontend_sections/monitoring/problems)* or *[Problems](/manual/web_interface/frontend_sections/dashboards/widgets/problems#using-the-widget)* dashboard widget.&lt;br&gt;The same set of macros is supported as in the trigger name, plus {EVENT.ID}, {HOST.ID}, and {TRIGGER.ID}. Note: user macros with secret values will not be resolved in the URL.|
+|*Description*|Text field used to provide more information about this trigger. May contain instructions for fixing specific problem, contact detail of responsible staff, etc.&lt;br&gt;The same set of macros is supported as in the trigger name.|
+|*Enabled*|Unchecking this box will disable the trigger if required.&lt;br&gt;Problems of a disabled trigger are no longer displayed in the frontend, but are not deleted.|
+
+The **Tags** tab allows you to define trigger-level
+[tags](/manual/config/tagging). All problems of this trigger will be
+tagged with the values entered here.
+
+![](../../../../assets/en/manual/config/triggers/trigger_b.png){width="600"}
+
+In addition, the *Inherited and trigger tags* option allows you to view tags defined on the template level if the trigger comes from that template.
+If there are multiple templates with the same tag, these tags are displayed once and template names are separated by commas.
+A trigger does not "inherit" and display host-level tags.
+
+|Parameter|Description|
+|--|--------|
+|*Name/Value*|Set custom tags to mark trigger events.&lt;br&gt;Tags are a pair of tag name and value. You can use only the name or pair it with a value. A trigger may have several tags with the same name, but different values.&lt;br&gt;User macros, user macros with context, low-level discovery macros, and macro [functions](/manual/config/macros/macro_functions) with `{{ITEM.VALUE}}`, `{{ITEM.LASTVALUE}}` are supported in event tags. Low-level discovery macros can be used inside macro context.&lt;br&gt;{TRIGGER.ID} macro is supported in trigger tag values. It may be useful for identifying triggers created from trigger prototypes and, for example, suppressing problems from these triggers during maintenance.&lt;br&gt;If the total length of expanded value exceeds 255, it will be cut to 255 characters.&lt;br&gt;See all [macros](/manual/config/tagging#macro-support) supported for event tags.&lt;br&gt;[Event tags](/manual/config/tagging) can be used for event correlation, in action conditions and will also be seen in *Monitoring* &gt; *Problems* or the *Problems* widget.|
+
+The **Dependencies** tab contains all the [dependencies](dependencies)
+of the trigger.
+
+Click on *Add* to add a new dependency.
+
+::: noteclassic
+You can also configure a trigger by opening an existing one,
+pressing the *Clone* button and then saving under a different
+name.
+:::</source>
+        <target>#### Configuração
+
+A aba **Trigger** contém todos os atributos essenciais do trigger.
+
+![](../../../../assets/en/manual/config/triggers/trigger.png){width="600"}
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome do trigger.&lt;br&gt;As [macros](/manual/appendix/macros/supported_by_location) suportadas são: {HOST.HOST}, {HOST.NAME}, {HOST.PORT}, {HOST.CONN}, {HOST.DNS}, {HOST.IP}, {ITEM.VALUE}, {ITEM.LASTVALUE}, {ITEM.LOG.\*} e macros de usuário {$MACRO}.&lt;br&gt;As macros **$1, $2...$9** podem ser usadas para se referir à primeira, segunda...nona constante da expressão.&lt;br&gt;*Nota*: as macros $1-$9 serão resolvidas corretamente se referenciando constantes em expressões relativamente simples e diretas. Por exemplo, o nome "Carga do processador acima de $1 em {HOST.NAME}" mudará automaticamente para "Carga do processador acima de 5 em Novo host" se a expressão for last(/Novo host/system.cpu.load\[percpu,avg1\])&gt;5.|
+|*Nome do evento*|Quando definido, este nome será usado para criar o nome do evento de problema. Por padrão, o nome do evento é o mesmo que o nome do trigger.&lt;br&gt;O nome do evento pode ser usado para construir alertas significativos contendo dados do problema (veja [exemplo](/manual/config/triggers/expression#example-18)).&lt;br&gt;O mesmo conjunto de macros é suportado como no nome do trigger, além das macros de expressão {TIME} e {?EXPRESSION}.|
+|*Dados operacionais*|Os dados operacionais permitem definir strings arbitrárias junto com macros. As macros serão resolvidas dinamicamente para dados em tempo real em *Monitoramento* &gt; *[Problemas](/manual/web_interface/frontend_sections/monitoring/problems)*. Enquanto as macros no nome do trigger (veja acima) serão resolvidas para seus valores no momento em que um problema ocorre e se tornarão a base de um nome de problema estático, as macros nos dados operacionais mantêm a capacidade de exibir as informações mais recentes dinamicamente. Se nenhum dado operacional for configurado no nível do trigger, os valores mais recentes de todos os items da expressão serão exibidos.&lt;br&gt;O mesmo conjunto de macros é suportado como no nome do trigger.|
+|*Severidade*|Defina a [severidade](severity) do trigger clicando nos botões.|
+|*Expressão*|[Expressão](expression) lógica usada para definir as condições de um problema.&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes#time-suffixes) e [sufixos de tamanho de memória](/manual/appendix/suffixes#memory-size-suffixes) são suportados.&lt;br&gt;Um problema é criado após todas as condições incluídas na expressão serem atendidas, ou seja, a expressão é avaliada como VERDADEIRA. O problema será resolvido assim que a expressão for avaliada como FALSA, a menos que condições adicionais de recuperação sejam especificadas em *Expressão de recuperação*.|
+|*Geração de evento OK*|Opções de geração de evento OK:&lt;br&gt;**Expressão** - eventos OK são gerados com base na mesma expressão que os eventos de problema;&lt;br&gt;**Expressão de recuperação** - eventos OK são gerados se a expressão de problema for avaliada como FALSA e a expressão de recuperação for avaliada como VERDADEIRA;&lt;br&gt;**Nenhum** - neste caso, o trigger nunca retornará ao estado OK por conta própria.|
+|*Expressão de recuperação*|[Expressão](expression) lógica (opcional) definindo condições adicionais que devem ser atendidas antes que o problema seja resolvido, após a expressão de problema original já ter sido avaliada como FALSA.&lt;br&gt;A expressão de recuperação é útil para [histerese](/manual/config/triggers/expression#hysteresis) de trigger. **Não** é possível resolver um problema apenas pela expressão de recuperação se a expressão de problema ainda for VERDADEIRA.&lt;br&gt;Este campo só está disponível se 'Expressão de recuperação' for selecionada para *Geração de evento OK*.|
+|*Modo de geração de evento PROBLEM*|Modo para gerar eventos de problema:&lt;br&gt;**Único** - um único evento é gerado quando um trigger entra no estado 'Problema' pela primeira vez;&lt;br&gt;**Múltiplo** - um evento é gerado a cada avaliação 'Problema' do trigger.|
+|*Evento OK fecha*|Selecione se o evento OK fecha:&lt;br&gt;**Todos os problemas** - todos os problemas deste trigger;&lt;br&gt;**Todos os problemas se os valores das tags coincidirem** - apenas aqueles problemas do trigger com valores de tag de evento correspondentes.|
+|*Tag para correspondência*|Digite o nome da tag do evento a ser usada para correlação de eventos.&lt;br&gt;Este campo é exibido se 'Todos os problemas se os valores das tags coincidirem' for selecionado para a propriedade *Evento OK fecha* e é obrigatório neste caso.|
+|*Permitir fechamento manual*|Marque para permitir o [fechamento manual](/manual/config/events/manual_close) de eventos de problema gerados por este trigger. O fechamento manual é possível ao reconhecer eventos de problema.|
+|*Nome da entrada do menu*|Se não estiver vazio, o nome inserido aqui (até 64 caracteres) é usado em vários locais do frontend como um rótulo para a URL do trigger especificada no parâmetro *URL da entrada do menu*. Se estiver vazio, o nome padrão *Trigger URL* será usado.&lt;br&gt;O mesmo conjunto de macros é suportado como no nome do trigger, além de {EVENT.ID}, {HOST.ID} e {TRIGGER.ID}.|
+|*URL da entrada do menu*|Se não estiver vazio, a URL inserida aqui (até 2048 caracteres) estará disponível como um link no [menu de eventos](/manual/web_interface/menu/event_menu) em vários locais do frontend, por exemplo, ao clicar no nome do problema em *Monitoramento &gt; [Problemas](/manual/web_interface/frontend_sections/monitoring/problems)* ou no widget de painel *[Problemas](/manual/web_interface/frontend_sections/dashboards/widgets/problems#using-the-widget)*.&lt;br&gt;O mesmo conjunto de macros é suportado como no nome do trigger, além de {EVENT.ID}, {HOST.ID} e {TRIGGER.ID}. Nota: macros de usuário com valores secretos não serão resolvidas na URL.|
+|*Descrição*|Campo de texto usado para fornecer mais informações sobre este trigger. Pode conter instruções para corrigir um problema específico, detalhes de contato do responsável, etc.&lt;br&gt;O mesmo conjunto de macros é suportado como no nome do trigger.|
+|*Habilitado*|Desmarcar esta caixa desabilitará o trigger, se necessário.&lt;br&gt;Problemas de um trigger desabilitado não são mais exibidos no frontend, mas não são excluídos.|
+
+A aba **Tags** permite definir [tags](/manual/config/tagging) no nível do trigger. Todos os problemas deste trigger serão marcados com os valores inseridos aqui.
+
+![](../../../../assets/en/manual/config/triggers/trigger_b.png){width="600"}
+
+Além disso, a opção *Tags herdadas e do trigger* permite visualizar tags definidas no nível do template se o trigger vier desse template.
+Se houver vários templates com a mesma tag, essas tags são exibidas uma vez e os nomes dos templates são separados por vírgulas.
+Um trigger não "herda" e exibe tags no nível do host.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome/Valor*|Defina tags personalizadas para marcar eventos do trigger.&lt;br&gt;As tags são um par de nome e valor. Você pode usar apenas o nome ou emparelhá-lo com um valor. Um trigger pode ter várias tags com o mesmo nome, mas valores diferentes.&lt;br&gt;Macros de usuário, macros de usuário com contexto, macros de descoberta de baixo nível e [funções](/manual/config/macros/macro_functions) de macro com `{{ITEM.VALUE}}`, `{{ITEM.LASTVALUE}}` são suportadas em tags de evento. Macros de descoberta de baixo nível podem ser usadas dentro do contexto da macro.&lt;br&gt;A macro {TRIGGER.ID} é suportada em valores de tag de trigger. Pode ser útil para identificar triggers criados a partir de protótipos de trigger e, por exemplo, suprimir problemas desses triggers durante a manutenção.&lt;br&gt;Se o comprimento total do valor expandido exceder 255, ele será cortado para 255 caracteres.&lt;br&gt;Veja todas as [macros](/manual/config/tagging#macro-support) suportadas para tags de evento.&lt;br&gt;[Tags de evento](/manual/config/tagging) podem ser usadas para correlação de eventos, em condições de ação e também serão vistas em *Monitoramento* &gt; *Problemas* ou no widget *Problemas*.|
+
+A aba **Dependências** contém todas as [dependências](dependencies) do trigger.
+
+Clique em *Adicionar* para adicionar uma nova dependência.
+
+::: noteclassic
+Você também pode configurar um trigger abrindo um existente,
+pressionando o botão *Clonar* e depois salvando com um nome diferente.
+:::</target>
+      </trans-unit>
+      <trans-unit id="dbfe2e70" xml:space="preserve">
+        <source>#### Testing expressions
+
+It is possible to test the configured trigger expression as to what the
+expression result would be depending on the received value.
+
+The following expression from an official template is taken as an
+example:
+
+    avg(/Cisco IOS SNMPv2/sensor.temp.value[ciscoEnvMonTemperatureValue.{#SNMPINDEX}],5m)&gt;{$TEMP_WARN}
+    or
+    last(/Cisco IOS SNMPv2/sensor.temp.status[ciscoEnvMonTemperatureState.{#SNMPINDEX}])={$TEMP_WARN_STATUS}
+
+To test the expression, click on *Expression constructor* under the
+expression field.
+
+![](../../../../assets/en/manual/config/triggers/trigger_test.png)
+
+In the Expression constructor, all individual expressions are listed. To
+open the testing window, click on *Test* below the expression list.
+
+![](../../../../assets/en/manual/config/triggers/expr_test_button.png){width="600"}
+
+In the testing window you can enter sample values ('80', '70', '0', '1'
+in this example) and then see the expression result, by clicking on the
+*Test* button.
+
+![](../../../../assets/en/manual/config/triggers/expr_test.png){width="600"}
+
+The result of the individual expressions as well as the whole expression
+can be seen.
+
+"TRUE" means that the specified expression is correct. In this
+particular case A, "80" is greater than the {$TEMP\_WARN} specified
+value, "70" in this example. As expected, a "TRUE" result appears.
+
+"FALSE" means that the specified expression is incorrect. In this
+particular case B, {$TEMP\_WARN\_STATUS} "1" needs to be equal with
+specified value, "0" in this example. As expected, a "FALSE" result
+appears.
+
+The chosen expression type is "OR". If at least one of the specified
+conditions (A or B in this case) is TRUE, the overall result will be
+TRUE as well. Meaning that the current value exceeds the warning value
+and a problem has occurred.</source>
+        <target>#### Testando expressões
+
+É possível testar a expressão de trigger configurada para verificar qual seria o resultado da expressão dependendo do valor recebido.
+
+A seguinte expressão de um template oficial é usada como exemplo:
+
+    avg(/Cisco IOS SNMPv2/sensor.temp.value[ciscoEnvMonTemperatureValue.{#SNMPINDEX}],5m)&gt;{$TEMP_WARN}
+    or
+    last(/Cisco IOS SNMPv2/sensor.temp.status[ciscoEnvMonTemperatureState.{#SNMPINDEX}])={$TEMP_WARN_STATUS}
+
+Para testar a expressão, clique em *Construtor de expressão* abaixo do campo de expressão.
+
+![](../../../../assets/en/manual/config/triggers/trigger_test.png)
+
+No Construtor de expressão, todas as expressões individuais são listadas. Para abrir a janela de teste, clique em *Testar* abaixo da lista de expressões.
+
+![](../../../../assets/en/manual/config/triggers/expr_test_button.png){width="600"}
+
+Na janela de teste, você pode inserir valores de exemplo ('80', '70', '0', '1' neste exemplo) e então ver o resultado da expressão, clicando no botão *Testar*.
+
+![](../../../../assets/en/manual/config/triggers/expr_test.png){width="600"}
+
+O resultado das expressões individuais, bem como da expressão completa, pode ser visto.
+
+"TRUE" significa que a expressão especificada está correta. Neste caso específico A, "80" é maior que o valor especificado em {$TEMP\_WARN}, "70" neste exemplo. Como esperado, aparece um resultado "TRUE".
+
+"FALSE" significa que a expressão especificada está incorreta. Neste caso específico B, {$TEMP\_WARN\_STATUS} "1" precisa ser igual ao valor especificado, "0" neste exemplo. Como esperado, aparece um resultado "FALSE".
+
+O tipo de expressão escolhido é "OR". Se pelo menos uma das condições especificadas (A ou B neste caso) for TRUE, o resultado geral também será TRUE. Isso significa que o valor atual excede o valor de aviso e um problema ocorreu.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/user/resettotp.md">
+    <body>
+      <trans-unit id="4af7a213" xml:space="preserve">
+        <source># user.resettotp</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1d5cf984" xml:space="preserve">
+        <source>### Description
+
+`object user.resettotp(object/array users)`
+
+This method allows to reset user TOTP secrets.
+
+::: noteclassic
+This method is only available to *Super admin* user type.
+Permissions to call the method can be revoked in user role settings.
+See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="eed4792f" xml:space="preserve">
+        <source>### Parameters
+
+`(array)` IDs of users for which to reset TOTP secrets.
+
+::: noteclassic
+User sessions for the specified users will also be deleted (except for the user sending the request).
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="664dd395" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the users for which TOTP secrets have been reset, under the `userids` property.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="40f7edfd" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="9fb090fd" xml:space="preserve">
+        <source>#### Resetting TOTP secrets for multiple users
+
+Reset TOTP secrets for two users.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "user.resettotp",
+    "params": [
+        "1",
+        "5"
+    ],
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "userids": [
+            "1",
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="0c80b38e" xml:space="preserve">
+        <source>### See also
+
+-   [MFA object](/manual/api/reference/mfa/object)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5ddc468d" xml:space="preserve">
+        <source>### Source
+
+CUser::resettotp() in *ui/include/classes/api/services/CUser.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/user/resettotp.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

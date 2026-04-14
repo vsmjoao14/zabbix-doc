@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/hostgroup/massadd.md">
+    <body>
+      <trans-unit id="3f9b711d" xml:space="preserve">
+        <source># hostgroup.massadd</source>
+        <target># hostgroup.massadd</target>
+      </trans-unit>
+      <trans-unit id="30b8c9f4" xml:space="preserve">
+        <source>### Description
+
+`object hostgroup.massadd(object parameters)`
+
+This method allows to simultaneously add multiple related objects to all
+the given host groups.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object hostgroup.massadd(object parameters)`
+
+Este método permite adicionar simultaneamente vários objetos relacionados a todos os grupos de hosts fornecidos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="b8ff6430" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters containing the IDs of the host groups to update
+and the objects to add to all the host groups.
+
+The method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|groups|object/array|[Host groups](/manual/api/reference/hostgroup/object) to be updated.&lt;br&gt;&lt;br&gt;The host groups must have only the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) to add to all host groups.&lt;br&gt;&lt;br&gt;The hosts must have only the `hostid` property defined.|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros contendo os IDs dos grupos de hosts a serem atualizados
+e os objetos a serem adicionados a todos os grupos de hosts.
+
+O método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|groups|object/array|[Grupos de hosts](/manual/api/reference/hostgroup/object) a serem atualizados.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter apenas a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|
+|hosts|object/array|[Hosts](/manual/api/reference/host/object) a serem adicionados a todos os grupos de hosts.&lt;br&gt;&lt;br&gt;Os hosts devem ter apenas a propriedade `hostid` definida.|</target>
+      </trans-unit>
+      <trans-unit id="736f3b05" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated host
+groups under the `groupids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos grupos de hosts atualizados na propriedade `groupids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="7698103b" xml:space="preserve">
+        <source>#### Adding hosts to host groups
+
+Add two hosts to host groups with IDs 5 and 6.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massadd",
+    "params": {
+        "groups": [
+            {
+                "groupid": "5"
+            },
+            {
+                "groupid": "6"
+            }
+        ],
+        "hosts": [
+            {
+                "hostid": "30050"
+            },
+            {
+                "hostid": "30001"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Adicionando hosts a grupos de hosts
+
+Adicione dois hosts a grupos de hosts com IDs 5 e 6.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "hostgroup.massadd",
+    "params": {
+        "groups": [
+            {
+                "groupid": "5"
+            },
+            {
+                "groupid": "6"
+            }
+        ],
+        "hosts": [
+            {
+                "hostid": "30050"
+            },
+            {
+                "hostid": "30001"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "groupids": [
+            "5",
+            "6"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e5f0abe1" xml:space="preserve">
+        <source>### See also
+
+-   [Host](/manual/api/reference/host/object#host)</source>
+        <target>### Veja também
+
+-   [Host](/manual/api/reference/host/object#host)</target>
+      </trans-unit>
+      <trans-unit id="19273fb6" xml:space="preserve">
+        <source>### Source
+
+CHostGroup::massAdd() in
+*ui/include/classes/api/services/CHostGroup.php*.</source>
+        <target>### Fonte
+
+CHostGroup::massAdd() in
+*ui/include/classes/api/services/CHostGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/event_correlation/global.md">
+    <body>
+      <trans-unit id="10fa1e13" xml:space="preserve">
+        <source># 2 Global event correlation</source>
+        <target># 2 Correlação global de eventos</target>
+      </trans-unit>
+      <trans-unit id="91cbc9c1" xml:space="preserve">
+        <source>#### Overview
+
+Global event correlation allows to reach out over all metrics monitored by Zabbix and create correlations.
+
+It is possible to correlate events created by completely different triggers and apply the same operations to them all.
+By creating intelligent correlation rules it is actually possible to save yourself from thousands of repetitive notifications and focus on root causes of a problem!
+
+Global event correlation is a powerful mechanism, which allows you to untie yourself from one-trigger based problem and resolution logic.
+So far, a single problem event was created by one trigger and we were dependent on that same trigger for the problem resolution.
+We could not resolve a problem created by one trigger with another trigger.
+But with event correlation based on event tagging, we can.
+
+For example, a log trigger may report application problems, while a polling trigger may report the application to be up and running.
+Taking advantage of event tags you can tag the log trigger as *status:down* while tag the polling trigger as *status:up*.
+Then, in a global correlation rule you can relate these triggers and assign an appropriate operation to this correlation such as closing the old events.
+
+In another use, global correlation can identify similar triggers and apply the same operation to them.
+What if we could get only one problem report per network port problem? No need to report them all.
+That is also possible with global event correlation.
+
+Global event correlation is configured in **correlation rules**.
+A correlation rule defines how the new problem events are paired with existing problem events and what to do in case of a match (close the new event, close matched old events by generating corresponding OK events).
+If a problem is closed by global correlation, it is reported in the *Info* column of *Monitoring* &gt; *Problems*.
+
+Configuring global correlation rules is available to Super Admin level users only.
+
+::: noteimportant
+Event correlation must be configured very carefully, as it can negatively affect event processing performance or, if misconfigured, close more events than was intended (in the worst case even all problem events could be closed).
+:::
+
+To configure global correlation **safely**, observe the following important tips:
+
+-   Reduce the correlation scope.
+Always set a unique tag for the new event that is paired with old events and use the *New event tag name* correlation condition.
+-   Add an explicit old-event condition when using **Close old events**.
+Always add at least one *Old event* condition (for example, *Old event tag name*, *Old event tag value*, or *Event tag pair*) when selecting **Close old events** — otherwise the rule may match and close unrelated existing problem events (in the worst case, all problems).
+Prefer **Event tag pair** for matching runtime values (host:port, session id, etc.), and further narrow the match by host or host group when possible.
+-   Avoid using common tag names that may end up being used by different correlation configurations.
+-   Keep the number of correlation rules limited to the ones you really need.
+
+See also: [known issues](/manual/installation/known_issues#global_event_correlation).</source>
+        <target>#### Visão geral
+
+A correlação global de eventos permite alcançar todas as métricas monitoradas pelo Zabbix e criar correlações.
+
+É possível correlacionar eventos criados por triggers completamente diferentes e aplicar as mesmas operações a todos eles.
+Ao criar regras de correlação inteligentes, é possível se livrar de milhares de notificações repetitivas e focar nas causas-raiz de um problema!
+
+A correlação global de eventos é um mecanismo poderoso, que permite desvincular-se da lógica de problema e resolução baseada em um único trigger.
+Até agora, um único evento de problema era criado por um trigger e dependíamos desse mesmo trigger para a resolução do problema.
+Não podíamos resolver um problema criado por um trigger com outro trigger.
+Mas com a correlação de eventos baseada em tags de eventos, podemos.
+
+Por exemplo, um trigger de log pode relatar problemas de aplicação, enquanto um trigger de polling pode relatar que a aplicação está ativa e funcionando.
+Aproveitando as tags de eventos, você pode marcar o trigger de log como *status:down* enquanto marca o trigger de polling como *status:up*.
+Então, em uma regra de correlação global, você pode relacionar esses triggers e atribuir uma operação apropriada a essa correlação, como fechar os eventos antigos.
+
+Em outro uso, a correlação global pode identificar triggers semelhantes e aplicar a mesma operação a eles.
+E se pudéssemos receber apenas um relatório de problema por problema de porta de rede? Não há necessidade de relatar todos eles.
+Isso também é possível com a correlação global de eventos.
+
+A correlação global de eventos é configurada em **regras de correlação**.
+Uma regra de correlação define como os novos eventos de problema são pareados com eventos de problema existentes e o que fazer em caso de correspondência (fechar o novo evento, fechar eventos antigos correspondentes gerando os respectivos eventos OK).
+Se um problema for fechado por correlação global, isso será relatado na coluna *Info* de *Monitoramento* &gt; *Problemas*.
+
+A configuração de regras de correlação global está disponível apenas para usuários do nível Super Admin.
+
+::: noteimportant
+A correlação de eventos deve ser configurada com muito cuidado, pois pode afetar negativamente o desempenho do processamento de eventos ou, se mal configurada, fechar mais eventos do que o pretendido (no pior caso, até mesmo todos os eventos de problema podem ser fechados).
+:::
+
+Para configurar a correlação global **com segurança**, observe as seguintes dicas importantes:
+
+-   Reduza o escopo da correlação.
+Sempre defina uma tag exclusiva para o novo evento que será pareado com eventos antigos e use a condição de correlação *Nome da tag do novo evento*.
+-   Adicione uma condição explícita de evento antigo ao usar **Fechar eventos antigos**.
+Sempre adicione pelo menos uma condição de *Evento antigo* (por exemplo, *Nome da tag do evento antigo*, *Valor da tag do evento antigo* ou *Par de tags de evento*) ao selecionar **Fechar eventos antigos** — caso contrário, a regra pode corresponder e fechar eventos de problema existentes não relacionados (no pior caso, todos os problemas).
+Prefira **Par de tags de evento** para corresponder valores de tempo de execução (host:porta, id de sessão, etc.), e restrinja ainda mais a correspondência por host ou grupo de hosts quando possível.
+-   Evite usar nomes de tags comuns que possam acabar sendo usados por diferentes configurações de correlação.
+-   Mantenha o número de regras de correlação limitado às que você realmente precisa.
+
+Veja também: [problemas conhecidos](/manual/installation/known_issues#global_event_correlation).</target>
+      </trans-unit>
+      <trans-unit id="4d55e723" xml:space="preserve">
+        <source>#### Configuration
+
+To configure event correlation rules globally:
+
+-   Go to *Data collection* &gt; *Event correlation*
+-   Click on *Create event correlation* to the right (or on the correlation name to edit an existing rule)
+-   Enter parameters of the correlation rule in the form
+
+![correlation\_rule.png](../../../../assets/en/manual/config/event_correlation/correlation_rule.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Unique correlation rule name.|
+|*Type of calculation*|The following options of calculating conditions are available:&lt;br&gt;**And** - all conditions must be met&lt;br&gt;**Or** - enough if one condition is met&lt;br&gt;**And/Or** - AND with different condition types and OR with the same condition type&lt;br&gt;**Custom expression** - a user-defined calculation formula for evaluating action conditions. It must include all conditions (represented as uppercase letters A, B, C, ...) and may include spaces, tabs, brackets ( ), **and** (case sensitive), **or** (case sensitive), **not** (case sensitive).|
+|*Conditions*|List of conditions. See below for details on configuring a condition.|
+|*Description*|Correlation rule description.|
+|*Operations*|Mark the checkbox of the operation to perform when event is correlated. The following operations are available:&lt;br&gt;**Close old events** - close old events when a new event happens. Always add a condition based on the old event when using the *Close old events* operation or all existing problems could be closed.&lt;br&gt;**Close new event** - close the new event when it happens.&lt;br&gt;&lt;br&gt;**Warning!**&lt;br&gt;Do not leave old/new event conditions empty when using *Close old events*/*Close new event*.If you select the *Close old events* operation without adding a condition that matches the old event, Zabbix may match all existing old events and close them.Always add an explicit old event condition (for example, *Old event tag name* or *Event tag pair*) when using *Close old events*. For example, a rule that uses only a *New event condition* and the *Close old events operation* will match all old events that meet the (missing) old-event criteria - effectively closing old problems.|
+|*Enabled*|If you mark this checkbox, the correlation rule will be enabled.|
+
+To configure details of a new condition, click on ![](../../../../assets/en/manual/config/add_link.png) in the Conditions block.
+A popup window will open where you can edit the condition details.
+
+![](../../../../assets/en/manual/config/event_correlation/correlation_rule_condition.png)
+
+|Parameter|Description|
+|--|--------|
+|*New condition*|Select a condition for correlating events.&lt;br&gt;*Note* that if no old event condition is specified, all old events may be matched and closed. Similarly if no new event condition is specified, all new events may be matched and closed.&lt;br&gt;The following conditions are available:&lt;br&gt;**Old event tag name** - specify the old event tag name for matching.&lt;br&gt;**New event tag name** - specify the new event tag name for matching.&lt;br&gt;**New event host group** - specify the new event host group for matching.&lt;br&gt;**Event tag pair** - specify new event tag name and old event tag name for matching. In this case there will be a match if the **values** of the tags in both events match. Tag *names* need not match.&lt;br&gt;This option is useful for matching runtime values, which may not be known at the time of configuration (see also [Example](/manual/config/event_correlation/global#example)).&lt;br&gt;**Old event tag value** - specify the old event tag name and value for matching, using the following operators:&lt;br&gt;*equals* - has the old event tag value&lt;br&gt;*does not equal* - does not have the old event tag value&lt;br&gt;*contains* - has the string in the old event tag value&lt;br&gt;*does not contain* - does not have the string in the old event tag value&lt;br&gt;**New event tag value** - specify the new event tag name and value for matching, using the following operators:&lt;br&gt;*equals* - has the new event tag value&lt;br&gt;*does not equal* - does not have the new event tag value&lt;br&gt;*contains* - has the string in the new event tag value&lt;br&gt;*does not contain* - does not have the string in the new event tag value|
+
+::: notewarning
+Because misconfiguration is possible, when similar event tags may be created for **unrelated** problems, please review the cases outlined below!
+:::
+
+-   Actual tags and tag values only become visible when a trigger fires.
+If the regular expression used is invalid, it is silently replaced with an \*UNKNOWN\* string.
+If the initial problem event with an \*UNKNOWN\* tag value is missed, there may appear subsequent OK events with the same \*UNKNOWN\* tag value that may close problem events which they shouldn't have closed.
+-   If a user uses the {ITEM.VALUE} macro without macro functions as the tag value, the 255-character limitation applies.
+When log messages are long and the first 255 characters are non-specific, this may also result in similar event tags for unrelated problems.</source>
+        <target>#### Configuração
+
+Para configurar regras de correlação de eventos globalmente:
+
+-   Vá para *Coleta de dados* &gt; *Correlação de eventos*
+-   Clique em *Criar correlação de eventos* à direita (ou no nome da correlação para editar uma regra existente)
+-   Insira os parâmetros da regra de correlação no formulário
+
+![correlation\_rule.png](../../../../assets/en/manual/config/event_correlation/correlation_rule.png)
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome único da regra de correlação.|
+|*Tipo de cálculo*|As seguintes opções de cálculo de condições estão disponíveis:&lt;br&gt;**E** - todas as condições devem ser atendidas&lt;br&gt;**Ou** - basta que uma condição seja atendida&lt;br&gt;**E/Ou** - E com tipos de condição diferentes e Ou com o mesmo tipo de condição&lt;br&gt;**Expressão personalizada** - uma fórmula de cálculo definida pelo usuário para avaliar as condições da ação. Deve incluir todas as condições (representadas por letras maiúsculas A, B, C, ...) e pode incluir espaços, tabulações, parênteses ( ), **and** (diferencia maiúsculas de minúsculas), **or** (diferencia maiúsculas de minúsculas), **not** (diferencia maiúsculas de minúsculas).|
+|*Condições*|Lista de condições. Veja abaixo para detalhes sobre como configurar uma condição.|
+|*Descrição*|Descrição da regra de correlação.|
+|*Operações*|Marque a caixa de seleção da operação a ser executada quando o evento for correlacionado. As seguintes operações estão disponíveis:&lt;br&gt;**Fechar eventos antigos** - fecha eventos antigos quando um novo evento ocorre. Sempre adicione uma condição baseada no evento antigo ao usar a operação *Fechar eventos antigos* ou todos os problemas existentes poderão ser fechados.&lt;br&gt;**Fechar novo evento** - fecha o novo evento quando ele ocorre.&lt;br&gt;&lt;br&gt;**Atenção!**&lt;br&gt;Não deixe as condições de evento antigo/novo vazias ao usar *Fechar eventos antigos*/*Fechar novo evento*. Se você selecionar a operação *Fechar eventos antigos* sem adicionar uma condição que corresponda ao evento antigo, o Zabbix pode corresponder a todos os eventos antigos existentes e fechá-los. Sempre adicione uma condição explícita de evento antigo (por exemplo, *Nome da tag do evento antigo* ou *Par de tags de evento*) ao usar *Fechar eventos antigos*. Por exemplo, uma regra que usa apenas uma *Condição de novo evento* e a *operação Fechar eventos antigos* corresponderá a todos os eventos antigos que atendam aos critérios de evento antigo (ausentes) - fechando efetivamente problemas antigos.|
+|*Habilitado*|Se você marcar esta caixa de seleção, a regra de correlação será habilitada.|
+
+Para configurar os detalhes de uma nova condição, clique em ![](../../../../assets/en/manual/config/add_link.png) no bloco Condições.
+Uma janela pop-up será aberta onde você pode editar os detalhes da condição.
+
+![](../../../../assets/en/manual/config/event_correlation/correlation_rule_condition.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nova condição*|Selecione uma condição para correlacionar eventos.&lt;br&gt;*Nota* que se nenhuma condição de evento antigo for especificada, todos os eventos antigos poderão ser correspondidos e fechados. Da mesma forma, se nenhuma condição de novo evento for especificada, todos os novos eventos poderão ser correspondidos e fechados.&lt;br&gt;As seguintes condições estão disponíveis:&lt;br&gt;**Nome da tag do evento antigo** - especifique o nome da tag do evento antigo para correspondência.&lt;br&gt;**Nome da tag do novo evento** - especifique o nome da tag do novo evento para correspondência.&lt;br&gt;**Grupo de hosts do novo evento** - especifique o grupo de hosts do novo evento para correspondência.&lt;br&gt;**Par de tags de evento** - especifique o nome da tag do novo evento e o nome da tag do evento antigo para correspondência. Neste caso, haverá uma correspondência se os **valores** das tags em ambos os eventos coincidirem. Os *nomes* das tags não precisam coincidir.&lt;br&gt;Esta opção é útil para corresponder valores em tempo de execução, que podem não ser conhecidos no momento da configuração (veja também [Exemplo](/manual/config/event_correlation/global#example)).&lt;br&gt;**Valor da tag do evento antigo** - especifique o nome e o valor da tag do evento antigo para correspondência, usando os seguintes operadores:&lt;br&gt;*igual* - possui o valor da tag do evento antigo&lt;br&gt;*diferente de* - não possui o valor da tag do evento antigo&lt;br&gt;*contém* - possui a string no valor da tag do evento antigo&lt;br&gt;*não contém* - não possui a string no valor da tag do evento antigo&lt;br&gt;**Valor da tag do novo evento** - especifique o nome e o valor da tag do novo evento para correspondência, usando os seguintes operadores:&lt;br&gt;*igual* - possui o valor da tag do novo evento&lt;br&gt;*diferente de* - não possui o valor da tag do novo evento&lt;br&gt;*contém* - possui a string no valor da tag do novo evento&lt;br&gt;*não contém* - não possui a string no valor da tag do novo evento|
+
+::: notewarning
+Como é possível uma configuração incorreta, quando tags de evento semelhantes podem ser criadas para problemas **não relacionados**, revise os casos descritos abaixo!
+:::
+
+-   As tags reais e os valores das tags só se tornam visíveis quando um trigger dispara.
+Se a expressão regular usada for inválida, ela será silenciosamente substituída por uma string \*UNKNOWN\*.
+Se o evento inicial de problema com um valor de tag \*UNKNOWN\* for perdido, podem aparecer eventos OK subsequentes com o mesmo valor de tag \*UNKNOWN\* que podem fechar eventos de problema que não deveriam ter sido fechados.
+-   Se um usuário usar a macro {ITEM.VALUE} sem funções de macro como valor da tag, a limitação de 255 caracteres se aplica.
+Quando as mensagens de log são longas e os primeiros 255 caracteres não são específicos, isso também pode resultar em tags de evento semelhantes para problemas não relacionados.</target>
+      </trans-unit>
+      <trans-unit id="c1c16a0f" xml:space="preserve">
+        <source>#### Example
+
+Stop repetitive problem events from the same network port.
+
+![](../../../../assets/en/manual/config/event_correlation/correlation_example.png)
+
+This global correlation rule will correlate problems if *host* and *port* tag values exist on the trigger and they are the same in the original event and the new one.
+
+The operation will close new problem events on the same network port, keeping only the original problem open.</source>
+        <target>#### Exemplo
+
+Pare eventos de problema repetitivos da mesma porta de rede.
+
+![](../../../../assets/en/manual/config/event_correlation/correlation_example.png)
+
+Esta regra de correlação global irá correlacionar problemas se os valores das tags *host* e *port* existirem no trigger e forem os mesmos no evento original e no novo.
+
+A operação irá fechar novos eventos de problema na mesma porta de rede, mantendo apenas o problema original aberto.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

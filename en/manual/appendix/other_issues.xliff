@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/appendix/other_issues.md">
+    <body>
+      <trans-unit id="7c9bb1c5" xml:space="preserve">
+        <source># 14 Other issues</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/other_issues.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ab4b69b8" xml:space="preserve">
+        <source>#### Login and systemd
+
+We recommend
+[creating](/manual/installation/install#create_user_account) a *zabbix*
+user as system user, that is, without ability to log in. Some users
+ignore this recommendation and use the same account to log in (e. g.
+using SSH) to host running Zabbix. This might crash Zabbix daemon on log
+out. In this case you will get something like the following in Zabbix
+server log:
+
+    zabbix_server [27730]: [file:'selfmon.c',line:375] lock failed: [22] Invalid argument
+    zabbix_server [27716]: [file:'dbconfig.c',line:5266] lock failed: [22] Invalid argument
+    zabbix_server [27706]: [file:'log.c',line:238] lock failed: [22] Invalid argument
+
+and in Zabbix agent log:
+
+    zabbix_agentd [27796]: [file:'log.c',line:238] lock failed: [22] Invalid argument
+
+This happens because of default systemd setting `RemoveIPC=yes`
+configured in `/etc/systemd/logind.conf`. When you log out of the system
+the semaphores created by Zabbix previously are removed which causes the
+crash.
+
+A quote from systemd documentation:
+
+    RemoveIPC=
+
+    Controls whether System V and POSIX IPC objects belonging to the user shall be removed when the
+    user fully logs out. Takes a boolean argument. If enabled, the user may not consume IPC resources
+    after the last of the user's sessions terminated. This covers System V semaphores, shared memory
+    and message queues, as well as POSIX shared memory and message queues. Note that IPC objects of the
+    root user and other system users are excluded from the effect of this setting. Defaults to "yes".
+
+There are 2 solutions to this problem:
+
+1.  (recommended) Stop using *zabbix* account for anything else than
+    Zabbix processes, create a dedicated account for other things.
+2.  (not recommended) Set `RemoveIPC=no` in `/etc/systemd/logind.conf`
+    and reboot the system. Note that `RemoveIPC` is a system-wide
+    parameter, changing it will affect the whole system.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/other_issues.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ce7659d9" xml:space="preserve">
+        <source>#### Using Zabbix frontend behind proxy
+
+If Zabbix frontend runs behind proxy server, the cookie path in the
+proxy configuration file needs to be rewritten in order to match the
+reverse-proxied path. See examples below. If the cookie path is not
+rewritten, users may experience authorization issues, when trying to
+login to Zabbix frontend.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/other_issues.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4db2f7ca" xml:space="preserve">
+        <source>##### Example configuration for nginx
+
+    # ..
+    location / {
+    # ..
+    proxy_cookie_path /zabbix /;
+    proxy_pass http://192.168.0.94/zabbix/;
+    # ..</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/other_issues.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="55cc0aaf" xml:space="preserve">
+        <source>##### Example configuration for Apache
+
+    # ..
+    ProxyPass "/" http://host/zabbix/
+    ProxyPassReverse "/" http://host/zabbix/
+    ProxyPassReverseCookiePath /zabbix /
+    ProxyPassReverseCookieDomain host zabbix.example.com
+    # ..</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/appendix/other_issues.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

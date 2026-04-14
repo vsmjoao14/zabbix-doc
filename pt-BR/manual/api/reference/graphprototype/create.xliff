@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/graphprototype/create.md">
+    <body>
+      <trans-unit id="576421be" xml:space="preserve">
+        <source># graphprototype.create</source>
+        <target>## graphprototype.create</target>
+      </trans-unit>
+      <trans-unit id="fc8d3493" xml:space="preserve">
+        <source>### Description
+
+`object graphprototype.create(object/array graphPrototypes)`
+
+This method allows to create new graph prototypes.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object graphprototype.create(object/array graphPrototypes)`
+
+Este método permite criar novos protótipos de gráficos.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="9beca929" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Graph prototypes to create.
+
+Additionally to the [standard graph prototype
+properties](object#graph-prototype), the method accepts the following
+parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|gitems|array|[Graph items](/manual/api/reference/graphitem/object) to be created for the graph prototypes. Graph items can reference both items and item prototypes, but at least one item prototype must be present.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *required*|</source>
+        <target>### Parâmetros
+
+`(object/array)` Protótipos de gráficos a serem criados.
+
+Além das [propriedades padrão do protótipo de gráfico](object#graph-prototype), o método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|gitems|array|[Itens de gráfico](/manual/api/reference/graphitem/object) a serem criados para os protótipos de gráficos. Os itens de gráfico podem referenciar tanto items quanto protótipos de item, mas pelo menos um protótipo de item deve estar presente.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *obrigatório*|</target>
+      </trans-unit>
+      <trans-unit id="f1317691" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created graph
+prototypes under the `graphids` property. The order of the returned IDs
+matches the order of the passed graph prototypes.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs do gráfico criado
+protótipos sob a propriedade `graphids`. A ordem dos IDs retornados
+corresponde à ordem dos protótipos de grafos passados.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="24ec4c22" xml:space="preserve">
+        <source>#### Creating a graph prototype
+
+Create a graph prototype with two items.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphprototype.create",
+    "params": {
+        "name": "Disk space usage {#FSNAME}",
+        "width": 900,
+        "height": 200,
+        "gitems": [
+            {
+                "itemid": "22828",
+                "color": "00AA00"
+            },
+            {
+                "itemid": "22829",
+                "color": "3333FF"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criando um protótipo de gráfico
+
+Crie um protótipo de gráfico com dois items.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "graphprototype.create",
+    "params": {
+        "name": "Disk space usage {#FSNAME}",
+        "width": 900,
+        "height": 200,
+        "gitems": [
+            {
+                "itemid": "22828",
+                "color": "00AA00"
+            },
+            {
+                "itemid": "22829",
+                "color": "3333FF"
+            }
+        ]
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "graphids": [
+            "652"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="88266563" xml:space="preserve">
+        <source>### See also
+
+-   [Graph item](/manual/api/reference/graphitem/object#graph-item)</source>
+        <target>### Veja também
+
+-   [Item de gráfico](/manual/api/reference/graphitem/object#graph-item)</target>
+      </trans-unit>
+      <trans-unit id="c4b4834a" xml:space="preserve">
+        <source>### Source
+
+CGraphPrototype::create() in
+*ui/include/classes/api/services/CGraphPrototype.php*.</source>
+        <target>### Fonte
+
+CGraphPrototype::create() in
+*ui/include/classes/api/services/CGraphPrototype.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/upgrade_notes_703.md">
+    <body>
+      <trans-unit id="254ce993" xml:space="preserve">
+        <source># 14 Upgrade notes for 7.0.3</source>
+        <target># 14 Notas de atualização para 7.0.3</target>
+      </trans-unit>
+      <trans-unit id="219807e4" xml:space="preserve">
+        <source>## Breaking changes</source>
+        <target>## Mudanças incompatíveis</target>
+      </trans-unit>
+      <trans-unit id="0fa4cf9d" xml:space="preserve">
+        <source>#### Database restore error with PostgreSQL/TimescaleDB after upgrade from 7.0.0-7.0.4
+
+Using [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) to restore a PostgreSQL or TimescaleDB backup created in Zabbix 7.0.0-7.0.4 will result in a missing `base36_decode` function error, causing the restore to fail.
+This error occurs when restoring a backup created with [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+See [known issues](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) for details on fixing this issue manually **before** creating the backup.
+
+If you have not upgraded to Zabbix 7.0.0 yet, note that there should be no such issues for upgrades from pre-7.0 Zabbix versions to 7.0.5.
+For upgrade instructions, see [Upgrading TimescaleDB schema](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</source>
+        <target>#### Erro de restauração do banco de dados com PostgreSQL/TimescaleDB após atualização da versão 7.0.0-7.0.4
+
+Usar o [`pg_restore`](https://www.postgresql.org/docs/current/app-pgrestore.html) para restaurar um backup do PostgreSQL ou TimescaleDB criado no Zabbix 7.0.0-7.0.4 resultará em um erro de função `base36_decode` ausente, fazendo com que a restauração falhe.
+Esse erro ocorre ao restaurar um backup criado com [`pg_dump`](https://www.postgresql.org/docs/current/app-pgdump.html).
+
+Consulte [problemas conhecidos](/manual/installation/known_issues#database-restore-error-with-postgresqltimescaledb-after-upgrade-from-7.0.0-7.0.4) para obter detalhes sobre como corrigir esse problema manualmente **antes** de criar o backup.
+
+Se você ainda não atualizou para o Zabbix 7.0.0, observe que não deve haver tais problemas para atualizações de versões do Zabbix anteriores à 7.0 para a 7.0.5.
+Para instruções de atualização, consulte [Atualizando o schema do TimescaleDB](/manual/appendix/install/timescaledb#upgrading-timescaledb-schema).</target>
+      </trans-unit>
+      <trans-unit id="5f1f68cb" xml:space="preserve">
+        <source>## Other</source>
+        <target>## Outros</target>
+      </trans-unit>
+      <trans-unit id="54bd3d18" xml:space="preserve">
+        <source>
+#### Database patch removing redundant index
+
+An optional database patch has been added for removing a redundant `userdirectory_usrgrp_3` index during the upgrade.</source>
+        <target>#### Patch do banco de dados removendo índice redundante
+
+Um patch opcional do banco de dados foi adicionado para remover um índice redundante `userdirectory_usrgrp_3` durante a atualização.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

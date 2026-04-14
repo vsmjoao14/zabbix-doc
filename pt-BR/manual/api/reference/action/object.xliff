@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/action/object.md">
+    <body>
+      <trans-unit id="502c65c3" xml:space="preserve">
+        <source># Action object
+
+The following objects are directly related to the `action` API.</source>
+        <target># &gt; Objeto ação
+
+Os objetos a seguir estão diretamente relacionados à API `ação`.</target>
+      </trans-unit>
+      <trans-unit id="73117797" xml:space="preserve">
+        <source>### Action
+
+The action object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|actionid|ID|ID of the action.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*&lt;br&gt;- *required* for update operations|
+|esc\_period|string|Default operation step duration. Must be at least 60 seconds. Accepts seconds, time unit with suffix, or a user macro.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` is set to "event created by a trigger", "internal event", or "event created on service status update"|
+|eventsource|integer|Type of events that the action will handle.&lt;br&gt;&lt;br&gt;Refer to the [event `source` property](/manual/api/reference/event/object#event) for a list of supported event types.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constant*&lt;br&gt;- *required* for create operations|
+|name|string|Name of the action.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* for create operations|
+|status|integer|Whether the action is enabled or disabled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* enabled;&lt;br&gt;1 - disabled.|
+|pause\_symptoms|integer|Whether to pause escalation if event is a symptom event.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Don't pause escalation for symptom problems;&lt;br&gt;1 - *(default)* Pause escalation for symptom problems.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` is set to "event created by a trigger"|
+|pause\_suppressed|integer|Whether to pause escalation during maintenance periods or not.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Don't pause escalation;&lt;br&gt;1 - *(default)* Pause escalation.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` is set to "event created by a trigger"|
+|notify\_if\_canceled|integer|Whether to notify when escalation is canceled.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Don't notify when escalation is canceled;&lt;br&gt;1 - *(default)* Notify when escalation is canceled.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` is set to "event created by a trigger"|</source>
+        <target>### Ação
+
+O objeto action possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|actionid|ID|ID da ação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*&lt;br&gt;- *obrigatório* para operações de atualização|
+|esc\_period|string|Duração padrão do passo da operação. Deve ser de pelo menos 60 segundos. Aceita segundos, unidade de tempo com sufixo ou uma macro de usuário.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` estiver definido como "evento criado por um trigger", "evento interno" ou "evento criado na atualização do status do serviço"|
+|eventsource|integer|Tipo de eventos que a ação irá manipular.&lt;br&gt;&lt;br&gt;Consulte a [propriedade `source` do evento](/manual/api/reference/event/object#event) para uma lista de tipos de eventos suportados.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *constante*&lt;br&gt;- *obrigatório* para operações de criação|
+|name|string|Nome da ação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* para operações de criação|
+|status|integer|Se a ação está habilitada ou desabilitada.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* habilitada;&lt;br&gt;1 - desabilitada.|
+|pause\_symptoms|integer|Se deve pausar a escalonamento se o evento for um evento de sintoma.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não pausar escalonamento para problemas de sintoma;&lt;br&gt;1 - *(padrão)* Pausar escalonamento para problemas de sintoma.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` estiver definido como "evento criado por um trigger"|
+|pause\_suppressed|integer|Se deve pausar o escalonamento durante períodos de manutenção ou não.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não pausar escalonamento;&lt;br&gt;1 - *(padrão)* Pausar escalonamento.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` estiver definido como "evento criado por um trigger"|
+|notify\_if\_canceled|integer|Se deve notificar quando o escalonamento for cancelado.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não notificar quando o escalonamento for cancelado;&lt;br&gt;1 - *(padrão)* Notificar quando o escalonamento for cancelado.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` estiver definido como "evento criado por um trigger"|</target>
+      </trans-unit>
+      <trans-unit id="8757165b" xml:space="preserve">
+        <source>### Action operation
+
+The action operation object defines an operation that will be performed
+when an action is executed. It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|operationtype|integer|Type of operation.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - send message;&lt;br&gt;1 - global script;&lt;br&gt;2 - add host;&lt;br&gt;3 - remove host;&lt;br&gt;4 - add to host group;&lt;br&gt;5 - remove from host group;&lt;br&gt;6 - link template;&lt;br&gt;7 - unlink template;&lt;br&gt;8 - enable host;&lt;br&gt;9 - disable host;&lt;br&gt;10 - set host inventory mode;&lt;br&gt;13 - add host tags;&lt;br&gt;14 - remove host tags.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created by a trigger" or "event created on service status update":&lt;br&gt;0 - "send message";&lt;br&gt;1 - "global script".&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "internal event":&lt;br&gt;0 - "send message".&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|esc\_period|string|Duration of an escalation step in seconds. Must be greater than 60 seconds. Accepts seconds, time unit with suffix, or a user macro. If set to 0 or 0s, the default action escalation period will be used.&lt;br&gt;&lt;br&gt;Default: 0s.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` of [Action object](#action) is set to "event created by a trigger", "internal event", or "event created on service status update"|
+|esc\_step\_from|integer|Step to start escalation from.&lt;br&gt;&lt;br&gt;Default: 1.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` of [Action object](#action) is set to "event created by a trigger", "internal event", or "event created on service status update"|
+|esc\_step\_to|integer|Step to end escalation at.&lt;br&gt;&lt;br&gt;Default: 1.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `eventsource` of [Action object](#action) is set to "event created by a trigger", "internal event", or "event created on service status update"|
+|evaltype|integer|Operation condition [evaluation method](/manual/config/notifications/action/conditions#type-of-calculation).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* And/Or;&lt;br&gt;1 - And;&lt;br&gt;2 - Or.|
+|opcommand|object|Global script to execute.&lt;br&gt;&lt;br&gt;The global script must have the `scriptid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "global script"|
+|opcommand\_grp|array|Host groups to run global scripts on.&lt;br&gt;&lt;br&gt;The host groups must have the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "global script" and `opcommand_hst` is not set|
+|opcommand\_hst|array|Host to run global scripts on.&lt;br&gt;&lt;br&gt;The hosts must have the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "global script" and `opcommand_grp` is not set|
+|opconditions|array|Operation conditions used for trigger actions.&lt;br&gt;&lt;br&gt;The operation condition object is [described in detail below](/manual/api/reference/action/object#action-operation-condition).|
+|opgroup|array|Host groups to add hosts to.&lt;br&gt;&lt;br&gt;The host groups must have the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "add to host group" or "remove from host group"|
+|opmessage|object|Object containing the data about the message sent by the operation.&lt;br&gt;&lt;br&gt;The operation message object is [described in detail below](/manual/api/reference/action/object#action-operation-message).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message"|
+|opmessage\_grp|array|User groups to send messages to.&lt;br&gt;&lt;br&gt;The user groups must have the `usrgrpid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_usr` is not set|
+|opmessage\_usr|array|Users to send messages to.&lt;br&gt;&lt;br&gt;The users must have the `userid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_grp` is not set|
+|optemplate|array|Templates to link to the hosts.&lt;br&gt;&lt;br&gt;The templates must have the `templateid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "link template" or "unlink template"|
+|opinventory|object|Inventory mode set host to.&lt;br&gt;&lt;br&gt;The inventory must have the `inventory_mode` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "set host inventory mode"|
+|optag|array|Host tags to add or remove.&lt;br&gt;&lt;br&gt;Tags must have `tag` property defined.&lt;br&gt;The `value` property is optional. &lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `operationtype` is set to "add host tags" or "remove host tags".|</source>
+        <target>### Operação de ação
+
+O objeto de operação de ação define uma operação que será executada
+quando uma ação for executada. Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|operationtype|integer|Tipo de operação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - enviar mensagem;&lt;br&gt;1 - script global;&lt;br&gt;2 - adicionar host;&lt;br&gt;3 - remover host;&lt;br&gt;4 - adicionar ao grupo de hosts;&lt;br&gt;5 - remover do grupo de hosts;&lt;br&gt;6 - vincular template;&lt;br&gt;7 - desvincular template;&lt;br&gt;8 - habilitar host;&lt;br&gt;9 - desabilitar host;&lt;br&gt;10 - definir modo de inventário do host;&lt;br&gt;13 - adicionar tags de host;&lt;br&gt;14 - remover tags de host.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger" ou "evento criado na atualização do status do serviço":&lt;br&gt;0 - "enviar mensagem";&lt;br&gt;1 - "script global".&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento interno":&lt;br&gt;0 - "enviar mensagem".&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|esc\_period|string|Duração de um passo de escalonamento em segundos. Deve ser maior que 60 segundos. Aceita segundos, unidade de tempo com sufixo ou uma macro de usuário. Se definido como 0 ou 0s, o período de escalonamento padrão da ação será usado.&lt;br&gt;&lt;br&gt;Padrão: 0s.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", "evento interno" ou "evento criado na atualização do status do serviço"|
+|esc\_step\_from|integer|Passo para iniciar o escalonamento.&lt;br&gt;&lt;br&gt;Padrão: 1.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", "evento interno" ou "evento criado na atualização do status do serviço"|
+|esc\_step\_to|integer|Passo para finalizar o escalonamento.&lt;br&gt;&lt;br&gt;Padrão: 1.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", "evento interno" ou "evento criado na atualização do status do serviço"|
+|evaltype|integer|Método de [avaliação de condição](/manual/config/notifications/action/conditions#type-of-calculation) da operação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* E/Ou;&lt;br&gt;1 - E;&lt;br&gt;2 - Ou.|
+|opcommand|object|Script global a ser executado.&lt;br&gt;&lt;br&gt;O script global deve ter a propriedade `scriptid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "script global"|
+|opcommand\_grp|array|Grupos de hosts para executar scripts globais.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "script global" e `opcommand_hst` não estiver definido|
+|opcommand\_hst|array|Host para executar scripts globais.&lt;br&gt;&lt;br&gt;Os hosts devem ter a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "script global" e `opcommand_grp` não estiver definido|
+|opconditions|array|Condições de operação usadas para ações de trigger.&lt;br&gt;&lt;br&gt;O objeto de condição de operação é [descrito em detalhes abaixo](/manual/api/reference/action/object#action-operation-condition).|
+|opgroup|array|Grupos de hosts para adicionar hosts.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "adicionar ao grupo de hosts" ou "remover do grupo de hosts"|
+|opmessage|object|Objeto contendo os dados sobre a mensagem enviada pela operação.&lt;br&gt;&lt;br&gt;O objeto de mensagem de operação é [descrito em detalhes abaixo](/manual/api/reference/action/object#action-operation-message).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem"|
+|opmessage\_grp|array|Grupos de usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os grupos de usuários devem ter a propriedade `usrgrpid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_usr` não estiver definido|
+|opmessage\_usr|array|Usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os usuários devem ter a propriedade `userid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_grp` não estiver definido|
+|optemplate|array|Templates para vincular aos hosts.&lt;br&gt;&lt;br&gt;Os templates devem ter a propriedade `templateid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "vincular template" ou "desvincular template"|
+|opinventory|object|Modo de inventário para definir no host.&lt;br&gt;&lt;br&gt;O inventário deve ter a propriedade `inventory_mode` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "definir modo de inventário do host"|
+|optag|array|Tags de host para adicionar ou remover.&lt;br&gt;&lt;br&gt;As tags devem ter a propriedade `tag` definida.&lt;br&gt;A propriedade `value` é opcional. &lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `operationtype` estiver definido como "adicionar tags de host" ou "remover tags de host".|</target>
+      </trans-unit>
+      <trans-unit id="4aeccf9f" xml:space="preserve">
+        <source>#### Action operation message
+
+The operation message object contains data about the message that will
+be sent by the operation. It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|default\_msg|integer|Whether to use the default action message text and subject.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - use the data from the operation;&lt;br&gt;1 - *(default)* use the data from the media type.|
+|mediatypeid|ID|ID of the media type that will be used to send the message.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `operationtype` of [Action operation object](#action-operation), [Action recovery operation object](#action-recovery-operation), or [Action update operation object](#action-update-operation) is set to "send message", or if `operationtype` of [Action update operation object](#action-update-operation) is set to "notify all involved"|
+|message|string|Operation message text.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `default_msg` is set to "use the data from the operation"|
+|subject|string|Operation message subject.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *supported* if `default_msg` is set to "use the data from the operation"|</source>
+        <target>#### Mensagem de operação de ação
+
+O objeto de mensagem de operação contém dados sobre a mensagem que será enviada pela operação. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|default\_msg|integer|Se deve usar o texto e o assunto padrão da mensagem de ação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - usar os dados da operação;&lt;br&gt;1 - *(padrão)* usar os dados do tipo de mídia.|
+|mediatypeid|ID|ID do tipo de mídia que será usado para enviar a mensagem.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `operationtype` do [Objeto de operação de ação](#action-operation), [Objeto de operação de recuperação de ação](#action-recovery-operation) ou [Objeto de operação de atualização de ação](#action-update-operation) estiver definido como "enviar mensagem", ou se `operationtype` do [Objeto de operação de atualização de ação](#action-update-operation) estiver definido como "notificar todos os envolvidos"|
+|message|string|Texto da mensagem da operação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `default_msg` estiver definido como "usar os dados da operação"|
+|subject|string|Assunto da mensagem da operação.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *suportado* se `default_msg` estiver definido como "usar os dados da operação"|</target>
+      </trans-unit>
+      <trans-unit id="6762fd66" xml:space="preserve">
+        <source>#### Action operation condition
+
+The action operation condition object defines a condition that must be
+met to perform the current operation. It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditiontype|integer|Type of condition.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;14 - event acknowledged.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Value to compare with.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|operator|integer|Condition operator.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* =|
+
+The following operators and values are supported for each operation
+condition type.
+
+|Condition|Condition name|Supported operators|Expected value|
+|---------|--------------|-------------------|--------------|
+|14|Event acknowledged|=|Whether the event is acknowledged.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - not acknowledged;&lt;br&gt;1 - acknowledged.|</source>
+        <target>#### Condição de operação de ação
+
+O objeto de condição de operação de ação define uma condição que deve ser atendida para executar a operação atual. Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditiontype|integer|Tipo de condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;14 - evento reconhecido.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor para comparar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|operator|integer|Operador da condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* =|
+
+Os seguintes operadores e valores são suportados para cada tipo de condição de operação.
+
+|Condição|Nome da condição|Operadores suportados|Valor esperado|
+|---------|--------------|-------------------|--------------|
+|14|Evento reconhecido|=|Se o evento foi reconhecido.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - não reconhecido;&lt;br&gt;1 - reconhecido.|</target>
+      </trans-unit>
+      <trans-unit id="d1e6762b" xml:space="preserve">
+        <source>### Action recovery operation
+
+The action recovery operation object defines an operation that will be performed when a problem is resolved.
+Recovery operations are possible **only** for trigger, internal and service actions.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|operationtype|integer|Type of operation.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created by a trigger" or "event created on service status update":&lt;br&gt;0 - send message;&lt;br&gt;1 - global script;&lt;br&gt;11 - notify all involved.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "internal event":&lt;br&gt;0 - send message;&lt;br&gt;11 - notify all involved.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|opcommand|object|Global script to execute.&lt;br&gt;&lt;br&gt;The global script must have the `scriptid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "global script"|
+|opcommand\_grp|array|Host groups to run global scripts on.&lt;br&gt;&lt;br&gt;The host groups must have the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created by a trigger", and `operationtype` is set to "global script", and `opcommand_hst` is not set|
+|opcommand\_hst|array|Host to run global scripts on.&lt;br&gt;&lt;br&gt;The hosts must have the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created by a trigger", and `operationtype` is set to "global script", and `opcommand_grp` is not set|
+|opmessage|object|Object containing the data about the message sent by the recovery operation.&lt;br&gt;&lt;br&gt;The operation message object is [described in detail above](/manual/api/reference/action/object#action-operation-message).&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message"|
+|opmessage\_grp|array|User groups to send messages to.&lt;br&gt;&lt;br&gt;The user groups must have the `usrgrpid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_usr` is not set|
+|opmessage\_usr|array|Users to send messages to.&lt;br&gt;&lt;br&gt;The users must have the `userid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_grp` is not set|</source>
+        <target>### Operação de recuperação de ação
+
+O objeto de operação de recuperação de ação define uma operação que será executada quando um problema for resolvido.
+As operações de recuperação são possíveis **apenas** para ações de trigger, internas e de serviço.
+Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|operationtype|integer|Tipo de operação.&lt;br&gt;&lt;br&gt;Valores possíveis se o `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger" ou "evento criado na atualização do status do serviço":&lt;br&gt;0 - enviar mensagem;&lt;br&gt;1 - script global;&lt;br&gt;11 - notificar todos os envolvidos.&lt;br&gt;&lt;br&gt;Valores possíveis se o `eventsource` do [objeto Action](#action) estiver definido como "evento interno":&lt;br&gt;0 - enviar mensagem;&lt;br&gt;11 - notificar todos os envolvidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|opcommand|object|Script global a ser executado.&lt;br&gt;&lt;br&gt;O script global deve ter a propriedade `scriptid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "script global"|
+|opcommand\_grp|array|Grupos de hosts para executar scripts globais.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se o `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", e `operationtype` estiver definido como "script global", e `opcommand_hst` não estiver definido|
+|opcommand\_hst|array|Host para executar scripts globais.&lt;br&gt;&lt;br&gt;Os hosts devem ter a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se o `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", e `operationtype` estiver definido como "script global", e `opcommand_grp` não estiver definido|
+|opmessage|object|Objeto contendo os dados sobre a mensagem enviada pela operação de recuperação.&lt;br&gt;&lt;br&gt;O objeto de mensagem de operação é [descrito em detalhes acima](/manual/api/reference/action/object#action-operation-message).&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem"|
+|opmessage\_grp|array|Grupos de usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os grupos de usuários devem ter a propriedade `usrgrpid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_usr` não estiver definido|
+|opmessage\_usr|array|Usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os usuários devem ter a propriedade `userid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_grp` não estiver definido|</target>
+      </trans-unit>
+      <trans-unit id="f41f59ea" xml:space="preserve">
+        <source>### Action update operation
+
+The action update operation object defines an operation that will be performed when a problem is updated
+(commented upon, acknowledged, severity changed, or manually closed).
+Update operations are possible **only** for trigger and service actions.
+It has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|operationtype|integer|Type of operation.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - send message;&lt;br&gt;1 - global script;&lt;br&gt;12 - notify all involved.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|opcommand|object|Global script to execute.&lt;br&gt;&lt;br&gt;The global script must have the `scriptid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "global script"|
+|opcommand\_grp|array|Host groups to run global scripts on.&lt;br&gt;&lt;br&gt;The host groups must have the `groupid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created by a trigger", and `operationtype` is set to "global script", and `opcommand_hst` is not set|
+|opcommand\_hst|array|Host to run global scripts on.&lt;br&gt;&lt;br&gt;The hosts must have the `hostid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created by a trigger", and `operationtype` is set to "global script", and `opcommand_grp` is not set|
+|opmessage|object|Object containing the data about the message sent by the update operation.&lt;br&gt;&lt;br&gt;The operation message object is [described in detail above](/manual/api/reference/action/object#action-operation-message).|
+|opmessage\_grp|array|User groups to send messages to.&lt;br&gt;&lt;br&gt;The user groups must have the `usrgrpid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_usr` is not set|
+|opmessage\_usr|array|Users to send messages to.&lt;br&gt;&lt;br&gt;The users must have the `userid` property defined.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `operationtype` is set to "send message" and `opmessage_grp` is not set|</source>
+        <target>### Operação de atualização de ação
+
+O objeto de operação de atualização de ação define uma operação que será executada quando um problema for atualizado
+(comentado, reconhecido, severidade alterada ou fechado manualmente).
+As operações de atualização são possíveis **apenas** para ações de trigger e serviço.
+Possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|operationtype|integer|Tipo de operação.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - enviar mensagem;&lt;br&gt;1 - script global;&lt;br&gt;12 - notificar todos os envolvidos.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|opcommand|object|Script global a ser executado.&lt;br&gt;&lt;br&gt;O script global deve ter a propriedade `scriptid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "script global"|
+|opcommand\_grp|array|Grupos de hosts para executar scripts globais.&lt;br&gt;&lt;br&gt;Os grupos de hosts devem ter a propriedade `groupid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", e `operationtype` estiver definido como "script global", e `opcommand_hst` não estiver definido|
+|opcommand\_hst|array|Host para executar scripts globais.&lt;br&gt;&lt;br&gt;Os hosts devem ter a propriedade `hostid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", e `operationtype` estiver definido como "script global", e `opcommand_grp` não estiver definido|
+|opmessage|object|Objeto contendo os dados sobre a mensagem enviada pela operação de atualização.&lt;br&gt;&lt;br&gt;O objeto de mensagem de operação é [descrito em detalhes acima](/manual/api/reference/action/object#action-operation-message).|
+|opmessage\_grp|array|Grupos de usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os grupos de usuários devem ter a propriedade `usrgrpid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_usr` não estiver definido|
+|opmessage\_usr|array|Usuários para enviar mensagens.&lt;br&gt;&lt;br&gt;Os usuários devem ter a propriedade `userid` definida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `operationtype` estiver definido como "enviar mensagem" e `opmessage_grp` não estiver definido|</target>
+      </trans-unit>
+      <trans-unit id="0d8b3bb1" xml:space="preserve">
+        <source>### Action filter
+
+The action filter object defines a set of conditions that must be met to
+perform the configured action operations. It has the following
+properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditions|array|Set of [filter conditions](#action-filter-condition) to use for filtering results. The conditions will be sorted in the order of their placement in the formula.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|evaltype|integer|Filter condition [evaluation method](/manual/config/notifications/action/conditions#type-of-calculation).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - And/Or;&lt;br&gt;1 - And;&lt;br&gt;2 - Or;&lt;br&gt;3 - Custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|eval\_formula|string|Generated expression that will be used for evaluating filter conditions. The expression contains IDs that reference specific filter conditions by its `formulaid`. The value of `eval_formula` is equal to the value of `formula` for filters with a custom expression.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|formula|string|User-defined expression to be used for evaluating conditions of filters with a custom expression. The expression must contain IDs that reference specific filter conditions by its `formulaid`. The IDs used in the expression must exactly match the ones defined in the filter conditions: no condition can remain unused or omitted.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `evaltype` is set to "custom expression"|</source>
+        <target>### Filtro de ação
+
+O objeto de filtro de ação define um conjunto de condições que devem ser atendidas para executar as operações de ação configuradas. Ele possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditions|array|Conjunto de [condições de filtro](#action-filter-condition) a serem usadas para filtrar os resultados. As condições serão classificadas na ordem de sua colocação na fórmula.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|evaltype|integer|[Método de avaliação](/manual/config/notifications/action/conditions#type-of-calculation) da condição do filtro.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - E/OU;&lt;br&gt;1 - E;&lt;br&gt;2 - OU;&lt;br&gt;3 - Expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|eval\_formula|string|Expressão gerada que será usada para avaliar as condições do filtro. A expressão contém IDs que fazem referência a condições de filtro específicas por seu `formulaid`. O valor de `eval_formula` é igual ao valor de `formula` para filtros com uma expressão personalizada.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|formula|string|Expressão definida pelo usuário a ser usada para avaliar as condições de filtros com uma expressão personalizada. A expressão deve conter IDs que fazem referência a condições de filtro específicas por seu `formulaid`. Os IDs usados na expressão devem corresponder exatamente aos definidos nas condições do filtro: nenhuma condição pode permanecer não utilizada ou omitida.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `evaltype` estiver definido como "expressão personalizada"|</target>
+      </trans-unit>
+      <trans-unit id="dd860074" xml:space="preserve">
+        <source>#### Action filter condition
+
+The action filter condition object defines a specific condition that
+must be checked before running the action operations.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|conditiontype|integer|Type of condition.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created by a trigger":&lt;br&gt;0 - host group;&lt;br&gt;1 - host;&lt;br&gt;2 - trigger;&lt;br&gt;3 - event name;&lt;br&gt;4 - trigger severity;&lt;br&gt;6 - time period;&lt;br&gt;13 - host template;&lt;br&gt;16 - problem is suppressed;&lt;br&gt;25 - event tag;&lt;br&gt;26 - event tag value.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created by a discovery rule":&lt;br&gt;7 - host IP;&lt;br&gt;8 - discovered service type;&lt;br&gt;9 - discovered service port;&lt;br&gt;10 - discovery status;&lt;br&gt;11 - uptime or downtime duration;&lt;br&gt;12 - received value;&lt;br&gt;18 - discovery rule;&lt;br&gt;19 - discovery check;&lt;br&gt;20 - proxy;&lt;br&gt;21 - discovery object.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created by active agent autoregistration":&lt;br&gt;20 - proxy;&lt;br&gt;22 - host name;&lt;br&gt;24 - host metadata.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "internal event":&lt;br&gt;0 - host group;&lt;br&gt;1 - host;&lt;br&gt;13 - host template;&lt;br&gt;23 - event type;&lt;br&gt;25 - event tag;&lt;br&gt;26 - event tag value.&lt;br&gt;&lt;br&gt;Possible values if `eventsource` of [Action object](#action) is set to "event created on service status update":&lt;br&gt;25 - event tag;&lt;br&gt;26 - event tag value;&lt;br&gt;27 - service;&lt;br&gt;28 - service name.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value|string|Value to compare with.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required*|
+|value2|string|Secondary value to compare with.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created by a trigger", `conditiontype` is set to any possible value for trigger actions, and the type of condition (see below) is "26"&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "internal event", `conditiontype` is set to any possible value for internal actions, and the type of condition (see below) is "26"&lt;br&gt;- *required* if `eventsource` of [Action object](#action) is set to "event created on service status update", `conditiontype` is set to any possible value for service actions, and the type of condition (see below) is "26"|
+|formulaid|string|Arbitrary unique ID that is used to reference the condition from a custom expression. Can only contain capital-case letters. The ID must be defined by the user when modifying filter conditions, but will be generated anew when requesting them afterward.|
+|operator|integer|Condition [operator](/manual/config/notifications/action/conditions).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* equals;&lt;br&gt;1 - does not equal;&lt;br&gt;2 - contains;&lt;br&gt;3 - does not contain;&lt;br&gt;4 - in;&lt;br&gt;5 - is greater than or equals;&lt;br&gt;6 - is less than or equals;&lt;br&gt;7 - not in;&lt;br&gt;8 - matches;&lt;br&gt;9 - does not match;&lt;br&gt;10 - Yes;&lt;br&gt;11 - No.|
+
+::: notetip
+To better understand how to use filters with various
+types of expressions, see examples on the
+[action.get](get#retrieve-discovery-actions) and
+[action.create](create#using-a-custom-expression-filter) method
+pages.
+:::
+
+The following operators and values are supported for each condition
+type.
+
+|Condition|Condition name|Supported operators|Expected value|
+|-|--|--|------|
+|0|Host group|equals,&lt;br&gt;does not equal|Host group ID.|
+|1|Host|equals,&lt;br&gt;does not equal|Host ID.|
+|2|Trigger|equals,&lt;br&gt;does not equal|Trigger ID.|
+|3|Event name|contains,&lt;br&gt;does not contain|Event name.|
+|4|Trigger severity|equals,&lt;br&gt;does not equal,&lt;br&gt;is greater than or equals,&lt;br&gt;is less than or equals|Trigger severity. Refer to the [trigger `severity` property](/manual/api/reference/trigger/object#trigger) for a list of supported trigger severities.|
+|5|Trigger value|equals|Trigger value. Refer to the [trigger `value` property](/manual/api/reference/trigger/object#trigger) for a list of supported trigger values.|
+|6|Time period|in, not in|Time when the event was triggered as a [time period](/manual/appendix/time_period).|
+|7|Host IP|equals,&lt;br&gt;does not equal|One or several IP ranges to check, separated by commas. Refer to the [network discovery configuration](/manual/discovery/network_discovery/rule) section for more information on supported formats of IP ranges.|
+|8|Discovered service type|equals,&lt;br&gt;does not equal|Type of discovered service. The type of service matches the type of the discovery check used to detect the service. Refer to the [discovery check `type` property](/manual/api/reference/dcheck/object#discovery-check) for a list of supported types.|
+|9|Discovered service port|equals,&lt;br&gt;does not equal|One or several port ranges, separated by commas.|
+|10|Discovery status|equals|Status of a discovered object.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - host or service up;&lt;br&gt;1 - host or service down;&lt;br&gt;2 - host or service discovered;&lt;br&gt;3 - host or service lost.|
+|11|Uptime or downtime duration|is greater than or equals,&lt;br&gt;is less than or equals|Time indicating how long has the discovered object been in the current status in seconds.|
+|12|Received values|equals,&lt;br&gt;does not equal,&lt;br&gt;is greater than or equals,&lt;br&gt;is less than or equals,&lt;br&gt;contains,&lt;br&gt;does not contain|Value returned when performing a Zabbix agent, SNMPv1, SNMPv2 or SNMPv3 discovery check.|
+|13|Host template|equals,&lt;br&gt;does not equal|Linked template ID.|
+|16|Problem is suppressed|Yes, No|No value required: using the "Yes" operator means that problem must be suppressed, "No" - not suppressed.|
+|18|Discovery rule|equals,&lt;br&gt;does not equal|ID of the discovery rule.|
+|19|Discovery check|equals,&lt;br&gt;does not equal|ID of the discovery check.|
+|20|Proxy|equals,&lt;br&gt;does not equal|ID of the proxy.|
+|21|Discovery object|equals|Type of object that triggered the discovery event.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;1 - discovered host;&lt;br&gt;2 - discovered service.|
+|22|Host name|contains,&lt;br&gt;does not contain,&lt;br&gt;matches,&lt;br&gt;does not match|Host name.&lt;br&gt;Using a regular expression is supported for operators *matches* and *does not match* in autoregistration conditions.|
+|23|Event type|equals|Specific internal event.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - item in "not supported" state;&lt;br&gt;1 - item in "normal" state;&lt;br&gt;2 - LLD rule in "not supported" state;&lt;br&gt;3 - LLD rule in "normal" state;&lt;br&gt;4 - trigger in "unknown" state;&lt;br&gt;5 - trigger in "normal" state.|
+|24|Host metadata|contains,&lt;br&gt;does not contain,&lt;br&gt;matches,&lt;br&gt;does not match|Metadata of the auto-registered host.&lt;br&gt;Using a regular expression is supported for operators *matches* and *does not match*.|
+|25|Tag|equals,&lt;br&gt;does not equal,&lt;br&gt;contains,&lt;br&gt;does not contain|Event tag.|
+|26|Tag value|equals,&lt;br&gt;does not equal,&lt;br&gt;contains,&lt;br&gt;does not contain|Event tag value.|
+|27|Service|equals,&lt;br&gt;does not equal|Service ID.|
+|28|Service name|equals,&lt;br&gt;does not equal|Service name.|</source>
+        <target>#### Condição do filtro de ação
+
+O objeto de condição do filtro de ação define uma condição específica que
+deve ser verificada antes de executar as operações da ação.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|conditiontype|integer|Tipo de condição.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger":&lt;br&gt;0 - grupo de hosts;&lt;br&gt;1 - host;&lt;br&gt;2 - trigger;&lt;br&gt;3 - nome do evento;&lt;br&gt;4 - severidade do trigger;&lt;br&gt;6 - período de tempo;&lt;br&gt;13 - template de host;&lt;br&gt;16 - problema está suprimido;&lt;br&gt;25 - tag do evento;&lt;br&gt;26 - valor da tag do evento.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por uma regra de descoberta":&lt;br&gt;7 - IP do host;&lt;br&gt;8 - tipo de serviço descoberto;&lt;br&gt;9 - porta do serviço descoberto;&lt;br&gt;10 - status da descoberta;&lt;br&gt;11 - duração do tempo de atividade ou inatividade;&lt;br&gt;12 - valor recebido;&lt;br&gt;18 - regra de descoberta;&lt;br&gt;19 - verificação de descoberta;&lt;br&gt;20 - proxy;&lt;br&gt;21 - objeto de descoberta.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por autoregistro de agent ativo":&lt;br&gt;20 - proxy;&lt;br&gt;22 - nome do host;&lt;br&gt;24 - metadados do host.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento interno":&lt;br&gt;0 - grupo de hosts;&lt;br&gt;1 - host;&lt;br&gt;13 - template de host;&lt;br&gt;23 - tipo de evento;&lt;br&gt;25 - tag do evento;&lt;br&gt;26 - valor da tag do evento.&lt;br&gt;&lt;br&gt;Valores possíveis se `eventsource` do [objeto Action](#action) estiver definido como "evento criado na atualização do status do serviço":&lt;br&gt;25 - tag do evento;&lt;br&gt;26 - valor da tag do evento;&lt;br&gt;27 - serviço;&lt;br&gt;28 - nome do serviço.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value|string|Valor para comparar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório*|
+|value2|string|Valor secundário para comparar.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *obrigatório* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado por um trigger", `conditiontype` estiver definido como qualquer valor possível para ações de trigger, e o tipo de condição (veja abaixo) for "26"&lt;br&gt;- *obrigatório* se `eventsource` do [objeto Action](#action) estiver definido como "evento interno", `conditiontype` estiver definido como qualquer valor possível para ações internas, e o tipo de condição (veja abaixo) for "26"&lt;br&gt;- *obrigatório* se `eventsource` do [objeto Action](#action) estiver definido como "evento criado na atualização do status do serviço", `conditiontype` estiver definido como qualquer valor possível para ações de serviço, e o tipo de condição (veja abaixo) for "26"|
+|formulaid|string|ID único arbitrário que é usado para referenciar a condição a partir de uma expressão personalizada. Só pode conter letras maiúsculas. O ID deve ser definido pelo usuário ao modificar as condições do filtro, mas será gerado novamente ao solicitá-las posteriormente.|
+|operator|integer|[Operador](/manual/config/notifications/action/conditions) da condição.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* igual;&lt;br&gt;1 - diferente;&lt;br&gt;2 - contém;&lt;br&gt;3 - não contém;&lt;br&gt;4 - em;&lt;br&gt;5 - maior ou igual;&lt;br&gt;6 - menor ou igual;&lt;br&gt;7 - não está em;&lt;br&gt;8 - corresponde;&lt;br&gt;9 - não corresponde;&lt;br&gt;10 - Sim;&lt;br&gt;11 - Não.|
+
+::: notetip
+Para entender melhor como usar filtros com vários
+tipos de expressões, veja exemplos nas páginas dos métodos
+[action.get](get#retrieve-discovery-actions) e
+[action.create](create#using-a-custom-expression-filter).
+:::
+
+Os seguintes operadores e valores são suportados para cada tipo de condição.
+
+|Condição|Nome da condição|Operadores suportados|Valor esperado|
+|-|--|--|------|
+|0|Grupo de hosts|igual,&lt;br&gt; diferente|ID do grupo de hosts.|
+|1|Host|igual,&lt;br&gt; diferente|ID do host.|
+|2|Trigger|igual,&lt;br&gt; diferente|ID do trigger.|
+|3|Nome do evento|contém,&lt;br&gt; não contém|Nome do evento.|
+|4|Severidade do trigger|igual,&lt;br&gt; diferente,&lt;br&gt; maior ou igual,&lt;br&gt; menor ou igual|Severidade do trigger. Consulte a [propriedade `severity` do trigger](/manual/api/reference/trigger/object#trigger) para uma lista de severidades de trigger suportadas.|
+|5|Valor do trigger|igual|Valor do trigger. Consulte a [propriedade `value` do trigger](/manual/api/reference/trigger/object#trigger) para uma lista de valores de trigger suportados.|
+|6|Período de tempo|em, não está em|Momento em que o evento foi disparado como um [período de tempo](/manual/appendix/time_period).|
+|7|IP do host|igual,&lt;br&gt; diferente|Um ou vários intervalos de IP para verificar, separados por vírgulas. Consulte a seção [configuração de descoberta de rede](/manual/discovery/network_discovery/rule) para mais informações sobre os formatos suportados de intervalos de IP.|
+|8|Tipo de serviço descoberto|igual,&lt;br&gt; diferente|Tipo de serviço descoberto. O tipo de serviço corresponde ao tipo da verificação de descoberta usada para detectar o serviço. Consulte a [propriedade `type` da verificação de descoberta](/manual/api/reference/dcheck/object#discovery-check) para uma lista de tipos suportados.|
+|9|Porta do serviço descoberto|igual,&lt;br&gt; diferente|Uma ou várias faixas de portas, separadas por vírgulas.|
+|10|Status da descoberta|igual|Status de um objeto descoberto.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - host ou serviço ativo;&lt;br&gt;1 - host ou serviço inativo;&lt;br&gt;2 - host ou serviço descoberto;&lt;br&gt;3 - host ou serviço perdido.|
+|11|Duração do tempo de atividade ou inatividade|maior ou igual,&lt;br&gt; menor ou igual|Tempo indicando há quanto tempo o objeto descoberto está no status atual em segundos.|
+|12|Valores recebidos|igual,&lt;br&gt; diferente,&lt;br&gt; maior ou igual,&lt;br&gt; menor ou igual,&lt;br&gt; contém,&lt;br&gt; não contém|Valor retornado ao executar uma verificação de descoberta de agent Zabbix, SNMPv1, SNMPv2 ou SNMPv3.|
+|13|Template de host|igual,&lt;br&gt; diferente|ID do template vinculado.|
+|16|Problema está suprimido|Sim, Não|Nenhum valor necessário: usar o operador "Sim" significa que o problema deve ser suprimido, "Não" - não suprimido.|
+|18|Regra de descoberta|igual,&lt;br&gt; diferente|ID da regra de descoberta.|
+|19|Verificação de descoberta|igual,&lt;br&gt; diferente|ID da verificação de descoberta.|
+|20|Proxy|igual,&lt;br&gt; diferente|ID do proxy.|
+|21|Objeto de descoberta|igual|Tipo de objeto que disparou o evento de descoberta.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;1 - host descoberto;&lt;br&gt;2 - serviço descoberto.|
+|22|Nome do host|contém,&lt;br&gt; não contém,&lt;br&gt; corresponde,&lt;br&gt; não corresponde|Nome do host.&lt;br&gt;O uso de uma expressão regular é suportado para os operadores *corresponde* e *não corresponde* em condições de autoregistro.|
+|23|Tipo de evento|igual|Evento interno específico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - item em estado "não suportado";&lt;br&gt;1 - item em estado "normal";&lt;br&gt;2 - regra LLD em estado "não suportado";&lt;br&gt;3 - regra LLD em estado "normal";&lt;br&gt;4 - trigger em estado "desconhecido";&lt;br&gt;5 - trigger em estado "normal".|
+|24|Metadados do host|contém,&lt;br&gt; não contém,&lt;br&gt; corresponde,&lt;br&gt; não corresponde|Metadados do host autoregistrado.&lt;br&gt;O uso de uma expressão regular é suportado para os operadores *corresponde* e *não corresponde*.|
+|25|Tag|igual,&lt;br&gt; diferente,&lt;br&gt; contém,&lt;br&gt; não contém|Tag do evento.|
+|26|Valor da tag|igual,&lt;br&gt; diferente,&lt;br&gt; contém,&lt;br&gt; não contém|Valor da tag do evento.|
+|27|Serviço|igual,&lt;br&gt; diferente|ID do serviço.|
+|28|Nome do serviço|igual,&lt;br&gt; diferente|Nome do serviço.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

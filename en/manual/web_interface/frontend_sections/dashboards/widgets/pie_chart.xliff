@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md">
+    <body>
+      <trans-unit id="168e8cde" xml:space="preserve">
+        <source># 20 Pie chart</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5cc3e4a5" xml:space="preserve">
+        <source>#### Overview
+
+The pie chart widget allows to display values of selected items as a **pie** or **doughnut** chart.
+
+|  |
+|-|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_chart.png){width="400"}&lt;br&gt;Pie chart.|
+|![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/doughnut_chart.png){width="400"}&lt;br&gt;Doughnut chart.|
+
+On mouseover, the focused sector enlarges outwards and the legend for this sector is displayed.
+Clicking on the focused sector makes the pop-out effect permanent, until closed with "x".
+
+The charts are drawn using a vector image drawing technique.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="93b70ac4" xml:space="preserve">
+        <source>#### Configuration
+
+To configure, select *Pie chart* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_dataset.png){width="600"}</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="013fdb30" xml:space="preserve">
+        <source>#### Data set
+
+The **Data set** tab allows selecting data for the pie chart by adding data sets.
+Two types of data sets can be added:
+
+-   *Item patterns* - data from matching items is displayed. The chart is drawn using different shades of single color for each item.
+-   *Item list* - data from selected items is displayed. The chart is drawn using different colors for each item.
+
+By default, an *Item patterns* data set is added.
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|*Data set*|&lt;|For **Item patterns** data set:&lt;br&gt;Select or enter host and item patterns; data of items that match the entered patterns will be displayed on the pie chart; up to 50 items may be displayed.&lt;br&gt;Wildcard patterns may be used for selection (for example, `*` will return results that match zero or more characters).&lt;br&gt;To specify a wildcard pattern, enter the string manually and press *Enter*.&lt;br&gt;The wildcard symbol is always interpreted, so it is not possible to add, for example, an item named *item\** individually if there are other matching items (for example, *item2*, *item3*).&lt;br&gt;Specifying host and item patterns is mandatory for "Item patterns" data sets.&lt;br&gt;See also: [Data set configuration details](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;For **Item list** data set:&lt;br&gt;Select items for the pie chart by clicking on the *Add item* button.&lt;br&gt;The *Type* dropdown after the item name allows to select the display type for each item:&lt;br&gt;**Normal** - item value is represented proportionally on the pie chart (default);&lt;br&gt;**Total** - item value takes up the whole pie chart. Note that only one "Total" item can exist per pie chart, and it will be placed first on the pie chart legend. If an item is set to "Total", the *Data set aggregation* parameter (see below) will be disabled and set to "not used".&lt;br&gt;Since Zabbix 7.0.1, you may also select compatible widgets as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for items by clicking on the *Add widget* button. The same options apply to widgets as to individual items.&lt;br&gt;Specifying items or widgets is mandatory for "Item list" data sets.&lt;br&gt;See also: [Data set configuration details](#data-set-configuration-details).&lt;br&gt;&lt;br&gt;Note that only numeric item types are allowed.&lt;br&gt;&lt;br&gt;When configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards), the parameter for specifying host patterns is not available, and the parameter for specifying an item list allows to select only the [items configured on the template](/manual/config/templates/template#adding-items-triggers-graphs).|
+| |*Aggregation function*|Specify which aggregation function to use for each item in the data set within the selected [*Time period*](#time-period):&lt;br&gt;**min** - display the smallest value;&lt;br&gt;**max** - display the largest value;&lt;br&gt;**avg** - display the average value;&lt;br&gt;**sum** - display the sum of values;&lt;br&gt;**count** - display the count of values;&lt;br&gt;**first** - display the first value;&lt;br&gt;**last** - display the last value (default).&lt;br&gt;&lt;br&gt;Aggregation allows to display an aggregated value for the chosen interval (5 minutes, an hour, a day).&lt;br&gt;Only numeric data can be displayed for *min*, *max*, *avg* and *sum*. For *count*, non-numeric data will be changed to numeric.|
+|^|*Data set aggregation*|Specify which aggregation function to use for the whole data set:&lt;br&gt;**not used** - no aggregation, items are displayed separately (default);&lt;br&gt;**min** - display the smallest value;&lt;br&gt;**max** - display the largest value;&lt;br&gt;**avg** - display the average value;&lt;br&gt;**sum** - display the sum of values;&lt;br&gt;**count** - display the count of values.&lt;br&gt;&lt;br&gt;Aggregation allows to display an aggregated value for the interval (5 minutes, an hour, a day) selected in the *Time period* tab or used for the whole dashboard.|
+|^|*Data set label*|Specify a custom label for the data set.&lt;br&gt;The label is displayed in the data set configuration and the pie chart legend (for aggregated data sets).&lt;br&gt;All data sets are numbered including those with a specified *Data set label*. If no label is specified, the data set will be labeled automatically according to its number (e.g. "Data set #2", "Data set #3", etc.). Data set numbering is recalculated after reordering/dragging data sets.&lt;br&gt;Data set labels that are too long will be shortened to fit where displayed (e.g. "Number of proc...").|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b4dbf802" xml:space="preserve">
+        <source>##### Data set configuration details
+
+Existing data sets are displayed in a list. You can rearrange, expand/collapse, change colors, and clone these data sets.
+
+For more information, see data set configuration details in the [*Graph*](/manual/web_interface/frontend_sections/dashboards/widgets/graph#data-set-configuration-details) widget.
+These details also apply to the *Pie chart* widget.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="1febaa4b" xml:space="preserve">
+        <source>#### Displaying options
+
+The **Displaying options** tab allows to define history data selection and visualization options for the pie chart:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_displaying_options.png){width="600"}
+
+|   |   |   |   |
+|-|-|----------|----------------------------------------|
+|*History data selection*|&lt;|&lt;|Select the data source:&lt;br&gt;**Auto** - data are sourced according to the classic [algorithm](/manual/config/visualization/graphs/simple#generating_from_historytrends) (default);&lt;br&gt;**History** - data from history;&lt;br&gt;**Trends** - data from trends.|
+|*Draw*|&lt;|&lt;|Select the visualization style of the pie chart:&lt;br&gt;**Pie** - a full pie (sectors take up 100% of the radius);&lt;br&gt;**Doughnut** - a pie with empty circle in the middle (sectors use up to 50% of radius).|
+|*Space between sectors*|&lt;|&lt;|Select the space size (in units of 0-10) between sectors (default is "1").|
+|*Merge sectors smaller than N%*|&lt;|&lt;|Mark the checkbox to merge sectors smaller than the N%.&lt;br&gt;If enabled, select the color for the merged sectors and the percentage threshold (N) for merging small sectors.|
+|*Draw style: **Doughnut*** |&lt;|&lt;|&lt;|
+| |*Width*|&lt;|Select the doughnut width: 20, 30, 40 or 50% (default) of the radius.|
+|^|*Stroke width*|&lt;|Select the width of the doughnut sector border (0-10).&lt;br&gt;Supported since Zabbix 7.0.1.|
+|^|*Show total value*|&lt;|Mark the checkbox to show the total value in the middle of the doughnut chart.|
+|^| |*Size*|Select the size option for the total value:&lt;br&gt;**Auto** - the text is sized automatically to fit the doughnut middle readably;&lt;br&gt;**Custom** - specify the text size as height percentage from the total widget height.|
+|^|^|*Decimal places*|Specify the number of decimal places for the total value (0-6).|
+|^|^|*Units*|Specify the units for the total value.|
+|^|^|*Bold*|Mark the checkbox to display the total value in bold.|
+|^|^|*Color*|Select the color for the total value.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="dbd84beb" xml:space="preserve">
+        <source>#### Time period
+
+The **Time period** tab allows to set a custom time period for the aggregation settings of the pie chart:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_time_period.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Time period*|Select the [data source](/manual/web_interface/frontend_sections/dashboards/widgets#dynamic-parameters) for the time period:&lt;br&gt;**Dashboard** - set the *Time period* selector as the data source;&lt;br&gt;**Widget** - set a compatible widget specified in the *Widget* parameter as the data source;&lt;br&gt;**Custom** - set the time period specified in the *From* and *To* parameters as the data source; if set, a clock icon will be displayed in the top right corner of the widget, indicating the set time on mouseover.|
+|*Widget*|Enter or select a compatible widget (*Graph*, *Graph (classic)*, *Graph prototype*) as the data source for the time period.&lt;br&gt;This parameter is available if *Time period* is set to "Widget".|
+|*From*|Enter or select the start of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|
+|*To*|Enter or select the end of the time period.&lt;br&gt;[Relative time syntax](/manual/web_interface/time_period_selector) (`now`, `now/d`, `now/w-1w`, etc.) is supported.&lt;br&gt;This parameter is available if *Time period* is set to "Custom".|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="5d3f87b1" xml:space="preserve">
+        <source>#### Legend
+
+The **Legend** tab allows to customize the pie chart legend:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/pie_legend.png){width="600"}
+
+|   |   |
+|--|--------|
+|*Show legend*|Unmark this checkbox to hide the legend on the pie chart (marked by default).|
+|*Show value*|Mark this checkbox to show the value of the item in the legend.|
+|*Show aggregation function*|Mark this checkbox to show the aggregation function in the legend.|
+|*Rows*|Select the display mode for legend rows:&lt;br&gt;**Fixed** - the number of rows displayed is determined by the *Number of rows* parameter value;&lt;br&gt;**Variable** - the number of rows displayed is determined by the amount of configured items while not exceeding the *Maximum number of rows* parameter value.|
+|*Number of rows/*&lt;br&gt;*Maximum number of rows*|If *Rows* is set to "Fixed", set the number of legend rows to be displayed (1-10).&lt;br&gt;If *Rows* is set to "Variable", set the maximum number of legend rows to be displayed (1-10).|
+|*Number of columns*|Set the number of legend columns to be displayed (1-4).&lt;br&gt;This parameter is available if *Show value* is unmarked.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="78868e0a" xml:space="preserve">
+        <source>
+The information displayed by the pie chart widget can be downloaded as a *.png* image using the [widget menu](/manual/web_interface/frontend_sections/dashboards#widget_menu).
+
+A screenshot of the widget will be saved to the *Downloads* folder.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/frontend_sections/dashboards/widgets/pie_chart.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

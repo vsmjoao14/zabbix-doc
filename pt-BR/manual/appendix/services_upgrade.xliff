@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/services_upgrade.md">
+    <body>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source>
+# 13 Service monitoring upgrade</source>
+        <target># 13 Atualização do monitoramento de serviços</target>
+      </trans-unit>
+      <trans-unit id="f21be034" xml:space="preserve">
+        <source>
+### Overview 
+
+In Zabbix 6.0, [service monitoring](/manual/it_services) functionality has been reworked significantly (see [What's new in Zabbix 6.0.0](https://www.zabbix.com/documentation/6.0/en/manual/introduction/whatsnew600#services) for the list of changes). 
+
+This page describes how services and SLAs, defined in earlier Zabbix versions, are changed during an upgrade to Zabbix 6.0 or newer.</source>
+        <target>### Visão geral
+
+No Zabbix 6.0, a funcionalidade de [monitoramento de serviços](/manual/it_services) foi significativamente reformulada (consulte [O que há de novo no Zabbix 6.0.0](https://www.zabbix.com/documentation/6.0/en/manual/introduction/whatsnew600#services) para a lista de alterações).
+
+Esta página descreve como os serviços e SLAs, definidos em versões anteriores do Zabbix, são alterados durante uma atualização para o Zabbix 6.0 ou mais recente.</target>
+      </trans-unit>
+      <trans-unit id="58b995d0" xml:space="preserve">
+        <source>
+### Services
+
+In older Zabbix versions, services had two types of dependencies: soft and hard. After an upgrade, all dependencies will become equal. 
+
+If a service "Child service" has been previously linked to "Parent service 1" via hard dependency and additionally "Parent service 2" via soft dependency, after an upgrade the "Child service" will have two parent services "Parent service 1" and "Parent service 2".
+
+Trigger-based mapping between problems and services has been replaced by tag-based mapping. In Zabbix 6.0 and newer, service configuration form has a new parameter *Problem tags*, which allows specifying one or multiple tag name and value pairs for problem matching.  Triggers that have been linked to a service will get a new tag `ServiceLink` : `&lt;trigger ID&gt;:&lt;trigger name&gt;` (tag value will be truncated to 32 characters). Linked services will get `ServiceLink` [problem tag](/manual/it_services/service_tree#problem-tags) with the same value.</source>
+        <target>### Serviços
+
+Em versões anteriores do Zabbix, os serviços tinham dois tipos de dependências: soft e hard. Após uma atualização, todas as dependências se tornarão iguais.
+
+Se um serviço "Serviço filho" foi previamente vinculado ao "Serviço pai 1" por meio de dependência hard e adicionalmente ao "Serviço pai 2" por meio de dependência soft, após uma atualização o "Serviço filho" terá dois serviços pai: "Serviço pai 1" e "Serviço pai 2".
+
+O mapeamento baseado em trigger entre problemas e serviços foi substituído pelo mapeamento baseado em tags. No Zabbix 6.0 e mais recente, o formulário de configuração de serviço possui um novo parâmetro *Tags de problema*, que permite especificar um ou vários pares de nome e valor de tag para correspondência de problemas. Os triggers que foram vinculados a um serviço receberão uma nova tag `ServiceLink` : `&lt;ID do trigger&gt;:&lt;nome do trigger&gt;` (o valor da tag será truncado para 32 caracteres). Os serviços vinculados receberão a [tag de problema](/manual/it_services/service_tree#problem-tags) `ServiceLink` com o mesmo valor.</target>
+      </trans-unit>
+      <trans-unit id="e48d17a6" xml:space="preserve">
+        <source>
+#### Status calculation rules
+
+The 'Status calculation algorithm' will be upgraded using the following rules:
+
+- Do not calculate → Set status to OK
+- Problem, if at least one child has a problem → Most critical of child services
+- Problem, if all children have problems → Most critical if all children have problems</source>
+        <target>#### Regras de cálculo de status
+
+O 'Algoritmo de cálculo de status' será atualizado usando as seguintes regras:
+
+- Não calcular → Definir status como OK
+- Problema, se pelo menos um filho tiver um problema → Mais crítico dos serviços filhos
+- Problema, se todos os filhos tiverem problemas → Mais crítico se todos os filhos tiverem problemas</target>
+      </trans-unit>
+      <trans-unit id="9341f38c" xml:space="preserve">
+        <source>
+### SLAs
+
+Previously, SLA targets had to be defined for each service separately. Since Zabbix 6.0, SLA has become a separate entity, which contains information about service schedule, expected service level objective (SLO) and downtime periods to exclude from the calculation. Once configured, an SLA can be assigned to multiple services through [service tags](/manual/it_services/service_tree#tags). 
+
+During an upgrade: 
+
+- Identical SLAs defined for each service will be grouped and one SLA per each group will be created. 
+- Each affected service will get a special tag `SLA`:`&lt;ID&gt;` and the same tag will be specified in the *Service tags* parameter of the corresponding SLA. 
+- Service creation time, a new metric in SLA reports, will be set to 01/01/2000 00:00 for existing services. </source>
+        <target>### SLAs
+
+Anteriormente, as metas de SLA precisavam ser definidas separadamente para cada serviço. Desde o Zabbix 6.0, o SLA tornou-se uma entidade separada, que contém informações sobre o agendamento do serviço, o objetivo de nível de serviço (SLO) esperado e os períodos de indisponibilidade a serem excluídos do cálculo. Uma vez configurado, um SLA pode ser atribuído a vários serviços por meio de [tags de serviço](/manual/it_services/service_tree#tags).
+
+Durante uma atualização:
+
+- SLAs idênticos definidos para cada serviço serão agrupados e um SLA para cada grupo será criado.
+- Cada serviço afetado receberá uma tag especial `SLA`:`&lt;ID&gt;` e a mesma tag será especificada no parâmetro *Tags de serviço* do SLA correspondente.
+- O tempo de criação do serviço, uma nova métrica nos relatórios de SLA, será definido como 01/01/2000 00:00 para serviços existentes.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

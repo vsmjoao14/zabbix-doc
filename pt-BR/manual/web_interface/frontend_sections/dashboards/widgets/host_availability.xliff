@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards/widgets/host_availability.md">
+    <body>
+      <trans-unit id="07287643" xml:space="preserve">
+        <source># 13 Host availability</source>
+        <target># 13 Disponibilidade do host</target>
+      </trans-unit>
+      <trans-unit id="b6291bce" xml:space="preserve">
+        <source>
+#### Overview
+
+In the host availability widget, high-level statistics about host
+availability are displayed in colored columns/lines, depending on the chosen layout.
+
+Horizontal display (columns):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/availability_h.png)
+
+Vertical display (lines):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/availability_v.png)
+
+Host availability in each column/line is counted as follows:
+
+-   *Available* - hosts with all interfaces available
+-   *Not available* - hosts with all interfaces not available
+-   *Mixed* - hosts with at least one interface unavailable and at least one either available
+or unknown; others can have any value, including "unknown"
+-   *Unknown* - hosts with at least one interface unknown (none
+    unavailable)
+-   *Total* - total of all hosts
+
+::: noteclassic
+For Zabbix agent (active checks), the *Mixed* cell will always be empty since this type of items cannot have multiple interfaces.
+:::</source>
+        <target>#### Visão geral
+
+No widget de disponibilidade de host, estatísticas de alto nível sobre a disponibilidade dos hosts
+são exibidas em colunas/linhas coloridas, dependendo do layout escolhido.
+
+Exibição horizontal (colunas):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/availability_h.png)
+
+Exibição vertical (linhas):
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/dashboards/availability_v.png)
+
+A disponibilidade do host em cada coluna/linha é contada da seguinte forma:
+
+-   *Disponível* - hosts com todas as interfaces disponíveis
+-   *Não disponível* - hosts com todas as interfaces indisponíveis
+-   *Misto* - hosts com pelo menos uma interface indisponível e pelo menos uma disponível
+ou desconhecida; as demais podem ter qualquer valor, inclusive "desconhecido"
+-   *Desconhecido* - hosts com pelo menos uma interface desconhecida (nenhuma
+    indisponível)
+-   *Total* - total de todos os hosts
+
+::: noteclassic
+Para o Zabbix agent (cheques ativos), a célula *Misto* estará sempre vazia, pois esse tipo de item não pode ter múltiplas interfaces.
+:::</target>
+      </trans-unit>
+      <trans-unit id="521f8782" xml:space="preserve">
+        <source>
+#### Configuration
+
+To configure, select *Host availability* as type:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/host_availability.png){width="600"}
+
+In addition to the parameters that are [common](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+for all widgets, you may set the following specific options:
+
+|   |   |
+|--|--------|
+|*Host groups*|Select host groups.&lt;br&gt;Alternatively, select a compatible widget as the [data source](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) for host groups.&lt;br&gt;This field is auto-complete, so starting to type the name of a group will offer a dropdown of matching groups.&lt;br&gt;This parameter is not available when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Interface type*|Select which host interfaces you want to see availability data for.&lt;br&gt;Availability of all interfaces is displayed by default if nothing is selected.|
+|*Layout*|Select horizontal display (columns) or vertical display (lines).|
+|*Include hosts in maintenance*|Include hosts that are in maintenance in the statistics.&lt;br&gt;This parameter is labeled *Show data in maintenance* when configuring the widget on a [template dashboard](/manual/config/templates/template#adding-dashboards).|
+|*Show only totals*|If checked, the total of hosts, without breakdown by interfaces, is displayed. This option is disabled if only one interface is selected.|</source>
+        <target>#### Configuração
+
+Para configurar, selecione *Disponibilidade do host* como tipo:
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/monitoring/host_availability.png){width="600"}
+
+Além dos parâmetros que são [comuns](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters) 
+para todos os widgets, você pode definir as seguintes opções específicas:
+
+|   |   |
+|--|--------|
+|*Grupos de hosts*|Selecione grupos de hosts.&lt;br&gt;Como alternativa, selecione um widget compatível como [fonte de dados](/manual/web_interface/frontend_sections/dashboards/widgets/#dynamic-parameters) para grupos de hosts.&lt;br&gt;Este campo é de preenchimento automático, portanto, ao começar a digitar o nome de um grupo, será exibida uma lista suspensa com os grupos correspondentes.&lt;br&gt;Este parâmetro não está disponível ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Tipo de interface*|Selecione para quais interfaces de host você deseja ver os dados de disponibilidade.&lt;br&gt;A disponibilidade de todas as interfaces é exibida por padrão se nada for selecionado.|
+|*Layout*|Selecione exibição horizontal (colunas) ou exibição vertical (linhas).|
+|*Incluir hosts em manutenção*|Inclua hosts que estão em manutenção nas estatísticas.&lt;br&gt;Este parâmetro é rotulado como *Exibir dados em manutenção* ao configurar o widget em um [dashboard de template](/manual/config/templates/template#adding-dashboards).|
+|*Exibir apenas totais*|Se marcado, o total de hosts, sem detalhamento por interfaces, é exibido. Esta opção é desabilitada se apenas uma interface for selecionada.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/events/manual_close.md">
+    <body>
+      <trans-unit id="ad0fbcd3" xml:space="preserve">
+        <source># 3 Manual closing of problems</source>
+        <target># 3 Encerramento manual de problemas</target>
+      </trans-unit>
+      <trans-unit id="0eef1445" xml:space="preserve">
+        <source>#### Overview
+
+While generally problem events are resolved automatically when trigger
+status goes from 'Problem' to 'OK', there may be cases when it is
+difficult to determine if a problem has been resolved by means of a
+trigger expression. In such cases, the problem needs to be resolved
+manually.
+
+For example, *syslog* may report that some kernel parameters need to be
+tuned for optimal performance. In this case the issue is reported to
+Linux administrators, they fix it and then close the problem manually.
+
+Problems can be closed manually only for triggers with the *Allow manual
+close* option enabled.
+
+When a problem is "manually closed", Zabbix generates a new internal
+task for Zabbix server. Then the *task manager* process executes this
+task and generates an OK event, therefore closing problem event.
+
+A manually closed problem does not mean that the underlying trigger will
+never go into a 'Problem' state again. The trigger expression is
+re-evaluated and may result in a problem:
+
+-   When new data arrive for any item included in the trigger expression
+    (note that the values discarded by a throttling preprocessing step
+    are not considered as received and will not cause trigger expression
+    to be re-evaluated);
+-   When [date and time](/manual/appendix/functions/time) and/or [nodata()](/manual/appendix/functions/history#nodata) functions are used in the expression.</source>
+        <target>#### Visão geral
+
+Embora geralmente os eventos de problema sejam resolvidos automaticamente quando o status do trigger vai de 'Problema' para 'OK', pode haver casos em que é difícil determinar se um problema foi resolvido por meio de uma expressão de trigger. Nesses casos, o problema precisa ser resolvido manualmente.
+
+Por exemplo, o *syslog* pode relatar que alguns parâmetros do kernel precisam ser ajustados para um desempenho ideal. Nesse caso, o problema é relatado aos administradores do Linux, eles o corrigem e, em seguida, fecham o problema manualmente.
+
+Os problemas podem ser fechados manualmente apenas para triggers com a opção *Permitir fechamento manual* ativada.
+
+Quando um problema é "fechado manualmente", o Zabbix gera uma nova tarefa interna para o Zabbix server. Em seguida, o processo *task manager* executa essa tarefa e gera um evento OK, fechando assim o evento de problema.
+
+Um problema fechado manualmente não significa que o trigger subjacente nunca entrará novamente em um estado de 'Problema'. A expressão do trigger é reavaliada e pode resultar em um problema:
+
+- Quando novos dados chegam para qualquer item incluído na expressão do trigger (observe que os valores descartados por uma etapa de pré-processamento de limitação não são considerados como recebidos e não farão com que a expressão do trigger seja reavaliada);
+- Quando as funções [date and time](/manual/appendix/functions/time) e/ou [nodata()](/manual/appendix/functions/history#nodata) são usadas na expressão.</target>
+      </trans-unit>
+      <trans-unit id="ece5ae52" xml:space="preserve">
+        <source>#### Configuration
+
+Two steps are required to close a problem manually.</source>
+        <target>#### Configuração
+
+São necessárias duas etapas para fechar um problema manualmente.</target>
+      </trans-unit>
+      <trans-unit id="8e977ac6" xml:space="preserve">
+        <source>##### Trigger configuration
+
+In trigger configuration, enable the *Allow manual close* option.
+
+![](../../../../assets/en/manual/config/manual_close_conf1.png)</source>
+        <target>##### Configuração de trigger
+
+Na configuração do trigger, habilite a opção *Permitir fechamento manual*.
+
+![](../../../../assets/pt/manual/config/manual_close_conf1.png)</target>
+      </trans-unit>
+      <trans-unit id="229474e2" xml:space="preserve">
+        <source>##### Problem update window
+
+If a problem arises for a trigger with the *Manual close* flag, you can
+open the [problem update](/manual/acknowledgment#updating_problems) popup
+window of that problem and close the problem manually.
+
+To close the problem, check the *Close problem* option in the form and
+click on *Update*.
+
+![](../../../../assets/en/manual/config/close_problem1.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+The request is processed by Zabbix server. Normally it will take a few
+seconds to close the problem. During that process *CLOSING* is displayed
+in *Monitoring* → *Problems* as the status of the problem.</source>
+        <target>##### Janela de atualização de problema
+
+Se um problema surgir para um trigger com a flag *Fechamento manual*, você pode
+abrir a janela pop-up de [atualização de problema](/manual/acknowledgment#updating_problems)
+desse problema e fechá-lo manualmente.
+
+Para fechar o problema, marque a opção *Fechar problema* no formulário e
+clique em *Atualizar*.
+
+![](../../../../assets/en/manual/config/close_problem1.png)
+
+Todos os campos obrigatórios são marcados com um asterisco vermelho.
+
+A solicitação é processada pelo Zabbix server. Normalmente, levará alguns
+segundos para fechar o problema. Durante esse processo, *FECHANDO* é exibido
+em *Monitoramento* → *Problemas* como o status do problema.</target>
+      </trans-unit>
+      <trans-unit id="a2933506" xml:space="preserve">
+        <source>#### Verification
+
+It can be verified that a problem has been closed manually:
+
+-   in event details, available through *Monitoring* → *Problems*;
+-   by using the {EVENT.UPDATE.HISTORY} macro in notification messages
+    that will provide this information.</source>
+        <target>#### Verificação
+
+Pode-se verificar que um problema foi fechado manualmente:
+
+-   nos detalhes do evento, disponíveis em *Monitoramento* → *Problemas*;
+-   usando a macro {EVENT.UPDATE.HISTORY} em mensagens de notificação
+    que fornecerá essa informação.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

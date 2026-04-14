@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="devel/python/api.md">
+    <body>
+      <trans-unit id="ebcec779" xml:space="preserve">
+        <source># Use Zabbix API
+
+[zabbix\_utils](https://github.com/zabbix/python-zabbix-utils/blob/main/README.md) lets you use [Zabbix API](/manual/api) to manage Zabbix objects, including creating hosts, updating items, retrieving events, and more.
+
+API requests can be made in synchronous or asynchronous mode:
+
+-   In synchronous mode, your Python script sends a request and waits for a response before continuing, which is suitable for simple, sequential, and predictable operations.
+-   In asynchronous mode, the script sends requests without waiting for each response, allowing other operations to proceed in parallel; this is more efficient for slow requests or large batches of data.
+
+The examples on this page focus on synchronous mode, though [asynchronous mode](#asynchronous-mode) follows similar patterns.
+Additional examples are available in the [zabbix_utils](https://github.com/zabbix/python-zabbix-utils/tree/main/examples) GitHub repository.</source>
+        <target># Usar a API do Zabbix
+
+[zabbix\_utils](https://github.com/zabbix/python-zabbix-utils/blob/main/README.md) permite que você use a [API do Zabbix](/manual/api) para gerenciar objetos do Zabbix, incluindo a criação de hosts, atualização de items, recuperação de eventos e muito mais.
+
+As requisições à API podem ser feitas em modo síncrono ou assíncrono:
+
+-   No modo síncrono, seu script Python envia uma requisição e aguarda uma resposta antes de continuar, o que é adequado para operações simples, sequenciais e previsíveis.
+-   No modo assíncrono, o script envia requisições sem esperar por cada resposta, permitindo que outras operações prossigam em paralelo; isso é mais eficiente para requisições lentas ou grandes lotes de dados.
+
+Os exemplos nesta página focam no modo síncrono, embora o [modo assíncrono](#asynchronous-mode) siga padrões semelhantes.
+Exemplos adicionais estão disponíveis no repositório do GitHub [zabbix_utils](https://github.com/zabbix/python-zabbix-utils/tree/main/examples).</target>
+      </trans-unit>
+      <trans-unit id="8304e91c" xml:space="preserve">
+        <source>#### Import
+
+To use zabbix\_utils for working with Zabbix API, import the `ZabbixAPI` class in your script:
+
+```python
+from zabbix_utils import ZabbixAPI
+```
+
+::: noteclassic
+If you already use a [community Python library](https://www.zabbix.com/integrations/python), you can usually replace that import with `ZabbixAPI` from zabbix\_utils.
+:::</source>
+        <target>#### Importação
+
+Para usar o zabbix\_utils para trabalhar com a API do Zabbix, importe a classe `ZabbixAPI` em seu script:
+
+```python
+from zabbix_utils import ZabbixAPI
+```
+
+::: noteclassic
+Se você já usa uma [biblioteca Python da comunidade](https://www.zabbix.com/integrations/python), normalmente pode substituir essa importação por `ZabbixAPI` do zabbix\_utils.
+:::</target>
+      </trans-unit>
+      <trans-unit id="2fe24fc5" xml:space="preserve">
+        <source>#### Log in
+
+Before making API requests, you must create a `ZabbixAPI` instance and log in to Zabbix API.
+
+Choose the method that best fits how you manage credentials.
+You can use your username and password or [API tokens](/manual/web_interface/frontend_sections/users/api_tokens).</source>
+        <target>#### Fazer login
+
+Antes de fazer solicitações à API, você deve criar uma instância do `ZabbixAPI` e fazer login na API do Zabbix.
+
+Escolha o método que melhor se adapta à forma como você gerencia as credenciais.
+Você pode usar seu nome de usuário e senha ou [tokens de API](/manual/web_interface/frontend_sections/users/api_tokens).</target>
+      </trans-unit>
+      <trans-unit id="f5ed9f85" xml:space="preserve">
+        <source>##### During initialization
+
+When creating a `ZabbixAPI` instance, you can provide the Zabbix web interface URL and your credentials all at once:
+
+```python
+# Username and password:
+api = ZabbixAPI(url="127.0.0.1/zabbix", user="Admin", password="zabbix")
+
+# API token:
+api = ZabbixAPI(url="127.0.0.1/zabbix", token="your_api_token")
+```
+
+If you prefer to group connection parameters, you can pass them as a Python dictionary and unpack it using Python's keyword argument syntax:
+
+```python
+ZABBIX_AUTH = {
+    "url": "127.0.0.1/zabbix",
+    "user": "Admin",
+    "password": "zabbix"
+}
+
+api = ZabbixAPI(**ZABBIX_AUTH)
+```</source>
+        <target>##### Durante a inicialização
+
+Ao criar uma instância de `ZabbixAPI`, você pode fornecer a URL da interface web do Zabbix e suas credenciais de uma só vez:
+
+```python
+# Nome de usuário e senha:
+api = ZabbixAPI(url="127.0.0.1/zabbix", user="Admin", password="zabbix")
+
+# Token da API:
+api = ZabbixAPI(url="127.0.0.1/zabbix", token="your_api_token")
+```
+
+Se preferir agrupar os parâmetros de conexão, você pode passá-los como um dicionário Python e desempacotá-los usando a sintaxe de argumentos nomeados do Python:
+
+```python
+ZABBIX_AUTH = {
+    "url": "127.0.0.1/zabbix",
+    "user": "Admin",
+    "password": "zabbix"
+}
+
+api = ZabbixAPI(**ZABBIX_AUTH)
+```</target>
+      </trans-unit>
+      <trans-unit id="3bf35a85" xml:space="preserve">
+        <source>##### Using `login()`
+
+You can first create a `ZabbixAPI` instance with just the Zabbix web interface URL, and later use the `login()` method with your credentials:
+
+```python
+# Username and password:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# API token:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(token="your_api_token")
+```</source>
+        <target>##### Usando `login()`
+
+Você pode primeiro criar uma instância `ZabbixAPI` apenas com a URL da interface web do Zabbix e, posteriormente, usar o método `login()` com suas credenciais:
+
+```python
+# Nome de usuário e senha:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# Token da API:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(token="your_api_token")
+```</target>
+      </trans-unit>
+      <trans-unit id="a8fe2b33" xml:space="preserve">
+        <source>##### Using environment variables
+
+You can first store your credentials as environment variables, for example, by using a terminal:
+
+```bash
+# Username and password:
+export ZABBIX_USER="Admin"
+export ZABBIX_PASSWORD="zabbix"
+
+# Token:
+export ZABBIX_TOKEN="your_api_token"
+```
+
+Then, if you start your script from the same terminal session, the `ZabbixAPI` instance in the script requires only the Zabbix web interface URL:
+
+```python
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+```
+
+You can also store the URL in an environment variable:
+
+```bash
+# Username and password:
+export ZABBIX_USER="Admin"
+export ZABBIX_PASSWORD="zabbix"
+export ZABBIX_URL="https://127.0.0.1/zabbix"
+
+# Token:
+export ZABBIX_TOKEN="your_api_token"
+export ZABBIX_URL="https://127.0.0.1/zabbix"
+```
+
+When the URL and credentials are all set as environment variables, the `ZabbixAPI` instance in the script does not require any arguments at all:
+
+```python
+api = ZabbixAPI()
+```</source>
+        <target>##### Usando variáveis de ambiente
+
+Você pode primeiro armazenar suas credenciais como variáveis de ambiente, por exemplo, usando um terminal:
+
+```bash
+# Nome de usuário e senha:
+export ZABBIX_USER="Admin"
+export ZABBIX_PASSWORD="zabbix"
+
+# Token:
+export ZABBIX_TOKEN="your_api_token"
+```
+
+Em seguida, se você iniciar seu script a partir da mesma sessão do terminal, a instância `ZabbixAPI` no script requer apenas a URL da interface web do Zabbix:
+
+```python
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+```
+
+Você também pode armazenar a URL em uma variável de ambiente:
+
+```bash
+# Nome de usuário e senha:
+export ZABBIX_USER="Admin"
+export ZABBIX_PASSWORD="zabbix"
+export ZABBIX_URL="https://127.0.0.1/zabbix"
+
+# Token:
+export ZABBIX_TOKEN="your_api_token"
+export ZABBIX_URL="https://127.0.0.1/zabbix"
+```
+
+Quando a URL e as credenciais estão todas definidas como variáveis de ambiente, a instância `ZabbixAPI` no script não requer nenhum argumento:
+
+```python
+api = ZabbixAPI()
+```</target>
+      </trans-unit>
+      <trans-unit id="326ac077" xml:space="preserve">
+        <source>#### Log out
+
+If you logged in using a username and password, call the `logout()` method after completing your API operations:
+
+```python
+from zabbix_utils import ZabbixAPI
+
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# API actions go here
+
+api.logout()
+```
+
+::: noteclassic
+Calling the `logout()` method is not required when using API tokens.
+:::</source>
+        <target>#### Sair
+
+Se você fez login usando um nome de usuário e senha, chame o método `logout()` após concluir suas operações de API:
+
+```python
+from zabbix_utils import ZabbixAPI
+
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# As ações da API vão aqui
+
+api.logout()
+```
+
+::: noteclassic
+Chamar o método `logout()` não é necessário ao usar tokens de API.
+:::</target>
+      </trans-unit>
+      <trans-unit id="e970d222" xml:space="preserve">
+        <source>#### API requests
+
+After you've logged in, you can make any API requests by calling methods described in the Zabbix API [method reference](/manual/api/reference).
+
+API methods are called using the following format:
+
+```python
+api_instance.zabbix_object.method(parameters)
+```
+
+::: noteclassic
+Some Zabbix API method or object names use words that are reserved keywords in Python (e.g., `import`).
+To avoid Python errors, add an underscore to the method or object name when using it in Python (e.g., `api.configuration.import_`).
+:::
+
+For example, to see a list of hosts with [`host.get`](/manual/api/reference/host/get):
+
+```python
+# 1. Import ZabbixAPI from zabbix_utils:
+from zabbix_utils import ZabbixAPI
+
+# 2. Create the ZabbixAPI instance and log in:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# 3. Retrieve hosts matching a filter:
+hosts = api.host.get(
+    filter={
+        "host": [
+            "Zabbix server",
+            "Linux server"
+        ]
+    }
+)
+
+# 4. Iterate over returned hosts and print each host's details:
+for host in hosts:
+    print(host)
+
+# 5. Log out from the API to close the session:
+api.logout()
+```</source>
+        <target>#### Requisições de API
+
+Depois de fazer login, você pode fazer qualquer requisição de API chamando os métodos descritos na [referência de métodos](/manual/api/reference) da API do Zabbix.
+
+Os métodos da API são chamados usando o seguinte formato:
+
+```python
+api_instance.zabbix_object.method(parameters)
+```
+
+::: noteclassic
+Alguns nomes de métodos ou objetos da API do Zabbix usam palavras que são palavras-chave reservadas em Python (por exemplo, `import`).
+Para evitar erros em Python, adicione um sublinhado ao nome do método ou objeto ao usá-lo em Python (por exemplo, `api.configuration.import_`).
+:::
+
+Por exemplo, para ver uma lista de hosts com [`host.get`](/manual/api/reference/host/get):
+
+```python
+# 1. Importe ZabbixAPI de zabbix_utils:
+from zabbix_utils import ZabbixAPI
+
+# 2. Crie a instância do ZabbixAPI e faça login:
+api = ZabbixAPI(url="127.0.0.1/zabbix")
+api.login(user="Admin", password="zabbix")
+
+# 3. Recupere hosts que correspondam a um filtro:
+hosts = api.host.get(
+    filter={
+        "host": [
+            "Zabbix server",
+            "Linux server"
+        ]
+    }
+)
+
+# 4. Itere sobre os hosts retornados e imprima os detalhes de cada host:
+for host in hosts:
+    print(host)
+
+# 5. Faça logout da API para fechar a sessão:
+api.logout()
+```</target>
+      </trans-unit>
+      <trans-unit id="0e327592" xml:space="preserve">
+        <source>##### Asynchronous mode
+
+Asynchronous mode lets your script send API requests without waiting for each one to finish.
+This can make your script more efficient when it needs to perform many API requests or when some requests take a long time.
+
+When using asynchronous mode, there are important differences compared to synchronous mode:
+
+-   Import Python's `asyncio` module (you must first [install](/devel/python/install) the required dependencies).
+-   Import `AsyncZabbixAPI` instead of `ZabbixAPI`.
+-   Write your code inside an `async` function.
+-   Use `await` when calling API methods, including `login()` and `logout()`.
+
+::: noteimportant
+When creating an `AsyncZabbixAPI` instance, you cannot log in [during initialization](#during-initialization).
+:::
+
+For example, to see a list of hosts with [`host.get`](/manual/api/reference/host/get) in asynchronous mode:
+
+```python
+# 1. Import asyncio for asynchronous mode, and AsyncZabbixAPI from zabbix_utils:
+import asyncio
+from zabbix_utils import AsyncZabbixAPI
+
+# 2. Define the main async function where all API operations will run:
+async def main():
+
+    # 3. Create an AsyncZabbixAPI instance and log in (must await):
+    api = AsyncZabbixAPI(url="127.0.0.1")
+    await api.login(user="User", password="zabbix")
+
+    # 4. Retrieve hosts matching a filter (must await):
+    hosts = await api.host.get(
+        filter={
+            "host": [
+                "Zabbix server",
+                "Linux server"
+            ]
+        }
+    )
+
+    # 5. Iterate over returned hosts and print each host's details:
+    for host in hosts:
+        print(host)
+
+    # 6. Log out from the API to close the session (must await):
+    await api.logout()
+
+# 7. Run the async main() function using asyncio's event loop:
+asyncio.run(main())
+```</source>
+        <target>##### Modo assíncrono
+
+O modo assíncrono permite que seu script envie solicitações de API sem esperar que cada uma termine.
+Isso pode tornar seu script mais eficiente quando ele precisa executar muitas solicitações de API ou quando algumas solicitações demoram muito.
+
+Ao usar o modo assíncrono, há diferenças importantes em relação ao modo síncrono:
+
+-   Importe o módulo `asyncio` do Python (você deve primeiro [instalar](/devel/python/install) as dependências necessárias).
+-   Importe `AsyncZabbixAPI` em vez de `ZabbixAPI`.
+-   Escreva seu código dentro de uma função `async`.
+-   Use `await` ao chamar métodos da API, incluindo `login()` e `logout()`.
+
+::: noteimportant
+Ao criar uma instância de `AsyncZabbixAPI`, você não pode fazer login [durante a inicialização](#during-initialization).
+:::
+
+Por exemplo, para ver uma lista de hosts com [`host.get`](/manual/api/reference/host/get) no modo assíncrono:
+
+```python
+# 1. Importe asyncio para modo assíncrono e AsyncZabbixAPI de zabbix_utils:
+import asyncio
+from zabbix_utils import AsyncZabbixAPI
+
+# 2. Defina a função principal async onde todas as operações da API serão executadas:
+async def main():
+
+    # 3. Crie uma instância de AsyncZabbixAPI e faça login (deve aguardar):
+    api = AsyncZabbixAPI(url="127.0.0.1")
+    await api.login(user="User", password="zabbix")
+
+    # 4. Recupere hosts que correspondam a um filtro (deve aguardar):
+    hosts = await api.host.get(
+        filter={
+            "host": [
+                "Zabbix server",
+                "Linux server"
+            ]
+        }
+    )
+
+    # 5. Itere sobre os hosts retornados e imprima os detalhes de cada host:
+    for host in hosts:
+        print(host)
+
+    # 6. Faça logout da API para fechar a sessão (deve aguardar):
+    await api.logout()
+
+# 7. Execute a função async main() usando o event loop do asyncio:
+asyncio.run(main())
+```</target>
+      </trans-unit>
+      <trans-unit id="5dc3bb95" xml:space="preserve">
+        <source>#### Examples
+
+The following examples show common Zabbix API tasks using the zabbix\_utils library.
+
+Additional examples are available in the `examples` directory of the [zabbix_utils](https://github.com/zabbix/python-zabbix-utils) GitHub repository.</source>
+        <target>#### Exemplos
+
+Os exemplos a seguir mostram tarefas comuns da API do Zabbix usando a biblioteca zabbix\_utils.
+
+Exemplos adicionais estão disponíveis no diretório `examples` do repositório [zabbix_utils](https://github.com/zabbix/python-zabbix-utils) no GitHub.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

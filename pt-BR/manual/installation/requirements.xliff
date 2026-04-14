@@ -1,0 +1,826 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/installation/requirements.md">
+    <body>
+      <trans-unit id="02b10f8d" xml:space="preserve">
+        <source># 2 Requirements</source>
+        <target># 2 Requisitos</target>
+      </trans-unit>
+      <trans-unit id="80330f65" xml:space="preserve">
+        <source>#### Hardware</source>
+        <target>#### Hardware</target>
+      </trans-unit>
+      <trans-unit id="4ae00568" xml:space="preserve">
+        <source>**Memory**
+
+Zabbix requires both physical and disk memory.
+The amount of required disk memory obviously depends on the number of hosts and parameters that are being monitored.
+If you're planning to keep a long history of monitored parameters, you should be thinking of at least a couple of gigabytes to have enough space to store the history in the database.
+Each Zabbix daemon process requires several connections to a database server.
+The amount of memory allocated for the connection depends on the configuration of the 
+database engine.
+
+::: noteclassic
+The more physical memory you have, the faster the database (and therefore Zabbix) works.
+:::</source>
+        <target>**Memória**
+
+O Zabbix requer memória física e em disco.
+A quantidade de memória em disco necessária obviamente depende do número de hosts e parâmetros que estão sendo monitorados.
+Se você planeja manter um histórico longo dos parâmetros monitorados, deve considerar pelo menos alguns gigabytes para ter espaço suficiente para armazenar o histórico no banco de dados.
+Cada processo do daemon do Zabbix requer várias conexões com um servidor de banco de dados.
+A quantidade de memória alocada para a conexão depende da configuração do mecanismo de banco de dados.
+
+::: noteclassic
+Quanto mais memória física você tiver, mais rápido o banco de dados (e, portanto, o Zabbix) funcionará.
+:::</target>
+      </trans-unit>
+      <trans-unit id="7967309a" xml:space="preserve">
+        <source>**CPU**
+
+Zabbix and especially Zabbix database may require significant CPU resources depending on number of monitored parameters and chosen database engine.</source>
+        <target>**CPU**
+
+O Zabbix e especialmente o banco de dados do Zabbix podem exigir recursos significativos de CPU, dependendo do número de parâmetros monitorados e do mecanismo de banco de dados escolhido.</target>
+      </trans-unit>
+      <trans-unit id="1cbee7bf" xml:space="preserve">
+        <source>**Other hardware**
+
+A serial communication port and a serial GSM modem are required for using SMS notification support in Zabbix.
+USB-to-serial converter will also work.</source>
+        <target>**Outro hardware**
+
+Uma porta de comunicação serial e um modem GSM serial são necessários para usar o suporte a notificações SMS no Zabbix.
+Conversores USB-para-serial também funcionarão.</target>
+      </trans-unit>
+      <trans-unit id="42d1d93e" xml:space="preserve">
+        <source>#### Examples of hardware configuration
+
+The table provides examples of hardware configuration, assuming a **Linux/BSD/Unix** platform.
+
+These are size and hardware configuration examples to start with.
+Each Zabbix installation is unique.
+Make sure to benchmark the performance of your Zabbix system in a staging or development environment, so that you can fully understand your requirements before deploying the Zabbix installation to its production environment.
+
+|Installation size|Monitored metrics^**1**^|CPU/vCPU cores|Memory&lt;br&gt;(GiB)|Database|Amazon EC2^**2**^|
+|-|-|-|-|--|--|
+|Small|1 000|2|8|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL|m6i.large/m6g.large|
+|Medium|10 000|4|16|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL|m6i.xlarge/m6g.xlarge|
+|Large|100 000|16|64|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL,&lt;br&gt;Oracle|m6i.4xlarge/m6g.4xlarge|
+|Very large|1 000 000|32|96|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL,&lt;br&gt;Oracle|m6i.8xlarge/m6g.8xlarge|
+
+^**1**^ 1 metric = 1 item + 1 trigger + 1 graph&lt;br&gt;
+^**2**^ Example with Amazon general purpose EC2 instances, using ARM64 or x86_64 architecture, a proper instance type like Compute/Memory/Storage optimised should be selected during Zabbix installation evaluation and testing before installing in its production environment.
+
+::: noteclassic
+Actual configuration depends on the number of active items and refresh rates very much (see [database size](#database-size) section of this page for details).
+It is highly recommended to run the database on a separate server for large installations.
+:::</source>
+        <target>#### Exemplos de configuração de hardware
+
+A tabela fornece exemplos de configuração de hardware, assumindo uma plataforma **Linux/BSD/Unix**.
+
+Estes são exemplos de tamanho e configuração de hardware para começar.
+Cada instalação do Zabbix é única.
+Certifique-se de avaliar o desempenho do seu sistema Zabbix em um ambiente de homologação ou desenvolvimento, para que você possa entender totalmente seus requisitos antes de implantar a instalação do Zabbix em seu ambiente de produção.
+
+|Tamanho da instalação|Métricas monitoradas^**1**^|Núcleos de CPU/vCPU|Memória&lt;br&gt;(GiB)|Banco de dados|Amazon EC2^**2**^|
+|-|-|-|-|--|--|
+|Pequena|1 000|2|8|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL|m6i.large/m6g.large|
+|Média|10 000|4|16|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL|m6i.xlarge/m6g.xlarge|
+|Grande|100 000|16|64|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL,&lt;br&gt;Oracle|m6i.4xlarge/m6g.4xlarge|
+|Muito grande|1 000 000|32|96|MySQL Server,&lt;br&gt;Percona Server,&lt;br&gt;MariaDB Server,&lt;br&gt;PostgreSQL,&lt;br&gt;Oracle|m6i.8xlarge/m6g.8xlarge|
+
+^**1**^ 1 métrica = 1 item + 1 trigger + 1 gráfico&lt;br&gt;
+^**2**^ Exemplo com instâncias EC2 de uso geral da Amazon, usando arquitetura ARM64 ou x86_64, um tipo de instância apropriado como Compute/Memory/Storage otimizado deve ser selecionado durante a avaliação e teste da instalação do Zabbix antes de instalar em seu ambiente de produção.
+
+::: noteclassic
+A configuração real depende muito do número de items ativos e das taxas de atualização (veja a seção [tamanho do banco de dados](#database-size) desta página para mais detalhes).
+É altamente recomendável executar o banco de dados em um servidor separado para instalações grandes.
+:::</target>
+      </trans-unit>
+      <trans-unit id="ad0c32cf" xml:space="preserve">
+        <source>#### Supported platforms
+
+Due to security requirements and the mission-critical nature of the monitoring server, UNIX is the only operating system that can consistently deliver the necessary performance, fault tolerance, and resilience.
+Zabbix operates on market-leading versions.
+
+Zabbix components are available and tested for the following platforms:
+
+|Platform|Server|Agent|Agent 2|Comments|
+|-|-|-|-|------|
+|Linux|x|x|x| |
+|Windows|\-|x|x|Zabbix agent is supported on all desktop and server versions since Windows XP (64-bit)/Server 2003.&lt;br&gt;&lt;br&gt;Zabbix agent 2 is supported on all desktop and server versions since Windows 10 (32-bit)/Server 2016, as it is compiled only with a [supported Go version](/manual/installation/requirements#agent-2) to prevent critical security vulnerabilities. Since Go 1.21, the [minimum required Windows versions](https://go.dev/wiki/MinimumRequirements#windowswindows) are raised, making Windows 10/Server 2016 the minimum version for Zabbix agent 2.|
+|macOS|x|x|\-| |
+|IBM AIX|x|x|\-|Zabbix agent does not work on AIX platforms below versions 6.1 TL07 / 7.1 TL01.|
+|FreeBSD|x|x|\-| |
+|OpenBSD|x|x|\-| |
+|Solaris|x|x|\-| |
+|NetBSD|x|x|\-| |
+|HP-UX|x|x|\-| |
+
+::: noteclassic
+Zabbix server/agent may work on other Unix-like operating systems.
+:::
+
+::: noteimportant
+Zabbix disables core dumps if compiled with encryption and does not start if the system does not allow disabling of core dumps.
+:::</source>
+        <target>#### Plataformas suportadas
+
+Devido aos requisitos de segurança e à natureza crítica do servidor de monitoramento, o UNIX é o único sistema operacional que pode fornecer consistentemente o desempenho, a tolerância a falhas e a resiliência necessários.
+O Zabbix opera nas versões líderes de mercado.
+
+Os componentes do Zabbix estão disponíveis e foram testados nas seguintes plataformas:
+
+|Plataforma|Server|Agent|Agent 2|Comentários|
+|-|-|-|-|------|
+|Linux|x|x|x| |
+|Windows|\-|x|x|O agent do Zabbix é suportado em todas as versões desktop e server desde o Windows XP (64 bits)/Server 2003.&lt;br&gt;&lt;br&gt;O agent 2 do Zabbix é suportado em todas as versões desktop e server desde o Windows 10 (32 bits)/Server 2016, pois é compilado apenas com uma [versão Go suportada](/manual/installation/requirements#agent-2) para evitar vulnerabilidades críticas de segurança. Desde o Go 1.21, as [versões mínimas exigidas do Windows](https://go.dev/wiki/MinimumRequirements#windowswindows) foram elevadas, tornando o Windows 10/Server 2016 a versão mínima para o agent 2 do Zabbix.|
+|macOS|x|x|\-| |
+|IBM AIX|x|x|\-|O agent do Zabbix não funciona em plataformas AIX abaixo das versões 6.1 TL07 / 7.1 TL01.|
+|FreeBSD|x|x|\-| |
+|OpenBSD|x|x|\-| |
+|Solaris|x|x|\-| |
+|NetBSD|x|x|\-| |
+|HP-UX|x|x|\-| |
+
+::: noteclassic
+O server/agent do Zabbix pode funcionar em outros sistemas operacionais semelhantes ao Unix.
+:::
+
+::: noteimportant
+O Zabbix desabilita core dumps se compilado com criptografia e não inicia se o sistema não permitir a desativação de core dumps.
+:::</target>
+      </trans-unit>
+      <trans-unit id="323b6241" xml:space="preserve">
+        <source>#### Required software
+
+Zabbix is built around modern web servers, leading database engines, and PHP scripting language.</source>
+        <target>#### Software necessário
+
+O Zabbix é construído em torno de servidores web modernos, principais mecanismos de banco de dados e linguagem de script PHP.</target>
+      </trans-unit>
+      <trans-unit id="fd454df8" xml:space="preserve">
+        <source>##### Third-party external surrounding software
+
+If stated as mandatory, the required software/library is strictly necessary.
+Optional ones are needed for supporting some specific function.
+
+|Software|Mandatory status|Supported versions|Comments|
+|--|-|-|------|
+|*MySQL/Percona*|One of|8.0.30-9.6.X|Required if MySQL (or Percona) is used as Zabbix backend database. InnoDB engine is required.&lt;br&gt;&lt;br&gt;Added support for MySQL versions:&lt;br&gt;- 8.4.X since Zabbix 7.0.1;&lt;br&gt;- 9.0.X since Zabbix 7.0.2;&lt;br&gt;- 9.5.X since Zabbix 7.0.22;&lt;br&gt;- 9.6.X since Zabbix 7.0.25.&lt;br&gt;&lt;br&gt;We recommend using the [C API (libmysqlclient)](https://dev.mysql.com/downloads/c-api/) library for building server/proxy.|
+|*MariaDB*|^|10.5.00-12.2.X|InnoDB engine is required.&lt;br&gt;&lt;br&gt;The recommended version is 11.4.&lt;br&gt;&lt;br&gt;We recommend using the [MariaDB Connector/C](https://downloads.mariadb.org/connector-c/) library for building server/proxy.&lt;br&gt;&lt;br&gt;Added support for MariaDB versions:&lt;br&gt;- 11.4.X since Zabbix 7.0.1;&lt;br&gt;- 11.5.X since Zabbix 7.0.4;&lt;br&gt;- 12.0.X since Zabbix 7.0.19;&lt;br&gt;- 12.2.X since Zabbix 7.0.25.&lt;br&gt;&lt;br&gt;See also: [Possible deadlocks with MariaDB](/manual/installation/known_issues#possible-deadlocks-with-mysqlmariadb) and [Access to UI elements with MariaDB 10.5.1-10.5.9](/manual/installation/known_issues#access-to-ui-elements-with-mariadb-10.5.110.5.9).|
+|*Oracle*|^|19c - 21c|Required if Oracle is used as Zabbix backend database.&lt;br&gt;The support for Oracle DB is **deprecated** since Zabbix 7.0.|
+|*PostgreSQL*|^|13.0-18.X|Required if PostgreSQL is used as Zabbix backend database.&lt;br&gt;Depending on the installation size, it might be required to increase PostgreSQL *work_mem* configuration property (4MB being the default value), so that the amount of memory used by the database for particular operation is sufficient and query execution does not take too much time.&lt;br&gt;&lt;br&gt;Added support for PostgreSQL versions:&lt;br&gt;- 17.X since Zabbix 7.0.6;&lt;br&gt;- 18.X since Zabbix 7.0.20.|
+|*TimescaleDB* for PostgreSQL|^|2.13.0-2.26.X|Required if TimescaleDB is used as a PostgreSQL database extension. Make sure to install TimescaleDB Community Edition, which supports compression.&lt;br&gt;&lt;br&gt;Note that PostgreSQL 15 is supported since TimescaleDB 2.10.&lt;br&gt;You may also refer to [TimescaleDB documentation](https://docs.tigerdata.com/self-hosted/latest/upgrades/upgrade-pg/) for details regarding PostgreSQL and TimescaleDB version compatibility.&lt;br&gt;&lt;br&gt;Added support for TimescaleDB versions:&lt;br&gt;- 2.15.X since Zabbix 7.0.1;&lt;br&gt;- 2.16.X since Zabbix 7.0.4;&lt;br&gt;- 2.17.X since Zabbix 7.0.6;&lt;br&gt;- 2.18.X since Zabbix 7.0.10;&lt;br&gt;- 2.19.X since Zabbix 7.0.13;&lt;br&gt;- 2.20.X since Zabbix 7.0.17;&lt;br&gt;- 2.21.X since Zabbix 7.0.18;&lt;br&gt;- 2.22.X since Zabbix 7.0.20;&lt;br&gt;- 2.23.X since Zabbix 7.0.22;&lt;br&gt;- 2.24.X since Zabbix 7.0.23;&lt;br&gt;- 2.25.X since Zabbix 7.0.24;&lt;br&gt;- 2.26.X since Zabbix 7.0.25.|
+|*SQLite*|Optional|3.3.5-3.34.X|SQLite is only supported with Zabbix proxies. Required if SQLite is used as Zabbix proxy database.|
+|*Elasticsearch*|^|7.X|Elasticsearch is only supported with Zabbix servers, exclusively for storing history data. The support of Elasticsearch is currently experimental. See also required software for [server/proxy](#serverproxy).|
+|*smartmontools*|^|7.1 or later|Required for Zabbix agent 2.|
+|*who*|^| |Required for the user count plugin.|
+|*dpkg*|^| |Required for the system.sw.packages plugin.|
+|*pkgtool*|^| |Required for the system.sw.packages plugin.|
+|*rpm*|^| |Required for the system.sw.packages plugin.|
+|*pacman*|^| |Required for the system.sw.packages plugin.|
+|*q applets*|^| |`qlist` and `qsize`, as part of [q applets](https://wiki.gentoo.org/wiki/Q_applets), are required for the system.sw.packages plugin on Gentoo Linux.|
+
+::: noteclassic
+Although Zabbix can work with databases available in the operating systems, for the best experience, we recommend using databases installed from the official database developer repositories.
+:::</source>
+        <target>##### Software externo de terceiros
+
+Se declarado como obrigatório, o software/biblioteca é estritamente necessário.
+Os opcionais são necessários para suportar alguma função específica.
+
+|Software|Status obrigatório|Versões suportadas|Comentários|
+|--|-|-|------|
+|*MySQL/Percona*|Um dos|8.0.30-9.6.X|Necessário se o MySQL (ou Percona) for usado como banco de dados backend do Zabbix. O mecanismo InnoDB é obrigatório.&lt;br&gt;&lt;br&gt;Adicionado suporte para versões do MySQL:&lt;br&gt;- 8.4.X desde o Zabbix 7.0.1;&lt;br&gt;- 9.0.X desde o Zabbix 7.0.2;&lt;br&gt;- 9.5.X desde o Zabbix 7.0.22;&lt;br&gt;- 9.6.X desde o Zabbix 7.0.25.&lt;br&gt;&lt;br&gt;Recomendamos o uso da biblioteca [C API (libmysqlclient)](https://dev.mysql.com/downloads/c-api/) para compilar o server/proxy.|
+|*MariaDB*|^|10.5.00-12.2.X|O mecanismo InnoDB é obrigatório.&lt;br&gt;&lt;br&gt;A versão recomendada é a 11.4.&lt;br&gt;&lt;br&gt;Recomendamos o uso da biblioteca [MariaDB Connector/C](https://downloads.mariadb.org/connector-c/) para compilar o server/proxy.&lt;br&gt;&lt;br&gt;Adicionado suporte para versões do MariaDB:&lt;br&gt;- 11.4.X desde o Zabbix 7.0.1;&lt;br&gt;- 11.5.X desde o Zabbix 7.0.4;&lt;br&gt;- 12.0.X desde o Zabbix 7.0.19;&lt;br&gt;- 12.2.X desde o Zabbix 7.0.25.&lt;br&gt;&lt;br&gt;Veja também: [Possíveis deadlocks com MariaDB](/manual/installation/known_issues#possible-deadlocks-with-mysqlmariadb) e [Acesso a elementos da interface com MariaDB 10.5.1-10.5.9](/manual/installation/known_issues#access-to-ui-elements-with-mariadb-10.5.110.5.9).|
+|*Oracle*|^|19c - 21c|Necessário se o Oracle for usado como banco de dados backend do Zabbix.&lt;br&gt;O suporte ao Oracle DB está **obsoleto** desde o Zabbix 7.0.|
+|*PostgreSQL*|^|13.0-18.X|Necessário se o PostgreSQL for usado como banco de dados backend do Zabbix.&lt;br&gt;Dependendo do tamanho da instalação, pode ser necessário aumentar a propriedade de configuração *work_mem* do PostgreSQL (4MB é o valor padrão), para que a quantidade de memória usada pelo banco de dados para uma determinada operação seja suficiente e a execução da consulta não demore muito.&lt;br&gt;&lt;br&gt;Adicionado suporte para versões do PostgreSQL:&lt;br&gt;- 17.X desde o Zabbix 7.0.6;&lt;br&gt;- 18.X desde o Zabbix 7.0.20.|
+|*TimescaleDB* para PostgreSQL|^|2.13.0-2.26.X|Necessário se o TimescaleDB for usado como extensão do banco de dados PostgreSQL. Certifique-se de instalar o TimescaleDB Community Edition, que suporta compressão.&lt;br&gt;&lt;br&gt;Observe que o PostgreSQL 15 é suportado desde o TimescaleDB 2.10.&lt;br&gt;Você também pode consultar a [documentação do TimescaleDB](https://docs.tigerdata.com/self-hosted/latest/upgrades/upgrade-pg/) para detalhes sobre a compatibilidade de versões entre PostgreSQL e TimescaleDB.&lt;br&gt;&lt;br&gt;Adicionado suporte para versões do TimescaleDB:&lt;br&gt;- 2.15.X desde o Zabbix 7.0.1;&lt;br&gt;- 2.16.X desde o Zabbix 7.0.4;&lt;br&gt;- 2.17.X desde o Zabbix 7.0.6;&lt;br&gt;- 2.18.X desde o Zabbix 7.0.10;&lt;br&gt;- 2.19.X desde o Zabbix 7.0.13;&lt;br&gt;- 2.20.X desde o Zabbix 7.0.17;&lt;br&gt;- 2.21.X desde o Zabbix 7.0.18;&lt;br&gt;- 2.22.X desde o Zabbix 7.0.20;&lt;br&gt;- 2.23.X desde o Zabbix 7.0.22;&lt;br&gt;- 2.24.X desde o Zabbix 7.0.23;&lt;br&gt;- 2.25.X desde o Zabbix 7.0.24;&lt;br&gt;- 2.26.X desde o Zabbix 7.0.25.|
+|*SQLite*|Opcional|3.3.5-3.34.X|O SQLite é suportado apenas com proxies Zabbix. Necessário se o SQLite for usado como banco de dados do proxy Zabbix.|
+|*Elasticsearch*|^|7.X|O Elasticsearch é suportado apenas com servers Zabbix, exclusivamente para armazenar dados de histórico. O suporte ao Elasticsearch é atualmente experimental. Veja também o software necessário para [server/proxy](#serverproxy).|
+|*smartmontools*|^|7.1 ou superior|Necessário para o Zabbix agent 2.|
+|*who*|^| |Necessário para o plugin user count.|
+|*dpkg*|^| |Necessário para o plugin system.sw.packages.|
+|*pkgtool*|^| |Necessário para o plugin system.sw.packages.|
+|*rpm*|^| |Necessário para o plugin system.sw.packages.|
+|*pacman*|^| |Necessário para o plugin system.sw.packages.|
+|*q applets*|^| |`qlist` e `qsize`, como parte do [q applets](https://wiki.gentoo.org/wiki/Q_applets), são necessários para o plugin system.sw.packages no Gentoo Linux.|
+
+::: noteclassic
+Embora o Zabbix possa funcionar com bancos de dados disponíveis nos sistemas operacionais, para a melhor experiência, recomendamos o uso de bancos de dados instalados a partir dos repositórios oficiais dos desenvolvedores dos bancos de dados.
+:::</target>
+      </trans-unit>
+      <trans-unit id="75f0586e" xml:space="preserve">
+        <source>##### Frontend
+
+The minimum supported screen width for Zabbix frontend is 1200px.
+
+If stated as mandatory, the required software/library is strictly necessary.
+Optional ones are needed for supporting some specific function.
+
+|Software|Mandatory status|Supported versions|Comments|
+|--|-|-|------|
+|*PHP*|Yes|8.0.0 - 8.5.X|Added support for PHP versions:&lt;br&gt;- 8.4.X since Zabbix 7.0.10;&lt;br&gt;- 8.5.X since Zabbix 7.0.25.|
+|*Apache*|One of|2.4 or later| |
+|*Nginx*|^|1.20 or later| |
+|*MySQL*|One of|See [Third-party external surrounding software](/manual/installation/requirements#third-party-external-surrounding-software)| |
+|*PostgreSQL*|^|^| |
+|*Oracle*|^|^| |
+|***PHP extensions***|&lt;|&lt;|&lt;|
+|*mysqli*|Yes| |Required if MySQL is used as Zabbix backend database.|
+|*pgsql*|^| |Required if PostgreSQL is used as Zabbix backend database.|
+|*oci8*|^| |Required if Oracle is used as Zabbix backend database.|
+|*bcmath*|^| |php-bcmath (*--enable-bcmath*)|
+|*mbstring*|^| |php-mbstring (*--enable-mbstring*)|
+|*sockets*|^| |php-net-socket (*--enable-sockets*); required for user script support.|
+|*gd*|^|2.0.28 or later|php-gd (if provided as a separate package by the distributor); PHP GD extension must support PNG images (*--with-png-dir*), JPEG images (*--with-jpeg-dir*), and FreeType 2 (*--with-freetype-dir*). Version 2.3.0 or later may be required to avoid possible [text overlapping in graphs](/manual/installation/known_issues#text-overlapping) for some frontend languages.|
+|*libxml*|^|2.6.15 or later|php-xml (if provided as a separate package by the distributor)|
+|*xmlwriter*|^| |php-xmlwriter (if provided as a separate package by the distributor)|
+|*xmlreader*|^| |php-xmlreader (if provided as a separate package by the distributor)|
+|*ctype*|^| |php-ctype (*--enable-ctype*)|
+|*session*|^| |php-session (if provided as a separate package by the distributor)|
+|*ldap*|No| |php-ldap; required for LDAP authentication.|
+|*openssl*|^| |php-openssl; required for SAML authentication.|
+|*gettext*|^| |php-gettext (*--with-gettext*); required for translations.|
+|*cURL*|^| |php-curl; required for Duo Universal Prompt [MFA](/manual/web_interface/frontend_sections/users/authentication/mfa).|
+
+Third-party frontend libraries that are supplied with Zabbix:
+
+|Library|Mandatory status|Supplied version|Comments|
+|--|-|-|------|
+|[jQuery JavaScript Library](https://jquery.com/)|Yes|3.6.0|JavaScript library that simplifies the process of cross-browser development.|
+|[jQuery UI](https://jqueryui.com/)|^|1.12.1|A set of user interface interactions, effects, widgets, and themes built on top of jQuery.|
+|[SAML PHP Toolkit](https://github.com/onelogin/php-saml)|^|4.3.1|A PHP toolkit that adds SAML 2.0 authentication support to be able to sign in to Zabbix.&lt;br&gt;&lt;br&gt;Supplied version history:&lt;br&gt;- 4.0.0 since Zabbix 7.0.0;&lt;br&gt;- 4.3.1 since Zabbix 7.0.24 (recommended).|
+|[Symfony Yaml Component](https://symfony.com/doc/current/components/yaml.html)|^|5.1.0|Adds support to export and import Zabbix configuration elements in the YAML format.|
+
+::: noteclassic
+Zabbix may work on previous versions of Apache, MySQL, Oracle, and PostgreSQL as well.
+:::
+
+::: noteimportant
+For other fonts than the default DejaVu, PHP function [imagerotate](http://php.net/manual/en/function.imagerotate.php) might be required.
+If it is missing, these fonts might be rendered incorrectly when a graph is displayed.
+This function is only available if PHP is compiled with bundled GD, which is not the case in Debian and other distributions.
+:::
+
+Third-party libraries used for writing and debugging Zabbix frontend code:
+
+|Library|Mandatory status|Minimum version|Description|
+|--|-|-|------|
+|[Composer](https://getcomposer.org/)|No|2.4.1|An application-level package manager for PHP that provides a standard format for managing dependencies of PHP software and required libraries.|
+|[PHPUnit](https://phpunit.de/)|^|8.5.29|A PHP unit testing framework for testing Zabbix frontend.|
+|[SASS](https://sass-lang.com/)|^|3.4.22|A preprocessor scripting language that is interpreted and compiled into Cascading Style Sheets (CSS).|</source>
+        <target>##### Frontend
+
+A largura mínima de tela suportada para o frontend do Zabbix é de 1200px.
+
+Se declarado como obrigatório, o software/biblioteca é estritamente necessário.
+Os opcionais são necessários para suportar alguma função específica.
+
+|Software|Status obrigatório|Versões suportadas|Comentários|
+|--|-|-|------|
+|*PHP*|Sim|8.0.0 - 8.5.X|Adicionado suporte para versões do PHP:&lt;br&gt;- 8.4.X desde o Zabbix 7.0.10;&lt;br&gt;- 8.5.X desde o Zabbix 7.0.25.|
+|*Apache*|Um dos|2.4 ou superior| |
+|*Nginx*|^|1.20 ou superior| |
+|*MySQL*|Um dos|Veja [Software externo de terceiros](/manual/installation/requirements#third-party-external-surrounding-software)| |
+|*PostgreSQL*|^|^| |
+|*Oracle*|^|^| |
+|***Extensões PHP***|&lt;|&lt;|&lt;|
+|*mysqli*|Sim| |Necessário se o MySQL for usado como banco de dados backend do Zabbix.|
+|*pgsql*|^| |Necessário se o PostgreSQL for usado como banco de dados backend do Zabbix.|
+|*oci8*|^| |Necessário se o Oracle for usado como banco de dados backend do Zabbix.|
+|*bcmath*|^| |php-bcmath (*--enable-bcmath*)|
+|*mbstring*|^| |php-mbstring (*--enable-mbstring*)|
+|*sockets*|^| |php-net-socket (*--enable-sockets*); necessário para suporte a scripts de usuário.|
+|*gd*|^|2.0.28 ou superior|php-gd (se fornecido como pacote separado pelo distribuidor); a extensão PHP GD deve suportar imagens PNG (*--with-png-dir*), imagens JPEG (*--with-jpeg-dir*) e FreeType 2 (*--with-freetype-dir*). A versão 2.3.0 ou superior pode ser necessária para evitar possíveis [sobreposições de texto em gráficos](/manual/installation/known_issues#text-overlapping) para alguns idiomas do frontend.|
+|*libxml*|^|2.6.15 ou superior|php-xml (se fornecido como pacote separado pelo distribuidor)|
+|*xmlwriter*|^| |php-xmlwriter (se fornecido como pacote separado pelo distribuidor)|
+|*xmlreader*|^| |php-xmlreader (se fornecido como pacote separado pelo distribuidor)|
+|*ctype*|^| |php-ctype (*--enable-ctype*)|
+|*session*|^| |php-session (se fornecido como pacote separado pelo distribuidor)|
+|*ldap*|Não| |php-ldap; necessário para autenticação LDAP.|
+|*openssl*|^| |php-openssl; necessário para autenticação SAML.|
+|*gettext*|^| |php-gettext (*--with-gettext*); necessário para traduções.|
+|*cURL*|^| |php-curl; necessário para Duo Universal Prompt [MFA](/manual/web_interface/frontend_sections/users/authentication/mfa).|
+
+Bibliotecas de frontend de terceiros fornecidas com o Zabbix:
+
+|Biblioteca|Status obrigatório|Versão fornecida|Comentários|
+|--|-|-|------|
+|[jQuery JavaScript Library](https://jquery.com/)|Sim|3.6.0|Biblioteca JavaScript que simplifica o processo de desenvolvimento entre navegadores.|
+|[jQuery UI](https://jqueryui.com/)|^|1.12.1|Um conjunto de interações de interface do usuário, efeitos, widgets e temas construídos sobre o jQuery.|
+|[SAML PHP Toolkit](https://github.com/onelogin/php-saml)|^|4.3.1|Um toolkit PHP que adiciona suporte à autenticação SAML 2.0 para poder fazer login no Zabbix.&lt;br&gt;&lt;br&gt;Histórico de versões fornecidas:&lt;br&gt;- 4.0.0 desde o Zabbix 7.0.0;&lt;br&gt;- 4.3.1 desde o Zabbix 7.0.24 (recomendado).|
+|[Symfony Yaml Component](https://symfony.com/doc/current/components/yaml.html)|^|5.1.0|Adiciona suporte para exportar e importar elementos de configuração do Zabbix no formato YAML.|
+
+::: noteclassic
+O Zabbix também pode funcionar em versões anteriores do Apache, MySQL, Oracle e PostgreSQL.
+:::
+
+::: noteimportant
+Para outras fontes além da padrão DejaVu, a função PHP [imagerotate](http://php.net/manual/en/function.imagerotate.php) pode ser necessária.
+Se estiver ausente, essas fontes podem ser renderizadas incorretamente quando um gráfico for exibido.
+Esta função só está disponível se o PHP for compilado com GD incorporado, o que não é o caso no Debian e em outras distribuições.
+:::
+
+Bibliotecas de terceiros usadas para escrever e depurar o código do frontend do Zabbix:
+
+|Biblioteca|Status obrigatório|Versão mínima|Descrição|
+|--|-|-|------|
+|[Composer](https://getcomposer.org/)|Não|2.4.1|Um gerenciador de pacotes em nível de aplicativo para PHP que fornece um formato padrão para gerenciar dependências de software PHP e bibliotecas necessárias.|
+|[PHPUnit](https://phpunit.de/)|^|8.5.29|Um framework de teste unitário PHP para testar o frontend do Zabbix.|
+|[SASS](https://sass-lang.com/)|^|3.4.22|Uma linguagem de script de pré-processador que é interpretada e compilada em Cascading Style Sheets (CSS).|</target>
+      </trans-unit>
+      <trans-unit id="dda86afe" xml:space="preserve">
+        <source>##### Web browser on client side
+
+Cookies and JavaScript must be enabled.
+
+The latest stable versions of Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, and Opera are supported.
+
+::: notewarning
+The same-origin policy for IFrames is implemented, which means that Zabbix cannot be placed in frames on a different domain.&lt;br&gt;&lt;br&gt;
+Still, pages placed into a Zabbix frame will have access to Zabbix frontend (through JavaScript) if the page that is placed in the frame and Zabbix frontend are on the same domain.
+A page like `http://secure-zabbix.com/cms/page.html`, if placed into dashboards on `http://secure-zabbix.com/zabbix/`, will have full JS access to Zabbix.
+:::</source>
+        <target>##### Navegador web no lado do cliente
+
+Cookies e JavaScript devem estar habilitados.
+
+As versões estáveis mais recentes do Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari e Opera são suportadas.
+
+::: notewarning
+A política de mesma origem para IFrames está implementada, o que significa que o Zabbix não pode ser colocado em frames em um domínio diferente.&lt;br&gt;&lt;br&gt;
+Ainda assim, páginas colocadas em um frame do Zabbix terão acesso ao frontend do Zabbix (através de JavaScript) se a página que é colocada no frame e o frontend do Zabbix estiverem no mesmo domínio.
+Uma página como `http://secure-zabbix.com/cms/page.html`, se colocada em painéis em `http://secure-zabbix.com/zabbix/`, terá acesso total ao Zabbix via JS.
+:::</target>
+      </trans-unit>
+      <trans-unit id="096d332c" xml:space="preserve">
+        <source>##### Server/proxy
+
+If stated as mandatory, the required software/library is strictly necessary.
+Optional ones are needed for supporting some specific function.
+
+|Requirement|Mandatory status|Description|
+|--|-|-------|
+|*libpcre/libpcre2*|One of|PCRE/PCRE2 library is required for [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) support.&lt;br&gt;The naming may differ depending on the GNU/Linux distribution, for example 'libpcre3' or 'libpcre1'. PCRE v8.x and PCRE2 v10.x are supported.|
+|*libevent*|Yes|Required for inter-process communication. Version 2.0.10 or higher (since Zabbix 7.0.4; 1.4 before that).|
+|*libevent-pthreads*|^|Required for inter-process communication.|
+|*libpthread*|^|Required for mutex and read-write lock support (could be part of libc).|
+|*libresolv*|^|Required for DNS resolution (could be part of libc).|
+|*libiconv*|^|Required for text encoding/format conversion (could be part of libc). Mandatory for Zabbix server on Linux.|
+|*libz*|^|Required for compression support.|
+|*libm*|^|Math library. Required by Zabbix server only.|
+|*libmysqlclient*|One of|Required if MySQL is used.|
+|*libmariadb*|^|Required if MariaDB is used.|
+|*libclntsh*|^|Required if Oracle is used; *libclntsh* version must match or be higher than the version of the Oracle database used.|
+|*libpq5*|^|Required if PostgreSQL is used; *libpq5* version must match or be higher than the version of the PostgreSQL database used.|
+|*libsqlite3*|^|Required if SQLite is used. Required for Zabbix proxy only.|
+|*libOpenIPMI*|No|Required for IPMI support. Required for Zabbix server only.|
+|*libssh2* or *libssh*|^|Required for [SSH checks](/manual/config/items/itemtypes/ssh_checks#overview). Version 1.0 or higher (libssh2); 0.9.0 or higher (libssh).|
+|*libcurl*|^|Required for the following features:&lt;br&gt;- [Web monitoring](/manual/web_monitoring), [VMware monitoring](/manual/vm_monitoring), and [HTTP agent](/manual/config/items/itemtypes/http) items (for all: version 7.19.1 or higher);&lt;br&gt;- Zabbix agent [web.page.\*](/manual/config/items/itemtypes/zabbix_agent#web.page.get) items (version 7.19.1 or higher; see also [agent](#agent) requirements);&lt;br&gt;- [SMTP authentication](/manual/config/notifications/media/email#configuration) (version 7.20.0 or higher);&lt;br&gt;- [Elasticsearch](/manual/appendix/install/elastic_search_setup) (version 7.28.0 or higher).&lt;br&gt;Version 7.28.0 or higher for all features is recommended.&lt;br&gt;To use upgraded cURL features for `web.page.*` items, restart Zabbix server/proxy.&lt;br&gt;For SMTP authentication, use the `libcurl-full` package at runtime.|
+|*libxml2*|^|Required for VMware monitoring and XML XPath preprocessing.|
+|*net-snmp*|^|Required for SNMP support. Version 5.3.0 or higher.&lt;br&gt; Support of strong encryption protocols (AES192/AES192C, AES256/AES256C) is available starting with net-snmp library 5.8; on RHEL 8+ based systems it is recommended to use net-snmp 5.8.15 or later.|
+|*libunixodbc*|^|Required for database monitoring.|
+|*libgnutls* or *libopenssl*|^|Required when using [encryption](/manual/encryption#compiling_zabbix_with_encryption_support).&lt;br&gt;Minimum versions: *libgnutls* - 3.1.18, *libopenssl* - 1.0.1|
+|*libldap*|^|Required for LDAP support.|
+|*fping*|^|Required for [ICMP ping items](/manual/config/items/itemtypes/simple_checks#icmp_pings).|
+|*c-ares*|^|Required for asynchronous DNS resolution if Zabbix is configured with `--with-ares` option. Otherwise, *libevent* will be used.&lt;br&gt;Supported since Zabbix 7.0.11; minimum version: 1.16.0|</source>
+        <target>##### Server/proxy
+
+Se declarado como obrigatório, o software/biblioteca exigido é estritamente necessário.
+Os opcionais são necessários para suportar alguma função específica.
+
+|Requisito|Status obrigatório|Descrição|
+|--|-|-------|
+|*libpcre/libpcre2*|Um dos|A biblioteca PCRE/PCRE2 é necessária para suporte a [Expressão Regular Compatível com Perl](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE).&lt;br&gt;O nome pode variar dependendo da distribuição GNU/Linux, por exemplo, 'libpcre3' ou 'libpcre1'. PCRE v8.x e PCRE2 v10.x são suportados.|
+|*libevent*|Sim|Necessário para comunicação entre processos. Versão 2.0.10 ou superior (desde o Zabbix 7.0.4; 1.4 antes disso).|
+|*libevent-pthreads*|^|Necessário para comunicação entre processos.|
+|*libpthread*|^|Necessário para suporte a mutex e bloqueio de leitura-escrita (pode fazer parte da libc).|
+|*libresolv*|^|Necessário para resolução de DNS (pode fazer parte da libc).|
+|*libiconv*|^|Necessário para conversão de codificação/formato de texto (pode fazer parte da libc). Obrigatório para o Zabbix server no Linux.|
+|*libz*|^|Necessário para suporte a compressão.|
+|*libm*|^|Biblioteca matemática. Necessária apenas para o Zabbix server.|
+|*libmysqlclient*|Um dos|Necessário se o MySQL for usado.|
+|*libmariadb*|^|Necessário se o MariaDB for usado.|
+|*libclntsh*|^|Necessário se o Oracle for usado; a versão do *libclntsh* deve corresponder ou ser superior à versão do banco de dados Oracle utilizado.|
+|*libpq5*|^|Necessário se o PostgreSQL for usado; a versão do *libpq5* deve corresponder ou ser superior à versão do banco de dados PostgreSQL utilizado.|
+|*libsqlite3*|^|Necessário se o SQLite for usado. Necessário apenas para o Zabbix proxy.|
+|*libOpenIPMI*|Não|Necessário para suporte a IPMI. Necessário apenas para o Zabbix server.|
+|*libssh2* ou *libssh*|^|Necessário para [verificações SSH](/manual/config/items/itemtypes/ssh_checks#overview). Versão 1.0 ou superior (libssh2); 0.9.0 ou superior (libssh).|
+|*libcurl*|^|Necessário para os seguintes recursos:&lt;br&gt;- [Monitoramento web](/manual/web_monitoring), [Monitoramento VMware](/manual/vm_monitoring) e itens [HTTP agent](/manual/config/items/itemtypes/http) (para todos: versão 7.19.1 ou superior);&lt;br&gt;- Itens Zabbix agent [web.page.\*](/manual/config/items/itemtypes/zabbix_agent#web.page.get) (versão 7.19.1 ou superior; veja também os requisitos do [agent](#agent));&lt;br&gt;- [Autenticação SMTP](/manual/config/notifications/media/email#configuration) (versão 7.20.0 ou superior);&lt;br&gt;- [Elasticsearch](/manual/appendix/install/elastic_search_setup) (versão 7.28.0 ou superior).&lt;br&gt;É recomendada a versão 7.28.0 ou superior para todos os recursos.&lt;br&gt;Para usar recursos atualizados do cURL para itens `web.page.*`, reinicie o Zabbix server/proxy.&lt;br&gt;Para autenticação SMTP, use o pacote `libcurl-full` em tempo de execução.|
+|*libxml2*|^|Necessário para monitoramento VMware e pré-processamento XML XPath.|
+|*net-snmp*|^|Necessário para suporte a SNMP. Versão 5.3.0 ou superior.&lt;br&gt; O suporte a protocolos de criptografia forte (AES192/AES192C, AES256/AES256C) está disponível a partir da biblioteca net-snmp 5.8; em sistemas baseados em RHEL 8+ recomenda-se usar net-snmp 5.8.15 ou superior.|
+|*libunixodbc*|^|Necessário para monitoramento de banco de dados.|
+|*libgnutls* ou *libopenssl*|^|Necessário ao usar [criptografia](/manual/encryption#compiling_zabbix_with_encryption_support).&lt;br&gt;Versões mínimas: *libgnutls* - 3.1.18, *libopenssl* - 1.0.1|
+|*libldap*|^|Necessário para suporte a LDAP.|
+|*fping*|^|Necessário para [itens ICMP ping](/manual/config/items/itemtypes/simple_checks#icmp_pings).|
+|*c-ares*|^|Necessário para resolução assíncrona de DNS se o Zabbix for configurado com a opção `--with-ares`. Caso contrário, *libevent* será usado.&lt;br&gt;Suportado desde o Zabbix 7.0.11; versão mínima: 1.16.0|</target>
+      </trans-unit>
+      <trans-unit id="800c8308" xml:space="preserve">
+        <source>##### Agent
+
+|Requirement|Mandatory status|Description|
+|--|-|-------|
+|*libpcre/libpcre2*|One of|PCRE/PCRE2 library is required for [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) support.&lt;br&gt;The naming may differ depending on the GNU/Linux distribution, for example 'libpcre3' or 'libpcre1'. PCRE v8.x and PCRE2 v10.x are supported.&lt;br&gt;Required for log monitoring. Also required on Windows.|
+|*libpthread*|Yes|Required for mutex and read-write lock support (could be part of libc). Not required on Windows.|
+|*libresolv*|^|Required for DNS resolution (could be part of libc). Not required on Windows.|
+|*libiconv*|^|Required for text encoding/format conversion to UTF-8 in log items, file content, file regex and regmatch items (could be part of libc). Not required on Windows.|
+|*libgnutls* or *libopenssl*|No|Required if using [encryption](/manual/encryption#compiling_zabbix_with_encryption_support).&lt;br&gt;Minimum versions: *libgnutls* - 3.1.18, *libopenssl* - 1.0.1&lt;br&gt;On Microsoft Windows OpenSSL 1.1.1 or later is required.|
+|*libldap*|^|Required if LDAP is used. Not supported on Windows.|
+|*libcurl*|^|Required for extended support of Zabbix agent [web.page.\*](/manual/config/items/itemtypes/zabbix_agent#web.page.get) items.&lt;br&gt;Without libcurl, basic functionality is available (e.g., web.page.get\[http://example.com\]). With libcurl, the agent supports additional features, such as HTTP URLs with credentials (e.g., http://user:password@example.com) and HTTPS URLs.&lt;br&gt;Version 7.19.1 or higher is required (7.28.0 or higher is recommended).&lt;br&gt;To use upgraded cURL features, restart Zabbix agent.|
+|*libmodbus*|^|Only required if Modbus monitoring is used.&lt;br&gt;Version 3.0 or higher.|</source>
+        <target>##### Agent
+
+|Requisito|Status obrigatório|Descrição|
+|--|-|-------|
+|*libpcre/libpcre2*|Um dos|A biblioteca PCRE/PCRE2 é necessária para suporte a [Expressão Regular Compatível com Perl](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE).&lt;br&gt;A nomenclatura pode variar dependendo da distribuição GNU/Linux, por exemplo, 'libpcre3' ou 'libpcre1'. PCRE v8.x e PCRE2 v10.x são suportados.&lt;br&gt;Necessário para monitoramento de log. Também é necessário no Windows.|
+|*libpthread*|Sim|Necessário para suporte a mutex e bloqueio de leitura-escrita (pode fazer parte do libc). Não é necessário no Windows.|
+|*libresolv*|^|Necessário para resolução de DNS (pode fazer parte do libc). Não é necessário no Windows.|
+|*libiconv*|^|Necessário para conversão de codificação/formato de texto para UTF-8 em itens de log, conteúdo de arquivo, regex de arquivo e itens regmatch (pode fazer parte do libc). Não é necessário no Windows.|
+|*libgnutls* ou *libopenssl*|Não|Necessário se estiver usando [criptografia](/manual/encryption#compiling_zabbix_with_encryption_support).&lt;br&gt;Versões mínimas: *libgnutls* - 3.1.18, *libopenssl* - 1.0.1&lt;br&gt;No Microsoft Windows, é necessário o OpenSSL 1.1.1 ou superior.|
+|*libldap*|^|Necessário se o LDAP for usado. Não é suportado no Windows.|
+|*libcurl*|^|Necessário para suporte estendido aos itens [web.page.\*](/manual/config/items/itemtypes/zabbix_agent#web.page.get) do agent Zabbix.&lt;br&gt;Sem o libcurl, a funcionalidade básica está disponível (por exemplo, web.page.get\[http://example.com\]). Com o libcurl, o agent suporta recursos adicionais, como URLs HTTP com credenciais (por exemplo, http://user:password@example.com) e URLs HTTPS.&lt;br&gt;É necessária a versão 7.19.1 ou superior (7.28.0 ou superior é recomendada).&lt;br&gt;Para usar recursos atualizados do cURL, reinicie o agent Zabbix.|
+|*libmodbus*|^|Necessário apenas se o monitoramento Modbus for usado.&lt;br&gt;Versão 3.0 ou superior.|</target>
+      </trans-unit>
+      <trans-unit id="4aa86212" xml:space="preserve">
+        <source>##### Agent 2
+
+|Requirement|Mandatory status|Description|
+|--|-|-------|
+|*Go*|Yes|Required to build Zabbix agent 2 and its plugins from source.&lt;br&gt;Go 1.24.10 or later is supported. See [go.dev](https://go.dev/doc/install) for installation instructions.&lt;br&gt;Go libraries used by Zabbix agent 2 and its plugins are listed in the Zabbix Git repository (libraries marked as `indirect` in the repository are dependencies of other required libraries):&lt;br&gt;- [Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Plugin support](https://git.zabbix.com/projects/AP/repos/plugin-support/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [PostgreSQL](https://git.zabbix.com/projects/AP/repos/postgresql/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [MongoDB](https://git.zabbix.com/projects/AP/repos/mongodb/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [MSSQL](https://git.zabbix.com/projects/AP/repos/mssql/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Ember+](https://git.zabbix.com/projects/AP/repos/ember-plus/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Example plugin](https://git.zabbix.com/projects/AP/repos/example/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)|
+|*libpcre/libpcre2*|One of|PCRE/PCRE2 library is required for [Perl Compatible Regular Expression](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE) support.&lt;br&gt;The naming may differ depending on the GNU/Linux distribution, for example 'libpcre3' or 'libpcre1'. PCRE v8.x and PCRE2 v10.x are supported.&lt;br&gt;Required for log monitoring. Also required on Windows.|
+|*libopenssl*|No|Required when using encryption.&lt;br&gt;OpenSSL 1.0.1 or later is required on UNIX platforms.&lt;br&gt;The OpenSSL library must have PSK support enabled. LibreSSL is not supported.&lt;br&gt;On Microsoft Windows systems OpenSSL 1.1.1 or later is required.|</source>
+        <target>##### Agent 2
+
+|Requisito|Status obrigatório|Descrição|
+|--|-|-------|
+|*Go*|Sim|Necessário para compilar o Zabbix agent 2 e seus plugins a partir do código-fonte.&lt;br&gt;Go 1.24.10 ou posterior é suportado. Veja [go.dev](https://go.dev/doc/install) para instruções de instalação.&lt;br&gt;As bibliotecas Go usadas pelo Zabbix agent 2 e seus plugins estão listadas no repositório Git do Zabbix (as bibliotecas marcadas como `indirect` no repositório são dependências de outras bibliotecas necessárias):&lt;br&gt;- [Zabbix agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/src/go/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Suporte a plugin](https://git.zabbix.com/projects/AP/repos/plugin-support/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [PostgreSQL](https://git.zabbix.com/projects/AP/repos/postgresql/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [MongoDB](https://git.zabbix.com/projects/AP/repos/mongodb/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [MSSQL](https://git.zabbix.com/projects/AP/repos/mssql/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Ember+](https://git.zabbix.com/projects/AP/repos/ember-plus/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)&lt;br&gt;- [Plugin de exemplo](https://git.zabbix.com/projects/AP/repos/example/browse/go.mod?at=refs%2Fheads%2Frelease%2F7.0)|
+|*libpcre/libpcre2*|Um dos|A biblioteca PCRE/PCRE2 é necessária para suporte a [Expressão Regular Compatível com Perl](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) (PCRE).&lt;br&gt;O nome pode variar dependendo da distribuição GNU/Linux, por exemplo, 'libpcre3' ou 'libpcre1'. PCRE v8.x e PCRE2 v10.x são suportados.&lt;br&gt;Necessário para monitoramento de logs. Também é necessário no Windows.|
+|*libopenssl*|Não|Necessário ao usar criptografia.&lt;br&gt;OpenSSL 1.0.1 ou posterior é necessário em plataformas UNIX.&lt;br&gt;A biblioteca OpenSSL deve ter suporte a PSK habilitado. LibreSSL não é suportado.&lt;br&gt;Em sistemas Microsoft Windows, OpenSSL 1.1.1 ou posterior é necessário.|</target>
+      </trans-unit>
+      <trans-unit id="3481c090" xml:space="preserve">
+        <source>##### Web service
+
+The latest stable version of Google Chrome is supported for generating scheduled reports using the Zabbix web service.
+
+The required Go version for building the web service matches the one used for [Zabbix agent 2](#agent-2).</source>
+        <target>##### Serviço web
+
+A versão estável mais recente do Google Chrome é suportada para gerar relatórios agendados usando o serviço web do Zabbix.
+
+A versão do Go necessária para compilar o serviço web corresponde à utilizada para o [Zabbix agent 2](#agent-2).</target>
+      </trans-unit>
+      <trans-unit id="149075a3" xml:space="preserve">
+        <source>##### Java gateway
+
+If you obtained Zabbix from the source repository or an archive, then the necessary dependencies are already included in the source tree.
+
+If you obtained Zabbix from your distribution's package, then the necessary dependencies are already provided by the packaging system.
+
+In both cases above, the software is ready to be used and no additional downloads are necessary.
+
+If, however, you wish to provide your versions of these dependencies (for instance, if you are preparing a package for some Linux distribution), below is the list of library versions that Java gateway is known to work with.
+Zabbix may work with other versions of these libraries, too.
+
+The following table lists JAR files that are currently bundled with Java gateway in the original code:
+
+|Library|Mandatory status|Bundled version|Comments|
+|--|-|-|------|
+|[android-json](https://mvnrepository.com/artifact/com.vaadin.external.google/android-json)|Yes|4.3r1|JSON (JavaScript Object Notation) is a lightweight data-interchange format. This is the org.json compatible Android implementation extracted from the Android SDK.|
+|[logback-classic](https://mvnrepository.com/artifact/ch.qos.logback/logback-classic)|^|1.5.16| |
+|[logback-core](https://mvnrepository.com/artifact/ch.qos.logback/logback-core)|^|1.5.16| |
+|[slf4j-api](https://mvnrepository.com/artifact/org.slf4j/slf4j-api)|^|2.0.16| |
+
+Java gateway can be built using either Oracle Java or open source OpenJDK (version 1.6 or newer).
+Packages provided by Zabbix are compiled using OpenJDK.
+The following table lists OpenJDK packages used for building Zabbix packages by distribution:
+
+|Distribution|OpenJDK package|
+|---|--------|
+|AlmaLinux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|AlmaLinux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.332.b09-2; arm64: 1.8.0.382.b05-2)|
+|Amazon Linux 2023|`java-22-amazon-corretto-devel` (amd64, arm64: 22.0.2+9-1)|
+|CentOS Stream 9|`java-11-openjdk-devel` (amd64, arm64: 11.0.18.0.10-3)|
+|CentOS Stream 8|`java-1.8.0-openjdk-devel` (amd64, arm64: 1.8.0.362.b08-3)|
+|CentOS 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Debian 12|`default-jdk-headless` (amd64, arm64: 2:1.17-74)|
+|Debian 11|`default-jdk-headless` (amd64: 2:1.11-72)|
+|OpenSUSE Leap 15|`java-17-openjdk-devel` (amd64: 17.0.5.0-150400.3.9.3; arm64: 17.0.8.0-150400.3.27.1)|
+|Oracle Linux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4.0.1; arm64: 11.0.20.0.8-2.0.1)|
+|Oracle Linux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4.0.1); `java-11-openjdk-devel` (arm64: 11.0.20.0.8-3.0.1)|
+|Oracle Linux 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Raspberry Pi OS 12|`default-jdk-headless` (arm64, armhf: 2:1.17-74)|
+|Raspberry Pi OS 11|`default-jdk-headless` (arm64: 2:1.11-72; armhf: 2:1.11-72+b4)|
+|RHEL 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|RHEL 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4; arm64: 1.8.0.382.b05-2)|
+|RHEL 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Rocky Linux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|Rocky Linux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4; arm64: 1.8.0.382.b05-2)|
+|SLES 15|`java-17-openjdk-devel` (amd64: 17.0.5.0-150400.3.9.3; arm64: 17.0.8.0-150400.3.27.1)|
+|Ubuntu 24.04|`default-jdk-headless` (amd64, arm64: 2:1.21-75+exp1)|
+|Ubuntu 22.04|`default-jdk-headless` (amd64, arm64: 2:1.11-72build2)|
+|Ubuntu 20.04|`default-jdk-headless` (amd64, arm64: 2:1.11-72)|</source>
+        <target>##### Java gateway
+
+Se você obteve o Zabbix a partir do repositório fonte ou de um arquivo compactado, então as dependências necessárias já estão incluídas na árvore de fontes.
+
+Se você obteve o Zabbix a partir do pacote da sua distribuição, então as dependências necessárias já são fornecidas pelo sistema de empacotamento.
+
+Em ambos os casos acima, o software está pronto para ser usado e nenhum download adicional é necessário.
+
+Se, no entanto, você desejar fornecer suas próprias versões dessas dependências (por exemplo, se estiver preparando um pacote para alguma distribuição Linux), abaixo está a lista de versões de bibliotecas com as quais o Java gateway é conhecido por funcionar.
+O Zabbix pode funcionar com outras versões dessas bibliotecas também.
+
+A tabela a seguir lista os arquivos JAR que atualmente acompanham o Java gateway no código original:
+
+|Biblioteca|Status obrigatório|Versão incluída|Comentários|
+|--|-|-|------|
+|[android-json](https://mvnrepository.com/artifact/com.vaadin.external.google/android-json)|Sim|4.3r1|JSON (JavaScript Object Notation) é um formato leve de intercâmbio de dados. Esta é a implementação Android compatível com org.json extraída do Android SDK.|
+|[logback-classic](https://mvnrepository.com/artifact/ch.qos.logback/logback-classic)|^|1.5.16| |
+|[logback-core](https://mvnrepository.com/artifact/ch.qos.logback/logback-core)|^|1.5.16| |
+|[slf4j-api](https://mvnrepository.com/artifact/org.slf4j/slf4j-api)|^|2.0.16| |
+
+O Java gateway pode ser compilado usando tanto o Oracle Java quanto o OpenJDK de código aberto (versão 1.6 ou superior).
+Os pacotes fornecidos pelo Zabbix são compilados usando o OpenJDK.
+A tabela a seguir lista os pacotes OpenJDK usados para compilar os pacotes Zabbix por distribuição:
+
+|Distribuição|Pacote OpenJDK|
+|---|--------|
+|AlmaLinux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|AlmaLinux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.332.b09-2; arm64: 1.8.0.382.b05-2)|
+|Amazon Linux 2023|`java-22-amazon-corretto-devel` (amd64, arm64: 22.0.2+9-1)|
+|CentOS Stream 9|`java-11-openjdk-devel` (amd64, arm64: 11.0.18.0.10-3)|
+|CentOS Stream 8|`java-1.8.0-openjdk-devel` (amd64, arm64: 1.8.0.362.b08-3)|
+|CentOS 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Debian 12|`default-jdk-headless` (amd64, arm64: 2:1.17-74)|
+|Debian 11|`default-jdk-headless` (amd64: 2:1.11-72)|
+|OpenSUSE Leap 15|`java-17-openjdk-devel` (amd64: 17.0.5.0-150400.3.9.3; arm64: 17.0.8.0-150400.3.27.1)|
+|Oracle Linux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4.0.1; arm64: 11.0.20.0.8-2.0.1)|
+|Oracle Linux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4.0.1); `java-11-openjdk-devel` (arm64: 11.0.20.0.8-3.0.1)|
+|Oracle Linux 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Raspberry Pi OS 12|`default-jdk-headless` (arm64, armhf: 2:1.17-74)|
+|Raspberry Pi OS 11|`default-jdk-headless` (arm64: 2:1.11-72; armhf: 2:1.11-72+b4)|
+|RHEL 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|RHEL 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4; arm64: 1.8.0.382.b05-2)|
+|RHEL 7|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.282.b08-1)|
+|Rocky Linux 9|`java-11-openjdk-devel` (amd64: 11.0.19.0.7-4; arm64: 11.0.20.0.8-3)|
+|Rocky Linux 8|`java-1.8.0-openjdk-devel` (amd64: 1.8.0.372.b07-4; arm64: 1.8.0.382.b05-2)|
+|SLES 15|`java-17-openjdk-devel` (amd64: 17.0.5.0-150400.3.9.3; arm64: 17.0.8.0-150400.3.27.1)|
+|Ubuntu 24.04|`default-jdk-headless` (amd64, arm64: 2:1.21-75+exp1)|
+|Ubuntu 22.04|`default-jdk-headless` (amd64, arm64: 2:1.11-72build2)|
+|Ubuntu 20.04|`default-jdk-headless` (amd64, arm64: 2:1.11-72)|</target>
+      </trans-unit>
+      <trans-unit id="c8024c35" xml:space="preserve">
+        <source>
+#### Default port numbers
+
+The following list of open ports per component is applicable for default configuration:
+
+|Zabbix component|Port number|Protocol|Type of connection|
+|-------|-------|-------|-------|
+|Zabbix agent|10050|TCP|on demand|
+|Zabbix agent 2|10050|TCP|on demand|
+|Zabbix server|10051|TCP|on demand|
+|Zabbix proxy|10051|TCP|on demand|
+|Zabbix Java gateway|10052|TCP|on demand|
+|Zabbix web service|10053|TCP|on demand|
+|Zabbix frontend|80|HTTP|on demand|
+|^|443|HTTPS|on demand|
+|Zabbix trapper|10051 |TCP| on demand|
+
+::: noteclassic
+The port numbers should be open in firewall to enable Zabbix communications.
+Outgoing TCP connections usually do not require explicit firewall settings.
+::: </source>
+        <target>#### Números de portas padrão
+
+A seguinte lista de portas abertas por componente é aplicável para a configuração padrão:
+
+|Componente Zabbix|Número da porta|Protocolo|Tipo de conexão|
+|-------|-------|-------|-------|
+|Zabbix agent|10050|TCP|sob demanda|
+|Zabbix agent 2|10050|TCP|sob demanda|
+|Zabbix server|10051|TCP|sob demanda|
+|Zabbix proxy|10051|TCP|sob demanda|
+|Zabbix Java gateway|10052|TCP|sob demanda|
+|Zabbix web service|10053|TCP|sob demanda|
+|Zabbix frontend|80|HTTP|sob demanda|
+|^|443|HTTPS|sob demanda|
+|Zabbix trapper|10051 |TCP| sob demanda|
+
+::: noteclassic
+Os números das portas devem ser abertos no firewall para permitir as comunicações do Zabbix.
+Conexões TCP de saída geralmente não requerem configurações explícitas de firewall.
+:::</target>
+      </trans-unit>
+      <trans-unit id="1d73b238" xml:space="preserve">
+        <source>#### Database size
+
+Zabbix configuration data require a fixed amount of disk space and do not grow much.
+
+Zabbix database size mainly depends on these variables, which define the amount of stored historical data:
+
+-   Number of processed values per second
+
+This is the average number of new values Zabbix server receives every second.
+For example, if we have 3000 items for monitoring with a refresh rate of 60 seconds, the number of values per second is calculated as 3000/60 = **50**.
+
+It means that 50 new values are added to Zabbix database every second.
+
+-   Housekeeper settings for history
+
+Zabbix keeps values for a fixed period of time, normally several weeks or months.
+Each new value requires a certain amount of disk space for data and index.
+
+So, if we would like to keep 30 days of history and we receive 50 values per second, the total number of values will be around (**30**\*24\*3600)\* **50** = 129.600.000, or about 130M of values.
+
+Depending on the database engine used, type of received values (floats, integers, strings, log files, etc), the disk space for keeping a single value may vary from 40 bytes to hundreds of bytes.
+Normally it is around 90 bytes per value for numeric items^**2**^.
+In our case, it means that 130M of values will require 130M \* 90 bytes = **10.9GB** of disk space.
+
+::: noteclassic
+The size of text/log item values is impossible to predict exactly, but you may expect around 500 bytes per value.
+:::
+
+-   Housekeeper setting for trends
+
+Zabbix keeps a 1-hour max/min/avg/count set of values for each item in the table **trends**.
+The data is used for trending and long period graphs.
+The one hour period cannot be customized.
+
+Zabbix database, depending on the database type, requires about 90 bytes per each total.
+Suppose we would like to keep trend data for 5 years.
+Values for 3000 items will require 3000\*24\*365\* **90** = **2.2GB** per year, or **11GB** for 5 years.
+
+-   Housekeeper settings for events
+
+Each Zabbix event requires approximately 250 bytes of disk space^**1**^.
+It is hard to estimate the number of events generated by Zabbix daily.
+In the worst-case scenario, we may assume that Zabbix generates one event per second.
+
+For each recovered event, an event\_recovery record is created.
+Normally most of the events will be recovered so we can assume one event\_recovery record per event.
+That means additional 80 bytes per event.
+
+Optionally events can have tags, each tag record requiring approximately 100 bytes of disk space^**1**^.
+The number of tags per event (\#tags) depends on configuration.
+So each will need an additional \#tags \* 100 bytes of disk space.
+
+It means that if we want to keep 3 years of events, this would require 3\*365\*24\*3600\* (250+80+\#tags\*100) = **\~30GB**+\#tags\*100B disk space^**2**^.
+
+::: noteclassic
+^**1**^ More when having non-ASCII event names, tags and values.&lt;br&gt;
+^**2**^ The size approximations are based on MySQL and might be different for other databases.
+:::
+
+The table contains formulas that can be used to calculate the disk space required for Zabbix system:
+
+|Parameter|Formula for required disk space (in bytes)|
+|---------|------------------------------------------|
+|*Zabbix configuration*|Fixed size. Normally 10MB or less.|
+|*History*|days\*(items/refresh rate)\*24\*3600\*bytes&lt;br&gt;items : number of items&lt;br&gt;days : number of days to keep history&lt;br&gt;refresh rate : average refresh rate of items&lt;br&gt;bytes : number of bytes required to keep single value, depends on database engine, normally \~90 bytes.|
+|*Trends*|days\*(items/3600)\*24\*3600\*bytes&lt;br&gt;items : number of items&lt;br&gt;days : number of days to keep history&lt;br&gt;bytes : number of bytes required to keep single trend, depends on the database engine, normally \~90 bytes.|
+|*Events*|days\*events\*24\*3600\*bytes&lt;br&gt;events : number of event per second. One (1) event per second in worst-case scenario.&lt;br&gt;days : number of days to keep history&lt;br&gt;bytes : number of bytes required to keep single event, depends on the database engine, normally \~330 + average number of tags per event \* 100 bytes.|
+
+So, the total required disk space can be calculated as:
+
+**Configuration + History + Trends + Events**
+
+The disk space will NOT be used immediately after Zabbix installation.
+Database size will grow then it will stop growing at some point, which depends on housekeeper settings.</source>
+        <target>#### Tamanho do banco de dados
+
+Os dados de configuração do Zabbix requerem uma quantidade fixa de espaço em disco e não crescem muito.
+
+O tamanho do banco de dados do Zabbix depende principalmente dessas variáveis, que definem a quantidade de dados históricos armazenados:
+
+-   Número de valores processados por segundo
+
+Este é o número médio de novos valores que o Zabbix server recebe a cada segundo.
+Por exemplo, se tivermos 3000 items para monitoramento com uma taxa de atualização de 60 segundos, o número de valores por segundo é calculado como 3000/60 = **50**.
+
+Isso significa que 50 novos valores são adicionados ao banco de dados do Zabbix a cada segundo.
+
+-   Configurações do housekeeper para histórico
+
+O Zabbix mantém os valores por um período fixo de tempo, normalmente várias semanas ou meses.
+Cada novo valor requer uma certa quantidade de espaço em disco para dados e índice.
+
+Portanto, se quisermos manter 30 dias de histórico e recebermos 50 valores por segundo, o número total de valores será em torno de (**30**\*24\*3600)\* **50** = 129.600.000, ou cerca de 130M de valores.
+
+Dependendo do mecanismo de banco de dados usado, do tipo de valores recebidos (floats, inteiros, strings, arquivos de log, etc), o espaço em disco para manter um único valor pode variar de 40 bytes a centenas de bytes.
+Normalmente é em torno de 90 bytes por valor para items numéricos^**2**^.
+No nosso caso, isso significa que 130M de valores exigirão 130M \* 90 bytes = **10,9GB** de espaço em disco.
+
+::: noteclassic
+O tamanho dos valores de items de texto/log é impossível de prever exatamente, mas você pode esperar cerca de 500 bytes por valor.
+:::
+
+-   Configuração do housekeeper para tendências
+
+O Zabbix mantém um conjunto de valores máximo/mínimo/média/contagem de 1 hora para cada item na tabela **trends**.
+Os dados são usados para tendências e gráficos de longo período.
+O período de uma hora não pode ser personalizado.
+
+O banco de dados do Zabbix, dependendo do tipo de banco de dados, requer cerca de 90 bytes para cada total.
+Suponha que queremos manter dados de tendências por 5 anos.
+Valores para 3000 items exigirão 3000\*24\*365\* **90** = **2,2GB** por ano, ou **11GB** para 5 anos.
+
+-   Configurações do housekeeper para eventos
+
+Cada evento do Zabbix requer aproximadamente 250 bytes de espaço em disco^**1**^.
+É difícil estimar o número de eventos gerados pelo Zabbix diariamente.
+No pior cenário, podemos supor que o Zabbix gera um evento por segundo.
+
+Para cada evento recuperado, um registro event\_recovery é criado.
+Normalmente, a maioria dos eventos será recuperada, então podemos assumir um registro event\_recovery por evento.
+Isso significa mais 80 bytes por evento.
+
+Opcionalmente, os eventos podem ter tags, cada registro de tag exigindo aproximadamente 100 bytes de espaço em disco^**1**^.
+O número de tags por evento (\#tags) depende da configuração.
+Portanto, cada um precisará de mais \#tags \* 100 bytes de espaço em disco.
+
+Isso significa que, se quisermos manter 3 anos de eventos, isso exigiria 3\*365\*24\*3600\* (250+80+\#tags\*100) = **\~30GB**+\#tags\*100B de espaço em disco^**2**^.
+
+::: noteclassic
+^**1**^ Mais quando houver nomes de eventos, tags e valores não ASCII.&lt;br&gt;
+^**2**^ As aproximações de tamanho são baseadas em MySQL e podem ser diferentes para outros bancos de dados.
+:::
+
+A tabela contém fórmulas que podem ser usadas para calcular o espaço em disco necessário para o sistema Zabbix:
+
+|Parâmetro|Fórmula para espaço em disco necessário (em bytes)|
+|---------|------------------------------------------|
+|*Configuração do Zabbix*|Tamanho fixo. Normalmente 10MB ou menos.|
+|*Histórico*|dias\*(items/taxa de atualização)\*24\*3600\*bytes&lt;br&gt;items : número de items&lt;br&gt;dias : número de dias para manter o histórico&lt;br&gt;taxa de atualização : taxa de atualização média dos items&lt;br&gt;bytes : número de bytes necessários para manter um único valor, depende do mecanismo do banco de dados, normalmente \~90 bytes.|
+|*Tendências*|dias\*(items/3600)\*24\*3600\*bytes&lt;br&gt;items : número de items&lt;br&gt;dias : número de dias para manter o histórico&lt;br&gt;bytes : número de bytes necessários para manter uma única tendência, depende do mecanismo do banco de dados, normalmente \~90 bytes.|
+|*Eventos*|dias\*eventos\*24\*3600\*bytes&lt;br&gt;eventos : número de eventos por segundo. Um (1) evento por segundo no pior cenário.&lt;br&gt;dias : número de dias para manter o histórico&lt;br&gt;bytes : número de bytes necessários para manter um único evento, depende do mecanismo do banco de dados, normalmente \~330 + número médio de tags por evento \* 100 bytes.|
+
+Portanto, o espaço total necessário em disco pode ser calculado como:
+
+**Configuração + Histórico + Tendências + Eventos**
+
+O espaço em disco NÃO será usado imediatamente após a instalação do Zabbix.
+O tamanho do banco de dados crescerá e depois parará de crescer em algum momento, o que depende das configurações do housekeeper.</target>
+      </trans-unit>
+      <trans-unit id="520ea0fa" xml:space="preserve">
+        <source>#### Time synchronization
+
+It is very important to have precise system time on the server with Zabbix running.
+[ntpd](http://www.ntp.org/) is the most popular daemon that synchronizes the host's time with the time of other machines.
+It's strongly recommended to maintain synchronized system time on all systems
+Zabbix components are running on.</source>
+        <target>#### Sincronização de tempo
+
+É muito importante ter o tempo do sistema preciso no servidor com o Zabbix em execução.
+[ntpd](http://www.ntp.org/) é o daemon mais popular que sincroniza o tempo do host com o tempo de outras máquinas.
+É altamente recomendável manter o tempo do sistema sincronizado em todos os sistemas
+em que os componentes do Zabbix estão em execução.</target>
+      </trans-unit>
+      <trans-unit id="9e23ba76" xml:space="preserve">
+        <source>
+#### Network requirements
+
+A following list of open ports per component is applicable for default configuration.
+
+|Components|Port|
+|------------|---------------|
+|Frontend|http on 80, https on 443|
+|Server|10051 (for use with active proxy/agents)|
+|Active Proxy |10051|
+|Passive Proxy|10051|
+|Agent2|10050|
+|Trapper| |
+|JavaGateway|10052|
+|WebService|10053|
+
+::: noteclassic
+The port numbers should be opened in the firewall to enable external communications with Zabbix.
+Outgoing TCP connections usually do not require explicit firewall settings.
+::: </source>
+        <target>#### Requisitos de rede
+
+A seguinte lista de portas abertas por componente é aplicável para a configuração padrão.
+
+|Componentes|Porta|
+|------------|---------------|
+|Frontend|http na 80, https na 443|
+|Server|10051 (para uso com proxy/agents ativos)|
+|Proxy Ativo|10051|
+|Proxy Passivo|10051|
+|Agent2|10050|
+|Trapper| |
+|JavaGateway|10052|
+|WebService|10053|
+
+::: noteclassic
+Os números das portas devem ser abertos no firewall para permitir comunicações externas com o Zabbix.
+Conexões TCP de saída geralmente não requerem configurações explícitas de firewall.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

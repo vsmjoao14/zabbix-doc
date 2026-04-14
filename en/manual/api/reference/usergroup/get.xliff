@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/api/reference/usergroup/get.md">
+    <body>
+      <trans-unit id="ce8d2bd2" xml:space="preserve">
+        <source># usergroup.get</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="ef79b8a9" xml:space="preserve">
+        <source>### Description
+
+`integer/array usergroup.get(object parameters)`
+
+The method allows to retrieve user groups according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4be9c06e" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|mfaids|ID/array|Return only user groups with the given MFA methods.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* for *Super admin* type users (since Zabbix 7.0.9)|
+|mfa_status|integer|Return only user groups with the given MFA status.&lt;br&gt;&lt;br&gt;Refer to the [user group page](object#user-group) for a list of supported statuses.|
+|status|integer|Return only user groups with the given status.&lt;br&gt;&lt;br&gt;Refer to the [user group page](object#user-group) for a list of supported statuses.|
+|userids|ID/array|Return only user groups that contain the given users.|
+|usrgrpids|ID/array|Return only user groups with the given IDs.|
+|selectTagFilters|query|Return user group tag-based permissions in the [`tag_filters`](/manual/api/reference/usergroup/object#tag-based-permission) property.|
+|selectUsers|query|Return the users from the user group in the [`users`](/manual/api/reference/user/object#user) property.&lt;br&gt;&lt;br&gt;See [`user.get`](/manual/api/reference/user/get) for restrictions based on user type.|
+|selectHostGroupRights|query|Return user group host group [permissions](/manual/api/reference/usergroup/object#permission) in the `hostgroup_rights` property.&lt;br&gt;&lt;br&gt;Refer to the [user group page](object#permission) for a list of access levels to host groups.|
+|selectTemplateGroupRights|query|Return user group template group [permissions](/manual/api/reference/usergroup/object#permission) in the `templategroup_rights` property.&lt;br&gt;&lt;br&gt;Refer to the [user group page](object#permission) for a list of access levels to template groups.|
+|limitSelects|integer|Limits the number of records returned by subselects.|
+|output|query|[User group object](/manual/api/reference/usergroup/object) properties to be returned.&lt;br&gt;&lt;br&gt;Since Zabbix 7.0.9, *Admin* and *User* type users may retrieve only the following properties: `usrgrpid`, `name`, `gui_access`, `users_status`, `debug_mode`, `mfa_status`.&lt;br&gt;&lt;br&gt;Default: `extend`.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `usrgrpid`, `name`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|
+|selectRights&lt;br&gt;(deprecated)|query|This parameter is deprecated, please use `selectHostGroupRights` or `selectTemplateGroupRights` instead.&lt;br&gt;Return user group rights in the [`rights`](/manual/api/reference/usergroup/object#permission) property.&lt;br&gt;Refer to the [user group page](object#permission) for a list of access levels to host groups.|</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="62cd5d8e" xml:space="preserve">
+        <source>#### Retrieving enabled user groups
+
+Retrieve all enabled user groups.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "usergroup.get",
+    "params": {
+        "output": "extend",
+        "status": 0
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "usrgrpid": "7",
+            "name": "Zabbix administrators",
+            "gui_access": "0",
+            "users_status": "0",
+            "debug_mode": "1",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        },
+        {
+            "usrgrpid": "8",
+            "name": "Guests",
+            "gui_access": "0",
+            "users_status": "0",
+            "debug_mode": "0",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        },
+        {
+            "usrgrpid": "11",
+            "name": "Enabled debug mode",
+            "gui_access": "0",
+            "users_status": "0",
+            "debug_mode": "1",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        },
+        {
+            "usrgrpid": "12",
+            "name": "No access to the frontend",
+            "gui_access": "2",
+            "users_status": "0",
+            "debug_mode": "0",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        },
+        {
+            "usrgrpid": "14",
+            "name": "Read only",
+            "gui_access": "0",
+            "users_status": "0",
+            "debug_mode": "0",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        },
+        {
+            "usrgrpid": "18",
+            "name": "Deny",
+            "gui_access": "0",
+            "users_status": "0",
+            "debug_mode": "0",
+            "userdirectoryid": "0",
+            "mfa_status": "0",
+            "mfaid": "0"
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="039ccba1" xml:space="preserve">
+        <source>### See also
+
+-   [User](/manual/api/reference/user/object#user)</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="e72b2ac9" xml:space="preserve">
+        <source>### Source
+
+CUserGroup::get() in *ui/include/classes/api/services/CUserGroup.php*.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/api/reference/usergroup/get.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

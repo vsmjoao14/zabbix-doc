@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/action/update.md">
+    <body>
+      <trans-unit id="e4b5aac4" xml:space="preserve">
+        <source># action.update</source>
+        <target># action.update</target>
+      </trans-unit>
+      <trans-unit id="b1673b49" xml:space="preserve">
+        <source>### Description
+
+`object action.update(object/array actions)`
+
+This method allows to update existing actions.
+
+::: noteclassic
+This method is only available to *Admin* and *Super admin*
+user types. Permissions to call the method can be revoked in user role
+settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`object action.update(object/array actions)`
+
+Este método permite atualizar ações existentes.
+
+::: noteclassic
+Este método está disponível apenas para os tipos de usuário *Admin* e *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="703e85ce" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Action properties to be updated.
+
+The `actionid` property must be defined for each action, all other
+properties are optional. Only the passed properties will be updated, all
+others will remain unchanged.
+
+Additionally to the [standard action properties](object#action), the
+method accepts the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|filter|object|[Action filter](/manual/api/reference/action/object#action-filter) object to replace the current filter.|
+|operations|array|[Action operations](/manual/api/reference/action/object#action-operation) to replace existing operations.|
+|recovery\_operations|array|[Action recovery operations](/manual/api/reference/action/object#action-recovery-operation) to replace existing recovery operations.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if `eventsource` of [Action object](/manual/api/reference/action/object#action) is set to "event created by a trigger", "internal event", or "event created on service status update"|
+|update\_operations|array|[Action update operations](/manual/api/reference/action/object#action-update-operation) to replace existing update operations.&lt;br&gt;&lt;br&gt;[Parameter behavior](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *supported* if `eventsource` of [Action object](/manual/api/reference/action/object#action) is set to "event created by a trigger" or "event created on service status update"|</source>
+        <target>### Parâmetros
+
+`(object/array)` Propriedades da ação a serem atualizadas.
+
+A propriedade `actionid` deve ser definida para cada ação, todas as outras
+propriedades são opcionais. Somente as propriedades passadas serão atualizadas, todas
+as outras permanecerão inalteradas.
+
+Além das [propriedades padrão da ação](object#action), o
+método aceita os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|filter|object|Objeto [filtro de ação](/manual/api/reference/action/object#action-filter) para substituir o filtro atual.|
+|operations|array|[Operações de ação](/manual/api/reference/action/object#action-operation) para substituir as operações existentes.|
+|recovery\_operations|array|[Operações de recuperação de ação](/manual/api/reference/action/object#action-recovery-operation) para substituir as operações de recuperação existentes.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se `eventsource` do [objeto Action](/manual/api/reference/action/object#action) estiver definido como "evento criado por um trigger", "evento interno" ou "evento criado na atualização do status do serviço"|
+|update\_operations|array|[Operações de atualização de ação](/manual/api/reference/action/object#action-update-operation) para substituir as operações de atualização existentes.&lt;br&gt;&lt;br&gt;[Comportamento do parâmetro](/manual/api/reference_commentary#parameter-behavior):&lt;br&gt;- *suportado* se `eventsource` do [objeto Action](/manual/api/reference/action/object#action) estiver definido como "evento criado por um trigger" ou "evento criado na atualização do status do serviço"|</target>
+      </trans-unit>
+      <trans-unit id="8cbaa103" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the updated actions
+under the `actionids` property.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs das ações atualizadas
+sob a propriedade `actionids`.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="77b78ec5" xml:space="preserve">
+        <source>#### Disable action
+
+Disable an action, that is, set its status to "1".
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.update",
+    "params": {
+        "actionid": "2",
+        "status": "1"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Desabilitar ação
+
+Desabilite uma ação, ou seja, defina seu status como "1".
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "action.update",
+    "params": {
+        "actionid": "2",
+        "status": "1"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "actionids": [
+            "2"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="755496f7" xml:space="preserve">
+        <source>### See also
+
+-   [Action filter](object#action-filter)
+-   [Action operation](object#action-operation)</source>
+        <target>### Veja também
+
+-   [Filtro de ação](object#action-filter)
+-   [Operação de ação](object#action-operation)</target>
+      </trans-unit>
+      <trans-unit id="df9f1d35" xml:space="preserve">
+        <source>### Source
+
+CAction::update() in *ui/include/classes/api/services/CAction.php*.</source>
+        <target>### Fonte
+
+CAction::update() em *ui/include/classes/api/services/CAction.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

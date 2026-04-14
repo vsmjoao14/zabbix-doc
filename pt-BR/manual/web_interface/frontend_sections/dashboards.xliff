@@ -1,0 +1,567 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/dashboards.md">
+    <body>
+      <trans-unit id="e22ef2ab" xml:space="preserve">
+        <source># 1 Dashboards</source>
+        <target># 1 Dashboards</target>
+      </trans-unit>
+      <trans-unit id="6e26b249" xml:space="preserve">
+        <source>#### Overview
+
+The *Dashboards* section is designed to display summaries of
+all the important information in a **dashboard**.
+
+While only one dashboard can displayed at one time, it is possible to
+configure several dashboards. Each dashboard may contain one or several
+pages that can be rotated in a slideshow.
+
+A dashboard page consists of widgets and each widget is designed to
+display information of a certain kind and source, which can be a
+summary, a map, a graph, the clock, etc.
+
+Access to hosts in the widgets depends on host [permissions](/manual/config/users_and_usergroups/permissions#access-to-hosts).
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard.png){width="600"}
+
+Pages and widgets are added to the dashboard and edited in the dashboard
+editing mode. Pages can be viewed and rotated in the dashboard viewing
+mode.
+
+The time period that is displayed in graph widgets is controlled by the
+[*Time period* selector](/manual/web_interface/time_period_selector)
+located above the widgets. The *Time period* selector label, located to
+the right, displays the currently selected time period. Clicking the tab
+label allows expanding and collapsing the *Time period* selector.</source>
+        <target>#### Visão geral
+
+A seção *Dashboards* foi projetada para exibir resumos de todas as informações importantes em um **dashboard**.
+
+Embora apenas um dashboard possa ser exibido por vez, é possível configurar vários dashboards. Cada dashboard pode conter uma ou várias páginas que podem ser alternadas em uma apresentação de slides.
+
+Uma página de dashboard consiste em widgets e cada widget é projetado para exibir informações de um determinado tipo e fonte, que pode ser um resumo, um mapa, um gráfico, o relógio, etc.
+
+O acesso aos hosts nos widgets depende das [permissões](/manual/config/users_and_usergroups/permissions#access-to-hosts) do host.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard.png){width="600"}
+
+Páginas e widgets são adicionados ao dashboard e editados no modo de edição do dashboard. As páginas podem ser visualizadas e alternadas no modo de visualização do dashboard.
+
+O período de tempo exibido nos widgets de gráfico é controlado pelo [seletor de *Período de tempo*](/manual/web_interface/time_period_selector) localizado acima dos widgets. O rótulo do seletor de *Período de tempo*, localizado à direita, exibe o período de tempo atualmente selecionado. Clicar no rótulo da guia permite expandir e recolher o seletor de *Período de tempo*.</target>
+      </trans-unit>
+      <trans-unit id="33700391" xml:space="preserve">
+        <source>
+##### Dashboard size
+
+The minimum width of a dashboard is 1200 pixels. The dashboard will not shrink below this width; instead a 
+horizontal scrollbar is displayed if the browser window is smaller than that.
+
+The maximum width of a dashboard is the browser window width. Dashboard widgets stretch horizontally to fit the window. 
+At the same time, a dashboard widget cannot be stretched horizontally beyond the window limits.
+
+Horizontally, the dashboard is made up of 72 columns of always equal width that stretch/shrink dynamically (but 
+not to less than 1200 pixels total).
+
+Vertically, the dashboard may contain a maximum of 64 rows; each row has a fixed height of 70 pixels.
+
+A widget may be therefore be up to 72 columns wide and 64 rows high.</source>
+        <target>##### Tamanho do dashboard
+
+A largura mínima de um dashboard é de 1200 pixels. O dashboard não será reduzido abaixo dessa largura; em vez disso, uma barra de rolagem horizontal será exibida se a janela do navegador for menor do que isso.
+
+A largura máxima de um dashboard é a largura da janela do navegador. Os widgets do dashboard se estendem horizontalmente para se ajustar à janela.
+Ao mesmo tempo, um widget do dashboard não pode ser estendido horizontalmente além dos limites da janela.
+
+Horizontalmente, o dashboard é composto por 72 colunas de largura sempre igual, que se estendem/reduzem dinamicamente (mas não para menos de 1200 pixels no total).
+
+Verticalmente, o dashboard pode conter no máximo 64 linhas; cada linha tem uma altura fixa de 70 pixels.
+
+Um widget pode, portanto, ter até 72 colunas de largura e 64 linhas de altura.</target>
+      </trans-unit>
+      <trans-unit id="66f99095" xml:space="preserve">
+        <source>#### Viewing dashboards
+
+To view all configured dashboards, click on *All dashboards* just below
+the section title.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboards.png)
+
+Dashboards are displayed with a [sharing](#sharing) tag:
+
+-   *My* - indicates a dashboard owned by the current user
+-   *Shared* - indicates a public dashboard or a private dashboard shared with any user or user group
+
+Note that the sharing tags are shown for the dashboards owned by the current user only.
+The dashboards owned by other users are listed without sharing tags.
+
+The filter located to the right above the list allows to filter dashboards by name and by those created by the current user.
+
+To delete one or several dashboards, mark the checkboxes of the respective dashboards and click on *Delete* below the list.</source>
+        <target>#### Visualizando dashboards
+
+Para visualizar todos os dashboards configurados, clique em *Todos os dashboards* logo abaixo do título da seção.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboards.png)
+
+Os dashboards são exibidos com uma tag de [compartilhamento](#sharing):
+
+-   *Meu* - indica um dashboard de propriedade do usuário atual
+-   *Compartilhado* - indica um dashboard público ou um dashboard privado compartilhado com qualquer usuário ou grupo de usuários
+
+Observe que as tags de compartilhamento são exibidas apenas para os dashboards de propriedade do usuário atual.
+Os dashboards de outros usuários são listados sem tags de compartilhamento.
+
+O filtro localizado à direita acima da lista permite filtrar dashboards pelo nome e por aqueles criados pelo usuário atual.
+
+Para excluir um ou vários dashboards, marque as caixas de seleção dos respectivos dashboards e clique em *Excluir* abaixo da lista.</target>
+      </trans-unit>
+      <trans-unit id="211bf3e2" xml:space="preserve">
+        <source>#### Viewing a dashboard
+
+To view a single dashboard, click on its name in the list of dashboards.
+
+When **viewing** a dashboard, the following options are available:
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|![](../../../../assets/en/manual/web_interface/dashboard_edit_button.png){width="107"}|&lt;|Switch to the dashboard **editing** mode.&lt;br&gt;The editing mode is also opened when a new dashboard is being created and when you click on the ![](../../../../assets/en/manual/web_interface/widget_edit.png) edit button of a widget.|
+|![](../../../../assets/en/manual/web_interface/dashboard_action_menu2.png)|&lt;|Open the action menu (see action descriptions below).|
+|![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_view_actions.png){width="208"}|&lt;|*Sharing* - edit [sharing preferences](#sharing) for the dashboard.&lt;br&gt;*Create new* - [create](#creating_a_dashboard) a new dashboard.&lt;br&gt;*Clone* - create a new dashboard by copying properties of the existing one. First you are prompted to enter dashboard parameters. Then, the new dashboard opens in editing mode with all the widgets of the original dashboard.&lt;br&gt;*Delete* - delete the dashboard.&lt;br&gt;*Create new report* - open a pop-up window with report [configuration form](/manual/config/reports). Disabled if the user does not have permission to manage scheduled reports.&lt;br&gt;*View related reports* - open a pop-up window with a list of existing reports based on the current dashboard. Disabled if there are no related reports or the user does not have permission to view scheduled reports.|
+|![](../../../../assets/en/manual/web_interface/button_kiosk.png)|&lt;|Display only page content ([kiosk mode](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons)).&lt;br&gt;Kiosk mode can also be accessed with the following URL parameters: `/zabbix.php?action=dashboard.view&amp;kiosk=1`.&lt;br&gt;To exit to normal mode: `/zabbix.php?action=dashboard.view&amp;kiosk=0`|</source>
+        <target>#### Visualizando um dashboard
+
+Para visualizar um dashboard, clique em seu nome na lista de dashboards.
+
+Ao **visualizar** um dashboard, as seguintes opções estão disponíveis:
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|![](../../../../assets/en/manual/web_interface/dashboard_edit_button.png){width="107"}|&lt;|Alternar para o modo de **edição** do dashboard.&lt;br&gt;O modo de edição também é aberto quando um novo dashboard está sendo criado e quando você clica no botão de edição ![](../../../../assets/en/manual/web_interface/widget_edit.png) de um widget.|
+|![](../../../../assets/en/manual/web_interface/dashboard_action_menu2.png)|&lt;|Abre o menu de ações (veja as descrições das ações abaixo).|
+|![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_view_actions.png){width="208"}|&lt;|*Compartilhar* - editar as [preferências de compartilhamento](#sharing) do dashboard.&lt;br&gt;*Criar novo* - [criar](#creating_a_dashboard) um novo dashboard.&lt;br&gt;*Clonar* - criar um novo dashboard copiando as propriedades do existente. Primeiro, será solicitado que você insira os parâmetros do dashboard. Em seguida, o novo dashboard é aberto no modo de edição com todos os widgets do dashboard original.&lt;br&gt;*Excluir* - excluir o dashboard.&lt;br&gt;*Criar novo relatório* - abre uma janela pop-up com o [formulário de configuração](/manual/config/reports) do relatório. Desabilitado se o usuário não tiver permissão para gerenciar relatórios agendados.&lt;br&gt;*Visualizar relatórios relacionados* - abre uma janela pop-up com uma lista de relatórios existentes baseados no dashboard atual. Desabilitado se não houver relatórios relacionados ou se o usuário não tiver permissão para visualizar relatórios agendados.|
+|![](../../../../assets/en/manual/web_interface/button_kiosk.png)|&lt;|Exibe apenas o conteúdo da página ([modo quiosque](/manual/web_interface/frontend_sections/monitoring#view_mode_buttons)).&lt;br&gt;O modo quiosque também pode ser acessado com os seguintes parâmetros de URL: `/zabbix.php?action=dashboard.view&amp;kiosk=1`.&lt;br&gt;Para sair para o modo normal: `/zabbix.php?action=dashboard.view&amp;kiosk=0`|</target>
+      </trans-unit>
+      <trans-unit id="da387b0f" xml:space="preserve">
+        <source>##### Sharing
+
+Dashboards can be made public or private. 
+
+Public dashboards are visible to all users. Private dashboards are visible only to their owner and to the users/user groups added in the [sharing preferences](#sharing).
+
+To edit the sharing status of a dashboard, click on the *Sharing* option in the action menu when viewing a single dashboard:
+
+|Parameter|Description|
+|---------|-----------|
+|*Type*|Select dashboard type:&lt;br&gt;**Private** - dashboard is visible only to selected user groups and users&lt;br&gt;**Public** - dashboard is visible to all|
+|*List of user group shares*|Select user groups that the dashboard is accessible to.&lt;br&gt;You may allow read-only or read-write access.|
+|*List of user shares*|Select users that the dashboard is accessible to.&lt;br&gt;You may allow read-only or read-write access.|
+
+See [Permissions to dashboards](#permissions-to-dashboards) to find out how sharing options limit the actions available to users.</source>
+        <target>##### Compartilhamento
+
+Os dashboards podem ser públicos ou privados.
+
+Dashboards públicos são visíveis para todos os usuários. Dashboards privados são visíveis apenas para seu proprietário e para os usuários/grupos de usuários adicionados nas [preferências de compartilhamento](#sharing).
+
+Para editar o status de compartilhamento de um dashboard, clique na opção *Compartilhamento* no menu de ações ao visualizar um único dashboard:
+
+|Parâmetro|Descrição|
+|---------|-----------|
+|*Tipo*|Selecione o tipo de dashboard:&lt;br&gt;**Privado** - o dashboard é visível apenas para grupos de usuários e usuários selecionados&lt;br&gt;**Público** - o dashboard é visível para todos|
+|*Lista de compartilhamento de grupos de usuários*|Selecione os grupos de usuários que terão acesso ao dashboard.&lt;br&gt;Você pode permitir acesso somente leitura ou leitura e gravação.|
+|*Lista de compartilhamento de usuários*|Selecione os usuários que terão acesso ao dashboard.&lt;br&gt;Você pode permitir acesso somente leitura ou leitura e gravação.|
+
+Veja [Permissões para dashboards](#permissions-to-dashboards) para saber como as opções de compartilhamento limitam as ações disponíveis para os usuários.</target>
+      </trans-unit>
+      <trans-unit id="226e4f93" xml:space="preserve">
+        <source>#### Editing a dashboard
+
+When **editing** a dashboard, the following options are available:
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|![](../../../../assets/en/manual/web_interface/dashboard_properties.png)|&lt;|Edit general dashboard [parameters](#creating_a_dashboard).|
+|![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_add_button.png)|&lt;|Add a new widget.&lt;br&gt;Clicking on the arrow button will open the action menu (see action descriptions below).|
+| |![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_edit_actions.png)|*Add widget* - add a new widget&lt;br&gt;*Add page* - add a new page&lt;br&gt;*Paste widget* - paste a copied widget. This option is grayed out if no widget has been copied. Only one entity (widget or page) can be copied at one time.&lt;br&gt;*Paste page* - paste a copied page. This option is grayed out if no page has been copied.|
+|![](../../../../assets/en/manual/web_interface/dashboard_save.png)|&lt;|Save dashboard changes.|
+|![](../../../../assets/en/manual/web_interface/dashboard_cancel.png)|&lt;|Cancel dashboard changes.|</source>
+        <target>#### Editando um dashboard
+
+Ao **editar** um dashboard, as seguintes opções estão disponíveis:
+
+|   |   |   |
+|-|----------|----------------------------------------|
+|![](../../../../assets/en/manual/web_interface/dashboard_properties.png)|&lt;|Editar os [parâmetros](#creating_a_dashboard) gerais do dashboard.|
+|![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_add_button.png)|&lt;|Adicionar um novo widget.&lt;br&gt;Clicar no botão de seta abrirá o menu de ações (veja as descrições das ações abaixo).|
+| |![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_edit_actions.png)|*Adicionar widget* - adiciona um novo widget&lt;br&gt;*Adicionar página* - adiciona uma nova página&lt;br&gt;*Colar widget* - cola um widget copiado. Esta opção fica desabilitada se nenhum widget tiver sido copiado. Apenas uma entidade (widget ou página) pode ser copiada por vez.&lt;br&gt;*Colar página* - cola uma página copiada. Esta opção fica desabilitada se nenhuma página tiver sido copiada.|
+|![](../../../../assets/en/manual/web_interface/dashboard_save.png)|&lt;|Salvar as alterações do dashboard.|
+|![](../../../../assets/en/manual/web_interface/dashboard_cancel.png)|&lt;|Cancelar as alterações do dashboard.|</target>
+      </trans-unit>
+      <trans-unit id="4750aaf1" xml:space="preserve">
+        <source>#### Creating a dashboard
+
+It is possible to create a new dashboard in two ways:
+
+-   Click on *Create dashboard*, when viewing all dashboards
+-   Select *Create new* from the action menu, when viewing a single
+    dashboard
+
+You will be first asked to enter general dashboard parameters:
+
+![dashboard\_properties.png](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_properties.png)
+
+|Parameter|Description|
+|--|--------|
+|*Owner*|Select system user that will be the dashboard owner.|
+|*Name*|Enter dashboard name.|
+|*Default page display period*|Select period for how long a dashboard page is displayed before rotating to the next page in a [slideshow](#creating_a_slideshow).|
+|*Start slideshow automatically*|Mark this checkbox to run a slideshow automatically one more than one dashboard page exists.|
+
+When you click on *Apply*, an empty dashboard is opened:
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_add.png){width="600"}
+
+To populate the dashboard, you can add widgets and pages.
+
+Click on the *Save changes* button to save the dashboard. If you click
+on *Cancel*, the dashboard will not be created.</source>
+        <target>#### Criando um dashboard
+
+É possível criar um novo dashboard de duas maneiras:
+
+-   Clique em *Criar dashboard*, ao visualizar todos os dashboards
+-   Selecione *Criar novo* no menu de ações, ao visualizar um único dashboard
+
+Primeiro, será solicitado que você insira os parâmetros gerais do dashboard:
+
+![dashboard\_properties.png](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_properties.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Proprietário*|Selecione o usuário do sistema que será o proprietário do dashboard.|
+|*Nome*|Insira o nome do dashboard.|
+|*Período padrão de exibição da página*|Selecione o período pelo qual uma página do dashboard será exibida antes de alternar para a próxima página em uma [apresentação de slides](#creating_a_slideshow).|
+|*Iniciar apresentação de slides automaticamente*|Marque esta caixa de seleção para executar uma apresentação de slides automaticamente quando houver mais de uma página de dashboard.|
+
+Ao clicar em *Aplicar*, um dashboard vazio será aberto:
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_add.png){width="600"}
+
+Para preencher o dashboard, você pode adicionar widgets e páginas.
+
+Clique no botão *Salvar alterações* para salvar o dashboard. Se você clicar em *Cancelar*, o dashboard não será criado.</target>
+      </trans-unit>
+      <trans-unit id="0136f9fd" xml:space="preserve">
+        <source>#### Adding widgets
+
+You can add various [widgets](/manual/web_interface/frontend_sections/dashboards/widgets) (Action log, Clock, Discovery status, etc.) to a dashboard.
+Widgets can be added in two ways:
+
+-   Click the *Add* button or the arrow next to it, then select *Add widget* from the action menu.
+    After configuring the widget, it will be added in its default size and placed after any existing widget.
+
+![](../../../../assets/en/manual/web_interface/dashboard_add_button.png)
+
+-   Move the mouse to an empty spot on the dashboard.
+    Notice a placeholder appear, then click on it to open the widget configuration form.
+    After configuring the widget, it will be added in its default size or resized to fit the available space.
+    Alternatively, drag the placeholder to determine the widget size and release it to open the widget configuration form (if a widget is [copied](#copyingpasting-widgets) to the clipboard, you will first be prompted to choose between *Add widget* or *Paste widget*).
+
+| | |
+|-|-|
+|![](../../../../assets/en/manual/web_interface/dashboard_click.png)|![](../../../../assets/en/manual/web_interface/dashboard_select.png)|
+
+In the widget configuration form:
+
+1.  Select the widget type.
+2.  Configure widget parameters.
+3.  Click *Add* to add the widget to the dashboard.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widget_add.png){width="600"}
+
+#### Editing widgets
+
+Each widget includes controls in its upper-right corner:
+
+-   ![](../../../../assets/en/manual/web_interface/widget_edit.png) - edit the widget
+-   ![](../../../../assets/en/manual/web_interface/button_widget_menu.png) - open the [widget menu](#widget_menu)
+
+After editing, click *Apply* in the widget, then *Save changes* in the upper-right corner of the dashboard to apply your changes.</source>
+        <target>#### Adicionando widgets
+
+Você pode adicionar vários [widgets](/manual/web_interface/frontend_sections/dashboards/widgets) (Log de ações, Relógio, Status de descoberta, etc.) a um dashboard.
+Os widgets podem ser adicionados de duas maneiras:
+
+-   Clique no botão *Adicionar* ou na seta ao lado dele e selecione *Adicionar widget* no menu de ações.
+    Após configurar o widget, ele será adicionado em seu tamanho padrão e posicionado após qualquer widget existente.
+
+![](../../../../assets/en/manual/web_interface/dashboard_add_button.png)
+
+-   Mova o mouse para um espaço vazio no dashboard.
+    Observe que um espaço reservado aparece, então clique nele para abrir o formulário de configuração do widget.
+    Após configurar o widget, ele será adicionado em seu tamanho padrão ou redimensionado para caber no espaço disponível.
+    Alternativamente, arraste o espaço reservado para determinar o tamanho do widget e solte-o para abrir o formulário de configuração do widget (se um widget for [copiado](#copyingpasting-widgets) para a área de transferência, você será solicitado primeiro a escolher entre *Adicionar widget* ou *Colar widget*).
+
+| | |
+|-|-|
+|![](../../../../assets/en/manual/web_interface/dashboard_click.png)|![](../../../../assets/en/manual/web_interface/dashboard_select.png)|
+
+No formulário de configuração do widget:
+
+1.  Selecione o tipo de widget.
+2.  Configure os parâmetros do widget.
+3.  Clique em *Adicionar* para adicionar o widget ao dashboard.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/widget_add.png){width="600"}
+
+#### Editando widgets
+
+Cada widget inclui controles em seu canto superior direito:
+
+-   ![](../../../../assets/en/manual/web_interface/widget_edit.png) - editar o widget
+-   ![](../../../../assets/en/manual/web_interface/button_widget_menu.png) - abrir o [menu do widget](#widget_menu)
+
+Após editar, clique em *Aplicar* no widget e depois em *Salvar alterações* no canto superior direito do dashboard para aplicar suas alterações.</target>
+      </trans-unit>
+      <trans-unit id="c9679ae2" xml:space="preserve">
+        <source>#### Copying/pasting widgets
+
+You can copy and paste dashboard widgets to quickly create new widgets with the same configuration.
+Widgets can be copy-pasted within the same dashboard or between dashboards opened in different tabs.
+
+To copy a widget, use the [widget menu](#widget_menu). To paste a copied widget (available in dashboard [editing mode](#editing-a-dashboard)):
+
+-   Click the arrow next to the *Add* button and select *Paste widget*.
+-   Alternatively, click an empty area in the dashboard and select *Paste widget*.
+
+You can also paste a copied widget over an existing widget using the *Paste* option in its [widget menu](#widget_menu).</source>
+        <target>#### Copiando/colando widgets
+
+Você pode copiar e colar widgets do dashboard para criar rapidamente novos widgets com a mesma configuração.
+Os widgets podem ser copiados e colados dentro do mesmo dashboard ou entre dashboards abertos em abas diferentes.
+
+Para copiar um widget, use o [menu do widget](#widget_menu). Para colar um widget copiado (disponível no [modo de edição](#editing-a-dashboard) do dashboard):
+
+-   Clique na seta ao lado do botão *Adicionar* e selecione *Colar widget*.
+-   Alternativamente, clique em uma área vazia do dashboard e selecione *Colar widget*.
+
+Você também pode colar um widget copiado sobre um widget existente usando a opção *Colar* no seu [menu de widget](#widget_menu).</target>
+      </trans-unit>
+      <trans-unit id="70c1bf80" xml:space="preserve">
+        <source>#### Creating a slideshow
+
+A slideshow will run automatically if the dashboard contains two or more
+pages (see [Adding pages](#adding_pages)) and if one of the following is
+true:
+
+-   The *Start slideshow automatically* option is marked in dashboard
+    properties
+-   The dashboard URL contains a `slideshow=1` parameter
+
+The pages rotate according to the intervals given in the properties of
+the dashboard and individual pages. Click on:
+
+-   *Stop slideshow* - to stop the slideshow
+-   *Start slideshow* - to start the slideshow
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_tabs.png)
+
+Slideshow-related controls are also available in [kiosk
+mode](#viewing_a_dashboard) (where only the page content is
+shown):
+
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_stop_kiosk.png) -
+    stop slideshow
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_start_kiosk.png) -
+    start slideshow
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_back_kiosk.png) -
+    go back one page
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_next_kiosk.png) -
+    go to the next page</source>
+        <target>#### Criando uma apresentação de slides
+
+Uma apresentação de slides será executada automaticamente se o dashboard contiver duas ou mais páginas (consulte [Adicionando páginas](#adding_pages)) e se uma das seguintes condições for verdadeira:
+
+-   A opção *Iniciar apresentação de slides automaticamente* estiver marcada nas propriedades do dashboard
+-   A URL do dashboard contiver o parâmetro `slideshow=1`
+
+As páginas são alternadas de acordo com os intervalos definidos nas propriedades do dashboard e das páginas individuais. Clique em:
+
+-   *Parar apresentação de slides* - para parar a apresentação de slides
+-   *Iniciar apresentação de slides* - para iniciar a apresentação de slides
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_tabs.png)
+
+Os controles relacionados à apresentação de slides também estão disponíveis no [modo quiosque](#viewing_a_dashboard) (onde apenas o conteúdo da página é exibido):
+
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_stop_kiosk.png) -
+    parar apresentação de slides
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_start_kiosk.png) -
+    iniciar apresentação de slides
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_back_kiosk.png) -
+    voltar uma página
+-   ![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/slideshow_next_kiosk.png) -
+    ir para a próxima página</target>
+      </trans-unit>
+      <trans-unit id="53487df8" xml:space="preserve">
+        <source>#### Adding pages
+
+To add a new page to a dashboard:
+
+-   Make sure the dashboard is in the [editing
+    mode](#viewing-a-dashboard)
+-   Click on the arrow next to the *Add* button and select the *Add
+    page* option
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_add.png)
+
+-   Fill the general page parameters and click on *Apply*. If you leave
+    the name empty, the page will be added with a `Page N` name where
+    'N' is the incremental number of the page. The page display period
+    allows to customize how long a page is displayed in a slideshow.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_properties.png)
+
+A new page will be added, indicated by a new tab (*Page 2*).
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_new.png)
+
+The pages can be reordered by dragging-and-dropping the page tabs.
+Reordering maintains the original page naming. It is always possible to
+go to each page by clicking on its tab.
+
+When a new page is added, it is empty. You can add widgets to it as
+described above.</source>
+        <target>#### Adicionando páginas
+
+Para adicionar uma nova página a um dashboard:
+
+-   Certifique-se de que o dashboard está no [modo de
+    edição](#viewing-a-dashboard)
+-   Clique na seta ao lado do botão *Adicionar* e selecione a opção
+    *Adicionar página*
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_add.png)
+
+-   Preencha os parâmetros gerais da página e clique em *Aplicar*. Se
+    você deixar o nome em branco, a página será adicionada com o nome
+    `Página N`, onde 'N' é o número incremental da página. O período de
+    exibição da página permite personalizar por quanto tempo uma página
+    é exibida em uma apresentação de slides.
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_properties.png)
+
+Uma nova página será adicionada, indicada por uma nova aba (*Página 2*).
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_new.png)
+
+As páginas podem ser reordenadas arrastando e soltando as abas das
+páginas. A reordenação mantém a nomenclatura original da página. Sempre
+é possível ir para cada página clicando em sua aba.
+
+Quando uma nova página é adicionada, ela está vazia. Você pode adicionar
+widgets a ela conforme descrito acima.</target>
+      </trans-unit>
+      <trans-unit id="90a8c064" xml:space="preserve">
+        <source>#### Copying/pasting pages
+
+Dashboard pages can be copied and pasted, allowing to create a new page
+with the properties of an existing one. They can be pasted from the same
+dashboard or a different dashboard.
+
+To paste an existing page to the dashboard, first copy it, using the
+[page menu](#page_menu):
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_copy.png)
+
+To paste the copied page:
+
+-   Make sure the dashboard is in the [editing mode](#viewing-a-dashboard)
+-   Click on the arrow next to the *Add* button and select the *Paste page* option</source>
+        <target>#### Copiando/colando páginas
+
+As páginas do dashboard podem ser copiadas e coladas, permitindo criar uma nova página
+com as propriedades de uma existente. Elas podem ser coladas no mesmo
+dashboard ou em um dashboard diferente.
+
+Para colar uma página existente no dashboard, primeiro copie-a, usando o
+[menu da página](#page_menu):
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_copy.png)
+
+Para colar a página copiada:
+
+-   Certifique-se de que o dashboard está no [modo de edição](#viewing-a-dashboard)
+-   Clique na seta ao lado do botão *Adicionar* e selecione a opção *Colar página*</target>
+      </trans-unit>
+      <trans-unit id="7680d810" xml:space="preserve">
+        <source>#### Page menu
+
+The page menu can be opened by clicking on the three dots
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_menu.png)
+next to the page name:
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/page_menu.png)
+
+It contains the following options:
+
+-   *Copy* - copy the page
+-   *Delete* - delete the page (pages can only be deleted in the
+    dashboard editing mode)
+-   *Properties* - customize the page parameters (the name and the page
+    display period in a slideshow)</source>
+        <target>#### Menu da página
+
+O menu da página pode ser aberto clicando nos três pontos
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/dashboard_page_menu.png)
+ao lado do nome da página:
+
+![](../../../../assets/en/manual/web_interface/frontend_sections/dashboards/page_menu.png)
+
+Ele contém as seguintes opções:
+
+-   *Copiar* - copia a página
+-   *Excluir* - exclui a página (as páginas só podem ser excluídas no
+    modo de edição do dashboard)
+-   *Propriedades* - personaliza os parâmetros da página (o nome e o período de exibição da página em uma apresentação de slides)</target>
+      </trans-unit>
+      <trans-unit id="0d0ccdf9" xml:space="preserve">
+        <source>#### Widget menu
+
+The widget menu contains different options based on whether the
+dashboard is in the edit or view mode:
+
+|Widget menu|Options|
+|----|------|
+|In dashboard edit mode:&lt;br&gt;![widget\_menu\_edit.png](../../../../assets/en/manual/web_interface/widget_menu_edit.png)|*Copy* - copy the widget&lt;br&gt;*Paste* - paste a copied widget over this widget&lt;br&gt;This option is grayed out if no widget has been copied.&lt;br&gt;*Delete* - delete the widget|
+|In dashboard view mode:&lt;br&gt;![widget\_menu\_view.png](../../../../assets/en/manual/web_interface/widget_menu_view.png)|*Copy* - copy the widget&lt;br&gt;*Download image* - download the widget as a PNG image&lt;br&gt;(only available for [graph](/manual/web_interface/frontend_sections/dashboards/widgets/graph)/[classic graph](/manual/web_interface/frontend_sections/dashboards/widgets/graph_classic) widgets)&lt;br&gt;*Refresh interval* - select the frequency of refreshing&lt;br&gt;the widget contents|</source>
+        <target>#### Menu do widget
+
+O menu do widget contém diferentes opções dependendo se o dashboard está no modo de edição ou visualização:
+
+|Menu do widget|Opções|
+|----|------|
+|No modo de edição do dashboard:&lt;br&gt;![widget\_menu\_edit.png](../../../../assets/en/manual/web_interface/widget_menu_edit.png)|*Copiar* - copia o widget&lt;br&gt;*Colar* - cola um widget copiado sobre este widget&lt;br&gt;Esta opção fica desabilitada se nenhum widget foi copiado.&lt;br&gt;*Excluir* - exclui o widget|
+|No modo de visualização do dashboard:&lt;br&gt;![widget\_menu\_view.png](../../../../assets/en/manual/web_interface/widget_menu_view.png)|*Copiar* - copia o widget&lt;br&gt;*Baixar imagem* - baixa o widget como uma imagem PNG&lt;br&gt;(disponível apenas para widgets de [gráfico](/manual/web_interface/frontend_sections/dashboards/widgets/graph)/[gráfico clássico](/manual/web_interface/frontend_sections/dashboards/widgets/graph_classic))&lt;br&gt;*Intervalo de atualização* - seleciona a frequência de atualização&lt;br&gt;do conteúdo do widget|</target>
+      </trans-unit>
+      <trans-unit id="3fd2543c" xml:space="preserve">
+        <source>#### Permissions to dashboards
+
+Permissions to dashboards for regular users and users of 'Admin' type (provided the access to dashboards and the *Create and edit dashboards* option are enabled for the [user role](/manual/web_interface/frontend_sections/users/user_roles#default-permissions) they are assigned) are limited in the way described below.
+
+-   They can see and clone a public dashboard even when no users or user groups are added in the dashboard's [sharing preferences](#sharing).
+-   They can see and clone a private dashboard if they have at least *Read* rights to it set by means of the [sharing preferences](#sharing).
+-   They can edit and delete a dashboard only if they have *Read-write* rights to it set by means of the [sharing preferences](#sharing).
+-   They cannot change the dashboard owner.</source>
+        <target>#### Permissões para dashboards
+
+As permissões para dashboards para usuários comuns e usuários do tipo 'Admin' (desde que o acesso aos dashboards e a opção *Criar e editar dashboards* estejam habilitados para a [função de usuário](/manual/web_interface/frontend_sections/users/user_roles#default-permissions) atribuída a eles) são limitadas conforme descrito abaixo.
+
+-   Eles podem visualizar e clonar um dashboard público mesmo que nenhum usuário ou grupo de usuários seja adicionado nas [preferências de compartilhamento](#sharing) do dashboard.
+-   Eles podem visualizar e clonar um dashboard privado se tiverem pelo menos direitos de *Leitura* definidos por meio das [preferências de compartilhamento](#sharing).
+-   Eles podem editar e excluir um dashboard apenas se tiverem direitos de *Leitura e gravação* definidos por meio das [preferências de compartilhamento](#sharing).
+-   Eles não podem alterar o proprietário do dashboard.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

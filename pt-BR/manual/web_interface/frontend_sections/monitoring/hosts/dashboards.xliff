@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/monitoring/hosts/dashboards.md">
+    <body>
+      <trans-unit id="3120273f" xml:space="preserve">
+        <source># 2 Host dashboards</source>
+        <target># 2 Dashboards de host</target>
+      </trans-unit>
+      <trans-unit id="6ace3ad8" xml:space="preserve">
+        <source>#### Overview
+
+Host dashboards look similar to [global dashboards](/manual/web_interface/frontend_sections/dashboards);
+however, host dashboards lack an [owner](/manual/web_interface/frontend_sections/dashboards#creating-a-dashboard) and display data only for the selected host.
+
+![](../../../../../../assets/en/manual/config/visualization/host_dashboards.png){width="600"}
+
+When viewing host dashboards, you can switch between the configured dashboards by clicking:
+
+- the dashboard tabs;
+- the ![](../../../../../../assets/en/manual/config/visualization/arrow_left.png) ![](../../../../../../assets/en/manual/config/visualization/arrow_right.png) arrow buttons under the header;
+- the ![](../../../../../../assets/en/manual/config/visualization/arrow_down.png) arrow button under the header, which will display the full list of host dashboards available.
+
+To switch to the *Monitoring → Hosts* section, click the *All hosts* navigation link under the header in the upper left corner.</source>
+        <target>#### Visão geral
+
+Os dashboards de host são semelhantes aos [dashboards globais](/manual/web_interface/frontend_sections/dashboards);
+no entanto, os dashboards de host não possuem um [proprietário](/manual/web_interface/frontend_sections/dashboards#creating-a-dashboard) e exibem dados apenas para o host selecionado.
+
+![](../../../../../../assets/en/manual/config/visualization/host_dashboards.png){width="600"}
+
+Ao visualizar dashboards de host, você pode alternar entre os dashboards configurados clicando em:
+
+- nas abas do dashboard;
+- nos botões de seta ![](../../../../../../assets/en/manual/config/visualization/arrow_left.png) ![](../../../../../../assets/en/manual/config/visualization/arrow_right.png) abaixo do cabeçalho;
+- no botão de seta ![](../../../../../../assets/en/manual/config/visualization/arrow_down.png) abaixo do cabeçalho, que exibirá a lista completa de dashboards de host disponíveis.
+
+Para alternar para a seção *Monitoramento → Hosts*, clique no link de navegação *Todos os hosts* sob o cabeçalho no canto superior esquerdo.</target>
+      </trans-unit>
+      <trans-unit id="80602f76" xml:space="preserve">
+        <source>#### Configuration
+
+Host dashboards are configured at the [template](/manual/config/templates/template#adding-dashboards) level.
+Once a template is linked to a host, host dashboards are generated for that host.
+Note that host dashboards *cannot* be configured in the [*Dashboards*](/manual/web_interface/frontend_sections/dashboards) section, which is reserved for global dashboards.
+
+Widgets of host dashboards can also be configured only at the [template](/manual/config/templates/template#adding-dashboards) level, except for changing the [refresh interval](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters).
+Moreover, widgets of host dashboards can only be copied to other host dashboards within the same template.
+Note that widgets from global dashboards *cannot* be copied to host dashboards.
+
+::: noteclassic
+Host dashboards used to be host screens before Zabbix 5.2.
+When importing an older template that contains screens, the screen import will be ignored.
+:::</source>
+        <target>#### Configuração
+
+Os dashboards de host são configurados no nível de [template](/manual/config/templates/template#adding-dashboards).
+Uma vez que um template é vinculado a um host, os dashboards de host são gerados para esse host.
+Observe que os dashboards de host *não podem* ser configurados na seção [*Dashboards*](/manual/web_interface/frontend_sections/dashboards), que é reservada para dashboards globais.
+
+Os widgets dos dashboards de host também só podem ser configurados no nível de [template](/manual/config/templates/template#adding-dashboards), exceto para alteração do [intervalo de atualização](/manual/web_interface/frontend_sections/dashboards/widgets#common-parameters).
+Além disso, os widgets dos dashboards de host só podem ser copiados para outros dashboards de host dentro do mesmo template.
+Observe que widgets de dashboards globais *não podem* ser copiados para dashboards de host.
+
+::: noteclassic
+Os dashboards de host eram telas de host antes do Zabbix 5.2.
+Ao importar um template antigo que contenha telas, a importação da tela será ignorada.
+:::</target>
+      </trans-unit>
+      <trans-unit id="42cd2a89" xml:space="preserve">
+        <source>#### Access
+
+Host dashboards can be accessed:
+
+- after searching for a host name in [global search](/manual/web_interface/global_search) (click the *Dashboards* link provided in the search results);
+- after clicking a host name in *Inventory → [Hosts](/manual/web_interface/frontend_sections/inventory/hosts)* (click the *Dashboards* link provided in the host overview);
+- from the [host menu](/manual/web_interface/menu/host_menu) by clicking *Dashboards*.
+
+![](../../../../../../assets/en/manual/config/visualization/host_menu_dashboards.png)
+
+Note that host dashboards *cannot* be directly accessed in the *[Dashboards](/manual/web_interface/frontend_sections/dashboards)* section, which is reserved for global dashboards.</source>
+        <target>#### Acesso
+
+Os dashboards de host podem ser acessados:
+
+- após pesquisar por um nome de host na [pesquisa global](/manual/web_interface/global_search) (clique no link *Dashboards* fornecido nos resultados da pesquisa);
+- após clicar em um nome de host em *Inventário → [Hosts](/manual/web_interface/frontend_sections/inventory/hosts)* (clique no link *Dashboards* fornecido na visão geral do host);
+- no [menu do host](/manual/web_interface/menu/host_menu) clicando em *Dashboards*.
+
+![](../../../../../../assets/en/manual/config/visualization/host_menu_dashboards.png)
+
+Observe que os dashboards de host *não podem* ser acessados diretamente na seção *[Dashboards](/manual/web_interface/frontend_sections/dashboards)*, que é reservada para dashboards globais.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

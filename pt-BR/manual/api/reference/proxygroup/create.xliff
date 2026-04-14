@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/proxygroup/create.md">
+    <body>
+      <trans-unit id="cb1e13cf" xml:space="preserve">
+        <source># proxygroup.create</source>
+        <target># proxygroup.create</target>
+      </trans-unit>
+      <trans-unit id="38bb2f4e" xml:space="preserve">
+        <source>### Description
+
+`object proxygroup.create(object/array proxyGroups)`
+
+This method allows to create new proxy groups.
+
+::: noteclassic
+This method is only available to *Super admin* user type. Permissions to call the method can be revoked in user role
+settings. See [User roles](/manual/web_interface/frontend_sections/users/user_roles) for more information.
+:::</source>
+        <target>### Descrição
+
+`object proxygroup.create(object/array proxyGroups)`
+
+Este método permite criar novos grupos de proxy.
+
+::: noteclassic
+Este método está disponível apenas para o tipo de usuário *Super admin*. As permissões para chamar o método podem ser revogadas nas configurações de função de usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="3692832e" xml:space="preserve">
+        <source>### Parameters
+
+`(object/array)` Proxy groups to create.
+
+The method accepts proxy groups with the [standard proxy group properties](object#proxy-group).</source>
+        <target>### Parâmetros
+
+`(object/array)` Grupos de proxy a serem criados.
+
+O método aceita grupos de proxy com as [propriedades padrão de grupo de proxy](object#proxy-group).</target>
+      </trans-unit>
+      <trans-unit id="c9b95d36" xml:space="preserve">
+        <source>### Return values
+
+`(object)` Returns an object containing the IDs of the created proxy groups under the `proxy_groupids` property.
+The order of the returned IDs matches the order of the passed proxy groups.</source>
+        <target>### Valores de retorno
+
+`(object)` Retorna um objeto contendo os IDs dos grupos de proxy criados na propriedade `proxy_groupids`.
+A ordem dos IDs retornados corresponde à ordem dos grupos de proxy passados.</target>
+      </trans-unit>
+      <trans-unit id="38fb38c0" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="99ceee0d" xml:space="preserve">
+        <source>#### Create a proxy group
+
+Create a proxy group with custom settings.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "proxygroup.create",
+    "params": {
+        "name": "Proxy group",
+        "failover_delay": "5m",
+        "min_online": "10"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "proxy_groupids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</source>
+        <target>#### Criar um grupo de proxy
+
+Crie um grupo de proxy com configurações personalizadas.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "proxygroup.create",
+    "params": {
+        "name": "Proxy group",
+        "failover_delay": "5m",
+        "min_online": "10"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "proxy_groupids": [
+            "5"
+        ]
+    },
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="c4815acc" xml:space="preserve">
+        <source>### Source
+
+CProxyGroup::create() in *ui/include/classes/api/services/CProxyGroup.php*.</source>
+        <target>### Fonte
+
+CProxyGroup::create() em *ui/include/classes/api/services/CProxyGroup.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

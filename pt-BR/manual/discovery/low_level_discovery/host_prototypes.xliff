@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/discovery/low_level_discovery/host_prototypes.md">
+    <body>
+      <trans-unit id="ce30c55d" xml:space="preserve">
+        <source># 4 Host prototypes</source>
+        <target># 4 Protótipos de host</target>
+      </trans-unit>
+      <trans-unit id="f9e8f670" xml:space="preserve">
+        <source>
+Host prototypes are blueprints for creating hosts through [low-level discovery](/manual/discovery/low_level_discovery) rules.
+Before being discovered as hosts, these prototypes cannot have items and triggers, except those linked from templates.</source>
+        <target>Protótipos de host são modelos para criar hosts por meio de regras de [descoberta de baixo nível](/manual/discovery/low_level_discovery).
+Antes de serem descobertos como hosts, esses protótipos não podem ter items e triggers, exceto aqueles vinculados a partir de templates.</target>
+      </trans-unit>
+      <trans-unit id="b2664a94" xml:space="preserve">
+        <source>#### Configuration
+
+Host prototypes are configured under [low-level discovery rules](/manual/discovery/low_level_discovery#discovery_rule).
+
+To create a host prototype:
+
+1\. Go to [*Data collection* → *Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+2\. Click *Discovery* for the required host to navigate to the list of low-level discovery rules configured for that host.
+
+3\. Click *Host prototypes* for the required discovery rule.
+
+4\. Click the *Create host prototype* button in the upper right corner.
+
+![](../../../../assets/en/manual/discovery/low_level_discovery/host_prototype.png){width=600}
+
+Host prototypes have the same parameters as regular [hosts](/manual/config/hosts/host); however, the following parameters support different or additional configuration:
+
+|Parameter|Description|
+|--|--------|
+|*Host name*|This parameter must contain at least one [low-level discovery macro](/manual/config/macros/lld_macros) to ensure unique host names for created hosts.|
+|*Visible name*|[Low-level discovery macros](/manual/config/macros/lld_macros) are supported.|
+|*Group prototypes*|Allows specifying host group prototypes by using [low-level discovery macros](/manual/config/macros/lld_macros).&lt;br&gt;Based on the specified group prototypes, [host groups](/manual/web_interface/frontend_sections/data_collection/hostgroups) will be discovered, created and linked to the created hosts; discovered groups that have already been created by other low-level discovery rules will also be linked to the created hosts. However, discovered host groups that match [manually](/manual/config/hosts/host_groups) created host groups will not be linked to the created hosts.|
+|*Interfaces*|Set whether discovered hosts inherit the IP from the host that the discovery rule belongs to (default), or get [custom interfaces](#host-interfaces).&lt;br&gt;[Low-level discovery macros](/manual/config/macros/lld_macros) and [user macros](/manual/config/macros/user_macros) are supported.|
+|*Create enabled*|Set the status of discovered hosts; if unchecked, hosts will be created as disabled.|
+|*Discover*|Set whether hosts will be created from the host prototype; if unchecked, hosts will not be created from the host prototype (unless this setting is [overridden](/manual/discovery/low_level_discovery#override) in the low-level discovery rule).|
+
+::: noteclassic
+[Low-level discovery macros](/manual/config/macros/lld_macros) are also supported for tag values and host prototype user macro values.&lt;br&gt;
+*Value maps* are not supported for host prototypes.
+:::
+
+For an example of how to configure a host prototype, see [*Virtual machine monitoring*](/manual/vm_monitoring#configuration-examples).</source>
+        <target>#### Configuração
+
+Protótipos de host são configurados em [regras de descoberta de baixo nível](/manual/discovery/low_level_discovery#discovery_rule).
+
+Para criar um protótipo de host:
+
+1\. Vá para [*Coleta de dados* → *Hosts*](/manual/web_interface/frontend_sections/data_collection/hosts).
+
+2\. Clique em *Descoberta* para o host desejado para navegar até a lista de regras de descoberta de baixo nível configuradas para esse host.
+
+3\. Clique em *Protótipos de host* para a regra de descoberta desejada.
+
+4\. Clique no botão *Criar protótipo de host* no canto superior direito.
+
+![](../../../../assets/en/manual/discovery/low_level_discovery/host_prototype.png){width=600}
+
+Protótipos de host possuem os mesmos parâmetros que [hosts](/manual/config/hosts/host) regulares; no entanto, os seguintes parâmetros suportam configurações diferentes ou adicionais:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome do host*|Este parâmetro deve conter pelo menos uma [macro de descoberta de baixo nível](/manual/config/macros/lld_macros) para garantir nomes de host exclusivos para os hosts criados.|
+|*Nome visível*|[Macros de descoberta de baixo nível](/manual/config/macros/lld_macros) são suportadas.|
+|*Protótipos de grupo*|Permite especificar protótipos de grupo de host usando [macros de descoberta de baixo nível](/manual/config/macros/lld_macros).&lt;br&gt;Com base nos protótipos de grupo especificados, [grupos de host](/manual/web_interface/frontend_sections/data_collection/hostgroups) serão descobertos, criados e vinculados aos hosts criados; grupos descobertos que já tenham sido criados por outras regras de descoberta de baixo nível também serão vinculados aos hosts criados. No entanto, grupos de host descobertos que correspondam a grupos de host criados [manualmente](/manual/config/hosts/host_groups) não serão vinculados aos hosts criados.|
+|*Interfaces*|Defina se os hosts descobertos herdam o IP do host ao qual a regra de descoberta pertence (padrão) ou obtêm [interfaces personalizadas](#host-interfaces).&lt;br&gt;[Macros de descoberta de baixo nível](/manual/config/macros/lld_macros) e [macros de usuário](/manual/config/macros/user_macros) são suportadas.|
+|*Criar habilitado*|Defina o status dos hosts descobertos; se desmarcado, os hosts serão criados como desabilitados.|
+|*Descobrir*|Defina se os hosts serão criados a partir do protótipo de host; se desmarcado, os hosts não serão criados a partir do protótipo de host (a menos que esta configuração seja [substituída](/manual/discovery/low_level_discovery#override) na regra de descoberta de baixo nível).|
+
+::: noteclassic
+[Macros de descoberta de baixo nível](/manual/config/macros/lld_macros) também são suportadas para valores de tags e valores de macros de usuário de protótipo de host.&lt;br&gt;
+*Mapas de valor* não são suportados para protótipos de host.
+:::
+
+Para um exemplo de como configurar um protótipo de host, consulte [*Monitoramento de máquina virtual*](/manual/vm_monitoring#configuration-examples).</target>
+      </trans-unit>
+      <trans-unit id="9b6a7dc5" xml:space="preserve">
+        <source>##### Host interfaces
+
+To add custom interfaces, switch the *Interfaces* selector from "Inherit" to "Custom".
+Click ![add\_link.png](../../../../assets/en/manual/config/add_link.png) and select the interface type - Zabbix agent, SNMP, JMX, IPMI.
+
+::: noteclassic
+If *Custom* is selected, but no interfaces have been set, the hosts will be created without interfaces.&lt;br&gt;
+If *Inherit* is selected and the host prototype belongs to a template, all discovered hosts will inherit the host interface from the host to which the template is linked.
+:::
+
+If multiple custom interfaces are specified, the primary interface can be set in the *Default* column.
+
+For an example of how to configure a custom host interface, see [*VMware monitoring setup example*](/manual/vm_monitoring/example#advanced-host-interface-configuration).
+
+::: notewarning
+A host will only be created if a host interface contains correct data.
+:::</source>
+        <target>##### Interfaces do host
+
+Para adicionar interfaces personalizadas, altere o seletor *Interfaces* de "Herdar" para "Personalizado".
+Clique em ![add\_link.png](../../../../assets/en/manual/config/add_link.png) e selecione o tipo de interface - Zabbix agent, SNMP, JMX, IPMI.
+
+::: noteclassic
+Se *Personalizado* for selecionado, mas nenhuma interface tiver sido definida, os hosts serão criados sem interfaces.&lt;br&gt;
+Se *Herdar* for selecionado e o protótipo de host pertencer a um template, todos os hosts descobertos herdarão a interface do host ao qual o template está vinculado.
+:::
+
+Se várias interfaces personalizadas forem especificadas, a interface primária pode ser definida na coluna *Padrão*.
+
+Para um exemplo de como configurar uma interface de host personalizada, consulte [*Exemplo de configuração de monitoramento VMware*](/manual/vm_monitoring/example#advanced-host-interface-configuration).
+
+::: notewarning
+Um host só será criado se uma interface de host contiver dados corretos.
+:::</target>
+      </trans-unit>
+      <trans-unit id="cbeb5931" xml:space="preserve">
+        <source>##### Discovered hosts
+
+In the host list, discovered hosts are prefixed with the name of the discovery rule that created them.
+
+Discovered hosts inherit most parameters from host prototypes as *read-only*.
+Only the following discovered host parameters can be configured:
+
+-   *Templates* - link new templates or unlink manually added ones. Templates inherited from a host prototype cannot be unlinked.
+-   *Description* - add or edit the host description.
+-   *Status* - enable or disable the host.
+-   *Tags* - add new tags or remove manually added ones. Tags inherited from a host prototype cannot be removed. Note that tags cannot have duplicates (tags with the same name and value). If a new tag is added to the host prototype and it matches a manually added tag on a discovered host, the manually added tag will be replaced with the inherited tag during discovery.
+-   *Macros* - add new host macros or remove manually added ones, as well as those inherited from a host prototype; change macro values and [types](/manual/config/macros/user_macros#configuration).
+
+::: noteclassic
+Discovered hosts also inherit [user macros](/manual/config/macros/user_macros) from the host where the discovery rule is configured.
+These inherited macros can be removed, and their values and types can be changed.
+:::
+
+Discovered hosts can be deleted manually. Note, however, that they will be discovered again if discovery is enabled for them.
+
+Hosts that are no longer discovered may be:
+
+-   automatically disabled (based on the *Disable lost resources* value of the discovery rule) 
+-   automatically deleted (based on the *Delete lost resources* value of the discovery rule).
+
+::: noteclassic
+Zabbix does not support nested host prototypes, that is, host prototypes on hosts discovered by low-level discovery rules.
+:::</source>
+        <target>##### Hosts descobertos
+
+Na lista de hosts, os hosts descobertos são prefixados com o nome da regra de descoberta que os criou.
+
+Os hosts descobertos herdam a maioria dos parâmetros dos protótipos de host como *somente leitura*.
+Apenas os seguintes parâmetros de host descobertos podem ser configurados:
+
+-   *Templates* - vincular novos templates ou desvincular aqueles adicionados manualmente. Os templates herdados de um protótipo de host não podem ser desvinculados.
+-   *Descrição* - adicionar ou editar a descrição do host.
+-   *Status* - habilitar ou desabilitar o host.
+-   *Tags* - adicionar novas tags ou remover aquelas adicionadas manualmente. As tags herdadas de um protótipo de host não podem ser removidas. Observe que as tags não podem ser duplicadas (tags com o mesmo nome e valor). Se uma nova tag for adicionada ao protótipo de host e corresponder a uma tag adicionada manualmente em um host descoberto, a tag adicionada manualmente será substituída pela tag herdada durante a descoberta.
+-   *Macros* - adicionar novas macros de host ou remover aquelas adicionadas manualmente, bem como as herdadas de um protótipo de host; alterar valores e [tipos](/manual/config/macros/user_macros#configuration) de macros.
+
+::: noteclassic
+Os hosts descobertos também herdam [macros de usuário](/manual/config/macros/user_macros) do host onde a regra de descoberta está configurada.
+Essas macros herdadas podem ser removidas, e seus valores e tipos podem ser alterados.
+:::
+
+Os hosts descobertos podem ser excluídos manualmente. Observe, no entanto, que eles serão descobertos novamente se a descoberta estiver habilitada para eles.
+
+Hosts que não são mais descobertos podem ser:
+
+-   desabilitados automaticamente (com base no valor *Desabilitar recursos perdidos* da regra de descoberta)
+-   excluídos automaticamente (com base no valor *Excluir recursos perdidos* da regra de descoberta).
+
+::: noteclassic
+O Zabbix não suporta protótipos de host aninhados, ou seja, protótipos de host em hosts descobertos por regras de descoberta de baixo nível.
+:::</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

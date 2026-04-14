@@ -1,0 +1,423 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/users/authentication/saml.md">
+    <body>
+      <trans-unit id="70beca7a" xml:space="preserve">
+        <source># 3 SAML</source>
+        <target># 3 SAML (Linguagem de Marcação de Asserção de Segurança)</target>
+      </trans-unit>
+      <trans-unit id="455714b6" xml:space="preserve">
+        <source>#### Overview
+
+SAML 2.0 [authentication](/manual/web_interface/frontend_sections/users/authentication) 
+can be used to sign in to Zabbix.
+
+If only SAML sign-in is configured, then the user must also exist in Zabbix, however, its Zabbix password will not be used.
+If authentication is successful, then Zabbix will match a local username with the username attribute returned by SAML.</source>
+        <target>#### Visão geral
+
+A [autenticação](/manual/web_interface/frontend_sections/users/authentication) SAML 2.0 
+pode ser usada para fazer login no Zabbix.
+
+Se apenas o login SAML estiver configurado, o usuário também deverá existir no Zabbix, porém, sua senha do Zabbix não será utilizada.
+Se a autenticação for bem-sucedida, o Zabbix irá comparar um nome de usuário local com o atributo de nome de usuário retornado pelo SAML.</target>
+      </trans-unit>
+      <trans-unit id="85c848c9" xml:space="preserve">
+        <source>
+#### User provisioning
+
+It is possible to configure JIT (just-in-time) **user provisioning** for SAML users.
+In this case, it is not required that a user already exists in Zabbix.
+The user account can be created when the user logs into Zabbix for the first time.
+
+:::noteimportant
+If JIT provisioning is enabled, a user group for deprovisioned users must be specified in the *Authentication* tab.
+:::
+
+On top of JIT provisioning it is also possible to enable and configure SCIM (System for Cross-domain Identity Management) provisioning - *continuous* user account management for those users that have been created by user provisioning.
+SCIM provisioning requires a Zabbix [API token](/manual/web_interface/frontend_sections/users/api_tokens) (with Super admin permissions) for authentication into Zabbix.
+
+For example, if a user is moved from one SAML group to another, the user will also be moved from one group to another in Zabbix;
+if a user is removed from a SAML group, the user will also be removed from the group in Zabbix and, if not belonging to any other group, added to the user group for deprovisioned users.
+
+If SCIM is enabled and configured, a SAML user will be provisioned at the moment the user logs into Zabbix and continuously updated based on changes in SAML.
+Already existing SAML users will not be provisioned, and only provisioned users will be updated.
+Note that only valid media will be added to a user when the user is provisioned or updated.
+
+If SCIM is not enabled, a SAML user will be provisioned (and later updated) at the moment the user logs into Zabbix.
+
+::: noteclassic
+If SAML authentication is enabled, users will be able to choose between logging in locally or via SAML single sign-on.
+If JIT provisioning is used, then only single sign-on is possible.
+:::</source>
+        <target>#### Provisionamento de usuários
+
+É possível configurar o **provisionamento de usuários** JIT (just-in-time) para usuários SAML.
+Neste caso, não é necessário que um usuário já exista no Zabbix.
+A conta do usuário pode ser criada quando o usuário fizer login no Zabbix pela primeira vez.
+
+:::noteimportant
+Se o provisionamento JIT estiver habilitado, um grupo de usuários para usuários desprovisionados deve ser especificado na aba *Autenticação*.
+:::
+
+Além do provisionamento JIT, também é possível habilitar e configurar o provisionamento SCIM (System for Cross-domain Identity Management) - gerenciamento *contínuo* de contas de usuários para aqueles usuários que foram criados pelo provisionamento de usuários.
+O provisionamento SCIM requer um [token de API](/manual/web_interface/frontend_sections/users/api_tokens) do Zabbix (com permissões de Super admin) para autenticação no Zabbix.
+
+Por exemplo, se um usuário for movido de um grupo SAML para outro, o usuário também será movido de um grupo para outro no Zabbix;
+se um usuário for removido de um grupo SAML, o usuário também será removido do grupo no Zabbix e, se não pertencer a nenhum outro grupo, adicionado ao grupo de usuários para usuários desprovisionados.
+
+Se o SCIM estiver habilitado e configurado, um usuário SAML será provisionado no momento em que fizer login no Zabbix e continuamente atualizado com base nas alterações no SAML.
+Usuários SAML já existentes não serão provisionados, e apenas usuários provisionados serão atualizados.
+Observe que apenas mídias válidas serão adicionadas a um usuário quando o usuário for provisionado ou atualizado.
+
+Se o SCIM não estiver habilitado, um usuário SAML será provisionado (e posteriormente atualizado) no momento em que fizer login no Zabbix.
+
+::: noteclassic
+Se a autenticação SAML estiver habilitada, os usuários poderão escolher entre fazer login localmente ou via SAML single sign-on.
+Se o provisionamento JIT for utilizado, então apenas o single sign-on será possível.
+:::</target>
+      </trans-unit>
+      <trans-unit id="4cca45cd" xml:space="preserve">
+        <source>#### Setting up identity provider
+
+In order to work with Zabbix, a SAML identity provider ([onelogin.com](https://onelogin.com), [auth0.com](https://auth0.com),
+[okta.com](https://okta.com), etc.) needs to be configured in the following way:
+
+-   *Assertion Consumer URL* should be set to
+    `&lt;path_to_zabbix_ui&gt;/index_sso.php?acs`
+-   *Single Logout URL* should be set to
+    `&lt;path_to_zabbix_ui&gt;/index_sso.php?sls`
+
+`&lt;path_to_zabbix_ui&gt;` examples: `https://example.com/zabbix/ui`,
+`http://another.example.com/zabbix`, `http://&lt;any_public_ip_address&gt;/zabbix`</source>
+        <target>#### Configurando o provedor de identidade
+
+Para funcionar com o Zabbix, um provedor de identidade SAML ([onelogin.com](https://onelogin.com), [auth0.com](https://auth0.com),
+[okta.com](https://okta.com), etc.) precisa ser configurado da seguinte forma:
+
+-   *Assertion Consumer URL* deve ser definido como
+    `&lt;path_to_zabbix_ui&gt;/index_sso.php?acs`
+-   *Single Logout URL* deve ser definido como
+    `&lt;path_to_zabbix_ui&gt;/index_sso.php?sls`
+
+Exemplos de `&lt;path_to_zabbix_ui&gt;`: `https://example.com/zabbix/ui`,
+`http://another.example.com/zabbix`, `http://&lt;any_public_ip_address&gt;/zabbix`</target>
+      </trans-unit>
+      <trans-unit id="274513e2" xml:space="preserve">
+        <source>#### Setting up Zabbix
+
+::: noteimportant
+It is required to install php-openssl if you want
+to use SAML authentication in the frontend.
+:::
+
+To use SAML authentication Zabbix should be configured in the following
+way:
+
+1\. Private key and certificate should be stored in the
+*ui/conf/certs*/, unless custom paths are provided in
+[zabbix.conf.php](#advanced-settings).
+
+By default, Zabbix will look in the following locations:
+
+-   ui/conf/certs/sp.key - SP private key file
+-   ui/conf/certs/sp.crt - SP cert file
+-   ui/conf/certs/idp.crt - IDP cert file
+
+2\. All of the most important settings can be configured in the Zabbix frontend.
+However, it is possible to specify additional settings in the
+[configuration file](#advanced-settings).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_saml.png)
+
+Configuration parameters, available in the Zabbix frontend:
+
+|Parameter|Description|
+|--|--------|
+|*Enable SAML authentication*|Mark the checkbox to enable SAML authentication.|
+|*Enable JIT provisioning*|Mark the checkbox to enable JIT user provisioning.|
+|*IDP entity ID*|The unique entity identifier within the SAML identity provider.|
+|*SSO service URL*|The URL users will be redirected to when logging in.|
+|*SLO service URL*|The URL users will be redirected to when logging out. If left empty, the SLO service will not be used.|
+|*Username attribute*|SAML attribute to be used as a username when logging into Zabbix.&lt;br&gt;The list of supported values is determined by the identity provider.&lt;br&gt;&lt;br&gt;Examples:&lt;br&gt;uid&lt;br&gt;userprincipalname&lt;br&gt;samaccountname&lt;br&gt;username&lt;br&gt;userusername&lt;br&gt;urn:oid:0.9.2342.19200300.100.1.1&lt;br&gt;urn:oid:1.3.6.1.4.1.5923.1.1.1.13&lt;br&gt;urn:oid:0.9.2342.19200300.100.1.44|
+|*SP entity ID*|The unique service provider identifier (if not matching, the operation will be rejected).&lt;br&gt;It is possible to specify a URL or any string of data.|
+|*SP name ID format*|Request a particular name ID format in the response.&lt;br&gt;&lt;br&gt;Examples:&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:persistent&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:unspecified&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:transient|
+|*Sign*|Mark the checkboxes to select entities for which SAML signature should be enabled:&lt;br&gt;*Messages*&lt;br&gt;*Assertions*&lt;br&gt;*AuthN requests*&lt;br&gt;*Logout requests*&lt;br&gt;*Logout responses*|
+|*Encrypt*|Mark the checkboxes to select entities for which SAML encryption should be enabled:&lt;br&gt;*Name ID*&lt;br&gt;*Assertions*|
+|*Case-sensitive login*|Unmark the checkbox to disable case-sensitive login for usernames (enabled by default).&lt;br&gt;Disabling case-sensitive login allows, for example, to log in as "admin" even if the Zabbix user is "Admin" or "ADMIN".&lt;br&gt;Please note that if case-sensitive login is disabled and there are multiple Zabbix users with similar usernames (e.g., Admin and admin), the login for those users will always be denied with the following error message: "Authentication failed: supplied credentials are not unique."|
+|*Configure JIT provisioning*|Mark this checkbox to show options related to JIT user provisioning.|
+|*Group name attribute*|Specify the group name attribute for JIT user provisioning.|
+|*User name attribute*|Specify the user name attribute for JIT user provisioning.|
+|*User last name attribute*|Specify the user last name attribute for JIT user provisioning.|
+|*User group mapping*|Map a SAML user group pattern to Zabbix user group and user role.&lt;br&gt;This is required to determine what user group/role the provisioned user will get in Zabbix.&lt;br&gt;Click on *Add* to add a mapping.&lt;br&gt;The *SAML group pattern* field supports wildcards. The group name must match an existing group.&lt;br&gt;If a SAML user matches several Zabbix user groups, the user becomes a member of all of them.&lt;br&gt;If a user matches several Zabbix user roles, the user will get the highest permission level among them.|
+|*Media type mapping*|Map the user's SAML media attributes (e.g. email) to Zabbix user media for sending notifications.|
+|*Enable SCIM provisioning*|Mark this checkbox to enable SCIM 2.0 provisioning.|
+
+See examples of configuring SAML identity providers for sign-in and user provisioning into Zabbix with:
+
+-   [Microsoft Azure AD](/manual/appendix/install/azure_ad)
+-   [Okta](/manual/appendix/install/okta)
+-   [Onelogin](/manual/appendix/install/onelogin)</source>
+        <target>#### Configurando o Zabbix
+
+::: noteimportant
+É necessário instalar o php-openssl se você quiser
+usar autenticação SAML no frontend.
+:::
+
+Para usar a autenticação SAML, o Zabbix deve ser configurado da seguinte
+forma:
+
+1\. A chave privada e o certificado devem ser armazenados em
+*ui/conf/certs/*, a menos que caminhos personalizados sejam fornecidos em
+[zabbix.conf.php](#advanced-settings).
+
+Por padrão, o Zabbix procurará nos seguintes locais:
+
+-   ui/conf/certs/sp.key - arquivo de chave privada do SP
+-   ui/conf/certs/sp.crt - arquivo de certificado do SP
+-   ui/conf/certs/idp.crt - arquivo de certificado do IDP
+
+2\. Todas as configurações mais importantes podem ser feitas no frontend do Zabbix.
+No entanto, é possível especificar configurações adicionais no
+[arquivo de configuração](#advanced-settings).
+
+![](../../../../../../assets/en/manual/web_interface/frontend_sections/users/auth_saml.png)
+
+Parâmetros de configuração disponíveis no frontend do Zabbix:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Habilitar autenticação SAML*|Marque a caixa de seleção para habilitar a autenticação SAML.|
+|*Habilitar provisionamento JIT*|Marque a caixa de seleção para habilitar o provisionamento de usuário JIT.|
+|*IDP entity ID*|O identificador exclusivo da entidade dentro do provedor de identidade SAML.|
+|*SSO service URL*|A URL para a qual os usuários serão redirecionados ao fazer login.|
+|*SLO service URL*|A URL para a qual os usuários serão redirecionados ao fazer logout. Se deixado em branco, o serviço SLO não será usado.|
+|*Username attribute*|Atributo SAML a ser usado como nome de usuário ao fazer login no Zabbix.&lt;br&gt;A lista de valores suportados é determinada pelo provedor de identidade.&lt;br&gt;&lt;br&gt;Exemplos:&lt;br&gt;uid&lt;br&gt;userprincipalname&lt;br&gt;samaccountname&lt;br&gt;username&lt;br&gt;userusername&lt;br&gt;urn:oid:0.9.2342.19200300.100.1.1&lt;br&gt;urn:oid:1.3.6.1.4.1.5923.1.1.1.13&lt;br&gt;urn:oid:0.9.2342.19200300.100.1.44|
+|*SP entity ID*|O identificador exclusivo do provedor de serviço (se não corresponder, a operação será rejeitada).&lt;br&gt;É possível especificar uma URL ou qualquer string de dados.|
+|*SP name ID format*|Solicite um formato específico de name ID na resposta.&lt;br&gt;&lt;br&gt;Exemplos:&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:persistent&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:unspecified&lt;br&gt;urn:oasis:names:tc:SAML:2.0:nameid-format:transient|
+|*Sign*|Marque as caixas de seleção para selecionar as entidades para as quais a assinatura SAML deve ser habilitada:&lt;br&gt;*Mensagens*&lt;br&gt;*Declarações*&lt;br&gt;*Solicitações AuthN*&lt;br&gt;*Solicitações de logout*&lt;br&gt;*Respostas de logout*|
+|*Encrypt*|Marque as caixas de seleção para selecionar as entidades para as quais a criptografia SAML deve ser habilitada:&lt;br&gt;*Name ID*&lt;br&gt;*Declarações*|
+|*Login com diferenciação de maiúsculas/minúsculas*|Desmarque a caixa de seleção para desabilitar o login com diferenciação de maiúsculas/minúsculas para nomes de usuário (habilitado por padrão).&lt;br&gt;Desabilitar o login com diferenciação de maiúsculas/minúsculas permite, por exemplo, fazer login como "admin" mesmo que o usuário do Zabbix seja "Admin" ou "ADMIN".&lt;br&gt;Observe que, se o login com diferenciação de maiúsculas/minúsculas estiver desabilitado e houver vários usuários do Zabbix com nomes de usuário semelhantes (por exemplo, Admin e admin), o login para esses usuários será sempre negado com a seguinte mensagem de erro: "Falha na autenticação: as credenciais fornecidas não são exclusivas."|
+|*Configurar provisionamento JIT*|Marque esta caixa de seleção para exibir opções relacionadas ao provisionamento de usuário JIT.|
+|*Atributo de nome do grupo*|Especifique o atributo de nome do grupo para o provisionamento de usuário JIT.|
+|*Atributo de nome do usuário*|Especifique o atributo de nome do usuário para o provisionamento de usuário JIT.|
+|*Atributo de sobrenome do usuário*|Especifique o atributo de sobrenome do usuário para o provisionamento de usuário JIT.|
+|*Mapeamento de grupo de usuário*|Mapeie um padrão de grupo de usuário SAML para grupo de usuário e função de usuário do Zabbix.&lt;br&gt;Isto é necessário para determinar qual grupo/função de usuário o usuário provisionado terá no Zabbix.&lt;br&gt;Clique em *Adicionar* para adicionar um mapeamento.&lt;br&gt;O campo *Padrão de grupo SAML* suporta curingas. O nome do grupo deve corresponder a um grupo existente.&lt;br&gt;Se um usuário SAML corresponder a vários grupos de usuários do Zabbix, o usuário se tornará membro de todos eles.&lt;br&gt;Se um usuário corresponder a várias funções de usuário do Zabbix, o usuário terá o nível de permissão mais alto entre elas.|
+|*Mapeamento de tipo de mídia*|Mapeie os atributos de mídia SAML do usuário (por exemplo, e-mail) para a mídia de usuário do Zabbix para envio de notificações.|
+|*Habilitar provisionamento SCIM*|Marque esta caixa de seleção para habilitar o provisionamento SCIM 2.0.|
+
+Veja exemplos de configuração de provedores de identidade SAML para login e provisionamento de usuários no Zabbix com:
+
+-   [Microsoft Azure AD](/manual/appendix/install/azure_ad)
+-   [Okta](/manual/appendix/install/okta)
+-   [Onelogin](/manual/appendix/install/onelogin)</target>
+      </trans-unit>
+      <trans-unit id="d739be65" xml:space="preserve">
+        <source>
+#### Notes on SCIM provisioning
+
+For SCIM provisioning specify the path to the Zabbix frontend and append api_scim.php to it, on the identity provider side, i.e.:
+
+    https://&lt;path-to-zabbix-ui&gt;/api_scim.php
+
+User attributes that are used in Zabbix (username, user name, user lastname and media attributes) need to be added as custom attributes and, if necessary, external namespace should be the same as user schema: `urn:ietf:params:scim:schemas:core:2.0:User`.</source>
+        <target>#### Observações sobre o provisionamento SCIM
+
+Para o provisionamento SCIM, especifique o caminho para o frontend do Zabbix e adicione api_scim.php a ele, no lado do provedor de identidade, ou seja:
+
+    https://&lt;caminho-para-o-zabbix-ui&gt;/api_scim.php
+
+Os atributos de usuário que são usados no Zabbix (nome de usuário, nome, sobrenome e atributos de mídia) precisam ser adicionados como atributos personalizados e, se necessário, o namespace externo deve ser o mesmo do esquema de usuário: `urn:ietf:params:scim:schemas:core:2.0:User`.</target>
+      </trans-unit>
+      <trans-unit id="2c636ca1" xml:space="preserve">
+        <source>
+#### Advanced settings
+
+Additional SAML parameters can be configured in the Zabbix frontend configuration file (*zabbix.conf.php*):
+
+-   $SSO\['SP\_KEY'\] = '&lt;path to the SP private key file&gt;';
+-   $SSO\['SP\_CERT'\] = '&lt;path to the SP cert file&gt;';
+-   $SSO\['IDP\_CERT'\] = '&lt;path to the IDP cert file&gt;';
+-   $SSO\['SETTINGS'\]
+
+::: noteclassic
+The `$SSO['SETTINGS']` array must follow the same structure expected by the *SAML PHP Toolkit* library ([supplied](/manual/installation/requirements#frontend) with Zabbix).
+For a full description of available configuration options, refer to the official [library documentation](https://github.com/SAML-Toolkits/php-saml?tab=readme-ov-file#how-it-works).
+:::
+
+Only the following options can be set as part of $SSO\['SETTINGS'\]:
+
+-   *strict*
+-   *baseurl*
+-   *compress*
+-   *contactPerson*
+-   *organization*
+-   *sp* (only options specified in this list)
+    -   *attributeConsumingService*
+    -   *x509certNew*
+-   *idp* (only options specified in this list)
+    -   *singleLogoutService* (only one option)
+        -   *responseUrl*
+    -   *certFingerprint*
+    -   *certFingerprintAlgorithm*
+    -   *x509certMulti*
+-   *security* (only options specified in this list)
+    -   *signMetadata*
+    -   *wantNameId*
+    -   *requestedAuthnContext*
+    -   *requestedAuthnContextComparison*
+    -   *wantXMLValidation*
+    -   *relaxDestinationValidation*
+    -   *destinationStrictlyMatches*
+    -   *rejectUnsolicitedResponsesWithInResponseTo*
+    -   *signatureAlgorithm*
+    -   *digestAlgorithm*
+    -   *lowercaseUrlencoding*
+
+All other options will be taken from the database and cannot be overridden.
+The *debug* option will be ignored.
+
+In addition, if Zabbix UI is behind a proxy or a load balancer, the custom *use\_proxy\_headers* option can be used:
+
+-   *false* (default) - ignore the option;
+-   *true* - use X-Forwarded-\* HTTP headers for building the base URL.
+  
+If using a load balancer to connect to Zabbix instance, where the load balancer uses TLS/SSL and Zabbix does not, you must indicate 'baseurl', 'strict' and 'use_proxy_headers' parameters as follows:
+
+```php
+$SSO['SETTINGS'] = [
+    'strict' =&gt; false,
+    'baseurl' =&gt; 'https://zabbix.example.com/zabbix/',
+    'use_proxy_headers' =&gt; true
+];
+```
+
+**Configuration example:**
+
+```php
+$SSO['SETTINGS'] = [
+    'security' =&gt; [
+        'signatureAlgorithm' =&gt; 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha384'
+        'digestAlgorithm' =&gt; 'http://www.w3.org/2001/04/xmldsig-more#sha384',
+        // ...
+    ],
+    // ...
+];
+```</source>
+        <target>#### Configurações avançadas
+
+Parâmetros SAML adicionais podem ser configurados no arquivo de configuração do frontend do Zabbix (*zabbix.conf.php*):
+
+-   $SSO\['SP\_KEY'\] = '&lt;caminho para o arquivo de chave privada do SP&gt;';
+-   $SSO\['SP\_CERT'\] = '&lt;caminho para o arquivo de certificado do SP&gt;';
+-   $SSO\['IDP\_CERT'\] = '&lt;caminho para o arquivo de certificado do IDP&gt;';
+-   $SSO\['SETTINGS'\]
+
+::: noteclassic
+O array `$SSO['SETTINGS']` deve seguir a mesma estrutura esperada pela biblioteca *SAML PHP Toolkit* ([fornecida](/manual/installation/requirements#frontend) com o Zabbix).
+Para uma descrição completa das opções de configuração disponíveis, consulte a [documentação oficial da biblioteca](https://github.com/SAML-Toolkits/php-saml?tab=readme-ov-file#how-it-works).
+:::
+
+Apenas as seguintes opções podem ser definidas como parte de $SSO\['SETTINGS'\]:
+
+-   *strict*
+-   *baseurl*
+-   *compress*
+-   *contactPerson*
+-   *organization*
+-   *sp* (apenas opções especificadas nesta lista)
+    -   *attributeConsumingService*
+    -   *x509certNew*
+-   *idp* (apenas opções especificadas nesta lista)
+    -   *singleLogoutService* (apenas uma opção)
+        -   *responseUrl*
+    -   *certFingerprint*
+    -   *certFingerprintAlgorithm*
+    -   *x509certMulti*
+-   *security* (apenas opções especificadas nesta lista)
+    -   *signMetadata*
+    -   *wantNameId*
+    -   *requestedAuthnContext*
+    -   *requestedAuthnContextComparison*
+    -   *wantXMLValidation*
+    -   *relaxDestinationValidation*
+    -   *destinationStrictlyMatches*
+    -   *rejectUnsolicitedResponsesWithInResponseTo*
+    -   *signatureAlgorithm*
+    -   *digestAlgorithm*
+    -   *lowercaseUrlencoding*
+
+Todas as outras opções serão obtidas do banco de dados e não podem ser sobrescritas.
+A opção *debug* será ignorada.
+
+Além disso, se a interface do Zabbix estiver atrás de um proxy ou balanceador de carga, a opção personalizada *use\_proxy\_headers* pode ser usada:
+
+-   *false* (padrão) - ignora a opção;
+-   *true* - usa os cabeçalhos HTTP X-Forwarded-\* para construir a URL base.
+  
+Se estiver usando um balanceador de carga para conectar à instância do Zabbix, onde o balanceador de carga usa TLS/SSL e o Zabbix não, você deve indicar os parâmetros 'baseurl', 'strict' e 'use_proxy_headers' da seguinte forma:
+
+```php
+$SSO['SETTINGS'] = [
+    'strict' =&gt; false,
+    'baseurl' =&gt; 'https://zabbix.example.com/zabbix/',
+    'use_proxy_headers' =&gt; true
+];
+```
+
+**Exemplo de configuração:**
+
+```php
+$SSO['SETTINGS'] = [
+    'security' =&gt; [
+        'signatureAlgorithm' =&gt; 'http://www.w3.org/2001/04/xmldsig-more#rsa-sha384'
+        'digestAlgorithm' =&gt; 'http://www.w3.org/2001/04/xmldsig-more#sha384',
+        // ...
+    ],
+    // ...
+];
+```</target>
+      </trans-unit>
+      <trans-unit id="037df9d8" xml:space="preserve">
+        <source>
+##### Frontend configuration with Kerberos/ADFS
+
+The Zabbix frontend configuration file (*zabbix.conf.php*) can be used to configure SSO with Kerberos authentication and ADFS:
+
+```php
+$SSO['SETTINGS'] = [
+    'security' =&gt; [
+        'requestedAuthnContext' =&gt; [
+            'urn:oasis:names:tc:SAML:2.0:ac:classes:Kerberos',
+        ],
+        'requestedAuthnContextComparison' =&gt; 'exact'
+    ]
+]; 
+```
+
+In this case, in the SAML configuration *SP name ID* field set:
+
+    urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</source>
+        <target>##### Configuração do frontend com Kerberos/ADFS
+
+O arquivo de configuração do frontend do Zabbix (*zabbix.conf.php*) pode ser usado para configurar o SSO com autenticação Kerberos e ADFS:
+
+```php
+$SSO['SETTINGS'] = [
+    'security' =&gt; [
+        'requestedAuthnContext' =&gt; [
+            'urn:oasis:names:tc:SAML:2.0:ac:classes:Kerberos',
+        ],
+        'requestedAuthnContextComparison' =&gt; 'exact'
+    ]
+]; 
+```
+
+Neste caso, no campo de configuração SAML *SP name ID* defina:
+
+    urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

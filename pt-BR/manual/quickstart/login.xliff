@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/quickstart/login.md">
+    <body>
+      <trans-unit id="3f54a0e9" xml:space="preserve">
+        <source># 1 Login and configuring user</source>
+        <target># 1 Autenticando e configurando usuário</target>
+      </trans-unit>
+      <trans-unit id="f6cb6160" xml:space="preserve">
+        <source>#### Overview
+
+In this section, you will learn how to log in and set up a system user
+in Zabbix.</source>
+        <target>#### Visão geral
+
+Nesta seção você aprenderá como autenticar e configurar um usuário
+de sistema no Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="6cb1478f" xml:space="preserve">
+        <source>#### Login
+
+![](../../../assets/en/manual/quickstart/login.png){width="350"}
+
+This is the Zabbix welcome screen. Enter the user name **Admin** with
+password **zabbix** to log in as a [Zabbix
+superuser](/manual/config/users_and_usergroups/permissions). Access to
+all menu sections will be granted.
+
+For security reasons, it is strongly recommended to change the default 
+[password](/manual/web_interface/user_profile#user-profile) for the Admin account immediately after the first login.</source>
+        <target>#### Login
+
+![](../../../assets/en/manual/quickstart/login.png){width="350"}
+
+Esta é a tela de boas-vindas do Zabbix. Digite o nome de usuário **Admin** com a senha **zabbix** para fazer login como [superusuário do Zabbix](/manual/config/users_and_usergroups/permissions). O acesso a todas as seções do menu será concedido.
+
+Por motivos de segurança, é altamente recomendável alterar a [senha](/manual/web_interface/user_profile#user-profile) padrão da conta Admin imediatamente após o primeiro login.</target>
+      </trans-unit>
+      <trans-unit id="92493f62" xml:space="preserve">
+        <source>##### Persistent login
+To stay logged in for up to 30 days, select *Remember for 30 days* before clicking *Sign in*.
+
+Remember for 30 days enabled:
+
+  - Your session remains active for 30 days.
+  - [*Auto-logout*](/manual/web_interface/user_profile#user-profile) is overridden, keeping you signed in until the period ends.
+  - You will be auto‑logged in on future visits within 30 days without re‑entering credentials.
+
+Remember for 30 days disabled:
+
+  - Any previously enabled auto-login is cleared.
+  - Session will expire according to the configured *Auto‑logout* interval.</source>
+        <target>##### Login persistente
+Para permanecer logado por até 30 dias, selecione *Lembrar por 30 dias* antes de clicar em *Entrar*.
+
+Lembrar por 30 dias ativado:
+
+  - Sua sessão permanece ativa por 30 dias.
+  - O [*Logout automático*](/manual/web_interface/user_profile#user-profile) é substituído, mantendo você logado até o final do período.
+  - Você será logado automaticamente em visitas futuras dentro de 30 dias sem precisar digitar as credenciais novamente.
+
+Lembrar por 30 dias desativado:
+
+  - Qualquer login automático previamente ativado é removido.
+  - A sessão expirará de acordo com o intervalo de *Logout automático* configurado.</target>
+      </trans-unit>
+      <trans-unit id="ecf369b8" xml:space="preserve">
+        <source>##### Protection against brute force attacks
+
+In case of five consecutive failed login attempts, Zabbix interface will
+pause for 30 seconds in order to prevent brute force and dictionary
+attacks.
+
+The IP address of a failed login attempt will be displayed after a
+successful login.</source>
+        <target>##### Proteção contra ataques de força bruta
+
+No caso de cinco tentativas falhas de autenticação consecutivas, o Zabbix
+pausará por 30 segundos para prevenir ataques de força bruta e de dicionário.
+
+O endereço IP de uma tentativa de autenticação falha será exibido após uma
+autenticação bem-sucedida.</target>
+      </trans-unit>
+      <trans-unit id="6be209b3" xml:space="preserve">
+        <source>#### Adding user
+
+To view information about users, go to *Users → Users*.
+
+![](../../../assets/en/manual/quickstart/userlist.png){width="600"}
+
+To add a new user, click on *Create user*.
+
+In the new user form, make sure to add your user to one of the existing
+[user groups](/manual/config/users_and_usergroups/usergroup), for
+example 'Zabbix administrators'.
+
+![](../../../assets/en/manual/quickstart/new_user.png)
+
+All mandatory input fields are marked with a red asterisk.
+
+By default, new users have no media (notification delivery methods)
+defined for them. To create one, go to the 'Media' tab and click on
+*Add*.
+
+![](../../../assets/en/manual/quickstart/new_media.png)
+
+In this pop-up, enter an email address for the user.
+
+You can specify a time period when the medium will be active (see [Time
+period specification](/manual/appendix/time_period) page for a
+description of the format), by default a medium is always active. You
+can also customize [trigger severity](/manual/config/triggers/severity)
+levels for which the medium will be active, but leave all of them
+enabled for now.
+
+Click on *Add* to save the medium, then go to the Permissions tab.
+
+Permissions tab has a mandatory field *Role*. The role determines which
+frontend elements the user can view and which actions he is allowed to
+perform. Press Select and select one of the roles from the list. For
+example, select *Admin role* to allow access to all Zabbix frontend
+sections, except Administration. Later on, you can modify permissions or
+create more user roles. Upon selecting a role, permissions will appear
+in the same tab:
+
+![user\_permissions.png](../../../assets/en/manual/config/user_permissions.png){width="600"}
+
+
+Click *Add* in the user properties form to save the user. The new user
+appears in the userlist.
+
+![](../../../assets/en/manual/quickstart/userlist2.png){width="600"}</source>
+        <target>#### Adicionando usuário
+
+Para visualizar informações sobre usuários, vá para *Usuários → Usuários*.
+
+![](../../../assets/en/manual/quickstart/userlist.png){width="600"}
+
+Para adicionar um novo usuário, clique em *Criar usuário*.
+
+No formulário de novo usuário, certifique-se de adicionar seu usuário a um dos
+[grupos de usuários](/manual/config/users_and_usergroups/usergroup) existentes,
+por exemplo, 'Zabbix administrators'.
+
+![](../../../assets/en/manual/quickstart/new_user.png)
+
+Todos os campos obrigatórios estão marcados com um asterisco vermelho.
+
+Por padrão, novos usuários não têm mídias (métodos de entrega de notificação)
+definidas para eles. Para criar uma, vá até a aba 'Mídia' e clique em
+*Adicionar*.
+
+![](../../../assets/en/manual/quickstart/new_media.png)
+
+Neste pop-up, insira um endereço de e-mail para o usuário.
+
+Você pode especificar um período de tempo em que a mídia estará ativa (veja a página [Especificação de período de tempo](/manual/appendix/time_period) para uma
+descrição do formato), por padrão uma mídia está sempre ativa. Você
+também pode personalizar os níveis de [severidade do trigger](/manual/config/triggers/severity)
+para os quais a mídia estará ativa, mas deixe todos eles
+habilitados por enquanto.
+
+Clique em *Adicionar* para salvar a mídia e, em seguida, vá para a aba Permissões.
+
+A aba Permissões possui um campo obrigatório *Função*. A função determina quais
+elementos do frontend o usuário pode visualizar e quais ações ele tem permissão para
+executar. Pressione Selecionar e selecione uma das funções da lista. Por
+exemplo, selecione *Função de administrador* para permitir o acesso a todas as seções do frontend do Zabbix, exceto Administração. Posteriormente, você pode modificar as permissões ou criar mais funções de usuário. Ao selecionar uma função, as permissões aparecerão na mesma aba:
+
+![user\_permissions.png](../../../assets/en/manual/config/user_permissions.png){width="600"}
+
+
+Clique em *Adicionar* no formulário de propriedades do usuário para salvar o usuário. O novo usuário
+aparece na lista de usuários.
+
+![](../../../assets/en/manual/quickstart/userlist2.png){width="600"}</target>
+      </trans-unit>
+      <trans-unit id="6e8f46b1" xml:space="preserve">
+        <source>##### Adding permissions
+
+By default, a new user has no permissions to access hosts and templates. To grant the
+user rights, click on the group of the user in the *Groups* column (in
+this case - 'Zabbix administrators'). In the group properties form, go
+to the *Host permissions* tab to assign permissions to host groups.
+Click on ![](../../../assets/en/manual/config/add_link.png){class="nozoom"} for the host group selection field to be displayed:
+
+![](../../../assets/en/manual/quickstart/group_permissions.png){width="600"}
+
+Then click on *Select* next to the field to see the list of the host groups.
+This user is to have read-only access to *Linux servers* group,
+so mark the appropriate checkbox in the list and click on *Select* to confirm your choice.
+
+![](../../../assets/en/manual/quickstart/add_permissions.png){width="600"}
+
+Click the *Read* button to set the permission level and then *Update* to save the changes made to the user group configuration.
+
+To grant permissions to templates, you will need to switch to the *Template permissions* tab and specify template groups. 
+
+::: noteimportant
+In Zabbix, access rights to hosts and templates are assigned to
+[user groups](/manual/config/users_and_usergroups/usergroup), not
+individual users.
+:::
+
+Done! You may try to log in using the credentials of the new user.</source>
+        <target>##### Adicionando permissões
+
+Por padrão, um novo usuário não tem permissões para acessar hosts e templates. Para conceder direitos ao usuário, clique no grupo do usuário na coluna *Grupos* (neste caso - 'Zabbix administrators'). No formulário de propriedades do grupo, vá para a aba *Permissões de host* para atribuir permissões aos grupos de hosts. Clique em ![](../../../assets/en/manual/config/add_link.png){class="nozoom"} para que o campo de seleção de grupo de hosts seja exibido:
+
+![](../../../assets/en/manual/quickstart/group_permissions.png){width="600"}
+
+Em seguida, clique em *Selecionar* ao lado do campo para ver a lista de grupos de hosts.
+Este usuário terá acesso somente leitura ao grupo *Linux servers*,
+então marque a caixa de seleção apropriada na lista e clique em *Selecionar* para confirmar sua escolha.
+
+![](../../../assets/en/manual/quickstart/add_permissions.png){width="600"}
+
+Clique no botão *Leitura* para definir o nível de permissão e depois em *Atualizar* para salvar as alterações feitas na configuração do grupo de usuários.
+
+Para conceder permissões a templates, você precisará alternar para a aba *Permissões de template* e especificar os grupos de templates.
+
+::: noteimportant
+No Zabbix, os direitos de acesso a hosts e templates são atribuídos a
+[grupos de usuários](/manual/config/users_and_usergroups/usergroup), não a
+usuários individuais.
+:::
+
+Pronto! Você pode tentar fazer login usando as credenciais do novo usuário.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

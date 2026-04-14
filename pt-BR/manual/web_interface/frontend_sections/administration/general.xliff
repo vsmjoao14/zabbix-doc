@@ -1,0 +1,486 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/frontend_sections/administration/general.md">
+    <body>
+      <trans-unit id="fa0262ff" xml:space="preserve">
+        <source># 1 General</source>
+        <target># 1 Geral</target>
+      </trans-unit>
+      <trans-unit id="f36c2788" xml:space="preserve">
+        <source>#### Overview
+
+The *Administration → General* section contains a number of subsections
+for setting frontend-related defaults and customizing Zabbix.
+
+The list of available subsections appears upon pressing on *General* in
+the *Administration* menu section. It is also possible to switch between
+subsections by using the title dropdown in the top left corner.</source>
+        <target>#### Visão geral
+
+A seção *Administração → Geral* contém várias subseções para definir padrões relacionados ao frontend e personalizar o Zabbix.
+
+A lista de subseções disponíveis aparece ao pressionar *Geral* na seção de menu *Administração*. Também é possível alternar entre as subseções usando o menu suspenso de título no canto superior esquerdo.</target>
+      </trans-unit>
+      <trans-unit id="4513c0d7" xml:space="preserve">
+        <source>#### GUI
+
+This section provides customization of several frontend-related
+defaults.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_gui.png)
+
+Configuration parameters:
+
+|Parameter|Description|
+|--|--------|
+|*Default language*|Default language for users who have not specified a language in their profiles and guest users.&lt;br&gt;For more information, see [Installation of additional frontend languages](/manual/appendix/install/locales).|
+|*Default time zone*|Default [time zone](/manual/web_interface/time_zone#overview) for users who have not specified a time zone in their profiles and guest users.|
+|*Default theme*|Default theme for users who have not specified a theme in their profiles and guest users.|
+|*Limit for search and filter results*|Maximum amount of elements (rows) that will be displayed in a web-interface list, for example, in *Data collection &gt; Hosts*.&lt;br&gt;*Note*: If set to, for example, '50', only the first 50 elements will be displayed in all affected frontend lists. If some list contains more than fifty elements, the indication of that will be the '+' sign in *"Displaying 1 to 50 of **50+** found"*. Also, if filtering is used and still there are more than 50 matches, only the first 50 will be displayed.&lt;br&gt;Note that increasing the value of this parameter may lead to decreased performance and increased memory consumption on the web server side.|
+|*Max number of columns&lt;br&gt;and rows in overview tables*|Maximum number of columns and rows to display in Data overview and Trigger overview dashboard widgets. The same limit applies to both columns and rows. If more rows and/or columns than shown exist, the system will display a warning at the bottom of the table: "Not all results are displayed. Please provide more specific search criteria."|
+|*Max count of elements&lt;br&gt;to show inside table cell*|For entries that are displayed in a single table cell, no more than configured here will be shown.|
+|*Show warning if Zabbix server is down*|This parameter enables a warning message to be displayed in a browser window if the Zabbix server cannot be reached (possibly down). The message remains visible even if the user scrolls down the page. When hovered over, the message is temporarily hidden to reveal the contents underneath it.|
+|*Working time*|This system-wide parameter defines working hours. In graphs, working time is displayed as a white background and non-working time is displayed as gray.&lt;br&gt;See [Time period specification](/manual/appendix/time_period) page for description of the time format.&lt;br&gt;[User macros](/manual/config/macros/user_macros) are supported.|
+|*Show technical errors*|If checked, all registered users will be able to see technical errors (PHP/SQL). If unchecked, the information is only available to [Zabbix Super Admins](/manual/web_interface/frontend_sections/users/user_list#users-1) and users belonging to the user groups with enabled [debug mode](/manual/web_interface/debug_mode).|
+|*Max history display period*|Maximum time period for which to display historical data in *Monitoring &gt; Latest data*, host [web scenario](/manual/web_interface/frontend_sections/monitoring/hosts/web) information in *Monitoring &gt; Hosts*, and in the *Data overview* dashboard widget.&lt;br&gt;Allowed range: 24 hours (default) - 1 week. [Time suffixes](/manual/appendix/suffixes), e.g. 1w (one week), 36h (36 hours), are supported.|
+|*Time filter default period*|Time period to be used in graphs and dashboards by default. Allowed range: 1 minute - 10 years (default: 1 hour).&lt;br&gt;[Time suffixes](/manual/appendix/suffixes), e.g. 10m (ten minutes), 5w (five weeks), are supported.&lt;br&gt;Note: when a user changes the time period while viewing a graph, this time period is stored as user preference, replacing the global default or a previous user selection.|
+|*Max period for time selector*|Maximum available time period for graphs and dashboards. Users will not be able to visualize older data. Allowed range: 1 year - 10 years (default: 2 years).&lt;br&gt;[Time suffixes](/manual/appendix/suffixes), e.g. 1y (one year), 365w (365 weeks), are supported.|</source>
+        <target>#### GUI
+
+Esta seção fornece a personalização de vários padrões relacionados ao frontend.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_gui.png)
+
+Parâmetros de configuração:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Idioma padrão*|Idioma padrão para usuários que não especificaram um idioma em seus perfis e usuários convidados.&lt;br&gt;Para mais informações, consulte [Instalação de idiomas adicionais do frontend](/manual/appendix/install/locales).|
+|*Fuso horário padrão*|[Fuso horário](/manual/web_interface/time_zone#overview) padrão para usuários que não especificaram um fuso horário em seus perfis e usuários convidados.|
+|*Tema padrão*|Tema padrão para usuários que não especificaram um tema em seus perfis e usuários convidados.|
+|*Limite para resultados de pesquisa e filtro*|Quantidade máxima de elementos (linhas) que serão exibidos em uma lista da interface web, por exemplo, em *Coleta de dados &gt; Hosts*.&lt;br&gt;*Nota*: Se definido, por exemplo, como '50', apenas os primeiros 50 elementos serão exibidos em todas as listas afetadas do frontend. Se alguma lista contiver mais de cinquenta elementos, a indicação disso será o sinal '+' em *"Exibindo de 1 a 50 de **50+** encontrados"*. Além disso, se o filtro for usado e ainda houver mais de 50 correspondências, apenas as primeiras 50 serão exibidas.&lt;br&gt;Observe que aumentar o valor deste parâmetro pode levar à diminuição do desempenho e ao aumento do consumo de memória no lado do servidor web.|
+|*Número máximo de colunas&lt;br&gt;e linhas nas tabelas de visão geral*|Número máximo de colunas e linhas a serem exibidas nos widgets de painel Visão geral de dados e Visão geral de triggers. O mesmo limite se aplica tanto às colunas quanto às linhas. Se existirem mais linhas e/ou colunas do que as exibidas, o sistema exibirá um aviso na parte inferior da tabela: "Nem todos os resultados são exibidos. Por favor, forneça critérios de pesquisa mais específicos."|
+|*Quantidade máxima de elementos&lt;br&gt;para mostrar dentro da célula da tabela*|Para entradas que são exibidas em uma única célula da tabela, não serão mostradas mais do que o configurado aqui.|
+|*Exibir aviso se o Zabbix server estiver inativo*|Este parâmetro permite que uma mensagem de aviso seja exibida em uma janela do navegador se o Zabbix server não puder ser alcançado (possivelmente inativo). A mensagem permanece visível mesmo se o usuário rolar a página para baixo. Ao passar o mouse sobre ela, a mensagem é temporariamente ocultada para revelar o conteúdo abaixo dela.|
+|*Horário de trabalho*|Este parâmetro do sistema define o horário de trabalho. Nos gráficos, o horário de trabalho é exibido como fundo branco e o horário fora do expediente é exibido como cinza.&lt;br&gt;Consulte a página [Especificação do período de tempo](/manual/appendix/time_period) para descrição do formato de tempo.&lt;br&gt;[Macros de usuário](/manual/config/macros/user_macros) são suportadas.|
+|*Exibir erros técnicos*|Se marcado, todos os usuários registrados poderão ver erros técnicos (PHP/SQL). Se desmarcado, as informações estarão disponíveis apenas para [Zabbix Super Admins](/manual/web_interface/frontend_sections/users/user_list#users-1) e usuários pertencentes a grupos de usuários com [modo de depuração](/manual/web_interface/debug_mode) ativado.|
+|*Período máximo de exibição do histórico*|Período máximo de tempo para exibir dados históricos em *Monitoramento &gt; Últimos dados*, informações do [cenário web](/manual/web_interface/frontend_sections/monitoring/hosts/web) do host em *Monitoramento &gt; Hosts* e no widget de painel *Visão geral de dados*.&lt;br&gt;Intervalo permitido: 24 horas (padrão) - 1 semana. [Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 1w (uma semana), 36h (36 horas), são suportados.|
+|*Período padrão do filtro de tempo*|Período de tempo a ser usado em gráficos e painéis por padrão. Intervalo permitido: 1 minuto - 10 anos (padrão: 1 hora).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 10m (dez minutos), 5w (cinco semanas), são suportados.&lt;br&gt;Nota: quando um usuário altera o período de tempo ao visualizar um gráfico, esse período de tempo é armazenado como preferência do usuário, substituindo o padrão global ou uma seleção anterior do usuário.|
+|*Período máximo para o seletor de tempo*|Período máximo disponível para gráficos e painéis. Os usuários não poderão visualizar dados mais antigos. Intervalo permitido: 1 ano - 10 anos (padrão: 2 anos).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 1y (um ano), 365w (365 semanas), são suportados.|</target>
+      </trans-unit>
+      <trans-unit id="2cf4d492" xml:space="preserve">
+        <source>#### Autoregistration
+
+In this section, you can configure the encryption level for active agent
+autoregistration.
+
+![adm\_autoreg2.png](../../../../../assets/en/manual/web_interface/frontend_sections/administration/adm_autoreg2.png)
+
+Parameters marked with an asterisk are mandatory.
+
+Configuration parameters:
+
+|Parameter|Description|
+|--|--------|
+|*Encryption level*|Select one or both options for encryption level:&lt;br&gt;**No encryption** - unencrypted connections are allowed&lt;br&gt;**PSK** - TLS encrypted connections with a pre-shared key are allowed|
+|*PSK identity*|Enter the pre-shared key identity string.&lt;br&gt;This field is only available if 'PSK' is selected as *Encryption level*.&lt;br&gt;Do not put sensitive information in the PSK identity, it is transmitted unencrypted over the network to inform a receiver which PSK to use.|
+|*PSK*|Enter the pre-shared key (an even number of hexadecimal characters).&lt;br&gt;Maximum length: 512 hex-digits (256-byte PSK) if Zabbix uses GnuTLS or OpenSSL library, 64 hex-digits (32-byte PSK) if Zabbix uses mbed TLS (PolarSSL) library.&lt;br&gt;Example: 1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952&lt;br&gt;This field is only available if 'PSK' is selected as *Encryption level*.|
+
+See also: [Secure
+autoregistration](/manual/discovery/auto_registration#secure_autoregistration)</source>
+        <target>#### Autoregistro
+
+Nesta seção, você pode configurar o nível de criptografia para o autoregistro de agent ativo.
+
+![adm\_autoreg2.png](../../../../../assets/en/manual/web_interface/frontend_sections/administration/adm_autoreg2.png)
+
+Os parâmetros marcados com um asterisco são obrigatórios.
+
+Parâmetros de configuração:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nível de criptografia*|Selecione uma ou ambas as opções para o nível de criptografia:&lt;br&gt;**Sem criptografia** - conexões não criptografadas são permitidas&lt;br&gt;**PSK** - conexões criptografadas TLS com uma chave pré-compartilhada são permitidas|
+|*Identidade PSK*|Insira a string de identidade da chave pré-compartilhada.&lt;br&gt;Este campo só está disponível se 'PSK' for selecionado como *Nível de criptografia*.&lt;br&gt;Não coloque informações confidenciais na identidade PSK, pois ela é transmitida sem criptografia pela rede para informar ao receptor qual PSK usar.|
+|*PSK*|Insira a chave pré-compartilhada (um número par de caracteres hexadecimais).&lt;br&gt;Comprimento máximo: 512 dígitos hexadecimais (PSK de 256 bytes) se o Zabbix usar a biblioteca GnuTLS ou OpenSSL, 64 dígitos hexadecimais (PSK de 32 bytes) se o Zabbix usar a biblioteca mbed TLS (PolarSSL).&lt;br&gt;Exemplo: 1f87b595725ac58dd977beef14b97461a7c1045b9a1c963065002c5473194952&lt;br&gt;Este campo só está disponível se 'PSK' for selecionado como *Nível de criptografia*.|
+
+Veja também: [Autoregistro seguro](/manual/discovery/auto_registration#secure_autoregistration)</target>
+      </trans-unit>
+      <trans-unit id="5efe6051" xml:space="preserve">
+        <source>#### Timeouts
+
+In this section, it is possible to set global item-type timeouts and network timeouts.
+All fields in this form are mandatory.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/global_timeout.png)
+
+|Parameter|&lt;|Description|
+|-|-|--------|
+|*Timeouts for item types*|&lt;|How many seconds to wait for a response from a monitored item (based on its type).&lt;br&gt;Allowed range: 1 - 600s (default: 3s; default for [Browser](/manual/config/items/itemtypes/browser) item type: 60s).&lt;br&gt;[Time suffixes](/manual/appendix/suffixes#time-suffixes), e.g. 30s, 1m, and [user macros](/manual/config/macros/user_macros) are supported.&lt;br&gt;&lt;br&gt;Supported item types:&lt;br&gt;- [Zabbix agent](/manual/config/items/itemtypes/zabbix_agent) (both passive and active checks)&lt;br&gt;- [Simple check](/manual/config/items/itemtypes/simple_checks) (except `icmpping*`, `vmware.*` items)&lt;br&gt;- [SNMP agent](/manual/config/items/itemtypes/snmp) (only for SNMP `walk[OID]` and `get[OID]` items)&lt;br&gt;- [External check](/manual/config/items/itemtypes/external)&lt;br&gt;- [Database monitor](/manual/config/items/itemtypes/odbc_checks)&lt;br&gt;- [HTTP agent](/manual/config/items/itemtypes/http)&lt;br&gt;- [SSH agent](/manual/config/items/itemtypes/ssh_checks)&lt;br&gt;- [TELNET agent](/manual/config/items/itemtypes/telnet_checks)&lt;br&gt;- [Script](/manual/config/items/itemtypes/script)&lt;br&gt;- [Browser](/manual/config/items/itemtypes/browser)&lt;br&gt;&lt;br&gt;Note that if a proxy is used and has timeouts [configured](/manual/distributed_monitoring/proxies#adding-proxies), the timeout settings of the proxy will override the global ones. If there are timeouts set for specific [items](/manual/config/items/item#configuration), they will override the proxy and global settings.|
+|*Network timeouts for UI*|&lt;|&lt;|
+| |*Communication*|How many seconds to wait before closing an idle socket (if a connection to Zabbix server has been established earlier, but frontend cannot finish data reading/sending operation during this time, the connection will be dropped). Allowed range: 1 - 300s (default: 3s).|
+|^|*Connection*|How many seconds to wait before stopping an attempt to connect to Zabbix server. Allowed range: 1 - 30s (default: 3s).|
+|^|*Media type test*|How many seconds to wait for a response when testing a media type. Allowed range: 1 - 300s (default: 65s).|
+|^|*Script execution*|How many seconds to wait for a response when executing a script. Allowed range: 1 - 300s (default: 60s).&lt;br&gt;This timeout is for the entire script execution chain, which can be of various length. For example, if the script is executed on the agent, it is a roundtrip through server (possibly also proxy) to the agent and back.&lt;br&gt;For scripts that are executed on the agent, the [server](/manual/appendix/config/zabbix_server#timeout) or [proxy]((/manual/appendix/config/zabbix_proxy#timeout)) timeout applies.&lt;br&gt;For scripts that are executed on an active agent only, it is likely that the default server/proxy timeout must be raised. The server/proxy timeout must be higher than the active check refresh frequency, otherwise the server/proxy timeout may be exceeded before the active agent even receives the script.&lt;br&gt;See also: [Script timeout](/manual/web_interface/frontend_sections/alerts/scripts#script-timeout)|
+|^|*Item test*|How many seconds to wait for returned data when testing an item. Allowed range: 1 - 600s (default: 60s).|
+|^|*Scheduled report test*|How many seconds to wait for returned data when testing a scheduled report. Allowed range: 1 - 300s (default: 60s).|</source>
+        <target>#### Timeouts
+
+Nesta seção, é possível definir timeouts globais por tipo de item e timeouts de rede.
+Todos os campos deste formulário são obrigatórios.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/global_timeout.png)
+
+|Parâmetro|&lt;|Descrição|
+|-|-|--------|
+|*Timeouts para tipos de item*|&lt;|Quantos segundos esperar por uma resposta de um item monitorado (com base em seu tipo).&lt;br&gt;Intervalo permitido: 1 - 600s (padrão: 3s; padrão para o tipo de item [Browser](/manual/config/items/itemtypes/browser): 60s).&lt;br&gt;[Sufixos de tempo](/manual/appendix/suffixes#time-suffixes), por exemplo, 30s, 1m, e [macros de usuário](/manual/config/macros/user_macros) são suportados.&lt;br&gt;&lt;br&gt;Tipos de item suportados:&lt;br&gt;- [Zabbix agent](/manual/config/items/itemtypes/zabbix_agent) (checagens passivas e ativas)&lt;br&gt;- [Simple check](/manual/config/items/itemtypes/simple_checks) (exceto itens `icmpping*`, `vmware.*`)&lt;br&gt;- [SNMP agent](/manual/config/items/itemtypes/snmp) (apenas para itens SNMP `walk[OID]` e `get[OID]`)&lt;br&gt;- [External check](/manual/config/items/itemtypes/external)&lt;br&gt;- [Database monitor](/manual/config/items/itemtypes/odbc_checks)&lt;br&gt;- [HTTP agent](/manual/config/items/itemtypes/http)&lt;br&gt;- [SSH agent](/manual/config/items/itemtypes/ssh_checks)&lt;br&gt;- [TELNET agent](/manual/config/items/itemtypes/telnet_checks)&lt;br&gt;- [Script](/manual/config/items/itemtypes/script)&lt;br&gt;- [Browser](/manual/config/items/itemtypes/browser)&lt;br&gt;&lt;br&gt;Observe que, se um proxy for usado e tiver timeouts [configurados](/manual/distributed_monitoring/proxies#adding-proxies), as configurações de timeout do proxy substituirão as globais. Se houver timeouts definidos para [itens](/manual/config/items/item#configuration) específicos, eles substituirão as configurações do proxy e globais.|
+|*Timeouts de rede para a UI*|&lt;|&lt;|
+| |*Comunicação*|Quantos segundos esperar antes de fechar um socket ocioso (se uma conexão com o Zabbix server foi estabelecida anteriormente, mas o frontend não consegue concluir a operação de leitura/envio de dados durante esse tempo, a conexão será encerrada). Intervalo permitido: 1 - 300s (padrão: 3s).|
+|^|*Conexão*|Quantos segundos esperar antes de interromper uma tentativa de conexão com o Zabbix server. Intervalo permitido: 1 - 30s (padrão: 3s).|
+|^|*Teste de tipo de mídia*|Quantos segundos esperar por uma resposta ao testar um tipo de mídia. Intervalo permitido: 1 - 300s (padrão: 65s).|
+|^|*Execução de script*|Quantos segundos esperar por uma resposta ao executar um script. Intervalo permitido: 1 - 300s (padrão: 60s).&lt;br&gt;Esse timeout é para toda a cadeia de execução do script, que pode ter vários comprimentos. Por exemplo, se o script for executado no agent, é uma viagem de ida e volta pelo server (possivelmente também proxy) até o agent e de volta.&lt;br&gt;Para scripts executados no agent, o timeout do [server](/manual/appendix/config/zabbix_server#timeout) ou do [proxy]((/manual/appendix/config/zabbix_proxy#timeout)) se aplica.&lt;br&gt;Para scripts executados apenas em agent ativo, é provável que o timeout padrão do server/proxy precise ser aumentado. O timeout do server/proxy deve ser maior que a frequência de atualização da checagem ativa, caso contrário, o timeout do server/proxy pode ser excedido antes mesmo que o agent ativo receba o script.&lt;br&gt;Veja também: [Timeout de script](/manual/web_interface/frontend_sections/alerts/scripts#script-timeout)|
+|^|*Teste de item*|Quantos segundos esperar pelos dados retornados ao testar um item. Intervalo permitido: 1 - 600s (padrão: 60s).|
+|^|*Teste de relatório agendado*|Quantos segundos esperar pelos dados retornados ao testar um relatório agendado. Intervalo permitido: 1 - 300s (padrão: 60s).|</target>
+      </trans-unit>
+      <trans-unit id="6905e224" xml:space="preserve">
+        <source>#### Images
+
+The Images section displays all the images available in Zabbix. Images
+are stored in the database.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_images.png){width="600"}
+
+The *Type* dropdown allows you to switch between icon and background
+images:
+
+-   Icons are used to display [network
+    map](/manual/config/visualization/maps/map) elements
+-   Backgrounds are used as background images of network maps
+
+**Adding image**
+
+You can add your own image by clicking on the *Create icon* or *Create
+background* button in the top right corner.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_img_upload.png)
+
+Image attributes:
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Unique name of an image.|
+|*Upload*|Select the file (PNG, JPEG, GIF, or WebP) from a local system to be uploaded to Zabbix.&lt;br&gt;*Note* that it may be possible to upload other formats that will be converted to PNG during upload. GD library is used for image processing, therefore formats that are supported depend on the library version used (2.0.28 or higher is required by Zabbix).|
+
+::: noteclassic
+Maximum size of the upload file is limited by the value of
+ZBX\_MAX\_IMAGE\_SIZE that is 1024x1024 bytes or 1 MB.
+
+The upload of an image may fail if the image size is close to 1 MB and
+the `max_allowed_packet` MySQL configuration parameter is at a default
+of 1MB. In this case, increase the
+[max\_allowed\_packet](http://dev.mysql.com/doc/refman/5.5/en/server-system-variables.html#sysvar_max_allowed_packet)
+parameter.
+:::</source>
+        <target>#### Imagens
+
+A seção Imagens exibe todas as imagens disponíveis no Zabbix. As imagens são armazenadas no banco de dados.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_images.png){width="600"}
+
+O menu suspenso *Tipo* permite alternar entre ícones e imagens de fundo:
+
+-   Ícones são usados para exibir elementos de [mapas de rede](/manual/config/visualization/maps/map)
+-   Fundos são usados como imagens de fundo dos mapas de rede
+
+**Adicionando imagem**
+
+Você pode adicionar sua própria imagem clicando no botão *Criar ícone* ou *Criar fundo* no canto superior direito.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_img_upload.png)
+
+Atributos da imagem:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome exclusivo da imagem.|
+|*Upload*|Selecione o arquivo (PNG, JPEG, GIF ou WebP) do sistema local para ser enviado ao Zabbix.&lt;br&gt;*Observação*: pode ser possível enviar outros formatos que serão convertidos para PNG durante o upload. A biblioteca GD é usada para o processamento de imagens, portanto, os formatos suportados dependem da versão da biblioteca utilizada (o Zabbix requer a versão 2.0.28 ou superior).|
+
+::: noteclassic
+O tamanho máximo do arquivo de upload é limitado pelo valor de ZBX\_MAX\_IMAGE\_SIZE, que é de 1024x1024 bytes ou 1 MB.
+
+O upload de uma imagem pode falhar se o tamanho da imagem estiver próximo de 1 MB e o parâmetro de configuração do MySQL `max_allowed_packet` estiver no padrão de 1 MB. Nesse caso, aumente o parâmetro [max\_allowed\_packet](http://dev.mysql.com/doc/refman/5.5/en/server-system-variables.html#sysvar_max_allowed_packet).
+:::</target>
+      </trans-unit>
+      <trans-unit id="f8d0c75f" xml:space="preserve">
+        <source>#### Icon mapping
+
+This section allows creating the mapping of certain hosts with certain
+icons. Host inventory field information is used to create the mapping.
+
+The mappings can then be used in [network map
+configuration](/manual/config/visualization/maps/map) to assign
+appropriate icons to matching hosts automatically.
+
+To create a new icon map, click on *Create icon map* in the top right
+corner.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_icon_map.png){width="600"}
+
+Configuration parameters:
+
+|Parameter|Description|
+|--|--------|
+|*Name*|Unique name of icon map.|
+|*Mappings*|A list of mappings. The order of mappings determines which one will have priority. You can move mappings up and down the list with drag-and-drop.|
+|*Inventory field*|Host inventory field that will be looked into to seek a match.|
+|*Expression*|Regular expression describing the match.|
+|*Icon*|Icon to use if a match for the expression is found.|
+|*Default*|Default icon to use.|</source>
+        <target>#### Mapeamento de ícones
+
+Esta seção permite criar o mapeamento de determinados hosts com determinados ícones. As informações do campo de inventário do host são usadas para criar o mapeamento.
+
+Os mapeamentos podem então ser usados na [configuração do mapa de rede](/manual/config/visualization/maps/map) para atribuir automaticamente ícones apropriados aos hosts correspondentes.
+
+Para criar um novo mapa de ícones, clique em *Criar mapa de ícones* no canto superior direito.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_icon_map.png){width="600"}
+
+Parâmetros de configuração:
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Nome*|Nome exclusivo do mapa de ícones.|
+|*Mapeamentos*|Uma lista de mapeamentos. A ordem dos mapeamentos determina qual terá prioridade. Você pode mover os mapeamentos para cima e para baixo na lista com arrastar e soltar.|
+|*Campo de inventário*|Campo de inventário do host que será analisado para buscar uma correspondência.|
+|*Expressão*|Expressão regular que descreve a correspondência.|
+|*Ícone*|Ícone a ser usado se uma correspondência para a expressão for encontrada.|
+|*Padrão*|Ícone padrão a ser usado.|</target>
+      </trans-unit>
+      <trans-unit id="b9fd47e9" xml:space="preserve">
+        <source>#### Regular expressions
+
+This section allows creating custom regular expressions that can be used
+in several places in the frontend. See [Regular
+expressions](/manual/regular_expressions) section for details.</source>
+        <target>#### Expressões regulares
+
+Esta seção permite criar expressões regulares personalizadas que podem ser usadas em vários lugares no frontend. Veja a seção [Expressões regulares](/manual/regular_expressions) para mais detalhes.</target>
+      </trans-unit>
+      <trans-unit id="cca854b5" xml:space="preserve">
+        <source>#### Trigger displaying options
+
+This section allows customizing how trigger status is displayed in the
+frontend and [trigger severity](/manual/config/triggers/severity) names
+and colors.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_triggers.png)
+
+|Parameter|Description|
+|--|--------|
+|*Use custom event status colors*|Checking this parameter turns on the customization of colors for acknowledged/unacknowledged problems.|
+|*Unacknowledged PROBLEM events*,&lt;br&gt;*Acknowledged PROBLEM events*,&lt;br&gt;*Unacknowledged RESOLVED events*,&lt;br&gt;*Acknowledged RESOLVED events*|Enter new color code or click on the color to select a new one from the provided palette.&lt;br&gt;If *blinking* checkbox is marked, triggers will blink for some time upon the status change to become more visible.|
+|*Display OK triggers for*|Time period for displaying OK triggers. Allowed range: 0 - 24 hours. [Time suffixes](/manual/appendix/suffixes), e.g. 5m, 2h, 1d, are supported.|
+|*On status change triggers blink for*|Length of trigger blinking. Allowed range: 0 - 24 hours. [Time suffixes](/manual/appendix/suffixes), e.g. 5m, 2h, 1d, are supported.|
+|*Not classified*,&lt;br&gt;*Information*,&lt;br&gt;*Warning*,&lt;br&gt;*Average*,&lt;br&gt;*High*,&lt;br&gt;*Disaster*|Custom severity names and/or colors to display instead of system default.&lt;br&gt;Enter new color code or click on the color to select a new one from the provided palette.&lt;br&gt;&lt;br&gt;Note that custom severity names entered here will be used in all locales. If you need to translate them to other languages for certain users, see [Customizing trigger severities](/manual/config/triggers/customseverities) page.|</source>
+        <target>#### Opções de exibição de trigger
+
+Esta seção permite personalizar como o status do trigger é exibido no
+frontend e os nomes e cores da [severidade do trigger](/manual/config/triggers/severity).
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_triggers.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Usar cores personalizadas para status de evento*|Ao marcar este parâmetro, ativa-se a personalização das cores para problemas reconhecidos/não reconhecidos.|
+|*Eventos de PROBLEMA não reconhecidos*,&lt;br&gt;*Eventos de PROBLEMA reconhecidos*,&lt;br&gt;*Eventos de RESOLVIDO não reconhecidos*,&lt;br&gt;*Eventos de RESOLVIDO reconhecidos*|Digite um novo código de cor ou clique na cor para selecionar uma nova na paleta fornecida.&lt;br&gt;Se a caixa de seleção *piscando* estiver marcada, os triggers piscarão por algum tempo após a mudança de status para se tornarem mais visíveis.|
+|*Exibir triggers OK por*|Período de tempo para exibir triggers OK. Faixa permitida: 0 - 24 horas. [Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 5m, 2h, 1d, são suportados.|
+|*Ao mudar o status, triggers piscam por*|Duração do piscar do trigger. Faixa permitida: 0 - 24 horas. [Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 5m, 2h, 1d, são suportados.|
+|*Não classificado*,&lt;br&gt;*Informação*,&lt;br&gt;*Aviso*,&lt;br&gt;*Média*,&lt;br&gt;*Alta*,&lt;br&gt;*Desastre*|Nomes e/ou cores de severidade personalizados para exibir em vez do padrão do sistema.&lt;br&gt;Digite um novo código de cor ou clique na cor para selecionar uma nova na paleta fornecida.&lt;br&gt;&lt;br&gt;Observe que os nomes de severidade personalizados inseridos aqui serão usados em todos os idiomas. Se você precisar traduzi-los para outros idiomas para determinados usuários, consulte a página [Personalizando severidades de trigger](/manual/config/triggers/customseverities).|</target>
+      </trans-unit>
+      <trans-unit id="09d9d657" xml:space="preserve">
+        <source>#### Geographical maps
+
+This section allows selecting geographical map tile service provider and
+configuring service provider settings for the Geomap [dashboard
+widget](/manual/web_interface/frontend_sections/dashboards/widgets/geomap).
+To provide visualization using the geographical maps, Zabbix uses
+open-source JavaScript interactive maps library Leaflet. Please note
+that Zabbix has no control over the quality of images provided by
+third-party tile providers, including the predefined tile providers.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/geo_maps.png)
+
+|Parameter|Description|
+|--|--------|
+|Tile provider|Select one of the available tile service providers or select *Other* to add another tile provider or self-hosted tiles (see [Using a custom tile service provider](#using_a_custom_tile_service_provider)).|
+|Tile URL|The URL template (up to 2048 characters) for loading and displaying the tile layer on geographical maps.&lt;br&gt;This field is editable only if *Tile provider* is set to *Other*.&lt;br&gt;&lt;br&gt;The following placeholders are supported:&lt;br&gt;*{s}* represents one of the available subdomains;&lt;br&gt;*{z}* represents zoom level parameter in the URL;&lt;br&gt;*{x}* and *{y}* represent tile coordinates;&lt;br&gt;*{r}* can be used to add "\@2x" to the URL to load retina tiles.&lt;br&gt;&lt;br&gt;Example: `https://{s}.example.com/{z}/{x}/{y}{r}.png`|
+|Attribution text|Tile provider attribution text to be displayed in a small text box on the map. This field is visible only if *Tile provider* is set to *Other*.|
+|Max zoom level|Maximum zoom level of the map. This field is editable only if *Tile provider* is set to *Other*.|</source>
+        <target>#### Mapas geográficos
+
+Esta seção permite selecionar o provedor de serviço de mapas geográficos e configurar as configurações do provedor de serviço para o [widget de mapa geográfico](/manual/web_interface/frontend_sections/dashboards/widgets/geomap) do dashboard.
+Para fornecer visualização usando mapas geográficos, o Zabbix utiliza a biblioteca de mapas interativos JavaScript de código aberto Leaflet. Observe que o Zabbix não tem controle sobre a qualidade das imagens fornecidas por provedores de tiles de terceiros, incluindo os provedores de tiles predefinidos.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/geo_maps.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|Tile provider|Selecione um dos provedores de serviço de tiles disponíveis ou selecione *Outro* para adicionar outro provedor de tiles ou tiles hospedados localmente (veja [Usando um provedor de serviço de tiles personalizado](#using_a_custom_tile_service_provider)).|
+|Tile URL|O template de URL (até 2048 caracteres) para carregar e exibir a camada de tiles nos mapas geográficos.&lt;br&gt;Este campo é editável apenas se o *Tile provider* estiver definido como *Outro*.&lt;br&gt;&lt;br&gt;Os seguintes placeholders são suportados:&lt;br&gt;*{s}* representa um dos subdomínios disponíveis;&lt;br&gt;*{z}* representa o parâmetro de nível de zoom na URL;&lt;br&gt;*{x}* e *{y}* representam as coordenadas do tile;&lt;br&gt;*{r}* pode ser usado para adicionar "\@2x" à URL para carregar tiles retina.&lt;br&gt;&lt;br&gt;Exemplo: `https://{s}.example.com/{z}/{x}/{y}{r}.png`|
+|Attribution text|Texto de atribuição do provedor de tiles a ser exibido em uma pequena caixa de texto no mapa. Este campo é visível apenas se o *Tile provider* estiver definido como *Outro*.|
+|Max zoom level|Nível máximo de zoom do mapa. Este campo é editável apenas se o *Tile provider* estiver definido como *Outro*.|</target>
+      </trans-unit>
+      <trans-unit id="ef76d5b4" xml:space="preserve">
+        <source>##### Using a custom tile service provider
+
+The Geomap widget is capable to load raster tile images from a custom
+self-hosted or a third-party tile provider service. To use a custom
+third-party tile provider service or a self-hosted tile folder or
+server, select *Other* in the *Tile provider* field and specify the
+custom URL in the *Tile URL* field using proper placeholders.</source>
+        <target>##### Usando um provedor de serviço de tile personalizado
+
+O widget Geomap é capaz de carregar imagens de tile raster de um serviço de provedor de tile personalizado, auto-hospedado ou de terceiros. Para usar um serviço de provedor de tile de terceiros personalizado ou uma pasta ou servidor de tile auto-hospedado, selecione *Outro* no campo *Provedor de tile* e especifique a URL personalizada no campo *URL do tile* usando os placeholders apropriados.</target>
+      </trans-unit>
+      <trans-unit id="72ef5238" xml:space="preserve">
+        <source>#### Modules
+
+This section allows to administer custom, as well as built-in [frontend modules](/manual/extensions/frontendmodules).
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_modules.png){width="600"}
+
+Click on *Scan directory* to register/unregister any custom modules.
+Registered modules will appear in the list; unregistered modules will be removed from the list.
+
+Click on the module status in the list to enable/disable a module.
+You may also mass enable/disable modules by selecting them in the list and then clicking on the *Enable/Disable* buttons below the list.
+
+Click on the module name in the list to view its [details](/devel/modules/file_structure/manifest) in a pop-up window.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_modules_details.png){width="600"}
+
+Module status can also be updated in the module details pop-up window; to do this, mark/unmark the *Enabled* checkbox and then click on *Update*.
+
+You may filter modules by name or status (enabled/disabled).</source>
+        <target>#### Módulos
+
+Esta seção permite administrar módulos [frontend](/manual/extensions/frontendmodules) personalizados, bem como os integrados.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_modules.png){width="600"}
+
+Clique em *Procurar diretório* para registrar/remover o registro de quaisquer módulos personalizados.
+Os módulos registrados aparecerão na lista; os módulos não registrados serão removidos da lista.
+
+Clique no status do módulo na lista para ativar/desativar um módulo.
+Você também pode ativar/desativar vários módulos de uma vez, selecionando-os na lista e, em seguida, clicando nos botões *Ativar/Desativar* abaixo da lista.
+
+Clique no nome do módulo na lista para visualizar seus [detalhes](/devel/modules/file_structure/manifest) em uma janela pop-up.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_modules_details.png){width="600"}
+
+O status do módulo também pode ser atualizado na janela pop-up de detalhes do módulo; para isso, marque/desmarque a caixa de seleção *Ativado* e clique em *Atualizar*.
+
+Você pode filtrar os módulos por nome ou status (ativado/desativado).</target>
+      </trans-unit>
+      <trans-unit id="0e5d17fd" xml:space="preserve">
+        <source>#### Connectors
+
+This section allows to configure connectors for Zabbix data [streaming to external systems](/manual/config/export/streaming) over HTTP.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_connectors.png){width="600"}
+
+Click on *Create connector* to configure a new [connector](/manual/config/export/streaming#configuration).
+
+You may filter connectors by name or status (enabled/disabled). Click on the connector status in the list to enable/disable a connector. 
+You may also mass enable/disable connectors by selecting them in the list and then clicking on the *Enable/Disable* buttons below the list.</source>
+        <target>#### Conectores
+
+Esta seção permite configurar conectores para [transmissão de dados do Zabbix para sistemas externos](/manual/config/export/streaming) via HTTP.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_connectors.png){width="600"}
+
+Clique em *Criar conector* para configurar um novo [conector](/manual/config/export/streaming#configuration).
+
+Você pode filtrar conectores por nome ou status (habilitado/desabilitado). Clique no status do conector na lista para habilitar/desabilitar um conector.
+Você também pode habilitar/desabilitar conectores em massa selecionando-os na lista e, em seguida, clicando nos botões *Habilitar/Desabilitar* abaixo da lista.</target>
+      </trans-unit>
+      <trans-unit id="10e8eeaa" xml:space="preserve">
+        <source>#### Other
+
+This section allows configuring miscellaneous other frontend parameters.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_other.png)
+
+|Parameter|Description|
+|--|--------|
+|*Frontend URL*|URL (up to 2048 characters) to Zabbix web interface.&lt;br&gt;This parameter is used by Zabbix web service for communication with frontend and should be specified to enable scheduled reports.|
+|*Group for discovered hosts*|Hosts discovered by [network discovery](/manual/discovery/network_discovery) and [agent autoregistration](/manual/discovery/auto_registration) will be automatically placed in the host group, selected here.|
+|*Default host inventory mode*|Default [mode](/manual/config/hosts/inventory) for host inventory. It will be followed whenever a new host or host prototype is created by server or frontend unless overridden during host discovery/autoregistration by the *Set host inventory mode* operation.|
+|*User group for database down message*|User group for sending alarm message or 'None'.&lt;br&gt;Zabbix server depends on the availability of the backend database. It cannot work without a database. If the database is down, selected users can be notified by Zabbix. Notifications will be sent to the user group set here using the enabled user media entries. Notifications are transmitted using the following [media types](/manual/config/notifications/media) (when enabled): email; SMS; custom alert scripts. Even if a webhook media entry is configured and enabled, it will not trigger notifications.&lt;br&gt; Zabbix server will not stop; it will wait until the database is back again to continue processing.&lt;br&gt;Notification consists of the following content:&lt;br&gt;``[MySQL|PostgreSQL|Oracle] database &lt;DB Name&gt; [on &lt;DB Host&gt;:&lt;DB Port&gt;] is not available: &lt;error message depending on the type of DBMS (database)&gt;``&lt;br&gt;&lt;DB Host&gt; is not added to the message if it is defined as an empty value and &lt;DB Port&gt; is not added if it is the default value ("0"). The alert manager (a special Zabbix server process) tries to establish a new connection to the database every 10 seconds. If the database is still down the alert manager repeats sending alerts, but not more often than every 15 minutes.|
+|*Log unmatched SNMP traps*|Log [SNMP trap](/manual/config/items/itemtypes/snmptrap) if no corresponding SNMP interfaces have been found.|</source>
+        <target>#### Outros
+
+Esta seção permite configurar outros parâmetros diversos do frontend.
+
+![](../../../../../assets/en/manual/web_interface/frontend_sections/administration/general_other.png)
+
+|Parâmetro|Descrição|
+|--|--------|
+|*URL do frontend*|URL (até 2048 caracteres) para a interface web do Zabbix.&lt;br&gt;Este parâmetro é usado pelo serviço web do Zabbix para comunicação com o frontend e deve ser especificado para habilitar relatórios agendados.|
+|*Grupo para hosts descobertos*|Hosts descobertos por [descoberta de rede](/manual/discovery/network_discovery) e [autoregistro de agent](/manual/discovery/auto_registration) serão automaticamente colocados no grupo de hosts selecionado aqui.|
+|*Modo padrão de inventário de host*|[Modo](/manual/config/hosts/inventory) padrão para inventário de host. Ele será seguido sempre que um novo host ou protótipo de host for criado pelo server ou frontend, a menos que seja substituído durante a descoberta/autoregistro do host pela operação *Definir modo de inventário de host*.|
+|*Grupo de usuários para mensagem de banco de dados fora do ar*|Grupo de usuários para envio de mensagem de alarme ou 'Nenhum'.&lt;br&gt;O server Zabbix depende da disponibilidade do banco de dados backend. Ele não pode funcionar sem um banco de dados. Se o banco de dados estiver fora do ar, usuários selecionados podem ser notificados pelo Zabbix. As notificações serão enviadas para o grupo de usuários definido aqui usando as entradas de mídia de usuário habilitadas. As notificações são transmitidas usando os seguintes [tipos de mídia](/manual/config/notifications/media) (quando habilitados): e-mail; SMS; scripts de alerta personalizados. Mesmo que uma entrada de mídia webhook seja configurada e habilitada, ela não acionará notificações.&lt;br&gt; O server Zabbix não irá parar; ele aguardará até que o banco de dados volte para continuar o processamento.&lt;br&gt;A notificação consiste no seguinte conteúdo:&lt;br&gt;``[MySQL|PostgreSQL|Oracle] database &lt;DB Name&gt; [on &lt;DB Host&gt;:&lt;DB Port&gt;] is not available: &lt;mensagem de erro dependendo do tipo de SGBD (banco de dados)&gt;``&lt;br&gt;&lt;DB Host&gt; não é adicionado à mensagem se for definido como um valor vazio e &lt;DB Port&gt; não é adicionado se for o valor padrão ("0"). O gerenciador de alertas (um processo especial do server Zabbix) tenta estabelecer uma nova conexão com o banco de dados a cada 10 segundos. Se o banco de dados ainda estiver fora do ar, o gerenciador de alertas repete o envio de alertas, mas não mais frequentemente do que a cada 15 minutos.|
+|*Registrar traps SNMP não correspondentes*|Registra [trap SNMP](/manual/config/items/itemtypes/snmptrap) se nenhuma interface SNMP correspondente for encontrada.|</target>
+      </trans-unit>
+      <trans-unit id="1ff15253" xml:space="preserve">
+        <source>##### Authorization
+
+|Parameter|Description|
+|--|--------|
+|*Login attempts*|Number of unsuccessful login attempts before the possibility to log in gets blocked.|
+|*Login blocking interval*|Period of time for which logging in will be prohibited when *Login attempts* limit is exceeded. Allowed range: 30 - 3600 seconds. [Time suffixes](/manual/appendix/suffixes), e.g. 90s, 5m, 1h, are supported.|</source>
+        <target>##### Autorização
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Tentativas de login*|Número de tentativas de login sem sucesso antes que a possibilidade de login seja bloqueada.|
+|*Intervalo de bloqueio de login*|Período de tempo durante o qual o login será proibido quando o limite de *Tentativas de login* for excedido. Faixa permitida: 30 - 3600 segundos. [Sufixos de tempo](/manual/appendix/suffixes), por exemplo, 90s, 5m, 1h, são suportados.|</target>
+      </trans-unit>
+      <trans-unit id="99496c72" xml:space="preserve">
+        <source>##### Storage of secrets
+
+*Vault provider* parameter allows selecting secret management software for storing [user macro](/manual/config/macros/user_macros#configuration) values. Supported options:
+
+- *HashiCorp Vault* (default)
+- *CyberArk Vault*
+
+See also: [Storage of secrets](/manual/config/secrets).</source>
+        <target>##### Armazenamento de segredos
+
+O parâmetro *Vault provider* permite selecionar o software de gerenciamento de segredos para armazenar os valores das [macros de usuário](/manual/config/macros/user_macros#configuration). Opções suportadas:
+
+- *HashiCorp Vault* (padrão)
+- *CyberArk Vault*
+
+Veja também: [Armazenamento de segredos](/manual/config/secrets).</target>
+      </trans-unit>
+      <trans-unit id="2b1937dd" xml:space="preserve">
+        <source>##### Security
+
+|Parameter|Description|
+|--|--------|
+|*Validate URI schemes*|Unmark this checkbox to disable URI scheme validation (enabled by default).&lt;br&gt;If marked, you can specify a comma-separated list of allowed URI schemes (default: http,https,ftp,file,mailto,tel,ssh). Applies to all fields in the frontend where URIs are used (for example, map element URLs).|
+|*Use X-Frame-Options HTTP header*|Unmark this checkbox to disable the HTTP X-Frame-options header (not recommended).&lt;br&gt;If marked, you can specify the value of the HTTP X-Frame-options header. Supported values:&lt;br&gt;**SAMEORIGIN** (default) or **'self'** (must be single-quoted) - the page can only be displayed in a frame on the same origin as the page itself;&lt;br&gt;**DENY** or **'none'** (must be single-quoted) - the page cannot be displayed in a frame, regardless of the site attempting to do so;&lt;br&gt;**a string of space-separated hostnames**; adding **'self'** (must be single-quoted) to the list allows the page to be displayed in a frame on the same origin as the page itself.&lt;br&gt;Note that using **'self'** or **'none'** without single quotes will result in them being regarded as hostnames.|
+|*Use iframe sandboxing*|Unmark this checkbox to disable putting the retrieved URL content into sandbox (not recommended).&lt;br&gt;If marked, you can specify the iframe sandboxing exceptions; unspecified restrictions will still be applied. If this field is empty, all sandbox attribute restrictions apply.&lt;br&gt;For more information, see the description of the [`sandbox`](https://www.w3.org/TR/2010/WD-html5-20100624/the-iframe-element.html#attr-iframe-sandbox) attribute.|</source>
+        <target>##### Segurança
+
+|Parâmetro|Descrição|
+|--|--------|
+|*Validar esquemas de URI*|Desmarque esta caixa para desabilitar a validação de esquema de URI (habilitado por padrão).&lt;br&gt;Se marcada, você pode especificar uma lista separada por vírgulas de esquemas de URI permitidos (padrão: http,https,ftp,file,mailto,tel,ssh). Aplica-se a todos os campos no frontend onde URIs são usados (por exemplo, URLs de elementos de mapas).|
+|*Usar cabeçalho HTTP X-Frame-Options*|Desmarque esta caixa para desabilitar o cabeçalho HTTP X-Frame-options (não recomendado).&lt;br&gt;Se marcada, você pode especificar o valor do cabeçalho HTTP X-Frame-options. Valores suportados:&lt;br&gt;**SAMEORIGIN** (padrão) ou **'self'** (deve estar entre aspas simples) - a página só pode ser exibida em um frame na mesma origem que a própria página;&lt;br&gt;**DENY** ou **'none'** (deve estar entre aspas simples) - a página não pode ser exibida em um frame, independentemente do site que tente fazê-lo;&lt;br&gt;**uma string de nomes de host separados por espaço**; adicionar **'self'** (deve estar entre aspas simples) à lista permite que a página seja exibida em um frame na mesma origem que a própria página.&lt;br&gt;Observe que usar **'self'** ou **'none'** sem aspas simples fará com que sejam considerados como nomes de host.|
+|*Usar sandboxing em iframe*|Desmarque esta caixa para desabilitar a colocação do conteúdo da URL recuperada em sandbox (não recomendado).&lt;br&gt;Se marcada, você pode especificar as exceções de sandboxing do iframe; restrições não especificadas ainda serão aplicadas. Se este campo estiver vazio, todas as restrições do atributo sandbox serão aplicadas.&lt;br&gt;Para mais informações, veja a descrição do atributo [`sandbox`](https://www.w3.org/TR/2010/WD-html5-20100624/the-iframe-element.html#attr-iframe-sandbox).|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

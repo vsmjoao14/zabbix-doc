@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/config/zabbix_web_service.md">
+    <body>
+      <trans-unit id="66a8ced4" xml:space="preserve">
+        <source># 9 Zabbix web service</source>
+        <target># 9 Serviço web do Zabbix</target>
+      </trans-unit>
+      <trans-unit id="132b4156" xml:space="preserve">
+        <source>### Overview
+
+The Zabbix web service is a process that is used for communication with external web services.
+
+The parameters supported by the Zabbix web service configuration file (zabbix\_web\_service.conf) are listed in this section. 
+
+The parameters are listed without additional information. Click on the parameter to see the full details.
+
+|Parameter|Description|
+|--|--------|
+|[AllowedIP](#allowedip)|A list of comma delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers and Zabbix proxies.|
+|[DebugLevel](#debuglevel)|The debug level.|
+|[IgnoreURLCertErrors](#ignoreurlcerterrors)|Specifies TLS certificate validation error handling when accessing the frontend URL.|
+|[Include](#include)|You may include individual files or all files in a directory in the configuration file.|
+|[ListenPort](#listenport)|The service will listen on this port for connections from the server.|
+|[LogFile](#logfile)|The name of the log file.|
+|[LogFileSize](#logfilesize)|The maximum size of the log file.|
+|[LogType](#logtype)|The type of the log output.|
+|[Timeout](#timeout)|The maximum time (in seconds) spent formatting the PDF [report](/manual/config/reports) of a dashboard.|
+|[TLSAccept](#tlsaccept)|What incoming connections to accept.|
+|[TLSCAFile](#tlscafile)|The full pathname of a file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.|
+|[TLSCertFile](#tlscertfile)|The full pathname of a file containing the service certificate or certificate chain, used for encrypted communications between Zabbix components.|
+|[TLSKeyFile](#tlskeyfile)|The full pathname of a file containing the service private key, used for encrypted communications between Zabbix components.|
+
+All parameters are non-mandatory unless explicitly stated that the parameter is mandatory.
+
+Note that:
+
+-   The default values reflect process defaults, not the values in the
+    shipped configuration files;
+-   Zabbix supports configuration files only in UTF-8 encoding without
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comments starting with "\#" are only supported at the beginning of
+    the line.</source>
+        <target>### Visão geral
+
+O serviço web do Zabbix é um processo utilizado para comunicação com serviços web externos.
+
+Os parâmetros suportados pelo arquivo de configuração do serviço web do Zabbix (zabbix\_web\_service.conf) estão listados nesta seção.
+
+Os parâmetros são listados sem informações adicionais. Clique no parâmetro para ver os detalhes completos.
+
+|Parâmetro|Descrição|
+|--|--------|
+|[AllowedIP](#allowedip)|Uma lista de endereços IP separados por vírgula, opcionalmente na notação CIDR, ou nomes DNS dos servidores Zabbix e proxies Zabbix.|
+|[DebugLevel](#debuglevel)|O nível de debug.|
+|[IgnoreURLCertErrors](#ignoreurlcerterrors)|Especifica o tratamento de erros de validação de certificado TLS ao acessar a URL do frontend.|
+|[Include](#include)|Você pode incluir arquivos individuais ou todos os arquivos de um diretório no arquivo de configuração.|
+|[ListenPort](#listenport)|O serviço irá escutar neste porto por conexões do server.|
+|[LogFile](#logfile)|O nome do arquivo de log.|
+|[LogFileSize](#logfilesize)|O tamanho máximo do arquivo de log.|
+|[LogType](#logtype)|O tipo de saída do log.|
+|[Timeout](#timeout)|O tempo máximo (em segundos) gasto para formatar o [relatório](/manual/config/reports) em PDF de um dashboard.|
+|[TLSAccept](#tlsaccept)|Quais conexões de entrada aceitar.|
+|[TLSCAFile](#tlscafile)|O caminho completo de um arquivo contendo o(s) certificado(s) da(s) CA(s) de nível superior para verificação do certificado do peer, usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSCertFile](#tlscertfile)|O caminho completo de um arquivo contendo o certificado do serviço ou cadeia de certificados, usado para comunicações criptografadas entre componentes do Zabbix.|
+|[TLSKeyFile](#tlskeyfile)|O caminho completo de um arquivo contendo a chave privada do serviço, usado para comunicações criptografadas entre componentes do Zabbix.|
+
+Todos os parâmetros são não obrigatórios, a menos que explicitamente declarado que o parâmetro é obrigatório.
+
+Observe que:
+
+-   Os valores padrão refletem os padrões do processo, não os valores nos
+    arquivos de configuração fornecidos;
+-   O Zabbix suporta arquivos de configuração apenas na codificação UTF-8 sem
+    [BOM](https://en.wikipedia.org/wiki/Byte_order_mark);
+-   Comentários iniciados com "\#" são suportados apenas no início da
+    linha.</target>
+      </trans-unit>
+      <trans-unit id="69d7c913" xml:space="preserve">
+        <source>### Parameter details</source>
+        <target>### Detalhes do parâmetro</target>
+      </trans-unit>
+      <trans-unit id="0f829aa7" xml:space="preserve">
+        <source>##### AllowedIP
+A list of comma delimited IP addresses, optionally in CIDR notation, or DNS names of Zabbix servers and Zabbix proxies. Incoming connections will be accepted only from the hosts listed here.&lt;br&gt;If IPv6 support is enabled then `127.0.0.1`, `::127.0.0.1`, `::ffff:127.0.0.1` are treated equally and `::/0` will allow any IPv4 or IPv6 address. `0.0.0.0/0` can be used to allow any IPv4 address.
+
+Example: 
+
+    127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+
+Mandatory: yes</source>
+        <target>##### AllowedIP
+Uma lista de endereços IP separados por vírgula, opcionalmente na notação CIDR, ou nomes DNS de servidores Zabbix e proxies Zabbix. As conexões recebidas serão aceitas apenas dos hosts listados aqui.&lt;br&gt;Se o suporte a IPv6 estiver habilitado, então `127.0.0.1`, `::127.0.0.1`, `::ffff:127.0.0.1` são tratados igualmente e `::/0` permitirá qualquer endereço IPv4 ou IPv6. `0.0.0.0/0` pode ser usado para permitir qualquer endereço IPv4.
+
+Exemplo: 
+
+    127.0.0.1,192.168.1.0/24,::1,2001:db8::/32,zabbix.example.com
+
+Obrigatório: sim</target>
+      </trans-unit>
+      <trans-unit id="e5288ea7" xml:space="preserve">
+        <source>##### DebugLevel
+
+Specify the debug level:&lt;br&gt;*0* - basic information about starting and stopping of Zabbix processes&lt;br&gt;*1* - critical information;&lt;br&gt;*2* - error information;&lt;br&gt;*3* - warnings;&lt;br&gt;*4* - for debugging (produces lots of information);&lt;br&gt;*5* - extended debugging (produces even more information).
+
+Default: `3`&lt;br&gt;
+Range: 0-5</source>
+        <target>##### DebugLevel
+
+Especifique o nível de depuração:&lt;br&gt;*0* - informações básicas sobre o início e a parada dos processos do Zabbix&lt;br&gt;*1* - informações críticas;&lt;br&gt;*2* - informações de erro;&lt;br&gt;*3* - avisos;&lt;br&gt;*4* - para depuração (gera muitas informações);&lt;br&gt;*5* - depuração estendida (gera ainda mais informações).
+
+Padrão: `3`&lt;br&gt;
+Intervalo: 0-5</target>
+      </trans-unit>
+      <trans-unit id="fbc8cbb3" xml:space="preserve">
+        <source>##### IgnoreURLCertErrors
+
+Specifies TLS certificate validation error handling when accessing the frontend URL:&lt;br&gt;0 - do not ignore certificate errors;&lt;br&gt;1 - ignore certificate errors.&lt;br&gt;
+
+Default: `0`&lt;br&gt;
+Range: 0-1</source>
+        <target>##### IgnoreURLCertErrors
+
+Especifica o tratamento de erros de validação de certificado TLS ao acessar a URL do frontend:&lt;br&gt;0 - não ignorar erros de certificado;&lt;br&gt;1 - ignorar erros de certificado.&lt;br&gt;
+
+Padrão: `0`&lt;br&gt;
+Intervalo: 0-1</target>
+      </trans-unit>
+      <trans-unit id="7b404da0" xml:space="preserve">
+        <source>##### Include
+
+You may include individual files or all files in a directory in the configuration file.
+During the installation Zabbix will create the include directory in /usr/local/etc, unless modified during the compile time.
+The path can be relative to the *zabbix\_web\_service.conf* file location.&lt;br&gt;To only include relevant files in the specified directory, the asterisk wildcard character is supported for pattern matching.&lt;br&gt;See [special notes](special_notes_include) about limitations.
+
+Example:
+
+```default
+Include=/absolute/path/to/config/files/*.conf
+```</source>
+        <target>##### Include
+
+Você pode incluir arquivos individuais ou todos os arquivos em um diretório no arquivo de configuração.
+Durante a instalação, o Zabbix criará o diretório de inclusão em /usr/local/etc, a menos que seja modificado durante a compilação.
+O caminho pode ser relativo à localização do arquivo *zabbix\_web\_service.conf*.&lt;br&gt;Para incluir apenas arquivos relevantes no diretório especificado, o caractere curinga asterisco é suportado para correspondência de padrões.&lt;br&gt;Veja [notas especiais](special_notes_include) sobre limitações.
+
+Exemplo:
+
+```default
+Include=/absolute/path/to/config/files/*.conf
+```</target>
+      </trans-unit>
+      <trans-unit id="e99b72c0" xml:space="preserve">
+        <source>##### ListenPort
+
+The service will listen on this port for connections from the server.
+
+Default: `10053`&lt;br&gt;
+Range: 1024-32767</source>
+        <target>##### ListenPort
+
+O serviço irá escutar neste porto por conexões do server.
+
+Padrão: `10053`&lt;br&gt;
+Intervalo: 1024-32767</target>
+      </trans-unit>
+      <trans-unit id="bb5252d8" xml:space="preserve">
+        <source>##### LogFile
+
+The name of the log file.
+
+Example:
+
+    /tmp/zabbix_web_service.log
+
+Mandatory: Yes, if LogType is set to *file*; otherwise no</source>
+        <target>##### LogFile
+
+O nome do arquivo de log.
+
+Exemplo:
+
+    /tmp/zabbix_web_service.log
+
+Obrigatório: Sim, se LogType estiver definido como *file*; caso contrário, não</target>
+      </trans-unit>
+      <trans-unit id="778f1edc" xml:space="preserve">
+        <source>##### LogFileSize
+
+The maximum size of a log file in MB.&lt;br&gt;0 - disable automatic log rotation.&lt;br&gt;*Note*: If the log file size limit is reached and file rotation fails, for whatever reason, the existing log file is truncated and started anew.
+
+Default: `1`&lt;br&gt;
+Range: 0-1024</source>
+        <target>##### LogFileSize
+
+O tamanho máximo de um arquivo de log em MB.&lt;br&gt;0 - desabilita a rotação automática de log.&lt;br&gt;*Nota*: Se o limite de tamanho do arquivo de log for atingido e a rotação do arquivo falhar, por qualquer motivo, o arquivo de log existente será truncado e iniciado novamente.
+
+Padrão: `1`&lt;br&gt;
+Intervalo: 0-1024</target>
+      </trans-unit>
+      <trans-unit id="9d26f327" xml:space="preserve">
+        <source>##### LogType
+
+The type of the log output:&lt;br&gt;*file* - write log to the file specified by LogFile parameter;&lt;br&gt;*system* - write log to syslog;&lt;br&gt;*console* - write log to standard output.
+
+Default: `file`</source>
+        <target>##### LogType
+
+O tipo de saída do log:&lt;br&gt;*file* - grava o log no arquivo especificado pelo parâmetro LogFile;&lt;br&gt;*system* - grava o log no syslog;&lt;br&gt;*console* - grava o log na saída padrão.
+
+Padrão: `file`</target>
+      </trans-unit>
+      <trans-unit id="ee64bcdf" xml:space="preserve">
+        <source>##### Timeout
+
+The maximum time (in seconds) spent formatting the PDF [report](/manual/config/reports) of a dashboard.
+
+Default: `10`&lt;br&gt;
+Range: 1-30</source>
+        <target>##### Timeout
+
+O tempo máximo (em segundos) gasto na formatação do [relatório](/manual/config/reports) em PDF de um dashboard.
+
+Padrão: `10`&lt;br&gt;
+Intervalo: 1-30</target>
+      </trans-unit>
+      <trans-unit id="849f8496" xml:space="preserve">
+        <source>##### TLSAccept
+
+What incoming connections to accept:&lt;br&gt;*unencrypted* - accept connections without encryption (default)&lt;br&gt;*cert* - accept connections with TLS and a certificate
+
+Default: `unencrypted`</source>
+        <target>##### TLSAccept
+
+Quais conexões de entrada aceitar:&lt;br&gt;*unencrypted* - aceitar conexões sem criptografia (padrão)&lt;br&gt;*cert* - aceitar conexões com TLS e um certificado
+
+Padrão: `unencrypted`</target>
+      </trans-unit>
+      <trans-unit id="336a620d" xml:space="preserve">
+        <source>##### TLSCAFile
+
+The full pathname of the file containing the top-level CA(s) certificates for peer certificate verification, used for encrypted communications between Zabbix components.</source>
+        <target>##### TLSCAFile
+
+O caminho completo do arquivo contendo os certificados da(s) CA(s) de nível superior para verificação do certificado do par, usado para comunicações criptografadas entre os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="185ad3c6" xml:space="preserve">
+        <source>##### TLSCertFile
+
+The full pathname of the file containing the service certificate or certificate chain, used for encrypted communications with Zabbix components.</source>
+        <target>##### TLSCertFile
+
+O caminho completo do arquivo que contém o certificado do serviço ou cadeia de certificados, usado para comunicações criptografadas com os componentes do Zabbix.</target>
+      </trans-unit>
+      <trans-unit id="cbcbba0a" xml:space="preserve">
+        <source>##### TLSKeyFile
+
+The full pathname of the file containing the service private key, used for encrypted communications between Zabbix components.</source>
+        <target>##### TLSKeyFile
+
+O caminho completo do arquivo que contém a chave privada do serviço, usada para comunicações criptografadas entre os componentes do Zabbix.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

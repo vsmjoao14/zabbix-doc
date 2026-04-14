@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/items/proc_mem_notes.md">
+    <body>
+      <trans-unit id="098d0431" xml:space="preserve">
+        <source># 7 Notes on memtype parameter in proc.mem items</source>
+        <target># 7 Notas sobre o parâmetro memtype em itens proc.mem</target>
+      </trans-unit>
+      <trans-unit id="2840c113" xml:space="preserve">
+        <source>#### Overview
+
+The **memtype** parameter is supported on Linux, AIX, FreeBSD, and
+Solaris platforms.
+
+Three common values of 'memtype' are supported on all of these
+platforms: `pmem`, `rss` and `vsize`. Additionally, platform-specific
+'memtype' values are supported on some platforms.</source>
+        <target>#### Visão geral
+
+O parâmetro **memtype** é suportado no Linux, AIX, FreeBSD, e Solaris.
+
+Os três tipos mais comuns do 'memtype' são suportados em todas as
+plataformas: `pmem`, `rss` e `vsize`. Adicionalmente, tipos específicos
+de cada plataforma serão nelas suportados.</target>
+      </trans-unit>
+      <trans-unit id="04a03696" xml:space="preserve">
+        <source>#### AIX
+
+See values supported for 'memtype' parameter on AIX in the table.
+
+|Supported value|Description|Source in procentry64 structure|Tries to be compatible with|
+|--|------|--|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Virtual memory size|pi\_size| |
+|pmem|Percentage of real memory|pi\_prm|ps -o pmem|
+|rss|Resident set size|pi\_trss + pi\_drss|ps -o rssize|
+|size|Size of process (code + data)|pi\_dvm|"ps gvw" SIZE column|
+|dsize|Data size|pi\_dsize|&lt;|
+|tsize|Text (code) size|pi\_tsize|"ps gvw" TSIZ column|
+|sdsize|Data size from shared library|pi\_sdsize|&lt;|
+|drss|Data resident set size|pi\_drss| |
+|trss|Text resident set size|pi\_trss| |</source>
+        <target>#### AIX
+
+Veja os valores suportados para o parâmetro 'memtype' no AIX na tabela.
+
+|Valor suportado|Descrição|Fonte na estrutura procentry64|Tenta ser compatível com|
+|--|------|--|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Tamanho da memória virtual|pi\_size| |
+|pmem|Porcentagem de memória real|pi\_prm|ps -o pmem|
+|rss|Tamanho do conjunto residente|pi\_trss + pi\_drss|ps -o rssize|
+|size|Tamanho do processo (código + dados)|pi\_dvm|Coluna SIZE do "ps gvw"|
+|dsize|Tamanho dos dados|pi\_dsize|&lt;|
+|tsize|Tamanho do texto (código)|pi\_tsize|Coluna TSIZ do "ps gvw"|
+|sdsize|Tamanho dos dados da biblioteca compartilhada|pi\_sdsize|&lt;|
+|drss|Tamanho do conjunto residente de dados|pi\_drss| |
+|trss|Tamanho do conjunto residente de texto|pi\_trss| |</target>
+      </trans-unit>
+      <trans-unit id="cc0df248" xml:space="preserve">
+        <source>
+Notes for AIX:
+
+1. When choosing parameters for proc.mem[] item key on AIX, try to specify narrow process selection criteria. Otherwise there is a risk of getting unwanted processes counted into proc.mem[] result.
+
+Example:
+```
+$ zabbix_agentd -t proc.mem[,,,NonExistingProcess,rss]
+proc.mem[,,,NonExistingProcess,rss]           [u|2879488]
+```
+
+This example shows how specifying only command line (regular expression to match) parameter results in Zabbix agent self-accounting - probably not what you want.</source>
+        <target>Notas para AIX:
+
+1. Ao escolher parâmetros para a chave do item proc.mem[] no AIX, tente especificar critérios de seleção de processo mais restritos. Caso contrário, há o risco de obter processos indesejados contados no resultado de proc.mem[].
+
+Exemplo:
+```
+$ zabbix_agentd -t proc.mem[,,,NonExistingProcess,rss]
+proc.mem[,,,NonExistingProcess,rss]           [u|2879488]
+```
+
+Este exemplo mostra como especificar apenas o parâmetro da linha de comando (expressão regular para corresponder) resulta na auto-contabilização do agent do Zabbix - provavelmente não é o que você deseja.</target>
+      </trans-unit>
+      <trans-unit id="14c4cc2b" xml:space="preserve">
+        <source>2. Do not use "ps -ef" to browse processes - it shows only non-kernel processes. Use "ps -Af" to see all processes which will be seen by Zabbix agent.
+
+3. Let's go through example of 'topasrec' how Zabbix agent proc.mem[] selects processes.
+
+```
+$ ps -Af | grep topasrec
+root 10747984        1   0   Mar 16      -  0:00 /usr/bin/topasrec  -L -s 300 -R 1 -r 6 -o /var/perf daily/ -ypersistent=1 -O type=bin -ystart_time=04:08:54,Mar16,2023
+```
+
+proc.mem[] has arguments:
+
+```
+proc.mem[&lt;name&gt;,&lt;user&gt;,&lt;mode&gt;,&lt;cmdline&gt;,&lt;memtype&gt;]
+```</source>
+        <target>2. Não use "ps -ef" para navegar pelos processos - ele mostra apenas processos não-kernel. Use "ps -Af" para ver todos os processos que serão vistos pelo agent Zabbix.
+
+3. Vamos passar pelo exemplo do 'topasrec' para mostrar como o agent Zabbix proc.mem[] seleciona processos.
+
+```
+$ ps -Af | grep topasrec
+root 10747984        1   0   Mar 16      -  0:00 /usr/bin/topasrec  -L -s 300 -R 1 -r 6 -o /var/perf daily/ -ypersistent=1 -O type=bin -ystart_time=04:08:54,Mar16,2023
+```
+
+proc.mem[] tem os argumentos:
+
+```
+proc.mem[&lt;name&gt;,&lt;user&gt;,&lt;mode&gt;,&lt;cmdline&gt;,&lt;memtype&gt;]
+```</target>
+      </trans-unit>
+      <trans-unit id="0be32659" xml:space="preserve">
+        <source>
+The 1st criterion is a process name (argument &lt;name&gt;). In our example Zabbix agent will see it as 'topasrec'. In order to match, you need to either specify 'topasrec' or to leave it empty.
+The 2nd criterion is a user name (argument &lt;user&gt;). To match, you need to either specify 'root' or to leave it empty.
+The 3rd criterion used in process selection is an argument &lt;cmdline&gt;. Zabbix agent will see its value as '/usr/bin/topasrec -L -s 300 -R 1 -r 6 -o /var/perf/daily/ -ypersistent=1 -O type=bin -ystart_time=04:08:54,Mar16,2023'. To match, you need to either specify a regular expression which matches this string or to leave it empty.
+
+Arguments &lt;mode&gt; and &lt;memtype&gt; are applied after using the three criteria mentioned above. </source>
+        <target>O primeiro critério é um nome de processo (argumento &lt;name&gt;). No nosso exemplo, o agent do Zabbix verá como 'topasrec'. Para corresponder, você precisa especificar 'topasrec' ou deixar em branco.
+O segundo critério é um nome de usuário (argumento &lt;user&gt;). Para corresponder, você precisa especificar 'root' ou deixar em branco.
+O terceiro critério usado na seleção do processo é um argumento &lt;cmdline&gt;. O agent do Zabbix verá seu valor como '/usr/bin/topasrec -L -s 300 -R 1 -r 6 -o /var/perf/daily/ -ypersistent=1 -O type=bin -ystart_time=04:08:54,Mar16,2023'. Para corresponder, você precisa especificar uma expressão regular que corresponda a essa string ou deixar em branco.
+
+Os argumentos &lt;mode&gt; e &lt;memtype&gt; são aplicados após o uso dos três critérios mencionados acima.</target>
+      </trans-unit>
+      <trans-unit id="8a700330" xml:space="preserve">
+        <source>#### FreeBSD
+
+See values supported for 'memtype' parameter on FreeBSD in the table.
+
+|Supported value|Description|Source in kinfo\_proc structure|Tries to be compatible with|
+|--|------|--|--|
+|vsize|Virtual memory size|kp\_eproc.e\_vm.vm\_map.size or ki\_size|ps -o vsz|
+|pmem|Percentage of real memory|calculated from rss|ps -o pmem|
+|rss|Resident set size|kp\_eproc.e\_vm.vm\_rssize or ki\_rssize|ps -o rss|
+|size ^[1](proc_mem_notes#footnotes)^|Size of process (code + data + stack)|tsize + dsize + ssize| |
+|tsize|Text (code) size|kp\_eproc.e\_vm.vm\_tsize or ki\_tsize|ps -o tsiz|
+|dsize|Data size|kp\_eproc.e\_vm.vm\_dsize or ki\_dsize|ps -o dsiz|
+|ssize|Stack size|kp\_eproc.e\_vm.vm\_ssize or ki\_ssize|ps -o ssiz|</source>
+        <target>#### FreeBSD
+
+Veja os valores suportados para o parâmetro 'memtype' no FreeBSD na tabela.
+
+|Valor suportado|Descrição|Fonte na estrutura kinfo\_proc|Tenta ser compatível com|
+|--|------|--|--|
+|vsize|Tamanho da memória virtual|kp\_eproc.e\_vm.vm\_map.size ou ki\_size|ps -o vsz|
+|pmem|Porcentagem de memória real|calculado a partir de rss|ps -o pmem|
+|rss|Tamanho do conjunto residente|kp\_eproc.e\_vm.vm\_rssize ou ki\_rssize|ps -o rss|
+|size ^[1](proc_mem_notes#footnotes)^|Tamanho do processo (código + dados + pilha)|tsize + dsize + ssize| |
+|tsize|Tamanho do texto (código)|kp\_eproc.e\_vm.vm\_tsize ou ki\_tsize|ps -o tsiz|
+|dsize|Tamanho dos dados|kp\_eproc.e\_vm.vm\_dsize ou ki\_dsize|ps -o dsiz|
+|ssize|Tamanho da pilha|kp\_eproc.e\_vm.vm\_ssize ou ki\_ssize|ps -o ssiz|</target>
+      </trans-unit>
+      <trans-unit id="f43d1dfd" xml:space="preserve">
+        <source>#### Linux
+
+See values supported for 'memtype' parameter on Linux in the table.
+
+|Supported value|Description|Source in /proc/&lt;pid&gt;/status file|
+|--|------|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Virtual memory size|VmSize|
+|pmem|Percentage of real memory|(VmRSS/total\_memory) \* 100|
+|rss|Resident set size|VmRSS|
+|data|Size of data segment|VmData|
+|exe|Size of code segment|VmExe|
+|hwm|Peak resident set size|VmHWM|
+|lck|Size of locked memory|VmLck|
+|lib|Size of shared libraries|VmLib|
+|peak|Peak virtual memory size|VmPeak|
+|pin|Size of pinned pages|VmPin|
+|pte|Size of page table entries|VmPTE|
+|size|Size of process code + data + stack segments|VmExe + VmData + VmStk|
+|stk|Size of stack segment|VmStk|
+|swap|Size of swap space used|VmSwap|
+
+Notes for Linux:
+
+1.  Not all 'memtype' values are supported by older Linux kernels. For
+    example, Linux 2.4 kernels do not support `hwm`, `pin`, `peak`,
+    `pte` and `swap` values.
+2.  We have noticed that self-monitoring of the Zabbix agent active
+    check process with `proc.mem[...,...,...,...,data]` shows a value
+    that is 4 kB larger than reported by `VmData` line in the agent's
+    /proc/&lt;pid&gt;/status file. At the time of self-measurement the
+    agent's data segment increases by 4 kB and then returns to the
+    previous size.</source>
+        <target>#### Linux
+
+Veja os valores suportados para o parâmetro 'memtype' no Linux na tabela.
+
+|Valor suportado|Descrição|Fonte no arquivo /proc/&lt;pid&gt;/status|
+|--|------|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Tamanho da memória virtual|VmSize|
+|pmem|Porcentagem de memória real|(VmRSS/total\_memory) \* 100|
+|rss|Tamanho do conjunto residente|VmRSS|
+|data|Tamanho do segmento de dados|VmData|
+|exe|Tamanho do segmento de código|VmExe|
+|hwm|Pico do conjunto residente|VmHWM|
+|lck|Tamanho da memória travada|VmLck|
+|lib|Tamanho das bibliotecas compartilhadas|VmLib|
+|peak|Pico de memória virtual|VmPeak|
+|pin|Tamanho das páginas fixadas|VmPin|
+|pte|Tamanho das entradas da tabela de páginas|VmPTE|
+|size|Tamanho do código do processo + dados + segmentos de pilha|VmExe + VmData + VmStk|
+|stk|Tamanho do segmento de pilha|VmStk|
+|swap|Tamanho do espaço de swap utilizado|VmSwap|
+
+Notas para Linux:
+
+1.  Nem todos os valores de 'memtype' são suportados por kernels Linux mais antigos. Por exemplo, kernels Linux 2.4 não suportam os valores `hwm`, `pin`, `peak`, `pte` e `swap`.
+2.  Observamos que o auto-monitoramento do processo de verificação ativa do agent Zabbix com `proc.mem[...,...,...,...,data]` mostra um valor que é 4 kB maior do que o relatado pela linha `VmData` no arquivo /proc/&lt;pid&gt;/status do agent. No momento da auto-medição, o segmento de dados do agent aumenta em 4 kB e depois retorna ao tamanho anterior.</target>
+      </trans-unit>
+      <trans-unit id="96fd9f28" xml:space="preserve">
+        <source>#### Solaris
+
+See values supported for 'memtype' parameter on Solaris in the table.
+
+|Supported value|Description|Source in psinfo structure|Tries to be compatible with|
+|--|------|--|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Size of process image|pr\_size|ps -o vsz|
+|pmem|Percentage of real memory|pr\_pctmem|ps -o pmem|
+|rss|Resident set size&lt;br&gt;It may be underestimated - see rss description in "man ps".|pr\_rssize|ps -o rss|</source>
+        <target>#### Solaris
+
+Veja os valores suportados para o parâmetro 'memtype' no Solaris na tabela.
+
+|Valor suportado|Descrição|Fonte na estrutura psinfo|Tenta ser compatível com|
+|--|------|--|--|
+|vsize ^[1](proc_mem_notes#footnotes)^|Tamanho da imagem do processo|pr\_size|ps -o vsz|
+|pmem|Porcentagem de memória real|pr\_pctmem|ps -o pmem|
+|rss|Tamanho do conjunto residente&lt;br&gt;Pode ser subestimado - veja a descrição de rss em "man ps".|pr\_rssize|ps -o rss|</target>
+      </trans-unit>
+      <trans-unit id="e0ce8129" xml:space="preserve">
+        <source>##### Footnotes
+
+^**1**^ Default value.</source>
+        <target>##### Notas de rodapé
+
+^**1**^ Valor padrão.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

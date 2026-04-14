@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/config/_templates/nesting.md">
+    <body>
+      <trans-unit id="64738f4d" xml:space="preserve">
+        <source># 4 Nesting</source>
+        <target># 4 Aninhamento</target>
+      </trans-unit>
+      <trans-unit id="186a70f3" xml:space="preserve">
+        <source>#### Overview
+
+Nesting is a way of one template encompassing one or more other templates.
+
+As it makes sense to separate out entities on individual templates for various services, applications, etc.,
+you may end up with quite a few templates all of which may need to be linked to quite a few hosts.
+To simplify the picture, it is possible to link some templates together in a single template.
+
+The benefit of nesting is that you have to link only one template to the host,
+and the host will automatically inherit all entities from the templates that are linked to the one template.
+For example, if we link *T1* and *T2* to *T3*, we supplement *T3* with all entities from *T1* and *T2*, but not vice versa.
+If we link *T1* to *T2* and *T3*, we supplement *T2* and *T3* with entities from *T1*.</source>
+        <target>#### Visão geral
+
+O aninhamento é uma forma de um template englobar um ou mais outros templates.
+
+Como faz sentido separar entidades em templates individuais para vários serviços, aplicações, etc.,
+você pode acabar com vários templates, todos os quais podem precisar ser vinculados a vários hosts.
+Para simplificar o cenário, é possível vincular alguns templates juntos em um único template.
+
+O benefício do aninhamento é que você só precisa vincular um template ao host,
+e o host herdará automaticamente todas as entidades dos templates que estão vinculados ao template.
+Por exemplo, se vinculamos *T1* e *T2* a *T3*, suplementamos *T3* com todas as entidades de *T1* e *T2*, mas não vice-versa.
+Se vinculamos *T1* a *T2* e *T3*, suplementamos *T2* e *T3* com entidades de *T1*.</target>
+      </trans-unit>
+      <trans-unit id="edef5103" xml:space="preserve">
+        <source>#### Configuring nested templates
+
+To link templates, you need to take an existing template (or create a new one), and then:
+
+1. Open the [template configuration form](/manual/config/templates/template#creating-a-template).
+2. Find the *Templates* field.
+3. Click on *Select* to open the *Templates* pop-up window.
+4. In the pop-up window, choose the required templates, and then click on *Select* to add the templates to the list.
+5. Click on *Add* or *Update* in the template configuration form.
+
+Thus, all entities of the configured template, as well as all entities of linked templates will now appear in the template configuration.
+This includes items, triggers, graphs, low-level discovery rules, and web scenarios, but excludes dashboards. 
+However, linked template dashboards will, nevertheless, be inherited by hosts.
+
+To unlink any of the linked templates, click on *Unlink* or *Unlink and clear* in the template configuration form, and then click on *Update*.
+
+The *Unlink* option will simply remove the association with the linked template, while not removing any of its entities (items, triggers, etc.).
+
+The *Unlink and clear* option will remove both the association with the linked template, as well as all its entities (items, triggers, etc.).</source>
+        <target>#### Configurando templates aninhados
+
+Para vincular templates, você precisa pegar um template existente (ou criar um novo) e, em seguida:
+
+1. Abra o [formulário de configuração do template](/manual/config/templates/template#creating-a-template).
+2. Encontre o campo *Templates*.
+3. Clique em *Selecionar* para abrir a janela pop-up *Templates*.
+4. Na janela pop-up, escolha os templates necessários e clique em *Selecionar* para adicionar os templates à lista.
+5. Clique em *Adicionar* ou *Atualizar* no formulário de configuração do template.
+
+Assim, todas as entidades do template configurado, bem como todas as entidades dos templates vinculados, agora aparecerão na configuração do template.
+Isso inclui items, triggers, gráficos, regras de descoberta de baixo nível e cenários web, mas exclui dashboards.
+No entanto, os dashboards dos templates vinculados, ainda assim, serão herdados pelos hosts.
+
+Para desvincular qualquer um dos templates vinculados, clique em *Desvincular* ou *Desvincular e limpar* no formulário de configuração do template e, em seguida, clique em *Atualizar*.
+
+A opção *Desvincular* simplesmente removerá a associação com o template vinculado, mas não removerá nenhuma de suas entidades (items, triggers, etc.).
+
+A opção *Desvincular e limpar* removerá tanto a associação com o template vinculado quanto todas as suas entidades (items, triggers, etc.).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

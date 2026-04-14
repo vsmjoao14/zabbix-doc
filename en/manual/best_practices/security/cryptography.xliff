@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/best_practices/security/cryptography.md">
+    <body>
+      <trans-unit id="6cfe5a3b" xml:space="preserve">
+        <source># 2 Cryptography</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/cryptography.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="4b448800" xml:space="preserve">
+        <source>#### Overview
+
+This section contains best practices for setting up cryptography in a secure way.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/cryptography.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="f8f5054e" xml:space="preserve">
+        <source>#### Setting up SSL for Zabbix frontend
+
+On RHEL-based systems, install the `mod_ssl` package:
+
+```bash
+dnf install mod_ssl
+```
+
+Create a directory for SSL keys:
+
+```bash
+mkdir -p /etc/httpd/ssl/private
+chmod 700 /etc/httpd/ssl/private
+```
+
+Create the SSL certificate:
+
+```bash
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/httpd/ssl/private/apache-selfsigned.key -out /etc/httpd/ssl/apache-selfsigned.crt
+```
+
+Fill out the prompts appropriately.
+The most important line is the one that requests the `Common Name`.
+You must enter the domain name you want to be associated with your server.
+You can enter the public IP address instead if you do not have a domain name.
+
+```ini
+Country Name (2 letter code) [XX]:
+State or Province Name (full name) []:
+Locality Name (eg, city) [Default City]:
+Organization Name (eg, company) [Default Company Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (eg, your name or your server's hostname) []:example.com
+Email Address []:
+```
+
+Edit the Apache SSL configuration file (`/etc/httpd/conf.d/ssl.conf`):
+
+```ini
+DocumentRoot "/usr/share/zabbix"
+ServerName example.com:443
+SSLCertificateFile /etc/httpd/ssl/apache-selfsigned.crt
+SSLCertificateKeyFile /etc/httpd/ssl/private/apache-selfsigned.key
+```
+
+Restart the Apache service to apply the changes:
+
+```bash
+systemctl restart httpd.service
+```</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/best_practices/security/cryptography.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

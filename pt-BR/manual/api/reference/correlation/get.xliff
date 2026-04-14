@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/correlation/get.md">
+    <body>
+      <trans-unit id="7416ad19" xml:space="preserve">
+        <source># correlation.get</source>
+        <target>## correlation.get</target>
+      </trans-unit>
+      <trans-unit id="858936aa" xml:space="preserve">
+        <source>### Description
+
+`integer/array correlation.get(object parameters)`
+
+The method allows to retrieve correlations according to the given
+parameters.
+
+::: noteclassic
+This method is available to users of any type. Permissions
+to call the method can be revoked in user role settings. See [User
+roles](/manual/web_interface/frontend_sections/users/user_roles)
+for more information.
+:::</source>
+        <target>### Descrição
+
+`integer/array correlation.get(object parameters)`
+
+O método permite recuperar correlações de acordo com os parâmetros fornecidos.
+
+::: noteclassic
+Este método está disponível para usuários de qualquer tipo. As permissões para chamar o método podem ser revogadas nas configurações de função do usuário. Veja [Funções de usuário](/manual/web_interface/frontend_sections/users/user_roles) para mais informações.
+:::</target>
+      </trans-unit>
+      <trans-unit id="06a650a0" xml:space="preserve">
+        <source>### Parameters
+
+`(object)` Parameters defining the desired output.
+
+The method supports the following parameters.
+
+|Parameter|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|correlationids|ID/array|Return only correlations with the given IDs.|
+|selectFilter|query|Return a [`filter`](/manual/api/reference/correlation/object#correlation-filter) property with the correlation conditions.|
+|selectOperations|query|Return an [`operations`](/manual/api/reference/correlation/object#correlation-operation) property with the correlation operations.|
+|sortfield|string/array|Sort the result by the given properties.&lt;br&gt;&lt;br&gt;Possible values: `correlationid`, `name`, `status`.|
+|countOutput|boolean|These parameters are described in the [reference commentary](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</source>
+        <target>### Parâmetros
+
+`(object)` Parâmetros que definem a saída desejada.
+
+O método suporta os seguintes parâmetros.
+
+|Parâmetro|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|correlationids|ID/array|Retorna apenas as correlações com os IDs fornecidos.|
+|selectFilter|query|Retorna uma propriedade [`filter`](/manual/api/reference/correlation/object#correlation-filter) com as condições de correlação.|
+|selectOperations|query|Retorna uma propriedade [`operations`](/manual/api/reference/correlation/object#correlation-operation) com as operações de correlação.|
+|sortfield|string/array|Ordena o resultado pelas propriedades fornecidas.&lt;br&gt;&lt;br&gt;Valores possíveis: `correlationid`, `name`, `status`.|
+|countOutput|boolean|Esses parâmetros são descritos no [comentário de referência](/manual/api/reference_commentary#common-get-method-parameters).|
+|editable|boolean|^|
+|excludeSearch|boolean|^|
+|filter|object|^|
+|limit|integer|^|
+|output|query|^|
+|preservekeys|boolean|^|
+|search|object|^|
+|searchByAny|boolean|^|
+|searchWildcardsEnabled|boolean|^|
+|sortorder|string/array|^|
+|startSearch|boolean|^|</target>
+      </trans-unit>
+      <trans-unit id="7223bab1" xml:space="preserve">
+        <source>### Return values
+
+`(integer/array)` Returns either:
+
+-   an array of objects;
+-   the count of retrieved objects, if the `countOutput` parameter has
+    been used.</source>
+        <target>### Valores de retorno
+
+`(integer/array)` Retorna:
+
+- uma matriz de objetos;
+- a contagem de objetos recuperados, se o parâmetro `countOutput` tiver
+    sido usado.</target>
+      </trans-unit>
+      <trans-unit id="b41637d2" xml:space="preserve">
+        <source>### Examples</source>
+        <target>### Exemplos</target>
+      </trans-unit>
+      <trans-unit id="d14c4f20" xml:space="preserve">
+        <source>#### Retrieve correlations
+
+Retrieve all configured correlations together with correlation
+conditions and operations. The filter uses the "and/or" evaluation type,
+so the `formula` property is empty and `eval_formula` is generated
+automatically.
+
+[Request](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "correlation.get",
+    "params": {
+        "output": "extend",
+        "selectOperations": "extend",
+        "selectFilter": "extend"
+    },
+    "id": 1
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "correlationid": "1",
+            "name": "Correlation 1",
+            "description": "",
+            "status": "0",
+            "filter": {
+                "evaltype": "0",
+                "formula": "",
+                "conditions": [
+                    {
+                        "type": "3",
+                        "oldtag": "error",
+                        "newtag": "ok",
+                        "formulaid": "A"
+                    }
+                ],
+                "eval_formula": "A"
+            },
+            "operations": [
+                {
+                    "type": "0"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</source>
+        <target>#### Recuperar correlações
+
+Recupere todas as correlações configuradas juntamente com as condições e operações de correlação. O filtro usa o tipo de avaliação "and/or", portanto, a propriedade `formula` fica vazia e `eval_formula` é gerada automaticamente.
+
+[Requisição](/manual/api#performing-requests):
+
+```json
+{
+    "jsonrpc": "2.0",
+    "method": "correlation.get",
+    "params": {
+        "output": "extend",
+        "selectOperations": "extend",
+        "selectFilter": "extend"
+    },
+    "id": 1
+}
+```
+
+Resposta:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "correlationid": "1",
+            "name": "Correlation 1",
+            "description": "",
+            "status": "0",
+            "filter": {
+                "evaltype": "0",
+                "formula": "",
+                "conditions": [
+                    {
+                        "type": "3",
+                        "oldtag": "error",
+                        "newtag": "ok",
+                        "formulaid": "A"
+                    }
+                ],
+                "eval_formula": "A"
+            },
+            "operations": [
+                {
+                    "type": "0"
+                }
+            ]
+        }
+    ],
+    "id": 1
+}
+```</target>
+      </trans-unit>
+      <trans-unit id="e7d15410" xml:space="preserve">
+        <source>### See also
+
+-   [Correlation filter](object#correlation-filter)
+-   [Correlation operation](object#correlation-operation)</source>
+        <target>### Veja também
+
+-   [Filtro de correlação](object#correlation-filter)
+-   [Operação de correlação](object#correlation-operation)</target>
+      </trans-unit>
+      <trans-unit id="bbab04bd" xml:space="preserve">
+        <source>### Source
+
+CCorrelation::get() in
+*ui/include/classes/api/services/CCorrelation.php*.</source>
+        <target>### Fonte
+
+CCorrelation::get() in
+*ui/include/classes/api/services/CCorrelation.php*.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/install/onelogin.md">
+    <body>
+      <trans-unit id="23bd62a5" xml:space="preserve">
+        <source># 13 SAML setup with OneLogin</source>
+        <target># 13 Configuração do SAML com OneLogin</target>
+      </trans-unit>
+      <trans-unit id="2fcac093" xml:space="preserve">
+        <source>#### Overview
+
+This section provides guidelines for configuring single sign-on and user provisioning into Zabbix 
+from [OneLogin](https://onelogin.com) using SAML 2.0 authentication.</source>
+        <target>#### Visão geral
+
+Esta seção fornece diretrizes para configurar o login único e o provisionamento de usuários no Zabbix a partir do [OneLogin](https://onelogin.com) usando autenticação SAML 2.0.</target>
+      </trans-unit>
+      <trans-unit id="04a34e60" xml:space="preserve">
+        <source>#### OneLogin configuration</source>
+        <target>#### Configuração do OneLogin</target>
+      </trans-unit>
+      <trans-unit id="f0ff96b7" xml:space="preserve">
+        <source>
+##### Creating application
+
+1\. Log into your account at OneLogin. For testing purposes, you may create a free developer account in OneLogin.
+
+2\. In the OneLogin web interface navigate to *Applications → Applications*.
+
+3\. Click on "Add App" and search for the appropriate app. The guidelines in this page are based on the *SCIM Provisioner with SAML (SCIM v2 Enterprise, full SAML)* app example.
+
+4\. To begin with, you may want to customize the display name of your app. You may also want to add the icon and app details. After that, click on *Save*.</source>
+        <target>##### Criando o aplicativo
+
+1\. Faça login na sua conta no OneLogin. Para fins de teste, você pode criar uma conta de desenvolvedor gratuita no OneLogin.
+
+2\. Na interface web do OneLogin, navegue até *Applications → Applications*.
+
+3\. Clique em "Add App" e procure pelo aplicativo apropriado. As diretrizes nesta página são baseadas no exemplo do aplicativo *SCIM Provisioner with SAML (SCIM v2 Enterprise, full SAML)*.
+
+4\. Para começar, você pode querer personalizar o nome de exibição do seu aplicativo. Você também pode adicionar o ícone e os detalhes do aplicativo. Depois disso, clique em *Save*.</target>
+      </trans-unit>
+      <trans-unit id="58a8c759" xml:space="preserve">
+        <source>
+##### Setting up SSO/SCIM provisioning
+
+1\. In *Configuration* -&gt; *Application details*, set the Zabbix single sign-on endpoint `http://&lt;zabbix-instance-url&gt;/zabbix/index_sso.php?acs` as the value of these fields: 
+
+-   *ACS (Consumer) URL Validator*
+-   *ACS (Consumer) URL*
+
+Note the use of "http", and not "https", so that the `acs` parameter is not cut out in the request.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_endpoints.png){width="600"}
+
+It is also possible to use "https". To make that work with Zabbix, it is necessary to add to `conf/zabbix.conf.php` the following line:
+
+```
+$SSO['SETTINGS'] = ['use_proxy_headers' =&gt; true];
+```
+
+Leave other options with their default values.
+
+2\. In *Configuration* -&gt; *API connection*, set the following values:
+
+-   *SCIM Base URL*: `https://&lt;zabbix-instance-url&gt;/zabbix/api_scim.php`
+-   *SCIM JSON Template*: should contain all custom attributes that you would like to pass to Zabbix via SCIM such as `user_name`, `user_lastname`, `user_email`, and `user_mobile`:
+
+```
+{
+  "schemas": [
+    "urn:ietf:params:scim:schemas:core:2.0:User"
+  ],
+  "userName": "{$parameters.scimusername}",
+  "name": {
+    "familyName": "{$user.lastname}",
+    "givenName": "{$user.firstname}"
+  },
+   "user_name": "{$user.firstname}",
+   "user_lastname": "{$user.lastname}",
+   "user_mobile": "{$user.phone}",
+   "user_email": "{$user.email}"
+}
+```
+The attribute names are arbitrary. Different attribute names may be used, however, it is required that they match the respective field value in Zabbix SAML settings.
+
+Note that for user provisioning to work, OneLogin needs to receive in response a 'name' attribute with 'givenName' and 'familyName', even if it was not required by the service provider. Thus it is necessary to specify this in the schema in the application configuration part.
+
+-   *SCIM Bearer Token*: enter a Zabbix API token with Super admin permissions. 
+
+Click on *Enable* to activate the connection.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_api_connection.png){width="600"}
+
+3\. In the *Provisioning* page, enable the Provisioning option:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_provisioning.png){width="600"}
+
+4\. The *Parameters* page contains a list of default parameters:
+
+-   Make sure that the 'scimusername' matches the user login value in OneLogin (e.g. email); 
+-   Mark the *Include in User Provisioning* option for the 'Groups' parameter;
+-   Click on "+" to create the custom parameters that are required for SAML assertions and user provisioning such as `user_name`, `user_lastname`, `user_email`, and `user_mobile`:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_param_add.png)
+
+When adding a parameter, make sure to mark both the *Include in SAML assertion* and *Include in User Provisioning* options.
+
+-   Add a 'group' parameter that matches user roles in OneLogin. User roles will be passed as a string, separated by a semicolon `;`. The OneLogin user roles will be the used for creating user groups in Zabbix:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_param_group.png)
+
+Verify the list of parameters:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_params.png){width="600"}
+
+5\. In the *Rules* page, create user role mappings to the default Groups parameter.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_rule_edit.png){width="600"}
+
+You may use a regular expression to pass specific roles as groups. The role names should not contain `;` as OneLogin uses it as a separator when sending an attribute with several roles.</source>
+        <target>##### Configurando o provisionamento SSO/SCIM
+
+1\. Em *Configuration* -&gt; *Application details*, defina o endpoint de single sign-on do Zabbix `http://&lt;zabbix-instance-url&gt;/zabbix/index_sso.php?acs` como valor dos seguintes campos:
+
+-   *ACS (Consumer) URL Validator*
+-   *ACS (Consumer) URL*
+
+Observe o uso de "http", e não "https", para que o parâmetro `acs` não seja cortado na requisição.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_endpoints.png){width="600"}
+
+Também é possível usar "https". Para que isso funcione com o Zabbix, é necessário adicionar ao arquivo `conf/zabbix.conf.php` a seguinte linha:
+
+```
+$SSO['SETTINGS'] = ['use_proxy_headers' =&gt; true];
+```
+
+Deixe as outras opções com seus valores padrão.
+
+2\. Em *Configuration* -&gt; *API connection*, defina os seguintes valores:
+
+-   *SCIM Base URL*: `https://&lt;zabbix-instance-url&gt;/zabbix/api_scim.php`
+-   *SCIM JSON Template*: deve conter todos os atributos personalizados que você deseja passar para o Zabbix via SCIM, como `user_name`, `user_lastname`, `user_email` e `user_mobile`:
+
+```
+{
+  "schemas": [
+    "urn:ietf:params:scim:schemas:core:2.0:User"
+  ],
+  "userName": "{$parameters.scimusername}",
+  "name": {
+    "familyName": "{$user.lastname}",
+    "givenName": "{$user.firstname}"
+  },
+   "user_name": "{$user.firstname}",
+   "user_lastname": "{$user.lastname}",
+   "user_mobile": "{$user.phone}",
+   "user_email": "{$user.email}"
+}
+```
+Os nomes dos atributos são arbitrários. Podem ser usados nomes de atributos diferentes, porém, é necessário que correspondam ao respectivo valor do campo nas configurações SAML do Zabbix.
+
+Observe que, para que o provisionamento de usuários funcione, o OneLogin precisa receber em resposta um atributo 'name' com 'givenName' e 'familyName', mesmo que não seja exigido pelo provedor de serviço. Portanto, é necessário especificar isso no schema na parte de configuração do aplicativo.
+
+-   *SCIM Bearer Token*: insira um token de API do Zabbix com permissões de Super admin.
+
+Clique em *Enable* para ativar a conexão.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_api_connection.png){width="600"}
+
+3\. Na página *Provisioning*, habilite a opção Provisioning:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_provisioning.png){width="600"}
+
+4\. A página *Parameters* contém uma lista de parâmetros padrão:
+
+-   Certifique-se de que o 'scimusername' corresponda ao valor de login do usuário no OneLogin (por exemplo, e-mail);
+-   Marque a opção *Include in User Provisioning* para o parâmetro 'Groups';
+-   Clique em "+" para criar os parâmetros personalizados necessários para as asserções SAML e o provisionamento de usuários, como `user_name`, `user_lastname`, `user_email` e `user_mobile`:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_param_add.png)
+
+Ao adicionar um parâmetro, certifique-se de marcar as opções *Include in SAML assertion* e *Include in User Provisioning*.
+
+-   Adicione um parâmetro 'group' que corresponda aos papéis de usuário no OneLogin. Os papéis de usuário serão passados como uma string, separados por ponto e vírgula `;`. Os papéis de usuário do OneLogin serão usados para criar grupos de usuários no Zabbix:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_param_group.png)
+
+Verifique a lista de parâmetros:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_params.png){width="600"}
+
+5\. Na página *Rules*, crie mapeamentos de papéis de usuário para o parâmetro padrão Groups.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_rule_edit.png){width="600"}
+
+Você pode usar uma expressão regular para passar papéis específicos como grupos. Os nomes dos papéis não devem conter `;`, pois o OneLogin o utiliza como separador ao enviar um atributo com vários papéis.</target>
+      </trans-unit>
+      <trans-unit id="9be86dbb" xml:space="preserve">
+        <source>#### Zabbix configuration
+
+1\. In Zabbix, go to the [SAML settings](/manual/web_interface/frontend_sections/users/authentication/saml#setting-up-zabbix) 
+and fill the configuration options based on the OneLogin configuration:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_zabbix_conf.png){width="600"}
+
+|Zabbix field|Setup field in OneLogin|Sample value|
+|----|----|--|
+|*IdP entity ID*|Issuer URL&lt;br&gt;(see SSO tab of your application in OneLogin)| |
+|*SSO service URL*|SAML 2.0 Endpoint (HTTP)&lt;br&gt;(see SSO tab of your application in OneLogin)| |
+|*SLO service URL*|SLO Endpoint (HTTP)&lt;br&gt;(see SSO tab of your application in OneLogin)| |
+|*Username attribute*|Custom parameter|`user_email`|
+|*Group name attribute*|Custom parameter|`group`|
+|*User name attribute*|Custom parameter|`user_name`|
+|*User last name attribute*|Custom parameter|`user_lastname`|
+
+It is also required to configure user group mapping. Media mapping is optional. Click on *Update* to save these settings.
+
+2\. Download the certificate provided by OneLogin and place it into `conf/certs` of the Zabbix frontend installation, as idp.crt. 
+
+Set 644 permissions to it by running:
+
+    chmod 644 idp.crt
+
+You can access the certificate download in OneLogin in *Applications* -&gt; *SSO* -&gt; click on *View details* under the current certificate.
+
+It is possible to use a different certificate name and location. In that case, make sure to add to `conf/zabbix.conf.php` the following line:
+
+```
+$SSO['IDP_CERT'] = 'path/to/certname.crt';
+```</source>
+        <target>#### Configuração do Zabbix
+
+1\. No Zabbix, acesse as [configurações SAML](/manual/web_interface/frontend_sections/users/authentication/saml#setting-up-zabbix) 
+e preencha as opções de configuração com base na configuração do OneLogin:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_zabbix_conf.png){width="600"}
+
+|Campo do Zabbix|Campo de configuração no OneLogin|Valor de exemplo|
+|----|----|--|
+|*IdP entity ID*|Issuer URL&lt;br&gt;(veja a aba SSO do seu aplicativo no OneLogin)| |
+|*SSO service URL*|SAML 2.0 Endpoint (HTTP)&lt;br&gt;(veja a aba SSO do seu aplicativo no OneLogin)| |
+|*SLO service URL*|SLO Endpoint (HTTP)&lt;br&gt;(veja a aba SSO do seu aplicativo no OneLogin)| |
+|*Username attribute*|Parâmetro personalizado|`user_email`|
+|*Group name attribute*|Parâmetro personalizado|`group`|
+|*User name attribute*|Parâmetro personalizado|`user_name`|
+|*User last name attribute*|Parâmetro personalizado|`user_lastname`|
+
+Também é necessário configurar o mapeamento de grupos de usuários. O mapeamento de mídia é opcional. Clique em *Atualizar* para salvar essas configurações.
+
+2\. Baixe o certificado fornecido pelo OneLogin e coloque-o em `conf/certs` da instalação do frontend do Zabbix, como idp.crt.
+
+Defina as permissões 644 executando:
+
+    chmod 644 idp.crt
+
+Você pode acessar o download do certificado no OneLogin em *Applications* -&gt; *SSO* -&gt; clique em *View details* abaixo do certificado atual.
+
+É possível usar um nome e local de certificado diferente. Nesse caso, certifique-se de adicionar ao `conf/zabbix.conf.php` a seguinte linha:
+
+```
+$SSO['IDP_CERT'] = 'path/to/certname.crt';
+```</target>
+      </trans-unit>
+      <trans-unit id="09c52023" xml:space="preserve">
+        <source>
+#### SCIM user provisioning
+
+With user provisioning enabled, it is now possible to add/update users and their roles in OneLogin and have them immediately provisioned to Zabbix.
+
+For example, you may create a new user:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_user.png){width="600"}
+
+Add it to a user role and the application that will provision the user:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_add_to_role.png){width="600"}
+
+When saving the user, it will be provisioned to Zabbix. In Application -&gt; Users you can check the provisioning status of current application users:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_provisioned.png){width="600"}
+
+If successfully provisioned, the user can be seen in the Zabbix user list.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_users_zbx.png){width="600"}</source>
+        <target>#### Provisionamento de usuários SCIM
+
+Com o provisionamento de usuários ativado, agora é possível adicionar/atualizar usuários e seus papéis no OneLogin e tê-los imediatamente provisionados no Zabbix.
+
+Por exemplo, você pode criar um novo usuário:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_user.png){width="600"}
+
+Adicione-o a um papel de usuário e ao aplicativo que irá provisionar o usuário:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_add_to_role.png){width="600"}
+
+Ao salvar o usuário, ele será provisionado no Zabbix. Em Aplicativo -&gt; Usuários, você pode verificar o status de provisionamento dos usuários atuais do aplicativo:
+
+![](../../../../assets/en/manual/appendix/install/onelogin_provisioned.png){width="600"}
+
+Se for provisionado com sucesso, o usuário poderá ser visto na lista de usuários do Zabbix.
+
+![](../../../../assets/en/manual/appendix/install/onelogin_users_zbx.png){width="600"}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

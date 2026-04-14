@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/web_interface/maintenance_mode.md">
+    <body>
+      <trans-unit id="8fc97588" xml:space="preserve">
+        <source># 5 Frontend maintenance mode</source>
+        <target># 5 Modo de manutenção de front-end</target>
+      </trans-unit>
+      <trans-unit id="fca7c17f" xml:space="preserve">
+        <source>#### Overview
+
+It is possible to temporarily disable Zabbix frontend to restrict access. This is useful for protecting Zabbix database from user-initiated changes, preserving its integrity.
+
+While Zabbix frontend is in maintenance mode, you can safely stop the database and perform maintenance tasks.
+
+Users from defined IP addresses will be able to interact with the frontend normally during maintenance mode.</source>
+        <target>#### Visão geral
+
+É possível desabilitar temporariamente o frontend do Zabbix para restringir o acesso. Isso é útil para proteger o banco de dados do Zabbix contra alterações iniciadas por usuários, preservando sua integridade.
+
+Enquanto o frontend do Zabbix estiver em modo de manutenção, você pode parar o banco de dados com segurança e realizar tarefas de manutenção.
+
+Usuários de endereços IP definidos poderão interagir normalmente com o frontend durante o modo de manutenção.</target>
+      </trans-unit>
+      <trans-unit id="dcfd8b13" xml:space="preserve">
+        <source>#### Configuration
+
+To enable maintenance mode, open the `maintenance.inc.php` file (located in `/conf` of the Zabbix HTML document directory 
+on the web server) and uncomment the following lines:
+
+    // Maintenance mode.
+    define('ZBX_DENY_GUI_ACCESS', 1);
+
+    // Array of IP addresses, which are allowed to connect to frontend (optional).
+    $ZBX_GUI_ACCESS_IP_RANGE = array('127.0.0.1');
+
+    // Message shown on warning screen (optional).
+    $ZBX_GUI_ACCESS_MESSAGE = 'We are upgrading MySQL database till 15:00. Stay tuned...';</source>
+        <target>#### Configuração
+
+Para habilitar o modo de manutenção, abra o arquivo `maintenance.inc.php` (localizado em `/conf` do diretório de documentos HTML do Zabbix 
+no servidor web) e descomente as seguintes linhas:
+
+    // Modo de manutenção.
+    define('ZBX_DENY_GUI_ACCESS', 1);
+
+    // Array de endereços IP, que têm permissão para se conectar ao frontend (opcional).
+    $ZBX_GUI_ACCESS_IP_RANGE = array('127.0.0.1');
+
+    // Mensagem exibida na tela de aviso (opcional).
+    $ZBX_GUI_ACCESS_MESSAGE = 'Estamos atualizando o banco de dados MySQL até às 15:00. Aguarde...';</target>
+      </trans-unit>
+      <trans-unit id="ae331777" xml:space="preserve">
+        <source>
+::: notetip
+In most cases, the `maintenance.inc.php` file is located in `/conf` of the Zabbix HTML document directory on the web server. 
+However, some operating systems and web servers may use a different location.
+
+For example, the location for:
+
+-  SUSE and RedHat is `/etc/zabbix/web/maintenance.inc.php`.
+-  Debian-based systems is `/usr/share/zabbix/conf/`.
+
+See also [Copying PHP files](/manual/installation/install#copying-php-files). 
+:::
+
+| Parameter | Details |
+|--|--------|
+| **ZBX\_DENY\_GUI\_ACCESS** | If defined with any value, maintenance mode will be enabled. &lt;br&gt;To disable maintenance mode, comment out or delete. |
+| **ZBX\_GUI\_ACCESS\_IP\_RANGE** | Array of IP addresses, which are allowed to connect to the frontend (optional).&lt;br&gt;For example:&lt;br&gt;`array('192.168.1.1', '192.168.1.2')` |
+| **ZBX\_GUI\_ACCESS\_MESSAGE** | A message to inform users about the maintenance (optional). &lt;br&gt;If undefined, the default message *'Zabbix is under maintenance'* will be used. |</source>
+        <target>::: notetip
+Na maioria dos casos, o arquivo `maintenance.inc.php` está localizado em `/conf` do diretório de documentos HTML do Zabbix no servidor web.
+No entanto, alguns sistemas operacionais e servidores web podem usar um local diferente.
+
+Por exemplo, o local para:
+
+- SUSE e RedHat é `/etc/zabbix/web/maintenance.inc.php`.
+- Sistemas baseados em Debian é `/usr/share/zabbix/conf/`.
+
+Veja também [Copiando arquivos PHP](/manual/installation/install#copying-php-files).
+:::
+
+| Parâmetro | Detalhes |
+|--|--------|
+| **ZBX\_DENY\_GUI\_ACCESS** | Se definido com qualquer valor, o modo de manutenção será ativado. &lt;br&gt;Para desativar o modo de manutenção, comente ou exclua. |
+| **ZBX\_GUI\_ACCESS\_IP\_RANGE** | Array de endereços IP que têm permissão para se conectar ao frontend (opcional).&lt;br&gt;Por exemplo:&lt;br&gt;`array('192.168.1.1', '192.168.1.2')` |
+| **ZBX\_GUI\_ACCESS\_MESSAGE** | Uma mensagem para informar os usuários sobre a manutenção (opcional). &lt;br&gt;Se não for definida, a mensagem padrão *'Zabbix está em manutenção'* será usada. |</target>
+      </trans-unit>
+      <trans-unit id="987fdc44" xml:space="preserve">
+        <source>#### Display
+
+Users will see the following screen when trying to access Zabbix frontend while in maintenance mode. The screen is 
+refreshed every 30 seconds in order to return to a normal state without user intervention when the maintenance is over.
+
+![](../../../assets/en/manual/web_interface/frontend_maintenance.png)
+
+IP addresses defined in *ZBX\_GUI\_ACCESS\_IP\_RANGE* will be able to access the frontend as usual.</source>
+        <target>#### Exibição
+
+Os usuários verão a seguinte tela ao tentar acessar o frontend do Zabbix enquanto estiver no modo de manutenção. A tela é atualizada a cada 30 segundos para retornar ao estado normal sem intervenção do usuário quando a manutenção terminar.
+
+![](../../../assets/en/manual/web_interface/frontend_maintenance.png)
+
+Os endereços IP definidos em *ZBX\_GUI\_ACCESS\_IP\_RANGE* poderão acessar o frontend normalmente.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

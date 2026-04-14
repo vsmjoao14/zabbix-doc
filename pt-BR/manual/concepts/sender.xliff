@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/concepts/sender.md">
+    <body>
+      <trans-unit id="43ef458c" xml:space="preserve">
+        <source># 6 Sender</source>
+        <target># 6 Sender</target>
+      </trans-unit>
+      <trans-unit id="836aa47c" xml:space="preserve">
+        <source>#### Overview
+
+Zabbix sender is a command line utility that may be used to send
+performance data to Zabbix server for processing.
+
+The utility is usually used in long running user scripts for periodical
+sending of availability and performance data.
+
+For sending results directly to Zabbix server or proxy, a [trapper
+item](/manual/config/items/itemtypes/trapper) type must be configured.
+
+See also the [Python library for Zabbix](/devel/python) that has built-in functionality to act like Zabbix sender.</source>
+        <target>#### Visão geral
+
+O Zabbix sender é uma ferramenta de linha de comando que pode ser usada para enviar dados de desempenho para o Zabbix server para processamento.
+
+A ferramenta é normalmente usada em scripts de usuário de longa execução para o envio periódico de dados de disponibilidade e desempenho.
+
+Para enviar resultados diretamente para o Zabbix server ou proxy, um [item trapper](/manual/config/items/itemtypes/trapper) deve ser configurado.
+
+Veja também a [biblioteca Python para Zabbix](/devel/python), que possui funcionalidade embutida para agir como o Zabbix sender.</target>
+      </trans-unit>
+      <trans-unit id="fce06a66" xml:space="preserve">
+        <source>#### Running Zabbix sender
+
+An example of running Zabbix UNIX sender:
+
+    cd bin
+    ./zabbix_sender -z zabbix -s "Linux DB3" -k db.connections -o 43
+
+where:
+
+-   z - Zabbix server host (IP address can be used as well)
+-   s - technical name of monitored host (as registered in Zabbix
+    frontend)
+-   k - item key
+-   o - value to send
+
+::: noteimportant
+Options that contain whitespaces, must be quoted
+using double quotes.
+:::
+
+Zabbix sender can be used to send multiple values from an input file.
+See the [Zabbix sender manpage](/manpages/zabbix_sender) for more
+information.
+
+If a configuration file is specified, Zabbix sender uses all addresses
+defined in the agent ServerActive configuration parameter for sending
+data. If sending to one address fails, the sender tries sending to the
+other addresses. If sending of batch data fails to one address, the
+following batches are not sent to this address.
+
+Zabbix sender accepts strings in UTF-8 encoding (for both UNIX-like
+systems and Windows) without byte order mark (BOM) first in the file.
+
+Zabbix sender on Windows can be run similarly:
+
+    zabbix_sender.exe [options]
+
+zabbix\_sender realtime sending scenarios will gather multiple values passed to it 
+in close succession and send them to the server in a single connection. A value that is not
+further apart from the previous value than 0.2 seconds can be put in the
+same stack, but maximum polling time still is 1 second.
+
+::: noteclassic
+Zabbix sender will terminate if invalid (not following
+*parameter=value* notation) parameter entry is present in the specified
+configuration file.
+:::</source>
+        <target>#### Executando o Zabbix sender
+
+Um exemplo de execução do Zabbix sender em UNIX:
+
+    cd bin
+    ./zabbix_sender -z zabbix -s "Linux DB3" -k db.connections -o 43
+
+onde:
+
+-   z - host do Zabbix server (o endereço IP também pode ser usado)
+-   s - nome técnico do host monitorado (conforme registrado no Zabbix
+    frontend)
+-   k - chave do item
+-   o - valor a ser enviado
+
+::: noteimportant
+Opções que contêm espaços em branco devem ser colocadas entre aspas
+duplas.
+:::
+
+O Zabbix sender pode ser usado para enviar múltiplos valores a partir de um arquivo de entrada.
+Consulte a [manpage do Zabbix sender](/manpages/zabbix_sender) para mais
+informações.
+
+Se um arquivo de configuração for especificado, o Zabbix sender usa todos os endereços
+definidos no parâmetro de configuração ServerActive do agent para enviar
+os dados. Se o envio para um endereço falhar, o sender tenta enviar para os
+outros endereços. Se o envio de dados em lote falhar para um endereço, os
+lotes seguintes não serão enviados para esse endereço.
+
+O Zabbix sender aceita strings em codificação UTF-8 (tanto para sistemas UNIX-like
+quanto para Windows) sem byte order mark (BOM) no início do arquivo.
+
+O Zabbix sender no Windows pode ser executado de forma semelhante:
+
+    zabbix_sender.exe [opções]
+
+Cenários de envio em tempo real do zabbix_sender irão agrupar múltiplos valores passados a ele
+em rápida sucessão e enviá-los ao server em uma única conexão. Um valor que não esteja
+mais distante do valor anterior do que 0,2 segundos pode ser colocado na
+mesma pilha, mas o tempo máximo de polling ainda é de 1 segundo.
+
+::: noteclassic
+O Zabbix sender será encerrado se uma entrada de parâmetro inválida (que não siga a notação
+*parâmetro=valor*) estiver presente no arquivo de configuração especificado.
+:::</target>
+      </trans-unit>
+      <trans-unit id="21e372cc" xml:space="preserve">
+        <source>
+#### Running Zabbix sender with low-level discovery
+
+An example of running Zabbix sender for sending a JSON-formatted value for low-level discovery:
+
+    ./zabbix_sender -z 192.168.1.113 -s "Zabbix server" -k trapper.discovery.item -o '[{"{#FSNAME}":"/","{#FSTYPE}":"rootfs"},{"{#FSNAME}":"/sys","{#FSTYPE}":"sysfs"}]'
+
+For this to work, the low-level discovery rule must have a Zabbix trapper item type (in this example, with `trapper.discovery.item` key).</source>
+        <target>#### Executando o Zabbix sender com descoberta de baixo nível
+
+Um exemplo de execução do Zabbix sender para enviar um valor no formato JSON para descoberta de baixo nível:
+
+    ./zabbix_sender -z 192.168.1.113 -s "Zabbix server" -k trapper.discovery.item -o '[{"{#FSNAME}":"/","{#FSTYPE}":"rootfs"},{"{#FSNAME}":"/sys","{#FSTYPE}":"sysfs"}]'
+
+Para que isso funcione, a regra de descoberta de baixo nível deve ter um tipo de item Zabbix trapper (neste exemplo, com a chave `trapper.discovery.item`).</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

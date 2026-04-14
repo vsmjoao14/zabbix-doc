@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/best_practices/security/cryptography.md">
+    <body>
+      <trans-unit id="6cfe5a3b" xml:space="preserve">
+        <source># 2 Cryptography</source>
+        <target># 2 Criptografia</target>
+      </trans-unit>
+      <trans-unit id="4b448800" xml:space="preserve">
+        <source>#### Overview
+
+This section contains best practices for setting up cryptography in a secure way.</source>
+        <target>#### Visão geral
+
+Esta seção contém as melhores práticas para configurar a criptografia de forma segura.</target>
+      </trans-unit>
+      <trans-unit id="f8f5054e" xml:space="preserve">
+        <source>#### Setting up SSL for Zabbix frontend
+
+On RHEL-based systems, install the `mod_ssl` package:
+
+```bash
+dnf install mod_ssl
+```
+
+Create a directory for SSL keys:
+
+```bash
+mkdir -p /etc/httpd/ssl/private
+chmod 700 /etc/httpd/ssl/private
+```
+
+Create the SSL certificate:
+
+```bash
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/httpd/ssl/private/apache-selfsigned.key -out /etc/httpd/ssl/apache-selfsigned.crt
+```
+
+Fill out the prompts appropriately.
+The most important line is the one that requests the `Common Name`.
+You must enter the domain name you want to be associated with your server.
+You can enter the public IP address instead if you do not have a domain name.
+
+```ini
+Country Name (2 letter code) [XX]:
+State or Province Name (full name) []:
+Locality Name (eg, city) [Default City]:
+Organization Name (eg, company) [Default Company Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (eg, your name or your server's hostname) []:example.com
+Email Address []:
+```
+
+Edit the Apache SSL configuration file (`/etc/httpd/conf.d/ssl.conf`):
+
+```ini
+DocumentRoot "/usr/share/zabbix"
+ServerName example.com:443
+SSLCertificateFile /etc/httpd/ssl/apache-selfsigned.crt
+SSLCertificateKeyFile /etc/httpd/ssl/private/apache-selfsigned.key
+```
+
+Restart the Apache service to apply the changes:
+
+```bash
+systemctl restart httpd.service
+```</source>
+        <target>#### Configurando SSL para o frontend do Zabbix
+
+Em sistemas baseados em RHEL, instale o pacote `mod_ssl`:
+
+```bash
+dnf install mod_ssl
+```
+
+Crie um diretório para as chaves SSL:
+
+```bash
+mkdir -p /etc/httpd/ssl/private
+chmod 700 /etc/httpd/ssl/private
+```
+
+Crie o certificado SSL:
+
+```bash
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/httpd/ssl/private/apache-selfsigned.key -out /etc/httpd/ssl/apache-selfsigned.crt
+```
+
+Preencha os prompts adequadamente.
+A linha mais importante é a que solicita o `Common Name`.
+Você deve inserir o nome de domínio que deseja associar ao seu servidor.
+Você pode inserir o endereço IP público se não tiver um nome de domínio.
+
+```ini
+Country Name (2 letter code) [XX]:
+State or Province Name (full name) []:
+Locality Name (eg, city) [Default City]:
+Organization Name (eg, company) [Default Company Ltd]:
+Organizational Unit Name (eg, section) []:
+Common Name (eg, your name or your server's hostname) []:example.com
+Email Address []:
+```
+
+Edite o arquivo de configuração SSL do Apache (`/etc/httpd/conf.d/ssl.conf`):
+
+```ini
+DocumentRoot "/usr/share/zabbix"
+ServerName example.com:443
+SSLCertificateFile /etc/httpd/ssl/apache-selfsigned.crt
+SSLCertificateKeyFile /etc/httpd/ssl/private/apache-selfsigned.key
+```
+
+Reinicie o serviço Apache para aplicar as alterações:
+
+```bash
+systemctl restart httpd.service
+```</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

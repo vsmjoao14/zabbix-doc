@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="manual/web_interface/theming.md">
+    <body>
+      <trans-unit id="d1036ff8" xml:space="preserve">
+        <source># 8 Creating your own theme</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/theming.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="cb54c172" xml:space="preserve">
+        <source>#### Overview
+
+By default, Zabbix provides a number of predefined themes. You may
+follow the step-by-step procedure provided here in order to create your
+own. Feel free to share the result of your work with Zabbix community if
+you created something nice.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/theming.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="be6afd90" xml:space="preserve">
+        <source>##### Step 1
+
+To define your own theme you'll need to create a CSS file and save it in
+the `assets/styles/` folder (for example, *custom-theme.css*). You can
+either copy the files from a different theme and create your theme based
+on it or start from scratch.</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/theming.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="34bae249" xml:space="preserve">
+        <source>##### Step 2
+
+Add your theme to the list of themes returned by the APP::getThemes()
+method. You can do this by overriding the ZBase::getThemes() method in
+the APP class. This can be done by adding the following code before the
+closing brace in *include/classes/core/APP.php*:
+
+      public static function getThemes() {
+          return array_merge(parent::getThemes(), [
+              'custom-theme' =&gt; _('Custom theme')
+          ]);
+      }
+
+::: noteimportant
+Note that the name you specify within the first
+pair of quotes must match the name of the theme file without
+extension.
+:::
+
+To add multiple themes, just list them under the first theme, for
+example:
+
+      public static function getThemes() {
+          return array_merge(parent::getThemes(), [
+              'custom-theme' =&gt; _('Custom theme'),
+              'anothertheme' =&gt; _('Another theme'),
+              'onemoretheme' =&gt; _('One more theme')
+          ]);
+      }
+
+Note that every theme except the last one must have a trailing comma.
+
+::: notetip
+To change graph colors, the entry must be added in the
+*graph\_theme* database table.
+:::</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/theming.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+      <trans-unit id="b67ccba3" xml:space="preserve">
+        <source>##### Step 3
+
+Activate the new theme.
+
+In Zabbix frontend, you may either set this theme to be the default one
+or change your theme in the user profile.
+
+Enjoy the new look and feel!</source>
+        <note>https://git.zabbix.com/projects/WEB/repos/documentation/browse/en/manual/web_interface/theming.md?at=refs%2Fheads%2Frelease%2F7.0</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

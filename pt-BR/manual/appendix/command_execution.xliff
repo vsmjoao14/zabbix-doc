@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/appendix/command_execution.md">
+    <body>
+      <trans-unit id="d53fbea3" xml:space="preserve">
+        <source># 9 Command execution
+
+Zabbix uses common functionality for external checks, user parameters,
+system.run items, custom alert scripts, remote commands and global
+scripts.</source>
+        <target># 9 Execução de comandos
+
+O Zabbix utiliza funcionalidades comuns para verificações externas, parâmetros de usuário,
+itens system.run, scripts de alerta personalizados, comandos remotos e scripts globais.</target>
+      </trans-unit>
+      <trans-unit id="a11705f0" xml:space="preserve">
+        <source>#### Execution steps
+
+:::noteclassic
+By default, all scripts in Zabbix are executed using the *sh* shell,
+and it is not possible to modify the default shell. To utilize a different shell,
+you can employ a workaround: create a script file and invoke that script during command execution.
+:::
+
+The command/script is executed similarly on both Unix and Windows
+platforms:
+
+1.  Zabbix (the parent process) creates a pipe for communication
+2.  Zabbix sets the pipe as the output for the to-be-created child
+    process
+3.  Zabbix creates the child process (runs the command/script)
+4.  A new process group (in Unix) or a job (in Windows) is created for
+    the child process
+5.  Zabbix reads from the pipe until timeout occurs or no one is writing
+    to the other end (ALL handles/file descriptors have been closed).
+    Note that the child process can create more processes and exit
+    before they exit or close the handle/file descriptor.
+6.  If the timeout has not been reached, Zabbix waits until the initial
+    child process exits or timeout occurs
+7.  If the initial child process exited and the timeout has not been
+    reached, Zabbix checks exit code of the initial child process and
+    compares it to 0 (non-zero value is considered as execution failure,
+    only for custom alert scripts, remote commands and user scripts
+    executed on Zabbix server and Zabbix proxy)
+8.  At this point it is assumed that everything is done and the whole
+    process tree (i.e. the process group or the job) is terminated
+
+::: noteimportant
+Zabbix assumes that a command/script has done
+processing when the initial child process has exited AND no other
+process is still keeping the output handle/file descriptor open. When
+processing is done, ALL created processes are terminated.
+:::
+
+All double quotes and backslashes in the command are escaped with
+backslashes and the command is enclosed in double quotes.</source>
+        <target>#### Etapas de execução
+
+:::noteclassic
+Por padrão, todos os scripts no Zabbix são executados usando o shell *sh*,
+e não é possível modificar o shell padrão. Para utilizar um shell diferente,
+você pode empregar uma solução alternativa: criar um arquivo de script e invocar esse script durante a execução do comando.
+:::
+
+O comando/script é executado de forma semelhante nas plataformas Unix e Windows:
+
+1.  O Zabbix (o processo pai) cria um pipe para comunicação
+2.  O Zabbix define o pipe como a saída para o processo filho a ser criado
+3.  O Zabbix cria o processo filho (executa o comando/script)
+4.  Um novo grupo de processos (no Unix) ou um job (no Windows) é criado para o processo filho
+5.  O Zabbix lê do pipe até que ocorra o timeout ou ninguém esteja escrevendo na outra extremidade (TODOS os handles/descritores de arquivo foram fechados).
+    Observe que o processo filho pode criar mais processos e sair antes que eles saiam ou fechem o handle/descritor de arquivo.
+6.  Se o timeout não foi atingido, o Zabbix aguarda até que o processo filho inicial termine ou ocorra o timeout
+7.  Se o processo filho inicial terminou e o timeout não foi atingido, o Zabbix verifica o código de saída do processo filho inicial e o compara com 0 (um valor diferente de zero é considerado como falha na execução, apenas para scripts de alerta personalizados, comandos remotos e scripts de usuário executados no Zabbix server e Zabbix proxy)
+8.  Neste ponto, assume-se que tudo foi concluído e toda a árvore de processos (ou seja, o grupo de processos ou o job) é encerrada
+
+::: noteimportant
+O Zabbix assume que um comando/script concluiu o processamento quando o processo filho inicial terminou E nenhum outro processo ainda mantém o handle/descritor de arquivo de saída aberto. Quando o processamento é concluído, TODOS os processos criados são encerrados.
+:::
+
+Todas as aspas duplas e barras invertidas no comando são escapadas com barras invertidas e o comando é colocado entre aspas duplas.</target>
+      </trans-unit>
+      <trans-unit id="ddd381e9" xml:space="preserve">
+        <source>#### Exit code checking
+
+Exit code are checked with the following conditions:
+
+-   Only for custom alert scripts, remote commands and user scripts
+    executed on Zabbix server and Zabbix proxy.
+-   Any exit code that is different from 0 is considered as execution
+    failure.
+-   Contents of standard error and standard output for failed executions
+    are collected and available in frontend (where execution result is
+    displayed).
+-   Additional log entry may be created for remote commands executed on Zabbix agent/proxy
+    by enabling the LogRemoteCommands parameter on [agent](/manual/appendix/config/zabbix_agentd#logremotecommands)/[proxy](/manual/appendix/config/zabbix_proxy#logremotecommands).
+
+Possible frontend messages and log entries for failed commands/scripts:
+
+-   Contents of standard error and standard output for failed executions
+    (if any).
+-   "Process exited with code: N." (for empty output, and exit code not
+    equal to 0).
+-   "Process killed by signal: N." (for process terminated by a signal,
+    on Linux only).
+-   "Process terminated unexpectedly." (for process terminated for
+    unknown reasons).</source>
+        <target>#### Verificação do código de saída
+
+Os códigos de saída são verificados com as seguintes condições:
+
+-   Apenas para scripts de alerta personalizados, comandos remotos e scripts de usuário
+    executados no Zabbix server e Zabbix proxy.
+-   Qualquer código de saída diferente de 0 é considerado como falha na execução.
+-   O conteúdo do erro padrão e da saída padrão para execuções com falha
+    é coletado e está disponível no frontend (onde o resultado da execução é
+    exibido).
+-   Uma entrada de log adicional pode ser criada para comandos remotos executados no Zabbix agent/proxy
+    ativando o parâmetro LogRemoteCommands no [agent](/manual/appendix/config/zabbix_agentd#logremotecommands)/[proxy](/manual/appendix/config/zabbix_proxy#logremotecommands).
+
+Possíveis mensagens do frontend e entradas de log para comandos/scripts com falha:
+
+-   Conteúdo do erro padrão e da saída padrão para execuções com falha
+    (se houver).
+-   "Process exited with code: N." (para saída vazia e código de saída diferente de 0).
+-   "Process killed by signal: N." (para processo terminado por um sinal,
+    apenas no Linux).
+-   "Process terminated unexpectedly." (para processo terminado por
+    motivos desconhecidos).</target>
+      </trans-unit>
+      <trans-unit id="35a7f666" xml:space="preserve">
+        <source>#### See also
+
+-   [External checks](/manual/config/items/itemtypes/external#external_check_result)
+-   [User parameters](/manual/config/items/userparameters)
+-   [system.run](/manual/config/items/itemtypes/zabbix_agent#system.run) items
+-   [Custom alert scripts](/manual/config/notifications/media/script)
+-   [Remote commands](/manual/config/notifications/action/operation/remote_command)
+-   [Global scripts](/manual/web_interface/frontend_sections/alerts/scripts)</source>
+        <target>#### Veja também
+
+-   [Verificações externas](/manual/config/items/itemtypes/external#external_check_result)
+-   [Parâmetros de usuário](/manual/config/items/userparameters)
+-   Itens [system.run](/manual/config/items/itemtypes/zabbix_agent#system.run)
+-   [Scripts de alerta personalizados](/manual/config/notifications/media/script)
+-   [Comandos remotos](/manual/config/notifications/action/operation/remote_command)
+-   [Scripts globais](/manual/web_interface/frontend_sections/alerts/scripts)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

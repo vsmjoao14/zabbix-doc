@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="pt-BR" datatype="plaintext" original="manual/api/reference/housekeeping/object.md">
+    <body>
+      <trans-unit id="1a412580" xml:space="preserve">
+        <source># Housekeeping object
+
+The following objects are directly related to the `housekeeping` API.</source>
+        <target># Objeto de limpeza
+
+Os seguintes objetos estão diretamente relacionados à API `housekeeping`.</target>
+      </trans-unit>
+      <trans-unit id="9d9d905d" xml:space="preserve">
+        <source>### Housekeeping
+
+The settings object has the following properties.
+
+|Property|[Type](/manual/api/reference_commentary#data-types)|Description|
+|--|--|------|
+|hk\_events\_mode|integer|Enable internal housekeeping for events and alerts.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_events\_trigger|string|Trigger data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 365d.|
+|hk\_events\_service|string|Service data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 1d.|
+|hk\_events\_internal|string|Internal data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 1d.|
+|hk\_events\_discovery|string|Network discovery data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 1d.|
+|hk\_events\_autoreg|string|Autoregistration data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 1d.|
+|hk\_services\_mode|integer|Enable internal housekeeping for services.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_services|string|Services data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 365d.|
+|hk\_audit\_mode|integer|Enable internal housekeeping for audit.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_audit|string|Audit data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 31d.|
+|hk\_sessions\_mode|integer|Enable internal housekeeping for sessions.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_sessions|string|Sessions data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 365d.|
+|hk\_history\_mode|integer|Enable internal housekeeping for history.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_history\_global|integer|Override item history period.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not override;&lt;br&gt;1 - *(default)* Override.|
+|hk\_history|string|History data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 31d.|
+|hk\_trends\_mode|integer|Enable internal housekeeping for trends.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Disable;&lt;br&gt;1 - *(default)* Enable.|
+|hk\_trends\_global|integer|Override item trend period.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Do not override;&lt;br&gt;1 - *(default)* Override.|
+|hk\_trends|string|Trends data storage period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 365d.|
+|db\_extension|string|Configuration flag DB extension. If this flag is set to "timescaledb" then the server changes its behavior for housekeeping and item deletion.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|compression\_availability|integer|Whether data compression is supported by the database (or its extension).&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - Unavailable;&lt;br&gt;1 - Available.&lt;br&gt;&lt;br&gt;[Property behavior](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *read-only*|
+|compression\_status|integer|Enable TimescaleDB compression for history and trends.&lt;br&gt;&lt;br&gt;Possible values:&lt;br&gt;0 - *(default)* Off;&lt;br&gt;1 - On.|
+|compress\_older|string|Compress history and trends records older than specified period. Accepts seconds and time unit with suffix.&lt;br&gt;&lt;br&gt;Default: 7d.|</source>
+        <target>### Housekeeping
+
+O objeto de configurações possui as seguintes propriedades.
+
+|Propriedade|[Tipo](/manual/api/reference_commentary#data-types)|Descrição|
+|--|--|------|
+|hk\_events\_mode|integer|Habilitar housekeeping interno para eventos e alertas.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_events\_trigger|string|Período de armazenamento dos dados de trigger. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 365d.|
+|hk\_events\_service|string|Período de armazenamento dos dados de serviço. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 1d.|
+|hk\_events\_internal|string|Período de armazenamento dos dados internos. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 1d.|
+|hk\_events\_discovery|string|Período de armazenamento dos dados de descoberta de rede. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 1d.|
+|hk\_events\_autoreg|string|Período de armazenamento dos dados de auto-registro. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 1d.|
+|hk\_services\_mode|integer|Habilitar housekeeping interno para serviços.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_services|string|Período de armazenamento dos dados de serviços. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 365d.|
+|hk\_audit\_mode|integer|Habilitar housekeeping interno para auditoria.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_audit|string|Período de armazenamento dos dados de auditoria. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 31d.|
+|hk\_sessions\_mode|integer|Habilitar housekeeping interno para sessões.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_sessions|string|Período de armazenamento dos dados de sessões. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 365d.|
+|hk\_history\_mode|integer|Habilitar housekeeping interno para histórico.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_history\_global|integer|Sobrescrever o período de histórico do item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não sobrescrever;&lt;br&gt;1 - *(padrão)* Sobrescrever.|
+|hk\_history|string|Período de armazenamento dos dados de histórico. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 31d.|
+|hk\_trends\_mode|integer|Habilitar housekeeping interno para tendências.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Desabilitar;&lt;br&gt;1 - *(padrão)* Habilitar.|
+|hk\_trends\_global|integer|Sobrescrever o período de tendências do item.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Não sobrescrever;&lt;br&gt;1 - *(padrão)* Sobrescrever.|
+|hk\_trends|string|Período de armazenamento dos dados de tendências. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 365d.|
+|db\_extension|string|Flag de configuração de extensão do banco de dados. Se esta flag estiver definida como "timescaledb", o server altera seu comportamento para housekeeping e exclusão de item.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|compression\_availability|integer|Se a compactação de dados é suportada pelo banco de dados (ou sua extensão).&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - Indisponível;&lt;br&gt;1 - Disponível.&lt;br&gt;&lt;br&gt;[Comportamento da propriedade](/manual/api/reference_commentary#property-behavior):&lt;br&gt;- *somente leitura*|
+|compression\_status|integer|Habilitar a compactação do TimescaleDB para histórico e tendências.&lt;br&gt;&lt;br&gt;Valores possíveis:&lt;br&gt;0 - *(padrão)* Desligado;&lt;br&gt;1 - Ligado.|
+|compress\_older|string|Compactar registros de histórico e tendências mais antigos que o período especificado. Aceita segundos e unidade de tempo com sufixo.&lt;br&gt;&lt;br&gt;Padrão: 7d.|</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
